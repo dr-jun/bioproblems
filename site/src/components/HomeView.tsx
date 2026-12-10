@@ -383,13 +383,11 @@ export function HomeView({
 
   return (
     <main className="mx-auto max-w-[1480px] px-3 py-3.5 sm:px-4">
-      {/* Compact Bio-Bench Context Strip — no Left-to-Solve hero bloat */}
+      {/* Compact BioProblems Context Strip */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-0.5">
         <div className="flex min-w-0 items-center gap-2.5">
-          <h1 className="truncate text-[16px] font-semibold tracking-tight text-foreground sm:text-[17px]">
-            {lang === "ko"
-              ? "의료·바이오 수리난제 연구 워크벤치"
-              : "Biomedical Research Workbench"}
+          <h1 className="truncate text-[17px] font-semibold tracking-tight text-foreground sm:text-[18px]">
+            {catalog.site.name}
           </h1>
           <span className="hidden text-[12.5px] text-muted-foreground lg:inline">
             {lang === "ko"
