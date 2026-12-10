@@ -63,6 +63,13 @@ def find_lean_env() -> tuple[list[str], dict[str, str]]:
                 env["LEAN_PATH"] = f"{build_lib}:{r.stdout.strip()}"
                 lean_bin = subprocess.run(["lake", "env", "which", "lean"], cwd=cand, capture_output=True, text=True).stdout.strip()
                 return ([lean_bin or "lean"], env)
+    r = subprocess.run(["lake", "env", "printenv", "LEAN_PATH"], cwd=LEAN_DIR, capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip():
+        build_lib = LEAN_DIR / ".build_lib"
+        build_lib.mkdir(parents=True, exist_ok=True)
+        env["LEAN_PATH"] = f"{build_lib}:{r.stdout.strip()}"
+        lean_bin = subprocess.run(["lake", "env", "which", "lean"], cwd=LEAN_DIR, capture_output=True, text=True).stdout.strip()
+        return ([lean_bin or "lean"], env)
     return (["lake", "env", "lean"], env)
 
 
