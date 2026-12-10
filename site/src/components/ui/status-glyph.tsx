@@ -202,16 +202,20 @@ function createThreeBodySim() {
   for (let w = 0; w < 90; w++) stepOnce(0.012);
 
   const project = (): Dot[] => {
-    // Map bounded [-1.85, 1.85] physics coordinates to full [-5.6, 5.6] SVG space
-    const k = 3.15;
-    return pos.map(([x, y, z]) => seen(x * k, y * k, z * k));
+    // Soft-saturating radial expansion so typical orbits sweep wide across the full icon
+    // while extreme slingshots remain strictly inside the 16x16 viewBox without clipping.
+    return pos.map(([x, y, z]) => {
+      const r = Math.hypot(x, y, z);
+      const scale = r > 1e-5 ? (Math.tanh(r / 1.2) * 6.5) / r : 0;
+      return seen(x * scale, y * scale, z * scale);
+    });
   };
 
   return {
     advance(dtSec: number): Dot[] {
-      // Sub-step smoothly at ~0.62x physical speed for graceful, legible chaotic choreography
-      const simDt = Math.min(dtSec, 0.05) * 0.62;
-      const substeps = 2;
+      // Sub-step smoothly at ~0.78x physical speed for vivid, readable chaotic choreography
+      const simDt = Math.min(dtSec, 0.05) * 0.78;
+      const substeps = 3;
       const h = simDt / substeps;
       for (let s = 0; s < substeps; s++) stepOnce(h);
       return project();
@@ -222,8 +226,8 @@ function createThreeBodySim() {
   };
 }
 
-const RADIUS = 2.05;
-const TRAIL_LEN = 18;
+const RADIUS = 1.62;
+const TRAIL_LEN = 26;
 
 export function StatusGlyph({
   activity = "threebody",
@@ -349,8 +353,8 @@ export function StatusGlyph({
             points=""
             fill="none"
             stroke="currentColor"
-            strokeWidth="0.7"
-            strokeOpacity="0.22"
+            strokeWidth="0.72"
+            strokeOpacity="0.34"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
