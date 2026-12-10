@@ -87,24 +87,31 @@ export function Header({
 
   return (
     <header className="glass-panel sticky top-0 z-40 rounded-none">
-      <div className="mx-auto flex h-13 max-w-[1480px] items-center gap-2 px-3 sm:px-4">
+      <div className="mx-auto flex h-15 max-w-[1480px] items-center gap-2.5 px-3 sm:px-4">
         <button
           type="button"
           onClick={() => onNavigate("/")}
-          className="group flex shrink-0 items-center gap-2 rounded-md px-1.5 py-1 text-left transition-colors outline-none cursor-pointer hover:bg-accent"
+          className="group flex shrink-0 items-center gap-2.5 rounded-lg px-1.5 py-1 text-left transition-colors outline-none cursor-pointer hover:bg-accent"
           aria-label={site.name}
         >
           <span
-            className="glass-control flex size-7 items-center justify-center rounded-md"
-            style={{ color: "var(--brand)" }}
+            className="glass-control flex size-10 items-center justify-center rounded-xl"
+            style={{
+              color: "var(--brand)",
+              backgroundColor: "color-mix(in oklch, var(--brand) 10%, var(--glass-control))",
+            }}
           >
-            <StatusGlyph activity="thinking" className="size-4" />
+            <StatusGlyph
+              activity="thinking"
+              showBonds
+              className="size-9 [filter:drop-shadow(0_0_5px_color-mix(in_oklch,var(--brand)_60%,transparent))]"
+            />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-[13.5px] font-semibold tracking-tight text-foreground">
+            <span className="text-[15px] font-semibold tracking-tight text-foreground">
               {site.name}
             </span>
-            <span className="mt-0.5 font-mono text-[10px] text-muted-foreground">
+            <span className="mt-1 font-mono text-[11px] text-muted-foreground">
               {site.domain}
             </span>
           </span>

@@ -467,7 +467,7 @@ export function HomeView({
         {/* Left Instrument Rail */}
         <Panel
           title={lang === "ko" ? "바이오 네비게이터" : "Bio Navigator"}
-          className="hidden lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-5.5rem)]"
+          className="hidden lg:sticky lg:top-[4.5rem] lg:flex lg:h-[calc(100vh-5.75rem)]"
         >
           {railContent}
         </Panel>
@@ -509,7 +509,7 @@ export function HomeView({
             </div>
           }
           className={cn(
-            layoutMode === "split" && "xl:h-[calc(100vh-5.5rem)]"
+            layoutMode === "split" && "xl:h-[calc(100vh-5.75rem)]"
           )}
         >
           {/* Active filters & discipline scope bar */}
@@ -690,7 +690,7 @@ export function HomeView({
 
         {/* Right Live Bio-Dossier Preview Pane (Split Bench on xl+) */}
         {layoutMode === "split" && (
-          <aside className="bg-card hidden flex-col overflow-hidden rounded-lg xl:sticky xl:top-16 xl:flex xl:h-[calc(100vh-5.5rem)]">
+          <aside className="bg-card hidden flex-col overflow-hidden rounded-lg xl:sticky xl:top-[4.5rem] xl:flex xl:h-[calc(100vh-5.75rem)]">
             {activePreview ? (
               <>
                 <div className="flex items-center justify-between gap-2 border-b border-border/60 px-4 py-2.5">

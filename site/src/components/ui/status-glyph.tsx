@@ -20,14 +20,14 @@ const CORNERS = [
   { x: 3, y: 11.4 },
 ];
 
-const EYE = 15;
+const EYE = 18;
 function seen(x: number, y: number, z: number): Dot {
   const scale = EYE / (EYE - z);
   return {
     x: 8 + x * scale,
-    y: 8.3 + y * scale,
-    o: 0.35 + 0.65 * ((z + 5) / 10),
-    s: 0.72 + 0.45 * ((z + 5) / 10),
+    y: 8 + y * scale,
+    o: 0.56 + 0.44 * ((z + 5.8) / 11.6),
+    s: 0.8 + 0.42 * ((z + 5.8) / 11.6),
   };
 }
 function tilted(x: number, y: number, z: number, aboutX: number, aboutZ: number) {
@@ -42,8 +42,8 @@ function tilted(x: number, y: number, z: number, aboutX: number, aboutZ: number)
 
 const atom: Figure = (t) =>
   [0, 1, 2].map((i) => {
-    const angle = TAU * (t / 3.4) + i * 2.1;
-    return seen(...tilted(5 * Math.cos(angle), 5 * Math.sin(angle), 0, 1.2, (i * TAU) / 6));
+    const angle = TAU * (t / 3.0) + i * 2.1;
+    return seen(...tilted(5.8 * Math.cos(angle), 5.8 * Math.sin(angle), 0, 1.05, (i * TAU) / 6));
   });
 
 const spin: Figure = (t) => {
@@ -87,15 +87,17 @@ const FIGURES: Record<Activity, Figure> = {
   writing: wave,
 };
 
-const RADIUS = 1.65;
+const RADIUS = 2.15;
 
 export function StatusGlyph({
   activity = "thinking",
   staticPose = false,
+  showBonds = false,
   className,
 }: {
   activity?: Activity;
   staticPose?: boolean;
+  showBonds?: boolean;
   className?: string;
 }) {
   const svg = React.useRef<SVGSVGElement>(null);
@@ -104,10 +106,11 @@ export function StatusGlyph({
     const element = svg.current;
     if (!element) return;
     const circles = [...element.querySelectorAll("circle")];
+    const polygon = element.querySelector("polygon");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fig = FIGURES[activity];
 
-    const draw = (dots: Dot[]) =>
+    const draw = (dots: Dot[]) => {
       dots.forEach((dot, i) => {
         const circle = circles[i];
         if (!circle) return;
@@ -116,6 +119,13 @@ export function StatusGlyph({
         circle.setAttribute("r", (RADIUS * dot.s).toFixed(2));
         circle.setAttribute("opacity", Math.max(0, Math.min(1, dot.o)).toFixed(2));
       });
+      if (polygon && dots.length === 3) {
+        polygon.setAttribute(
+          "points",
+          dots.map((d) => `${d.x.toFixed(2)},${d.y.toFixed(2)}`).join(" ")
+        );
+      }
+    };
 
     if (staticPose || reducedMotion.matches) {
       draw(fig(0));
@@ -134,7 +144,7 @@ export function StatusGlyph({
     return () => {
       if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, [activity, staticPose]);
+  }, [activity, staticPose, showBonds]);
 
   return (
     <svg
@@ -145,6 +155,16 @@ export function StatusGlyph({
       fill="currentColor"
       className={cn("size-4 shrink-0 overflow-visible", className)}
     >
+      {showBonds && (
+        <polygon
+          points="8,2.6 13,11.4 3,11.4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.65"
+          strokeOpacity="0.28"
+          strokeLinejoin="round"
+        />
+      )}
       {CORNERS.map((corner, i) => (
         <circle key={i} cx={corner.x} cy={corner.y} r={RADIUS} />
       ))}
