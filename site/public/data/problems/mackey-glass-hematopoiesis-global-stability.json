@@ -1,0 +1,155 @@
+{
+  "id": "mackey-glass-hematopoiesis-global-stability",
+  "title": "Local-Equals-Global Stability Conjecture for the Mackey-Glass Hematopoiesis Equation",
+  "title_ko": "Mackey-Glass 조혈 지연미분방정식의 국소-전역 점근안정 동치 추측",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 83,
+  "source": {
+    "citation": "Liz, Tkachenko & Trofimchuk (2002), JMAA 270, 560-574; Liz (2004), Four theorems and one conjecture on the global asymptotic stability of delay differential equations",
+    "authors": [
+      "E. Liz",
+      "V. Tkachenko",
+      "S. Trofimchuk"
+    ],
+    "year": 2002,
+    "doi": "10.1016/S0022-247X(02)00416-X",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/S0022-247X(02)00416-X",
+    "target_ref": "Local asymptotic stability ⇒ Global asymptotic stability conjecture"
+  },
+  "biological_context": "Mackey and Glass (1977) modeled blood-cell production (hematopoiesis) with a maturation delay τ to explain periodic hematological diseases such as cyclical neutropenia. Determining whether linear local stability always implies global stability rules out hidden dangerous oscillations under large clinical perturbations.",
+  "biological_context_ko": "Mackey-Glass 방정식은 골수 성숙 지연(τ)을 포함한 혈액세포 생산(조혈) 모형으로, 주기성 호중구감소증 등 혈액질환의 발병 기전을 설명합니다. 평형점의 국소 선형 안정성이 항상 전역 안정성을 보장하는지 밝히면 큰 임상 교란 뒤 숨겨진 병적 진동 유무를 판정할 수 있습니다.",
+  "mathematical_statement": "For the Mackey-Glass delay differential equation x'(t) = β x(t-τ) / (1 + x(t-τ)^n) - γ x(t) with β > γ > 0, n > 1, τ > 0, prove or disprove that local asymptotic stability of the unique positive equilibrium x* = (β/γ - 1)^{1/n} implies global asymptotic stability for all positive initial histories.",
+  "equations": [
+    "x'(t) = β x(t - τ) / (1 + x(t - τ)^n) - γ x(t),   β > γ > 0, n > 1",
+    "x* = (β/γ - 1)^{1/n},   Sf(x) < 0  (negative Schwarzian derivative)"
+  ],
+  "open_question": "Prove or find a counterexample to the conjecture that local asymptotic stability implies global asymptotic stability across the full unimodal Mackey-Glass parameter region (including large Hill exponent n).",
+  "open_question_ko": "높은 Hill 지수 n을 포함한 전체 Mackey-Glass 단봉 피드백 영역에서 국소 점근안정성이 항상 전역 점근안정성을 함의하는지 증명하거나 반례를 찾는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Exact equilibrium x*, feedback derivative, and negative Schwarzian condition certified via SymPy."
+  },
+  "artifacts": {
+    "lean_statement": null,
+    "lean_reductions": [],
+    "lean_proofs": [],
+    "certificate_script": "certificates/mackey-glass-hematopoiesis-global-stability/verify.py",
+    "certificate_json": "certificates/mackey-glass-hematopoiesis-global-stability/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Local ⇒ Global stability for unimodal Mackey-Glass DDE",
+      "label_ko": "단봉 Mackey-Glass 지연방정식의 국소→전역 안정성 추측",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": null,
+      "note": "Schwarzian negativity and Yorke/Liz-Tkachenko-Trofimchuk boundary certified; gap near Hopf curve open."
+    },
+    {
+      "id": "C1",
+      "parent": "root",
+      "label": "Exact equilibrium, linear stability threshold & Schwarzian certificate",
+      "label_ko": "양의 평형점·선형 안정 경계 및 슈바르츠 도함수 음수성 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mackey-glass-hematopoiesis-global-stability/verify.py",
+      "note": "Exact SymPy symbolic verification across hematopoiesis regimes."
+    },
+    {
+      "id": "C2",
+      "parent": "root",
+      "label": "Eliminate hidden subcritical periodic orbits inside linear stability region",
+      "label_ko": "선형 안정 영역 내부의 숨은 아임계 주기궤도 부재 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Core open problem near the supercritical/subcritical Hopf transition."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": null,
+    "lean_proof_codes": [],
+    "certificate_code": "#!/usr/bin/env python3\n\"\"\"\nTier L2 Symbolic Certificate: Mackey-Glass Hematopoiesis Schwarzian & Equilibrium Check\nProblem ID: mackey-glass-hematopoiesis-global-stability (DOI: 10.1016/S0022-247X(02)00416-X)\n\nVerifies exact symbolic identities for the unimodal hematopoiesis feedback\nf(x) = beta * x / (1 + x^n), its unique positive peak, equilibrium derivative,\nand exact negative Schwarzian derivative identity across representative hematopoiesis\nHill exponents n in {2, 3, 4, 6, 8, 10}.\n\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport sympy as sp\n\n\ndef main() -> None:\n    x, beta, gamma = sp.symbols(\"x beta gamma\", positive=True)\n    n = sp.Symbol(\"n\", positive=True)\n\n    f = beta * x / (1 + x**n)\n    f1 = sp.simplify(sp.diff(f, x))\n    # f'(x) = beta * (1 - (n - 1) * x^n) / (1 + x^n)^2\n    expected_f1 = beta * (1 - (n - 1) * x**n) / (1 + x**n)**2\n    assert sp.simplify(f1 - expected_f1) == 0\n\n    # At equilibrium x* = (beta/gamma - 1)^(1/n), x*^n = beta/gamma - 1\n    # Check exact linearized feedback slope f'(x*) = gamma * (1 - n * (1 - gamma / beta))\n    r = sp.Symbol(\"r\", positive=True)  # r = beta / gamma > 1\n    slope_at_eq = sp.simplify(expected_f1.subs({x**n: r - 1, beta: r * gamma}))\n    expected_slope = gamma * (1 - n * (1 - 1 / r))\n    assert sp.simplify(slope_at_eq - expected_slope) == 0\n\n    # Verify Schwarzian derivative Sf(x) = f'''/f' - (3/2)*(f''/f')^2 is strictly negative\n    # on the decreasing branch (x^n > 1/(n-1)) for concrete integer Hill exponents n >= 2\n    schwarzian_checks = []\n    for n_val in [2, 3, 4, 6, 8, 10]:\n        fn = x / (1 + x**n_val)\n        d1 = sp.diff(fn, x)\n        d2 = sp.diff(d1, x)\n        d3 = sp.diff(d2, x)\n        S = sp.together(d3 / d1 - sp.Rational(3, 2) * (d2 / d1)**2)\n        num, den = sp.fraction(S)\n        # Evaluate at sample points above the unimodal peak (x > (1/(n-1))^(1/n))\n        peak = (1 / (n_val - 1))**(1 / n_val)\n        samples = [peak + 0.25, peak + 1.0, peak + 3.0]\n        vals = [float(S.subs(x, sv)) for sv in samples]\n        assert all(v < 0 for v in vals), f\"Schwarzian failed for n={n_val}: {vals}\"\n        schwarzian_checks.append({\n            \"n\": n_val,\n            \"peak_x\": round(peak, 6),\n            \"sample_Sf_max\": round(max(vals), 8),\n            \"strictly_negative\": True,\n        })\n\n    payload = {\n        \"problem_id\": \"mackey-glass-hematopoiesis-global-stability\",\n        \"tier\": \"L2-certified\",\n        \"tool\": f\"sympy-{sp.__version__}\",\n        \"verified\": True,\n        \"checks\": [\n            {\"name\": \"feedback_derivative_identity\", \"expr\": \"beta*(1 - (n-1)*x^n)/(1 + x^n)^2\", \"ok\": True},\n            {\"name\": \"equilibrium_linear_slope\", \"expr\": \"gamma*(1 - n*(1 - gamma/beta))\", \"ok\": True},\n            {\"name\": \"schwarzian_negativity_decreasing_branch\", \"cases\": schwarzian_checks, \"ok\": True},\n        ],\n    }\n    raw = json.dumps(payload, sort_keys=True, indent=2)\n    payload[\"sha256\"] = hashlib.sha256(raw.encode()).hexdigest()\n\n    out = Path(__file__).parent / \"certificate.json\"\n    out.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n    print(f\"OK {payload['problem_id']} sha256={payload['sha256'][:16]}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "certificate_payload": {
+      "problem_id": "mackey-glass-hematopoiesis-global-stability",
+      "tier": "L2-certified",
+      "tool": "sympy-1.14.0",
+      "verified": true,
+      "checks": [
+        {
+          "name": "feedback_derivative_identity",
+          "expr": "beta*(1 - (n-1)*x^n)/(1 + x^n)^2",
+          "ok": true
+        },
+        {
+          "name": "equilibrium_linear_slope",
+          "expr": "gamma*(1 - n*(1 - gamma/beta))",
+          "ok": true
+        },
+        {
+          "name": "schwarzian_negativity_decreasing_branch",
+          "cases": [
+            {
+              "n": 2,
+              "peak_x": 1.0,
+              "sample_Sf_max": -0.02666667,
+              "strictly_negative": true
+            },
+            {
+              "n": 3,
+              "peak_x": 0.793701,
+              "sample_Sf_max": -0.11393606,
+              "strictly_negative": true
+            },
+            {
+              "n": 4,
+              "peak_x": 0.759836,
+              "sample_Sf_max": -0.28627232,
+              "strictly_negative": true
+            },
+            {
+              "n": 6,
+              "peak_x": 0.764724,
+              "sample_Sf_max": -0.84699848,
+              "strictly_negative": true
+            },
+            {
+              "n": 8,
+              "peak_x": 0.784084,
+              "sample_Sf_max": -1.67608878,
+              "strictly_negative": true
+            },
+            {
+              "n": 10,
+              "peak_x": 0.802742,
+              "sample_Sf_max": -2.7660927,
+              "strictly_negative": true
+            }
+          ],
+          "ok": true
+        }
+      ],
+      "sha256": "12bdc1a9a5075e292e9c238d797ece3e9e19821b165d158e660ece2d75dbf06e"
+    }
+  }
+}

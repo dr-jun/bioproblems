@@ -1,0 +1,89 @@
+{
+  "id": "mackey-glass-hematopoiesis-global-stability",
+  "title": "Local-Equals-Global Stability Conjecture for the Mackey-Glass Hematopoiesis Equation",
+  "title_ko": "Mackey-Glass 조혈 지연미분방정식의 국소-전역 점근안정 동치 추측",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 83,
+  "source": {
+    "citation": "Liz, Tkachenko & Trofimchuk (2002), JMAA 270, 560-574; Liz (2004), Four theorems and one conjecture on the global asymptotic stability of delay differential equations",
+    "authors": [
+      "E. Liz",
+      "V. Tkachenko",
+      "S. Trofimchuk"
+    ],
+    "year": 2002,
+    "doi": "10.1016/S0022-247X(02)00416-X",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/S0022-247X(02)00416-X",
+    "target_ref": "Local asymptotic stability ⇒ Global asymptotic stability conjecture"
+  },
+  "biological_context": "Mackey and Glass (1977) modeled blood-cell production (hematopoiesis) with a maturation delay τ to explain periodic hematological diseases such as cyclical neutropenia. Determining whether linear local stability always implies global stability rules out hidden dangerous oscillations under large clinical perturbations.",
+  "biological_context_ko": "Mackey-Glass 방정식은 골수 성숙 지연(τ)을 포함한 혈액세포 생산(조혈) 모형으로, 주기성 호중구감소증 등 혈액질환의 발병 기전을 설명합니다. 평형점의 국소 선형 안정성이 항상 전역 안정성을 보장하는지 밝히면 큰 임상 교란 뒤 숨겨진 병적 진동 유무를 판정할 수 있습니다.",
+  "mathematical_statement": "For the Mackey-Glass delay differential equation x'(t) = β x(t-τ) / (1 + x(t-τ)^n) - γ x(t) with β > γ > 0, n > 1, τ > 0, prove or disprove that local asymptotic stability of the unique positive equilibrium x* = (β/γ - 1)^{1/n} implies global asymptotic stability for all positive initial histories.",
+  "equations": [
+    "x'(t) = β x(t - τ) / (1 + x(t - τ)^n) - γ x(t),   β > γ > 0, n > 1",
+    "x* = (β/γ - 1)^{1/n},   Sf(x) < 0  (negative Schwarzian derivative)"
+  ],
+  "open_question": "Prove or find a counterexample to the conjecture that local asymptotic stability implies global asymptotic stability across the full unimodal Mackey-Glass parameter region (including large Hill exponent n).",
+  "open_question_ko": "높은 Hill 지수 n을 포함한 전체 Mackey-Glass 단봉 피드백 영역에서 국소 점근안정성이 항상 전역 점근안정성을 함의하는지 증명하거나 반례를 찾는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Exact equilibrium x*, feedback derivative, and negative Schwarzian condition certified via SymPy."
+  },
+  "artifacts": {
+    "lean_statement": null,
+    "lean_reductions": [],
+    "lean_proofs": [],
+    "certificate_script": "certificates/mackey-glass-hematopoiesis-global-stability/verify.py",
+    "certificate_json": "certificates/mackey-glass-hematopoiesis-global-stability/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Local ⇒ Global stability for unimodal Mackey-Glass DDE",
+      "label_ko": "단봉 Mackey-Glass 지연방정식의 국소→전역 안정성 추측",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": null,
+      "note": "Schwarzian negativity and Yorke/Liz-Tkachenko-Trofimchuk boundary certified; gap near Hopf curve open."
+    },
+    {
+      "id": "C1",
+      "parent": "root",
+      "label": "Exact equilibrium, linear stability threshold & Schwarzian certificate",
+      "label_ko": "양의 평형점·선형 안정 경계 및 슈바르츠 도함수 음수성 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mackey-glass-hematopoiesis-global-stability/verify.py",
+      "note": "Exact SymPy symbolic verification across hematopoiesis regimes."
+    },
+    {
+      "id": "C2",
+      "parent": "root",
+      "label": "Eliminate hidden subcritical periodic orbits inside linear stability region",
+      "label_ko": "선형 안정 영역 내부의 숨은 아임계 주기궤도 부재 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Core open problem near the supercritical/subcritical Hopf transition."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

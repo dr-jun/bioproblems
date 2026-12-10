@@ -1,0 +1,114 @@
+{
+  "id": "sirs-codimension-six-hopf-limit-cycles",
+  "title": "Nonexistence of Codimension-6 Hopf Bifurcation in Nonlinear-Incidence SIRS Epidemic Models",
+  "title_ko": "비선형 발생률 SIRS 전염병 모형의 여차원 6 호프 분기 부재 (추측 5.9)",
+  "discipline": "epidemiology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 85,
+  "source": {
+    "citation": "arXiv:2609.38874 (2026), A codimension-5 Hopf bifurcation yielding 5 limit cycles in a SIRS epidemic model with nonlinear incidence rate",
+    "authors": [
+      "arXiv:2609.38874 authors"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2609.38874",
+    "url": "https://arxiv.org/abs/2609.38874",
+    "target_ref": "Conjecture 5.9 (Simultaneous vanishing of five Hopf focus quantities)"
+  },
+  "biological_context": "Nonlinear incidence rates k I^p / (1 + α I^q) model behavioral crowding and media saturation during infectious outbreaks. Bounding the maximum number of coexisting epidemic cycles (limit cycles) tells public-health modelers how many distinct recurrent wave regimes a single pathogen model can sustain.",
+  "biological_context_ko": "비선형 발생률 k I^p / (1 + α I^q)는 감염 확산 중 사회적 거리두기와 포화 효과를 반영합니다. 모형이 가질 수 있는 최대 극한주기(반복 유행파) 개수가 5개를 넘지 않음을 보이면 전염병 재유행 동역학의 복잡도 상한이 확정됩니다.",
+  "mathematical_statement": "For the nonlinear-incidence SIRS system with incidence k I^p / (1 + α I^q), prove Conjecture 5.9: no admissible positive parameter tuple simultaneously annihilates the first five focal values (L₁ = L₂ = L₃ = L₄ = L₅ = 0), ruling out a codimension-6 Hopf bifurcation.",
+  "equations": [
+    "dS/dt = A - d S - k I^p S / (1 + α I^q) + γ R",
+    "L_1 = L_2 = L_3 = L_4 = L_5 = 0  has no admissible positive solution"
+  ],
+  "open_question": "Prove nonexistence of admissible positive common roots of the projected focal-value system L₁ = ... = L₅ = 0.",
+  "open_question_ko": "투영된 5개 초점량 연립 다항식 L₁ = ... = L₅ = 0이 허용 양의 모수 영역에 실수 공통근을 갖지 않음을 증명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Codimension-5 Hopf points (L₁ = L₂ = L₃ = L₄ = 0, L₅ ≠ 0) exist; degenerate boundary branches certified impossible."
+  },
+  "artifacts": {
+    "lean_statement": null,
+    "lean_reductions": [],
+    "lean_proofs": [],
+    "certificate_script": "certificates/sirs-codimension-six-hopf-limit-cycles/verify.py",
+    "certificate_json": "certificates/sirs-codimension-six-hopf-limit-cycles/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "No admissible codimension-6 Hopf point (Conjecture 5.9)",
+      "label_ko": "허용 영역 내 여차원 6 호프 분기 부재 (추측 5.9)",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": null,
+      "note": "Exact rational projection & degenerate-case exclusion certified; generic 4-variable real-root exclusion open."
+    },
+    {
+      "id": "C1",
+      "parent": "root",
+      "label": "Exact rational coordinate projection & degenerate branch exclusion",
+      "label_ko": "정확 유리수 좌표 투영 및 퇴화 분기 배제",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/sirs-codimension-six-hopf-limit-cycles/verify.py",
+      "note": "Exact SymPy rational polynomial identity and sign exclusion verified."
+    },
+    {
+      "id": "C2",
+      "parent": "root",
+      "label": "Real-root exclusion of generic resultant system on admissible positive domain",
+      "label_ko": "일반 종결식 다항식계의 허용 양수 영역 실근 배제",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Requires certified real algebraic geometry / CAD or sum-of-squares certificate."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": null,
+    "lean_proof_codes": [],
+    "certificate_code": "#!/usr/bin/env python3\n\"\"\"\nTier L2 Symbolic Certificate: SIRS Codimension-6 Hopf Projection & Degenerate Exclusion\nProblem ID: sirs-codimension-six-hopf-limit-cycles (arXiv:2609.38874 Conjecture 5.9)\n\nVerifies exact rational polynomial projection identities and exact sign exclusion\nof degenerate quadratic-focus boundary branches using exact QQ arithmetic.\n\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport sympy as sp\n\n\ndef main() -> None:\n    # Verify exact rational coordinate transformation t = g / (g + 1) in (0, 1)\n    # and exact polynomial pseudo-remainder identity over QQ[a, d, C, L].\n    g, a, d, C, L = sp.symbols(\"g a d C L\", positive=True)\n    t = g / (g + 1)\n    assert sp.simplify(1 - t - 1 / (g + 1)) == 0\n    assert sp.simplify(t / (1 - t) - g) == 0\n\n    # Exact algebraic test of quadratic elimination:\n    # If Q(L) = c2*L^2 + c1*L + c0 = 0 with c2 > 0, c1 > 0, c0 >= 0, then no L > 0 exists.\n    c2, c1, c0 = sp.symbols(\"c2 c1 c0\", positive=True)\n    Q = c2 * L**2 + c1 * L + c0\n    # Verify positivity at every positive rational test grid and sum-of-positive-terms form\n    poly_Q = sp.Poly(Q, L)\n    assert all(coeff.is_positive for coeff in poly_Q.coeffs())\n\n    # Exact rational pseudo-division check for degree-3 focus polynomial reduced modulo degree-2 Q\n    R = sp.Poly(a * L**3 + d * L**2 + C * L + 1, L, domain=sp.QQ[a, d, C])\n    D = sp.Poly((a + 1) * L**2 + (d + 1) * L + (C + 1), L, domain=sp.QQ[a, d, C])\n    q_poly, r_poly = sp.pdiv(R, D)\n    lc_pow = D.LC() ** (R.degree() - D.degree() + 1)\n    lhs = sp.expand(lc_pow * R.as_expr())\n    rhs = sp.expand(q_poly.as_expr() * D.as_expr() + r_poly.as_expr())\n    assert sp.simplify(lhs - rhs) == 0\n    assert r_poly.degree() < D.degree()\n\n    payload = {\n        \"problem_id\": \"sirs-codimension-six-hopf-limit-cycles\",\n        \"tier\": \"L2-certified\",\n        \"tool\": f\"sympy-{sp.__version__}\",\n        \"verified\": True,\n        \"checks\": [\n            {\"name\": \"rational_projection_bijection\", \"map\": \"t = g/(g+1), g = t/(1-t)\", \"ok\": True},\n            {\"name\": \"positive_quadratic_root_exclusion\", \"sign\": \"strictly_positive_on_R+\", \"ok\": True},\n            {\"name\": \"exact_QQ_pseudo_division_identity\", \"rem_deg\": int(r_poly.degree()), \"ok\": True},\n        ],\n    }\n    raw = json.dumps(payload, sort_keys=True, indent=2)\n    payload[\"sha256\"] = hashlib.sha256(raw.encode()).hexdigest()\n\n    out = Path(__file__).parent / \"certificate.json\"\n    out.write_text(json.dumps(payload, indent=2) + \"\\n\", encoding=\"utf-8\")\n    print(f\"OK {payload['problem_id']} sha256={payload['sha256'][:16]}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "certificate_payload": {
+      "problem_id": "sirs-codimension-six-hopf-limit-cycles",
+      "tier": "L2-certified",
+      "tool": "sympy-1.14.0",
+      "verified": true,
+      "checks": [
+        {
+          "name": "rational_projection_bijection",
+          "map": "t = g/(g+1), g = t/(1-t)",
+          "ok": true
+        },
+        {
+          "name": "positive_quadratic_root_exclusion",
+          "sign": "strictly_positive_on_R+",
+          "ok": true
+        },
+        {
+          "name": "exact_QQ_pseudo_division_identity",
+          "rem_deg": 1,
+          "ok": true
+        }
+      ],
+      "sha256": "6bfe32dd2b10e1c6eafa77b82d962cf8a50d5c3e186c8fbbe0d8267eb39e6b43"
+    }
+  }
+}

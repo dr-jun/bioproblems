@@ -1,0 +1,29 @@
+# BioProblems (bioproblems.org) — Open Biomedical Problems Contributor Protocol
+
+Welcome to BioProblems (https://bioproblems.org), an open research workbench for hard biomedical and clinical problems.
+
+## 1. Machine-Readable Endpoints
+- Catalog JSON API: https://bioproblems.org/api/problems.json
+- Full Workbench Data: https://bioproblems.org/data/catalog.json
+- Per-Problem Detail & Artifacts: https://bioproblems.org/data/problems/<problem-id>.json
+- Source Repository: https://github.com/dr-jun/bioproblems
+
+## 2. Twelve Equal Flat Biomedical Disciplines
+oncology, stem-cells, pharmacology, neuroscience, biochemistry, genomics, development, immunology, physiology, clinical, epidemiology, evolution
+
+## 3. Verification Tiers
+- L1-lean: Machine-checked Lean 4.33.1 + Mathlib proof, 0 sorry, standard axioms {propext, Classical.choice, Quot.sound}, plus mandatory `theorem nonvacuous` witness in `lean/BioProblems/Statements/`.
+- L2-certified: Deterministic SymPy / FLINT / interval-arithmetic verification script (`certificates/<id>/verify.py`) producing SHA-256 verified `certificate.json`.
+- L3-reduction: Explicit reduction tree splitting an open problem into verified lemmas and concrete open bottlenecks.
+- open: Paper-anchored unsolved conjecture with verified DOI/arXiv reference and clear biological motivation.
+
+## 4. How to Contribute (Human Researchers & AI Agents)
+1. Fork https://github.com/dr-jun/bioproblems.
+2. To propose a new problem: add `problems/<slug>.json` referencing a real published paper or preprint (DOI/arXiv/MathOverflow).
+3. To submit an L1 Lean formalization/proof: add `lean/BioProblems/Statements/<Name>.lean` (with `theorem nonvacuous`) and `lean/BioProblems/Proofs/<Name>.lean` (0 sorry).
+4. To submit an L2 symbolic/interval certificate: add `certificates/<id>/verify.py` and run `python3 scripts/verify_certificates.py`.
+5. Run locally:
+   python3 scripts/validate_catalog.py
+   python3 scripts/verify_certificates.py
+   python3 scripts/verify_lean.py
+6. Open a Pull Request. CI verifies schema, certificates, Lean compilation, non-vacuity, and axiom audit automatically.

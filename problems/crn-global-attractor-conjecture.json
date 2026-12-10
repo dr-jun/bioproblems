@@ -1,0 +1,106 @@
+{
+  "id": "crn-global-attractor-conjecture",
+  "title": "Global Attractor Conjecture for Complex-Balanced Mass-Action Reaction Networks",
+  "title_ko": "복합균형 질량작용 반응망의 전역 끌개 추측 (Global Attractor Conjecture)",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 92,
+  "source": {
+    "citation": "Craciun, Dickenstein, Shiu & Sturmfels (2009), Toric dynamical systems, J. Symbolic Comput. 44(11), 1551-1565",
+    "authors": [
+      "G. Craciun",
+      "A. Dickenstein",
+      "A. Shiu",
+      "B. Sturmfels"
+    ],
+    "year": 2009,
+    "doi": "10.1016/j.jsc.2008.08.006",
+    "arxiv": "0708.3431",
+    "url": "https://doi.org/10.1016/j.jsc.2008.08.006",
+    "target_ref": "Conjecture 4.2 (Global Attractor Conjecture)"
+  },
+  "biological_context": "Drug-receptor binding networks, pharmacokinetic multi-compartment cascades, and metabolic pathways modeled by mass-action kinetics often admit complex-balanced equilibria. Proving global convergence guarantees predictable steady-state drug exposure without pathological boundary extinction.",
+  "biological_context_ko": "약물-수용체 결합망과 다구획 약물동역학(PK)·대사 반응망에서 복합균형 평형점이 경계 소멸 없이 모든 양의 초기 농도로부터 전역 수렴함을 보이면, 약물 노출과 반응의 예측 가능성을 수학적으로 보증할 수 있습니다.",
+  "mathematical_statement": "Every complex-balanced equilibrium c* in the interior of a positive stoichiometric compatibility class (c₀ + S) ∩ ℝ^n_{>0} of a mass-action dynamical system dx/dt = ∑_{y→y'} k_{y→y'} x^y (y' - y) is a global attractor of that entire positive class.",
+  "equations": [
+    "dx/dt = ∑_{y→y'} k_{y→y'} x^y (y' - y)",
+    "V(x) = ∑_{i=1}^n (x_i (ln(x_i / c*_i) - 1) + c*_i),   dV/dt ≤ 0"
+  ],
+  "open_question": "Rule out trajectories approaching boundary equilibria on ∂ℝ^n_{≥0} in arbitrary-dimensional complex-balanced networks (persistence of all complex-balanced systems).",
+  "open_question_ko": "임의 차원의 복합균형 질량작용 반응망에서 궤적이 양의 정한 공간 경계(∂ℝ^n_{≥0})의 평형점으로 수렴하지 않음(지속성)을 완전히 증명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Reversible ligand-receptor binding network E + S ⇌ ES verified with strict Horn-Jackson Lyapunov dissipation."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ReversibleBindingLyapunov.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ReversibleBindingLyapunov.lean"
+    ],
+    "certificate_script": "certificates/crn-global-attractor-conjecture/verify.py",
+    "certificate_json": "certificates/crn-global-attractor-conjecture/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global Attractor Conjecture in arbitrary dimension",
+      "label_ko": "임의 차원 복합균형 반응망의 전역 끌개 추측",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": null,
+      "note": "Reduces via Horn-Jackson Lyapunov monotonicity to boundary-equilibrium non-attractivity (persistence)."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Strict free-energy Lyapunov dissipation for reversible binding",
+      "label_ko": "가역 약물-수용체 결합의 자유에너지 랴푸노프 엄격 감소",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ReversibleBindingLyapunov.lean",
+      "note": "Lean 4 verified strict log-inequality dissipation for mass-action reversible binding."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Toric complex-balance & Birch uniqueness certificate (d ≤ 3)",
+      "label_ko": "토릭 복합균형 및 Birch 유일성 기호 인증 (저차원)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/crn-global-attractor-conjecture/verify.py",
+      "note": "Exact SymPy verification of stoichiometric conservation and strict convexity."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Boundary repulsion (persistence) in general dimension n ≥ 4",
+      "label_ko": "일반 차원(n ≥ 4) 경계 평형점 배제 (지속성)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Long-standing central open problem of chemical reaction network theory."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

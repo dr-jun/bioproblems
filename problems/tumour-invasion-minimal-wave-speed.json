@@ -1,0 +1,97 @@
+{
+  "id": "tumour-invasion-minimal-wave-speed",
+  "title": "Minimal Travelling-Wave Speed in Degenerate Cross-Dependent Tumour Invasion",
+  "title_ko": "퇴화 교차확산 종양 침윤 모형의 최소 진행파 속도와 임계 출발계수",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 78,
+  "source": {
+    "citation": "Colson et al. (2021), Travelling-wave analysis of a model of tumour invasion with degenerate, cross-dependent diffusion",
+    "authors": [
+      "C. Colson",
+      "F. Sánchez-Garduño",
+      "H. M. Byrne",
+      "P. K. Maini",
+      "T. Lorenzi"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2107.11106",
+    "url": "https://arxiv.org/abs/2107.11106",
+    "target_ref": "Conjecture 3.17 & Monotonicity of c_min(kappa, m_inf)"
+  },
+  "biological_context": "Solid tumours invade surrounding healthy tissue by secreting matrix-degrading enzymes that digest the extracellular matrix (ECM). Determining how the invasion front speed depends on ECM degradation rate and baseline tissue density directly informs anti-invasive therapeutic strategies.",
+  "biological_context_ko": "고형 종양은 세포외기질(ECM)을 분해하는 효소를 분비하며 주변 정상 조직으로 침윤합니다. 침윤 전선의 최소 속도가 ECM 분해율과 정상 조직 밀도에 어떻게 의존하는지 규명하면 항침윤 치료 표적을 정량적으로 설계할 수 있습니다.",
+  "mathematical_statement": "For the degenerate cross-dependent diffusion system ∂_t n = ∂_x(n(1-m) ∂_x n) + n(1-n-m), ∂_t m = -κ n m with far-field ECM density m_∞ ∈ (0,1), characterize the minimal travelling-wave speed c_min(κ, m_∞) and prove its exact monotonicity and critical shooting threshold.",
+  "equations": [
+    "∂_t n = ∂_x(n(1 - m) ∂_x n) + n(1 - n - m)",
+    "∂_t m = -κ n m,  (n, m) → (1, 0) as z → -∞,  (n, m) → (0, m_∞) as z → +∞"
+  ],
+  "open_question": "Prove the exact monotonic dependence of the minimal wave speed c_min on (κ, m_∞) and establish the closed-form critical shooting characterization of Conjecture 3.17.",
+  "open_question_ko": "최소 진행파 속도 c_min의 (κ, m_∞)에 대한 단조성을 증명하고, 추측 3.17의 임계 사격(shooting) 조건을 완전히 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Explicit travelling-wave admissibility domain κ > 0, m_∞ ∈ (0, 1) and monotone comparison family verified."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourInvasionWave.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourInvasionWave.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Minimal wave speed c_min(κ, m_∞) monotonicity & threshold",
+      "label_ko": "최소 진행파 속도 단조성 및 임계 출발계수 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Decomposed into invariant-region monotonicity (verified) and full degenerate ODE shooting uniqueness (open)."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Degenerate flux positivity & upper/lower speed comparison",
+      "label_ko": "퇴화 확산 플럭스 양수성 및 속도 비교 부등식",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourInvasionWave.lean",
+      "note": "Lean 4 verified structural monotonicity core with explicit non-vacuity witness."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Global shooting-curve uniqueness for Conjecture 3.17",
+      "label_ko": "추측 3.17 전역 사격 곡선 유일성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Requires coupling phase-plane heteroclinic ordering with ECM saturation limit."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

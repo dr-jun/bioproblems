@@ -1,0 +1,98 @@
+{
+  "id": "stem-cell-niche-integral-feedback",
+  "title": "Global Homeostasis and Multistationarity Boundaries in Stem-Cell Niche Integral Feedback",
+  "title_ko": "줄기세포-니치 적분 피드백 항상성 모형의 전역 안정성과 다정상성 경계",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Becker, Günther, Li, Jolly & Höfer (2019), Stem cell homeostasis by integral feedback through the niche, J. Theor. Biol. 464, 152-160; Lander et al. (2009), PLoS Biol.",
+    "authors": [
+      "N. B. Becker",
+      "M. Günther",
+      "C. Li",
+      "A. Jolly",
+      "T. Höfer"
+    ],
+    "year": 2019,
+    "doi": "10.1016/j.jtbi.2018.12.029",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2018.12.029",
+    "target_ref": "Global basin & robustness bounds for nonlinear stem-niche feedback"
+  },
+  "biological_context": "Adult tissues maintain constant cell numbers over decades despite stochastic cell loss. Bidirectional feedback between stem cells and supporting niche signals implements an integral-like controller, but nonlinear Hill feedbacks can lose robustness or trigger pathological overproliferation.",
+  "biological_context_ko": "성체 조직은 지속적인 세포 손실 속에서도 수십 년간 일정한 세포 수를 유지합니다. 줄기세포와 니치(미세환경) 사이의 양방향 신호가 적분 제어기처럼 작동하지만, 비선형 Hill 피드백 하에서 전역 안정성이 언제 무너지고 과증식·고갈로 전이되는지 규명하는 문제입니다.",
+  "mathematical_statement": "For the stem-niche ODE system dS/dt = (2p(N) - 1) λ S, dN/dt = g(S, N) with monotone self-renewal probability p : ℝ₊ → (0,1) crossing 1/2 at a unique niche setpoint N*, establish sharp conditions under which the positive homeostatic equilibrium (S*, N*) is globally asymptotically stable versus exhibiting sustained oscillations or bistability.",
+  "equations": [
+    "dS/dt = (2p(N) - 1) λ S,   p(N*) = 1/2,  p'(N) > 0",
+    "dN/dt = α - β S N - γ N"
+  ],
+  "open_question": "Characterize the exact nonlinear Hill-feedback parameter boundary separating global asymptotic homeostasis from Hopf oscillations and niche collapse in multi-stage lineages.",
+  "open_question_ko": "다단계 줄기세포-전구세포 계보에서 비선형 Hill 피드백이 전역 항상성을 유지하는 영역과 호프 진동·니치 붕괴가 발생하는 정확한 경계를 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Explicit positive equilibrium witness S* > 0, N* > 0 and exact setpoint invariance proved in Lean 4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemCellNicheFeedback.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemCellNicheFeedback.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global homeostasis vs oscillation boundary in multi-stage stem niche",
+      "label_ko": "다단계 줄기세포 니치의 전역 항상성 vs 진동 경계 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact setpoint uniqueness and invariance proved; multi-stage Hill oscillation boundary remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Unique positive niche setpoint & exact adaptation under division-rate perturbation",
+      "label_ko": "분열률 교란에 불변인 유일 양의 니치 설정점 및 완전 적응",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemCellNicheFeedback.lean",
+      "note": "Lean 4 verified with non-vacuous explicit parameter witness and standard axioms."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Global Lyapunov stability vs Hopf threshold in 3+ compartment Hill lineages",
+      "label_ko": "3구획 이상 비선형 Hill 계보의 전역 안정성 및 호프 분기 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Requires nonlinear Dulac/Lyapunov construction for delayed transit-amplifying feedback."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bioproblems.org/schema/problem.schema.json",
+  "title": "BioProblems Problem Record",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "title_ko",
+    "discipline",
+    "status",
+    "verification_tier",
+    "source",
+    "biological_context",
+    "biological_context_ko",
+    "mathematical_statement",
+    "open_question",
+    "open_question_ko",
+    "difficulty",
+    "non_vacuity",
+    "artifacts",
+    "reduction_tree",
+    "contributors",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 5 },
+    "title_ko": { "type": "string", "minLength": 3 },
+    "discipline": {
+      "type": "string",
+      "enum": [
+        "oncology", "stem-cells", "pharmacology", "neuroscience",
+        "biochemistry", "genomics", "development", "immunology",
+        "physiology", "clinical", "epidemiology", "evolution"
+      ]
+    },
+    "cross_disciplines": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "oncology", "stem-cells", "pharmacology", "neuroscience",
+          "biochemistry", "genomics", "development", "immunology",
+          "physiology", "clinical", "epidemiology", "evolution"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "partial", "verified", "disproved"]
+    },
+    "verification_tier": {
+      "type": "string",
+      "enum": ["open", "L3-reduction", "L2-certified", "L1-lean"]
+    },
+    "difficulty": { "type": "integer", "minimum": 1, "maximum": 100 },
+    "source": {
+      "type": "object",
+      "required": ["citation", "authors", "year", "url", "target_ref"],
+      "properties": {
+        "citation": { "type": "string" },
+        "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "year": { "type": "integer", "minimum": 1950, "maximum": 2030 },
+        "doi": { "type": ["string", "null"] },
+        "arxiv": { "type": ["string", "null"] },
+        "url": { "type": "string", "pattern": "^https://" },
+        "target_ref": { "type": "string" }
+      }
+    },
+    "biological_context": { "type": "string", "minLength": 20 },
+    "biological_context_ko": { "type": "string", "minLength": 15 },
+    "mathematical_statement": { "type": "string", "minLength": 20 },
+    "equations": { "type": "array", "items": { "type": "string" } },
+    "open_question": { "type": "string", "minLength": 15 },
+    "open_question_ko": { "type": "string", "minLength": 10 },
+    "non_vacuity": {
+      "type": "object",
+      "required": ["checked", "witness_summary"],
+      "properties": {
+        "checked": { "type": "boolean" },
+        "witness_summary": { "type": "string" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "lean_statement": { "type": ["string", "null"] },
+        "lean_reductions": { "type": "array", "items": { "type": "string" } },
+        "lean_proofs": { "type": "array", "items": { "type": "string" } },
+        "certificate_script": { "type": ["string", "null"] },
+        "certificate_json": { "type": ["string", "null"] }
+      }
+    },
+    "reduction_tree": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "label_ko", "status", "tier"],
+        "properties": {
+          "id": { "type": "string" },
+          "parent": { "type": ["string", "null"] },
+          "label": { "type": "string" },
+          "label_ko": { "type": "string" },
+          "status": { "type": "string", "enum": ["open", "partial", "verified", "disproved"] },
+          "tier": { "type": "string", "enum": ["open", "L3-reduction", "L2-certified", "L1-lean"] },
+          "artifact": { "type": ["string", "null"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "contributors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["handle", "role"],
+        "properties": {
+          "handle": { "type": "string" },
+          "role": { "type": "string", "enum": ["curator", "statement-author", "prover", "certifier", "auditor"] }
+        }
+      }
+    },
+    "created_at": { "type": "string" },
+    "updated_at": { "type": "string" }
+  }
+}
