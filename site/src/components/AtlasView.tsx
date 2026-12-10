@@ -117,7 +117,7 @@ export function AtlasView({
               </span>
             </span>
             <span className="text-foreground">
-              <strong>{provenanceCounts.seed}</strong>{" "}
+              <strong>{provenanceCounts.seed.toLocaleString()}</strong>{" "}
               <span className="text-[11px] text-muted-foreground">
                 {lang === "ko" ? "시드" : "open"}
               </span>
@@ -138,7 +138,7 @@ export function AtlasView({
               </span>
             </span>
             <span className="text-foreground">
-              <strong>{catalog.stats.by_status.open || 0}</strong>{" "}
+              <strong>{(catalog.stats.by_status.open || 0).toLocaleString()}</strong>{" "}
               <span className="text-[11px] text-muted-foreground">
                 {lang === "ko" ? "미해결" : "open"}
               </span>
@@ -177,7 +177,7 @@ export function AtlasView({
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-mono text-lg font-semibold text-foreground tabular-nums">
-                    {total}
+                    {total.toLocaleString()}
                   </span>
                   <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
                 </div>
@@ -191,7 +191,8 @@ export function AtlasView({
               <div className="mt-4">
                 <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
                   <span>
-                    L1 {l1} · L2 {l2} · L3 {l3} · {lang === "ko" ? "미해결" : "Open"} {open}
+                    L1 {l1} · L2 {l2} · L3 {l3} · {lang === "ko" ? "미해결" : "Open"}{" "}
+                    {open.toLocaleString()}
                   </span>
                   <span className="tabular-nums">{Math.round((l1 / denom) * 100)}% L1</span>
                 </div>

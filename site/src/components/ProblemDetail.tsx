@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { Discipline, Lang, ProblemDetailRecord, SiteConfig } from "@/types";
 import { UI_TEXT } from "@/i18n";
+import { fetchProblemDetail } from "@/lib/problemLoader";
 import { cn } from "@/lib/utils";
 import { ReductionTree } from "./ReductionTree";
 import { CitationModal } from "./CitationModal";
@@ -56,11 +57,7 @@ export function ProblemDetail({
     let cancelled = false;
     setDetail(null);
     setError(null);
-    fetch(`/data/problems/${encodeURIComponent(problemId)}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<ProblemDetailRecord>;
-      })
+    fetchProblemDetail(problemId)
       .then((data) => {
         if (cancelled) return;
         setDetail(data);

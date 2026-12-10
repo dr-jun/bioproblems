@@ -4,8 +4,9 @@ Welcome to BioProblems (https://bioproblems.org), an open research workbench for
 
 ## 1. Machine-Readable Endpoints
 - Catalog JSON API: https://bioproblems.org/api/problems.json
-- Full Workbench Data: https://bioproblems.org/data/catalog.json
-- Per-Problem Detail & Artifacts: https://bioproblems.org/data/problems/<problem-id>.json
+- Workbench Index Data: https://bioproblems.org/data/catalog.json
+- Per-Problem Full Detail & Artifacts: https://bioproblems.org/data/problems/<problem-id>.json
+- Sharded Detail Bundles (256 FNV-1a shards): https://bioproblems.org/data/shards/<00..ff>.json
 - Source Repository: https://github.com/dr-jun/bioproblems
 
 ## 2. Twelve Equal Flat Biomedical Disciplines
@@ -15,11 +16,11 @@ oncology, stem-cells, pharmacology, neuroscience, biochemistry, genomics, develo
 - L1-lean: Machine-checked Lean 4.33.1 + Mathlib proof, 0 sorry, standard axioms {propext, Classical.choice, Quot.sound}, plus mandatory `theorem nonvacuous` witness in `lean/BioProblems/Statements/`.
 - L2-certified: Deterministic SymPy / FLINT / interval-arithmetic verification script (`certificates/<id>/verify.py`) producing SHA-256 verified `certificate.json`.
 - L3-reduction: Explicit reduction tree splitting an open problem into verified lemmas and concrete open bottlenecks.
-- open: Paper-anchored unsolved conjecture with verified DOI/arXiv reference and clear biological motivation.
+- open: Paper-anchored unsolved conjecture with verified DOI/PMID/arXiv reference and clear biological motivation.
 
 ## 4. How to Contribute (Human Researchers & AI Agents)
 1. Fork https://github.com/dr-jun/bioproblems.
-2. To propose a new problem: add `problems/<slug>.json` referencing a real published paper or preprint (DOI/arXiv/MathOverflow).
+2. To propose or promote a problem: add `problems/<slug>.json` referencing a real published paper or preprint (DOI/PMID/arXiv/MathOverflow).
 3. To submit an L1 Lean formalization/proof: add `lean/BioProblems/Statements/<Name>.lean` (with `theorem nonvacuous`) and `lean/BioProblems/Proofs/<Name>.lean` (0 sorry).
 4. To submit an L2 symbolic/interval certificate: add `certificates/<id>/verify.py` and run `python3 scripts/verify_certificates.py`.
 5. Run locally:

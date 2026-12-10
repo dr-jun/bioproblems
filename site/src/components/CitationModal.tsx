@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, X } from "lucide-react";
-import type { Lang, ProblemRecord, SiteConfig } from "@/types";
+import type { Lang, ProblemIndexRecord, ProblemRecord, SiteConfig } from "@/types";
 import { UI_TEXT } from "@/i18n";
 import { Button } from "./ui/button";
 
 interface CitationModalProps {
-  problem: ProblemRecord;
+  problem: ProblemRecord | ProblemIndexRecord;
   site: SiteConfig;
   lang: Lang;
   onClose: () => void;
@@ -23,13 +23,16 @@ export function CitationModal({ problem, site, lang, onClose }: CitationModalPro
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
+  const citationLine =
+    problem.source.citation ||
+    `${problem.source.authors.join(", ")} (${problem.source.year}), ${problem.source.target_ref}`;
   const key = `bioproblems_${problem.id.replace(/[^a-z0-9]/g, "_")}_${problem.source.year}`;
   const bibtex = `@misc{${key},
   title        = {{${problem.title}}},
   author       = {${problem.source.authors.join(" and ")}},
   year         = {${problem.source.year}},
   howpublished = {${site.name} Open Biomedical Research Workbench (${site.url}/p/${problem.id})},
-  note         = {Primary reference: ${problem.source.citation}. Status: ${problem.status} (${problem.verification_tier}).},
+  note         = {Primary reference: ${citationLine}. Status: ${problem.status} (${problem.verification_tier}).},
   url          = {${problem.source.url}}
 }`;
 
@@ -59,7 +62,7 @@ export function CitationModal({ problem, site, lang, onClose }: CitationModalPro
           <div>
             <h3 className="text-[15px] font-semibold text-foreground">{t.citeBtn}</h3>
             <p className="mt-0.5 text-[12px] text-muted-foreground">
-              {lang === "ko" ? problem.title_ko : problem.title}
+              {lang === "ko" ? problem.title_ko || problem.title : problem.title}
             </p>
           </div>
           <Button variant="ghost" size="icon-xs" onClick={onClose} aria-label={t.closeBtn}>

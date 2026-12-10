@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Columns2,
   ExternalLink,
   Filter,
@@ -16,12 +18,21 @@ import {
 import type {
   CatalogPayload,
   Lang,
+  ProblemDetailRecord,
+  ProblemIndexRecord,
   ProblemRecord,
   ProblemStatus,
   ProvenanceKind,
   VerificationTier,
 } from "@/types";
 import { provenanceLabel, statusLabel, tierLabel, UI_TEXT } from "@/i18n";
+import {
+  displayBio,
+  displayOpenQuestion,
+  displayTitle,
+  fetchProblemDetail,
+  getCachedProblemDetail,
+} from "@/lib/problemLoader";
 import { cn } from "@/lib/utils";
 import { Panel, PanelRow } from "./ui/panel";
 import { Tag } from "./ui/tag";
@@ -53,6 +64,8 @@ const STATUS_RANK: Record<ProblemStatus, number> = {
   open: 3,
 };
 
+const PAGE_SIZE = 30;
+
 interface HomeViewProps {
   catalog: CatalogPayload;
   lang: Lang;
@@ -78,11 +91,18 @@ export function HomeView({
   const [layoutMode, setLayoutMode] = useState<LayoutMode>("split");
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
-  const [citeProblem, setCiteProblem] = useState<ProblemRecord | null>(null);
+  const [previewDetail, setPreviewDetail] = useState<ProblemDetailRecord | null>(null);
+  const [citeProblem, setCiteProblem] = useState<ProblemRecord | ProblemIndexRecord | null>(null);
+  const [page, setPage] = useState(1);
+  const streamRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setSelectedDisc(initialDiscipline);
   }, [initialDiscipline]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [selectedDisc, selectedStatus, selectedTier, selectedProv, query, sortBy]);
 
   const discMap = useMemo(
     () => new Map(catalog.disciplines.map((d) => [d.id, d])),
@@ -99,6 +119,33 @@ export function HomeView({
     return counts;
   }, [catalog.problems]);
 
+  const searchHaystacks = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const p of catalog.problems) {
+      map.set(
+        p.id,
+        [
+          p.id,
+          p.title,
+          p.title_ko,
+          p.biological_context,
+          p.biological_context_ko,
+          p.open_question,
+          p.open_question_ko,
+          p.source.citation,
+          p.source.target_ref,
+          p.source.authors.join(" "),
+          p.source.arxiv || "",
+          p.source.doi || "",
+          p.discipline,
+        ]
+          .join(" ")
+          .toLowerCase()
+      );
+    }
+    return map;
+  }, [catalog.problems]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = catalog.problems.filter((p) => {
@@ -112,23 +159,7 @@ export function HomeView({
       if (selectedProv !== "all" && (p.provenance?.kind || "original") !== selectedProv)
         return false;
       if (q) {
-        const hay = [
-          p.id,
-          p.title,
-          p.title_ko,
-          p.biological_context,
-          p.biological_context_ko,
-          p.mathematical_statement,
-          p.open_question,
-          p.open_question_ko,
-          p.source.citation,
-          p.source.authors.join(" "),
-          p.source.arxiv || "",
-          p.source.doi || "",
-          p.discipline,
-        ]
-          .join(" ")
-          .toLowerCase();
+        const hay = searchHaystacks.get(p.id) || "";
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -144,12 +175,11 @@ export function HomeView({
       }
       if (sortBy === "difficulty") return b.difficulty - a.difficulty;
       if (sortBy === "year") return b.source.year - a.source.year;
-      return (lang === "ko" ? a.title_ko : a.title).localeCompare(
-        lang === "ko" ? b.title_ko : b.title
-      );
+      return displayTitle(a, lang).localeCompare(displayTitle(b, lang));
     });
   }, [
     catalog.problems,
+    searchHaystacks,
     selectedDisc,
     selectedStatus,
     selectedTier,
@@ -159,10 +189,53 @@ export function HomeView({
     lang,
   ]);
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageStart = (safePage - 1) * PAGE_SIZE;
+  const pageItems = useMemo(
+    () => filtered.slice(pageStart, pageStart + PAGE_SIZE),
+    [filtered, pageStart]
+  );
+
+  const goToPage = (next: number) => {
+    const clamped = Math.max(1, Math.min(totalPages, next));
+    setPage(clamped);
+    streamRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const activePreview = useMemo(() => {
     if (filtered.length === 0) return null;
-    return filtered.find((p) => p.id === previewId) || filtered[0];
-  }, [filtered, previewId]);
+    return filtered.find((p) => p.id === previewId) || pageItems[0] || filtered[0];
+  }, [filtered, pageItems, previewId]);
+
+  useEffect(() => {
+    if (!activePreview) {
+      setPreviewDetail(null);
+      return;
+    }
+    const cached = getCachedProblemDetail(activePreview.id);
+    if (cached) {
+      setPreviewDetail(cached);
+      return;
+    }
+    let cancelled = false;
+    setPreviewDetail(null);
+    fetchProblemDetail(activePreview.id)
+      .then((rec) => {
+        if (!cancelled) setPreviewDetail(rec);
+      })
+      .catch(() => {
+        // fallback cleanly to index summary
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activePreview]);
+
+  const hydratedPreview =
+    previewDetail && activePreview && previewDetail.id === activePreview.id
+      ? previewDetail
+      : null;
 
   const activeDiscObj = selectedDisc !== "all" ? discMap.get(selectedDisc) : null;
   const hasFilters =
@@ -180,7 +253,7 @@ export function HomeView({
     setQuery("");
   };
 
-  const handleCardSelect = (p: ProblemRecord) => {
+  const handleCardSelect = (p: ProblemIndexRecord) => {
     if (layoutMode === "split" && window.innerWidth >= 1280) {
       setPreviewId(p.id);
     } else {
@@ -214,7 +287,7 @@ export function HomeView({
             <LayoutGrid className="size-3.5" />
             <span className="mr-auto truncate">{t.allDisciplines}</span>
             <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-              {catalog.stats.total}
+              {catalog.stats.total.toLocaleString()}
             </span>
           </PanelRow>
 
@@ -502,7 +575,7 @@ export function HomeView({
                 </select>
               </div>
               <span className="hidden shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums sm:inline">
-                {filtered.length}/{catalog.stats.total}
+                {filtered.length.toLocaleString()}/{catalog.stats.total.toLocaleString()}
               </span>
             </div>
           }
@@ -565,7 +638,7 @@ export function HomeView({
           )}
 
           {/* Problems stream */}
-          <div className="scrollbar-thin flex-1 overflow-y-auto p-2.5">
+          <div ref={streamRef} className="scrollbar-thin flex-1 overflow-y-auto p-2.5">
             {filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-14 text-center">
                 <p className="text-[13.5px] text-muted-foreground">{t.noMatches}</p>
@@ -583,7 +656,7 @@ export function HomeView({
                     : "grid-cols-1"
                 )}
               >
-                {filtered.map((p) => {
+                {pageItems.map((p) => {
                   const disc = discMap.get(p.discipline);
                   const isSelected =
                     layoutMode === "split" && activePreview?.id === p.id;
@@ -622,11 +695,11 @@ export function HomeView({
                       </div>
 
                       <h3 className="mt-2 text-[14.5px] font-semibold leading-snug tracking-tight text-foreground">
-                        {lang === "ko" ? p.title_ko : p.title}
+                        {displayTitle(p, lang, disc?.ko)}
                       </h3>
 
                       <p className="mt-1 line-clamp-2 text-[12.5px] leading-relaxed text-muted-foreground">
-                        {lang === "ko" ? p.biological_context_ko : p.biological_context}
+                        {displayBio(p, lang)}
                       </p>
 
                       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-2 font-mono text-[11px] text-muted-foreground">
@@ -656,19 +729,19 @@ export function HomeView({
                           {/* Mini reduction pipeline status dots */}
                           <span
                             className="inline-flex items-center gap-0.5"
-                            title={`${p.reduction_tree.length} reduction nodes`}
+                            title={`${p.reduction_count} reduction nodes`}
                           >
-                            {p.reduction_tree.slice(0, 5).map((n) => (
+                            {p.reduction_statuses.map((st, idx) => (
                               <span
-                                key={n.id}
+                                key={idx}
                                 className="size-1.5 rounded-full"
                                 style={{
                                   backgroundColor:
-                                    n.status === "verified"
+                                    st === "verified"
                                       ? "var(--tier-l1)"
-                                      : n.status === "partial"
+                                      : st === "partial"
                                         ? "var(--tier-l3)"
-                                        : n.status === "disproved"
+                                        : st === "disproved"
                                           ? "var(--destructive)"
                                           : "var(--border)",
                                 }}
@@ -684,6 +757,38 @@ export function HomeView({
               </div>
             )}
           </div>
+
+          {filtered.length > PAGE_SIZE && (
+            <div className="flex items-center justify-between gap-2 border-t border-border/60 px-3 py-2 text-[11.5px]">
+              <span className="font-mono text-muted-foreground tabular-nums">
+                {pageStart + 1}–{Math.min(pageStart + PAGE_SIZE, filtered.length)} /{" "}
+                {filtered.length.toLocaleString()}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  variant="outline"
+                  size="xs"
+                  disabled={safePage <= 1}
+                  onClick={() => goToPage(safePage - 1)}
+                >
+                  <ChevronLeft className="size-3" />
+                  <span>{lang === "ko" ? "이전" : "Prev"}</span>
+                </Button>
+                <span className="min-w-14 text-center font-mono text-foreground/90 tabular-nums">
+                  {safePage} / {totalPages}
+                </span>
+                <Button
+                  variant="outline"
+                  size="xs"
+                  disabled={safePage >= totalPages}
+                  onClick={() => goToPage(safePage + 1)}
+                >
+                  <span>{lang === "ko" ? "다음" : "Next"}</span>
+                  <ChevronRight className="size-3" />
+                </Button>
+              </div>
+            </div>
+          )}
         </Panel>
 
         {/* Right Live Bio-Dossier Preview Pane (Split Bench on xl+) */}
@@ -725,10 +830,16 @@ export function HomeView({
                       </span>
                     </div>
                     <h2 className="text-[18px] font-semibold leading-snug tracking-tight text-foreground">
-                      {lang === "ko" ? activePreview.title_ko : activePreview.title}
+                      {displayTitle(
+                        hydratedPreview || activePreview,
+                        lang,
+                        discMap.get(activePreview.discipline)?.ko
+                      )}
                     </h2>
                     <p className="mt-1 text-[12px] text-muted-foreground">
-                      {activePreview.source.citation} ·{" "}
+                      {(hydratedPreview?.source.citation || activePreview.source.citation)
+                        ? `${hydratedPreview?.source.citation || activePreview.source.citation} · `
+                        : `${activePreview.source.authors.join(", ")} (${activePreview.source.year}) · `}
                       <span className="font-mono">{activePreview.source.target_ref}</span>
                     </p>
                   </div>
@@ -739,9 +850,7 @@ export function HomeView({
                       {t.bioContextTitle}
                     </div>
                     <p className="text-[13px] leading-relaxed text-foreground/90">
-                      {lang === "ko"
-                        ? activePreview.biological_context_ko
-                        : activePreview.biological_context}
+                      {displayBio(hydratedPreview || activePreview, lang)}
                     </p>
                   </section>
 
@@ -751,12 +860,14 @@ export function HomeView({
                       {t.mathTitle}
                     </div>
                     <p className="text-[12.5px] leading-relaxed text-foreground/85">
-                      {activePreview.mathematical_statement}
+                      {hydratedPreview
+                        ? hydratedPreview.mathematical_statement
+                        : displayOpenQuestion(activePreview, lang)}
                     </p>
 
-                    {activePreview.equations && activePreview.equations.length > 0 && (
+                    {hydratedPreview?.equations && hydratedPreview.equations.length > 0 && (
                       <div className="bio-equation-well mt-2.5 space-y-1 overflow-x-auto rounded-md px-3 py-2.5 font-mono text-[12px] text-foreground/95">
-                        {activePreview.equations.map((eq, i) => (
+                        {hydratedPreview.equations.map((eq, i) => (
                           <div key={i} className="whitespace-pre-wrap">
                             {eq}
                           </div>
@@ -767,7 +878,7 @@ export function HomeView({
                     <div className="mt-3 rounded-md border border-border/70 bg-muted/60 px-3 py-2 text-[12.5px]">
                       <span className="font-medium text-foreground">{t.openTargetLabel}: </span>
                       <span className="text-foreground/85">
-                        {lang === "ko" ? activePreview.open_question_ko : activePreview.open_question}
+                        {displayOpenQuestion(hydratedPreview || activePreview, lang)}
                       </span>
                     </div>
                   </section>
@@ -784,7 +895,14 @@ export function HomeView({
                         {activePreview.non_vacuity.checked ? t.nonVacuityPass : "Pending"}
                       </div>
                       <p className="mt-0.5 text-muted-foreground">
-                        {activePreview.non_vacuity.witness_summary}
+                        {hydratedPreview?.non_vacuity.witness_summary ||
+                          (activePreview.non_vacuity.checked
+                            ? lang === "ko"
+                              ? "비공허 생물학 파라미터 증인 검증 완료."
+                              : "Explicit positive biological parameter witness verified."
+                            : lang === "ko"
+                              ? "원논문 기반 미해결 난제 (L1/L2 형식화 시 양수 생물학 파라미터 증인 검증 예정)."
+                              : "Primary literature open problem; positive parameter witness pending L1/L2 formalization.")}
                       </p>
                     </div>
                   </div>
@@ -792,13 +910,23 @@ export function HomeView({
                   {/* Mini reduction tree */}
                   <div>
                     <div className="mb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
-                      {t.reductionTreeTitle} ({activePreview.reduction_tree.length})
+                      {t.reductionTreeTitle} (
+                      {hydratedPreview
+                        ? hydratedPreview.reduction_tree.length
+                        : activePreview.reduction_count}
+                      )
                     </div>
-                    <ReductionTree
-                      nodes={activePreview.reduction_tree}
-                      lang={lang}
-                      compact
-                    />
+                    {hydratedPreview ? (
+                      <ReductionTree
+                        nodes={hydratedPreview.reduction_tree}
+                        lang={lang}
+                        compact
+                      />
+                    ) : (
+                      <div className="rounded-lg border border-border/60 bg-panel/60 px-3 py-2.5 text-[12px] text-muted-foreground">
+                        {lang === "ko" ? "세부 환원 트리 로딩 중…" : "Loading full reduction tree…"}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -808,7 +936,7 @@ export function HomeView({
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setCiteProblem(activePreview)}
+                      onClick={() => setCiteProblem(hydratedPreview || activePreview)}
                     >
                       <Quote className="size-3.5" />
                       <span>{t.citeBtn}</span>
@@ -830,7 +958,7 @@ export function HomeView({
                     onClick={() => onSelectProblem(activePreview.id)}
                   >
                     <span>
-                      {activePreview.artifacts.lean_proofs.length > 0
+                      {activePreview.has_lean_proof
                         ? lang === "ko"
                           ? "Lean 4 증명 보기"
                           : "Inspect Lean 4"

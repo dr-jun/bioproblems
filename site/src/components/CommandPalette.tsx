@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import type { CatalogPayload, Lang } from "@/types";
+import { displayTitle } from "@/lib/problemLoader";
 import { DisciplineIcon, TierPill } from "./ui/tier-pill";
 import { cn } from "@/lib/utils";
 
@@ -36,28 +37,38 @@ export function CommandPalette({
     }
   }, [open]);
 
-  const results = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    const matchedProblems = catalog.problems
-      .filter((p) => {
-        if (!term) return true;
-        const hay = [
+  const searchIndex = useMemo(
+    () =>
+      catalog.problems.map((p) => ({
+        p,
+        hay: [
           p.id,
           p.title,
           p.title_ko,
           p.biological_context,
           p.biological_context_ko,
-          p.mathematical_statement,
+          p.open_question,
           p.source.citation,
+          p.source.target_ref,
           p.source.arxiv || "",
           p.source.doi || "",
           p.discipline,
         ]
           .join(" ")
-          .toLowerCase();
-        return hay.includes(term);
-      })
-      .slice(0, 12);
+          .toLowerCase(),
+      })),
+    [catalog.problems]
+  );
+
+  const results = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    const matchedProblems = [];
+    for (let i = 0; i < searchIndex.length; i++) {
+      if (!term || searchIndex[i].hay.includes(term)) {
+        matchedProblems.push(searchIndex[i].p);
+        if (matchedProblems.length >= 12) break;
+      }
+    }
 
     const matchedDiscs = term
       ? catalog.disciplines.filter((d) =>
@@ -68,7 +79,7 @@ export function CommandPalette({
       : [];
 
     return { matchedProblems, matchedDiscs };
-  }, [catalog, q]);
+  }, [catalog.disciplines, searchIndex, q]);
 
   const flatCount = results.matchedDiscs.length + results.matchedProblems.length;
 
@@ -205,11 +216,15 @@ export function CommandPalette({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[13px] font-medium">
-                        {lang === "ko" ? p.title_ko : p.title}
+                        {displayTitle(p, lang, d?.ko)}
                       </div>
                       <div className="truncate text-[11.5px] text-muted-foreground">
                         {d ? (lang === "ko" ? d.ko : d.en) : p.discipline} ·{" "}
-                        {p.source.arxiv ? `arXiv:${p.source.arxiv}` : p.source.citation}
+                        {p.source.arxiv
+                          ? `arXiv:${p.source.arxiv}`
+                          : p.source.doi
+                            ? `DOI:${p.source.doi}`
+                            : p.source.citation || p.source.target_ref}
                       </div>
                     </div>
                     <TierPill tier={p.verification_tier} lang={lang} />

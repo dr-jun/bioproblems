@@ -116,6 +116,31 @@ export interface ProblemDetailRecord extends ProblemRecord {
   embedded_artifacts: EmbeddedArtifacts;
 }
 
+export interface ProblemIndexRecord {
+  id: string;
+  title: string;
+  title_ko: string;
+  discipline: string;
+  cross_disciplines?: string[];
+  status: ProblemStatus;
+  verification_tier: VerificationTier;
+  difficulty: number;
+  source: ProblemSource;
+  biological_context: string;
+  biological_context_ko: string;
+  open_question: string;
+  open_question_ko: string;
+  non_vacuity: {
+    checked: boolean;
+  };
+  provenance?: {
+    kind: ProvenanceKind;
+  };
+  reduction_statuses: ProblemStatus[];
+  reduction_count: number;
+  has_lean_proof: boolean;
+}
+
 export interface CatalogPayload {
   site: SiteConfig;
   built_at: string;
@@ -126,5 +151,5 @@ export interface CatalogPayload {
     by_status: Record<ProblemStatus, number>;
     by_tier: Record<VerificationTier, number>;
   };
-  problems: ProblemRecord[];
+  problems: ProblemIndexRecord[];
 }

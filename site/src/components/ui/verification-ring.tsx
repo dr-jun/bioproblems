@@ -103,7 +103,7 @@ export function VerificationRing({
           />
         </svg>
         <span className="font-mono text-[11.5px] tabular-nums">
-          {l1}/{stats.total}
+          {l1.toLocaleString()}/{stats.total.toLocaleString()}
         </span>
         <span className="hidden text-[11px] text-muted-foreground sm:inline">L1</span>
       </button>
@@ -119,7 +119,7 @@ export function VerificationRing({
               {lang === "ko" ? "기계 검증 현황" : "Verification Coverage"}
             </span>
             <span className="font-mono text-[12px] text-muted-foreground tabular-nums">
-              {l1} / {stats.total} ({pct}%)
+              {l1.toLocaleString()} / {stats.total.toLocaleString()} ({pct}%)
             </span>
           </div>
 
@@ -145,7 +145,9 @@ export function VerificationRing({
                   style={{ backgroundColor: p.color }}
                 />
                 <span className="mr-auto text-foreground/85">{p.label}</span>
-                <span className="font-mono text-muted-foreground tabular-nums">{p.count}</span>
+                <span className="font-mono text-muted-foreground tabular-nums">
+                  {p.count.toLocaleString()}
+                </span>
                 <span className="w-10 text-right font-mono text-[11px] text-muted-foreground tabular-nums">
                   {Math.round((p.count / total) * 100)}%
                 </span>
