@@ -98,6 +98,7 @@ def main() -> None:
                         "discipline": p["discipline"],
                         "status": p["status"],
                         "verification_tier": p["verification_tier"],
+                        "provenance_kind": p.get("provenance", {}).get("kind", "original"),
                         "difficulty": p["difficulty"],
                         "source_url": p["source"]["url"],
                         "detail_json": f"/data/problems/{p['id']}.json",

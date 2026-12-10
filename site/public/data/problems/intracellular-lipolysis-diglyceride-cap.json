@@ -1,0 +1,92 @@
+{
+  "id": "intracellular-lipolysis-diglyceride-cap",
+  "title": "Quasi-Steady-State Diglyceride Half-Cap in Intracellular Lipolysis",
+  "title_ko": "세포 내 지질분해(Lipolysis) 준정상상태 다이글리세라이드 농도 1/2 상한 정리",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "J. Eliaš, K. Fellner, P. Hofer, M. Oberer, R. Schreiber & R. Zechner (2022), The potential roles of transacylation in intracellular lipolysis and related QSSA approximations, arXiv:2209.06667",
+    "authors": [
+      "J. Eliaš",
+      "K. Fellner",
+      "P. Hofer",
+      "M. Oberer",
+      "R. Schreiber",
+      "R. Zechner"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2209.06667",
+    "url": "https://arxiv.org/abs/2209.06667",
+    "target_ref": "Lemma 4.1 (diglyceride upper bound q̃ ≤ 1/2)"
+  },
+  "biological_context": "Adipose triglyceride breakdown by ATGL and HSL regulates systemic lipid homeostasis and metabolic disease. Transacylation alters intermediate diglyceride accumulation; Lemma 4.1 provides an exact parameter threshold guaranteeing diglyceride stays below half-saturation.",
+  "biological_context_ko": "지방세포의 ATGL·HSL 효소에 의한 중성지방 분해는 대사질환과 에너지 항상성의 핵심입니다. 트랜스아실화 반응이 포함된 준정상상태 모형에서 중간 대사물인 다이글리세라이드 농도가 1/2 이하로 유지되는 정확한 효소 속도 조건을 증명합니다.",
+  "mathematical_statement": "For K, V > 0, κ, s, q ≥ 0 satisfying V ≥ 4/(1 + 2κ) and the QSSA algebraic balance 2κ q² + q/(1+q) = (s/(K+s))/V, the diglyceride steady state necessarily satisfies q ≤ 1/2.",
+  "equations": [
+    "2 κ q² + q/(1 + q) = (s / (K + s)) / V",
+    "V ≥ 4 / (1 + 2 κ)  ⇒  q ≤ 1/2"
+  ],
+  "open_question": "Verify the exact QSSA diglyceride cap q ≤ 1/2 across all non-negative substrate concentrations.",
+  "open_question_ko": "임의의 기질 농도에서 매개변수 조건 V ≥ 4/(1+2κ)가 q ≤ 1/2을 강제함을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: V = 4, κ = 0, K = 1, s = 0, q = 0 satisfies all hypotheses."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IntracellularLipolysisCap.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IntracellularLipolysisCap.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Quasi-Steady-State Diglyceride Half-Cap in Intracellular Lipolysis",
+      "label_ko": "세포 내 지질분해(Lipolysis) 준정상상태 다이글리세라이드 농도 1/2 상한 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/IntracellularLipolysisCap.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194699, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "arxiv-2209.06667",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2209.06667",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194699, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-!\n# A parameter condition forcing the quasi-steady-state diglyceride level to be at most 1/2\n\nSource: https://arxiv.org/abs/2209.06667, Lemma 4.1, first assertion (Ján Eliaš, Klemens Fellner,\nPeter Hofer, Monika Oberer, Renate Schreiber and Rudolf Zechner, \"The potential roles of\ntransacylation in intracellular lipolysis and related QSSA approximations\")\n\nThe rescaled lipolysis model of the paper has positive parameters K, V and a non-negative\nparameter κ, with rates m₁(s) = s / (K + s) and m₂(q) = q / (1 + q). Its quasi-steady-state\napproximation replaces the equation for q by the algebraic equation (4.3),\n\n  m₁(s) / V = d(q̃) = 2 κ q̃² + q̃ / (1 + q̃),\n\nof which q̃ = q̃(s) is the non-negative solution. Lemma 4.1 says that under the parameter\ncondition (4.4), V ≥ 4 / (1 + 2 κ), one has q̃ ≤ 1/2 for every K > 0 and every substrate level s.\n\nModelling notes. Everything is stated over the reals. The paper states the bound for s ≤ 1 (the\nsubstrate is scaled to start at 1) and its proof argues for all s ≥ 0; the statement here covers\nevery s ≥ 0. The solution q̃ is taken non-negative, which includes the value q̃ = 0 at s = 0. The\nsecond assertion of Lemma 4.1, an explicit approximation formula for q̃ said to hold within ten\npercent, is not a precise statement and is not formalized.\n-/\n\nnamespace BioProblems.Statements.IntracellularLipolysisCap\n\ndef Target : Prop := ∀ V κ K s q : ℝ, 0 < V → 0 ≤ κ → 0 < K → 0 ≤ s → 0 ≤ q →\n    4 / (1 + 2 * κ) ≤ V →\n    2 * κ * q ^ 2 + q / (1 + q) = (s / (K + s)) / V →\n    q ≤ 1 / 2 \n\ntheorem nonvacuous : ∃ V κ K s q : ℝ, 0 < V ∧ 0 ≤ κ ∧ 0 < K ∧ 0 ≤ s ∧ 0 ≤ q ∧\n    4 / (1 + 2 * κ) ≤ V ∧ 2 * κ * q ^ 2 + q / (1 + q) = (s / (K + s)) / V :=\n  ⟨4, 0, 1, 0, 0, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩\n\nend BioProblems.Statements.IntracellularLipolysisCap\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/IntracellularLipolysisCap.lean",
+        "code": "import BioProblems.Statements.IntracellularLipolysisCap\n\nnamespace BioProblems.Proofs.IntracellularLipolysisCap\n\ntheorem solution_main : BioProblems.Statements.IntracellularLipolysisCap.Target := by\n  intro V κ K s q hV hκ hK _ _ hVk h\n  by_contra hc\n  have := (div_lt_one (by linarith)).2 (by linarith : s < K + s)\n  have := (div_le_iff₀ (by linarith)).1 hVk\n  have := (lt_div_iff₀ (by linarith)).2 (by linarith : 1 / 3 * (1 + q) < q)\n  rw [eq_div_iff hV.ne'] at h\n  nlinarith [mul_nonneg hκ (by nlinarith : 0 ≤ q ^ 2 - 1 / 4)]\n\nend BioProblems.Proofs.IntracellularLipolysisCap\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

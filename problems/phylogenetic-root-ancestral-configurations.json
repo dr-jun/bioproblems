@@ -1,0 +1,77 @@
+{
+  "id": "phylogenetic-root-ancestral-configurations",
+  "title": "Exact Maximum & Asymptotics of Phylogenetic Root Ancestral Configurations (OEIS A355118)",
+  "title_ko": "계통수 뿌리 조상 배열(Root Ancestral Configurations) 최댓값 및 점근 공식 (OEIS A355118)",
+  "discipline": "evolution",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 78,
+  "source": {
+    "citation": "F. Disanto & N. A. Rosenberg (2022), OEIS A355118: Maximum number of nonequivalent root ancestral configurations",
+    "authors": [
+      "F. Disanto",
+      "N. A. Rosenberg"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://oeis.org/A355118",
+    "target_ref": "Exact closed form (2(n%3)² + 8(n%3) + 23)·3^(n/3)/27 and 3^(n/3) cube bounds"
+  },
+  "biological_context": "Ancestral configurations track distinct sets of gene lineages entering the root of a species tree under incomplete lineage sorting (multispecies coalescent). Bounding their maximum size controls the worst-case complexity of exact gene-tree likelihood algorithms.",
+  "biological_context_ko": "다종 합체 모형(불완전 계통 분류)에서 종 계통수의 뿌리로 들어가는 유전자 계통 조합의 수(조상 배열)는 계통유전체 우도 계산의 복잡도를 결정합니다. 최대 조상 배열 수의 정확한 닫힌 공식과 3^(n/3) 점근 경계를 증명합니다.",
+  "mathematical_statement": "For all n ≥ 1, the maximum number of nonequivalent root ancestral configurations satisfies maxSeq(n) = (2(n%3)² + 8(n%3) + 23)·3^(n/3)/27 (for n ≥ 6) and the tight cubic sandwich bounds 3^n ≤ 2·maxSeq(n)³ and maxSeq(n)³ ≤ 3^n (for n ≥ 9).",
+  "equations": [
+    "maxSeq(n) = (2(n mod 3)² + 8(n mod 3) + 23) · 3^{⌊n/3⌋} / 27  (n ≥ 6)",
+    "3^n ≤ 2 · maxSeq(n)³  ∧  maxSeq(n)³ ≤ 3^n  (n ≥ 9)"
+  ],
+  "open_question": "Verify the exact modular closed form and sharp exponential bounds for OEIS A355118 in Lean 4.",
+  "open_question_ko": "뿌리 조상 배열 최댓값의 모듈러 닫힌 공식과 정밀 지수 경계를 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: n = 9 satisfies both n ≥ 9 and n ≥ 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhylogeneticAncestralConfigs.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhylogeneticAncestralConfigs.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Exact Maximum & Asymptotics of Phylogenetic Root Ancestral Configurations (OEIS A355118)",
+      "label_ko": "계통수 뿌리 조상 배열(Root Ancestral Configurations) 최댓값 및 점근 공식 (OEIS A355118)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhylogeneticAncestralConfigs.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194387, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "oeis-a355118",
+    "upstream_url": "https://lefttosolve.com/problems/oeis-a355118",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194387, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

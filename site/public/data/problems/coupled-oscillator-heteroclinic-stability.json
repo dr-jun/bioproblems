@@ -1,0 +1,88 @@
+{
+  "id": "coupled-oscillator-heteroclinic-stability",
+  "title": "Dominant Negative Real Root for Heteroclinic Cycle Stability in Coupled Biological Oscillator Rings",
+  "title_ko": "결합 생물·신경 진동자 링의 이종클리닉 순환 안정성 특성다항식 지배 음근 정리",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "evolution"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "C. M. Postlethwaite & R. Sturman (2022), Stability of heteroclinic cycles in rings of coupled oscillators, arXiv:2202.10607",
+    "authors": [
+      "C. M. Postlethwaite",
+      "R. Sturman"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2202.10607",
+    "url": "https://arxiv.org/abs/2202.10607",
+    "target_ref": "Proposition 1, Case 2(a): largest-modulus negative real root"
+  },
+  "biological_context": "Rings of inhibitory coupled neural oscillators and rock-paper-scissors ecological cycles exhibit sequential switching along heteroclinic networks. Stability depends on the leading eigenvalue of a cyclic transition matrix polynomial P(z).",
+  "biological_context_ko": "억제성 결합 신경 진동자 링과 생태계 순환 경쟁 네트워크에서는 이종클리닉 궤도를 따라 순차적 발화가 전환됩니다. 전이행렬 특성다항식의 최대 절댓값 근이 음의 실근임을 증명해 신경 리듬 순환의 안정성을 판별합니다.",
+  "mathematical_statement": "For integers 1 ≤ J < q with J odd, q even, and δ > 0, the transition polynomial P(z) = ∑_{k=J}^q z^k - δ ∑_{k=0}^{J-1} z^k has a negative real root r < 0 of maximal modulus |z| ≤ -r over all complex roots and strictly dominating all positive real roots.",
+  "equations": [
+    "P(z) = ∑_{k=J}^q z^k - δ ∑_{k=0}^{J-1} z^k",
+    "∃ r < 0, P(r) = 0 ∧ (∀ z, P(z) = 0 → |z| ≤ -r)"
+  ],
+  "open_question": "Verify existence and strict modulus dominance of the negative real root of P(z) in Lean 4.",
+  "open_question_ko": "특성다항식 P(z)의 최대 절댓값 음의 실근 존재성과 엄격 지배성을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: J = 1 (odd), q = 2 (even), δ = 1 > 0."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CoupledOscillatorHeteroclinic.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CoupledOscillatorHeteroclinic.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dominant Negative Real Root for Heteroclinic Cycle Stability in Coupled Biological Oscillator Rings",
+      "label_ko": "결합 생물·신경 진동자 링의 이종클리닉 순환 안정성 특성다항식 지배 음근 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CoupledOscillatorHeteroclinic.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195515)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "arxiv-2202.10607",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2202.10607",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195515)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-!\n# A negative real root of largest modulus for a characteristic polynomial\n\nSource: https://arxiv.org/abs/2202.10607, Proposition 1, case 2(a) (Claire M. Postlethwaite and\nRob Sturman, \"Stability of heteroclinic cycles in rings of coupled oscillators\")\n\nThe paper studies the characteristic polynomial\nP(z) = z^q + z^(q-1) + ... + z^J - δ (z^(J-1) + ... + z + 1) of a transition matrix, where\n1 ≤ J ≤ q are integers and δ > 0 is real. Case 2(a) of Proposition 1 says that when q > J, J is odd\nand q is even, the root of P of largest modulus is a negative real root r₋; in particular it lies\nbeyond the positive real root r₊ in modulus.\n\nModelling notes. Only case 2(a) of Proposition 1 is formalized, and of that case only the\nlargest-modulus assertion: there is a real root r < 0 of P such that every complex root of P has\nmodulus at most |r| = -r, and every positive real root ρ of P satisfies ρ < -r. The further count in\ncase 2(a) of the roots inside the circle of radius |r₋| (and how many are complex), and cases 1 and\n2(b) of the proposition, are not stated here. The modulus bound is stated with ≤, which is what\nholds for all odd J < q with q even (for instance other roots of the same modulus can occur when\nJ and q + 1 have a common factor).\n-/\n\nnamespace BioProblems.Statements.CoupledOscillatorHeteroclinic\n\n/-- The characteristic polynomial of the paper,\n`P(z) = z^q + ... + z^J - δ (z^(J-1) + ... + z + 1)`, as a function on `ℂ`. -/\nnoncomputable def P (J q : ℕ) (δ : ℝ) (z : ℂ) : ℂ :=\n  ∑ k ∈ Finset.Icc J q, z ^ k - (δ : ℂ) * ∑ k ∈ Finset.range J, z ^ k\n\ndef Target : Prop := ∀ (J q : ℕ) (δ : ℝ), J < q → Odd J → Even q → 0 < δ →\n    ∃ r : ℝ, r < 0 ∧ P J q δ (r : ℂ) = 0 ∧\n      (∀ z : ℂ, P J q δ z = 0 → ‖z‖ ≤ -r) ∧\n      (∀ ρ : ℝ, 0 < ρ → P J q δ (ρ : ℂ) = 0 → ρ < -r) \n\ntheorem nonvacuous : ∃ (J q : ℕ) (δ : ℝ), J < q ∧ Odd J ∧ Even q ∧ 0 < δ :=\n  ⟨1, 2, 1, by omega, ⟨0, by omega⟩, ⟨1, by omega⟩, by norm_num⟩\n\nend BioProblems.Statements.CoupledOscillatorHeteroclinic\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/CoupledOscillatorHeteroclinic.lean",
+        "code": "import BioProblems.Statements.CoupledOscillatorHeteroclinic\n\nnamespace BioProblems.Proofs.CoupledOscillatorHeteroclinic\n\nopen BioProblems.Statements.CoupledOscillatorHeteroclinic\n\ntheorem solution_main : BioProblems.Statements.CoupledOscillatorHeteroclinic.Target := by\n  intro J q δ hJq hJ hq hδ\n  have key (z : ℂ) : (z - 1) * P J q δ z = z ^ (q + 1) - (1 + (δ : ℂ)) * z ^ J + δ := by\n    rw [P, show Finset.Icc J q = Finset.Ico J (q + 1) from by ext; simp,\n      Finset.sum_Ico_eq_sub _ (by omega : J ≤ q + 1)]\n    linear_combination mul_geom_sum z (q + 1) - (1 + (δ : ℂ)) * mul_geom_sum z J\n  set g : ℝ → ℝ := fun x => x ^ (q + 1) - (1 + δ) * x ^ J - δ\n  have h1 : (1 : ℝ) ≤ 2 + δ := by linarith\n  have hM : 0 < g (2 + δ) := by\n    have := le_self_pow₀ h1 hJ.pos.ne'\n    have h2 : (2 + δ) ^ J * (2 + δ) ≤ (2 + δ) ^ (q + 1) := by\n      rw [← pow_succ]; exact pow_le_pow_right₀ h1 (by omega)\n    dsimp [g]; nlinarith\n  have h0 : g 0 = -δ := by simp [g, hJ.pos.ne']\n  obtain ⟨R, hRmem, hR0⟩ := intermediate_value_Icc (by linarith : (0 : ℝ) ≤ 2 + δ)\n    (by fun_prop : Continuous g).continuousOn ⟨by linarith, hM.le⟩\n  have hRpos : 0 < R := lt_of_le_of_ne hRmem.1 fun h => by rw [← h, h0] at hR0; linarith\n  have hReq : R ^ (q + 1) = (1 + δ) * R ^ J + δ := by dsimp [g] at hR0; linarith\n  have hbd (z : ℂ) (hz : P J q δ z = 0) : ‖z‖ ≤ R := by\n    have hk := key z; rw [hz, mul_zero] at hk\n    have hn : ‖z‖ ^ (q + 1) ≤ (1 + δ) * ‖z‖ ^ J + δ := by\n      rw [← norm_pow, show z ^ (q + 1) = ((1 + δ : ℝ) : ℂ) * z ^ J - (δ : ℂ) by\n        push_cast; linear_combination -hk]\n      refine (norm_sub_le _ _).trans ?_\n      rw [norm_mul, norm_pow, Complex.norm_real, Complex.norm_real,\n        Real.norm_of_nonneg (by linarith), Real.norm_of_nonneg hδ.le]\n    by_contra! hlt\n    have hqJ : q + 1 = (q + 1 - J) + J := by omega\n    rw [hqJ, pow_add] at hn hReq\n    have := pow_le_pow_left₀ hRpos.le hlt.le J\n    have := pow_lt_pow_left₀ hlt hRpos.le (by omega : q + 1 - J ≠ 0)\n    have := pow_pos hRpos J\n    have : 1 + δ < R ^ (q + 1 - J) := by nlinarith\n    nlinarith\n  refine ⟨-R, by linarith, ?_, by simpa using hbd, fun ρ hρ hP => ?_⟩\n  · have hk := key ((-R : ℝ) : ℂ)\n    have hr : ((-R : ℝ) : ℂ) ^ (q + 1) - (1 + (δ : ℂ)) * ((-R : ℝ) : ℂ) ^ J + δ = 0 := by\n      rw [← Complex.ofReal_pow, ← Complex.ofReal_pow, hq.add_one.neg_pow, hJ.neg_pow]\n      exact_mod_cast (by linarith : -(R ^ (q + 1)) - (1 + δ) * -(R ^ J) + δ = 0)\n    rw [hr] at hk\n    exact (mul_eq_zero.mp hk).resolve_left (by exact_mod_cast (by linarith : -R - 1 ≠ 0))\n  · refine lt_of_le_of_ne (by simpa [Real.norm_of_nonneg hρ.le] using hbd _ hP) fun he => ?_\n    rw [neg_neg] at he\n    have hk := key (ρ : ℂ); rw [hP, mul_zero, he] at hk\n    have : R ^ (q + 1) - (1 + δ) * R ^ J + δ = 0 := by exact_mod_cast hk.symm\n    linarith\n\nend BioProblems.Proofs.CoupledOscillatorHeteroclinic\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

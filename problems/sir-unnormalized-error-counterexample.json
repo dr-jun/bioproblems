@@ -1,0 +1,74 @@
+{
+  "id": "sir-unnormalized-error-counterexample",
+  "title": "Counterexample Separating Cumulative vs Time-Averaged Disease-Free Error in Switching SIR Models",
+  "title_ko": "전환 확률 SIR 감염병 모형의 누적 무병 오차와 시간평균 안정성 분리 반례",
+  "discipline": "epidemiology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "MathOverflow 432360 (2022), Asymptotic behaviors of equilibrium points of a switching SDE with Levy jumps",
+    "authors": [
+      "MathOverflow contributor"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://mathoverflow.net/questions/432360",
+    "target_ref": "Exact two-sided bound on unnormalized cumulative error ∫₀ᵀ ((S-1)² + I² + R) dt"
+  },
+  "biological_context": "Stochastic SIR epidemic models with environmental regime switching use Lyapunov inequalities to prove extinction when R₀ < 1. Clarifying the difference between unnormalized cumulative error and Cesàro time-averaged convergence prevents false stability claims.",
+  "biological_context_ko": "환경 상태 전환이 있는 확률적 SIR 감염병 모형에서는 기초감염재생산수 R₀ < 1일 때 질병 소멸을 랴푸노프 적분으로 판정합니다. 비정규화 누적 오차와 시간평균 수렴의 결정적 차이를 명시적 해와 양측 경계로 증명합니다.",
+  "mathematical_statement": "For the zero-noise specialization (all rates 1, R₀ = 1/3 < 1) with initial condition (1, 1, 1), the unnormalized cumulative error C(T) = ∫₀ᵀ ((S-1)² + I² + R) dt satisfies 1 - e^{-T} ≤ C(T) ≤ 5/2 and C(T)/T → 0, yet fails to tend to 0 as T → ∞.",
+  "equations": [
+    "1 - e^{-T} ≤ ∫₀ᵀ ((S-1)² + I² + R) dt ≤ 5/2",
+    "C(T)/T → 0  but  ¬(C(T) → 0)"
+  ],
+  "open_question": "Verify the exact two-sided cumulative error bounds and boundary obstruction in Lean 4.",
+  "open_question_ko": "비정규화 누적 오차의 양측 경계, 시간평균 0 수렴, 누적 극한 비소멸을 모두 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: disease-free trajectory (1, 0, 0) has cumulative error 0 on [0, 1]."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SIRErrorCounterexample.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SIRErrorCounterexample.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Counterexample Separating Cumulative vs Time-Averaged Disease-Free Error in Switching SIR Models",
+      "label_ko": "전환 확률 SIR 감염병 모형의 누적 무병 오차와 시간평균 안정성 분리 반례",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SIRErrorCounterexample.lean",
+      "note": "Original first-solve statement (PR #225486) and Lean 4 proof (PR #226396) authored by @dr-jun and merged upstream."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "mo-432360",
+    "upstream_url": "https://lefttosolve.com/problems/mo-432360",
+    "note": "Original first-solve statement (PR #225486) and Lean 4 proof (PR #226396) authored by @dr-jun and merged upstream."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

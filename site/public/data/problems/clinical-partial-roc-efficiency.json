@@ -102,6 +102,13 @@
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "lefttosolve",
+    "note": "Original BioProblems L1 interval-integral proof & L2 SymPy certificate by @dr-jun.",
+    "upstream_id": "arxiv-2104.09401",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2104.09401"
+  },
   "embedded_artifacts": {
     "lean_statement_code": "import Mathlib\n\n/-!\n# BioProblems Statement: Clinical Partial ROC Area (pAUC) Exact Sandwich Bounds\nProblem ID: `clinical-partial-roc-efficiency`\nSource: arXiv:2104.09401 (2021)\nLicense: MIT\n-/\n\nnamespace BioProblems.Statements.PartialROCBounds\n\n/-- A proper clinical ROC curve `r : ℝ → ℝ` on `[0, 1]` is continuous on `[0, 1]` and\ndominates the chance diagonal while remaining bounded by `1`: `t ≤ r t ≤ 1`. -/\ndef IsProperROC (r : ℝ → ℝ) : Prop :=\n  ContinuousOn r (Set.Icc (0 : ℝ) 1) ∧\n  ∀ t ∈ Set.Icc (0 : ℝ) 1, t ≤ r t ∧ r t ≤ 1\n\n/-- Partial area under the ROC curve over false-positive window `[0, t₀]`. -/\nnoncomputable def pAUC (r : ℝ → ℝ) (t₀ : ℝ) : ℝ :=\n  ∫ t in (0 : ℝ)..t₀, r t\n\n/-- Non-vacuity witness: the smooth concave diagnostic curve `r(t) = 2 t - t²` is a proper\nROC curve on `[0, 1]` with strictly positive partial AUC at `t₀ = 1/2`. -/\ntheorem nonvacuous :\n    ∃ r : ℝ → ℝ, IsProperROC r ∧ pAUC r ((1 : ℝ) / 2) = (5 : ℝ) / 24 := by\n  refine ⟨fun t => 2 * t - t ^ 2, ?_, ?_⟩\n  · refine ⟨?_, ?_⟩\n    · fun_prop\n    · intro t ⟨ht0, ht1⟩\n      constructor <;> nlinarith\n  · unfold pAUC\n    have hsub :\n        (∫ t in (0 : ℝ)..((1 : ℝ) / 2), (2 * t - t ^ 2)) =\n        (∫ t in (0 : ℝ)..((1 : ℝ) / 2), (2 * t)) -\n        (∫ t in (0 : ℝ)..((1 : ℝ) / 2), t ^ 2) := by\n      apply intervalIntegral.integral_sub\n      · exact (continuous_const.mul continuous_id).intervalIntegrable _ _\n      · exact (continuous_id.pow 2).intervalIntegrable _ _\n    rw [hsub, intervalIntegral.integral_const_mul, integral_id, integral_pow]\n    norm_num\n\n/-- Target H1: For every proper clinical ROC curve `r` and specificity cutoff `t₀ ∈ [0, 1]`:\n1. Exact sandwich inequality `t₀² / 2 ≤ pAUC r t₀ ≤ t₀`;\n2. Monotonicity in the false-positive cutoff: `0 ≤ t₁ ≤ t₂ ≤ 1 → pAUC r t₁ ≤ pAUC r t₂`. -/\ndef TargetH1 : Prop :=\n  ∀ (r : ℝ → ℝ),\n    IsProperROC r →\n    (∀ t₀ ∈ Set.Icc (0 : ℝ) 1, t₀ ^ 2 / 2 ≤ pAUC r t₀ ∧ pAUC r t₀ ≤ t₀) ∧\n    (∀ t₁ t₂ : ℝ, 0 ≤ t₁ → t₁ ≤ t₂ → t₂ ≤ 1 → pAUC r t₁ ≤ pAUC r t₂)\n\nend BioProblems.Statements.PartialROCBounds\n",
     "lean_proof_codes": [

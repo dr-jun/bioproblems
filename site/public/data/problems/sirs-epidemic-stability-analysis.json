@@ -1,0 +1,85 @@
+{
+  "id": "sirs-epidemic-stability-analysis",
+  "title": "Disease-Free Equilibria, Spectrum & Global Lyapunov Stability of a 4-Compartment SIRS Model",
+  "title_ko": "4-구획 SIRS 감염병 모형의 무병 평형점, 특성다항식 및 전역 랴푸노프 안정성",
+  "discipline": "epidemiology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 64,
+  "source": {
+    "citation": "MathOverflow 188409 (2014), SIRS Stability Analysis",
+    "authors": [
+      "MathOverflow contributor"
+    ],
+    "year": 2014,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://mathoverflow.net/questions/188409",
+    "target_ref": "Exact Jacobian characteristic polynomial & global Lyapunov energy decay when a·s ≤ b+r"
+  },
+  "biological_context": "Waning-immunity SIRS epidemic dynamics with mortality compartment capture recurrent respiratory pathogens. Proving both the exact Jacobian spectrum and a global Lyapunov function confirms disease elimination below the basic reproduction threshold.",
+  "biological_context_ko": "면역 소실과 사망 구획을 포함한 SIRS 감염병 모형은 재감염성 호흡기 질환의 동역학을 기술합니다. 자코비안 특성다항식의 정확한 인수분해와 전역 랴푸노프 에너지 함수의 단조 감소를 함께 증명해 감염 소멸 역치를 확립합니다.",
+  "mathematical_statement": "For positive rates a, b, z, r > 0: (i) equilibria satisfy I = R = 0; (ii) the Jacobian at (s, 0, 0, d) has charpoly X²(X+z)(X-(a·s-b-r)); (iii) whenever a·s ≤ b+r, the Lyapunov energy V(x) is positive definite and non-increasing along trajectories.",
+  "equations": [
+    "det(λI - J(s,0,0,d)) = λ²(λ + z)(λ - (as - b - r))",
+    "a s ≤ b + r  ⇒  dV/dt ≤ 0"
+  ],
+  "open_question": "Verify equilibria, exact Jacobian characteristic polynomial, and global Lyapunov monotonicity in Lean 4.",
+  "open_question_ko": "무병 평형점 분류, 자코비안 특성다항식, 전역 랴푸노프 감소 정리를 Lean 4로 일괄 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: a = b = z = r = s = 1, d = 0 satisfies a·s = 1 ≤ 2 = b+r."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SIRSStabilityAnalysis.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SIRSStabilityAnalysis.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Disease-Free Equilibria, Spectrum & Global Lyapunov Stability of a 4-Compartment SIRS Model",
+      "label_ko": "4-구획 SIRS 감염병 모형의 무병 평형점, 특성다항식 및 전역 랴푸노프 안정성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SIRSStabilityAnalysis.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193817)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "mo-188409",
+    "upstream_url": "https://lefttosolve.com/problems/mo-188409",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193817)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-! # SIRS Stability Analysis\nhttps://mathoverflow.net/questions/188409\n\nEquilibria, spectrum of the linearization, and a nonlinear Lyapunov function for the nonnegative population dynamics at and below threshold.\n-/\nnamespace BioProblems.Statements.SIRSStabilityAnalysis\n\nabbrev State := Fin 4 → ℝ\nnoncomputable def field (a b z r : ℝ) (x : State) : State :=\n  ![-a*x 0*x 1 + z*x 2, a*x 0*x 1-b*x 1-r*x 1, b*x 1-z*x 2, r*x 1]\nnoncomputable def J (a b z r s : ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=\n  !![0,-a*s,z,0; 0,a*s-b-r,0,0; 0,b,-z,0; 0,r,0,0]\nnoncomputable def energy (a b r s d : ℝ) (x : State) : ℝ :=\n  (x 0+x 1+x 2-s)^2 + 2*r/a*x 1 + r/b*(x 2)^2 +\n    (x 0+x 1+x 2+x 3-s-d)^2\n\nopen Polynomial in\ndef Target : Prop := ∀ a b z r : ℝ, 0 < a → 0 < b → 0 < z → 0 < r →\n    (∀ x : State, field a b z r x = 0 ↔ x 1 = 0 ∧ x 2 = 0) ∧\n    ∀ s d : ℝ, 0 ≤ s → 0 ≤ d →\n    (∀ h : State, field a b z r (![s,0,0,d] + h) =\n      (J a b z r s).mulVec h + ![-a*h 0*h 1,a*h 0*h 1,0,0]) ∧\n    (J a b z r s).charpoly = X^2 * (X+C z) * (X-C (a*s-b-r)) ∧\n    (a*s ≤ b+r →\n      (∀ x : State, 0 ≤ x 1 → 0 ≤ energy a b r s d x ∧\n        (energy a b r s d x = 0 ↔ x = ![s,0,0,d])) ∧\n      ∀ (x : ℝ → State) (t : ℝ), (∀ i, HasDerivAt (fun u => x u i) (field a b z r (x t) i) t) →\n        0 ≤ x t 1 → 0 ≤ x t 2 → deriv (fun u => energy a b r s d (x u)) t ≤ 0) \ntheorem nonvacuous : ∃ a b z r s d : ℝ,\n    0 < a ∧ 0 < b ∧ 0 < z ∧ 0 < r ∧ 0 ≤ s ∧ 0 ≤ d ∧ a * s ≤ b + r :=\n  ⟨1, 1, 1, 1, 1, 0, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩\n\nend BioProblems.Statements.SIRSStabilityAnalysis\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/SIRSStabilityAnalysis.lean",
+        "code": "import BioProblems.Statements.SIRSStabilityAnalysis\n\nnamespace BioProblems.Proofs.SIRSStabilityAnalysis\n\nopen BioProblems.Statements.SIRSStabilityAnalysis Polynomial\n\ntheorem solution_main : BioProblems.Statements.SIRSStabilityAnalysis.Target := by\n  intro a b z r ha hb hz hr\n  refine ⟨fun x => ⟨fun h => ?_, fun ⟨h1, h2⟩ => by ext i; fin_cases i <;> simp [field, h1, h2]⟩,\n    fun s d _ _ => ⟨fun h => ?_, ?_, fun hth => ⟨fun x hi => ⟨by unfold energy; positivity, ?_⟩,\n      fun x t hx hi _ => ?_⟩⟩⟩\n  · have h3 := congrFun h 3\n    have h2 := congrFun h 2\n    simp [field] at h3 h2\n    have h1 : x 1 = 0 := h3.resolve_left hr.ne'\n    exact ⟨h1, by nlinarith⟩\n  · ext i\n    fin_cases i <;> simp [field, J, dotProduct, Fin.sum_univ_four] <;> ring\n  · rw [Matrix.charpoly, Matrix.det_succ_column_zero]\n    simp [Matrix.charmatrix, J, Fin.sum_univ_four, Matrix.det_fin_three, Matrix.submatrix,\n      Matrix.scalar_apply, Matrix.diagonal, Fin.succAbove]\n    ring\n  · refine ⟨fun he => ?_, fun h => by subst h; simp [energy]⟩\n    unfold energy at he\n    have hc : 0 < 2 * r / a := by positivity\n    have hk : 0 < r / b := by positivity\n    have h1 : x 1 = 0 := by\n      nlinarith [sq_nonneg (x 0 + x 1 + x 2 - s), sq_nonneg (x 0 + x 1 + x 2 + x 3 - s - d),\n        mul_nonneg hk.le (sq_nonneg (x 2))]\n    have h2 : x 2 = 0 := by\n      by_contra h2\n      nlinarith [sq_nonneg (x 0 + x 1 + x 2 - s), sq_nonneg (x 0 + x 1 + x 2 + x 3 - s - d),\n        mul_pos hk (sq_pos_of_ne_zero h2)]\n    have h0 : x 0 = s := by nlinarith [sq_nonneg (x 0 + x 1 + x 2 + x 3 - s - d)]\n    ext i\n    fin_cases i <;> dsimp <;> nlinarith\n  · have hL := ((hx 0).add (hx 1)).add (hx 2)\n    have hV := (((((hL.sub_const s).pow 2).add ((hx 1).const_mul (2 * r / a))).add\n      (((hx 2).pow 2).const_mul (r / b))).add (((hL.add (hx 3)).sub_const s |>.sub_const d).pow 2))\n    have hV' : HasDerivAt (fun u => energy a b r s d (x u))\n        (-(2 * r / a * ((b + r - a * s) * x t 1) + 2 * r * x t 1 ^ 2 +\n          2 * r / b * z * x t 2 ^ 2)) t :=\n      hV.congr_deriv (by simp [field]; field_simp; ring)\n    rw [hV'.deriv]\n    have : 0 ≤ b + r - a * s := by linarith\n    have : 0 ≤ 2 * r / a * ((b + r - a * s) * x t 1) + 2 * r * x t 1 ^ 2 +\n        2 * r / b * z * x t 2 ^ 2 := by positivity\n    linarith\n\nend BioProblems.Proofs.SIRSStabilityAnalysis\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

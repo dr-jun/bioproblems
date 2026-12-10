@@ -1,0 +1,87 @@
+{
+  "id": "michaelis-menten-ode-kinetics",
+  "title": "Reciprocal Abel-ODE Reduction of Michaelis–Menten Enzyme Kinetics",
+  "title_ko": "미카엘리스-멘텐 효소 반응속도론 1차 상미분방정식의 아벨 방정식 정밀 변환",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 52,
+  "source": {
+    "citation": "MathOverflow 209609 (2015), First order ODE from Michaelis–Menten kinetics",
+    "authors": [
+      "MathOverflow contributor"
+    ],
+    "year": 2015,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://mathoverflow.net/questions/209609",
+    "target_ref": "Reciprocal u = 1/x transformation to Abel ODE of the first kind"
+  },
+  "biological_context": "Michaelis–Menten enzyme kinetics governs saturable hepatic drug clearance and receptor catalysis. Reducing its implicit concentration ODE via reciprocal substitution to a canonical Abel equation enables closed-form asymptotics and exact pharmacokinetic solver checks.",
+  "biological_context_ko": "미카엘리스-멘텐 효소 반응속도론은 간 대사 약물 청소율과 수용체 촉매 반응의 핵심 모형입니다. 역수 치환을 통해 표준 제1종 아벨 방정식으로 동치 변환함을 형식 증명하면 약물동역학 수치해석의 정확도를 보증할 수 있습니다.",
+  "mathematical_statement": "On any open interval (l, r) where x(y) ≠ 0, x satisfies x'(y) = A₀ + A₁ x + A₂ y + B y / x if and only if u(y) = x(y)⁻¹ satisfies the first-kind Abel ODE u'(y) = -A₁ u - (A₀ + A₂ y) u² - B y u³.",
+  "equations": [
+    "x'(y) = A₀ + A₁ x(y) + A₂ y + B y / x(y)",
+    "u'(y) = -A₁ u - (A₀ + A₂ y) u² - B y u³   (u = 1/x)"
+  ],
+  "open_question": "Prove the bidirectional equivalence of the Michaelis–Menten ODE and its reciprocal Abel equation on nonsingular intervals.",
+  "open_question_ko": "비특이 구간에서 미카엘리스-멘텐 ODE와 역수 아벨 방정식 사이의 양방향 동치성을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: constant positive profile x ≡ 1 on (0, 1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MichaelisMentenAbelODE.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MichaelisMentenAbelODE.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Reciprocal Abel-ODE Reduction of Michaelis–Menten Enzyme Kinetics",
+      "label_ko": "미카엘리스-멘텐 효소 반응속도론 1차 상미분방정식의 아벨 방정식 정밀 변환",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MichaelisMentenAbelODE.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194200, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "mo-209609",
+    "upstream_url": "https://lefttosolve.com/problems/mo-209609",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194200, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-! # First order ODE from Michaelis–Menten kinetics\nhttps://mathoverflow.net/questions/209609\n\nOn a nonsingular interval the reciprocal substitution converts the equation exactly\ninto an Abel equation of the first kind.\n-/\nnamespace BioProblems.Statements.MichaelisMentenAbelODE\n\ndef Target : Prop := ∀ (A₀ A₁ A₂ B l r : ℝ) (x : ℝ → ℝ), l < r →\n    (∀ y ∈ Set.Ioo l r, x y ≠ 0) →\n    ((∀ y ∈ Set.Ioo l r, HasDerivAt x (A₀ + A₁ * x y + A₂ * y + B * y / x y) y) ↔\n      (let u := fun y => (x y)⁻¹\n       ∀ y ∈ Set.Ioo l r, HasDerivAt u\n         (-(A₁ * u y) - (A₀ + A₂ * y) * (u y)^2 - B * y * (u y)^3) y)) \n\ntheorem nonvacuous : ∃ (l r : ℝ) (x : ℝ → ℝ), l < r ∧ ∀ y ∈ Set.Ioo l r, x y ≠ 0 :=\n  ⟨0, 1, fun _ => 1, by norm_num, fun _ _ => one_ne_zero⟩\n\nend BioProblems.Statements.MichaelisMentenAbelODE\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/MichaelisMentenAbelODE.lean",
+        "code": "import BioProblems.Statements.MichaelisMentenAbelODE\nimport Mathlib\n\nnamespace BioProblems.Proofs.MichaelisMentenAbelODE\n\ntheorem solution_main : BioProblems.Statements.MichaelisMentenAbelODE.Target := by\n  intro a b c d l r x _ hn\n  refine ⟨fun h y hy => ((h y hy).inv (hn y hy)).congr_deriv ?_, fun h y hy =>\n    (((h y hy).inv (inv_ne_zero (hn y hy))).congr_of_eventuallyEq\n      (.of_forall fun t => (inv_inv (x t)).symm)).congr_deriv ?_⟩\n  · have := hn y hy; field_simp; ring\n  · have := hn y hy; field_simp; ring\n\nend BioProblems.Proofs.MichaelisMentenAbelODE\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

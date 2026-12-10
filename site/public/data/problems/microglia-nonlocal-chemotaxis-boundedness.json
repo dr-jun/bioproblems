@@ -1,0 +1,89 @@
+{
+  "id": "microglia-nonlocal-chemotaxis-boundedness",
+  "title": "Uniform-in-Time Density Boundedness in Nonlocal Microglia Attraction–Repulsion Chemotaxis",
+  "title_ko": "비국소 인력-척력 미세아교세포 주화성 모형의 시간 균일 밀도 유계성",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 84,
+  "source": {
+    "citation": "A. Columbu, R. Díaz Fuentes & S. Frassu (2023), Uniform-in-time boundedness in a class of local and nonlocal nonlinear attraction-repulsion chemotaxis models with logistics, arXiv:2311.06526",
+    "authors": [
+      "A. Columbu",
+      "R. Díaz Fuentes",
+      "S. Frassu"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2311.06526",
+    "url": "https://arxiv.org/abs/2311.06526",
+    "target_ref": "Model (N): equal sensitivity exponents & monotone net-repellent carrying-capacity barrier"
+  },
+  "biological_context": "Microglia in Alzheimer's disease and neuroinflammation aggregate via competing chemoattractant (β-amyloid) and chemorepellent signals. Proving uniform-in-time cell density bounds identifies the exact biochemical regime preventing pathological blow-up.",
+  "biological_context_ko": "알츠하이머병과 신경염증에서 미세아교세포는 유인 신호와 반발 신호의 경쟁을 통해 응집합니다. 순반발 생성과 로지스틱 억제가 작동할 때 세포 밀도가 시간에 관계없이 균일하게 유계됨을 증명해 병적 폭발 억제 조건을 규명합니다.",
+  "mathematical_statement": "For the no-flux attraction-repulsion chemotaxis system with equal sensitivity exponents and monotone net repellent ξ g(s) - χ f(s), any carrying-capacity barrier K dominating initial density u(0, ·) bounds u(t, x) ≤ K globally for all t ∈ [0, T].",
+  "equations": [
+    "∂_t u = ∇·((1+u)^{m-1}∇u) - ∇·(u(χ∇v - ξ∇w)) + λu - μu^r",
+    "u(0, x) ≤ K,  K ≥ (λ/μ)^{1/(r-1)}  ⇒  u(t, x) ≤ K"
+  ],
+  "open_question": "Verify the global uniform carrying-capacity density bound under no-flux integral test identities.",
+  "open_question_ko": "무유속 적분 항등식 하에서 초기 밀도를 지배하는 수용능력 장벽 K가 전역 상한이 됨을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: T = K = λ = μ = χ = ξ = 1, r = 2 > 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MicrogliaChemotaxisBound.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MicrogliaChemotaxisBound.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Uniform-in-Time Density Boundedness in Nonlocal Microglia Attraction–Repulsion Chemotaxis",
+      "label_ko": "비국소 인력-척력 미세아교세포 주화성 모형의 시간 균일 밀도 유계성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MicrogliaChemotaxisBound.lean",
+      "note": "Original first-solve statement (PR #225492) and Lean 4 proof (PR #230324) authored by @dr-jun and merged upstream."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "arxiv-2311.06526",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2311.06526",
+    "note": "Original first-solve statement (PR #225492) and Lean 4 proof (PR #230324) authored by @dr-jun and merged upstream."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-! Source: Columbu, Díaz Fuentes and Frassu, arXiv:2311.06526, model (N).\nA parameter interplay giving a uniform density bound is asked for. We use\nequal sensitivity exponents and monotone net repellent production. The two\nsignals are eliminated using their mean-zero Neumann Poisson equations.\nOn a smooth bounded habitat with normalized volume, pair the density\nequation with A(u) and the combined Poisson equation with P(u). The\nno-flux identities below allow arbitrary smooth scalar tests. gradNorm is\nthe length of the density gradient, and mixed is its inner product with\nthe gradient of the combined signal xi*w-chi*v.\nCredit: @dr-jun. -/\nnamespace BioProblems.Statements.MicrogliaChemotaxisBound\nopen MeasureTheory Set\nnoncomputable section\n\ndef diffusion (m s : ℝ) : ℝ := (1 + max s 0) ^ (m-1)\n\nvariable {X : Type} [MeasurableSpace X]\n\n/-- The no-flux density and Poisson equations tested against scalar functions\nof the density. All integrals use the same normalized spatial measure. -/\ndef NoFluxModel (ν : Measure X) (u gradNorm mixed : ℝ → X → ℝ) (H : ℝ → ℝ)\n    (m₁ m lam mu r T : ℝ) : Prop :=\n  (∀ F A B : ℝ → ℝ, (∀ s, HasDerivAt F (A s) s) → (∀ s, HasDerivAt A (B s) s) → Continuous B →\n    ContinuousOn (fun t => ∫ x, F (u t x) ∂ν) (Icc 0 T) ∧ ∀ t ∈ Ioo 0 T,\n    let s := u t\n    HasDerivAt (fun t' => ∫ x, F (u t' x) ∂ν)\n      (0 - (∫ x, B (s x) * diffusion m₁ (s x) * (gradNorm t x)^2 ∂ν)\n        - (∫ x, B (s x) * s x * diffusion m (s x) * mixed t x ∂ν)\n        + (∫ x, A (s x) * (s x * (lam - mu * (s x)^(r-1))) ∂ν)) t) ∧\n  (∀ P B : ℝ → ℝ, (∀ s, HasDerivAt P (B s) s) → Continuous B → ∀ t ∈ Ioo 0 T,\n    let s := u t\n    (∫ x, B (s x) * mixed t x ∂ν) =\n      ∫ x, P (s x) * (H (s x) - ∫ y, H (s y) ∂ν) ∂ν)\n\n/-- On every finite existence interval, a carrying-capacity barrier that\ndominates the initial density bounds the density at every location and time. -/\ndef Target : Prop := ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]\n    [BorelSpace X] (ν : Measure X) [IsProbabilityMeasure ν] [ν.IsOpenPosMeasure]\n    (u gradNorm mixed : ℝ → X → ℝ) (f g : ℝ → ℝ) (m₁ m lam mu r chi xi T K : ℝ),\n    0 ≤ T → 0 ≤ K → 0 < lam → 0 < mu → 1 < r → 0 < chi → 0 < xi →\n    Continuous f → Continuous g →\n    MonotoneOn (fun s => xi*g s - chi*f s) (Ici 0) →\n    (∀ t ∈ Icc 0 T, Continuous (u t) ∧ ∀ x, 0 ≤ u t x) →\n    NoFluxModel ν u gradNorm mixed (fun s => xi*g s - chi*f s) m₁ m lam mu r T →\n    (∀ x, u 0 x ≤ K) → ∀ t ∈ Icc 0 T, ∀ x, u t x ≤ max K ((lam/mu)^((r-1)⁻¹)) \n\nend\ntheorem nonvacuous : ∃ T K lam mu r chi xi : ℝ,\n    0 ≤ T ∧ 0 ≤ K ∧ 0 < lam ∧ 0 < mu ∧ 1 < r ∧ 0 < chi ∧ 0 < xi :=\n  ⟨1, 1, 1, 1, 2, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩\n\nend BioProblems.Statements.MicrogliaChemotaxisBound\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/MicrogliaChemotaxisBound.lean",
+        "code": "import BioProblems.Statements.MicrogliaChemotaxisBound\n\nnamespace BioProblems.Proofs.MicrogliaChemotaxisBound\n\nopen BioProblems.Statements.MicrogliaChemotaxisBound MeasureTheory Set\n\nnamespace CellDensityBound\n\nnoncomputable section\n\ndef excess (k s : ℝ) : ℝ := max (s-k) 0\n\ndef signalPrimitive (k m s : ℝ) : ℝ :=\n  ∫ z in (0:ℝ)..s, 2 * excess k z * z * diffusion m z\n\ndef energy {X : Type} [MeasurableSpace X] (ν : Measure X) (u : ℝ → X → ℝ) (k t : ℝ) : ℝ :=\n  ∫ x, (excess k (u t x))^3 / 3 ∂ν\n\ndef energyRate {X : Type} [MeasurableSpace X] (ν : Measure X) (u gradNorm : ℝ → X → ℝ) (H : ℝ → ℝ)\n    (m₁ m lam mu r k t : ℝ) : ℝ :=\n  let s := u t\n  let P := fun x => signalPrimitive k m (s x)\n  let avg := ∫ x, H (s x) ∂ν\n  0 - (∫ x, 2 * excess k (s x) * diffusion m₁ (s x) * (gradNorm t x)^2 ∂ν)\n    - (∫ x, P x * (H (s x) - avg) ∂ν)\n    + (∫ x, (excess k (s x))^2 * (s x * (lam - mu * (s x)^(r-1))) ∂ν)\n\n\nprivate lemma diffusion_pos (m s : ℝ) : 0 < diffusion m s :=\n  Real.rpow_pos_of_pos (by have := le_max_right s (0:ℝ); linarith) _\n\nprivate lemma test_deriv (k s : ℝ) (n : ℕ) (hn : 0 < n) :\n    HasDerivAt (fun z => (excess k z)^(n+1))\n      (((n+1 : ℕ) : ℝ) * (excess k s)^n) s := by\n  have poly (z : ℝ) : HasDerivAt (fun a : ℝ => (a-k)^(n+1))\n      (((n+1 : ℕ) : ℝ) * (z-k)^n) z := by\n    simpa [Pi.pow_def] using (((hasDerivAt_id z).sub_const k).pow (n+1))\n  rcases lt_trichotomy s k with h | rfl | h\n  · simp only [excess, max_eq_right (sub_nonpos.mpr h.le), zero_pow hn.ne', mul_zero]\n    apply (hasDerivAt_const s (0:ℝ)).congr_of_eventuallyEq\n    filter_upwards [gt_mem_nhds h] with z hz\n    simp [max_eq_right (sub_nonpos.mpr hz.le)]\n  · simp only [excess, sub_self, max_self, zero_pow hn.ne', mul_zero]\n    have left : HasDerivWithinAt (fun z : ℝ => max (z-s) 0 ^ (n+1)) 0 (Iic s) s := by\n      apply (hasDerivAt_const s (0:ℝ)).hasDerivWithinAt.congr\n      · intro z hz; change z ≤ s at hz; simp [max_eq_right (sub_nonpos.mpr hz)]\n      · simp\n    have base : HasDerivAt (fun z : ℝ => (z-s)^(n+1)) 0 s := by\n      simpa [zero_pow hn.ne'] using poly s\n    have right : HasDerivWithinAt (fun z : ℝ => max (z-s) 0 ^ (n+1)) 0 (Ici s) s := by\n      apply base.hasDerivWithinAt.congr\n      · intro z hz; change s ≤ z at hz; simp [max_eq_left (sub_nonneg.mpr hz)]\n      · simp\n    simpa only [Iic_union_Ici, hasDerivWithinAt_univ] using left.union right\n  · simp only [excess, max_eq_left (sub_nonneg.mpr h.le)]\n    apply (poly s).congr_of_eventuallyEq\n    filter_upwards [lt_mem_nhds h] with z hz\n    simp [max_eq_left (sub_nonneg.mpr hz.le)]\n\nprivate lemma primitive_deriv (k m s : ℝ) :\n    HasDerivAt (signalPrimitive k m) (2 * excess k s * s * diffusion m s) s := by\n  have hd : Continuous (diffusion m) := by\n    unfold diffusion\n    exact Continuous.rpow_const (by fun_prop) (fun z => Or.inl (by\n      have := le_max_right z (0:ℝ); linarith))\n  have hc : Continuous (fun z => 2 * excess k z * z * diffusion m z) := by\n    unfold excess\n    fun_prop\n  exact intervalIntegral.integral_hasDerivAt_right (hc.intervalIntegrable 0 s)\n    hc.aestronglyMeasurable.stronglyMeasurableAtFilter hc.continuousAt\n\nprivate lemma primitive_properties (k m : ℝ) :\n    Continuous (signalPrimitive k m) ∧ MonotoneOn (signalPrimitive k m) (Ici 0) := by\n  have hd : Continuous (diffusion m) := by\n    unfold diffusion\n    exact Continuous.rpow_const (by fun_prop) (fun s => Or.inl (by\n      have := le_max_right s (0:ℝ); linarith))\n  have hc : Continuous (fun z => 2 * excess k z * z * diffusion m z) := by\n    unfold excess\n    fun_prop\n  refine ⟨intervalIntegral.continuous_primitive (fun a b => hc.intervalIntegrable a b) 0, ?_⟩\n  intro a ha b _ hab\n  unfold signalPrimitive\n  rw [← intervalIntegral.integral_add_adjacent_intervals (hc.intervalIntegrable 0 a)\n    (hc.intervalIntegrable a b)]\n  apply le_add_of_nonneg_right\n  apply intervalIntegral.integral_nonneg hab\n  intro z hz\n  have hz' : 0 ≤ z := le_trans ha hz.1\n  exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (le_max_right _ _)) hz')\n    (diffusion_pos m z).le\n\nvariable {X : Type} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]\n  [BorelSpace X] {ν : Measure X} [IsProbabilityMeasure ν]\n\nprivate lemma integrable_cont {p : X → ℝ} (hp : Continuous p) : Integrable p ν :=\n  hp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace p)\n\n/-- Chebyshev's covariance inequality without any ordering of the habitat. -/\nprivate lemma covariance {p h : X → ℝ} (hp : Continuous p) (hh : Continuous h)\n    (hpair : ∀ x y, 0 ≤ (p x - p y) * (h x - h y)) :\n    0 ≤ ∫ x, p x * (h x - ∫ y, h y ∂ν) ∂ν := by\n  have ip := integrable_cont (ν := ν) hp\n  have ih := integrable_cont (ν := ν) hh\n  have iph : Integrable (fun x => p x*h x) ν := integrable_cont (hp.mul hh)\n  have row (x : X) : 0 ≤ p x*h x - p x*(∫ y, h y ∂ν) -\n      h x*(∫ y, p y ∂ν) + ∫ y, p y*h y ∂ν := by\n    have hn := integral_nonneg (μ := ν) (f := fun y => p x*h x - p x*h y - h x*p y + p y*h y)\n      (fun y => by change 0 ≤ p x*h x-p x*h y-h x*p y+p y*h y; nlinarith only [hpair x y])\n    have irow : Integrable (fun y => p x*h x - p x*h y - h x*p y) ν :=\n      ((integrable_const _).sub (ih.const_mul _)).sub (ip.const_mul _)\n    have irow' : Integrable (fun y => p x*h x - p x*h y) ν :=\n      (integrable_const _).sub (ih.const_mul _)\n    rw [integral_add irow iph, integral_sub irow' (ip.const_mul _),\n      integral_sub (integrable_const _) (ih.const_mul _)] at hn\n    simpa only [integral_const_mul, integral_const, probReal_univ, one_smul] using hn\n  have both : 0 ≤ ∫ x, p x*h x - p x*(∫ y, h y ∂ν) - h x*(∫ y, p y ∂ν) +\n      (∫ y, p y*h y ∂ν) ∂ν := integral_nonneg row\n  have iout : Integrable (fun x => p x*h x - p x*(∫ y, h y ∂ν) - h x*(∫ y, p y ∂ν)) ν :=\n    (iph.sub (ip.mul_const _)).sub (ih.mul_const _)\n  have iout' : Integrable (fun x => p x*h x - p x*(∫ y, h y ∂ν)) ν :=\n    iph.sub (ip.mul_const _)\n  rw [integral_add iout (integrable_const _), integral_sub iout' (ih.mul_const _),\n    integral_sub iph (ip.mul_const _)] at both\n  simp only [integral_const, probReal_univ, one_smul, integral_mul_const] at both\n  simp_rw [mul_sub]\n  rw [integral_sub iph (ip.mul_const _), integral_mul_const]\n  linarith only [both]\n\nprivate lemma rate_nonpos {u gradNorm : ℝ → X → ℝ} {H : ℝ → ℝ}\n    {m₁ m lam mu r k t : ℝ} (hmu : 0 < mu) (hr : 1 < r) (hk : 0 ≤ k)\n    (hcap : lam ≤ mu*k^(r-1)) (hc : Continuous H) (hmono : MonotoneOn H (Ici 0))\n    (hu : Continuous (u t)) (hn : ∀ x, 0 ≤ u t x) :\n    energyRate ν u gradNorm H m₁ m lam mu r k t ≤ 0 := by\n  obtain ⟨pc, pm⟩ := primitive_properties k m\n  have drift := covariance (ν := ν) (pc.comp hu) (hc.comp hu) (fun x y => by\n    rcases le_total (u t x) (u t y) with h | h\n    · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr (pm (hn x) (hn y) h))\n        (sub_nonpos.mpr (hmono (hn x) (hn y) h))\n    · exact mul_nonneg (sub_nonneg.mpr (pm (hn y) (hn x) h))\n        (sub_nonneg.mpr (hmono (hn y) (hn x) h)))\n  have diff : 0 ≤ ∫ x, 2 * excess k (u t x) * diffusion m₁ (u t x) * (gradNorm t x)^2 ∂ν := integral_nonneg\n    (fun x => mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 2)\n      (le_max_right (u t x-k) 0)) (diffusion_pos m₁ (u t x)).le) (sq_nonneg (gradNorm t x)))\n  have growth : (∫ x, (excess k (u t x))^2 * (u t x * (lam-mu*(u t x)^(r-1))) ∂ν) ≤ 0 := by\n    apply integral_nonpos\n    intro x\n    by_cases h : u t x ≤ k\n    · simp [excess, max_eq_right (sub_nonpos.mpr h)]\n    · have hpow := Real.rpow_le_rpow hk (le_of_not_ge h) (sub_nonneg.mpr hr.le)\n      exact mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _)\n        (mul_nonpos_of_nonneg_of_nonpos (hn x)\n          (sub_nonpos.mpr (hcap.trans (mul_le_mul_of_nonneg_left hpow hmu.le))))\n  unfold energyRate\n  dsimp only [Function.comp_apply] at drift\n  dsimp only\n  linarith only [diff, drift, growth]\n\nend\nend CellDensityBound\n\nopen CellDensityBound\n\ntheorem solution_main : BioProblems.Statements.MicrogliaChemotaxisBound.Target := by\n  intro X _ _ _ _ ν _ _ u gradNorm mixed f g m₁ m lam mu r chi xi T M hT hM hlam hmu hr _ _\n    hf hg hmono hu hbal hinitial t ht x\n  let a := (lam/mu)^((r-1)⁻¹)\n  let K := max M a\n  have hK : 0 ≤ K := hM.trans (le_max_left _ _)\n  have hinit (x : X) : u 0 x ≤ K := (hinitial x).trans (le_max_left _ _)\n  have hpos : 0 < r-1 := sub_pos.mpr hr\n  have hratio : 0 < lam/mu := div_pos hlam hmu\n  have ha : 0 ≤ a := (Real.rpow_pos_of_pos hratio _).le\n  have hpow : a^(r-1) = lam/mu := by\n    simp [a, ← Real.rpow_mul hratio.le, hpos.ne']\n  have hcap : lam ≤ mu*K^(r-1) := by\n    have h := Real.rpow_le_rpow ha (le_max_right M a) hpos.le\n    rw [hpow] at h\n    linarith only [(div_le_iff₀ hmu).mp h, mul_comm mu (K^(r-1))]\n  change u t x ≤ K\n  have cube (s : ℝ) : HasDerivAt (fun z => (excess K z)^3 / 3) ((excess K s)^2) s := by\n    exact ((CellDensityBound.test_deriv K s 2 (by decide)).div_const 3).congr_deriv (by push_cast; ring)\n  have square (s : ℝ) : HasDerivAt (fun z => (excess K z)^2) (2*excess K s) s := by\n    simpa using CellDensityBound.test_deriv K s 1 (by decide)\n  have contB : Continuous (fun s => 2 * excess K s) := by unfold excess; fun_prop\n  obtain ⟨hc, hdens⟩ := hbal.1 _ _ _ cube square contB\n  have hd (s : ℝ) (hs : s ∈ Ioo 0 T) : HasDerivAt (energy ν u K)\n      (energyRate ν u gradNorm (fun z => xi*g z-chi*f z) m₁ m lam mu r K s) s := by\n    have cm : Continuous (diffusion m) := by\n      unfold diffusion\n      exact Continuous.rpow_const (by fun_prop) (fun z => Or.inl (by\n        have := le_max_right z (0:ℝ); linarith))\n    have cp : Continuous (fun z => 2*excess K z*z*diffusion m z) := (contB.mul continuous_id).mul cm\n    have hp := hbal.2 _ _ (CellDensityBound.primitive_deriv K m) cp s hs\n    unfold energyRate\n    dsimp only at hp ⊢\n    rw [← hp]\n    exact hdens s hs\n  have decr : AntitoneOn (energy ν u K) (Icc 0 T) := by\n    apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _) hc\n      (fun s hs => (hd s (by simpa only [interior_Icc] using hs)).hasDerivWithinAt)\n    intro s hs\n    rw [interior_Icc] at hs\n    have h := hu s ⟨hs.1.le,hs.2.le⟩\n    exact CellDensityBound.rate_nonpos hmu hr hK hcap (by fun_prop) hmono h.1 h.2\n  have e0 : energy ν u K 0 = 0 := by\n    simp [energy, excess, fun y => max_eq_right (sub_nonpos.mpr (hinit y))]\n  have et := decr (show (0:ℝ) ∈ Icc 0 T from ⟨le_rfl,hT⟩) ht ht.1\n  rw [e0] at et\n  let F := fun y => (excess K (u t y))^3 / 3\n  have hF : Continuous F := by\n    have h := (hu t ht).1\n    dsimp [F, excess]\n    fun_prop\n  have nn (y : X) : 0 ≤ F y := by\n    dsimp [F, excess]\n    positivity\n  have eqZero : ∫ y, F y ∂ν = 0 := le_antisymm et (integral_nonneg nn)\n  have aeZero := (integral_eq_zero_iff_of_nonneg nn (CellDensityBound.integrable_cont hF)).mp eqZero\n  have everywhere := Measure.eq_of_ae_eq aeZero hF (by fun_prop)\n  have hz := congrFun everywhere x\n  change (max (u t x-K) 0)^3 / 3 = 0 at hz\n  by_contra! h\n  rw [max_eq_left (sub_nonneg.mpr h.le)] at hz\n  have hp : 0 < (u t x - K)^3 / 3 := by have := sub_pos.mpr h; positivity\n  linarith\n\nend BioProblems.Proofs.MicrogliaChemotaxisBound\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

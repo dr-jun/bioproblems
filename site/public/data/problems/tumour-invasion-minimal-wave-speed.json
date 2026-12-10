@@ -94,6 +94,13 @@
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "lefttosolve",
+    "note": "Original BioProblems L1 partial theorem & Left-to-Solve active reduction by @dr-jun.",
+    "upstream_id": "arxiv-2107.11106",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2107.11106"
+  },
   "embedded_artifacts": {
     "lean_statement_code": "import Mathlib\n\n/-!\n# BioProblems Statement: Tumour Invasion Degenerate Flux & Speed Comparison Core\nProblem ID: `tumour-invasion-minimal-wave-speed`\nSource: Colson et al. (2021), arXiv:2107.11106\nLicense: MIT (original formalization for bioproblems.org)\n\nEvery statement file in BioProblems MUST include a `nonvacuous` witness proving\nthat the hypothesis set is satisfiable (preventing vacuous formalization drift).\n-/\n\nnamespace BioProblems.Statements.TumourInvasionWave\n\n/-- Admissible invasion state: positive tumour density `n ∈ (0, 1)` and residual ECM\ndensity `m ∈ [0, 1)` with total carrying capacity bound `n + m ≤ 1`. -/\ndef AdmissibleState (n m : ℝ) : Prop :=\n  0 < n ∧ n < 1 ∧ 0 ≤ m ∧ m < 1 ∧ n + m ≤ 1\n\n/-- Degenerate cross-dependent diffusivity `D(n, m) = n * (1 - m)` and net\nlogistic-crowding proliferation `R(n, m) = n * (1 - n - m)`. -/\ndef crossDiffusivity (n m : ℝ) : ℝ := n * (1 - m)\ndef netProliferation (n m : ℝ) : ℝ := n * (1 - n - m)\n\n/-- Non-vacuity witness: there exists an admissible tumour-ECM state with strictly\npositive diffusivity and proliferation. -/\ntheorem nonvacuous :\n    ∃ n m : ℝ, AdmissibleState n m ∧ 0 < crossDiffusivity n m ∧ 0 < netProliferation n m := by\n  refine ⟨(1 : ℝ) / 4, (1 : ℝ) / 4, ?_, ?_, ?_⟩\n  · unfold AdmissibleState; norm_num\n  · unfold crossDiffusivity; norm_num\n  · unfold netProliferation; norm_num\n\n/-- Target H1: Increasing ECM density `m₁ ≤ m₂` strictly lowers cross-dependent diffusivity\nand net proliferation, while positive ECM degradation `κ > 0` strictly decreases ECM\nalong any positive tumour front (`-κ * n * m < 0` when `m > 0`). -/\ndef TargetH1 : Prop :=\n  ∀ n m₁ m₂ κ : ℝ,\n    AdmissibleState n m₁ →\n    AdmissibleState n m₂ →\n    m₁ ≤ m₂ →\n    0 < κ →\n    crossDiffusivity n m₂ ≤ crossDiffusivity n m₁ ∧\n    netProliferation n m₂ ≤ netProliferation n m₁ ∧\n    (0 < m₁ → -κ * n * m₁ < 0)\n\nend BioProblems.Statements.TumourInvasionWave\n",
     "lean_proof_codes": [

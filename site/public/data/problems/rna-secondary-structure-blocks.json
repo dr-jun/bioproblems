@@ -1,0 +1,85 @@
+{
+  "id": "rna-secondary-structure-blocks",
+  "title": "McGarvey's Generating-Function Identity for RNA Secondary-Structure Blocks (OEIS A110320)",
+  "title_ko": "RNA 이차구조 블록 수에 대한 McGarvey 생성함수 항등식 증명 (OEIS A110320)",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 56,
+  "source": {
+    "citation": "G. McGarvey (2007), OEIS A110320: Number of blocks in all RNA secondary structures with n nodes",
+    "authors": [
+      "G. McGarvey"
+    ],
+    "year": 2007,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://oeis.org/A110320",
+    "target_ref": "Identity a(n) = (A051292(n+2) - A051286(n+1)) / 2 for n ≥ 1"
+  },
+  "biological_context": "RNA secondary structures correspond to restricted noncrossing partitions of nucleotide positions; counting connected blocks across all length-n structures quantifies structural modularity in non-coding RNA ensembles.",
+  "biological_context_ko": "RNA 이차구조는 염기서열 위치의 제한된 비교차 분할로 모델링됩니다. 길이 n의 모든 RNA 구조에 포함된 블록 총수를 인접 모츠킨 수열의 차로 표현하는 McGarvey 추측을 증명합니다.",
+  "mathematical_statement": "With S² = 1 - 2X - X² - 2X³ + X⁴, 2X² S A = 1 - X - X² - S, B S = 1 - X² + S, and C S = 1 in ℚ⟦X⟧, the RNA block count satisfies coeff n A = (coeff (n+2) B - coeff (n+1) C) / 2 for every n ≥ 1.",
+  "equations": [
+    "S² = 1 - 2x - x² - 2x³ + x⁴",
+    "a(n) = (A051292(n+2) - A051286(n+1)) / 2  (n ≥ 1)"
+  ],
+  "open_question": "Verify McGarvey's exact RNA secondary-structure block identity over formal power series.",
+  "open_question_ko": "형식 멱급수 대수 항등식을 통해 RNA 이차구조 블록 수 공식을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: n = 1 and radicand constant term equals 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RNASecondaryBlocks.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RNASecondaryBlocks.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "McGarvey's Generating-Function Identity for RNA Secondary-Structure Blocks (OEIS A110320)",
+      "label_ko": "RNA 이차구조 블록 수에 대한 McGarvey 생성함수 항등식 증명 (OEIS A110320)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RNASecondaryBlocks.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193769)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "oeis-a110320",
+    "upstream_url": "https://lefttosolve.com/problems/oeis-a110320",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193769)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-!\n# A110320: McGarvey's formula a(n) = (A051292(n+2) - A051286(n+1))/2\n\nSource: https://oeis.org/A110320\nCredit: @ivillar\n\nStatus: open conjecture (Gerald McGarvey, Jan 14 2007); the entry records it as a conjecture and notes no proof or\nverification of it. It is an identity between the generating functions recorded in the three entries, which\nare used here as the definitions.\n\nA110320 (offset 1): number of blocks in all RNA secondary structures with n nodes (an RNA secondary\nstructure can be viewed as a restricted noncrossing partition);\ndata 1, 2, 5, 13, 32, 80, 201, 505, 1273, 3217, 8146, 20668, ...\n\nConjecture (Gerald McGarvey, Jan 14 2007): a(n) = (A051292(n+2)-A051286(n+1))/2.\n\nFormalization: the three sequences are defined by the generating functions recorded in their entries, with\nS = sqrt(1 - 2*x - x^2 - 2*x^3 + x^4):\n  A110320 (offset 1): G.f. (1-z-z^2)/(2*z^2*S) - 1/(2*z^2);\n  A051292 (offset 0; 2, 1, 1, 4, 9, 21, 52, ...): G.f. (1 - t^2 + S)/S;\n  A051286 (offset 0; 1, 1, 2, 5, 11, 26, 63, ...): G.f. 1/S.\nS is the formal power series over ℚ with S^2 = 1 - 2*x - x^2 - 2*x^3 + x^4 and constant term 1 (the constant\nterm selects the branch of the square root); A is determined by 2*x^2*S*A = (1 - x - x^2) - S, B by\nB*S = 1 - x^2 + S and C by C*S = 1 (the stated expressions multiplied by their denominators, which are nonzero\npower series); a(n) = [x^n] A, A051292(n) = [x^n] B and A051286(n) = [x^n] C. `main` is stated for n ≥ 1, the\noffset of A110320; it is checked by the data, for example a(1) = 1 = (4 - 2)/2, a(2) = 2 = (9 - 5)/2 and\na(3) = 5 = (21 - 11)/2.\n-/\n\nnamespace BioProblems.Statements.RNASecondaryBlocks\n\nopen PowerSeries\n\n/-- McGarvey's conjectured formula a(n) = (A051292(n+2) - A051286(n+1))/2 for A110320, for n ≥ 1,\nwith the three sequences given by their generating functions A, B, C. -/\ndef Target : Prop := ∀ S A B C : ℚ⟦X⟧, S ^ 2 = 1 - 2 * X - X ^ 2 - 2 * X ^ 3 + X ^ 4 →\n    coeff 0 S = 1 →\n    2 * X ^ 2 * S * A = (1 - X - X ^ 2) - S →\n    B * S = 1 - X ^ 2 + S →\n    C * S = 1 →\n    ∀ n : ℕ, 1 ≤ n →\n      coeff n A = (coeff (n + 2) B - coeff (n + 1) C) / 2 \n\ntheorem nonvacuous : ∃ n : ℕ, 1 ≤ n ∧\n    PowerSeries.constantCoeff (1 - 2 * X - X ^ 2 - 2 * X ^ 3 + X ^ 4 : PowerSeries ℚ) = 1 :=\n  ⟨1, le_rfl, by simp⟩\n\nend BioProblems.Statements.RNASecondaryBlocks\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/RNASecondaryBlocks.lean",
+        "code": "import BioProblems.Statements.RNASecondaryBlocks\n\nnamespace BioProblems.Proofs.RNASecondaryBlocks\n\nopen PowerSeries in\ntheorem solution_main : BioProblems.Statements.RNASecondaryBlocks.Target := by\n  intro S A B C _ _ hA hB hC n _\n  have series : A * X^2 + A * X^2 + C * X = B - (1 + 1) := by\n    linear_combination C * hA - C * hB + (B - 2 * X^2 * A - 2) * hC\n  have h := congrArg (coeff (n+2)) series\n  simp [coeff_mul_X_pow', coeff_one] at h\n  linarith\n\nend BioProblems.Proofs.RNASecondaryBlocks\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

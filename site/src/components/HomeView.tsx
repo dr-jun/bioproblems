@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import type { CatalogPayload, Lang, ProblemStatus, VerificationTier } from "../types";
-import { statusLabel, tierLabel, UI_TEXT } from "../i18n";
+import type { CatalogPayload, Lang, ProblemStatus, ProvenanceKind, VerificationTier } from "../types";
+import { provenanceLabel, statusLabel, tierLabel, UI_TEXT } from "../i18n";
 
 interface HomeViewProps {
   catalog: CatalogPayload;
@@ -13,6 +13,7 @@ export function HomeView({ catalog, lang, onSelectProblem }: HomeViewProps) {
   const [selectedDisc, setSelectedDisc] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedTier, setSelectedTier] = useState<string>("all");
+  const [selectedProv, setSelectedProv] = useState<string>("all");
   const [query, setQuery] = useState("");
 
   const discMap = useMemo(
@@ -30,6 +31,7 @@ export function HomeView({ catalog, lang, onSelectProblem }: HomeViewProps) {
       }
       if (selectedStatus !== "all" && p.status !== selectedStatus) return false;
       if (selectedTier !== "all" && p.verification_tier !== selectedTier) return false;
+      if (selectedProv !== "all" && (p.provenance?.kind || "original") !== selectedProv) return false;
       if (q) {
         const hay = [
           p.id,
@@ -49,7 +51,7 @@ export function HomeView({ catalog, lang, onSelectProblem }: HomeViewProps) {
       }
       return true;
     });
-  }, [catalog.problems, selectedDisc, selectedStatus, selectedTier, query]);
+  }, [catalog.problems, selectedDisc, selectedStatus, selectedTier, selectedProv, query]);
 
   const activeDiscObj = selectedDisc !== "all" ? discMap.get(selectedDisc) : null;
 
@@ -154,6 +156,19 @@ export function HomeView({ catalog, lang, onSelectProblem }: HomeViewProps) {
               </option>
             ))}
           </select>
+          <select
+            className="select-input"
+            value={selectedProv}
+            onChange={(e) => setSelectedProv(e.target.value)}
+            aria-label="Filter by provenance"
+          >
+            <option value="all">{lang === "ko" ? "모든 출처 유형" : "Any provenance"}</option>
+            {(["original", "independent_verification", "seed_open"] as ProvenanceKind[]).map((pk) => (
+              <option key={pk} value={pk}>
+                {provenanceLabel(pk, lang)}
+              </option>
+            ))}
+          </select>
         </div>
 
         {filtered.length === 0 ? (
@@ -165,6 +180,7 @@ export function HomeView({ catalog, lang, onSelectProblem }: HomeViewProps) {
                 setSelectedDisc("all");
                 setSelectedStatus("all");
                 setSelectedTier("all");
+                setSelectedProv("all");
                 setQuery("");
               }}
             >
@@ -200,6 +216,11 @@ export function HomeView({ catalog, lang, onSelectProblem }: HomeViewProps) {
                       <span className={`badge badge-tier-${p.verification_tier}`}>
                         {tierLabel(p.verification_tier, lang)}
                       </span>
+                      {p.provenance && (
+                        <span className={`badge badge-prov-${p.provenance.kind}`}>
+                          {provenanceLabel(p.provenance.kind, lang)}
+                        </span>
+                      )}
                     </div>
                     <span className={`badge badge-status-${p.status}`}>
                       {statusLabel(p.status, lang)}

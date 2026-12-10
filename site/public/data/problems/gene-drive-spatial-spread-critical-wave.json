@@ -91,6 +91,13 @@
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "lefttosolve",
+    "note": "Original BioProblems L1 critical wave-speed proof & Left-to-Solve reduction by @dr-jun.",
+    "upstream_id": "arxiv-2210.13935",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2210.13935"
+  },
   "embedded_artifacts": {
     "lean_statement_code": "import Mathlib\n\n/-!\n# BioProblems Statement: Gene-Drive Pulled Wave Linear Speed Threshold\nProblem ID: `gene-drive-spatial-spread-critical-wave`\nSource: arXiv:2210.13935 (2022)\nLicense: MIT\n-/\n\nnamespace BioProblems.Statements.GeneDriveLinearSpeed\n\n/-- Leading-edge characteristic quadratic `P(D, r, v, λ) = D λ² - v λ + r` for a\nmonotone/nonnegative spatial travelling-wave decay profile `e^{-λ z}`. -/\ndef charPoly (D r v lam : ℝ) : ℝ := D * lam ^ 2 - v * lam + r\n\n/-- Linear spreading speed `v_lin = 2 √(D r)`. -/\nnoncomputable def vLin (D r : ℝ) : ℝ := 2 * Real.sqrt (D * r)\n\n/-- Non-vacuity witness: unit diffusivity `D = 1` and effective invasion rate `r = 1`\ngive critical linear wave speed `v_lin = 2` with double root `λ = 1`. -/\ntheorem nonvacuous :\n    ∃ D r lam : ℝ, 0 < D ∧ 0 < r ∧ 0 < lam ∧\n      vLin D r = 2 ∧ charPoly D r (vLin D r) lam = 0 := by\n  refine ⟨1, 1, 1, by norm_num, by norm_num, by norm_num, ?_, ?_⟩\n  · unfold vLin; norm_num\n  · unfold charPoly vLin; norm_num\n\n/-- Target H1: For every diffusivity `D > 0` and net leading-edge growth rate `r > 0`:\n1. Sub-critical speed exclusion: for `0 ≤ v < vLin D r`, `0 < charPoly D r v lam` for all `lam : ℝ`\n   (no real exponential decay profile exists below `v_lin`);\n2. Critical double root: at `v = vLin D r`, `lam* = √(r / D) > 0` satisfies `charPoly = 0`;\n3. Super-critical root existence: for every `v ≥ vLin D r`, there exists `lam > 0`\n   with `charPoly D r v lam = 0`. -/\ndef TargetH1 : Prop :=\n  ∀ D r : ℝ, 0 < D → 0 < r →\n    (∀ v lam : ℝ, 0 ≤ v → v < vLin D r → 0 < charPoly D r v lam) ∧\n    (0 < Real.sqrt (r / D) ∧ charPoly D r (vLin D r) (Real.sqrt (r / D)) = 0) ∧\n    (∀ v : ℝ, vLin D r ≤ v → ∃ lam : ℝ, 0 < lam ∧ charPoly D r v lam = 0)\n\nend BioProblems.Statements.GeneDriveLinearSpeed\n",
     "lean_proof_codes": [

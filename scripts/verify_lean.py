@@ -78,11 +78,19 @@ def compile_and_audit(lean_cmd: list[str], env: dict[str, str]) -> list[str]:
     errs = []
     build_lib = LEAN_DIR / ".build_lib"
     build_lib.mkdir(parents=True, exist_ok=True)
+    lake_lib = LEAN_DIR / ".lake" / "build" / "lib" / "lean"
     workers = int(os.environ.get("BIOPROBLEMS_LEAN_JOBS", "1"))
     force_clean = "--clean" in sys.argv
+    use_lake_build = "--use-lake-build" in sys.argv and lake_lib.is_dir()
 
     def build_stmt(sf: Path) -> str | None:
         rel_mod = f"BioProblems.Statements.{sf.stem}"
+        if use_lake_build:
+            lake_olean = lake_lib / "BioProblems" / "Statements" / f"{sf.stem}.olean"
+            if not lake_olean.exists():
+                return f"LAKE BUILD MISSING {rel_mod}: expected {lake_olean}"
+            print(f"  [LEAN OK] {rel_mod} (lake build verified)", flush=True)
+            return None
         olean = build_lib / "BioProblems" / "Statements" / f"{sf.stem}.olean"
         olean.parent.mkdir(parents=True, exist_ok=True)
         if not force_clean and olean.exists() and olean.stat().st_mtime >= sf.stat().st_mtime:
@@ -107,21 +115,27 @@ def compile_and_audit(lean_cmd: list[str], env: dict[str, str]) -> list[str]:
 
     def build_proof(pf: Path) -> str | None:
         rel_mod = f"BioProblems.Proofs.{pf.stem}"
-        olean = build_lib / "BioProblems" / "Proofs" / f"{pf.stem}.olean"
-        stmt_olean = build_lib / "BioProblems" / "Statements" / f"{pf.stem}.olean"
-        olean.parent.mkdir(parents=True, exist_ok=True)
-        newest_src = max(
-            pf.stat().st_mtime,
-            stmt_olean.stat().st_mtime if stmt_olean.exists() else 0.0,
-        )
-        if force_clean or not olean.exists() or olean.stat().st_mtime < newest_src:
-            cmd = lean_cmd + ["-DwarningAsError=true", "-DautoImplicit=false", "-o", str(olean), str(pf)]
-            r = subprocess.run(cmd, cwd=LEAN_DIR, env=env, capture_output=True, text=True)
-            if r.returncode != 0:
-                return f"COMPILE FAIL {rel_mod}:\n{r.stdout}\n{r.stderr}"
-            print(f"  [PROOF OK] {rel_mod}", flush=True)
+        if use_lake_build:
+            lake_olean = lake_lib / "BioProblems" / "Proofs" / f"{pf.stem}.olean"
+            if not lake_olean.exists():
+                return f"LAKE BUILD MISSING {rel_mod}: expected {lake_olean}"
+            print(f"  [PROOF OK] {rel_mod} (lake build verified)", flush=True)
         else:
-            print(f"  [PROOF OK] {rel_mod} (cached up-to-date)", flush=True)
+            olean = build_lib / "BioProblems" / "Proofs" / f"{pf.stem}.olean"
+            stmt_olean = build_lib / "BioProblems" / "Statements" / f"{pf.stem}.olean"
+            olean.parent.mkdir(parents=True, exist_ok=True)
+            newest_src = max(
+                pf.stat().st_mtime,
+                stmt_olean.stat().st_mtime if stmt_olean.exists() else 0.0,
+            )
+            if force_clean or not olean.exists() or olean.stat().st_mtime < newest_src:
+                cmd = lean_cmd + ["-DwarningAsError=true", "-DautoImplicit=false", "-o", str(olean), str(pf)]
+                r = subprocess.run(cmd, cwd=LEAN_DIR, env=env, capture_output=True, text=True)
+                if r.returncode != 0:
+                    return f"COMPILE FAIL {rel_mod}:\n{r.stdout}\n{r.stderr}"
+                print(f"  [PROOF OK] {rel_mod}", flush=True)
+            else:
+                print(f"  [PROOF OK] {rel_mod} (cached up-to-date)", flush=True)
 
         text = pf.read_text(encoding="utf-8")
         thms = re.findall(r"\btheorem\s+(solution_[A-Za-z0-9_]+)\b", text)

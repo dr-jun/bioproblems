@@ -24,7 +24,7 @@
       "buildOutputDir": "site/dist"
     }
   },
-  "built_at": "2026-12-10T18:37:42Z",
+  "built_at": "2026-12-10T19:17:48Z",
   "disciplines": [
     {
       "id": "oncology",
@@ -124,35 +124,1476 @@
     }
   ],
   "stats": {
-    "total": 18,
+    "total": 55,
     "by_discipline": {
-      "oncology": 2,
-      "stem-cells": 1,
-      "pharmacology": 1,
-      "neuroscience": 2,
-      "biochemistry": 1,
-      "genomics": 1,
-      "development": 2,
-      "immunology": 1,
-      "physiology": 1,
-      "clinical": 2,
-      "epidemiology": 2,
-      "evolution": 2
+      "oncology": 4,
+      "stem-cells": 2,
+      "pharmacology": 3,
+      "neuroscience": 6,
+      "biochemistry": 4,
+      "genomics": 7,
+      "development": 4,
+      "immunology": 2,
+      "physiology": 3,
+      "clinical": 5,
+      "epidemiology": 9,
+      "evolution": 6
     },
     "by_status": {
-      "open": 1,
-      "partial": 17,
-      "verified": 0,
-      "disproved": 0
+      "open": 15,
+      "partial": 18,
+      "verified": 19,
+      "disproved": 3
     },
     "by_tier": {
-      "open": 1,
-      "L3-reduction": 4,
+      "open": 15,
+      "L3-reduction": 5,
       "L2-certified": 3,
-      "L1-lean": 10
+      "L1-lean": 32
     }
   },
   "problems": [
+    {
+      "id": "microglia-nonlocal-chemotaxis-boundedness",
+      "title": "Uniform-in-Time Density Boundedness in Nonlocal Microglia Attraction–Repulsion Chemotaxis",
+      "title_ko": "비국소 인력-척력 미세아교세포 주화성 모형의 시간 균일 밀도 유계성",
+      "discipline": "immunology",
+      "cross_disciplines": [
+        "neuroscience"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 84,
+      "source": {
+        "citation": "A. Columbu, R. Díaz Fuentes & S. Frassu (2023), Uniform-in-time boundedness in a class of local and nonlocal nonlinear attraction-repulsion chemotaxis models with logistics, arXiv:2311.06526",
+        "authors": [
+          "A. Columbu",
+          "R. Díaz Fuentes",
+          "S. Frassu"
+        ],
+        "year": 2023,
+        "doi": null,
+        "arxiv": "2311.06526",
+        "url": "https://arxiv.org/abs/2311.06526",
+        "target_ref": "Model (N): equal sensitivity exponents & monotone net-repellent carrying-capacity barrier"
+      },
+      "biological_context": "Microglia in Alzheimer's disease and neuroinflammation aggregate via competing chemoattractant (β-amyloid) and chemorepellent signals. Proving uniform-in-time cell density bounds identifies the exact biochemical regime preventing pathological blow-up.",
+      "biological_context_ko": "알츠하이머병과 신경염증에서 미세아교세포는 유인 신호와 반발 신호의 경쟁을 통해 응집합니다. 순반발 생성과 로지스틱 억제가 작동할 때 세포 밀도가 시간에 관계없이 균일하게 유계됨을 증명해 병적 폭발 억제 조건을 규명합니다.",
+      "mathematical_statement": "For the no-flux attraction-repulsion chemotaxis system with equal sensitivity exponents and monotone net repellent ξ g(s) - χ f(s), any carrying-capacity barrier K dominating initial density u(0, ·) bounds u(t, x) ≤ K globally for all t ∈ [0, T].",
+      "equations": [
+        "∂_t u = ∇·((1+u)^{m-1}∇u) - ∇·(u(χ∇v - ξ∇w)) + λu - μu^r",
+        "u(0, x) ≤ K,  K ≥ (λ/μ)^{1/(r-1)}  ⇒  u(t, x) ≤ K"
+      ],
+      "open_question": "Verify the global uniform carrying-capacity density bound under no-flux integral test identities.",
+      "open_question_ko": "무유속 적분 항등식 하에서 초기 밀도를 지배하는 수용능력 장벽 K가 전역 상한이 됨을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: T = K = λ = μ = χ = ξ = 1, r = 2 > 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/MicrogliaChemotaxisBound.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/MicrogliaChemotaxisBound.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Uniform-in-Time Density Boundedness in Nonlocal Microglia Attraction–Repulsion Chemotaxis",
+          "label_ko": "비국소 인력-척력 미세아교세포 주화성 모형의 시간 균일 밀도 유계성",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/MicrogliaChemotaxisBound.lean",
+          "note": "Original first-solve statement (PR #225492) and Lean 4 proof (PR #230324) authored by @dr-jun and merged upstream."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2311.06526",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2311.06526",
+        "note": "Original first-solve statement (PR #225492) and Lean 4 proof (PR #230324) authored by @dr-jun and merged upstream."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "phylogenetic-root-ancestral-configurations",
+      "title": "Exact Maximum & Asymptotics of Phylogenetic Root Ancestral Configurations (OEIS A355118)",
+      "title_ko": "계통수 뿌리 조상 배열(Root Ancestral Configurations) 최댓값 및 점근 공식 (OEIS A355118)",
+      "discipline": "evolution",
+      "cross_disciplines": [
+        "genomics"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 78,
+      "source": {
+        "citation": "F. Disanto & N. A. Rosenberg (2022), OEIS A355118: Maximum number of nonequivalent root ancestral configurations",
+        "authors": [
+          "F. Disanto",
+          "N. A. Rosenberg"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://oeis.org/A355118",
+        "target_ref": "Exact closed form (2(n%3)² + 8(n%3) + 23)·3^(n/3)/27 and 3^(n/3) cube bounds"
+      },
+      "biological_context": "Ancestral configurations track distinct sets of gene lineages entering the root of a species tree under incomplete lineage sorting (multispecies coalescent). Bounding their maximum size controls the worst-case complexity of exact gene-tree likelihood algorithms.",
+      "biological_context_ko": "다종 합체 모형(불완전 계통 분류)에서 종 계통수의 뿌리로 들어가는 유전자 계통 조합의 수(조상 배열)는 계통유전체 우도 계산의 복잡도를 결정합니다. 최대 조상 배열 수의 정확한 닫힌 공식과 3^(n/3) 점근 경계를 증명합니다.",
+      "mathematical_statement": "For all n ≥ 1, the maximum number of nonequivalent root ancestral configurations satisfies maxSeq(n) = (2(n%3)² + 8(n%3) + 23)·3^(n/3)/27 (for n ≥ 6) and the tight cubic sandwich bounds 3^n ≤ 2·maxSeq(n)³ and maxSeq(n)³ ≤ 3^n (for n ≥ 9).",
+      "equations": [
+        "maxSeq(n) = (2(n mod 3)² + 8(n mod 3) + 23) · 3^{⌊n/3⌋} / 27  (n ≥ 6)",
+        "3^n ≤ 2 · maxSeq(n)³  ∧  maxSeq(n)³ ≤ 3^n  (n ≥ 9)"
+      ],
+      "open_question": "Verify the exact modular closed form and sharp exponential bounds for OEIS A355118 in Lean 4.",
+      "open_question_ko": "뿌리 조상 배열 최댓값의 모듈러 닫힌 공식과 정밀 지수 경계를 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: n = 9 satisfies both n ≥ 9 and n ≥ 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/PhylogeneticAncestralConfigs.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/PhylogeneticAncestralConfigs.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Exact Maximum & Asymptotics of Phylogenetic Root Ancestral Configurations (OEIS A355118)",
+          "label_ko": "계통수 뿌리 조상 배열(Root Ancestral Configurations) 최댓값 및 점근 공식 (OEIS A355118)",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/PhylogeneticAncestralConfigs.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194387, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "oeis-a355118",
+        "upstream_url": "https://lefttosolve.com/problems/oeis-a355118",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194387, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "rna-motzkin-motifs-a187259",
+      "title": "Clean-Room Proof of Mathar's Corrected 8-Term Recurrence for RNA Loop Motifs (OEIS A187259)",
+      "title_ko": "RNA 이차구조 루프 모티프(UH^jU·DH^jD·DH^jU) 8항 보정 점화식 클린룸 독자 증명 (OEIS A187259)",
+      "discipline": "genomics",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 78,
+      "source": {
+        "citation": "R. J. Mathar (2022), OEIS A187259: UH^jU, DH^jD and DH^jU motifs in peakless Motzkin paths (RNA secondary structures, corrected n ≥ 8)",
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://oeis.org/A187259",
+        "target_ref": "Corrected 8-term D-finite recurrence for n ≥ 8 (exact defect -384922 at n = 7)"
+      },
+      "biological_context": "Enumerating combined bulge, interior-loop, and junction transitions (`UH^jU`, `DH^jD`, `DH^jU`) across RNA secondary structures characterizes thermodynamic loop-entropy distributions. Formal verification also pinpoints the exact degree-7 boundary defect (-384922 at n = 7) where the recurrence begins.",
+      "biological_context_ko": "RNA 이차구조에서 벌지·내부루프·접합 전이(`UH^jU`, `DH^jD`, `DH^jU`) 총합을 세는 수열입니다. 2차 미분방정식의 우변 다항식 `-384922 x⁷ - 977438 x⁶`를 정확히 도출해 n=7의 오차를 규명하고 n ≥ 8 전 구간 성립을 클린룸 독자 증명했습니다.",
+      "mathematical_statement": "For T = 1 + XT + X²T(T-1) and G(1-X)(1-X²T²) = X⁵T²(3T-1)(T-1) in ℚ⟦X⟧, the coefficients of G satisfy the exact 8-term D-finite recurrence for all n ≥ 8.",
+      "equations": [
+        "G(1 - x)(1 - x² T²) = x⁵ T² (3T - 1)(T - 1)",
+        "P₂(x) G'' + P₁(x) G' + P₀(x) G = -384922 x⁷ - 977438 x⁶  ⇒  8-term recurrence (n ≥ 8)"
+      ],
+      "open_question": "Prove the corrected 8-term recurrence for all n ≥ 8 via exact inhomogeneous ODE elimination in ℚ⟦X⟧.",
+      "open_question_ko": "비동차 2차 미분방정식의 차수-7 우변을 유도해 n ≥ 8 보정 점화식을 클린룸 Lean 4로 독자 증명합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: n = 8 ≥ 8 and Motzkin radicand constant term equals 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/RNAMotzkinMotifsA187259.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/RNAMotzkinMotifsA187259.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Clean-Room Proof of Mathar's Corrected 8-Term Recurrence for RNA Loop Motifs (OEIS A187259)",
+          "label_ko": "RNA 이차구조 루프 모티프(UH^jU·DH^jD·DH^jU) 8항 보정 점화식 클린룸 독자 증명 (OEIS A187259)",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/RNAMotzkinMotifsA187259.lean",
+          "note": "100% clean-room Lean 4 proof written from scratch via radical elimination in ℚ⟦X⟧ without inspecting any upstream proof."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "oeis-a187259",
+        "upstream_url": "https://lefttosolve.com/problems/oeis-a187259",
+        "note": "100% clean-room Lean 4 proof written from scratch via radical elimination in ℚ⟦X⟧ without inspecting any upstream proof."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "phylogenetic-stairs2-maximum-balance",
+      "title": "Uniqueness of the Binary Echelon Tree Maximizing the stairs2 Phylogenetic Balance Index",
+      "title_ko": "계통수 균형 지수 stairs2의 최댓값 및 이진 계단수(Binary Echelon Tree) 유일성 정리",
+      "discipline": "evolution",
+      "cross_disciplines": [
+        "genomics"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 76,
+      "source": {
+        "citation": "B. Currie & K. Wicke (2024), On the maximum value of the stairs2 index, arXiv:2401.08838",
+        "authors": [
+          "B. Currie",
+          "K. Wicke"
+        ],
+        "year": 2024,
+        "doi": null,
+        "arxiv": "2401.08838",
+        "url": "https://arxiv.org/abs/2401.08838",
+        "target_ref": "Theorem 1: unique maximization of stairs2 by the binary echelon tree T_n^BE"
+      },
+      "biological_context": "Tree balance indices quantify macroevolutionary speciation asymmetry and viral transmission heterogeneity in phylogenetic reconstructions. Determining the exact unique maximizer of stairs2 for arbitrary leaf counts n completes the extremal baseline of the index.",
+      "biological_context_ko": "계통수 균형 지수는 종분화 비대칭성과 바이러스 전파 이질성을 정량화하는 핵심 진화생물학 지표입니다. 2의 거듭제곱이 아닌 임의의 잎 개수 n에서도 이진 계단수 T_n^BE가 stairs2 지수를 유일하게 최대화함을 증명합니다.",
+      "mathematical_statement": "For every n ≥ 1, the binary echelon tree `be n` has n leaves, achieves the global maximum of `stairs2` among all rooted binary trees with n leaves, and every maximizer is isomorphic to `be n`.",
+      "equations": [
+        "stairs2(T) = (1/(n-1)) ∑_v min(n_{v₁}, n_{v₂}) / max(n_{v₁}, n_{v₂})",
+        "T.leaves = n ⇒ T.stairs2 ≤ (be n).stairs2  (equality iff T ≃ be n)"
+      ],
+      "open_question": "Verify Theorem 1 (global extremality and uniqueness up to tree isomorphism) in Lean 4.",
+      "open_question_ko": "임의의 잎 수 n ≥ 1에서 이진 계단수의 stairs2 전역 최대성과 동형 유일성을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: single-leaf phylogenetic tree `BTree.leaf` has 1 leaf."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/PhylogeneticStairs2Max.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/PhylogeneticStairs2Max.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Uniqueness of the Binary Echelon Tree Maximizing the stairs2 Phylogenetic Balance Index",
+          "label_ko": "계통수 균형 지수 stairs2의 최댓값 및 이진 계단수(Binary Echelon Tree) 유일성 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/PhylogeneticStairs2Max.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194385, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2401.08838",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2401.08838",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194385, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "rna-motzkin-subwords-a190163",
+      "title": "Clean-Room Proof of Mathar's 7-Term Recurrence for RNA Unpaired-Loop Subwords (OEIS A190163)",
+      "title_ko": "RNA 이차구조 비쌍 루프 부분단어(dh^ju) 7항 점화식 클린룸 독자 증명 (OEIS A190163)",
+      "discipline": "genomics",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 76,
+      "source": {
+        "citation": "R. J. Mathar (2022), OEIS A190163: Subwords dh^ju (j ≥ 1) in peakless Motzkin paths (RNA secondary structures)",
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://oeis.org/A190163",
+        "target_ref": "7-term second-order D-finite recurrence for n ≥ 6"
+      },
+      "biological_context": "Subwords of the form `dh^ju` (a closing base pair, j unpaired bases, followed by an opening base pair) measure external and multibranch loop junctions across the entire ensemble of length-n RNA secondary structures.",
+      "biological_context_ko": "`dh^ju` 형태(닫히는 염기쌍–비쌍 염기 j개–열리는 염기쌍) 부분단어는 길이 n RNA 이차구조 앙상블 전체에서 외부 루프·다중분기 접합부의 출현 빈도를 정량화합니다. 근호 소거와 2차 미분항등식으로 7항 점화식을 클린룸 독자 증명했습니다.",
+      "mathematical_statement": "For T = 1 + XT + X²T(T-1) and G(1-X)(1-X²T²) = X⁵T²(T-1)² in ℚ⟦X⟧, the coefficients of G satisfy Mathar's exact 7-term quadratic-coefficient recurrence for all n ≥ 6.",
+      "equations": [
+        "T = 1 + x T + x² T(T - 1),   G(1 - x)(1 - x² T²) = x⁵ T² (T - 1)²",
+        "P₂(x) G'' + P₁(x) G' + P₀(x) G = 0  ⇒  7-term recurrence (n ≥ 6)"
+      ],
+      "open_question": "Derive the exact homogeneous 2nd-order linear ODE and prove Mathar's recurrence for all n ≥ 6 from scratch.",
+      "open_question_ko": "동차 2차 선형 미분방정식을 근호 소거로 유도해 n ≥ 6 전 구간 점화식을 클린룸 Lean 4로 독자 증명합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: n = 6 ≥ 6 and Motzkin radicand constant term equals 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/RNAMotzkinSubwordsA190163.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/RNAMotzkinSubwordsA190163.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Clean-Room Proof of Mathar's 7-Term Recurrence for RNA Unpaired-Loop Subwords (OEIS A190163)",
+          "label_ko": "RNA 이차구조 비쌍 루프 부분단어(dh^ju) 7항 점화식 클린룸 독자 증명 (OEIS A190163)",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/RNAMotzkinSubwordsA190163.lean",
+          "note": "100% clean-room Lean 4 proof written from scratch via radical elimination in ℚ⟦X⟧ without inspecting any upstream proof."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "oeis-a190163",
+        "upstream_url": "https://lefttosolve.com/problems/oeis-a190163",
+        "note": "100% clean-room Lean 4 proof written from scratch via radical elimination in ℚ⟦X⟧ without inspecting any upstream proof."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "clinical-adaptive-bounded-exposure",
+      "title": "Bounded Exposure to Inferior Treatments Under Randomized Adaptive Clinical Allocation",
+      "title_ko": "무작위 적응형 임상시험 배정에서 열등 치료 노출 유계성 한계",
+      "discipline": "clinical",
+      "cross_disciplines": [
+        "pharmacology"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 74,
+      "source": {
+        "citation": "arXiv:2611.02012 (2026), Randomized Adaptive Sequential Allocation and the Limits of Bounded Exposure to Inferior Treatments",
+        "authors": [
+          "arXiv:2611.02012 authors"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2611.02012",
+        "url": "https://arxiv.org/abs/2611.02012",
+        "target_ref": "Bounded-exposure survival under smooth randomized response-adaptive rules"
+      },
+      "biological_context": "Response-adaptive clinical trials aim to protect enrolled patients from receiving an inferior drug while maintaining valid statistical inference. While deterministic greedy rules achieve bounded expected exposure to the worse arm, regulatory trials require randomization to prevent selection bias.",
+      "biological_context_ko": "반응-적응형 임상시험은 통계적 검정력을 유지하면서도 환자가 열등한 치료군에 배정되는 위험을 최소화해야 합니다. 결정론적 규칙과 달리 편향 방지를 위한 매끄러운 무작위 배정에서도 열등 치료 노출의 유계성이 유지되는지 규명하는 문제입니다.",
+      "mathematical_statement": "For two-arm sequential clinical trials with arm means μ₁ > μ₂, determine the sharp class of smooth randomized allocation probabilities p_n = ψ(Δ̂_n) for which expected inferior-arm assignments E[N₂(T)] remain uniformly bounded as T → ∞ without sacrificing consistency.",
+      "equations": [
+        "P(A_n = 1 | F_{n-1}) = ψ(μ̂_{1,n-1} - μ̂_{2,n-1})",
+        "sup_{T ≥ 1} E[N_2(T)] < ∞  vs  Ω(log T)"
+      ],
+      "open_question": "Determine whether bounded expected exposure to the inferior treatment survives under non-degenerate smooth randomized sequential allocation rules.",
+      "open_question_ko": "비퇴화 매끄러운 무작위 순차 배정 규칙 하에서도 열등 치료군 기대 배정 수의 유계성이 성립할 수 있는지 판별하는 문제입니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean 4 `theorem nonvacuous`: burn-in m = 1, θ_false = 0 < θ_true = 1, and logistic allocation G(x) = (1 + tanh x)/2 strictly inside (0, 1)."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/ClinicalAdaptiveExposure.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/ClinicalAdaptiveExposure.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Almost-sure asymptotic allocation limit for monotone adaptive clinical trials",
+          "label_ko": "단조 적응형 임상 배정 비율의 거의 확실한 점근 수렴 증명",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/ClinicalAdaptiveExposure.lean",
+          "note": "0-sorry Lean 4 strong-law proof showing N_A(n)/n → G(θ_A - θ_B) and bounded inferior-arm exposure."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2611.02012",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2611.02012",
+        "note": "Independent Lean 4 proof authored by @dr-jun (PR #194065) on the Apache-2.0 statement with added non-vacuity witness."
+      }
+    },
+    {
+      "id": "sir-unnormalized-error-counterexample",
+      "title": "Counterexample Separating Cumulative vs Time-Averaged Disease-Free Error in Switching SIR Models",
+      "title_ko": "전환 확률 SIR 감염병 모형의 누적 무병 오차와 시간평균 안정성 분리 반례",
+      "discipline": "epidemiology",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 74,
+      "source": {
+        "citation": "MathOverflow 432360 (2022), Asymptotic behaviors of equilibrium points of a switching SDE with Levy jumps",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/432360",
+        "target_ref": "Exact two-sided bound on unnormalized cumulative error ∫₀ᵀ ((S-1)² + I² + R) dt"
+      },
+      "biological_context": "Stochastic SIR epidemic models with environmental regime switching use Lyapunov inequalities to prove extinction when R₀ < 1. Clarifying the difference between unnormalized cumulative error and Cesàro time-averaged convergence prevents false stability claims.",
+      "biological_context_ko": "환경 상태 전환이 있는 확률적 SIR 감염병 모형에서는 기초감염재생산수 R₀ < 1일 때 질병 소멸을 랴푸노프 적분으로 판정합니다. 비정규화 누적 오차와 시간평균 수렴의 결정적 차이를 명시적 해와 양측 경계로 증명합니다.",
+      "mathematical_statement": "For the zero-noise specialization (all rates 1, R₀ = 1/3 < 1) with initial condition (1, 1, 1), the unnormalized cumulative error C(T) = ∫₀ᵀ ((S-1)² + I² + R) dt satisfies 1 - e^{-T} ≤ C(T) ≤ 5/2 and C(T)/T → 0, yet fails to tend to 0 as T → ∞.",
+      "equations": [
+        "1 - e^{-T} ≤ ∫₀ᵀ ((S-1)² + I² + R) dt ≤ 5/2",
+        "C(T)/T → 0  but  ¬(C(T) → 0)"
+      ],
+      "open_question": "Verify the exact two-sided cumulative error bounds and boundary obstruction in Lean 4.",
+      "open_question_ko": "비정규화 누적 오차의 양측 경계, 시간평균 0 수렴, 누적 극한 비소멸을 모두 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: disease-free trajectory (1, 0, 0) has cumulative error 0 on [0, 1]."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SIRErrorCounterexample.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SIRErrorCounterexample.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Counterexample Separating Cumulative vs Time-Averaged Disease-Free Error in Switching SIR Models",
+          "label_ko": "전환 확률 SIR 감염병 모형의 누적 무병 오차와 시간평균 안정성 분리 반례",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SIRErrorCounterexample.lean",
+          "note": "Original first-solve statement (PR #225486) and Lean 4 proof (PR #226396) authored by @dr-jun and merged upstream."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-432360",
+        "upstream_url": "https://lefttosolve.com/problems/mo-432360",
+        "note": "Original first-solve statement (PR #225486) and Lean 4 proof (PR #226396) authored by @dr-jun and merged upstream."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "sis-relative-vulnerabilities",
+      "title": "Exact Linear-System Characterization of Node Vulnerabilities in Stochastic SIS Epidemics",
+      "title_ko": "확률적 SIS 감염병 네트워크의 개체별 상대 취약도 선형계 유일 해 정리",
+      "discipline": "epidemiology",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 74,
+      "source": {
+        "citation": "MathOverflow 154538 (2014), Relative vulnerabilities in SIS epidemic model",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2014,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/154538",
+        "target_ref": "Unique finite linear systems determining occupation, hitting, and vulnerability rankings"
+      },
+      "biological_context": "Ranking individuals or wards by infection vulnerability in finite-population stochastic SIS models informs targeted vaccination and hospital infection control. Reducing expected occupation and first-hitting metrics to unique finite linear systems yields exact rankings.",
+      "biological_context_ko": "유한 집단 확률적 SIS 감염병 모형에서 각 개체나 병동의 상대적 감염 취약도 순위를 계산하는 것은 표적 백신·방역 전략의 핵심입니다. 기대 체류시간·최초 감염 확률이 유한 선형방정식계의 유일해로 결정됨을 증명합니다.",
+      "mathematical_statement": "For any finite-state stochastic SIS model with guaranteed extinction from nonempty initial set, every vertex i admits unique score vectors solving the linear Bellman equations and matching the summable occupation and first-hitting series.",
+      "equations": [
+        "(I - P_occ) u = r_occ,   (I - P_hit) h = r_hit   (unique solution)",
+        "score(i) = ∑_{n=0}^∞ E[reward_n(i)]"
+      ],
+      "open_question": "Verify uniqueness of the finite linear score systems and summability of SIS vulnerability series in Lean 4.",
+      "open_question_ko": "확률적 SIS 취약도 선형계의 해 유일성과 기대값 급수 수렴성을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: singleton nonempty initial set {0} on Fin 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SISRelativeVulnerabilities.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SISRelativeVulnerabilities.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Exact Linear-System Characterization of Node Vulnerabilities in Stochastic SIS Epidemics",
+          "label_ko": "확률적 SIS 감염병 네트워크의 개체별 상대 취약도 선형계 유일 해 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SISRelativeVulnerabilities.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194062)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-154538",
+        "upstream_url": "https://lefttosolve.com/problems/mo-154538",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194062)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "private-survival-analysis-testing",
+      "title": "Pure Differential Privacy of the Laplace Mechanism in Clinical Survival Analysis",
+      "title_ko": "임상 생존분석 가설검정에서의 라플라스 메커니즘 순수 차분프라이버시 보장",
+      "discipline": "clinical",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 72,
+      "source": {
+        "citation": "E. K. H. Hung & Y. Yu (2026), Differentially private hypothesis testing in survival analysis, arXiv:2605.16906",
+        "authors": [
+          "E. K. H. Hung",
+          "Y. Yu"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2605.16906",
+        "url": "https://arxiv.org/abs/2605.16906",
+        "target_ref": "Appendix D, Lemma 11 (Laplace mechanism pure ε-DP)"
+      },
+      "biological_context": "Sharing Kaplan-Meier and log-rank test statistics from oncology and clinical cohorts risks re-identifying individual patients. Formalizing exact ε-differential privacy guarantees for vector Laplace mechanisms provides rigorous mathematical protection for clinical trial data release.",
+      "biological_context_ko": "종양학·임상 코호트의 생존곡선 및 로그순위 검정 통계량을 공개할 때 환자 재식별 위험이 발생합니다. 다차원 라플라스 잡음 메커니즘의 순수 ε-차분프라이버시를 형식 검증하면 임상데이터 공개의 법적·윤리적 안전성을 수학적으로 보증할 수 있습니다.",
+      "mathematical_statement": "For any dataset adjacency relation and vector statistic f : D → ℝ^d with bounded L1 global sensitivity Δ = sup_{x~y} ‖f(x) - f(y)‖₁, adding independent centered Laplace(Δ/ε) noise satisfies P[M(x) ∈ S] ≤ e^ε P[M(y) ∈ S] for every measurable set S.",
+      "equations": [
+        "Δ = sup_{x ~ y} ∑_{i=1}^d |f_i(x) - f_i(y)|",
+        "ℙ(M(x) ∈ S) ≤ e^ε ℙ(M(y) ∈ S)  ∀ measurable S"
+      ],
+      "open_question": "Verify pure ε-differential privacy of the product Laplace density (including zero-sensitivity Dirac limit) in Lean 4.",
+      "open_question_ko": "민감도 0의 디랙 극한을 포함해 곱 라플라스 분포 메커니즘의 순수 ε-차분프라이버시를 Lean 4로 완전 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: ε = 1 > 0 and adjacent 1D statistics ![0], ![1] with exact L1 distance 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/PrivateSurvivalLaplace.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/PrivateSurvivalLaplace.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Pure Differential Privacy of the Laplace Mechanism in Clinical Survival Analysis",
+          "label_ko": "임상 생존분석 가설검정에서의 라플라스 메커니즘 순수 차분프라이버시 보장",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/PrivateSurvivalLaplace.lean",
+          "note": "Original measure-theoretic Lean 4 proof authored by @dr-jun (PR #192711)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2605.16906",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2605.16906",
+        "note": "Original measure-theoretic Lean 4 proof authored by @dr-jun (PR #192711)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "rna-motzkin-paths-a190160",
+      "title": "Clean-Room Proof of Mathar's 10-Term Recurrence for Restricted RNA Motzkin Paths (OEIS A190160)",
+      "title_ko": "제한된 RNA 모츠킨 경로 10항 점화식 클린룸 독자 증명 (OEIS A190160)",
+      "discipline": "genomics",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 72,
+      "source": {
+        "citation": "R. J. Mathar (2022), OEIS A190160: Peakless Motzkin paths avoiding uh^ju and dh^jd subwords (RNA secondary structures)",
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://oeis.org/A190160",
+        "target_ref": "10-term linear D-finite recurrence for n ≥ 9"
+      },
+      "biological_context": "Peakless Motzkin paths avoiding consecutive-step loop motifs `uh^ju` and `dh^jd` model restricted RNA secondary structures with constrained unpaired-base transitions between stems. Proving the exact D-finite recurrence enables O(n) exact state-space counting.",
+      "biological_context_ko": "연속 구간 모티프(`uh^ju`, `dh^jd`)를 피하는 봉우리 없는 모츠킨 경로는 줄기 사이 비쌍 염기 전이가 제한된 RNA 이차구조를 표현합니다. 생성함수의 10항 선형 점화식을 타인 풀이 참조 없이 대수 미분으로 처음부터 독자 증명했습니다.",
+      "mathematical_statement": "Every formal power series G ∈ ℚ⟦X⟧ satisfying (1-X)G = (1-X) + X(1-X)G + X²G(X + (1-X)²(G - XG - 1)) obeys Mathar's 10-term recurrence for all n ≥ 9.",
+      "equations": [
+        "(1 - x) G = (1 - x) + x(1 - x) G + x² G (x + (1 - x)²(G - x G - 1))",
+        "P₁(x) G'(x) + P₀(x) G(x) = R₆(x)  ⇒  10-term recurrence for n ≥ 9"
+      ],
+      "open_question": "Prove Mathar's 10-term holonomic recurrence directly from the algebraic functional equation in ℚ⟦X⟧.",
+      "open_question_ko": "대수적 함수방정식으로부터 1차 미분방정식을 유도해 10항 점화식을 클린룸 Lean 4로 독자 증명합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: n = 9 ≥ 9 and constant coefficients of (1-X) and B(X) are 1 and -1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/RNAMotzkinPathsA190160.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/RNAMotzkinPathsA190160.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Clean-Room Proof of Mathar's 10-Term Recurrence for Restricted RNA Motzkin Paths (OEIS A190160)",
+          "label_ko": "제한된 RNA 모츠킨 경로 10항 점화식 클린룸 독자 증명 (OEIS A190160)",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/RNAMotzkinPathsA190160.lean",
+          "note": "100% clean-room Lean 4 proof written from scratch via algebraic differentiation in ℚ⟦X⟧ without inspecting any upstream proof."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "oeis-a190160",
+        "upstream_url": "https://lefttosolve.com/problems/oeis-a190160",
+        "note": "100% clean-room Lean 4 proof written from scratch via algebraic differentiation in ℚ⟦X⟧ without inspecting any upstream proof."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "coupled-oscillator-heteroclinic-stability",
+      "title": "Dominant Negative Real Root for Heteroclinic Cycle Stability in Coupled Biological Oscillator Rings",
+      "title_ko": "결합 생물·신경 진동자 링의 이종클리닉 순환 안정성 특성다항식 지배 음근 정리",
+      "discipline": "neuroscience",
+      "cross_disciplines": [
+        "evolution"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 70,
+      "source": {
+        "citation": "C. M. Postlethwaite & R. Sturman (2022), Stability of heteroclinic cycles in rings of coupled oscillators, arXiv:2202.10607",
+        "authors": [
+          "C. M. Postlethwaite",
+          "R. Sturman"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": "2202.10607",
+        "url": "https://arxiv.org/abs/2202.10607",
+        "target_ref": "Proposition 1, Case 2(a): largest-modulus negative real root"
+      },
+      "biological_context": "Rings of inhibitory coupled neural oscillators and rock-paper-scissors ecological cycles exhibit sequential switching along heteroclinic networks. Stability depends on the leading eigenvalue of a cyclic transition matrix polynomial P(z).",
+      "biological_context_ko": "억제성 결합 신경 진동자 링과 생태계 순환 경쟁 네트워크에서는 이종클리닉 궤도를 따라 순차적 발화가 전환됩니다. 전이행렬 특성다항식의 최대 절댓값 근이 음의 실근임을 증명해 신경 리듬 순환의 안정성을 판별합니다.",
+      "mathematical_statement": "For integers 1 ≤ J < q with J odd, q even, and δ > 0, the transition polynomial P(z) = ∑_{k=J}^q z^k - δ ∑_{k=0}^{J-1} z^k has a negative real root r < 0 of maximal modulus |z| ≤ -r over all complex roots and strictly dominating all positive real roots.",
+      "equations": [
+        "P(z) = ∑_{k=J}^q z^k - δ ∑_{k=0}^{J-1} z^k",
+        "∃ r < 0, P(r) = 0 ∧ (∀ z, P(z) = 0 → |z| ≤ -r)"
+      ],
+      "open_question": "Verify existence and strict modulus dominance of the negative real root of P(z) in Lean 4.",
+      "open_question_ko": "특성다항식 P(z)의 최대 절댓값 음의 실근 존재성과 엄격 지배성을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: J = 1 (odd), q = 2 (even), δ = 1 > 0."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/CoupledOscillatorHeteroclinic.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/CoupledOscillatorHeteroclinic.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Dominant Negative Real Root for Heteroclinic Cycle Stability in Coupled Biological Oscillator Rings",
+          "label_ko": "결합 생물·신경 진동자 링의 이종클리닉 순환 안정성 특성다항식 지배 음근 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/CoupledOscillatorHeteroclinic.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195515)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2202.10607",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2202.10607",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195515)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "gene-regulatory-monotone-boolean",
+      "title": "Joint Realizability & Bijection of Positive Monotone Boolean Functions in Gene Regulatory Networks",
+      "title_ko": "유전자 조절 네트워크의 양의 단조 불리언 함수 결합 실현가능성 및 전단사 정리",
+      "discipline": "genomics",
+      "cross_disciplines": [
+        "development"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 68,
+      "source": {
+        "citation": "P. Crawford-Kahrl, B. Cummins & T. Gedeon (2020), Joint Realizability of Monotone Boolean functions, arXiv:2012.01516",
+        "authors": [
+          "P. Crawford-Kahrl",
+          "B. Cummins",
+          "T. Gedeon"
+        ],
+        "year": 2020,
+        "doi": null,
+        "arxiv": "2012.01516",
+        "url": "https://arxiv.org/abs/2012.01516",
+        "target_ref": "Lemmas 4.10, 4.17 & Propositions 4.11–4.12 (floor/ceiling collapse & η bijection)"
+      },
+      "biological_context": "Switching ODE models of transcriptional gene regulatory networks induce state-transition graphs determined by monotone Boolean logic gates. Establishing the recursive bijection η characterizes all biologically realizable regulatory logic tables.",
+      "biological_context_ko": "전사 유전자 조절 네트워크의 스위칭 미분방정식 모형은 단조 불리언 논리 게이트로 상태 전이 그래프를 결정합니다. 바닥·천장 축약 포함관계와 재귀 전단사 사상 η를 증명해 생물학적으로 실현 가능한 유전자 조절 규칙 전체를 분류합니다.",
+      "mathematical_statement": "For positive monotone Boolean functions MBF⁺(n) ordered by truth-set inclusion, coordinate collapses satisfy Col_i(True(f)∩F_i) ⊆ Col_i(True(f)∩C_i), order preservation on floors and ceilings, and the pairing map η : {(f,g) | f ≺ g} → MBF⁺(n+1) is a bijection.",
+      "equations": [
+        "Col_i(True(f) ∩ F_i) ⊆ Col_i(True(f) ∩ C_i)",
+        "η : { (f, g) ∈ MBF⁺(n)² | f ≺ g }  ≃  MBF⁺(n + 1)"
+      ],
+      "open_question": "Verify Lemma 4.10, Propositions 4.11–4.12, and the η bijection Lemma 4.17 in Lean 4.",
+      "open_question_ko": "유전자 조절 단조 불리언 함수의 바닥·천장 축약 정리들과 전단사 사상 η를 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: 1-variable projection gate f(v) = v 0 ∈ MBF⁺(1)."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/GeneRegulatoryMonotone.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/GeneRegulatoryMonotone.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Joint Realizability & Bijection of Positive Monotone Boolean Functions in Gene Regulatory Networks",
+          "label_ko": "유전자 조절 네트워크의 양의 단조 불리언 함수 결합 실현가능성 및 전단사 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/GeneRegulatoryMonotone.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195511)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2012.01516",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2012.01516",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195511)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "rna-branching-configurations-sankoff",
+      "title": "Sankoff RNA Secondary-Structure Branching Configurations Recurrence (OEIS A176006)",
+      "title_ko": "Sankoff RNA 이차구조 분기 배열 수 점화식 증명 (OEIS A176006)",
+      "discipline": "genomics",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 64,
+      "source": {
+        "citation": "D. Sankoff (1985) & R. J. Mathar (2012), OEIS A176006: Number of branching configurations of RNA with n or fewer hairpins",
+        "authors": [
+          "D. Sankoff",
+          "R. J. Mathar"
+        ],
+        "year": 2012,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://oeis.org/A176006",
+        "target_ref": "Mathar's 4-term linear recurrence for Sankoff RNA hairpin branching series"
+      },
+      "biological_context": "Counting valid multi-loop branching topologies of RNA molecules with n hairpins underlies dynamic programming algorithms for RNA secondary structure folding and thermodynamic partition functions.",
+      "biological_context_ko": "n개 이하의 헤어핀을 갖는 RNA 분자의 이차구조 분기 위상 개수를 정확히 세는 점화식은 RNA 접힘 예측 동적계획법과 열역학적 분배함수 계산의 기초입니다.",
+      "mathematical_statement": "For the RNA branching generating function A(x) = (3 - x - √(1 - 6x + x²))/(2(1 - x)), its coefficients a(n) satisfy n a(n) + (9 - 7n) a(n-1) + (7n - 12) a(n-2) + (3 - n) a(n-3) = 0 for all n ≥ 3.",
+      "equations": [
+        "A(x) = (3 - x - √(1 - 6x + x²)) / (2(1 - x))",
+        "n a_n + (9 - 7n) a_{n-1} + (7n - 12) a_{n-2} + (3 - n) a_{n-3} = 0  (n ≥ 3)"
+      ],
+      "open_question": "Verify Mathar's 4-term holonomic recurrence for Sankoff's RNA branching generating function in ℚ⟦X⟧.",
+      "open_question_ko": "형식 멱급수 미분을 통해 Sankoff RNA 분기 생성함수의 4항 점화식을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: n = 3 ≥ 3 and constant term of radicand 1 - 6X + X² equals 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/RNABranchingSankoff.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/RNABranchingSankoff.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Sankoff RNA Secondary-Structure Branching Configurations Recurrence (OEIS A176006)",
+          "label_ko": "Sankoff RNA 이차구조 분기 배열 수 점화식 증명 (OEIS A176006)",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/RNABranchingSankoff.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193867, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "oeis-a176006",
+        "upstream_url": "https://lefttosolve.com/problems/oeis-a176006",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193867, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "sirs-epidemic-stability-analysis",
+      "title": "Disease-Free Equilibria, Spectrum & Global Lyapunov Stability of a 4-Compartment SIRS Model",
+      "title_ko": "4-구획 SIRS 감염병 모형의 무병 평형점, 특성다항식 및 전역 랴푸노프 안정성",
+      "discipline": "epidemiology",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 64,
+      "source": {
+        "citation": "MathOverflow 188409 (2014), SIRS Stability Analysis",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2014,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/188409",
+        "target_ref": "Exact Jacobian characteristic polynomial & global Lyapunov energy decay when a·s ≤ b+r"
+      },
+      "biological_context": "Waning-immunity SIRS epidemic dynamics with mortality compartment capture recurrent respiratory pathogens. Proving both the exact Jacobian spectrum and a global Lyapunov function confirms disease elimination below the basic reproduction threshold.",
+      "biological_context_ko": "면역 소실과 사망 구획을 포함한 SIRS 감염병 모형은 재감염성 호흡기 질환의 동역학을 기술합니다. 자코비안 특성다항식의 정확한 인수분해와 전역 랴푸노프 에너지 함수의 단조 감소를 함께 증명해 감염 소멸 역치를 확립합니다.",
+      "mathematical_statement": "For positive rates a, b, z, r > 0: (i) equilibria satisfy I = R = 0; (ii) the Jacobian at (s, 0, 0, d) has charpoly X²(X+z)(X-(a·s-b-r)); (iii) whenever a·s ≤ b+r, the Lyapunov energy V(x) is positive definite and non-increasing along trajectories.",
+      "equations": [
+        "det(λI - J(s,0,0,d)) = λ²(λ + z)(λ - (as - b - r))",
+        "a s ≤ b + r  ⇒  dV/dt ≤ 0"
+      ],
+      "open_question": "Verify equilibria, exact Jacobian characteristic polynomial, and global Lyapunov monotonicity in Lean 4.",
+      "open_question_ko": "무병 평형점 분류, 자코비안 특성다항식, 전역 랴푸노프 감소 정리를 Lean 4로 일괄 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: a = b = z = r = s = 1, d = 0 satisfies a·s = 1 ≤ 2 = b+r."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SIRSStabilityAnalysis.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SIRSStabilityAnalysis.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Disease-Free Equilibria, Spectrum & Global Lyapunov Stability of a 4-Compartment SIRS Model",
+          "label_ko": "4-구획 SIRS 감염병 모형의 무병 평형점, 특성다항식 및 전역 랴푸노프 안정성",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SIRSStabilityAnalysis.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193817)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-188409",
+        "upstream_url": "https://lefttosolve.com/problems/mo-188409",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193817)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "morris-lecar-neuron-equilibrium",
+      "title": "Global Existence of Membrane-Potential Equilibria in the Morris–Lecar Neuron Model",
+      "title_ko": "모리스-르카(Morris–Lecar) 뉴런 막전위 모형의 평형점 전역 존재성 증명",
+      "discipline": "physiology",
+      "cross_disciplines": [
+        "neuroscience"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 62,
+      "source": {
+        "citation": "N. M. Matzakos & C. Sfyrakis (2026), Comparing Physics-Informed and Neural ODE Approaches for Modeling Nonlinear Biological Systems: A Case Study Based on the Morris-Lecar Model, arXiv:2603.26921",
+        "authors": [
+          "N. M. Matzakos",
+          "C. Sfyrakis"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2603.26921",
+        "url": "https://arxiv.org/abs/2603.26921",
+        "target_ref": "Proposition 1 (equilibrium existence for arbitrary applied current I)"
+      },
+      "biological_context": "The Morris–Lecar conductance-based model captures excitable calcium/potassium firing in neurons and muscle fibers. Proving that every applied input current I admits a resting equilibrium (V*, N*) anchors bifurcation and PINN/Neural-ODE benchmarks.",
+      "biological_context_ko": "모리스-르카 이온채널 전도도 모형은 신경세포와 근섬유의 칼슘·칼륨 활동전위 발화를 기술하는 대표적 생리학 모형입니다. 임의의 외부 자극 전류 I에 대해 정지 평형점 (V*, N*)이 항상 존재함을 엄밀히 증명합니다.",
+      "mathematical_statement": "For any capacitance C ≠ 0, positive maximal conductances g_Ca, g_K, g_L > 0, nonzero gating slopes V₂, V₄ ≠ 0, and arbitrary applied current I ∈ ℝ, there exists (V*, N*) ∈ ℝ² where both dV/dt = 0 and dN/dt = 0.",
+      "equations": [
+        "C V' = -g_Ca M_∞(V)(V - V_Ca) - g_K N(V - V_K) - g_L(V - V_L) + I",
+        "N' = φ (N_∞(V) - N) / τ_N(V)"
+      ],
+      "open_question": "Prove existence of at least one resting equilibrium (V*, N*) via intermediate value bounds across all conductance regimes.",
+      "open_question_ko": "모든 양의 이온 전도도 영역에서 사잇값 정리를 통해 평형점 (V*, N*)의 존재성을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: unit conductances C = g_Ca = g_K = g_L = V₂ = V₄ = 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/MorrisLecarEquilibrium.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Global Existence of Membrane-Potential Equilibria in the Morris–Lecar Neuron Model",
+          "label_ko": "모리스-르카(Morris–Lecar) 뉴런 막전위 모형의 평형점 전역 존재성 증명",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194060, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2603.26921",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2603.26921",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194060, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "intracellular-lipolysis-diglyceride-cap",
+      "title": "Quasi-Steady-State Diglyceride Half-Cap in Intracellular Lipolysis",
+      "title_ko": "세포 내 지질분해(Lipolysis) 준정상상태 다이글리세라이드 농도 1/2 상한 정리",
+      "discipline": "biochemistry",
+      "cross_disciplines": [
+        "physiology"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 58,
+      "source": {
+        "citation": "J. Eliaš, K. Fellner, P. Hofer, M. Oberer, R. Schreiber & R. Zechner (2022), The potential roles of transacylation in intracellular lipolysis and related QSSA approximations, arXiv:2209.06667",
+        "authors": [
+          "J. Eliaš",
+          "K. Fellner",
+          "P. Hofer",
+          "M. Oberer",
+          "R. Schreiber",
+          "R. Zechner"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": "2209.06667",
+        "url": "https://arxiv.org/abs/2209.06667",
+        "target_ref": "Lemma 4.1 (diglyceride upper bound q̃ ≤ 1/2)"
+      },
+      "biological_context": "Adipose triglyceride breakdown by ATGL and HSL regulates systemic lipid homeostasis and metabolic disease. Transacylation alters intermediate diglyceride accumulation; Lemma 4.1 provides an exact parameter threshold guaranteeing diglyceride stays below half-saturation.",
+      "biological_context_ko": "지방세포의 ATGL·HSL 효소에 의한 중성지방 분해는 대사질환과 에너지 항상성의 핵심입니다. 트랜스아실화 반응이 포함된 준정상상태 모형에서 중간 대사물인 다이글리세라이드 농도가 1/2 이하로 유지되는 정확한 효소 속도 조건을 증명합니다.",
+      "mathematical_statement": "For K, V > 0, κ, s, q ≥ 0 satisfying V ≥ 4/(1 + 2κ) and the QSSA algebraic balance 2κ q² + q/(1+q) = (s/(K+s))/V, the diglyceride steady state necessarily satisfies q ≤ 1/2.",
+      "equations": [
+        "2 κ q² + q/(1 + q) = (s / (K + s)) / V",
+        "V ≥ 4 / (1 + 2 κ)  ⇒  q ≤ 1/2"
+      ],
+      "open_question": "Verify the exact QSSA diglyceride cap q ≤ 1/2 across all non-negative substrate concentrations.",
+      "open_question_ko": "임의의 기질 농도에서 매개변수 조건 V ≥ 4/(1+2κ)가 q ≤ 1/2을 강제함을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: V = 4, κ = 0, K = 1, s = 0, q = 0 satisfies all hypotheses."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/IntracellularLipolysisCap.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/IntracellularLipolysisCap.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Quasi-Steady-State Diglyceride Half-Cap in Intracellular Lipolysis",
+          "label_ko": "세포 내 지질분해(Lipolysis) 준정상상태 다이글리세라이드 농도 1/2 상한 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/IntracellularLipolysisCap.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194699, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2209.06667",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2209.06667",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194699, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "rna-secondary-structure-blocks",
+      "title": "McGarvey's Generating-Function Identity for RNA Secondary-Structure Blocks (OEIS A110320)",
+      "title_ko": "RNA 이차구조 블록 수에 대한 McGarvey 생성함수 항등식 증명 (OEIS A110320)",
+      "discipline": "genomics",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 56,
+      "source": {
+        "citation": "G. McGarvey (2007), OEIS A110320: Number of blocks in all RNA secondary structures with n nodes",
+        "authors": [
+          "G. McGarvey"
+        ],
+        "year": 2007,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://oeis.org/A110320",
+        "target_ref": "Identity a(n) = (A051292(n+2) - A051286(n+1)) / 2 for n ≥ 1"
+      },
+      "biological_context": "RNA secondary structures correspond to restricted noncrossing partitions of nucleotide positions; counting connected blocks across all length-n structures quantifies structural modularity in non-coding RNA ensembles.",
+      "biological_context_ko": "RNA 이차구조는 염기서열 위치의 제한된 비교차 분할로 모델링됩니다. 길이 n의 모든 RNA 구조에 포함된 블록 총수를 인접 모츠킨 수열의 차로 표현하는 McGarvey 추측을 증명합니다.",
+      "mathematical_statement": "With S² = 1 - 2X - X² - 2X³ + X⁴, 2X² S A = 1 - X - X² - S, B S = 1 - X² + S, and C S = 1 in ℚ⟦X⟧, the RNA block count satisfies coeff n A = (coeff (n+2) B - coeff (n+1) C) / 2 for every n ≥ 1.",
+      "equations": [
+        "S² = 1 - 2x - x² - 2x³ + x⁴",
+        "a(n) = (A051292(n+2) - A051286(n+1)) / 2  (n ≥ 1)"
+      ],
+      "open_question": "Verify McGarvey's exact RNA secondary-structure block identity over formal power series.",
+      "open_question_ko": "형식 멱급수 대수 항등식을 통해 RNA 이차구조 블록 수 공식을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: n = 1 and radicand constant term equals 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/RNASecondaryBlocks.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/RNASecondaryBlocks.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "McGarvey's Generating-Function Identity for RNA Secondary-Structure Blocks (OEIS A110320)",
+          "label_ko": "RNA 이차구조 블록 수에 대한 McGarvey 생성함수 항등식 증명 (OEIS A110320)",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/RNASecondaryBlocks.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193769)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "oeis-a110320",
+        "upstream_url": "https://lefttosolve.com/problems/oeis-a110320",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193769)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "michaelis-menten-ode-kinetics",
+      "title": "Reciprocal Abel-ODE Reduction of Michaelis–Menten Enzyme Kinetics",
+      "title_ko": "미카엘리스-멘텐 효소 반응속도론 1차 상미분방정식의 아벨 방정식 정밀 변환",
+      "discipline": "pharmacology",
+      "cross_disciplines": [
+        "biochemistry"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 52,
+      "source": {
+        "citation": "MathOverflow 209609 (2015), First order ODE from Michaelis–Menten kinetics",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2015,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/209609",
+        "target_ref": "Reciprocal u = 1/x transformation to Abel ODE of the first kind"
+      },
+      "biological_context": "Michaelis–Menten enzyme kinetics governs saturable hepatic drug clearance and receptor catalysis. Reducing its implicit concentration ODE via reciprocal substitution to a canonical Abel equation enables closed-form asymptotics and exact pharmacokinetic solver checks.",
+      "biological_context_ko": "미카엘리스-멘텐 효소 반응속도론은 간 대사 약물 청소율과 수용체 촉매 반응의 핵심 모형입니다. 역수 치환을 통해 표준 제1종 아벨 방정식으로 동치 변환함을 형식 증명하면 약물동역학 수치해석의 정확도를 보증할 수 있습니다.",
+      "mathematical_statement": "On any open interval (l, r) where x(y) ≠ 0, x satisfies x'(y) = A₀ + A₁ x + A₂ y + B y / x if and only if u(y) = x(y)⁻¹ satisfies the first-kind Abel ODE u'(y) = -A₁ u - (A₀ + A₂ y) u² - B y u³.",
+      "equations": [
+        "x'(y) = A₀ + A₁ x(y) + A₂ y + B y / x(y)",
+        "u'(y) = -A₁ u - (A₀ + A₂ y) u² - B y u³   (u = 1/x)"
+      ],
+      "open_question": "Prove the bidirectional equivalence of the Michaelis–Menten ODE and its reciprocal Abel equation on nonsingular intervals.",
+      "open_question_ko": "비특이 구간에서 미카엘리스-멘텐 ODE와 역수 아벨 방정식 사이의 양방향 동치성을 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: constant positive profile x ≡ 1 on (0, 1)."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/MichaelisMentenAbelODE.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/MichaelisMentenAbelODE.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Reciprocal Abel-ODE Reduction of Michaelis–Menten Enzyme Kinetics",
+          "label_ko": "미카엘리스-멘텐 효소 반응속도론 1차 상미분방정식의 아벨 방정식 정밀 변환",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/MichaelisMentenAbelODE.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194200, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-209609",
+        "upstream_url": "https://lefttosolve.com/problems/mo-209609",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194200, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "saturable-logistic-growth-kinetics",
+      "title": "Boundedness, Monotonicity & Half-Saturation of Monod/Michaelis–Menten Growth Response",
+      "title_ko": "포화 로지스틱·모노드(Monod) 생장 응답 함수의 유계성·단조성 및 반포화 상수 증명",
+      "discipline": "oncology",
+      "cross_disciplines": [
+        "biochemistry"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 45,
+      "source": {
+        "citation": "MathOverflow 273258 (2017), Purpose of using a saturable logistic-like term",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2017,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/273258",
+        "target_ref": "Four structural properties of saturable response f(P) = P/(k+P)"
+      },
+      "biological_context": "Tumor proliferation under limited nutrients, microbial Monod growth, and receptor-mediated drug responses rely on saturable hyperbolic kinetics P/(k+P) to enforce physiological upper bounds without unphysical blow-up.",
+      "biological_context_ko": "영양분 제한 종양 증식, 미생물 모노드 생장, 약물-수용체 용량반응 곡선에서는 비물리적 발산을 막고 최대 포화 한계를 보장하기 위해 포화 쌍곡선 항 P/(k+P)를 사용합니다.",
+      "mathematical_statement": "For every k > 0, f(P) = P/(k+P) satisfies (i) 0 ≤ f(P) < 1 on [0, ∞), (ii) f(k) = 1/2, (iii) strict monotonicity on [0, ∞), and (iv) explicit ε-convergence f(P) > 1 - ε for all P ≥ k/ε.",
+      "equations": [
+        "f(P) = P / (k + P) ∈ [0, 1),   f(k) = 1/2",
+        "∀ ε > 0,  P ≥ k/ε ⇒ 1 - ε < f(P)"
+      ],
+      "open_question": "Verify all four analytical properties of the saturable hyperbolic growth response in Lean 4.",
+      "open_question_ko": "포화 생장 응답 함수의 유계성·반포화·엄격단조성·명시적 ε-수렴을 모두 Lean 4로 검증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: k = 1, P = 1 achieves f(1) = 1/2."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SaturableLogisticGrowth.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SaturableLogisticGrowth.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Boundedness, Monotonicity & Half-Saturation of Monod/Michaelis–Menten Growth Response",
+          "label_ko": "포화 로지스틱·모노드(Monod) 생장 응답 함수의 유계성·단조성 및 반포화 상수 증명",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SaturableLogisticGrowth.lean",
+          "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194396, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-273258",
+        "upstream_url": "https://lefttosolve.com/problems/mo-273258",
+        "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194396, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
     {
       "id": "salmon-conjecture-4state-phylogenetics",
       "title": "Scheme-Theoretic Salmon Conjecture for 4-State DNA Phylogenetic Trees",
@@ -246,7 +1687,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original BioProblems L1 scaling-homogeneity proof & Left-to-Solve formalization by @dr-jun.",
+        "upstream_id": "mo-350311",
+        "upstream_url": "https://lefttosolve.com/problems/mo-350311"
+      }
     },
     {
       "id": "crn-global-attractor-conjecture",
@@ -352,7 +1800,12 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "bioproblems",
+        "note": "Original BioProblems L1 reversible-binding Lyapunov proof & L2 SymPy certificate by @dr-jun."
+      }
     },
     {
       "id": "contact-process-percolation-threshold-gap",
@@ -413,7 +1866,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "note": "Seeded from Left-to-Solve with active reduction tree by @dr-jun.",
+        "upstream_id": "arxiv-2609.09972",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.09972"
+      }
     },
     {
       "id": "kuramoto-critical-connectivity-threshold",
@@ -509,6 +1969,88 @@
         }
       ],
       "created_at": "2026-12-10",
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "bioproblems",
+        "note": "Original BioProblems L1 energy-landscape proof by @dr-jun."
+      }
+    },
+    {
+      "id": "regular-graph-si-clique-infection",
+      "title": "Do Cliques Maximize SI Epidemic Infection Speed Among Regular Contact Networks?",
+      "title_ko": "정규 접촉 그래프 중 완전그래프(클리크)가 SI 감염 전파율을 최대화하는가?",
+      "discipline": "epidemiology",
+      "cross_disciplines": [],
+      "status": "partial",
+      "verification_tier": "L3-reduction",
+      "difficulty": 88,
+      "source": {
+        "citation": "MathOverflow 264127 (2017), Among regular graphs, do cliques have the highest infection rate?",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2017,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/264127",
+        "target_ref": "Extremality of complete graph K_{d+1} for continuous-time SI expected infection count"
+      },
+      "biological_context": "In contact-network epidemiology, comparing dense cliques against sparse regular networks of the same contact degree reveals whether clustering slows or accelerates early epidemic growth under continuous-time SI transmission.",
+      "biological_context_ko": "접촉 네트워크 역학에서 평균 접촉 수(차수 d)가 같은 정규 그래프 가운데 뭉쳐 있는 완전그래프(클리크)와 성긴 그래프 중 어느 쪽이 SI 초기 감염 전파를 극대화하는지 규명하는 난제입니다.",
+      "mathematical_statement": "For continuous-time SI epidemic spreading on d-regular graphs, determine whether the complete graph K_{d+1} maximizes (or minimizes) the expected infected fraction at all times t > 0.",
+      "equations": [
+        "E[I_G(t)] / |V(G)|  vs  E[I_{K_{d+1}}(t)] / (d + 1)   (d-regular G)"
+      ],
+      "open_question": "Close the remaining top-level reduction glue connecting @dr-jun's 25+ merged regime lemmas into a complete L1 proof.",
+      "open_question_ko": "@dr-jun이 이미 병합한 25개 이상의 구간 보조정리를 최상위 환원 트리로 완결해 BioProblems L1으로 통합합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "d = 2 triangle K_3 vs 4-cycle C_4 gives a concrete finite comparison regime."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Do Cliques Maximize SI Epidemic Infection Speed Among Regular Contact Networks?",
+          "label_ko": "정규 접촉 그래프 중 완전그래프(클리크)가 SI 감염 전파율을 최대화하는가?",
+          "status": "partial",
+          "tier": "L3-reduction",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (25+ sub-lemmas & reductions already merged by @dr-jun upstream; top-level open)."
+        },
+        {
+          "id": "R1",
+          "parent": "root",
+          "label": "Regime decomposition into small/intermediate/large infection fractions",
+          "label_ko": "감염 비율 구간별 다단계 구조 환원",
+          "status": "partial",
+          "tier": "L3-reduction",
+          "artifact": null,
+          "note": "25+ leaf subgoals proved upstream by @dr-jun; awaiting full BioProblems L1 consolidation."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-264127",
+        "upstream_url": "https://lefttosolve.com/problems/mo-264127",
+        "note": "Seeded from Left-to-Solve (25+ sub-lemmas & reductions already merged by @dr-jun upstream; top-level open)."
+      },
+      "created_at": "2026-12-10",
       "updated_at": "2026-12-10"
     },
     {
@@ -602,7 +2144,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original BioProblems L1 homogeneous equilibrium proof & Left-to-Solve formalization by @dr-jun.",
+        "upstream_id": "arxiv-2103.05400",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2103.05400"
+      }
     },
     {
       "id": "population-cross-diffusion-weak-existence",
@@ -689,7 +2238,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "note": "Seeded from Left-to-Solve with active reduction tree by @dr-jun.",
+        "upstream_id": "arxiv-2304.04329",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2304.04329"
+      }
     },
     {
       "id": "sirs-codimension-six-hopf-limit-cycles",
@@ -774,7 +2330,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original L2 symbolic Hopf focus-value certificate & open proposal by @dr-jun.",
+        "upstream_id": "arxiv-2609.38874",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.38874"
+      }
     },
     {
       "id": "gene-drive-spatial-spread-critical-wave",
@@ -868,7 +2431,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original BioProblems L1 critical wave-speed proof & Left-to-Solve reduction by @dr-jun.",
+        "upstream_id": "arxiv-2210.13935",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2210.13935"
+      }
     },
     {
       "id": "tumour-immune-singular-bt-unfolding",
@@ -955,7 +2525,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original L2 symbolic normal-form certificate & open proposal by @dr-jun.",
+        "upstream_id": "arxiv-2609.26327",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.26327"
+      }
     },
     {
       "id": "mackey-glass-hematopoiesis-global-stability",
@@ -1044,7 +2621,12 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "bioproblems",
+        "note": "Original BioProblems L2 delay-differential equilibrium & stability certificate by @dr-jun."
+      }
     },
     {
       "id": "indirect-signal-chemotaxis-8pi-blowup",
@@ -1141,7 +2723,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "note": "Structured 3-leaf reduction tree seeded from arXiv:2502.13411.",
+        "upstream_id": "arxiv-2502.13411",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2502.13411"
+      }
     },
     {
       "id": "tumour-invasion-minimal-wave-speed",
@@ -1238,7 +2827,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original BioProblems L1 partial theorem & Left-to-Solve active reduction by @dr-jun.",
+        "upstream_id": "arxiv-2107.11106",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2107.11106"
+      }
     },
     {
       "id": "dual-phosphorylation-monostationarity",
@@ -1345,7 +2941,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original BioProblems L1 conservation proof & L2 SymPy certificate by @dr-jun.",
+        "upstream_id": "arxiv-2409.16234",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2409.16234"
+      }
     },
     {
       "id": "hebbian-antihebbian-global-stability",
@@ -1426,7 +3029,14 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "note": "Seeded from Left-to-Solve; active reduction tree awaiting in-repo L1 closure.",
+        "upstream_id": "aist-hebbian-antihebbian-global-stability",
+        "upstream_url": "https://lefttosolve.com/problems/aist-hebbian-antihebbian-global-stability"
+      }
     },
     {
       "id": "stem-cell-niche-integral-feedback",
@@ -1524,7 +3134,12 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "bioproblems",
+        "note": "Original BioProblems L1 formalization & proof by @dr-jun."
+      }
     },
     {
       "id": "tcr-kinetic-proofreading-specificity-tradeoff",
@@ -1617,7 +3232,12 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "bioproblems",
+        "note": "Original BioProblems L1 kinetic proofreading proof by @dr-jun."
+      }
     },
     {
       "id": "clinical-partial-roc-efficiency",
@@ -1722,42 +3342,48 @@
         }
       ],
       "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-10",
+      "provenance": {
+        "kind": "original",
+        "upstream_source": "lefttosolve",
+        "note": "Original BioProblems L1 interval-integral proof & L2 SymPy certificate by @dr-jun.",
+        "upstream_id": "arxiv-2104.09401",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2104.09401"
+      }
     },
     {
-      "id": "clinical-adaptive-bounded-exposure",
-      "title": "Bounded Exposure to Inferior Treatments Under Randomized Adaptive Clinical Allocation",
-      "title_ko": "무작위 적응형 임상시험 배정에서 열등 치료 노출 유계성 한계",
-      "discipline": "clinical",
+      "id": "cardiac-fitzhugh-nagumo-knots",
+      "title": "Topological Connection Between Cardiac FitzHugh–Nagumo Excitation Waves and Knot Untangling",
+      "title_ko": "심근 피츠휴-나구모(FitzHugh–Nagumo) 전기흥분 파동과 3차원 매듭 풀기의 위상적 연결",
+      "discipline": "physiology",
       "cross_disciplines": [
-        "pharmacology"
+        "neuroscience"
       ],
       "status": "open",
       "verification_tier": "open",
-      "difficulty": 74,
+      "difficulty": 92,
       "source": {
-        "citation": "arXiv:2611.02012 (2026), Randomized Adaptive Sequential Allocation and the Limits of Bounded Exposure to Inferior Treatments",
+        "citation": "MathOverflow 237707 (2016), Connection between cardiac equations and untangling knots?",
         "authors": [
-          "arXiv:2611.02012 authors"
+          "MathOverflow contributor"
         ],
-        "year": 2026,
+        "year": 2016,
         "doi": null,
-        "arxiv": "2611.02012",
-        "url": "https://arxiv.org/abs/2611.02012",
-        "target_ref": "Bounded-exposure survival under smooth randomized response-adaptive rules"
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/237707",
+        "target_ref": "Scroll-wave filament topology & linking invariants in 3D excitable cardiac myocardium"
       },
-      "biological_context": "Response-adaptive clinical trials aim to protect enrolled patients from receiving an inferior drug while maintaining valid statistical inference. While deterministic greedy rules achieve bounded expected exposure to the worse arm, regulatory trials require randomization to prevent selection bias.",
-      "biological_context_ko": "반응-적응형 임상시험은 통계적 검정력을 유지하면서도 환자가 열등한 치료군에 배정되는 위험을 최소화해야 합니다. 결정론적 규칙과 달리 편향 방지를 위한 매끄러운 무작위 배정에서도 열등 치료 노출의 유계성이 유지되는지 규명하는 문제입니다.",
-      "mathematical_statement": "For two-arm sequential clinical trials with arm means μ₁ > μ₂, determine the sharp class of smooth randomized allocation probabilities p_n = ψ(Δ̂_n) for which expected inferior-arm assignments E[N₂(T)] remain uniformly bounded as T → ∞ without sacrificing consistency.",
+      "biological_context": "Life-threatening cardiac arrhythmias (ventricular fibrillation) are driven by 3D scroll waves whose organizing filaments can form linked rings or trefoil knots inside heart muscle. Explaining why FitzHugh–Nagumo dynamics untangles or preserves knotted scroll filaments connects cardiac electrophysiology to low-dimensional topology.",
+      "biological_context_ko": "치명적인 심실세동 등 심장 부정맥은 심근 내부를 회전하는 3차원 스크롤 파동의 중심 필라멘트가 매듭이나 얽힘(link)을 형성할 때 발생합니다. 피츠휴-나구모 흥분 매질 방정식에서 매듭 필라멘트의 위상적 보존과 풀림 메커니즘을 규명하는 미해결 난제입니다.",
+      "mathematical_statement": "Formulate and prove topological invariants or reconnection obstructions governing knotted organizing filaments in 3D FitzHugh–Nagumo excitable media.",
       "equations": [
-        "P(A_n = 1 | F_{n-1}) = ψ(μ̂_{1,n-1} - μ̂_{2,n-1})",
-        "sup_{T ≥ 1} E[N_2(T)] < ∞  vs  Ω(log T)"
+        "∂_t u = D Δ u + u(u - a)(1 - u) - v,   ∂_t v = ε(u - γ v)"
       ],
-      "open_question": "Determine whether bounded expected exposure to the inferior treatment survives under non-degenerate smooth randomized sequential allocation rules.",
-      "open_question_ko": "비퇴화 매끄러운 무작위 순차 배정 규칙 하에서도 열등 치료군 기대 배정 수의 유계성이 성립할 수 있는지 판별하는 문제입니다.",
+      "open_question": "Formalize the filament phase-singularity winding invariant and open reconnection conjecture for 3D cardiac scroll waves.",
+      "open_question_ko": "3차원 심근 스크롤 파동 필라멘트의 위상 감김 불변량과 재결합 추측을 형식화합니다.",
       "non_vacuity": {
         "checked": true,
-        "witness_summary": "Deterministic greedy benchmark (Kundu et al. 2025) achieves bounded exposure while constant randomization yields Θ(T)."
+        "witness_summary": "Planar spiral wave cross-sections exhibit integer topological charge ±1."
       },
       "artifacts": {
         "lean_statement": null,
@@ -1770,12 +3396,12 @@
         {
           "id": "root",
           "parent": null,
-          "label": "Sharp phase transition for bounded inferior-arm exposure",
-          "label_ko": "열등 치료 유계 노출의 정확한 무작위화 경계",
+          "label": "Topological Connection Between Cardiac FitzHugh–Nagumo Excitation Waves and Knot Untangling",
+          "label_ko": "심근 피츠휴-나구모(FitzHugh–Nagumo) 전기흥분 파동과 3차원 매듭 풀기의 위상적 연결",
           "status": "open",
           "tier": "open",
           "artifact": null,
-          "note": "Open sequential probability / clinical biostatistics question."
+          "note": "Seeded from Left-to-Solve (unformalized open biomedical problem upstream)."
         }
       ],
       "contributors": [
@@ -1784,6 +3410,1200 @@
           "role": "curator"
         }
       ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-237707",
+        "upstream_url": "https://lefttosolve.com/problems/mo-237707",
+        "note": "Seeded from Left-to-Solve (unformalized open biomedical problem upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "tumor-growth-nutrient-free-boundary",
+      "title": "Free-Boundary Hele-Shaw Limit of a Porous-Medium Tumor Growth Model with Nutrient",
+      "title_ko": "영양분 결합 다공질 매질 종양 성장 모형의 자유경계(Hele-Shaw) 극한",
+      "discipline": "oncology",
+      "cross_disciplines": [],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 90,
+      "source": {
+        "citation": "I. Kim & J. Zhang (2020), Free boundary limit of tumor growth model with nutrient, arXiv:2003.10731",
+        "authors": [
+          "I. Kim",
+          "J. Zhang"
+        ],
+        "year": 2020,
+        "doi": null,
+        "arxiv": "2003.10731",
+        "url": "https://arxiv.org/abs/2003.10731",
+        "target_ref": "Incompressible limit m → ∞ with coupled nutrient diffusion"
+      },
+      "biological_context": "Solid tumors expand mechanically under cell-pressure gradients while consuming diffusing oxygen and glucose. Establishing the stiff-pressure (Hele-Shaw) free-boundary limit rigorously links tissue-level growth laws to observable tumor margins.",
+      "biological_context_ko": "고형암은 세포 압력 구배에 의해 팽창하면서 확산되는 산소·포도당을 소비합니다. 강성 압력 극한(m → ∞)에서 자유경계(Hele-Shaw) 방정식으로의 수렴을 규명하면 종양 경계 침윤 속도를 정밀 예측할 수 있습니다.",
+      "mathematical_statement": "Determine the incompressible free-boundary limit as m → ∞ for the coupled porous-medium tumor density ρ_m and diffusing nutrient concentration n_m.",
+      "equations": [
+        "∂_t ρ_m = ∇·(ρ_m ∇ p_m) + ρ_m G(n_m),   p_m = (m/(m-1)) ρ_m^{m-1}",
+        "-Δ n_m + ρ_m n_m = 0"
+      ],
+      "open_question": "Port and modularize the full L1 Lean 4 formalization of the coupled nutrient-pressure free-boundary limit into BioProblems.",
+      "open_question_ko": "영양분-압력 결합 자유경계 극한의 전체 Lean 4 형식 증명을 모듈화해 BioProblems L1으로 이식합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Admissible radial nutrient-limited tumor profiles satisfy non-negativity and bounded initial pressure."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Free-Boundary Hele-Shaw Limit of a Porous-Medium Tumor Growth Model with Nutrient",
+          "label_ko": "영양분 결합 다공질 매질 종양 성장 모형의 자유경계(Hele-Shaw) 극한",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (merged upstream statement #230393 & 7,612-line proof #230836 by @dr-jun; queued for modular BioProblems L1 port)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2003.10731",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2003.10731",
+        "note": "Seeded from Left-to-Solve (merged upstream statement #230393 & 7,612-line proof #230836 by @dr-jun; queued for modular BioProblems L1 port)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "predator-prey-chemotaxis-habitat-anomalies",
+      "title": "Inverse Identification of Habitat Anomalies in Cross-Diffusion Predator–Prey Chemotaxis",
+      "title_ko": "교차확산 포식자-피식자 주화성 모형에서의 서식지 이상 역문제 식별",
+      "discipline": "evolution",
+      "cross_disciplines": [
+        "development"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 88,
+      "source": {
+        "citation": "arXiv:2512.22946 (2025), Determining habitat anomalies in cross-diffusion predator-prey chemotaxis models",
+        "authors": [
+          "arXiv:2512.22946 authors"
+        ],
+        "year": 2025,
+        "doi": null,
+        "arxiv": "2512.22946",
+        "url": "https://arxiv.org/abs/2512.22946",
+        "target_ref": "Unique inverse recovery of localized habitat heterogeneities from boundary density measurements"
+      },
+      "biological_context": "Immune-tumor microenvironments and ecological habitats contain localized structural anomalies (hypoxic cores, nutrient sinks) that alter chemotactic pursuit and evasion. Proving uniqueness of inverse boundary recovery enables noninvasive spatial inference.",
+      "biological_context_ko": "종양-면역 미세환경과 생태 서식지에는 주화성 추적·회피를 왜곡하는 국소 이상 영역(저산소 핵, 영양원)이 존재합니다. 경계 밀도 관측만으로 내부 서식지 이상을 유일하게 복원할 수 있는지 규명하는 교차확산 역문제입니다.",
+      "mathematical_statement": "Establish unique identifiability of localized spatial habitat anomalies in coupled cross-diffusion predator-prey chemotaxis PDEs from boundary flux measurements.",
+      "equations": [
+        "∂_t u = Δu - χ∇·(u∇v) + f(u,v,q(x)),   ∂_t v = Δv + ξ∇·(v∇u) + g(u,v,q(x))"
+      ],
+      "open_question": "Formalize the linearized inverse-scattering uniqueness lemma and open nonlinear habitat-recovery conjecture.",
+      "open_question_ko": "선형화 역문제 유일성 보조정리와 비선형 서식지 이상 복원 추측을 정식화합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Smooth constant background habitat q ≡ q₀ yields positive spatially uniform equilibria."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Inverse Identification of Habitat Anomalies in Cross-Diffusion Predator–Prey Chemotaxis",
+          "label_ko": "교차확산 포식자-피식자 주화성 모형에서의 서식지 이상 역문제 식별",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (unformalized open biomedical/ecological problem upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2512.22946",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2512.22946",
+        "note": "Seeded from Left-to-Solve (unformalized open biomedical/ecological problem upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "dual-phosphorylation-hopf-absence",
+      "title": "Network Reduction and Absence of Simple Hopf Bifurcations in Dual Phosphorylation",
+      "title_ko": "이중 인산화 반응망 축약과 단순 호프 분기(진동) 부재 정리",
+      "discipline": "biochemistry",
+      "cross_disciplines": [
+        "pharmacology"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 86,
+      "source": {
+        "citation": "C. Conradi, A. Iosif & T. Kahle (2024), Network reduction and absence of Hopf Bifurcations in dual phosphorylation networks, arXiv:2405.16179",
+        "authors": [
+          "C. Conradi",
+          "A. Iosif",
+          "T. Kahle"
+        ],
+        "year": 2024,
+        "doi": null,
+        "arxiv": "2405.16179",
+        "url": "https://arxiv.org/abs/2405.16179",
+        "target_ref": "Equivalence of simple Hopf bifurcation under intermediate-complex edge removal"
+      },
+      "biological_context": "ERK/MAPK dual phosphorylation modules act as cellular switches. Knowing when removing reversible enzyme-substrate intermediate steps preserves or forbids Hopf oscillations clarifies which biochemical cascades can sustain biological clocks.",
+      "biological_context_ko": "ERK/MAPK 이중 인산화 모듈은 세포 신호전달의 핵심 스위치입니다. 가역 효소-기질 중간 복합체 반응 간선을 제거할 때 단순 호프 분기(지속 진동)의 존재 여부가 보존되는지를 증명하면 생화학적 진동자 설계 원리를 규명할 수 있습니다.",
+      "mathematical_statement": "Show that removing a reversible intermediate dissociation edge (intermediate s, y) from a mass-action network preserves the existence of a simple Hopf bifurcation (`simpleHopf g ↔ simpleHopf (g.erase (intermediate s, y))`).",
+      "equations": [
+        "simpleHopf(G)  ⇔  simpleHopf(G \\ {(S_int → y)})"
+      ],
+      "open_question": "Prove the Hopf-preservation theorem under intermediate edge deletion cleanly from scratch in Lean 4.",
+      "open_question_ko": "중간 복합체 간선 제거 하의 단순 호프 분기 동치 정리를 클린룸 Lean 4로 처음부터 독자 증명합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Two-species reversible intermediate network E + S ⇌ ES → E + P satisfies all graph hypotheses."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Network Reduction and Absence of Simple Hopf Bifurcations in Dual Phosphorylation",
+          "label_ko": "이중 인산화 반응망 축약과 단순 호프 분기(진동) 부재 정리",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for 100% clean-room independent re-verification)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2405.16179",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2405.16179",
+        "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for 100% clean-room independent re-verification)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "markov-sirs-optimal-vaccination-lyapunov",
+      "title": "Lyapunov Control Bounds for Markov-Switching SIRS Vaccination and Treatment Dynamics",
+      "title_ko": "마르코프 전환 SIRS 백신·치료 확률 최적제어의 랴푸노프 안정성 경계",
+      "discipline": "epidemiology",
+      "cross_disciplines": [
+        "clinical"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 86,
+      "source": {
+        "citation": "MathOverflow 422884 (2022), Lyapunov function for optimal control of Markov-switching SIRS epidemic with vaccination",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/422884",
+        "target_ref": "Existence of regime-dependent stochastic Lyapunov function under bounded vaccination/treatment controls"
+      },
+      "biological_context": "Public-health campaigns must adapt vaccination and antiviral allocation as seasonal transmissibility switches stochastically. Constructing explicit regime-dependent Lyapunov functions guarantees disease-free stabilization under realistic budget caps.",
+      "biological_context_ko": "계절·변이에 따라 전파율이 확률적으로 전환되는 상황에서 백신과 항바이러스제 투여를 최적화할 때, 유한 예산 제약 하에서 질병 소멸을 보증하는 상태-의존 확률 랴푸노프 함수 구성이 핵심 미해결 과제입니다.",
+      "mathematical_statement": "Construct a regime-dependent Lyapunov function V(S, I, R, r(t)) certifying almost-sure exponential extinction under bounded vaccination and treatment controls in a Markov-switching SIRS SDE.",
+      "equations": [
+        "L V(S, I, R, k) ≤ -c V(S, I, R, k)   (regime k ∈ {1,…,m}, control u ∈ [0, u_max])"
+      ],
+      "open_question": "Formalize the regime-averaged basic reproduction threshold and Lyapunov control inequality in Lean 4.",
+      "open_question_ko": "상태 평균 기초감염재생산수 역치와 마르코프 전환 랴푸노프 제어 부등식을 Lean 4로 형식화합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Two-regime seasonal Markov chain with zero noise reduces to piecewise-constant SIRS stability."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Lyapunov Control Bounds for Markov-Switching SIRS Vaccination and Treatment Dynamics",
+          "label_ko": "마르코프 전환 SIRS 백신·치료 확률 최적제어의 랴푸노프 안정성 경계",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (unformalized open epidemiology problem upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-422884",
+        "upstream_url": "https://lefttosolve.com/problems/mo-422884",
+        "note": "Seeded from Left-to-Solve (unformalized open epidemiology problem upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "nonadaptive-group-testing-prevalence",
+      "title": "Exact Recovery in Noisy Non-Adaptive Pooled Diagnostic Group Testing at Fixed Prevalence",
+      "title_ko": "고정 유병률·검출 오차 하 비적응형 풀링(Group Testing) 진단 검사의 정밀 복원 한계",
+      "discipline": "clinical",
+      "cross_disciplines": [
+        "epidemiology"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 86,
+      "source": {
+        "citation": "MathOverflow 451132 (2023), Nonadaptive group tests at fixed prevalence with test errors",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2023,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/451132",
+        "target_ref": "Existence of constant-factor sub-n non-adaptive pooled test schedules at fixed p ∈ (0, 1)"
+      },
+      "biological_context": "High-throughput PCR pooled screening for infectious diseases and blood-bank safety combines samples into parallel pools. Determining when fewer than n non-adaptive tests still achieve exact patient recovery at fixed prevalence p with bit-flip assay errors sets the fundamental diagnostic limit.",
+      "biological_context_ko": "감염병 대량 PCR 검사와 혈액은행 안전 선별에서는 검체를 여러 풀(pool)로 섞어 동시에 검사합니다. 고정 유병률 p와 검사 위양성/위음성 오차 q가 있을 때 검사 수 m < αn으로 감염자 집합을 정확히 복원할 수 있는 정보이론적 한계를 규명합니다.",
+      "mathematical_statement": "Determine whether fixed prevalence p ∈ (0, 1) and test bit-flip rate q ∈ [0, 1) admit injective non-adaptive test designs T_n : Fin (m n) → Finset (Fin n) with m(n)/n → α < 1 and exact recovery probability ≥ 1 - ε.",
+      "equations": [
+        "lim_{n→∞} m(n)/n = α < 1,   ℙ(D(T(X) ⊕ W) = X) ≥ 1 - ε"
+      ],
+      "open_question": "Complete a clean-room L1 Lean 4 proof establishing the exact constant-prevalence pooled testing theorem.",
+      "open_question_ko": "고정 유병률 비적응형 풀링 진단 복원 정리의 클린룸 L1 Lean 4 독자 증명을 완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Small prevalence p = 1/100 and zero noise q = 0 lie in the admissible parameter domain."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Exact Recovery in Noisy Non-Adaptive Pooled Diagnostic Group Testing at Fixed Prevalence",
+          "label_ko": "고정 유병률·검출 오차 하 비적응형 풀링(Group Testing) 진단 검사의 정밀 복원 한계",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-451132",
+        "upstream_url": "https://lefttosolve.com/problems/mo-451132",
+        "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "adaptive-quantitative-group-testing",
+      "title": "Certified Exact Query Bounds for Adaptive Quantitative Pooled Testing with Two Defectives",
+      "title_ko": "2명 양성 표본에 대한 적응형 정량 풀링 검사(Quantitative Group Testing) 정밀 질의 한계",
+      "discipline": "clinical",
+      "cross_disciplines": [
+        "epidemiology"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 84,
+      "source": {
+        "citation": "arXiv:2609.38489 (2026), Certified exact bounds for adaptive quantitative group testing with two defectives",
+        "authors": [
+          "arXiv:2609.38489 authors"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2609.38489",
+        "url": "https://arxiv.org/abs/2609.38489",
+        "target_ref": "Exact worst-case query complexity Q(n, 2) for adaptive quantitative screening"
+      },
+      "biological_context": "Quantitative PCR (qPCR) assays estimate not just presence/absence but the count of infected samples in a diagnostic pool. Tightening exact adaptive query bounds for two positive subjects minimizes reagent cost in rare-disease screening.",
+      "biological_context_ko": "정량 PCR(qPCR) 풀링 검사는 단순 양성 여부가 아니라 풀 안에 포함된 감염 검체 개수까지 알려줍니다. 2명의 양성 표본을 최악의 경우에도 최소 횟수로 식별하는 적응형 정량 풀링 질의 하한·상한을 정밀 검증합니다.",
+      "mathematical_statement": "Establish certified exact upper and lower bounds on the minimum number of adaptive quantitative pool queries needed to identify 2 defective items among n clinical samples.",
+      "equations": [
+        "Q_adapt(n, 2) = min_strategy max_{|X|=2} #queries(X)"
+      ],
+      "open_question": "Prove the certified exact adaptive quantitative group-testing bound in Lean 4.",
+      "open_question_ko": "2명 양성 적응형 정량 풀링 검사의 정밀 질의 복잡도 정리를 Lean 4로 증명합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Base population n = 4 with 2 defectives admits exact decision-tree identification."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Certified Exact Query Bounds for Adaptive Quantitative Pooled Testing with Two Defectives",
+          "label_ko": "2명 양성 표본에 대한 적응형 정량 풀링 검사(Quantitative Group Testing) 정밀 질의 한계",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (currently unsolved open statement upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2609.38489",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.38489",
+        "note": "Seeded from Left-to-Solve (currently unsolved open statement upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "kuramoto-subcritical-positive-coupling",
+      "title": "Subcritical Synchronization Bifurcations in the Kuramoto Model with Positive Coupling",
+      "title_ko": "양의 결합 쿠라모토 신경 진동자 모형의 아임계(Subcritical) 동기화 분기",
+      "discipline": "neuroscience",
+      "cross_disciplines": [],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 84,
+      "source": {
+        "citation": "H. Chiba et al. (2020), Subcritical Bifurcations in the Kuramoto Model with Positive Coupling, arXiv:2001.11011",
+        "authors": [
+          "H. Chiba et al."
+        ],
+        "year": 2020,
+        "doi": null,
+        "arxiv": "2001.11011",
+        "url": "https://arxiv.org/abs/2001.11011",
+        "target_ref": "Existence of subcritical explosive-synchronization regime under positive coupling"
+      },
+      "biological_context": "Abrupt explosive neural synchronization—relevant to epileptic seizure onset and anesthesia transitions—can arise via subcritical bifurcations even when all synaptic couplings are purely excitatory (positive) under bimodal frequency distributions.",
+      "biological_context_ko": "뇌전증 발작 개시나 마취 전이에서 관찰되는 급격한 폭발적 신경 동기화는 모든 시냅스 결합이 순수 흥분성(양의 결합)일 때도 쌍봉 고유진동수 분포 하에서 아임계 분기를 통해 발생할 수 있습니다.",
+      "mathematical_statement": "Establish conditions on the natural-frequency distribution guaranteeing a subcritical synchronization bifurcation in the positively coupled Kuramoto oscillator model.",
+      "equations": [
+        "dθ_i/dt = ω_i + (K/N) ∑_j sin(θ_j - θ_i),   K > 0"
+      ],
+      "open_question": "Complete a clean-room L1 Lean 4 proof of the subcritical bifurcation criterion from scratch.",
+      "open_question_ko": "양의 결합 쿠라모토 아임계 분기 판정 정리의 클린룸 L1 Lean 4 독자 증명을 완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Symmetric bimodal frequency distributions with separation Δ > 0 admit positive coupling K > 0."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Subcritical Synchronization Bifurcations in the Kuramoto Model with Positive Coupling",
+          "label_ko": "양의 결합 쿠라모토 신경 진동자 모형의 아임계(Subcritical) 동기화 분기",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2001.11011",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2001.11011",
+        "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "exogenous-chemotaxis-boundary-stability",
+      "title": "Asymptotic Stability of Exogenous Chemotaxis Systems with Physical Boundary Conditions",
+      "title_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 점근 안정성",
+      "discipline": "development",
+      "cross_disciplines": [
+        "immunology"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 82,
+      "source": {
+        "citation": "G. Hong & Z.-A. Wang (2021), Asymptotic stability of exogenous chemotaxis systems with physical boundary conditions, arXiv:2101.07405",
+        "authors": [
+          "G. Hong",
+          "Z.-A. Wang"
+        ],
+        "year": 2021,
+        "doi": null,
+        "arxiv": "2101.07405",
+        "url": "https://arxiv.org/abs/2101.07405",
+        "target_ref": "Remark 2.1 / boundary-asymmetry energy dissipation"
+      },
+      "biological_context": "Bacterial colonization and immune cell chemotaxis often respond to externally supplied nutrient or cytokine gradients across tissue boundaries rather than self-secreted cues. Proving asymptotic convergence determines steady spatial distributions.",
+      "biological_context_ko": "세균 군집과 면역세포 주화성은 스스로 분비하는 신호보다 조직 경계에서 공급되는 외부 영양·사이토카인 농도 구배에 반응하는 경우가 많습니다. 비대칭 물리 경계조건에서 정상 분포로의 점근 수렴과 에너지 감쇠를 증명합니다.",
+      "mathematical_statement": "Prove asymptotic stability and energy decay for the 1D exogenous chemotaxis PDE system under unequal Dirichlet/Robin physical boundary concentrations.",
+      "equations": [
+        "∂_t u = D u_{xx} - χ (u (ln v)_x)_x,   ∂_t v = ε v_{xx} - u v"
+      ],
+      "open_question": "Complete an independent L1 Lean 4 formalization and proof of the boundary-asymmetry energy decay theorem.",
+      "open_question_ko": "비대칭 경계 외인성 주화성 에너지 감쇠 정리의 독자 L1 Lean 4 증명을 완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Positive constant boundary concentrations v(0) = v_-, v(L) = v_+ > 0 admit smooth positive solutions."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Asymptotic Stability of Exogenous Chemotaxis Systems with Physical Boundary Conditions",
+          "label_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 점근 안정성",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (statement PR #230365 by @dr-jun; queued for clean-room L1 proof)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2101.07405",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2101.07405",
+        "note": "Seeded from Left-to-Solve (statement PR #230365 by @dr-jun; queued for clean-room L1 proof)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "protein-opls-energy-local-optimization",
+      "title": "Local Optimization Algorithms for OPLS Force-Field Energy of Large Protein Structures",
+      "title_ko": "대형 단백질 구조의 OPLS 역장 에너지 국소 최적화 알고리즘 수렴성",
+      "discipline": "pharmacology",
+      "cross_disciplines": [
+        "biochemistry"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 82,
+      "source": {
+        "citation": "L. Liberti et al. (2018), Algorithms for local optimization of OPLS energy for large protein structures, arXiv:1810.03358",
+        "authors": [
+          "L. Liberti et al."
+        ],
+        "year": 2018,
+        "doi": null,
+        "arxiv": "1810.03358",
+        "url": "https://arxiv.org/abs/1810.03358",
+        "target_ref": "OPLS molecular mechanics potential local descent guarantees"
+      },
+      "biological_context": "Structure-based drug design relies on energy minimization of protein-ligand complexes under all-atom force fields such as OPLS. Rigorous local descent and distance-geometry guarantees reduce conformational artifacts in docking.",
+      "biological_context_ko": "구조 기반 신약개발에서는 OPLS 같은 전-원자 역장 하에서 단백질-리간드 복합체의 에너지를 최소화합니다. 대형 단백질 구조에서 국소 최적화 알고리즘의 수렴성과 경계를 수학적으로 규명하면 분자 도킹 정확도를 높일 수 있습니다.",
+      "mathematical_statement": "Prove rigorous descent and stationarity guarantees for coordinate/distance-geometry local optimization of the OPLS molecular potential on large protein backbones.",
+      "equations": [
+        "E_OPLS(x) = E_bonds + E_angles + E_torsions + E_vdW + E_elec"
+      ],
+      "open_question": "Produce a clean-room BioProblems L1 formalization and proof of the OPLS local optimization theorem.",
+      "open_question_ko": "OPLS 단백질 에너지 국소 최적화 정리의 클린룸 L1 형식 명제와 증명을 완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Standard peptide backbone coordinates satisfy strictly positive interatomic pairwise distances."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Local Optimization Algorithms for OPLS Force-Field Energy of Large Protein Structures",
+          "label_ko": "대형 단백질 구조의 OPLS 역장 에너지 국소 최적화 알고리즘 수렴성",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (statement PR #234654 by @dr-jun; queued for clean-room L1 proof)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-1810.03358",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-1810.03358",
+        "note": "Seeded from Left-to-Solve (statement PR #234654 by @dr-jun; queued for clean-room L1 proof)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "neutral-wright-fisher-mrca-age",
+      "title": "Expected Age of the Most Recent Common Ancestor in the Neutral Wright–Fisher Model",
+      "title_ko": "중립 라이트-피셔(Wright–Fisher) 집단유전 모형의 최근공통조상(MRCA) 기대 연령",
+      "discipline": "evolution",
+      "cross_disciplines": [
+        "genomics"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 80,
+      "source": {
+        "citation": "MathOverflow 356587 (2020), Age of the most recent common ancestor for the neutral Wright-Fisher model",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2020,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/356587",
+        "target_ref": "Exact finite-N and asymptotic 2N expected MRCA time in discrete Wright-Fisher generations"
+      },
+      "biological_context": "Estimating the time to the most recent common ancestor (TMRCA) dates viral outbreaks, somatic tumor clones, and human population bottlenecks. Proving exact finite-population bounds complements the Kingman coalescent 2N diffusion limit.",
+      "biological_context_ko": "최근공통조상까지의 세대 수(TMRCA)는 바이러스 유행 기원, 체세포 종양 클론 진화, 인류 집단 병목 시기를 추정하는 핵심 지표입니다. 킹맨 합체 극한 2N을 넘어 유한 집단 N에서의 정밀 기대 연령 경계를 증명합니다.",
+      "mathematical_statement": "Establish exact finite-population expectations and 2N asymptotic bounds for the discrete-generation neutral Wright–Fisher MRCA time T_MRCA.",
+      "equations": [
+        "E[T_MRCA(N)] = 2N (1 - 1/N) + O(1)   as N → ∞"
+      ],
+      "open_question": "Port and modularize @dr-jun's neutral Wright–Fisher MRCA proof into BioProblems L1.",
+      "open_question_ko": "중립 라이트-피셔 MRCA 기대 연령 증명을 모듈화해 BioProblems L1으로 이식합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Population size N = 2 gives exact geometric coalescence time E[T_MRCA(2)] = 2."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Expected Age of the Most Recent Common Ancestor in the Neutral Wright–Fisher Model",
+          "label_ko": "중립 라이트-피셔(Wright–Fisher) 집단유전 모형의 최근공통조상(MRCA) 기대 연령",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (statement PR #225498 & open proof PR #193329 by @dr-jun; queued for modular L1 port)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-356587",
+        "upstream_url": "https://lefttosolve.com/problems/mo-356587",
+        "note": "Seeded from Left-to-Solve (statement PR #225498 & open proof PR #193329 by @dr-jun; queued for modular L1 port)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "sphere-phase-synchronization-lift",
+      "title": "Continuous Phase Lifting for Synchronization Maps on the Two-Sphere",
+      "title_ko": "2차원 구면 랜덤 기하 그래프 위상 동기화 사상의 연속 실수 위상 리프팅",
+      "discipline": "neuroscience",
+      "cross_disciplines": [],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 76,
+      "source": {
+        "citation": "C. De Vita, P. Groisman & R. Huang (2025), Phase Synchronization in Random Geometric Graphs on the 2D Sphere, arXiv:2504.01151",
+        "authors": [
+          "C. De Vita",
+          "P. Groisman",
+          "R. Huang"
+        ],
+        "year": 2025,
+        "doi": null,
+        "arxiv": "2504.01151",
+        "url": "https://arxiv.org/abs/2504.01151",
+        "target_ref": "Proposition 3.1: every continuous f : S² → S¹ admits a global continuous phase lift"
+      },
+      "biological_context": "Cortical sheets and spherical biological shells host spatially embedded oscillator networks. Unlike circles or tori (which support topologically locked twisted states), simple connectivity of S² forces every continuous phase field to lift globally to ℝ, ruling out topological winding traps.",
+      "biological_context_ko": "대뇌 피질 시트나 구형 생체 조직 위의 공간 결합 진동자망에서는 위상 꼬임 상태(twisted state)가 동기화를 방해할 수 있습니다. 2차원 구면 S²의 단순연결성 덕분에 모든 연속 원 사상 f : S² → S¹이 전역 연속 실수 위상으로 리프팅됨을 증명합니다.",
+      "mathematical_statement": "Every continuous map f : C(S², Circle) from the unit 2-sphere in ℝ³ to the unit circle admits a continuous real-valued lift phase : C(S², ℝ) with f(x) = exp(2π i · phase(x)) for all x ∈ S².",
+      "equations": [
+        "∀ f ∈ C(S², S¹),  ∃ φ ∈ C(S², ℝ),  f(x) = e^{2π i φ(x)}"
+      ],
+      "open_question": "Prove Proposition 3.1 cleanly from scratch in Lean 4 using covering-space / simple-connectivity lifting.",
+      "open_question_ko": "구면의 단순연결성과 피복공간 리프팅을 이용해 명제 3.1을 클린룸 Lean 4로 독자 증명합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Constant map f(x) = 1 on S² lifts immediately via φ(x) = 0."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Continuous Phase Lifting for Synchronization Maps on the Two-Sphere",
+          "label_ko": "2차원 구면 랜덤 기하 그래프 위상 동기화 사상의 연속 실수 위상 리프팅",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2504.01151",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2504.01151",
+        "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "staged-hpv-pde-characteristics",
+      "title": "Method of Characteristics for Multi-Stage HPV Infection Transport PDEs",
+      "title_ko": "다단계 인유두종바이러스(HPV) 감염 연령구조 편미분방정식의 특성곡선법 해법",
+      "discipline": "epidemiology",
+      "cross_disciplines": [
+        "oncology"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 76,
+      "source": {
+        "citation": "MathOverflow 241917 (2016), Method of characteristic for a system of first order PDEs (staged HPV model)",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2016,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/241917",
+        "target_ref": "Exact characteristic-curve representation of multi-stage HPV age-of-infection transport"
+      },
+      "biological_context": "Human papillomavirus (HPV) progression toward cervical cancer depends critically on infection persistence duration across clinical stages. Exact characteristic solutions of age-structured transport PDEs calibrate screening and vaccination policies.",
+      "biological_context_ko": "인유두종바이러스(HPV)의 자궁경부암 진행 위험은 감염 지속 기간과 임상 병기에 크게 의존합니다. 감염 연령구조 1차 편미분방정식계의 특성곡선 해법을 엄밀히 형식화해 선별검사·백신 모형을 보증합니다.",
+      "mathematical_statement": "Construct and verify the exact method-of-characteristics representation for the multi-stage age-of-infection HPV transport PDE system.",
+      "equations": [
+        "∂_t u_k + ∂_a u_k = -μ_k(a) u_k + γ_{k-1}(a) u_{k-1}"
+      ],
+      "open_question": "Complete a clean-room BioProblems L1 Lean 4 proof of the staged HPV characteristic transport theorem.",
+      "open_question_ko": "다단계 HPV 감염 연령구조 PDE 특성곡선 정리의 L1 Lean 4 증명을 이식·완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Smooth non-negative cohort boundary inputs admit explicit characteristic integration."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Method of Characteristics for Multi-Stage HPV Infection Transport PDEs",
+          "label_ko": "다단계 인유두종바이러스(HPV) 감염 연령구조 편미분방정식의 특성곡선법 해법",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (statement PR #225499 & open proof PR #191476 by @dr-jun; queued for BioProblems L1 import)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-241917",
+        "upstream_url": "https://lefttosolve.com/problems/mo-241917",
+        "note": "Seeded from Left-to-Solve (statement PR #225499 & open proof PR #191476 by @dr-jun; queued for BioProblems L1 import)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "epithelial-higher-dimensional-scutoids",
+      "title": "Higher-Dimensional Geometric Characterization of Curved Epithelial Scutoids",
+      "title_ko": "곡면 상피 조직 스쿠토이드(Scutoid) 세포 기하의 고차원 일반화",
+      "discipline": "development",
+      "cross_disciplines": [
+        "stem-cells"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 74,
+      "source": {
+        "citation": "MathOverflow 307338 (2018), Higher dimensional scutoids?",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2018,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/307338",
+        "target_ref": "Neighbor-exchange prismatoids in curved d-dimensional epithelial shells"
+      },
+      "biological_context": "Epithelial tissues bend into glands, ducts, and organoids by adopting scutoid cell shapes whose apical and basal Voronoi neighbor graphs differ via a single mid-thickness vertex flip. Extending scutoid geometry characterizes 3D/4D morphogenetic packing.",
+      "biological_context_ko": "상피 조직이 분비샘·관강·오가노이드로 휘어질 때 세포들은 상단과 하단의 이웃 연결이 중간 높이에서 한 번 전환되는 스쿠토이드(scutoid) 입체 형태를 취합니다. 이를 고차원 곡면 세포 채우기로 정식화하고 기하적 조건을 규명합니다.",
+      "mathematical_statement": "Characterize the existence and combinatorial face-transition structure of higher-dimensional scutoid cells interpolating distinct apical and basal Voronoi tessellations.",
+      "equations": [
+        "V_apical ≠ V_basal  via codimension-2 Voronoi flip at z ∈ (0, 1)"
+      ],
+      "open_question": "Formalize and prove the clean-room L1 combinatorial existence criterion for higher-dimensional scutoids.",
+      "open_question_ko": "고차원 스쿠토이드 이웃 전이 존재성의 클린룸 L1 형식 증명을 완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Two-dimensional concentric circular shells of radii r₁ < r₂ exhibit a Voronoi edge flip."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Higher-Dimensional Geometric Characterization of Curved Epithelial Scutoids",
+          "label_ko": "곡면 상피 조직 스쿠토이드(Scutoid) 세포 기하의 고차원 일반화",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (statement PR #230302 by @dr-jun; queued for clean-room L1 proof)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-307338",
+        "upstream_url": "https://lefttosolve.com/problems/mo-307338",
+        "note": "Seeded from Left-to-Solve (statement PR #230302 by @dr-jun; queued for clean-room L1 proof)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "growing-tissue-lattice-reparameterization",
+      "title": "Exact Reparameterization of Growing 1D Biological Tissue Lattices onto Fixed Domains",
+      "title_ko": "성장하는 1차원 생체 조직 격자 N(t)의 고정 크기 격자 정밀 변수변환",
+      "discipline": "stem-cells",
+      "cross_disciplines": [
+        "development"
+      ],
+      "status": "open",
+      "verification_tier": "open",
+      "difficulty": 65,
+      "source": {
+        "citation": "MathOverflow 424611 (2022), Turn a growing 1D lattice of size N(t) into a constant size lattice by change of variables",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/424611",
+        "target_ref": "Exact continuum/discrete pullback onto a fixed reference lattice"
+      },
+      "biological_context": "Embryonic morphogenesis and stem-cell crypt expansion occur on proliferating tissues whose cell count N(t) grows dynamically. Mapping growing-domain diffusion and signaling equations onto a fixed reference domain exposes dilution and advection terms.",
+      "biological_context_ko": "배아 형태형성과 줄기세포 음와(crypt) 증식은 세포 수 N(t)가 시간에 따라 증가하는 성장 도메인에서 일어납니다. 성장 격자를 고정 격자로 정확히 변수변환하면 성장에 따른 농도 희석과 이류 항을 엄밀히 분리할 수 있습니다.",
+      "mathematical_statement": "Derive and verify the exact change-of-variables operator transforming reaction-diffusion dynamics on a time-varying 1D lattice of size N(t) onto a fixed-size lattice.",
+      "equations": [
+        "ξ = x / L(t)  ⇒  ∂_t ũ = (D/L(t)²) ũ_{ξξ} + (ξ L'(t)/L(t)) ũ_ξ + f(ũ)"
+      ],
+      "open_question": "Complete a clean-room L1 Lean 4 proof of the exact growing-lattice transformation identity.",
+      "open_question_ko": "성장 격자 변수변환 항등식의 클린룸 L1 Lean 4 증명을 완결합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Exponentially growing tissue length L(t) = L₀ e^{rt} (L₀, r > 0) gives smooth invertible pullback."
+      },
+      "artifacts": {
+        "lean_statement": null,
+        "lean_reductions": [],
+        "lean_proofs": [],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Exact Reparameterization of Growing 1D Biological Tissue Lattices onto Fixed Domains",
+          "label_ko": "성장하는 1차원 생체 조직 격자 N(t)의 고정 크기 격자 정밀 변수변환",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Seeded from Left-to-Solve (statement PR #234342 by @dr-jun; queued for clean-room L1 proof)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        }
+      ],
+      "provenance": {
+        "kind": "seed_open",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-424611",
+        "upstream_url": "https://lefttosolve.com/problems/mo-424611",
+        "note": "Seeded from Left-to-Solve (statement PR #234342 by @dr-jun; queued for clean-room L1 proof)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "hopfield-mixed-memories-disproof",
+      "title": "Disproof of Universal Mixed-Memory Characterization in Dense Hopfield Networks",
+      "title_ko": "고밀도 홉필드 신경망(Hopfield Network) 혼합 기억 보편 특성화 명제 반증",
+      "discipline": "neuroscience",
+      "cross_disciplines": [],
+      "status": "disproved",
+      "verification_tier": "L1-lean",
+      "difficulty": 78,
+      "source": {
+        "citation": "arXiv:2504.04879 (2025), Mixed memories in Hopfield networks",
+        "authors": [
+          "arXiv:2504.04879 authors"
+        ],
+        "year": 2025,
+        "doi": null,
+        "arxiv": "2504.04879",
+        "url": "https://arxiv.org/abs/2504.04879",
+        "target_ref": "Counterexample to universal equivalence IsMixedMemory ↔ InConstructedSet across arbitrary smooth increasing F"
+      },
+      "biological_context": "Dense associative memory (modern Hopfield) models formalize biological associative recall and spurious mixed-memory attractors. Disproving the overly broad equivalence reveals necessary growth/convexity hypotheses on the interaction potential F.",
+      "biological_context_ko": "현대 고밀도 홉필드 연상기억 신경망은 뇌의 기억 인출과 혼합 기억(위조 끌개) 현상을 모델링합니다. 임의의 단조 증가 상호작용 함수 F에 대해 보편 동치성이 성립하지 않음을 반증하여 정확한 비선형 조건의 필요성을 밝힙니다.",
+      "mathematical_statement": "Disprove the universal claim that for every smooth strictly increasing interaction function F on (0, ∞), odd n ≤ M, and overlap vector m ∈ [-1, 1]^M, ξ^{(N)}(m) is an n-mixed memory of type F iff m lies in the symmetric constructed set M_{n,F}.",
+      "equations": [
+        "¬ (∀ F smooth strictly increasing, ∀ n odd ≤ M, ∀ m, IsMixedMemory F n M m ↔ m ∈ ℳ_{n,F})"
+      ],
+      "open_question": "Construct an explicit counterexample refuting the unqualified mixed-memory equivalence in Lean 4.",
+      "open_question_ko": "추가 성장 조건 없는 혼합 기억 보편 동치 명제에 대한 명시적 반례를 Lean 4로 형식 반증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: odd n = 1 ≤ M = 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/HopfieldMixedMemories.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/HopfieldMixedMemories.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Disproof of Universal Mixed-Memory Characterization in Dense Hopfield Networks",
+          "label_ko": "고밀도 홉필드 신경망(Hopfield Network) 혼합 기억 보편 특성화 명제 반증",
+          "status": "disproved",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/HopfieldMixedMemories.lean",
+          "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #194056)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2504.04879",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2504.04879",
+        "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #194056)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "serial-chemostat-am2-no-periodic-orbits",
+      "title": "Disproof of Non-Constant Periodic Orbits in Serial Interconnected AM2 Chemostats",
+      "title_ko": "직렬 연결 AM2 생물반응기(Chemostat) 모형의 비정상 주기 궤도 부재 반증",
+      "discipline": "biochemistry",
+      "cross_disciplines": [],
+      "status": "disproved",
+      "verification_tier": "L1-lean",
+      "difficulty": 74,
+      "source": {
+        "citation": "arXiv:2604.18903 (2026), AM2 model with a series configuration of interconnected chemostats and distinct reactors",
+        "authors": [
+          "arXiv:2604.18903 authors"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2604.18903",
+        "url": "https://arxiv.org/abs/2604.18903",
+        "target_ref": "Non-existence of non-constant T-periodic orbits in two-stage serial AM2 cascade"
+      },
+      "biological_context": "The Anaerobic Digestion Model 2 (AM2) governs two-stage microbial fermentation in bioreactors and microbiome chemostats. Ruling out sustained oscillations in serial interconnected reactors ensures stable bioprocess yields.",
+      "biological_context_ko": "AM2(혐기성 소화 2단계 모형)는 생물반응기와 미생물 연속배양기의 기질-미생물 동역학을 기술합니다. 직렬 연결된 두 반응기에서 비정상 주기 진동이 존재할 수 없음을 반증(부재 증명)함으로써 공정 안정성을 수학적으로 확립합니다.",
+      "mathematical_statement": "Disprove the existence of a non-constant T-periodic non-negative solution to the 4-block serial interconnected AM2 chemostat ODE system with positive dilution D and Monod/Haldane growth rates.",
+      "equations": [
+        "s_i' = A_i - D_i s_i - k_i m(s_i) x_i",
+        "x_i' = B_i + (m(s_i) - α D_i) x_i   ⇒   no non-constant T-periodic orbit"
+      ],
+      "open_question": "Formally disprove existence of non-constant periodic orbits in the serial AM2 bioreactor cascade.",
+      "open_question_ko": "직렬 연결 AM2 생물반응기 연립 미분방정식에서 비정상 주기해가 존재하지 않음을 Lean 4로 형식 반증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: D = 1, r = α = 1/2, k_i = S_i = T = 1 satisfies all parameter constraints."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SerialChemostatAM2.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SerialChemostatAM2.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Disproof of Non-Constant Periodic Orbits in Serial Interconnected AM2 Chemostats",
+          "label_ko": "직렬 연결 AM2 생물반응기(Chemostat) 모형의 비정상 주기 궤도 부재 반증",
+          "status": "disproved",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SerialChemostatAM2.lean",
+          "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #193989, merged upstream)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2604.18903",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2604.18903",
+        "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #193989, merged upstream)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "epidemic-spreading-search-convexity",
+      "title": "Disproof of Global Convexity in an Epidemic-Spreading Search Objective",
+      "title_ko": "감염병 확산 탐색 모형 목적함수의 전역 볼록성 반증",
+      "discipline": "epidemiology",
+      "cross_disciplines": [],
+      "status": "disproved",
+      "verification_tier": "L1-lean",
+      "difficulty": 58,
+      "source": {
+        "citation": "MathOverflow 182446 (2014), Prove a complicated function (in epidemic spreading search) to be convex",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2014,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/182446",
+        "target_ref": "Counterexample disproving universal convexity on [0, 1] for all degree distributions p"
+      },
+      "biological_context": "Optimal intervention and patient-zero search on contact networks rely on convexity of generating-function epidemic objectives to guarantee global optimality. Disproving universal convexity warns against blind gradient-descent assumptions.",
+      "biological_context_ko": "접촉 네트워크에서 감염 확산 차단·최초 감염원 탐색 최적화는 목적함수의 볼록성에 의존합니다. 임의의 차수 분포에 대해 전역 볼록성이 항상 성립하지 않음을 명시적 반례로 반증합니다.",
+      "mathematical_statement": "Disprove that the degree-generating epidemic spreading objective f(K, p, b₁, b₂, γ, n, x) is always convex on [0, 1] for every admissible degree distribution p and parameters b₁, b₂, γ ∈ [0, 1], n > 2.",
+      "equations": [
+        "¬ (∀ K p b₁ b₂ γ n, ConvexOn ℝ [0, 1] (f K p b₁ b₂ γ n))"
+      ],
+      "open_question": "Exhibit an explicit admissible epidemic parameter choice violating midpoint convexity in Lean 4.",
+      "open_question_ko": "허용 범위 내의 감염병 매개변수에서 중점 볼록성이 깨지는 반례를 Lean 4로 형식 반증합니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled `theorem nonvacuous`: K = 1, n = 3, b₁ = b₂ = γ = 1 satisfies all constraints."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/EpidemicSearchConvexity.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/EpidemicSearchConvexity.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Disproof of Global Convexity in an Epidemic-Spreading Search Objective",
+          "label_ko": "감염병 확산 탐색 모형 목적함수의 전역 볼록성 반증",
+          "status": "disproved",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/EpidemicSearchConvexity.lean",
+          "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #194209)."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "curator"
+        },
+        {
+          "handle": "dr-jun",
+          "role": "prover"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-182446",
+        "upstream_url": "https://lefttosolve.com/problems/mo-182446",
+        "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #194209)."
+      },
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10"
     }

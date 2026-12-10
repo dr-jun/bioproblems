@@ -1,4 +1,4 @@
-import type { Lang, ProblemStatus, VerificationTier } from "./types";
+import type { Lang, ProblemStatus, ProvenanceKind, VerificationTier } from "./types";
 
 export const UI_TEXT = {
   en: {
@@ -119,4 +119,13 @@ export function tierLabel(tier: VerificationTier, lang: Lang): string {
     open: { en: "Open Target", ko: "미해결 대상" },
   };
   return map[tier][lang];
+}
+
+export function provenanceLabel(kind: ProvenanceKind, lang: Lang): string {
+  const map: Record<ProvenanceKind, { en: string; ko: string }> = {
+    original: { en: "Original Proof", ko: "독자 최초 증명" },
+    independent_verification: { en: "Independent Re-Verify", ko: "클린룸 독립 재검증" },
+    seed_open: { en: "Open Seed", ko: "미해결 시드" },
+  };
+  return map[kind][lang];
 }

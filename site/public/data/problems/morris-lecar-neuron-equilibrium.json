@@ -1,0 +1,88 @@
+{
+  "id": "morris-lecar-neuron-equilibrium",
+  "title": "Global Existence of Membrane-Potential Equilibria in the Morris–Lecar Neuron Model",
+  "title_ko": "모리스-르카(Morris–Lecar) 뉴런 막전위 모형의 평형점 전역 존재성 증명",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "N. M. Matzakos & C. Sfyrakis (2026), Comparing Physics-Informed and Neural ODE Approaches for Modeling Nonlinear Biological Systems: A Case Study Based on the Morris-Lecar Model, arXiv:2603.26921",
+    "authors": [
+      "N. M. Matzakos",
+      "C. Sfyrakis"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2603.26921",
+    "url": "https://arxiv.org/abs/2603.26921",
+    "target_ref": "Proposition 1 (equilibrium existence for arbitrary applied current I)"
+  },
+  "biological_context": "The Morris–Lecar conductance-based model captures excitable calcium/potassium firing in neurons and muscle fibers. Proving that every applied input current I admits a resting equilibrium (V*, N*) anchors bifurcation and PINN/Neural-ODE benchmarks.",
+  "biological_context_ko": "모리스-르카 이온채널 전도도 모형은 신경세포와 근섬유의 칼슘·칼륨 활동전위 발화를 기술하는 대표적 생리학 모형입니다. 임의의 외부 자극 전류 I에 대해 정지 평형점 (V*, N*)이 항상 존재함을 엄밀히 증명합니다.",
+  "mathematical_statement": "For any capacitance C ≠ 0, positive maximal conductances g_Ca, g_K, g_L > 0, nonzero gating slopes V₂, V₄ ≠ 0, and arbitrary applied current I ∈ ℝ, there exists (V*, N*) ∈ ℝ² where both dV/dt = 0 and dN/dt = 0.",
+  "equations": [
+    "C V' = -g_Ca M_∞(V)(V - V_Ca) - g_K N(V - V_K) - g_L(V - V_L) + I",
+    "N' = φ (N_∞(V) - N) / τ_N(V)"
+  ],
+  "open_question": "Prove existence of at least one resting equilibrium (V*, N*) via intermediate value bounds across all conductance regimes.",
+  "open_question_ko": "모든 양의 이온 전도도 영역에서 사잇값 정리를 통해 평형점 (V*, N*)의 존재성을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: unit conductances C = g_Ca = g_K = g_L = V₂ = V₄ = 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MorrisLecarEquilibrium.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global Existence of Membrane-Potential Equilibria in the Morris–Lecar Neuron Model",
+      "label_ko": "모리스-르카(Morris–Lecar) 뉴런 막전위 모형의 평형점 전역 존재성 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194060, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "arxiv-2603.26921",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2603.26921",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194060, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-!\n# The Morris-Lecar neuron model has an equilibrium point\n\nSource: https://arxiv.org/abs/2603.26921, Proposition 1 (Nikolaos M. Matzakos and Chrisovalantis\nSfyrakis, \"Comparing Physics-Informed and Neural ODE Approaches for Modeling Nonlinear Biological\nSystems: A Case Study Based on the Morris-Lecar Model\")\n\nThe Morris-Lecar model (equations (1)-(4) of the paper) is the planar system\n\n  C V' = -g_Ca M∞(V) (V - V_Ca) - g_K N (V - V_K) - g_L (V - V_L) + I,\n  N'   = φ (N∞(V) - N) / τ_N(V),\n\nwith M∞(V) = (1 + tanh((V - V₁)/V₂))/2, N∞(V) = (1 + tanh((V - V₃)/V₄))/2 and\nτ_N(V) = 1 / cosh((V - V₃)/(2 V₄)). Proposition 1 says that for every input current I the system\nhas at least one equilibrium point (V*, N*) in the plane, that is, a point where both right-hand\nsides vanish.\n\nModelling notes. The paper's concrete functions (2)-(4) are used, and all parameters are arbitrary\nreals. The paper leaves the sign conditions on the parameters implicit; here they are explicit:\nthe three maximal conductances g_Ca, g_K, g_L are positive (the leak conductance must be nonzero\nfor the result to hold: with all conductances zero and I nonzero there is no equilibrium), and\nC, V₂, V₄ are nonzero so that every division in the model is a genuine one. No condition on φ or\non the reversal potentials is needed. The paper is a numerical comparison of two learning methods\nand poses no conjecture; this proposition is its one proved mathematical statement.\n-/\n\nnamespace BioProblems.Statements.MorrisLecarEquilibrium\n\n/-- The steady-state activation `x ↦ (1 + tanh ((x - a) / b)) / 2` used for both gating variables:\n`M∞ = gate V₁ V₂` (equation (2)) and `N∞ = gate V₃ V₄` (equation (3)). -/\nnoncomputable def gate (a b x : ℝ) : ℝ := (1 + Real.tanh ((x - a) / b)) / 2\n\n/-- The potassium time scale `τ_N(V) = 1 / cosh ((V - V₃) / (2 V₄))` (equation (4)). -/\nnoncomputable def tauN (V₃ V₄ V : ℝ) : ℝ := 1 / Real.cosh ((V - V₃) / (2 * V₄))\n\n/-- The voltage component of the Morris-Lecar vector field, `dV/dt` in equation (1). -/\nnoncomputable def dV (C gCa gK gL VCa VK VL V₁ V₂ I V N : ℝ) : ℝ :=\n  (-gCa * gate V₁ V₂ V * (V - VCa) - gK * N * (V - VK) - gL * (V - VL) + I) / C\n\n/-- The gating component of the Morris-Lecar vector field, `dN/dt` in equation (1). -/\nnoncomputable def dN (φ V₃ V₄ V N : ℝ) : ℝ := φ * (gate V₃ V₄ V - N) / tauN V₃ V₄ V\n\ndef Target : Prop := ∀ C φ gCa gK gL VCa VK VL V₁ V₂ V₃ V₄ I : ℝ,\n    C ≠ 0 → 0 < gCa → 0 < gK → 0 < gL → V₂ ≠ 0 → V₄ ≠ 0 →\n    ∃ V N : ℝ, dV C gCa gK gL VCa VK VL V₁ V₂ I V N = 0 ∧ dN φ V₃ V₄ V N = 0 \n\ntheorem nonvacuous : ∃ C gCa gK gL V₂ V₄ : ℝ,\n    C ≠ 0 ∧ 0 < gCa ∧ 0 < gK ∧ 0 < gL ∧ V₂ ≠ 0 ∧ V₄ ≠ 0 :=\n  ⟨1, 1, 1, 1, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩\n\nend BioProblems.Statements.MorrisLecarEquilibrium\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean",
+        "code": "import BioProblems.Statements.MorrisLecarEquilibrium\nimport Mathlib\n\nnamespace BioProblems.Proofs.MorrisLecarEquilibrium\n\nopen BioProblems.Statements.MorrisLecarEquilibrium\n\ntheorem solution_main : BioProblems.Statements.MorrisLecarEquilibrium.Target := by\n  intro C φ gCa gK gL VCa VK VL V₁ V₂ V₃ V₄ I _ hCa hK hL _ _\n  let f V := gCa * gate V₁ V₂ V * (V - VCa) + gK * gate V₃ V₄ V * (V - VK) + gL * (V - VL)\n  have hg a b V : 0 ≤ gate a b V := by unfold gate; linarith [Real.neg_one_lt_tanh ((V - a) / b)]\n  have hgc a b : Continuous (gate a b) := by\n    unfold gate; simp_rw [Real.tanh_eq_sinh_div_cosh]\n    fun_prop (disch := intro x; exact (Real.cosh_pos _).ne')\n  have hcont : Continuous f := by have := hgc V₁ V₂; have := hgc V₃ V₄; fun_prop\n  let a := min (min VCa VK) (min VL (VL + I / gL))\n  let b := max (max VCa VK) (max VL (VL + I / gL))\n  have hI : gL * (VL + I / gL - VL) = I := by field_simp; ring\n  have ha : f a ≤ I := by\n    have : a ≤ VCa ∧ a ≤ VK ∧ a ≤ VL + I / gL :=\n      ⟨(min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),\n        (min_le_right _ _).trans (min_le_right _ _)⟩\n    nlinarith [hg V₁ V₂ a, hg V₃ V₄ a, mul_nonneg hCa.le (hg V₁ V₂ a), mul_nonneg hK.le (hg V₃ V₄ a)]\n  have hb : I ≤ f b := by\n    have : VCa ≤ b ∧ VK ≤ b ∧ VL + I / gL ≤ b :=\n      ⟨(le_max_left _ _).trans (le_max_left _ _), (le_max_right _ _).trans (le_max_left _ _),\n        (le_max_right _ _).trans (le_max_right _ _)⟩\n    nlinarith [hg V₁ V₂ b, hg V₃ V₄ b, mul_nonneg hCa.le (hg V₁ V₂ b), mul_nonneg hK.le (hg V₃ V₄ b)]\n  obtain ⟨V, -, hV⟩ := intermediate_value_Icc\n    (((min_le_left _ _).trans (min_le_left _ _)).trans ((le_max_left _ _).trans (le_max_left _ _)))\n    hcont.continuousOn ⟨ha, hb⟩\n  exact ⟨V, gate V₃ V₄ V,\n    by unfold dV; exact div_eq_zero_iff.2 (Or.inl (by dsimp [f] at hV; linarith)), by simp [dN]⟩\n\nend BioProblems.Proofs.MorrisLecarEquilibrium\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

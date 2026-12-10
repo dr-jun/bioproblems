@@ -1,0 +1,85 @@
+{
+  "id": "serial-chemostat-am2-no-periodic-orbits",
+  "title": "Disproof of Non-Constant Periodic Orbits in Serial Interconnected AM2 Chemostats",
+  "title_ko": "직렬 연결 AM2 생물반응기(Chemostat) 모형의 비정상 주기 궤도 부재 반증",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "arXiv:2604.18903 (2026), AM2 model with a series configuration of interconnected chemostats and distinct reactors",
+    "authors": [
+      "arXiv:2604.18903 authors"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2604.18903",
+    "url": "https://arxiv.org/abs/2604.18903",
+    "target_ref": "Non-existence of non-constant T-periodic orbits in two-stage serial AM2 cascade"
+  },
+  "biological_context": "The Anaerobic Digestion Model 2 (AM2) governs two-stage microbial fermentation in bioreactors and microbiome chemostats. Ruling out sustained oscillations in serial interconnected reactors ensures stable bioprocess yields.",
+  "biological_context_ko": "AM2(혐기성 소화 2단계 모형)는 생물반응기와 미생물 연속배양기의 기질-미생물 동역학을 기술합니다. 직렬 연결된 두 반응기에서 비정상 주기 진동이 존재할 수 없음을 반증(부재 증명)함으로써 공정 안정성을 수학적으로 확립합니다.",
+  "mathematical_statement": "Disprove the existence of a non-constant T-periodic non-negative solution to the 4-block serial interconnected AM2 chemostat ODE system with positive dilution D and Monod/Haldane growth rates.",
+  "equations": [
+    "s_i' = A_i - D_i s_i - k_i m(s_i) x_i",
+    "x_i' = B_i + (m(s_i) - α D_i) x_i   ⇒   no non-constant T-periodic orbit"
+  ],
+  "open_question": "Formally disprove existence of non-constant periodic orbits in the serial AM2 bioreactor cascade.",
+  "open_question_ko": "직렬 연결 AM2 생물반응기 연립 미분방정식에서 비정상 주기해가 존재하지 않음을 Lean 4로 형식 반증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: D = 1, r = α = 1/2, k_i = S_i = T = 1 satisfies all parameter constraints."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SerialChemostatAM2.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SerialChemostatAM2.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Disproof of Non-Constant Periodic Orbits in Serial Interconnected AM2 Chemostats",
+      "label_ko": "직렬 연결 AM2 생물반응기(Chemostat) 모형의 비정상 주기 궤도 부재 반증",
+      "status": "disproved",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SerialChemostatAM2.lean",
+      "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #193989, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "arxiv-2604.18903",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2604.18903",
+    "note": "Independent concise Lean 4 disproof authored by @dr-jun (PR #193989, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "embedded_artifacts": {
+    "lean_statement_code": "import Mathlib\n\n/-! The open oscillation question for equation (1) of Hmidhi and Fekih-Salem.\nA nonconstant periodic orbit in the nonnegative state space is necessary for\na limit cycle, including one produced by a Hopf bifurcation. The four pairs\nare ordered by reactor and then by species. -/\nnamespace BioProblems.Statements.SerialChemostatAM2\nopen Filter Set\nopen scoped Topology\n\ndef Growth (m₁ m₂ : ℝ → ℝ) : Prop :=\n  (∀ m ∈ ({m₁,m₂} : Set (ℝ → ℝ)), m 0 = 0 ∧ ContDiffOn ℝ 1 m (Ici 0) ∧\n    ∀ s > 0, 0 < m s) ∧\n  (∃ M > 0, Tendsto m₁ atTop (𝓝 M)) ∧ (∀ s > 0, 0 < deriv m₁ s) ∧\n  Tendsto m₂ atTop (𝓝 0) ∧ ∃ p > 0, (∀ s ∈ Ioo 0 p, 0 < deriv m₂ s) ∧\n    ∀ s > p, deriv m₂ s < 0\n\ndef Block (D α k : ℝ) (m A B s x : ℝ → ℝ) : Prop :=\n  ∀ t, HasDerivAt s (A t - D*s t - k*m (s t)*x t) t ∧\n    HasDerivAt x (B t + (m (s t)-α*D)*x t) t\n\ndef Target : Prop := ∃ (D r α k₁ k₂ k₃ S₁ S₂ T : ℝ) (m₁ m₂ : ℝ → ℝ)\n    (s x : Fin 4 → ℝ → ℝ),\n    0 < D ∧ r ∈ Ioo 0 1 ∧ α ∈ Ioo 0 1 ∧ 0 < k₁ ∧ 0 < k₂ ∧ 0 < k₃ ∧\n    0 ≤ S₁ ∧ 0 ≤ S₂ ∧ 0 < T ∧ Growth m₁ m₂ ∧\n    (∀ i, Function.Periodic (s i) T ∧ Function.Periodic (x i) T ∧\n      ∀ t, 0 ≤ s i t ∧ 0 ≤ x i t) ∧\n    (let D₁ := D/r; let D₂ := D/(1-r)\n     Block D₁ α k₁ m₁ (fun _ => D₁*S₁) (fun _ => 0) (s 0) (x 0) ∧\n     Block D₁ α k₃ m₂ (fun t => D₁*S₂+k₂*m₁ (s 0 t)*x 0 t) (fun _ => 0) (s 1) (x 1) ∧\n     Block D₂ α k₁ m₁ (fun t => D₂*s 0 t) (fun t => α*D₂*x 0 t) (s 2) (x 2) ∧\n     Block D₂ α k₃ m₂ (fun t => D₂*s 1 t+k₂*m₁ (s 2 t)*x 2 t)\n       (fun t => α*D₂*x 1 t) (s 3) (x 3)) ∧\n    ∃ i t, s i t ≠ s i 0 ∨ x i t ≠ x i 0 \ntheorem nonvacuous : ∃ D r α k₁ k₂ k₃ S₁ S₂ T : ℝ,\n    0 < D ∧ r ∈ Set.Ioo (0 : ℝ) 1 ∧ α ∈ Set.Ioo (0 : ℝ) 1 ∧\n    0 < k₁ ∧ 0 < k₂ ∧ 0 < k₃ ∧ 0 ≤ S₁ ∧ 0 ≤ S₂ ∧ 0 < T :=\n  ⟨1, 1 / 2, 1 / 2, 1, 1, 1, 1, 1, 1, by norm_num, ⟨by norm_num, by norm_num⟩,\n    ⟨by norm_num, by norm_num⟩, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩\n\nend BioProblems.Statements.SerialChemostatAM2\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/SerialChemostatAM2.lean",
+        "code": "import BioProblems.Statements.SerialChemostatAM2\n\nnamespace BioProblems.Proofs.SerialChemostatAM2\n\n/-! Shorter proof based on the energy identity of @marcusbuffett (#65999).\nAt a zero substrate minimum the input vanishes. At the substrate maximum,\npositivity of both consumption terms then forces zero substrate throughout. -/\n\nopen BioProblems.Statements.SerialChemostatAM2 Set MeasureTheory\nnamespace AM2Proof\n\nprivate lemma extrema {f v : ℝ → ℝ} {T : ℝ} (h : Function.Periodic f T) (hT : 0 < T)\n    (hd : ∀ t, HasDerivAt f (v t) t) :\n    ∃ a b, v a = 0 ∧ v b = 0 ∧ ∀ t, f a ≤ f t ∧ f t ≤ f b := by\n  have hc : Continuous f := continuous_iff_continuousAt.2 fun t => (hd t).continuousAt\n  have hh : IsCompact (range f) := by rw [← h.image_Icc hT 0]; exact isCompact_Icc.image hc\n  obtain ⟨_,⟨a,rfl⟩,ha⟩ := hh.exists_isMinOn (range_nonempty _) continuous_id.continuousOn\n  obtain ⟨_,⟨b,rfl⟩,hb⟩ := hh.exists_isMaxOn (range_nonempty _) continuous_id.continuousOn\n  have hmin : IsMinOn f univ a := fun t _ => ha (mem_range_self t)\n  have hmax : IsMaxOn f univ b := fun t _ => hb (mem_range_self t)\n  exact ⟨a,b,(hd a).deriv.symm.trans (hmin.isLocalMin (by simp)).deriv_eq_zero,\n    (hd b).deriv.symm.trans (hmax.isLocalMax (by simp)).deriv_eq_zero,\n    fun t => ⟨hmin (mem_univ t),hmax (mem_univ t)⟩⟩\n\nprivate lemma periodic_const {f : ℝ → ℝ} {T : ℝ} (hp : Function.Periodic f T) (hT : 0 < T)\n    (hm : Monotone f) : ∀ t, f t = f 0 := by\n  have h : ∀ a b, f a ≤ f b := by\n    intro a b\n    obtain ⟨n,hn⟩ := exists_nat_gt ((a-b)/T)\n    have hstep := (div_lt_iff₀ hT).mp hn\n    have hab : a ≤ b+n*T := by linarith\n    exact (hm hab).trans_eq ((hp.nat_mul n) b)\n  intro t; exact le_antisymm (h _ _) (h _ _)\n\nprivate lemma constant_block {D α k A B T : ℝ} {m s x : ℝ → ℝ}\n    (hD : 0 < D) (hα : α ∈ Ioo 0 1) (hk : 0 < k) (hT : 0 < T)\n    (hm0 : m 0 = 0) (hmc : ContinuousOn m (Ici 0)) (hmp : ∀ u > 0, 0 < m u)\n    (ps : Function.Periodic s T) (px : Function.Periodic x T)\n    (hn : ∀ t, 0 ≤ s t ∧ 0 ≤ x t)\n    (hb : Block D α k m (fun _ => A) (fun _ => B) s x) :\n    (∀ t, s t = s 0) ∧ (∀ t, x t = x 0) := by\n  let v := fun t => A-D*s t-k*m (s t)*x t\n  let w := fun t => B+(m (s t)-α*D)*x t\n  have ds (t) : HasDerivAt s (v t) t := (hb t).1\n  have dx (t) : HasDerivAt x (w t) t := (hb t).2\n  obtain ⟨a,b,va,vb,hsb⟩ := extrema ps hT ds\n  have ha (t) := (hsb t).1\n  by_cases ha0 : s a = 0\n  · have hA : A = 0 := by simpa [v,ha0,hm0] using va\n    have hb0 : s b = 0 := by\n      by_contra! h\n      have hpos := lt_of_le_of_ne (hn b).1 (Ne.symm h)\n      have hc := mul_nonneg (mul_nonneg hk.le (hmp _ hpos).le) (hn b).2\n      dsimp [v] at vb\n      nlinarith [mul_pos hD hpos]\n    have hz (t) : s t = 0 := le_antisymm (hb0 ▸ (hsb t).2) (hn t).1\n    obtain ⟨i,j,wi,wj,hij⟩ := extrema px hT dx\n    simp [w,hz,hm0] at wi wj\n    have he : x i = x j := by\n      apply mul_left_cancel₀ (mul_ne_zero hα.1.ne' hD.ne')\n      linarith\n    exact ⟨fun t => (hz t).trans (hz 0).symm,fun t => by\n      have := hij t\n      have := hij 0\n      grind⟩\n  have ha' : 0 < s a := lt_of_le_of_ne (hn a).1 (Ne.symm ha0)\n  let m₀ := fun u : ℝ => m (max u (s a))\n  have hm₀ (u) : 0 < m₀ u := hmp _ (ha'.trans_le (le_max_right _ _))\n  have cm₀ : Continuous m₀ := hmc.comp_continuous (by fun_prop)\n    (fun u => (hn a).1.trans (le_max_right _ _))\n  let H := fun u : ℝ => (A-D*u)/m₀ u+u\n  have ch : Continuous H := ((continuous_const.sub (continuous_const.mul continuous_id)).div cm₀\n    (fun u => (hm₀ u).ne')).add continuous_id\n  let F := fun u : ℝ => ∫ z in (0:ℝ)..u, H z\n  have dF (u) : HasDerivAt F (H u) u := (ch.integral_hasStrictDerivAt 0 u).hasDerivAt\n  let z := fun t => s t + k*x t\n  let q := (1-α)*D\n  let C := A+k*B\n  let g := fun t => C-α*D*z t-q*s t\n  have dz (t) : HasDerivAt z (g t) t := by\n    apply ((ds t).add ((dx t).const_mul k)).congr_deriv\n    dsimp [v,w,g,z,q,C]; ring\n  let U := fun t => q*F (s t)-q*s t*z t+C*z t-(α*D/2)*(z t)^2\n  let e := fun t => q*(v t)^2/m₀ (s t)+(g t)^2\n  have du (t) : HasDerivAt U (e t) t := by\n    have hm : m₀ (s t) = m (s t) := by dsimp [m₀]; rw [max_eq_left (ha t)]\n    have hm' : m (s t) ≠ 0 := hm ▸ (hm₀ (s t)).ne'\n    apply ((((((dF (s t)).comp t (ds t)).const_mul q).sub (((ds t).const_mul q).mul (dz t))).add\n      ((dz t).const_mul C)).sub (((dz t).pow 2).const_mul (α*D/2))).congr_deriv\n    dsimp [e,H,v,g,C,z,q]\n    rw [hm]; field_simp; ring\n  have hq : 0 < q := mul_pos (sub_pos.mpr hα.2) hD\n  have enn (t) : 0 ≤ e t := by dsimp [e]; positivity [hm₀ (s t)]\n  have pU : Function.Periodic U T := by intro t; simp [U,z,ps t,px t]\n  have hU := periodic_const pU hT (monotone_of_hasDerivAt_nonneg du enn)\n  have hv (t) : v t = 0 ∧ g t = 0 := by\n    have he := (du t).deriv\n    rw [show U = fun _ => U 0 from funext hU, deriv_const] at he\n    have hn₁ := div_nonneg (mul_nonneg hq.le (sq_nonneg (v t))) (hm₀ (s t)).le\n    obtain ⟨h₁,h₂⟩ := (add_eq_zero_iff_of_nonneg hn₁ (sq_nonneg (g t))).mp he.symm\n    simpa [hq.ne', (hm₀ (s t)).ne'] using And.intro h₁ h₂\n  have flat {f : ℝ → ℝ} (hf : ∀ t, HasDerivAt f 0 t) (t : ℝ) : f t = f 0 :=\n    is_const_of_deriv_eq_zero (fun t => (hf t).differentiableAt) (fun t => (hf t).deriv) t 0\n  have hs := flat (fun t => (hv t).1 ▸ ds t)\n  have hz := flat (fun t => (hv t).2 ▸ dz t)\n  refine ⟨hs,fun t => ?_⟩\n  have h := hz t\n  dsimp [z] at h\n  rw [hs t] at h\n  exact mul_left_cancel₀ hk.ne' (by linarith)\n\nend AM2Proof\n\ntheorem solution_disproof : ¬ BioProblems.Statements.SerialChemostatAM2.Target := by\n  rintro ⟨D,r,α,k₁,k₂,k₃,S₁,S₂,T,m₁,m₂,s,x,hD,hr,hα,hk₁,_,hk₃,_,_,hT,hg,hp,\n    ⟨b₀,b₁,b₂,b₃⟩,i,t,hi⟩\n  have hm₁ := hg.1 m₁ (by simp)\n  have hm₂ := hg.1 m₂ (by simp)\n  have hd₁ := div_pos hD hr.1\n  have hd₂ := div_pos hD (sub_pos.mpr hr.2)\n  have c₀ := AM2Proof.constant_block hd₁ hα hk₁ hT hm₁.1 hm₁.2.1.continuousOn hm₁.2.2\n    (hp 0).1 (hp 0).2.1 (hp 0).2.2 b₀\n  have c₁ := AM2Proof.constant_block hd₁ hα hk₃ hT hm₂.1 hm₂.2.1.continuousOn hm₂.2.2\n    (hp 1).1 (hp 1).2.1 (hp 1).2.2 (A := D/r*S₂+k₂*m₁ (s 0 0)*x 0 0) (B := 0)\n    (by intro u; simpa only [c₀.1 u,c₀.2 u] using b₁ u)\n  have c₂ := AM2Proof.constant_block hd₂ hα hk₁ hT hm₁.1 hm₁.2.1.continuousOn hm₁.2.2\n    (hp 2).1 (hp 2).2.1 (hp 2).2.2 (A := D/(1-r)*s 0 0) (B := α*(D/(1-r))*x 0 0)\n    (by intro u; simpa only [c₀.1 u,c₀.2 u] using b₂ u)\n  have c₃ := AM2Proof.constant_block hd₂ hα hk₃ hT hm₂.1 hm₂.2.1.continuousOn hm₂.2.2\n    (hp 3).1 (hp 3).2.1 (hp 3).2.2 (A := D/(1-r)*s 1 0+k₂*m₁ (s 2 0)*x 2 0)\n    (B := α*(D/(1-r))*x 1 0)\n    (by intro u; simpa only [c₁.1 u,c₁.2 u,c₂.1 u,c₂.2 u] using b₃ u)\n  fin_cases i <;> simp_all\n\nend BioProblems.Proofs.SerialChemostatAM2\n"
+      }
+    ],
+    "certificate_code": null,
+    "certificate_payload": null
+  }
+}

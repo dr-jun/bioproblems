@@ -1,0 +1,75 @@
+{
+  "id": "rna-branching-configurations-sankoff",
+  "title": "Sankoff RNA Secondary-Structure Branching Configurations Recurrence (OEIS A176006)",
+  "title_ko": "Sankoff RNA 이차구조 분기 배열 수 점화식 증명 (OEIS A176006)",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 64,
+  "source": {
+    "citation": "D. Sankoff (1985) & R. J. Mathar (2012), OEIS A176006: Number of branching configurations of RNA with n or fewer hairpins",
+    "authors": [
+      "D. Sankoff",
+      "R. J. Mathar"
+    ],
+    "year": 2012,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://oeis.org/A176006",
+    "target_ref": "Mathar's 4-term linear recurrence for Sankoff RNA hairpin branching series"
+  },
+  "biological_context": "Counting valid multi-loop branching topologies of RNA molecules with n hairpins underlies dynamic programming algorithms for RNA secondary structure folding and thermodynamic partition functions.",
+  "biological_context_ko": "n개 이하의 헤어핀을 갖는 RNA 분자의 이차구조 분기 위상 개수를 정확히 세는 점화식은 RNA 접힘 예측 동적계획법과 열역학적 분배함수 계산의 기초입니다.",
+  "mathematical_statement": "For the RNA branching generating function A(x) = (3 - x - √(1 - 6x + x²))/(2(1 - x)), its coefficients a(n) satisfy n a(n) + (9 - 7n) a(n-1) + (7n - 12) a(n-2) + (3 - n) a(n-3) = 0 for all n ≥ 3.",
+  "equations": [
+    "A(x) = (3 - x - √(1 - 6x + x²)) / (2(1 - x))",
+    "n a_n + (9 - 7n) a_{n-1} + (7n - 12) a_{n-2} + (3 - n) a_{n-3} = 0  (n ≥ 3)"
+  ],
+  "open_question": "Verify Mathar's 4-term holonomic recurrence for Sankoff's RNA branching generating function in ℚ⟦X⟧.",
+  "open_question_ko": "형식 멱급수 미분을 통해 Sankoff RNA 분기 생성함수의 4항 점화식을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: n = 3 ≥ 3 and constant term of radicand 1 - 6X + X² equals 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RNABranchingSankoff.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RNABranchingSankoff.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Sankoff RNA Secondary-Structure Branching Configurations Recurrence (OEIS A176006)",
+      "label_ko": "Sankoff RNA 이차구조 분기 배열 수 점화식 증명 (OEIS A176006)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RNABranchingSankoff.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193867, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "oeis-a176006",
+    "upstream_url": "https://lefttosolve.com/problems/oeis-a176006",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #193867, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

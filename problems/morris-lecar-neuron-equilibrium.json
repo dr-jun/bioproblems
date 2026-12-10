@@ -1,0 +1,77 @@
+{
+  "id": "morris-lecar-neuron-equilibrium",
+  "title": "Global Existence of Membrane-Potential Equilibria in the Morris–Lecar Neuron Model",
+  "title_ko": "모리스-르카(Morris–Lecar) 뉴런 막전위 모형의 평형점 전역 존재성 증명",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "N. M. Matzakos & C. Sfyrakis (2026), Comparing Physics-Informed and Neural ODE Approaches for Modeling Nonlinear Biological Systems: A Case Study Based on the Morris-Lecar Model, arXiv:2603.26921",
+    "authors": [
+      "N. M. Matzakos",
+      "C. Sfyrakis"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2603.26921",
+    "url": "https://arxiv.org/abs/2603.26921",
+    "target_ref": "Proposition 1 (equilibrium existence for arbitrary applied current I)"
+  },
+  "biological_context": "The Morris–Lecar conductance-based model captures excitable calcium/potassium firing in neurons and muscle fibers. Proving that every applied input current I admits a resting equilibrium (V*, N*) anchors bifurcation and PINN/Neural-ODE benchmarks.",
+  "biological_context_ko": "모리스-르카 이온채널 전도도 모형은 신경세포와 근섬유의 칼슘·칼륨 활동전위 발화를 기술하는 대표적 생리학 모형입니다. 임의의 외부 자극 전류 I에 대해 정지 평형점 (V*, N*)이 항상 존재함을 엄밀히 증명합니다.",
+  "mathematical_statement": "For any capacitance C ≠ 0, positive maximal conductances g_Ca, g_K, g_L > 0, nonzero gating slopes V₂, V₄ ≠ 0, and arbitrary applied current I ∈ ℝ, there exists (V*, N*) ∈ ℝ² where both dV/dt = 0 and dN/dt = 0.",
+  "equations": [
+    "C V' = -g_Ca M_∞(V)(V - V_Ca) - g_K N(V - V_K) - g_L(V - V_L) + I",
+    "N' = φ (N_∞(V) - N) / τ_N(V)"
+  ],
+  "open_question": "Prove existence of at least one resting equilibrium (V*, N*) via intermediate value bounds across all conductance regimes.",
+  "open_question_ko": "모든 양의 이온 전도도 영역에서 사잇값 정리를 통해 평형점 (V*, N*)의 존재성을 Lean 4로 검증합니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled `theorem nonvacuous`: unit conductances C = g_Ca = g_K = g_L = V₂ = V₄ = 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MorrisLecarEquilibrium.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global Existence of Membrane-Potential Equilibria in the Morris–Lecar Neuron Model",
+      "label_ko": "모리스-르카(Morris–Lecar) 뉴런 막전위 모형의 평형점 전역 존재성 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MorrisLecarEquilibrium.lean",
+      "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194060, merged upstream)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "arxiv-2603.26921",
+    "upstream_url": "https://lefttosolve.com/problems/arxiv-2603.26921",
+    "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #194060, merged upstream)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

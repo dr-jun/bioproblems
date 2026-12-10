@@ -2,6 +2,15 @@ export type Lang = "en" | "ko";
 
 export type ProblemStatus = "open" | "partial" | "verified" | "disproved";
 export type VerificationTier = "open" | "L3-reduction" | "L2-certified" | "L1-lean";
+export type ProvenanceKind = "original" | "independent_verification" | "seed_open";
+
+export interface ProblemProvenance {
+  kind: ProvenanceKind;
+  upstream_source?: string;
+  upstream_id?: string;
+  upstream_url?: string;
+  note?: string;
+}
 
 export interface SiteConfig {
   name: string;
@@ -84,6 +93,7 @@ export interface ProblemRecord {
   };
   reduction_tree: ReductionNode[];
   contributors: Contributor[];
+  provenance?: ProblemProvenance;
   created_at: string;
   updated_at: string;
 }

@@ -63,6 +63,17 @@ export function ProtocolView({ lang }: ProtocolViewProps) {
             ? "모든 문제는 1단어로 정의된 12개 동등 의생명 분과(종양·줄기세포·약리·뇌과학·생화학·유전체·발달·면역·생리·임상·역학·진화) 중 수학적 핵심 메커니즘이 속한 1개를 주분류로 갖고, 교차 연구 분야는 `cross_disciplines`로 연결합니다."
             : "Every problem receives exactly one primary discipline among 12 flat, uniform-granularity biomedical fields (Oncology, Stem Cells, Pharmacology, Neuroscience, Biochemistry, Genomics, Development, Immunology, Physiology, Clinical, Epidemiology, Evolution), with interdisciplinary connections tracked via `cross_disciplines`."}
         </p>
+
+        <h2>
+          {lang === "ko"
+            ? "3. 출처 투명성 및 클린룸 독립 재검증 원칙"
+            : "3. Transparent Provenance & Clean-Room Re-Verification"}
+        </h2>
+        <p>
+          {lang === "ko"
+            ? "모든 문제는 독자 최초 증명(`Original Proof`), 타 플랫폼·문헌에서 이미 해결된 명제를 제3자 풀이 코드 없이 처음부터 새로 증명한 클린룸 독립 재검증(`Independent Re-Verify`), 그리고 미해결·시드 목표(`Open Seed`)로 투명하게 구분 표시합니다. 제3자 증명 코드는 일절 복사하지 않으며, 외부 Apache-2.0 시드 명제는 `NOTICE`에 원출처를 명시합니다."
+            : "Every entry transparently distinguishes Original Proofs, Clean-Room Independent Re-Verifications (proved from scratch from the statement alone without inspecting or copying any third-party proof code), and Open Seeds. No third-party proof code is copied, and all Apache-2.0 seeded statements carry full attribution in `NOTICE`."}
+        </p>
       </div>
     </main>
   );

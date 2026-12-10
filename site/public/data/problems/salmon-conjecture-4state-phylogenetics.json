@@ -92,6 +92,13 @@
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "lefttosolve",
+    "note": "Original BioProblems L1 scaling-homogeneity proof & Left-to-Solve formalization by @dr-jun.",
+    "upstream_id": "mo-350311",
+    "upstream_url": "https://lefttosolve.com/problems/mo-350311"
+  },
   "embedded_artifacts": {
     "lean_statement_code": "import Mathlib\n\n/-!\n# BioProblems Statement: 4-State DNA Phylogenetic Secant Locus Scaling Homogeneity\nProblem ID: `salmon-conjecture-4state-phylogenetics`\nSource: Allman & Rhodes; Friedland (2013); MathOverflow 350311\nLicense: MIT\n-/\n\nnamespace BioProblems.Statements.SalmonScalingHomogeneity\n\n/-- A 4×4×4 tensor representing joint probabilities on a 3-leaf, 4-state DNA tripod tree. -/\nabbrev TripodTensor := Fin 4 → Fin 4 → Fin 4 → ℝ\n\n/-- Membership in the rank-≤ 4 phylogenetic secant locus (4 hidden ancestral nucleotide states). -/\ndef IsRankLeFour (T : TripodTensor) : Prop :=\n  ∃ u v w : Fin 4 → Fin 4 → ℝ,\n    ∀ i j k : Fin 4, T i j k = ∑ r : Fin 4, u r i * v r j * w r k\n\n/-- Positive diagonal nucleotide-frequency rescaling on the three leaves. -/\ndef diagScale (a b c : Fin 4 → ℝ) (T : TripodTensor) : TripodTensor :=\n  fun i j k => a i * b j * c k * T i j k\n\n/-- Non-vacuity witness: the uniform 4-state nucleotide product tensor lies in the\nrank-≤ 4 phylogenetic locus and has strictly positive entries. -/\ntheorem nonvacuous :\n    ∃ T : TripodTensor, IsRankLeFour T ∧ ∀ i j k : Fin 4, 0 < T i j k := by\n  let T : TripodTensor := fun _ _ _ => (1 : ℝ) / 64\n  refine ⟨T, ?_, ?_⟩\n  · refine ⟨fun r _ => if r.val = 0 then (1 : ℝ) / 4 else 0,\n            fun r _ => if r.val = 0 then (1 : ℝ) / 4 else 0,\n            fun r _ => if r.val = 0 then (1 : ℝ) / 4 else 0, ?_⟩\n    intro i j k\n    simp [T]\n    norm_num\n  · intro i j k\n    dsimp [T]\n    norm_num\n\n/-- Target H1: The 4-state phylogenetic rank-≤ 4 locus is closed under arbitrary scalar\ndilation (cone homogeneity) and arbitrary leaf-wise diagonal rescaling (`GL₄³` torus\ninvariance), and contains every rank-1 independent nucleotide distribution. -/\ndef TargetH1 : Prop :=\n  (∀ (T : TripodTensor) (lam : ℝ),\n    IsRankLeFour T → IsRankLeFour (fun i j k => lam * T i j k)) ∧\n  (∀ (T : TripodTensor) (a b c : Fin 4 → ℝ),\n    IsRankLeFour T → IsRankLeFour (diagScale a b c T)) ∧\n  (∀ (p q s : Fin 4 → ℝ),\n    IsRankLeFour (fun i j k => p i * q j * s k))\n\nend BioProblems.Statements.SalmonScalingHomogeneity\n",
     "lean_proof_codes": [

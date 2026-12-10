@@ -104,6 +104,16 @@ def main() -> int:
             if par is not None and par not in node_ids:
                 errors.append(f"{fp.name}: reduction node '{n.get('id')}' references missing parent '{par}'")
 
+        # Optional provenance validation (distinguishes original first-solves from clean-room re-verifications & open seeds)
+        prov = data.get("provenance")
+        if prov is not None:
+            valid_prov = {"original", "independent_verification", "seed_open"}
+            if not isinstance(prov, dict) or prov.get("kind") not in valid_prov:
+                errors.append(f"{fp.name}: invalid provenance.kind '{prov}'")
+            up_url = prov.get("upstream_url") if isinstance(prov, dict) else None
+            if up_url is not None and (not isinstance(up_url, str) or not up_url.startswith("https://")):
+                errors.append(f"{fp.name}: provenance.upstream_url must start with https://")
+
     missing_disciplines = sorted(valid_disciplines - covered)
     if missing_disciplines:
         print(f"WARN: disciplines without problems yet: {missing_disciplines}")

@@ -5,7 +5,7 @@ import type {
   ProblemDetailRecord,
   SiteConfig,
 } from "../types";
-import { statusLabel, tierLabel, UI_TEXT } from "../i18n";
+import { provenanceLabel, statusLabel, tierLabel, UI_TEXT } from "../i18n";
 import { ReductionTree } from "./ReductionTree";
 import { CitationModal } from "./CitationModal";
 
@@ -134,6 +134,11 @@ export function ProblemDetail({
             <span className={`badge badge-status-${detail.status}`}>
               {statusLabel(detail.status, lang)}
             </span>
+            {detail.provenance && (
+              <span className={`badge badge-prov-${detail.provenance.kind}`}>
+                {provenanceLabel(detail.provenance.kind, lang)}
+              </span>
+            )}
             <span className="badge badge-discipline">
               {t.difficultyLabel} {detail.difficulty}/100
             </span>
@@ -275,6 +280,21 @@ export function ProblemDetail({
               <a href={detail.source.url} target="_blank" rel="noreferrer">
                 {detail.source.url}
               </a>
+              {detail.provenance?.upstream_url && (
+                <>
+                  <br />
+                  Seed ({detail.provenance.upstream_source || "upstream"}):{" "}
+                  <a href={detail.provenance.upstream_url} target="_blank" rel="noreferrer">
+                    {detail.provenance.upstream_id || detail.provenance.upstream_url}
+                  </a>
+                </>
+              )}
+              {detail.provenance?.note && (
+                <>
+                  <br />
+                  Note: {detail.provenance.note}
+                </>
+              )}
             </div>
           </div>
 
