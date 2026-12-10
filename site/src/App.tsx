@@ -6,6 +6,7 @@ import { HomeView } from "./components/HomeView";
 import { ProblemDetail } from "./components/ProblemDetail";
 import { ProtocolView } from "./components/ProtocolView";
 import { ContributeView } from "./components/ContributeView";
+import { ProposeView } from "./components/ProposeView";
 
 function parseRoute(pathname: string): { view: RouteView; problemId: string | null } {
   const clean = pathname.replace(/\/+$/, "") || "/";
@@ -14,14 +15,32 @@ function parseRoute(pathname: string): { view: RouteView; problemId: string | nu
   }
   if (clean === "/protocol") return { view: "protocol", problemId: null };
   if (clean === "/contribute") return { view: "contribute", problemId: null };
+  if (clean === "/propose") return { view: "propose", problemId: null };
   return { view: "catalog", problemId: null };
 }
 
 export function App() {
   const [catalog, setCatalog] = useState<CatalogPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      const saved = window.localStorage.getItem("bioproblems_lang");
+      if (saved === "ko" || saved === "en") return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return "en";
+  });
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
+
+  const handleLangChange = (next: Lang) => {
+    setLang(next);
+    try {
+      window.localStorage.setItem("bioproblems_lang", next);
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   useEffect(() => {
     fetch("/data/catalog.json")
@@ -71,7 +90,7 @@ export function App() {
         site={catalog.site}
         lang={lang}
         view={route.view}
-        onLangChange={setLang}
+        onLangChange={handleLangChange}
         onNavigate={navigate}
       />
 
@@ -93,6 +112,13 @@ export function App() {
           />
         )}
         {route.view === "protocol" && <ProtocolView lang={lang} />}
+        {route.view === "propose" && (
+          <ProposeView
+            disciplines={catalog.disciplines}
+            site={catalog.site}
+            lang={lang}
+          />
+        )}
         {route.view === "contribute" && <ContributeView site={catalog.site} lang={lang} />}
       </div>
 

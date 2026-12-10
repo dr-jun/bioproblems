@@ -6,8 +6,8 @@
   "cross_disciplines": [
     "pharmacology"
   ],
-  "status": "open",
-  "verification_tier": "open",
+  "status": "partial",
+  "verification_tier": "L1-lean",
   "difficulty": 76,
   "source": {
     "citation": "arXiv:2409.16234 (2024), Empirically Exploring the Space of Monostationarity in Dual Phosphorylation",
@@ -34,11 +34,13 @@
     "witness_summary": "Both monostationary (e.g., k_off dominating) and multistationary (k_cat asymmetry) positive rate vectors exist."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/DualPhosphorylationConservation.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
-    "certificate_script": null,
-    "certificate_json": null
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DualPhosphorylationConservation.lean"
+    ],
+    "certificate_script": "certificates/dual-phosphorylation-monostationarity/verify.py",
+    "certificate_json": "certificates/dual-phosphorylation-monostationarity/certificate.json"
   },
   "reduction_tree": [
     {
@@ -46,16 +48,58 @@
       "parent": null,
       "label": "Necessary and sufficient monostationarity region in ℝ^{12}_{>0}",
       "label_ko": "12차원 양의 속도상수 공간의 단정상성 필요충분 영역",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "3 exact conservation laws (L1) & cubic rational parametrization (L2) verified; full discriminant boundary open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact stoichiometric conservation laws & enzyme-complex elimination",
+      "label_ko": "기질·인산화효소·탈인산화효소 3대 보존법칙 및 복합체 소거",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DualPhosphorylationConservation.lean",
+      "note": "Lean 4 verified across arbitrary 12-rate vectors with positive witness."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Rational steady-state flux parametrization & cubic conservation degree",
+      "label_ko": "유리수 정상상태 플럭스 매개화 및 3차 보존 다항식 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dual-phosphorylation-monostationarity/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact semialgebraic monostationarity boundary across all conservation totals",
+      "label_ko": "모든 총량에 대한 단정상성 반음대수 필요충분 경계",
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Exact discriminant boundary across conservation laws remains open."
+      "note": "Open algebraic biology problem (arXiv:2409.16234)."
     }
   ],
   "contributors": [
     {
       "handle": "dr-jun",
       "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
     }
   ],
   "created_at": "2026-12-10",

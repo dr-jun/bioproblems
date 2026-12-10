@@ -87,6 +87,15 @@ def main() -> int:
                 if not (ROOT / val).exists():
                     errors.append(f"{fp.name}: missing artifact {field} -> {val}")
 
+        # Enforce tier-to-artifact honesty so no badge is claimed without in-repo machine verification
+        tier = data.get("verification_tier")
+        if tier == "L1-lean":
+            if not arts.get("lean_statement") or not (arts.get("lean_proofs") or []):
+                errors.append(f"{fp.name}: verification_tier 'L1-lean' requires non-empty artifacts.lean_statement and artifacts.lean_proofs")
+        elif tier == "L2-certified":
+            if not arts.get("certificate_script"):
+                errors.append(f"{fp.name}: verification_tier 'L2-certified' requires non-empty artifacts.certificate_script")
+
         # Verify reduction tree parent integrity
         nodes = data.get("reduction_tree", [])
         node_ids = {n.get("id") for n in nodes}

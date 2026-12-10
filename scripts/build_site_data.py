@@ -157,6 +157,25 @@ Welcome to {site_cfg['name']} ({site_cfg['url']}), an open research workbench fo
 """ + "\n".join(f"- {d['en']} (`{d['id']}`): {d['summary_en']}" for d in tax["disciplines"]) + "\n"
     (SITE_PUBLIC / "llms.txt").write_text(llms_txt, encoding="utf-8")
 
+    # Generate sitemap.xml and robots.txt for search / academic crawlers
+    urls = [
+        f"{site_cfg['url']}/",
+        f"{site_cfg['url']}/protocol",
+        f"{site_cfg['url']}/propose",
+        f"{site_cfg['url']}/contribute",
+    ] + [f"{site_cfg['url']}/p/{p['id']}" for p in problems_summary]
+    sitemap_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{built_at[:10]}</lastmod></url>\n" for u in urls)
+        + "</urlset>\n"
+    )
+    (SITE_PUBLIC / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+    (SITE_PUBLIC / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {site_cfg['url']}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
     print(
         f"OK: Built site data for {len(problems_summary)} problems "
         f"(L1={counts_by_tier['L1-lean']}, L2={counts_by_tier['L2-certified']}, "

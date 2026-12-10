@@ -5,6 +5,7 @@ Verify all BioProblems Lean 4 statements and proofs:
 2. Compile with Lean 4.33.1 + Mathlib (auto-reusing local prebuilt Mathlib if available, or `lake env`).
 3. Axiom audit: verify every proof theorem uses strictly {propext, Classical.choice, Quot.sound}.
 """
+import concurrent.futures
 import os
 import re
 import subprocess
@@ -77,66 +78,100 @@ def compile_and_audit(lean_cmd: list[str], env: dict[str, str]) -> list[str]:
     errs = []
     build_lib = LEAN_DIR / ".build_lib"
     build_lib.mkdir(parents=True, exist_ok=True)
+    workers = int(os.environ.get("BIOPROBLEMS_LEAN_JOBS", "1"))
+    force_clean = "--clean" in sys.argv
 
-    # 1. Compile all statements to .olean
-    for sf in sorted(STATEMENTS_DIR.glob("*.lean")):
+    def build_stmt(sf: Path) -> str | None:
         rel_mod = f"BioProblems.Statements.{sf.stem}"
         olean = build_lib / "BioProblems" / "Statements" / f"{sf.stem}.olean"
         olean.parent.mkdir(parents=True, exist_ok=True)
+        if not force_clean and olean.exists() and olean.stat().st_mtime >= sf.stat().st_mtime:
+            print(f"  [LEAN OK] {rel_mod} (cached up-to-date)", flush=True)
+            return None
         cmd = lean_cmd + ["-DwarningAsError=true", "-DautoImplicit=false", "-o", str(olean), str(sf)]
         r = subprocess.run(cmd, cwd=LEAN_DIR, env=env, capture_output=True, text=True)
         if r.returncode != 0:
-            errs.append(f"COMPILE FAIL {rel_mod}:\n{r.stdout}\n{r.stderr}")
-        else:
-            print(f"  [LEAN OK] {rel_mod} (nonvacuous witness verified)")
+            return f"COMPILE FAIL {rel_mod}:\n{r.stdout}\n{r.stderr}"
+        print(f"  [LEAN OK] {rel_mod} (nonvacuous witness verified)", flush=True)
+        return None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        for res in ex.map(build_stmt, sorted(STATEMENTS_DIR.glob("*.lean"))):
+            if res:
+                errs.append(res)
 
     if errs:
         return errs
 
-    # 2. Compile all proofs to .olean and audit axioms
-    for pf in sorted(PROOFS_DIR.glob("*.lean")):
+    audit_targets: list[tuple[str, str]] = []
+
+    def build_proof(pf: Path) -> str | None:
         rel_mod = f"BioProblems.Proofs.{pf.stem}"
         olean = build_lib / "BioProblems" / "Proofs" / f"{pf.stem}.olean"
+        stmt_olean = build_lib / "BioProblems" / "Statements" / f"{pf.stem}.olean"
         olean.parent.mkdir(parents=True, exist_ok=True)
-        cmd = lean_cmd + ["-DwarningAsError=true", "-DautoImplicit=false", "-o", str(olean), str(pf)]
-        r = subprocess.run(cmd, cwd=LEAN_DIR, env=env, capture_output=True, text=True)
-        if r.returncode != 0:
-            errs.append(f"COMPILE FAIL {rel_mod}:\n{r.stdout}\n{r.stderr}")
-            continue
+        newest_src = max(
+            pf.stat().st_mtime,
+            stmt_olean.stat().st_mtime if stmt_olean.exists() else 0.0,
+        )
+        if force_clean or not olean.exists() or olean.stat().st_mtime < newest_src:
+            cmd = lean_cmd + ["-DwarningAsError=true", "-DautoImplicit=false", "-o", str(olean), str(pf)]
+            r = subprocess.run(cmd, cwd=LEAN_DIR, env=env, capture_output=True, text=True)
+            if r.returncode != 0:
+                return f"COMPILE FAIL {rel_mod}:\n{r.stdout}\n{r.stderr}"
+            print(f"  [PROOF OK] {rel_mod}", flush=True)
+        else:
+            print(f"  [PROOF OK] {rel_mod} (cached up-to-date)", flush=True)
 
-        # Find all solution_* theorems in this file and print their axioms
         text = pf.read_text(encoding="utf-8")
         thms = re.findall(r"\btheorem\s+(solution_[A-Za-z0-9_]+)\b", text)
         ns_match = re.search(r"^\s*namespace\s+([A-Za-z0-9_.]+)", text, flags=re.M)
         ns = ns_match.group(1) if ns_match else ""
-        with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as tf:
-            tf.write(f"import {rel_mod}\n")
-            for t in thms:
-                full_t = f"{ns}.{t}" if ns else t
-                tf.write(f"#print axioms {full_t}\n")
-            audit_path = Path(tf.name)
-        try:
-            ar = subprocess.run(lean_cmd + [str(audit_path)], cwd=LEAN_DIR, env=env, capture_output=True, text=True)
-            if ar.returncode != 0:
-                errs.append(f"AXIOM AUDIT FAIL {rel_mod}: {ar.stdout} {ar.stderr}")
+        for t in thms:
+            audit_targets.append((rel_mod, f"{ns}.{t}" if ns else t))
+        return None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        for res in ex.map(build_proof, sorted(PROOFS_DIR.glob("*.lean"))):
+            if res:
+                errs.append(res)
+
+    if errs or not audit_targets:
+        return errs
+
+    # Single combined axiom audit across all compiled proofs (avoids reloading Mathlib N times)
+    unique_mods = sorted({m for m, _ in audit_targets})
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as tf:
+        for m in unique_mods:
+            tf.write(f"import {m}\n")
+        for _, full_t in sorted(audit_targets):
+            tf.write(f"#print axioms {full_t}\n")
+        audit_path = Path(tf.name)
+    try:
+        ar = subprocess.run(lean_cmd + [str(audit_path)], cwd=LEAN_DIR, env=env, capture_output=True, text=True)
+        if ar.returncode != 0:
+            errs.append(f"AXIOM AUDIT FAIL:\n{ar.stdout}\n{ar.stderr}")
+            return errs
+        audited: set[str] = set()
+        for m in re.finditer(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", ar.stdout, flags=re.S):
+            thm_name = m.group(1)
+            audited.add(thm_name)
+            axs = [a.strip() for a in m.group(2).split(",") if a.strip()]
+            bad = [a for a in axs if a not in ALLOWED_AXIOMS]
+            if bad:
+                errs.append(f"FORBIDDEN AXIOMS in {thm_name}: {bad}")
             else:
-                # Parse axioms from stdout
-                bad = []
-                found_axioms = set()
-                for line in ar.stdout.splitlines():
-                    m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
-                    if m:
-                        axs = [a.strip() for a in m.group(1).split(",") if a.strip()]
-                        found_axioms.update(axs)
-                        for a in axs:
-                            if a not in ALLOWED_AXIOMS:
-                                bad.append(a)
-                if bad:
-                    errs.append(f"FORBIDDEN AXIOMS in {rel_mod}: {bad}")
-                else:
-                    print(f"  [AXIOM OK] {rel_mod} -> {sorted(found_axioms) if found_axioms else ['none (pure logic)']}")
-        finally:
-            audit_path.unlink(missing_ok=True)
+                print(f"  [AXIOM OK] {thm_name} -> {sorted(axs)}", flush=True)
+        for m in re.finditer(r"'([^']+)'\s+does not depend on any axioms", ar.stdout, flags=re.S):
+            thm_name = m.group(1)
+            audited.add(thm_name)
+            print(f"  [AXIOM OK] {thm_name} -> [] (pure constructive)", flush=True)
+        expected = {full_t for _, full_t in audit_targets}
+        missing = sorted(expected - audited)
+        if missing:
+            errs.append(f"AXIOM AUDIT INCOMPLETE: missing output for {missing}")
+    finally:
+        audit_path.unlink(missing_ok=True)
     return errs
 
 

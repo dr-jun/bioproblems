@@ -4,8 +4,8 @@
   "title_ko": "진단 임상시험에서 부분 ROC 면적(pAUC) 동시 추론의 효율성 우위 추측",
   "discipline": "clinical",
   "cross_disciplines": [],
-  "status": "open",
-  "verification_tier": "open",
+  "status": "partial",
+  "verification_tier": "L1-lean",
   "difficulty": 68,
   "source": {
     "citation": "arXiv:2104.09401 (2021), Simultaneous inference for partial areas under receiver operating curves -- with a view towards efficiency",
@@ -32,11 +32,13 @@
     "witness_summary": "Binormal high-specificity biomarker families exhibit ARE > 1 numerically in arXiv:2104.09401."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/PartialROCBounds.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
-    "certificate_script": null,
-    "certificate_json": null
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PartialROCBounds.lean"
+    ],
+    "certificate_script": "certificates/clinical-partial-roc-efficiency/verify.py",
+    "certificate_json": "certificates/clinical-partial-roc-efficiency/certificate.json"
   },
   "reduction_tree": [
     {
@@ -44,16 +46,58 @@
       "parent": null,
       "label": "Exact Pitman efficiency dominance criterion for pAUC",
       "label_ko": "부분 ROC 면적의 정확한 점근 효율 우위 판정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Integral sandwich bounds (L1) and Lehmann exact closed form (L2) verified; general Pitman efficiency dominance open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact clinical sandwich bounds t₀²/2 ≤ pAUC(t₀) ≤ t₀ & cutoff monotonicity",
+      "label_ko": "임상 부분 ROC 면적 상·하한(t₀²/2 ≤ pAUC ≤ t₀) 및 단조성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PartialROCBounds.lean",
+      "note": "Lean 4 verified using Mathlib interval integration."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Lehmann power-law closed-form pAUC & high-specificity check",
+      "label_ko": "Lehmann 검정력 곡선족 부분 ROC 폐형식 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/clinical-partial-roc-efficiency/verify.py",
+      "note": "Exact SymPy symbolic verification."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "General biomarker distribution class with ARE(pAUC, AUC) > 1",
+      "label_ko": "전체 AUC 대비 pAUC 점근 효율 우월 바이오마커 분포족 규명",
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Open nonparametric diagnostic statistics conjecture."
+      "note": "Open diagnostic biostatistics conjecture (arXiv:2104.09401)."
     }
   ],
   "contributors": [
     {
       "handle": "dr-jun",
       "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
     }
   ],
   "created_at": "2026-12-10",

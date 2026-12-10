@@ -1,0 +1,46 @@
+{
+  "problem_id": "clinical-partial-roc-efficiency",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "lehmann_pauc_closed_form",
+      "expr": "t0^(theta + 1) / (theta + 1)",
+      "ok": true
+    },
+    {
+      "name": "lehmann_full_auc_closed_form",
+      "expr": "1 / (theta + 1)",
+      "ok": true
+    },
+    {
+      "name": "high_specificity_sandwich_samples",
+      "samples": [
+        {
+          "t0": "1/10",
+          "pAUC_exact": "sqrt(10)/150",
+          "lower_bound": "1/200",
+          "upper_bound": "1/10",
+          "strict_sandwich": true
+        },
+        {
+          "t0": "1/5",
+          "pAUC_exact": "2*sqrt(5)/75",
+          "lower_bound": "1/50",
+          "upper_bound": "1/5",
+          "strict_sandwich": true
+        },
+        {
+          "t0": "1/2",
+          "pAUC_exact": "sqrt(2)/6",
+          "lower_bound": "1/8",
+          "upper_bound": "1/2",
+          "strict_sandwich": true
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "sha256": "b906745bfeb8ddbc7eb75c85d9eb33821e1b7a92600645f5af962ece0fade160"
+}

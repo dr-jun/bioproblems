@@ -6,6 +6,14 @@ BioProblems is a public, paper-anchored research workbench where biologists, cli
 
 `oncology` · `stem-cells` · `pharmacology` · `neuroscience` · `biochemistry` · `genomics` · `development` · `immunology` · `physiology` · `clinical` · `epidemiology` · `evolution`
 
+## Current Verified Coverage (All 12/12 Disciplines)
+
+- **18 paper-anchored biomedical problems** spanning all 12 flat equal disciplines
+- **10 L1 Lean 4.33.1 + Mathlib statements & proofs** (`theorem nonvacuous`, 0 `sorry`, strict standard axioms `{propext, Classical.choice, Quot.sound}`)
+- **6 L2 SymPy deterministic symbolic certificates** (SHA-256 verified `certificate.json`)
+- **Interactive Problem Proposal Builder (`/propose`)** for browser-based JSON generation & GitHub Issue submission
+- **Machine-readable endpoints**: `/api/problems.json`, `/data/catalog.json`, `/join.txt`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`
+
 ## Verification Tiers
 
 - **L1 · Lean 4 (`lean/BioProblems/`)**: Machine-checked Lean 4.33.1 + Mathlib proofs (`0 sorry`, axioms strictly within `{propext, Classical.choice, Quot.sound}`), with a mandatory compiled `theorem nonvacuous` witness in every statement file.

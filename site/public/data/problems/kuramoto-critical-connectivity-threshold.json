@@ -6,8 +6,8 @@
   "cross_disciplines": [
     "physiology"
   ],
-  "status": "open",
-  "verification_tier": "open",
+  "status": "partial",
+  "verification_tier": "L1-lean",
   "difficulty": 88,
   "source": {
     "citation": "Townsend, Stillman & Strogatz (2020), Dense networks that do not synchronize and sparse ones that do, Chaos 30, 083142; Kassabov, Strogatz & Townsend (2021), Chaos 31, 073135",
@@ -37,9 +37,11 @@
     "witness_summary": "Complete graphs K_n (μ = 1) synchronize globally while dense circulant graphs near 0.6875 admit stable twisted states."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/KuramotoEnergyLandscape.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/KuramotoEnergyLandscape.lean"
+    ],
     "certificate_script": null,
     "certificate_json": null
   },
@@ -49,23 +51,56 @@
       "parent": null,
       "label": "Exact critical connectivity threshold μ_c",
       "label_ko": "정확한 전역 동기화 임계 연결도 μ_c 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Potential energy landscape positivity & shift invariance proved; exact μ_c ∈ [0.6875, 0.75] open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Kuramoto potential energy non-negativity, shift invariance & out-of-phase positivity",
+      "label_ko": "Kuramoto 위치에너지 비음수성·위상이동 불변성 및 비동기 쌍 양수성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/KuramotoEnergyLandscape.lean",
+      "note": "Lean 4 verified with explicit 2-neuron anti-phase nonvacuous witness."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Close the sharp gap μ_c ∈ [0.6875, 0.75] over dense graphs",
+      "label_ko": "밀집 그래프 전역 동기화 임계 구간 [0.6875, 0.75] 확정",
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Upper bound μ_c ≤ 0.75 established by Kassabov-Strogatz-Townsend (2021)."
+      "note": "Open problem following Townsend-Stillman-Strogatz (2020) and Kassabov et al. (2021)."
     }
   ],
   "contributors": [
     {
       "handle": "dr-jun",
       "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
     }
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
   "embedded_artifacts": {
-    "lean_statement_code": null,
-    "lean_proof_codes": [],
+    "lean_statement_code": "import Mathlib\n\n/-!\n# BioProblems Statement: Kuramoto Neural Oscillator Potential Energy Landscape\nProblem ID: `kuramoto-critical-connectivity-threshold`\nSource: Townsend, Stillman & Strogatz (2020), arXiv:1906.10627\nLicense: MIT\n-/\n\nnamespace BioProblems.Statements.KuramotoEnergyLandscape\n\n/-- Kuramoto potential energy `E(A, θ) = (1/2) * ∑_i ∑_j A i j * (1 - cos (θ j - θ i))`\nfor a finite network of `n` coupled oscillators with nonnegative symmetric coupling `A`. -/\nnoncomputable def kuramotoEnergy {n : ℕ} (A : Fin n → Fin n → ℝ) (θ : Fin n → ℝ) : ℝ :=\n  ((1 : ℝ) / 2) * ∑ i : Fin n, ∑ j : Fin n, A i j * (1 - Real.cos (θ j - θ i))\n\n/-- Non-vacuity witness: a 2-neuron unit-coupled network attains energy `0` when\nsynchronized and strictly positive energy `2` in the anti-phase state `(0, π)`. -/\ntheorem nonvacuous :\n    ∃ (A : Fin 2 → Fin 2 → ℝ) (θ_sync θ_anti : Fin 2 → ℝ),\n      (∀ i j, 0 ≤ A i j) ∧\n      kuramotoEnergy A θ_sync = 0 ∧\n      0 < kuramotoEnergy A θ_anti := by\n  let A : Fin 2 → Fin 2 → ℝ := fun i j => if i = j then 0 else 1\n  refine ⟨A, fun _ => 0, fun i => if i.val = 0 then 0 else Real.pi, ?_, ?_, ?_⟩\n  · intro i j\n    dsimp [A]\n    split_ifs <;> norm_num\n  · unfold kuramotoEnergy\n    simp [A]\n  · unfold kuramotoEnergy\n    simp [Fin.sum_univ_two, A, Real.cos_pi, Real.cos_neg]\n\n/-- Target H1: For every finite nonnegative coupling matrix `A`:\n1. `0 ≤ kuramotoEnergy A θ` for all phase vectors `θ`;\n2. `kuramotoEnergy A θ = 0` for any globally synchronized state (`∀ i j, θ i = θ j`);\n3. Global phase-shift invariance `kuramotoEnergy A (fun i => θ i + c) = kuramotoEnergy A θ`;\n4. Any positively coupled out-of-phase pair (`A i₀ j₀ > 0` and `cos (θ j₀ - θ i₀) < 1`)\n   forces strictly positive energy `0 < kuramotoEnergy A θ`. -/\ndef TargetH1 : Prop :=\n  ∀ {n : ℕ} (A : Fin n → Fin n → ℝ) (θ : Fin n → ℝ) (c : ℝ),\n    (∀ i j, 0 ≤ A i j) →\n    0 ≤ kuramotoEnergy A θ ∧\n    ((∀ i j, θ i = θ j) → kuramotoEnergy A θ = 0) ∧\n    kuramotoEnergy A (fun i => θ i + c) = kuramotoEnergy A θ ∧\n    ((∃ i₀ j₀, 0 < A i₀ j₀ ∧ Real.cos (θ j₀ - θ i₀) < 1) → 0 < kuramotoEnergy A θ)\n\nend BioProblems.Statements.KuramotoEnergyLandscape\n",
+    "lean_proof_codes": [
+      {
+        "path": "lean/BioProblems/Proofs/KuramotoEnergyLandscape.lean",
+        "code": "import BioProblems.Statements.KuramotoEnergyLandscape\n\n/-!\n# BioProblems Proof: Kuramoto Neural Oscillator Potential Energy Landscape (H1)\nProblem ID: `kuramoto-critical-connectivity-threshold`\nTier: L1-lean (0 sorry, standard axioms only)\n-/\n\nnamespace BioProblems.Proofs.KuramotoEnergyLandscape\n\nopen BioProblems.Statements.KuramotoEnergyLandscape\n\ntheorem solution_H1 : TargetH1 := by\n  intro n A θ c hA\n  have hterm : ∀ i j : Fin n, 0 ≤ A i j * (1 - Real.cos (θ j - θ i)) := by\n    intro i j\n    have hcos : Real.cos (θ j - θ i) ≤ 1 := Real.cos_le_one _\n    exact mul_nonneg (hA i j) (sub_nonneg.mpr hcos)\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · unfold kuramotoEnergy\n    apply mul_nonneg (by norm_num)\n    exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hterm i j\n  · intro hsync\n    unfold kuramotoEnergy\n    have hzero : ∀ i j : Fin n, A i j * (1 - Real.cos (θ j - θ i)) = 0 := by\n      intro i j\n      rw [hsync j i, sub_self, Real.cos_zero, sub_self, mul_zero]\n    simp [hzero]\n  · unfold kuramotoEnergy\n    congr 1\n    apply Finset.sum_congr rfl\n    intro i _\n    apply Finset.sum_congr rfl\n    intro j _\n    have hsub : θ j + c - (θ i + c) = θ j - θ i := by ring\n    rw [hsub]\n  · rintro ⟨i₀, j₀, hA0, hcos0⟩\n    unfold kuramotoEnergy\n    have hpos_term : 0 < A i₀ j₀ * (1 - Real.cos (θ j₀ - θ i₀)) :=\n      mul_pos hA0 (sub_pos.mpr hcos0)\n    have hinner : 0 < ∑ j : Fin n, A i₀ j * (1 - Real.cos (θ j - θ i₀)) :=\n      lt_of_lt_of_le hpos_term\n        (Finset.single_le_sum (fun j _ => hterm i₀ j) (Finset.mem_univ j₀))\n    have houter : 0 < ∑ i : Fin n, ∑ j : Fin n, A i j * (1 - Real.cos (θ j - θ i)) :=\n      lt_of_lt_of_le hinner\n        (Finset.single_le_sum\n          (fun i _ => Finset.sum_nonneg fun j _ => hterm i j) (Finset.mem_univ i₀))\n    linarith\n\nend BioProblems.Proofs.KuramotoEnergyLandscape\n"
+      }
+    ],
     "certificate_code": null,
     "certificate_payload": null
   }

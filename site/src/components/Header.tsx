@@ -1,7 +1,7 @@
 import type { Lang, SiteConfig } from "../types";
 import { UI_TEXT } from "../i18n";
 
-export type RouteView = "catalog" | "problem" | "protocol" | "contribute";
+export type RouteView = "catalog" | "problem" | "protocol" | "contribute" | "propose";
 
 interface HeaderProps {
   site: SiteConfig;
@@ -34,6 +34,12 @@ export function Header({ site, lang, view, onLangChange, onNavigate }: HeaderPro
             onClick={() => onNavigate("/protocol")}
           >
             {t.navProtocol}
+          </button>
+          <button
+            className={`nav-btn ${view === "propose" ? "active" : ""}`}
+            onClick={() => onNavigate("/propose")}
+          >
+            {lang === "ko" ? "난제 제안" : "Propose"}
           </button>
           <button
             className={`nav-btn ${view === "contribute" ? "active" : ""}`}
