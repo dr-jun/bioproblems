@@ -91,24 +91,24 @@ const FIGURES: Record<Exclude<Activity, "threebody">, Figure> = {
 
 /**
  * Real-time symplectic Velocity Verlet 3D gravitational Three-Body Problem.
- * Parameters verified over 300s (20,000 steps): strictly bounded (max_r <= 1.85),
- * >420 chaotic partner swaps, and balanced ~33/33/33 partner share across all 3 bodies.
+ * Planar-dominant anisotropic confinement keeps ~80% of kinetic energy in the visible X-Y plane
+ * (with subtle Z-axis depth parallax) and a gentle short-range cushion prevents visual blobbing,
+ * yielding continuous chaotic close encounters, slingshots, and partner swaps across the full icon.
  */
 function createThreeBodySim() {
-  const G = 2.6;
-  const EPS2 = 0.2;
-  const VS = 2.1;
-  const ZT = 0.95;
+  const G = 4.2;
+  const EPS2 = 0.18;
+  const REP = 0.09;
 
   const pos: Vec3[] = [
-    [-0.95, 0.0, 0.2],
-    [0.95, 0.0, -0.2],
-    [0.0, 0.15, 0.0],
+    [-1.15, 0.45, 0.18],
+    [1.05, 0.55, -0.2],
+    [0.1, -1.0, 0.02],
   ];
   const vel: Vec3[] = [
-    [0.4662 * VS, 0.4324 * VS, ZT],
-    [0.4662 * VS, 0.4324 * VS, -0.6 * ZT],
-    [-0.9324 * VS, -0.8647 * VS, -0.4 * ZT],
+    [0.95, 1.25, -0.25],
+    [-0.25, -1.45, 0.3],
+    [-0.7, 0.2, -0.05],
   ];
 
   const energy = (): [number, number] => {
@@ -116,13 +116,15 @@ function createThreeBodySim() {
     let pe = 0;
     for (let i = 0; i < 3; i++) {
       ke += 0.5 * (vel[i][0] ** 2 + vel[i][1] ** 2 + vel[i][2] ** 2);
-      const r2 = pos[i][0] ** 2 + pos[i][1] ** 2 + pos[i][2] ** 2;
-      pe += 0.25 * r2 + 0.12 * r2 * r2;
+      const rxy2 = pos[i][0] ** 2 + pos[i][1] ** 2;
+      pe += 0.22 * rxy2 + 0.1 * rxy2 * rxy2 + 1.4 * pos[i][2] ** 2;
       for (let j = i + 1; j < 3; j++) {
         const dx = pos[j][0] - pos[i][0];
         const dy = pos[j][1] - pos[i][1];
         const dz = pos[j][2] - pos[i][2];
-        pe -= G / Math.sqrt(dx * dx + dy * dy + dz * dz + EPS2);
+        const r2 = dx * dx + dy * dy + dz * dz;
+        pe -= G / Math.sqrt(r2 + EPS2);
+        pe += REP / (r2 + 0.12);
       }
     }
     return [ke, pe];
@@ -139,20 +141,22 @@ function createThreeBodySim() {
         const dx = pos[j][0] - pos[i][0];
         const dy = pos[j][1] - pos[i][1];
         const dz = pos[j][2] - pos[i][2];
-        const r2 = dx * dx + dy * dy + dz * dz + EPS2;
-        const inv = G / (r2 * Math.sqrt(r2));
-        acc[i][0] += inv * dx;
-        acc[i][1] += inv * dy;
-        acc[i][2] += inv * dz;
-        acc[j][0] -= inv * dx;
-        acc[j][1] -= inv * dy;
-        acc[j][2] -= inv * dz;
+        const r2 = dx * dx + dy * dy + dz * dz;
+        const grav = G / ((r2 + EPS2) * Math.sqrt(r2 + EPS2));
+        const push = (2 * REP) / ((r2 + 0.12) * (r2 + 0.12));
+        const f = grav - push;
+        acc[i][0] += f * dx;
+        acc[i][1] += f * dy;
+        acc[i][2] += f * dz;
+        acc[j][0] -= f * dx;
+        acc[j][1] -= f * dy;
+        acc[j][2] -= f * dz;
       }
-      const r2 = pos[i][0] ** 2 + pos[i][1] ** 2 + pos[i][2] ** 2;
-      const conf = 0.5 + 0.48 * r2;
-      acc[i][0] -= conf * pos[i][0];
-      acc[i][1] -= conf * pos[i][1];
-      acc[i][2] -= conf * pos[i][2];
+      const rxy2 = pos[i][0] ** 2 + pos[i][1] ** 2;
+      const cxy = 0.44 + 0.4 * rxy2;
+      acc[i][0] -= cxy * pos[i][0];
+      acc[i][1] -= cxy * pos[i][1];
+      acc[i][2] -= 2.8 * pos[i][2];
     }
     return acc;
   };
@@ -162,7 +166,6 @@ function createThreeBodySim() {
   let acc = computeAccel();
   let steps = 0;
 
-  // Warm up slightly past initial symmetric start so opening pose is immediately asymmetric
   const stepOnce = (dt: number) => {
     for (let i = 0; i < 3; i++) {
       pos[i][0] += vel[i][0] * dt + 0.5 * acc[i][0] * dt * dt;
@@ -180,7 +183,7 @@ function createThreeBodySim() {
     if (steps % 30 === 0) {
       const [ke, pe] = energy();
       const wantKe = E0 - pe;
-      if (wantKe > 0.1 && ke > 0.01) {
+      if (wantKe > 0.15 && ke > 0.01) {
         const s = Math.sqrt(wantKe / ke);
         for (let i = 0; i < 3; i++) {
           vel[i][0] *= s;
@@ -199,22 +202,37 @@ function createThreeBodySim() {
     }
   };
 
-  for (let w = 0; w < 90; w++) stepOnce(0.012);
-
   const project = (): Dot[] => {
-    // Soft-saturating radial expansion so typical orbits sweep wide across the full icon
-    // while extreme slingshots remain strictly inside the 16x16 viewBox without clipping.
     return pos.map(([x, y, z]) => {
-      const r = Math.hypot(x, y, z);
-      const scale = r > 1e-5 ? (Math.tanh(r / 1.2) * 6.5) / r : 0;
-      return seen(x * scale, y * scale, z * scale);
+      const rxy = Math.hypot(x, y);
+      const s = rxy > 1e-5 ? (Math.tanh(rxy / 1.25) * 6.8) / rxy : 0;
+      const sz = Math.max(-2.8, Math.min(2.8, z * 3.2));
+      const persp = 20 / (20 - sz);
+      return {
+        x: 8 + x * s * persp,
+        y: 8 + y * s * persp,
+        o: 0.62 + 0.38 * ((sz + 2.8) / 5.6),
+        s: 0.82 + 0.36 * ((sz + 2.8) / 5.6),
+      };
     });
   };
 
+  // Warm up into mid-chaos and pre-seed initial orbital wakes so trails appear immediately
+  const seedTrails: { x: number; y: number }[][] = [[], [], []];
+  for (let w = 0; w < 140; w++) {
+    stepOnce(0.012);
+    if (w >= 140 - TRAIL_LEN) {
+      const pts = project();
+      for (let i = 0; i < 3; i++) {
+        seedTrails[i].push({ x: pts[i].x, y: pts[i].y });
+      }
+    }
+  }
+
   return {
+    seedTrails,
     advance(dtSec: number): Dot[] {
-      // Sub-step smoothly at ~0.78x physical speed for vivid, readable chaotic choreography
-      const simDt = Math.min(dtSec, 0.05) * 0.78;
+      const simDt = Math.min(dtSec, 0.05) * 0.82;
       const substeps = 3;
       const h = simDt / substeps;
       for (let s = 0; s < substeps; s++) stepOnce(h);
@@ -226,8 +244,8 @@ function createThreeBodySim() {
   };
 }
 
-const RADIUS = 1.62;
-const TRAIL_LEN = 26;
+const RADIUS = 1.6;
+const TRAIL_LEN = 28;
 
 export function StatusGlyph({
   activity = "threebody",
@@ -297,6 +315,9 @@ export function StatusGlyph({
 
     if (activity === "threebody") {
       const sim = createThreeBodySim();
+      for (let i = 0; i < 3; i++) {
+        history[i] = sim.seedTrails[i].slice();
+      }
       if (staticPose || reducedMotion.matches) {
         draw(sim.snapshot());
         return;
