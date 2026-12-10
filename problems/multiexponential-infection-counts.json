@@ -1,0 +1,73 @@
+{
+  "id": "multiexponential-infection-counts",
+  "title": "Identifiability Limits and Error-Bar Feasibility for Multiexponential Epidemic Infection Counts",
+  "title_ko": "오차 막대가 있는 다중지수 감염자 수 시계열의 식별 불가능성 및 타당성 판정",
+  "discipline": "epidemiology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "MathOverflow 356682 (2020), Multiexponential analysis of epidemic infection counts under observation error bars",
+    "authors": [
+      "MathOverflow contributor"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://mathoverflow.net/questions/356682",
+    "target_ref": "Hidden fast-rate non-identifiability, two-component feasibility interval, and grid polynomial bijection"
+  },
+  "biological_context": "Early epidemic surveillance aggregates infections across heterogeneous subpopulations or viral variants with distinct growth rates k_i, observed through noisy reporting intervals [lo(t), hi(t)]. Rigorously characterizing which multiexponential mixtures fit finite error bars exposes fundamental limits on detecting a fast-growing sub-epidemic before it dominates.",
+  "biological_context_ko": "초기 감염병 감시 자료는 서로 다른 성장률 k_i를 가진 하위 집단이나 변이주의 감염자 수 합이 관측 오차 구간 [lo(t), hi(t)] 안에 섞여 나타납니다. 오차 막대 조건에서 숨은 고속 변이주의 식별 불가능성, 2-성분 타당성 정확 판정, 등간격 시계열의 다항식 치환 동치성을 증명합니다.",
+  "mathematical_statement": "Establish three structural results for noisy multiexponential infection counts: (1) on any finite window [0, T] with tolerance ε > 0, arbitrarily fast hidden rates K > L can hide inside a mixture (1 - w) e^t + w e^{Kt} within ε of e^t; (2) a two-component mixture fits error bars [lo(s), hi(s)] for w ∈ [a, b] iff leastFraction(T, r, K, a, lo) ≤ b and ≤ fraction(r, K, s, hi(s)) for all s ∈ T; (3) on uniform grids t_j = j δ, multiexponential fitting is equivalent to power-sum fitting ∑_i a_i q_i^j with q_i = e^{δ k_i} > 1.",
+  "equations": [
+    "mixture(r, K, w, t) = (1 - w) e^{rt} + w e^{Kt}",
+    "∀ T, ε, L > 0, ∃ K > L, w ∈ (0, 1),  sup_{t ∈ [0, T]} |mixture(1, K, w, t) - e^t| ≤ ε",
+    "∑_i a_i e^{j δ k_i} = ∑_i a_i q_i^j,   q_i = e^{δ k_i} > 1"
+  ],
+  "open_question": "Clean-room verified in BioProblems via explicit small-weight perturbation, finite interval intersection, and exp/log bijection.",
+  "open_question_ko": "명시적 소가중치 섭동, 유한 구간 교집합, 지수-로그 전단사 대응을 통해 클린룸 L1 검증이 완료되었습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled Lean theorem `nonvacuous` verifies T = 1, ε = 1/10, K = 2, w = 1/2 with mixture(1, 2, 1/2, 0) = 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MultiexpInfectionAnalysis.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MultiexpInfectionAnalysis.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multiexponential infection-count non-identifiability, feasibility, and polynomial grid equivalence",
+      "label_ko": "다중지수 감염자 수 시계열 비식별성·구간 타당성·다항식 치환 동치 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MultiexpInfectionAnalysis.lean",
+      "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "author"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "mo-356682",
+    "upstream_url": "https://lefttosolve.com/problems/mo-356682",
+    "note": "Statement authored by @dr-jun; independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

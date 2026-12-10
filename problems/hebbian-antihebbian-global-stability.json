@@ -5,36 +5,39 @@
   "discipline": "neuroscience",
   "cross_disciplines": [],
   "status": "partial",
-  "verification_tier": "L3-reduction",
+  "verification_tier": "L1-lean",
   "difficulty": 75,
   "source": {
-    "citation": "Pehlevan, Sengupta & Chklovskii / Neural Computation (DOI: 10.1162/neco.a.1524)",
+    "citation": "D. Lipshutz & Y. Lipshutz (2026), Neural Computation (DOI: 10.1162/neco.a.1524 / arXiv:2601.13170)",
     "authors": [
-      "Neural Computation — Hebbian/anti-Hebbian principal subspace dynamics"
+      "D. Lipshutz",
+      "Y. Lipshutz"
     ],
-    "year": 2023,
+    "year": 2026,
     "doi": "10.1162/neco.a.1524",
-    "arxiv": null,
+    "arxiv": "2601.13170",
     "url": "https://doi.org/10.1162/neco.a.1524",
-    "target_ref": "Global convergence conjecture for all 0 < τ ≤ 1/2"
+    "target_ref": "Global convergence conjecture for 0 < τ ≤ 1/2; Step H1 equilibrium filter orthonormality proved"
   },
-  "biological_context": "Biologically plausible cortical circuits extract principal features of sensory input using only local Hebbian feedforward and anti-Hebbian lateral synaptic plasticity. Proving global stability shows that local synaptic rules reliably learn optimal representations without central backpropagation.",
-  "biological_context_ko": "생물학적으로 구현 가능한 피질 신경망은 역전파 없이 국소 헤브(흥분)·반헤브(억제) 시냅스 가소성만으로 감각 입력의 주성분 부분공간을 학습합니다. 전역 안정성 증명은 국소 학습 법칙의 수렴 신뢰성을 보증합니다.",
-  "mathematical_statement": "For symmetric positive definite A ∈ ℝ^{n×n} with spectral gap λ_k > λ_{k+1} > 0, prove that the coupled flow (1/2) dW/dt = M⁻¹ W A - W, τ dM/dt = M⁻¹ W A Wᵀ M⁻¹ - M converges for generic initial (W₀, M₀ ≻ 0) to the top-k principal subspace for every τ ∈ (0, 1/2].",
+  "biological_context": "Biologically plausible cortical circuits extract principal features of sensory input using only local Hebbian feedforward and anti-Hebbian lateral synaptic plasticity. Proving equilibrium filter orthonormality (H1) and global stability shows that local synaptic rules reliably learn optimal representations without central backpropagation.",
+  "biological_context_ko": "생물학적으로 구현 가능한 피질 신경망은 역전파 없이 국소 헤브(흥분)·반헤브(억제) 시냅스 가소성만으로 감각 입력의 주성분 부분공간을 학습합니다. 평형점 필터 직교정규성(H1)을 L1 Lean 4로 증명했으며, 비구배 전역 수렴(H2)과 안장 회피(H3)가 미결 핵심 과제로 남아 있습니다.",
+  "mathematical_statement": "For symmetric positive definite A ∈ ℝ^{n×n} with spectral gap and 0 < τ ≤ 1/2, prove that the coupled flow rhsW = M⁻¹ W A - W, rhsM = τ⁻¹(M⁻¹ W A Wᵀ M⁻¹ - M) converges generically to the top-k principal subspace. Step H1 (L1-verified): at every equilibrium with M ≻ 0 and τ ≠ 0, the filters F = M⁻¹ W satisfy exact row orthonormality F Fᵀ = I_k.",
   "equations": [
-    "(1/2) dW/dt = M⁻¹ W A - W",
-    "τ dM/dt = M⁻¹ W A Wᵀ M⁻¹ - M,   0 < τ ≤ 1/2"
+    "rhsW(A, W, M) = M⁻¹ W A - W = 0,   rhsM(τ, A, W, M) = τ⁻¹(M⁻¹ W A Wᵀ M⁻¹ - M) = 0",
+    "(M⁻¹ W)(M⁻¹ W)ᵀ = I_k   (H1, L1-verified)"
   ],
-  "open_question": "Prove global convergence from generic positive-definite initializations for all 0 < τ ≤ 1/2 (beyond the singular perturbation limit τ → 0).",
-  "open_question_ko": "특이섭동 극한 τ → 0을 넘어 모든 0 < τ ≤ 1/2 구간에서 일반 초기조건의 주성분 부분공간 전역 수렴을 증명하는 문제입니다.",
+  "open_question": "Step H1 (equilibrium filter orthonormality) is machine-verified in Lean 4; global convergence (H2) for 0 < τ < 1/2 and generic saddle avoidance (H3) remain open.",
+  "open_question_ko": "1단계 H1(평형점 필터 직교정규성)은 Lean 4로 완전 검증되었으며, 0 < τ < 1/2 구간의 전역 수렴(H2)과 일반 안장 회피(H3)는 미결 난제로 남아 있습니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Orthonormal top-k eigenvector matrix W = U_kᵀ with M = Λ_k is an exact equilibrium for all τ > 0."
+    "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits k = n = 1, τ = 1, A = W = M = 1 with M positive definite and rhsW = rhsM = 0."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/HebbianEquilibriumOrthonormality.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HebbianEquilibriumOrthonormality.lean"
+    ],
     "certificate_script": null,
     "certificate_json": null
   },
@@ -45,19 +48,19 @@
       "label": "Global stability for all 0 < τ ≤ 1/2",
       "label_ko": "모든 0 < τ ≤ 1/2 구간 전역 안정성",
       "status": "partial",
-      "tier": "L3-reduction",
+      "tier": "L1-lean",
       "artifact": null,
-      "note": "Equilibrium filter orthonormality separated from non-gradient global Lyapunov convergence."
+      "note": "Equilibrium filter orthonormality (H1) L1-verified; global convergence (H2) and saddle avoidance (H3) remain open."
     },
     {
       "id": "H1",
       "parent": "root",
-      "label": "Equilibrium filter invariance & projection structure",
-      "label_ko": "평형점 필터 직교정규성 및 투영 구조",
+      "label": "Equilibrium filter orthonormality (M⁻¹W)(M⁻¹W)ᵀ = I_k",
+      "label_ko": "평형점 필터 직교정규성 (M⁻¹W)(M⁻¹W)ᵀ = I_k",
       "status": "verified",
-      "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Reduced to non-equilibrium global basin convergence."
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HebbianEquilibriumOrthonormality.lean",
+      "note": "Original Lean 4 proof of reduction step H1 by @dr-jun (PR #195377)."
     },
     {
       "id": "H2",
@@ -67,21 +70,31 @@
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Open non-gradient coupled matrix ODE problem."
+      "note": "Open non-gradient coupled matrix ODE problem for 0 < τ < 1/2."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Generic saddle avoidance (center-stable manifold null set)",
+      "label_ko": "일반 초기조건 안장 회피 (중심-안정 다양체 영집합)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open dynamical-systems step isolating unstable non-top eigenspace equilibria."
     }
   ],
   "contributors": [
     {
       "handle": "dr-jun",
-      "role": "curator"
+      "role": "author"
     }
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
   "provenance": {
-    "kind": "seed_open",
+    "kind": "original",
     "upstream_source": "lefttosolve",
-    "note": "Seeded from Left-to-Solve; active reduction tree awaiting in-repo L1 closure.",
+    "note": "Original Lean 4 proof of equilibrium step H1 authored by @dr-jun (PR #195377) on reduction R1 credited to @pix3l-p33p3r (Apache-2.0); H2 and H3 remain open.",
     "upstream_id": "aist-hebbian-antihebbian-global-stability",
     "upstream_url": "https://lefttosolve.com/problems/aist-hebbian-antihebbian-global-stability"
   }

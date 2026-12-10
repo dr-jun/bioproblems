@@ -1,0 +1,73 @@
+{
+  "id": "kuramoto-constant-row-frequency",
+  "title": "Synchronization Frequency and Phase-Locking Threshold of Constant-Row Kuramoto Oscillators",
+  "title_ko": "행-비례 결합 쿠라모토 신경·생체 진동자망의 동기화 진동수 및 위상 고정 임계값",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "MathOverflow 69752 (2011), Kuramoto model with asymmetric constant-row coupling and frequency scaling",
+    "authors": [
+      "MathOverflow contributor"
+    ],
+    "year": 2011,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://mathoverflow.net/questions/69752",
+    "target_ref": "Harmonic-mean collective frequency Ω and exact two-oscillator phase-locking threshold"
+  },
+  "biological_context": "Circadian pacemaker nuclei, cardiac sinoatrial cells, and heterogeneous cortical assemblies couple oscillators whose intrinsic excitability and coupling sensitivity scale proportionally per cell (c_i). Determining the emergent collective frequency Ω reveals why asymmetric excitability systematically slows the synchronized rhythm below the arithmetic mean frequency.",
+  "biological_context_ko": "일주기 생체시계 핵, 심장 동방결절 세포, 이질적 피질 신경 집단에서는 개별 세포의 고유 흥분성과 결합 민감도가 세포별 비례 상수 c_i로 함께 스케일되는 경우가 많습니다. 이때 집단 동기화 진동수 Ω가 고유 진동수의 산술평균보다 조화평균 쪽으로 엄격히 낮아짐과 2-진동자 위상 고정 임계 조건을 규명합니다.",
+  "mathematical_statement": "For constant-row Kuramoto dynamics θ'_i(t) = c_i (ω₀ + K₀ ∑_j sin(θ_j - θ_i)): (1) if all derivatives tend to Ω, then Ω ∑_i c_i⁻¹ = n ω₀, hence n Ω ≤ ∑_i c_i ω₀ with strict inequality whenever c is non-constant; (2) for n = 2 with c₁, c₂ > 0, phase-locked solutions exist iff |ω₀ (c₂ - c₁)| ≤ |K₀| (c₁ + c₂), with exact frequency Ω = 2 c₁ c₂ ω₀ / (c₁ + c₂).",
+  "equations": [
+    "θ'_i(t) = c_i (ω₀ + K₀ ∑_j sin(θ_j(t) - θ_i(t)))",
+    "Ω · ∑_i c_i⁻¹ = n ω₀  ⇒  n Ω < ∑_i c_i ω₀  (heterogeneous c_i > 0)",
+    "|ω₀ (c₂ - c₁)| ≤ |K₀| (c₁ + c₂)  (exact 2-oscillator phase-locking criterion)"
+  ],
+  "open_question": "Clean-room verified in BioProblems via antisymmetric sine-sum cancellation, Cauchy-Schwarz AM-HM identity, and explicit arcsin phase-locking construction.",
+  "open_question_ko": "사인 결합의 반대칭 상쇄, 코시-슈바르츠 산술-조화평균 항등식, arcsin 기반 위상 고정 구성으로 클린룸 L1 검증이 완료되었습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits identical oscillators c₁ = c₂ = 1, ω₀ = K₀ = Ω = 1, θ_i(t) = t."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/KuramotoConstantRowFreq.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/KuramotoConstantRowFreq.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Harmonic-mean synchronization frequency and two-oscillator locking threshold",
+      "label_ko": "조화평균 동기화 진동수 및 2-진동자 위상 고정 임계 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/KuramotoConstantRowFreq.lean",
+      "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "author"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "mo-69752",
+    "upstream_url": "https://lefttosolve.com/problems/mo-69752",
+    "note": "Statement authored by @dr-jun; independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

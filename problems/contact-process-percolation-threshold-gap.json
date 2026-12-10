@@ -5,36 +5,39 @@
   "discipline": "epidemiology",
   "cross_disciplines": [],
   "status": "partial",
-  "verification_tier": "L3-reduction",
+  "verification_tier": "L1-lean",
   "difficulty": 90,
   "source": {
-    "citation": "arXiv:2609.09972 (2026), Percolation of the contact process on the regular tree",
+    "citation": "J. Fernley & E. Jacob (2026), Percolation of the contact process on the regular tree, arXiv:2609.09972",
     "authors": [
-      "arXiv:2609.09972 authors"
+      "J. Fernley",
+      "E. Jacob"
     ],
     "year": 2026,
     "doi": null,
     "arxiv": "2609.09972",
     "url": "https://arxiv.org/abs/2609.09972",
-    "target_ref": "Strict inequality λ_1 < λ_p on Z^d (d ≥ 2)"
+    "target_ref": "Strict inequality λ_1 < λ_p on Z^d (d ≥ 2); Step H1 Peierls extinction criterion proved"
   },
   "biological_context": "The contact process is the canonical stochastic spatial SIS epidemic model on contact lattices. Knowing whether the critical infection rate λ_p for forming an infinite connected infected cluster is strictly larger than the epidemic survival threshold λ₁ distinguishes endemic persistence from spatial percolation.",
-  "biological_context_ko": "접촉 과정은 공간 격자 위 확률적 SIS 감염병의 표준 모형입니다. 감염이 사라지지 않는 생존 임계값 λ₁과 무한 연결 감염 군집이 형성되는 퍼콜레이션 임계값 λ_p가 엄격히 분리되는지(λ₁ < λ_p) 밝히는 장기 미결 문제입니다.",
-  "mathematical_statement": "For the basic contact process on ℤ^d (d ≥ 2), prove or disprove the strict separation λ₁(ℤ^d) < λ_p(ℤ^d) between the global survival threshold λ₁ and the upper-invariant-measure percolation threshold λ_p.",
+  "biological_context_ko": "접촉 과정은 공간 격자 위 확률적 SIS 감염병의 표준 모형입니다. 감염이 사라지지 않는 생존 임계값 λ₁과 무한 연결 감염 군집이 형성되는 퍼콜레이션 임계값 λ_p가 엄격히 분리되는지(λ₁ < λ_p) 밝히는 장기 미결 문제이며, 자기회피 경로 Peierls 소멸 판정(H1)을 L1 Lean 4로 먼저 증명했습니다.",
+  "mathematical_statement": "For the basic contact process on ℤ^d (d ≥ 2), prove λ₁(ℤ^d) < λ_p(ℤ^d). Step H1 (L1-verified): if every n-step self-avoiding lattice path starting at 0 has joint survival probability ≤ C q^n with (2d - 1) q < 1, then origin percolation has probability zero. Step H2 (open): exhibit supercritical r > λ₁ satisfying such exponential decay.",
   "equations": [
-    "λ_1(ℤ^d) = inf { λ > 0 : P(τ^0 = ∞) > 0 }",
-    "λ_1(ℤ^d) < λ_p(ℤ^d)  (d ≥ 2, open)"
+    "|SAW_d(n + 1)| ≤ 2d (2d - 1)^n   ⇒   P(OriginPercolates) = 0  (H1, L1-verified)",
+    "λ_1(ℤ^d) < λ_p(ℤ^d)  (d ≥ 2, open core H2)"
   ],
-  "open_question": "Prove strict separation λ₁ < λ_p on integer lattices ℤ^d for d ≥ 2.",
-  "open_question_ko": "2차원 이상 정수 격자 ℤ^d에서 접촉 과정의 생존 임계값과 퍼콜레이션 임계값이 엄격히 다름(λ₁ < λ_p)을 증명하는 문제입니다.",
+  "open_question": "Step H1 (Peierls self-avoiding path extinction criterion) is machine-verified in Lean 4; Step H2 (supercritical exponential joint-survival decay for some r > λ₁ on ℤ^d) remains open.",
+  "open_question_ko": "1단계 H1(자기회피 경로 Peierls 퍼콜레이션 소멸 판정)은 Lean 4로 완전 검증되었으며, 2단계 H2(λ₁보다 큰 초임계 감염률에서의 지수적 동시 생존 감쇠)는 미결 핵심 난제로 남아 있습니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Both thresholds are finite and satisfy 0 < λ₁ ≤ λ_p < ∞ on ℤ^d (d ≥ 2); regular trees satisfy λ₁ < λ_p."
+    "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits dimension d = 2, Peierls parameters C = 1, q = 1/4 ((2d-1)q = 3/4 < 1), and a valid 1-step self-avoiding nearest-neighbor walk on ℤ²."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/ContactProcessPeierls.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ContactProcessPeierls.lean"
+    ],
     "certificate_script": null,
     "certificate_json": null
   },
@@ -45,23 +48,43 @@
       "label": "Strict inequality λ₁ < λ_p on ℤ^d (d ≥ 2)",
       "label_ko": "ℤ^d 위 생존·퍼콜레이션 임계값 엄격 분리",
       "status": "partial",
-      "tier": "L3-reduction",
+      "tier": "L1-lean",
       "artifact": null,
-      "note": "Basic monotone coupling bounds verified; strict separation on ℤ^d remains open."
+      "note": "Split into H1 (Peierls extinction criterion, L1-verified) and H2 (supercritical exponential path decay, open)."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Self-avoiding path Peierls percolation-extinction criterion",
+      "label_ko": "자기회피 경로 Peierls 퍼콜레이션 소멸 판정",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ContactProcessPeierls.lean",
+      "note": "Original 277-line Lean 4 proof by @dr-jun (merged upstream PR #238013) counting self-avoiding walks ≤ 2d(2d-1)^n."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Supercritical exponential joint-survival decay along self-avoiding paths",
+      "label_ko": "초임계 영역 자기회피 경로 동시 생존 확률 지수 감쇠",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open core bottleneck for proving λ₁(ℤ^d) < λ_p(ℤ^d) in d ≥ 2."
     }
   ],
   "contributors": [
     {
       "handle": "dr-jun",
-      "role": "curator"
+      "role": "author"
     }
   ],
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10",
   "provenance": {
-    "kind": "seed_open",
+    "kind": "original",
     "upstream_source": "lefttosolve",
-    "note": "Seeded from Left-to-Solve with active reduction tree by @dr-jun.",
+    "note": "Original reduction R1 (PR #234584) and Peierls step H1 Lean 4 proof (PR #238013) authored and merged by @dr-jun; open core H2 remains unsolved.",
     "upstream_id": "arxiv-2609.09972",
     "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.09972"
   }

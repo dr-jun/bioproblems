@@ -24,7 +24,7 @@
       "buildOutputDir": "site/dist"
     }
   },
-  "built_at": "2026-12-10T19:17:48Z",
+  "built_at": "2026-12-10T20:10:50Z",
   "disciplines": [
     {
       "id": "oncology",
@@ -124,32 +124,32 @@
     }
   ],
   "stats": {
-    "total": 55,
+    "total": 58,
     "by_discipline": {
       "oncology": 4,
       "stem-cells": 2,
       "pharmacology": 3,
-      "neuroscience": 6,
+      "neuroscience": 7,
       "biochemistry": 4,
       "genomics": 7,
       "development": 4,
       "immunology": 2,
       "physiology": 3,
       "clinical": 5,
-      "epidemiology": 9,
+      "epidemiology": 11,
       "evolution": 6
     },
     "by_status": {
-      "open": 15,
+      "open": 10,
       "partial": 18,
-      "verified": 19,
+      "verified": 27,
       "disproved": 3
     },
     "by_tier": {
-      "open": 15,
-      "L3-reduction": 5,
+      "open": 10,
+      "L3-reduction": 3,
       "L2-certified": 3,
-      "L1-lean": 32
+      "L1-lean": 42
     }
   },
   "problems": [
@@ -227,6 +227,160 @@
         "upstream_id": "arxiv-2311.06526",
         "upstream_url": "https://lefttosolve.com/problems/arxiv-2311.06526",
         "note": "Original first-solve statement (PR #225492) and Lean 4 proof (PR #230324) authored by @dr-jun and merged upstream."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "exogenous-chemotaxis-boundary-stability",
+      "title": "Exponential Energy Decay for Exogenous Bacterial Chemotaxis with Physical Boundary Conditions",
+      "title_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 지수 에너지 감쇠 및 점근 안정성",
+      "discipline": "development",
+      "cross_disciplines": [
+        "immunology"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 82,
+      "source": {
+        "citation": "G. Hong & Z.-A. Wang (2021), Asymptotic stability of exogenous chemotaxis systems with physical boundary conditions, arXiv:2101.07405",
+        "authors": [
+          "G. Hong",
+          "Z.-A. Wang"
+        ],
+        "year": 2021,
+        "doi": null,
+        "arxiv": "2101.07405",
+        "url": "https://arxiv.org/abs/2101.07405",
+        "target_ref": "System (1.4) and Remark 2.1: weighted L² energy decay E(t) ≤ exp(-(m/K) t) E(0)"
+      },
+      "biological_context": "Bacterial colonization and immune cell chemotaxis often respond to externally supplied nutrient or cytokine gradients maintained at unequal tissue boundary concentrations rather than self-secreted cues. Proving exponential decay of the weighted L² perturbation energy guarantees asymptotic stability of the steady chemotactic profile.",
+      "biological_context_ko": "세균 군집과 면역세포 주화성은 스스로 분비하는 신호보다 양쪽 조직 경계에서 서로 다른 농도로 공급되는 외부 영양·사이토카인 구배에 반응하는 경우가 많습니다. 가중 L² 섭동 에너지의 지수 감쇠를 증명하여 정상 주화성 분포의 점근 안정성을 보증합니다.",
+      "mathematical_statement": "For the 1D exogenous chemotaxis perturbation system (f, z) with zero Dirichlet boundaries around stationary profile (U, V, W = 1/U), positive bounds m ≤ W, D V, U V / 2 and W, V ≤ K, and small-amplitude nonlinear bounds (s ∈ {0, 1}), the weighted energy E(t) = (1/2) ∫_0^1 (W f² + V z²) dx satisfies E(t) ≤ exp(-(m/K) t) E(0) for all t ∈ [0, T].",
+      "equations": [
+        "E(t) = (1/2) ∫_0^1 (W(x) f(t,x)² + V(x) z(t,x)²) dx",
+        "E(t) ≤ exp(-(m / K) t) E(0)   (∀ t ∈ [0, T])"
+      ],
+      "open_question": "Clean-room verified in BioProblems via differentiation under the integral sign, exact boundary integration by parts, Young absorption, 1D Poincaré inequality, and Grönwall decay.",
+      "open_question_ko": "적분기호 내 미분, 경계 부분적분 소거, 영 부등식 흡수, 1차원 푸앵카레 부등식, 그뢴발 감쇠 논증으로 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits the smooth nontrivial Dirichlet perturbation f(t, x) = sin(π x) on [0, 1]."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/ExogenousChemotaxisStability.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/ExogenousChemotaxisStability.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Weighted L² exponential energy decay under unequal Dirichlet boundaries",
+          "label_ko": "비대칭 디리클레 경계조건 하 가중 L² 에너지 지수 감쇠 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/ExogenousChemotaxisStability.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2101.07405",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2101.07405",
+        "note": "Statement authored by @dr-jun (PR #230365); independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "protein-opls-energy-local-optimization",
+      "title": "Coercivity, Collision-Barrier Confinement, and Smooth Descent for OPLS Protein Energy",
+      "title_ko": "대형 단백질 구조의 OPLS 역장 에너지 강압성·충돌 장벽 및 경사하강 O(1/k) 수렴성",
+      "discipline": "pharmacology",
+      "cross_disciplines": [
+        "biochemistry"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 82,
+      "source": {
+        "citation": "P. Yakovlev, A. Anikin, O. Bolshakova, A. Gasnikov, A. Gornov, T. Ermak, D. Makarenko, V. Morozov & B. Neterebskii (2018), Algorithms for local optimization of OPLS energy for large protein structures, arXiv:1810.03358",
+        "authors": [
+          "P. Yakovlev",
+          "A. Anikin",
+          "O. Bolshakova",
+          "A. Gasnikov",
+          "A. Gornov",
+          "T. Ermak",
+          "D. Makarenko",
+          "V. Morozov",
+          "B. Neterebskii"
+        ],
+        "year": 2018,
+        "doi": null,
+        "arxiv": "1810.03358",
+        "url": "https://arxiv.org/abs/1810.03358",
+        "target_ref": "Lennard-Jones/Coulomb coercivity, N-atom sublevel clearance δ > 0, and O(1/k) L-smooth descent"
+      },
+      "biological_context": "Structure-based drug design relies on energy minimization of large protein-ligand complexes under all-atom molecular mechanics force fields such as OPLS. Rigorously proving pairwise coercivity, uniform interatomic collision-free confinement on sublevel sets, and O(1/k) stationary-point convergence guarantees stable local relaxation during docking.",
+      "biological_context_ko": "구조 기반 신약개발에서는 OPLS 같은 전-원자 역장 하에서 대형 단백질-리간드 복합체의 에너지를 최소화합니다. 쌍별 레너드-존스·쿨롱 강압성, 임의 N-원자 단백질의 하위 등위집합 충돌 방지 거리 δ > 0, 그리고 L-매끄러운 경사하강법의 O(1/k) 정류점 수렴을 증명합니다.",
+      "mathematical_statement": "Establish three OPLS protein optimization foundations: (1) every Lennard-Jones 12-6 + Coulomb pair potential U(r) = 4ε((σ/r)^12 - (σ/r)^6) + α/r is uniformly bounded below on (0, ∞) and confines sublevels {U(r) ≤ E_cap} to r ≥ δ > 0; (2) for any N-atom OPLS macromolecule with ε_i, σ_i > 0, K_b ≥ 0, and auxEnergy ≥ M_aux, total energy is bounded below and every sublevel enforces uniform interatomic clearance ‖x_i - x_j‖ ≥ δ > 0; (3) fixed-step gradient descent x_{t+1} = x_t - L⁻¹ ∇E(x_t) on L-smooth lower-bounded E decreases energy monotonically and satisfies min_{t < k} ‖∇E(x_t)‖² ≤ 2 L (E(x₀) - E_inf) / k.",
+      "equations": [
+        "U(r) = 4 ε ((σ / r)^{12} - (σ / r)^6) + α / r  ≥  M,   U(r) ≤ E_cap ⇒ r ≥ δ > 0",
+        "E_OPLS(x) = E_stretch(x) + E_vdW(x) + E_cul(x) + E_aux(x) ≤ E_cap  ⇒  ∀ i ≠ j, ‖x_i - x_j‖ ≥ δ",
+        "min_{t < k} ‖∇E(x_t)‖² ≤ 2 L (E(x₀) - E_inf) / k"
+      ],
+      "open_question": "Clean-room verified in BioProblems via Lennard-Jones 12-6 dominance, finite-pair minimum clearance, FTC descent lemma, and telescoping gradient sums.",
+      "open_question_ko": "레너드-존스 12-6 지배 부등식, 유한 쌍 최소 거리 하한, 미적분학 기본정리 기반 하강 보조정리 및 망원합으로 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits zero-energy Lennard-Jones equilibrium r = σ = 1 (ε = 1, α = 0) and a collision-free 1-atom conformation."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/OPLSProteinCoercivity.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/OPLSProteinCoercivity.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "OPLS pairwise coercivity, N-atom sublevel clearance, and O(1/k) smooth gradient descent",
+          "label_ko": "OPLS 쌍별 강압성·N-원자 충돌 방지 하한·L-매끄러운 경사하강 O(1/k) 수렴 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/OPLSProteinCoercivity.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-1810.03358",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-1810.03358",
+        "note": "Statement authored by @dr-jun (PR #234654); independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
       },
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10"
@@ -383,6 +537,77 @@
       "updated_at": "2026-12-10"
     },
     {
+      "id": "seir-prevalence-peak-asymmetry",
+      "title": "Exact Peak Curvature, Higher-Order Skewness, and Implicit ODE of SEIR Epidemic Prevalence",
+      "title_ko": "SEIR 감염병 유병률 정점의 정밀 곡률·고차 비대칭성 및 암묵적 2계 미분방정식",
+      "discipline": "epidemiology",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 78,
+      "source": {
+        "citation": "MathOverflow 368021 (2020), Local shape, Gaussian curvature, and implicit peak equation of constant-rate SEIR models",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2020,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/368021",
+        "target_ref": "Implicit 1D ODE for R(t), exact quadratic peak curvature, and strict negativity of I^(5) when I^(3) = 0"
+      },
+      "biological_context": "Epidemic forecasting often fits empirical bell curves or stretched exponentials to infectious prevalence waves I(t) in SEIR outbreaks (with exposed incubation compartment E). Proving the exact local Taylor structure at the epidemic peak shows why the local peak drop is strictly quadratic (Gaussian curvature) and strictly asymmetric even when the third derivative vanishes.",
+      "biological_context_ko": "감염병 유행 예측에서는 잠복기(E)를 포함한 SEIR 모형의 유병률 정점 I(t)에 가우스 곡선이나 변형 지수 함수를 경험적으로 적합하곤 합니다. 정점 부근의 정밀 테일러 전개와 고차 도함수를 증명하여 국소 곡률이 정확히 2차임을 보이고, 3계 도함수가 0이 되는 특수 경우에도 5계 도함수가 엄격히 음수여서 완전 대칭이 불가능함을 밝힙니다.",
+      "mathematical_statement": "Along a constant-rate SEIR flow (S' = -bSI, E' = bSI - kE, I' = kE - gI, R' = gI) with (S,E,I,R)(0) = (M-1, 0, 1, 0): (1) S(t) = (M-1) exp(-(b/g) R(t)) and R satisfies an explicit autonomous 2nd-order ODE; (2) at any interior peak (I'(t) = 0, b S(t) < g), I''(t) = k(b S - g)I, I'''(t) = -k b² S I² - (k+g) I''(t), I'''(t) = 0 implies I^(5)(t) < 0, and I(z) = I(t) + (I''(t)/2)(z-t)² + o((z-t)²).",
+      "equations": [
+        "S(t) = (M - 1) exp(-(b / g) R(t))",
+        "R'' = k g (M - R - (M - 1) exp(-(b / g) R)) - (k + g) R'",
+        "I'(t) = 0, b S(t) < g, I'''(t) = 0  ⇒  I^(5)(t) < 0"
+      ],
+      "open_question": "Clean-room verified in BioProblems via flow invariants, iterated SEIR derivative algebra, positive-definite factorization of I^(5), and MVT Taylor remainder.",
+      "open_question_ko": "유량 보존량, SEIR 반복 도함수 대수, 5계 도함수의 양정치 인수분해, 평균값 정리 기반 2차 테일러 나머지로 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` verifies the exact SEIR flow M = 1, b = k = g = 1, S = E = 0, I(t) = e^{-t}, R(t) = 1 - e^{-t} on ℝ."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SEIRPrevalencePeak.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SEIRPrevalencePeak.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "SEIR prevalence peak curvature, 5th-derivative asymmetry, and implicit R(t) ODE",
+          "label_ko": "SEIR 유병률 정점 곡률·5계 비대칭성 및 누적 회복자 2계 ODE 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SEIRPrevalencePeak.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-368021",
+        "upstream_url": "https://lefttosolve.com/problems/mo-368021",
+        "note": "Statement authored by @dr-jun; independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
       "id": "phylogenetic-stairs2-maximum-balance",
       "title": "Uniqueness of the Binary Echelon Tree Maximizing the stairs2 Phylogenetic Balance Index",
       "title_ko": "계통수 균형 지수 stairs2의 최댓값 및 이진 계단수(Binary Echelon Tree) 유일성 정리",
@@ -534,6 +759,77 @@
       "updated_at": "2026-12-10"
     },
     {
+      "id": "sphere-phase-synchronization-lift",
+      "title": "Continuous Phase Lifting for Synchronization Maps on the Two-Sphere",
+      "title_ko": "2차원 구면 랜덤 기하 그래프 위상 동기화 사상의 연속 실수 위상 리프팅",
+      "discipline": "neuroscience",
+      "cross_disciplines": [],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 76,
+      "source": {
+        "citation": "C. De Vita, P. Groisman & R. Huang (2025), Phase Synchronization in Random Geometric Graphs on the 2D Sphere, arXiv:2504.01151",
+        "authors": [
+          "C. De Vita",
+          "P. Groisman",
+          "R. Huang"
+        ],
+        "year": 2025,
+        "doi": null,
+        "arxiv": "2504.01151",
+        "url": "https://arxiv.org/abs/2504.01151",
+        "target_ref": "Proposition 3.1: every continuous f : S² → S¹ admits a global continuous phase lift"
+      },
+      "biological_context": "Cortical sheets and spherical biological shells host spatially embedded oscillator networks. Unlike circles or tori (which support topologically locked twisted states), simple connectivity of S² forces every continuous phase field to lift globally to ℝ, ruling out topological winding traps.",
+      "biological_context_ko": "대뇌 피질 시트나 구형 생체 조직 위의 공간 결합 진동자망에서는 위상 꼬임 상태(twisted state)가 동기화를 방해할 수 있습니다. 2차원 구면 S²의 단순연결성 덕분에 모든 연속 원 사상 f : S² → S¹이 전역 연속 실수 위상으로 리프팅됨을 증명합니다.",
+      "mathematical_statement": "Every continuous map f : C(S², Circle) from the unit 2-sphere in ℝ³ to the unit circle admits a continuous real-valued lift phase : C(S², ℝ) with f(x) = exp(2π i · phase(x)) for all x ∈ S².",
+      "equations": [
+        "∀ f ∈ C(S², S¹),  ∃ φ ∈ C(S², ℝ),  f(x) = e^{2π i φ(x)}"
+      ],
+      "open_question": "Clean-room verified in BioProblems via radial homotopy lifting on punctured spheres (stereographic projection) and continuous gluing across the pole.",
+      "open_question_ko": "입체 사영을 통한 천공 구면의 방사형 호모토피 리프팅과 극점 연속 접합으로 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits the constant unit map f(x) = 1 on S² lifted by φ(x) = 0."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/SpherePhaseLift.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/SpherePhaseLift.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Continuous Phase Lifting for Synchronization Maps on the Two-Sphere",
+          "label_ko": "2차원 구면 랜덤 기하 그래프 위상 동기화 사상의 연속 실수 위상 리프팅",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/SpherePhaseLift.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "arxiv-2504.01151",
+        "upstream_url": "https://lefttosolve.com/problems/arxiv-2504.01151",
+        "note": "Independent clean-room Lean 4 proof written from scratch for BioProblems via stereographic radial lifting without consulting any third-party proof."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
       "id": "clinical-adaptive-bounded-exposure",
       "title": "Bounded Exposure to Inferior Treatments Under Randomized Adaptive Clinical Allocation",
       "title_ko": "무작위 적응형 임상시험 배정에서 열등 치료 노출 유계성 한계",
@@ -547,7 +843,9 @@
       "source": {
         "citation": "arXiv:2611.02012 (2026), Randomized Adaptive Sequential Allocation and the Limits of Bounded Exposure to Inferior Treatments",
         "authors": [
-          "arXiv:2611.02012 authors"
+          "Sampurna Kundu",
+          "Monitirtha Dey",
+          "Atanu Biswas"
         ],
         "year": 2026,
         "doi": null,
@@ -608,6 +906,78 @@
         "upstream_url": "https://lefttosolve.com/problems/arxiv-2611.02012",
         "note": "Independent Lean 4 proof authored by @dr-jun (PR #194065) on the Apache-2.0 statement with added non-vacuity witness."
       }
+    },
+    {
+      "id": "epithelial-higher-dimensional-scutoids",
+      "title": "Higher-Dimensional Geometric Characterization and Minimal-Area Cut of Curved Epithelial Scutoids",
+      "title_ko": "곡면 상피 조직 스쿠토이드(Scutoid) 세포 기하의 고차원 일반화 및 최소 면적 절단 최적성",
+      "discipline": "development",
+      "cross_disciplines": [
+        "stem-cells"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 74,
+      "source": {
+        "citation": "MathOverflow 307338 (2018), Higher dimensional scutoids?",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2018,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/307338",
+        "target_ref": "Vertex-truncated higher-dimensional scutoid cross-sections and unique minimal-area orthogonal corner cut"
+      },
+      "biological_context": "Epithelial tissues bend into glands, ducts, and organoids by adopting scutoid cell shapes whose apical and basal cross-sections differ by a single vertex truncation, minimizing interfacial tension energy. Extending this prismatoid construction to arbitrary dimensions proves that the symmetric isotropic corner cut uniquely minimizes the squared cut-face area at fixed removed simplex volume.",
+      "biological_context_ko": "상피 조직이 분비샘·관강·오가노이드로 휘어질 때 세포들은 계면 장력 에너지를 줄이기 위해 상·하단 단면이 꼭짓점 절단으로 달라지는 스쿠토이드(scutoid) 입체 형태를 취합니다. 이를 임의의 고차원으로 확장하고, 고정된 절단 부피에서 등방 절단이 절단면 면적을 유일하게 최소화함을 증명합니다.",
+      "mathematical_statement": "For every dimension n ≥ 0 and intercepts a ∈ (0, 1)^{n+3} with ∏_i a_i = r^{n+3} (0 < r < 1): the clipped prismatoid section at t = 0 removes the origin vertex while the section at t = 1 retains the full base, and the squared cut-face area areaSq(a) = ∑_i (∏_{j ≠ i} a_j)² is minimized uniquely at the isotropic cut a_i = r.",
+      "equations": [
+        "clipped(n, a, t, x) : base(n, x) ∧ 1 ≤ t / a_{n+2} + ∑_{i=0}^{n+1} x_i / a_i",
+        "areaSq(r, …, r) ≤ areaSq(a),  with equality iff ∀ i, a_i = r"
+      ],
+      "open_question": "Clean-room verified in BioProblems via weighted AM-GM and strict equality characterization on squared cofactors.",
+      "open_question_ko": "제곱 여인수에 대한 가중 산술-기하평균 부등식과 등호 성립 조건으로 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` verifies isotropic corner cut a_i = 1/2 in dimension n = 0 (D = 3)."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/EpithelialScutoids.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/EpithelialScutoids.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Higher-dimensional scutoid cross-sections and unique isotropic minimal-area cut",
+          "label_ko": "고차원 스쿠토이드 단면 전환 및 등방 최소 면적 절단 유일성 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/EpithelialScutoids.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-307338",
+        "upstream_url": "https://lefttosolve.com/problems/mo-307338",
+        "note": "Statement authored by @dr-jun (PR #230302); independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
     },
     {
       "id": "sir-unnormalized-error-counterexample",
@@ -984,6 +1354,79 @@
       "updated_at": "2026-12-10"
     },
     {
+      "id": "kuramoto-constant-row-frequency",
+      "title": "Synchronization Frequency and Phase-Locking Threshold of Constant-Row Kuramoto Oscillators",
+      "title_ko": "행-비례 결합 쿠라모토 신경·생체 진동자망의 동기화 진동수 및 위상 고정 임계값",
+      "discipline": "neuroscience",
+      "cross_disciplines": [
+        "physiology"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 70,
+      "source": {
+        "citation": "MathOverflow 69752 (2011), Kuramoto model with asymmetric constant-row coupling and frequency scaling",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2011,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/69752",
+        "target_ref": "Harmonic-mean collective frequency Ω and exact two-oscillator phase-locking threshold"
+      },
+      "biological_context": "Circadian pacemaker nuclei, cardiac sinoatrial cells, and heterogeneous cortical assemblies couple oscillators whose intrinsic excitability and coupling sensitivity scale proportionally per cell (c_i). Determining the emergent collective frequency Ω reveals why asymmetric excitability systematically slows the synchronized rhythm below the arithmetic mean frequency.",
+      "biological_context_ko": "일주기 생체시계 핵, 심장 동방결절 세포, 이질적 피질 신경 집단에서는 개별 세포의 고유 흥분성과 결합 민감도가 세포별 비례 상수 c_i로 함께 스케일되는 경우가 많습니다. 이때 집단 동기화 진동수 Ω가 고유 진동수의 산술평균보다 조화평균 쪽으로 엄격히 낮아짐과 2-진동자 위상 고정 임계 조건을 규명합니다.",
+      "mathematical_statement": "For constant-row Kuramoto dynamics θ'_i(t) = c_i (ω₀ + K₀ ∑_j sin(θ_j - θ_i)): (1) if all derivatives tend to Ω, then Ω ∑_i c_i⁻¹ = n ω₀, hence n Ω ≤ ∑_i c_i ω₀ with strict inequality whenever c is non-constant; (2) for n = 2 with c₁, c₂ > 0, phase-locked solutions exist iff |ω₀ (c₂ - c₁)| ≤ |K₀| (c₁ + c₂), with exact frequency Ω = 2 c₁ c₂ ω₀ / (c₁ + c₂).",
+      "equations": [
+        "θ'_i(t) = c_i (ω₀ + K₀ ∑_j sin(θ_j(t) - θ_i(t)))",
+        "Ω · ∑_i c_i⁻¹ = n ω₀  ⇒  n Ω < ∑_i c_i ω₀  (heterogeneous c_i > 0)",
+        "|ω₀ (c₂ - c₁)| ≤ |K₀| (c₁ + c₂)  (exact 2-oscillator phase-locking criterion)"
+      ],
+      "open_question": "Clean-room verified in BioProblems via antisymmetric sine-sum cancellation, Cauchy-Schwarz AM-HM identity, and explicit arcsin phase-locking construction.",
+      "open_question_ko": "사인 결합의 반대칭 상쇄, 코시-슈바르츠 산술-조화평균 항등식, arcsin 기반 위상 고정 구성으로 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits identical oscillators c₁ = c₂ = 1, ω₀ = K₀ = Ω = 1, θ_i(t) = t."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/KuramotoConstantRowFreq.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/KuramotoConstantRowFreq.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Harmonic-mean synchronization frequency and two-oscillator locking threshold",
+          "label_ko": "조화평균 동기화 진동수 및 2-진동자 위상 고정 임계 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/KuramotoConstantRowFreq.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-69752",
+        "upstream_url": "https://lefttosolve.com/problems/mo-69752",
+        "note": "Statement authored by @dr-jun; independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
       "id": "gene-regulatory-monotone-boolean",
       "title": "Joint Realizability & Bijection of Positive Monotone Boolean Functions in Gene Regulatory Networks",
       "title_ko": "유전자 조절 네트워크의 양의 단조 불리언 함수 결합 실현가능성 및 전단사 정리",
@@ -1057,6 +1500,151 @@
         "upstream_id": "arxiv-2012.01516",
         "upstream_url": "https://lefttosolve.com/problems/arxiv-2012.01516",
         "note": "Independent concise Lean 4 proof authored by @dr-jun (PR #195511)."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "multiexponential-infection-counts",
+      "title": "Identifiability Limits and Error-Bar Feasibility for Multiexponential Epidemic Infection Counts",
+      "title_ko": "오차 막대가 있는 다중지수 감염자 수 시계열의 식별 불가능성 및 타당성 판정",
+      "discipline": "epidemiology",
+      "cross_disciplines": [
+        "clinical"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 68,
+      "source": {
+        "citation": "MathOverflow 356682 (2020), Multiexponential analysis of epidemic infection counts under observation error bars",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2020,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/356682",
+        "target_ref": "Hidden fast-rate non-identifiability, two-component feasibility interval, and grid polynomial bijection"
+      },
+      "biological_context": "Early epidemic surveillance aggregates infections across heterogeneous subpopulations or viral variants with distinct growth rates k_i, observed through noisy reporting intervals [lo(t), hi(t)]. Rigorously characterizing which multiexponential mixtures fit finite error bars exposes fundamental limits on detecting a fast-growing sub-epidemic before it dominates.",
+      "biological_context_ko": "초기 감염병 감시 자료는 서로 다른 성장률 k_i를 가진 하위 집단이나 변이주의 감염자 수 합이 관측 오차 구간 [lo(t), hi(t)] 안에 섞여 나타납니다. 오차 막대 조건에서 숨은 고속 변이주의 식별 불가능성, 2-성분 타당성 정확 판정, 등간격 시계열의 다항식 치환 동치성을 증명합니다.",
+      "mathematical_statement": "Establish three structural results for noisy multiexponential infection counts: (1) on any finite window [0, T] with tolerance ε > 0, arbitrarily fast hidden rates K > L can hide inside a mixture (1 - w) e^t + w e^{Kt} within ε of e^t; (2) a two-component mixture fits error bars [lo(s), hi(s)] for w ∈ [a, b] iff leastFraction(T, r, K, a, lo) ≤ b and ≤ fraction(r, K, s, hi(s)) for all s ∈ T; (3) on uniform grids t_j = j δ, multiexponential fitting is equivalent to power-sum fitting ∑_i a_i q_i^j with q_i = e^{δ k_i} > 1.",
+      "equations": [
+        "mixture(r, K, w, t) = (1 - w) e^{rt} + w e^{Kt}",
+        "∀ T, ε, L > 0, ∃ K > L, w ∈ (0, 1),  sup_{t ∈ [0, T]} |mixture(1, K, w, t) - e^t| ≤ ε",
+        "∑_i a_i e^{j δ k_i} = ∑_i a_i q_i^j,   q_i = e^{δ k_i} > 1"
+      ],
+      "open_question": "Clean-room verified in BioProblems via explicit small-weight perturbation, finite interval intersection, and exp/log bijection.",
+      "open_question_ko": "명시적 소가중치 섭동, 유한 구간 교집합, 지수-로그 전단사 대응을 통해 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` verifies T = 1, ε = 1/10, K = 2, w = 1/2 with mixture(1, 2, 1/2, 0) = 1."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/MultiexpInfectionAnalysis.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/MultiexpInfectionAnalysis.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Multiexponential infection-count non-identifiability, feasibility, and polynomial grid equivalence",
+          "label_ko": "다중지수 감염자 수 시계열 비식별성·구간 타당성·다항식 치환 동치 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/MultiexpInfectionAnalysis.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-356682",
+        "upstream_url": "https://lefttosolve.com/problems/mo-356682",
+        "note": "Statement authored by @dr-jun; independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+      },
+      "created_at": "2026-12-10",
+      "updated_at": "2026-12-10"
+    },
+    {
+      "id": "growing-tissue-lattice-reparameterization",
+      "title": "Impossibility of Constant-Size Reparameterization for Poisson-Growing Biological Tissue Lattices",
+      "title_ko": "푸아송 성장 1차원 생체 조직 격자의 결정론적 고정 크기 시간변환 불가능성",
+      "discipline": "stem-cells",
+      "cross_disciplines": [
+        "development"
+      ],
+      "status": "verified",
+      "verification_tier": "L1-lean",
+      "difficulty": 65,
+      "source": {
+        "citation": "MathOverflow 424611 (2022), Turn a growing 1D lattice of size N(t) into a constant size lattice by change of variables",
+        "authors": [
+          "MathOverflow contributor"
+        ],
+        "year": 2022,
+        "doi": null,
+        "arxiv": null,
+        "url": "https://mathoverflow.net/questions/424611",
+        "target_ref": "No nonconstant deterministic time change renders Poisson cell count N_0 + Ñ_t almost surely constant"
+      },
+      "biological_context": "Embryonic morphogenesis and stem-cell crypt expansion occur on proliferating tissues whose cell count N(t) grows stochastically by random cell-division events. Proving that no deterministic time reparameterization can freeze a Poisson-growing lattice size highlights the intrinsic difference between continuum domain-scaling and discrete stochastic proliferation.",
+      "biological_context_ko": "배아 형태형성과 줄기세포 음와(crypt) 증식은 무작위 세포 분열로 격자 크기 N(t)가 확률적으로 증가하는 조직에서 일어납니다. 푸아송 분열로 자라는 이산 격자 크기를 어떤 비상수 결정론적 시간변환으로도 거의 확실히 고정할 수 없음을 증명하여 연속체 변수변환과의 본질적 차이를 보입니다.",
+      "mathematical_statement": "For any positive division rate r > 0 and any process N_t = N_0 + arrivals(t) with Poisson marginal law P(arrivals(t) = k) = e^{-r t} (r t)^k / k!, no nonconstant deterministic time reparameterization τ : ℝ≥0 → ℝ≥0 can make N_{τ(s)} = N_{τ(t)} hold simultaneously for all s, t almost surely.",
+      "equations": [
+        "P(arrivals(t) = k) = e^{-r t} (r t)^k / k!",
+        "∀ τ : ℝ≥0 → ℝ≥0 nonconstant,  ¬ (a.s. ∀ s, t, N₀ + arrivals(τ(s)) = N₀ + arrivals(τ(t)))"
+      ],
+      "open_question": "Clean-room verified in BioProblems via strict injectivity of the zero-arrival survival probability t ↦ exp(-r t).",
+      "open_question_ko": "무도착 생존확률 t ↦ exp(-r t)의 엄격 단사성을 이용한 클린룸 L1 검증이 완료되었습니다.",
+      "non_vacuity": {
+        "checked": true,
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits rate = 1 and identity time map τ(t) = t with τ(0) ≠ τ(1)."
+      },
+      "artifacts": {
+        "lean_statement": "lean/BioProblems/Statements/GrowingTissueLattice.lean",
+        "lean_reductions": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/GrowingTissueLattice.lean"
+        ],
+        "certificate_script": null,
+        "certificate_json": null
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Impossibility of deterministic constant-size reparameterization of Poisson-growing lattices",
+          "label_ko": "푸아송 성장 조직 격자의 결정론적 고정 크기 시간변환 불가능 정리",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/GrowingTissueLattice.lean",
+          "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+        }
+      ],
+      "contributors": [
+        {
+          "handle": "dr-jun",
+          "role": "author"
+        }
+      ],
+      "provenance": {
+        "kind": "independent_verification",
+        "upstream_source": "lefttosolve",
+        "upstream_id": "mo-424611",
+        "upstream_url": "https://lefttosolve.com/problems/mo-424611",
+        "note": "Statement authored by @dr-jun (PR #234342); independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
       },
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10"
@@ -1814,36 +2402,39 @@
       "discipline": "epidemiology",
       "cross_disciplines": [],
       "status": "partial",
-      "verification_tier": "L3-reduction",
+      "verification_tier": "L1-lean",
       "difficulty": 90,
       "source": {
-        "citation": "arXiv:2609.09972 (2026), Percolation of the contact process on the regular tree",
+        "citation": "J. Fernley & E. Jacob (2026), Percolation of the contact process on the regular tree, arXiv:2609.09972",
         "authors": [
-          "arXiv:2609.09972 authors"
+          "J. Fernley",
+          "E. Jacob"
         ],
         "year": 2026,
         "doi": null,
         "arxiv": "2609.09972",
         "url": "https://arxiv.org/abs/2609.09972",
-        "target_ref": "Strict inequality λ_1 < λ_p on Z^d (d ≥ 2)"
+        "target_ref": "Strict inequality λ_1 < λ_p on Z^d (d ≥ 2); Step H1 Peierls extinction criterion proved"
       },
       "biological_context": "The contact process is the canonical stochastic spatial SIS epidemic model on contact lattices. Knowing whether the critical infection rate λ_p for forming an infinite connected infected cluster is strictly larger than the epidemic survival threshold λ₁ distinguishes endemic persistence from spatial percolation.",
-      "biological_context_ko": "접촉 과정은 공간 격자 위 확률적 SIS 감염병의 표준 모형입니다. 감염이 사라지지 않는 생존 임계값 λ₁과 무한 연결 감염 군집이 형성되는 퍼콜레이션 임계값 λ_p가 엄격히 분리되는지(λ₁ < λ_p) 밝히는 장기 미결 문제입니다.",
-      "mathematical_statement": "For the basic contact process on ℤ^d (d ≥ 2), prove or disprove the strict separation λ₁(ℤ^d) < λ_p(ℤ^d) between the global survival threshold λ₁ and the upper-invariant-measure percolation threshold λ_p.",
+      "biological_context_ko": "접촉 과정은 공간 격자 위 확률적 SIS 감염병의 표준 모형입니다. 감염이 사라지지 않는 생존 임계값 λ₁과 무한 연결 감염 군집이 형성되는 퍼콜레이션 임계값 λ_p가 엄격히 분리되는지(λ₁ < λ_p) 밝히는 장기 미결 문제이며, 자기회피 경로 Peierls 소멸 판정(H1)을 L1 Lean 4로 먼저 증명했습니다.",
+      "mathematical_statement": "For the basic contact process on ℤ^d (d ≥ 2), prove λ₁(ℤ^d) < λ_p(ℤ^d). Step H1 (L1-verified): if every n-step self-avoiding lattice path starting at 0 has joint survival probability ≤ C q^n with (2d - 1) q < 1, then origin percolation has probability zero. Step H2 (open): exhibit supercritical r > λ₁ satisfying such exponential decay.",
       "equations": [
-        "λ_1(ℤ^d) = inf { λ > 0 : P(τ^0 = ∞) > 0 }",
-        "λ_1(ℤ^d) < λ_p(ℤ^d)  (d ≥ 2, open)"
+        "|SAW_d(n + 1)| ≤ 2d (2d - 1)^n   ⇒   P(OriginPercolates) = 0  (H1, L1-verified)",
+        "λ_1(ℤ^d) < λ_p(ℤ^d)  (d ≥ 2, open core H2)"
       ],
-      "open_question": "Prove strict separation λ₁ < λ_p on integer lattices ℤ^d for d ≥ 2.",
-      "open_question_ko": "2차원 이상 정수 격자 ℤ^d에서 접촉 과정의 생존 임계값과 퍼콜레이션 임계값이 엄격히 다름(λ₁ < λ_p)을 증명하는 문제입니다.",
+      "open_question": "Step H1 (Peierls self-avoiding path extinction criterion) is machine-verified in Lean 4; Step H2 (supercritical exponential joint-survival decay for some r > λ₁ on ℤ^d) remains open.",
+      "open_question_ko": "1단계 H1(자기회피 경로 Peierls 퍼콜레이션 소멸 판정)은 Lean 4로 완전 검증되었으며, 2단계 H2(λ₁보다 큰 초임계 감염률에서의 지수적 동시 생존 감쇠)는 미결 핵심 난제로 남아 있습니다.",
       "non_vacuity": {
         "checked": true,
-        "witness_summary": "Both thresholds are finite and satisfy 0 < λ₁ ≤ λ_p < ∞ on ℤ^d (d ≥ 2); regular trees satisfy λ₁ < λ_p."
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits dimension d = 2, Peierls parameters C = 1, q = 1/4 ((2d-1)q = 3/4 < 1), and a valid 1-step self-avoiding nearest-neighbor walk on ℤ²."
       },
       "artifacts": {
-        "lean_statement": null,
+        "lean_statement": "lean/BioProblems/Statements/ContactProcessPeierls.lean",
         "lean_reductions": [],
-        "lean_proofs": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/ContactProcessPeierls.lean"
+        ],
         "certificate_script": null,
         "certificate_json": null
       },
@@ -1854,23 +2445,43 @@
           "label": "Strict inequality λ₁ < λ_p on ℤ^d (d ≥ 2)",
           "label_ko": "ℤ^d 위 생존·퍼콜레이션 임계값 엄격 분리",
           "status": "partial",
-          "tier": "L3-reduction",
+          "tier": "L1-lean",
           "artifact": null,
-          "note": "Basic monotone coupling bounds verified; strict separation on ℤ^d remains open."
+          "note": "Split into H1 (Peierls extinction criterion, L1-verified) and H2 (supercritical exponential path decay, open)."
+        },
+        {
+          "id": "H1",
+          "parent": "root",
+          "label": "Self-avoiding path Peierls percolation-extinction criterion",
+          "label_ko": "자기회피 경로 Peierls 퍼콜레이션 소멸 판정",
+          "status": "verified",
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/ContactProcessPeierls.lean",
+          "note": "Original 277-line Lean 4 proof by @dr-jun (merged upstream PR #238013) counting self-avoiding walks ≤ 2d(2d-1)^n."
+        },
+        {
+          "id": "H2",
+          "parent": "root",
+          "label": "Supercritical exponential joint-survival decay along self-avoiding paths",
+          "label_ko": "초임계 영역 자기회피 경로 동시 생존 확률 지수 감쇠",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Open core bottleneck for proving λ₁(ℤ^d) < λ_p(ℤ^d) in d ≥ 2."
         }
       ],
       "contributors": [
         {
           "handle": "dr-jun",
-          "role": "curator"
+          "role": "author"
         }
       ],
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "provenance": {
-        "kind": "seed_open",
+        "kind": "original",
         "upstream_source": "lefttosolve",
-        "note": "Seeded from Left-to-Solve with active reduction tree by @dr-jun.",
+        "note": "Original reduction R1 (PR #234584) and Peierls step H1 Lean 4 proof (PR #238013) authored and merged by @dr-jun; open core H2 remains unsolved.",
         "upstream_id": "arxiv-2609.09972",
         "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.09972"
       }
@@ -2067,7 +2678,8 @@
       "source": {
         "citation": "arXiv:2103.05400 (2021), The stochastic Gierer-Meinhardt system",
         "authors": [
-          "arXiv:2103.05400 authors"
+          "Erika Hausenblas",
+          "Akash Ashirbad Panda"
         ],
         "year": 2021,
         "doi": null,
@@ -2167,7 +2779,7 @@
       "source": {
         "citation": "arXiv:2304.04329 (2023), Existence theorem for a partially parabolic cross-diffusion system",
         "authors": [
-          "arXiv:2304.04329 authors"
+          "Xiangsheng Xu"
         ],
         "year": 2023,
         "doi": null,
@@ -2259,7 +2871,9 @@
       "source": {
         "citation": "arXiv:2609.38874 (2026), A codimension-5 Hopf bifurcation yielding 5 limit cycles in a SIRS epidemic model with nonlinear incidence rate",
         "authors": [
-          "arXiv:2609.38874 authors"
+          "Pei Yu",
+          "Wanyue Tang",
+          "Yanni Zeng"
         ],
         "year": 2026,
         "doi": null,
@@ -2354,7 +2968,10 @@
       "source": {
         "citation": "arXiv:2210.13935 (2022), Pulled, pushed or failed: the demographic impact of a gene drive can change the nature of its spatial spread",
         "authors": [
-          "arXiv:2210.13935 authors"
+          "Léna Kläy",
+          "Léo Girardin",
+          "Vincent Calvez",
+          "Florence Débarre"
         ],
         "year": 2022,
         "doi": null,
@@ -2454,7 +3071,8 @@
       "source": {
         "citation": "arXiv:2609.26327 (2026), Escape, Oscillatory Relapse or Elimination: A Geometric Blow-up Analysis of a Tumour Model with Singular Bifurcations",
         "authors": [
-          "arXiv:2609.26327 authors (Kuznetsov-Osojnik model)"
+          "Timothy Earl Figueroa Lapuz",
+          "Martin Wechselberger"
         ],
         "year": 2026,
         "doi": null,
@@ -2642,7 +3260,7 @@
       "source": {
         "citation": "arXiv:2502.13411 (2025), Concentration phenomena to a chemotaxis system with indirect signal production",
         "authors": [
-          "arXiv:2502.13411 authors"
+          "Yuri Soga"
         ],
         "year": 2025,
         "doi": null,
@@ -2850,7 +3468,9 @@
       "source": {
         "citation": "arXiv:2409.16234 (2024), Empirically Exploring the Space of Monostationarity in Dual Phosphorylation",
         "authors": [
-          "arXiv:2409.16234 authors"
+          "May Cai",
+          "Matthias Himmelmann",
+          "Birte Ostermann"
         ],
         "year": 2024,
         "doi": null,
@@ -2957,36 +3577,39 @@
       "discipline": "neuroscience",
       "cross_disciplines": [],
       "status": "partial",
-      "verification_tier": "L3-reduction",
+      "verification_tier": "L1-lean",
       "difficulty": 75,
       "source": {
-        "citation": "Pehlevan, Sengupta & Chklovskii / Neural Computation (DOI: 10.1162/neco.a.1524)",
+        "citation": "D. Lipshutz & Y. Lipshutz (2026), Neural Computation (DOI: 10.1162/neco.a.1524 / arXiv:2601.13170)",
         "authors": [
-          "Neural Computation — Hebbian/anti-Hebbian principal subspace dynamics"
+          "D. Lipshutz",
+          "Y. Lipshutz"
         ],
-        "year": 2023,
+        "year": 2026,
         "doi": "10.1162/neco.a.1524",
-        "arxiv": null,
+        "arxiv": "2601.13170",
         "url": "https://doi.org/10.1162/neco.a.1524",
-        "target_ref": "Global convergence conjecture for all 0 < τ ≤ 1/2"
+        "target_ref": "Global convergence conjecture for 0 < τ ≤ 1/2; Step H1 equilibrium filter orthonormality proved"
       },
-      "biological_context": "Biologically plausible cortical circuits extract principal features of sensory input using only local Hebbian feedforward and anti-Hebbian lateral synaptic plasticity. Proving global stability shows that local synaptic rules reliably learn optimal representations without central backpropagation.",
-      "biological_context_ko": "생물학적으로 구현 가능한 피질 신경망은 역전파 없이 국소 헤브(흥분)·반헤브(억제) 시냅스 가소성만으로 감각 입력의 주성분 부분공간을 학습합니다. 전역 안정성 증명은 국소 학습 법칙의 수렴 신뢰성을 보증합니다.",
-      "mathematical_statement": "For symmetric positive definite A ∈ ℝ^{n×n} with spectral gap λ_k > λ_{k+1} > 0, prove that the coupled flow (1/2) dW/dt = M⁻¹ W A - W, τ dM/dt = M⁻¹ W A Wᵀ M⁻¹ - M converges for generic initial (W₀, M₀ ≻ 0) to the top-k principal subspace for every τ ∈ (0, 1/2].",
+      "biological_context": "Biologically plausible cortical circuits extract principal features of sensory input using only local Hebbian feedforward and anti-Hebbian lateral synaptic plasticity. Proving equilibrium filter orthonormality (H1) and global stability shows that local synaptic rules reliably learn optimal representations without central backpropagation.",
+      "biological_context_ko": "생물학적으로 구현 가능한 피질 신경망은 역전파 없이 국소 헤브(흥분)·반헤브(억제) 시냅스 가소성만으로 감각 입력의 주성분 부분공간을 학습합니다. 평형점 필터 직교정규성(H1)을 L1 Lean 4로 증명했으며, 비구배 전역 수렴(H2)과 안장 회피(H3)가 미결 핵심 과제로 남아 있습니다.",
+      "mathematical_statement": "For symmetric positive definite A ∈ ℝ^{n×n} with spectral gap and 0 < τ ≤ 1/2, prove that the coupled flow rhsW = M⁻¹ W A - W, rhsM = τ⁻¹(M⁻¹ W A Wᵀ M⁻¹ - M) converges generically to the top-k principal subspace. Step H1 (L1-verified): at every equilibrium with M ≻ 0 and τ ≠ 0, the filters F = M⁻¹ W satisfy exact row orthonormality F Fᵀ = I_k.",
       "equations": [
-        "(1/2) dW/dt = M⁻¹ W A - W",
-        "τ dM/dt = M⁻¹ W A Wᵀ M⁻¹ - M,   0 < τ ≤ 1/2"
+        "rhsW(A, W, M) = M⁻¹ W A - W = 0,   rhsM(τ, A, W, M) = τ⁻¹(M⁻¹ W A Wᵀ M⁻¹ - M) = 0",
+        "(M⁻¹ W)(M⁻¹ W)ᵀ = I_k   (H1, L1-verified)"
       ],
-      "open_question": "Prove global convergence from generic positive-definite initializations for all 0 < τ ≤ 1/2 (beyond the singular perturbation limit τ → 0).",
-      "open_question_ko": "특이섭동 극한 τ → 0을 넘어 모든 0 < τ ≤ 1/2 구간에서 일반 초기조건의 주성분 부분공간 전역 수렴을 증명하는 문제입니다.",
+      "open_question": "Step H1 (equilibrium filter orthonormality) is machine-verified in Lean 4; global convergence (H2) for 0 < τ < 1/2 and generic saddle avoidance (H3) remain open.",
+      "open_question_ko": "1단계 H1(평형점 필터 직교정규성)은 Lean 4로 완전 검증되었으며, 0 < τ < 1/2 구간의 전역 수렴(H2)과 일반 안장 회피(H3)는 미결 난제로 남아 있습니다.",
       "non_vacuity": {
         "checked": true,
-        "witness_summary": "Orthonormal top-k eigenvector matrix W = U_kᵀ with M = Λ_k is an exact equilibrium for all τ > 0."
+        "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits k = n = 1, τ = 1, A = W = M = 1 with M positive definite and rhsW = rhsM = 0."
       },
       "artifacts": {
-        "lean_statement": null,
+        "lean_statement": "lean/BioProblems/Statements/HebbianEquilibriumOrthonormality.lean",
         "lean_reductions": [],
-        "lean_proofs": [],
+        "lean_proofs": [
+          "lean/BioProblems/Proofs/HebbianEquilibriumOrthonormality.lean"
+        ],
         "certificate_script": null,
         "certificate_json": null
       },
@@ -2997,19 +3620,19 @@
           "label": "Global stability for all 0 < τ ≤ 1/2",
           "label_ko": "모든 0 < τ ≤ 1/2 구간 전역 안정성",
           "status": "partial",
-          "tier": "L3-reduction",
+          "tier": "L1-lean",
           "artifact": null,
-          "note": "Equilibrium filter orthonormality separated from non-gradient global Lyapunov convergence."
+          "note": "Equilibrium filter orthonormality (H1) L1-verified; global convergence (H2) and saddle avoidance (H3) remain open."
         },
         {
           "id": "H1",
           "parent": "root",
-          "label": "Equilibrium filter invariance & projection structure",
-          "label_ko": "평형점 필터 직교정규성 및 투영 구조",
+          "label": "Equilibrium filter orthonormality (M⁻¹W)(M⁻¹W)ᵀ = I_k",
+          "label_ko": "평형점 필터 직교정규성 (M⁻¹W)(M⁻¹W)ᵀ = I_k",
           "status": "verified",
-          "tier": "L3-reduction",
-          "artifact": null,
-          "note": "Reduced to non-equilibrium global basin convergence."
+          "tier": "L1-lean",
+          "artifact": "lean/BioProblems/Proofs/HebbianEquilibriumOrthonormality.lean",
+          "note": "Original Lean 4 proof of reduction step H1 by @dr-jun (PR #195377)."
         },
         {
           "id": "H2",
@@ -3019,21 +3642,31 @@
           "status": "open",
           "tier": "open",
           "artifact": null,
-          "note": "Open non-gradient coupled matrix ODE problem."
+          "note": "Open non-gradient coupled matrix ODE problem for 0 < τ < 1/2."
+        },
+        {
+          "id": "H3",
+          "parent": "root",
+          "label": "Generic saddle avoidance (center-stable manifold null set)",
+          "label_ko": "일반 초기조건 안장 회피 (중심-안정 다양체 영집합)",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Open dynamical-systems step isolating unstable non-top eigenspace equilibria."
         }
       ],
       "contributors": [
         {
           "handle": "dr-jun",
-          "role": "curator"
+          "role": "author"
         }
       ],
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10",
       "provenance": {
-        "kind": "seed_open",
+        "kind": "original",
         "upstream_source": "lefttosolve",
-        "note": "Seeded from Left-to-Solve; active reduction tree awaiting in-repo L1 closure.",
+        "note": "Original Lean 4 proof of equilibrium step H1 authored by @dr-jun (PR #195377) on reduction R1 credited to @pix3l-p33p3r (Apache-2.0); H2 and H3 remain open.",
         "upstream_id": "aist-hebbian-antihebbian-global-stability",
         "upstream_url": "https://lefttosolve.com/problems/aist-hebbian-antihebbian-global-stability"
       }
@@ -3251,7 +3884,8 @@
       "source": {
         "citation": "arXiv:2104.09401 (2021), Simultaneous inference for partial areas under receiver operating curves -- with a view towards efficiency",
         "authors": [
-          "arXiv:2104.09401 authors"
+          "Maximilian Wechsung",
+          "Frank Konietschke"
         ],
         "year": 2021,
         "doi": null,
@@ -3430,16 +4064,16 @@
       "verification_tier": "open",
       "difficulty": 90,
       "source": {
-        "citation": "I. Kim & J. Zhang (2020), Free boundary limit of tumor growth model with nutrient, arXiv:2003.10731",
+        "citation": "N. David & B. Perthame (2020), Free boundary limit of a tumor growth model with nutrient, arXiv:2003.10731",
         "authors": [
-          "I. Kim",
-          "J. Zhang"
+          "N. David",
+          "B. Perthame"
         ],
         "year": 2020,
         "doi": null,
         "arxiv": "2003.10731",
         "url": "https://arxiv.org/abs/2003.10731",
-        "target_ref": "Incompressible limit m → ∞ with coupled nutrient diffusion"
+        "target_ref": "Theorem 1.1 / Theorem 4.1 complementarity relation in the incompressible limit γ → ∞"
       },
       "biological_context": "Solid tumors expand mechanically under cell-pressure gradients while consuming diffusing oxygen and glucose. Establishing the stiff-pressure (Hele-Shaw) free-boundary limit rigorously links tissue-level growth laws to observable tumor margins.",
       "biological_context_ko": "고형암은 세포 압력 구배에 의해 팽창하면서 확산되는 산소·포도당을 소비합니다. 강성 압력 극한(m → ∞)에서 자유경계(Hele-Shaw) 방정식으로의 수렴을 규명하면 종양 경계 침윤 속도를 정밀 예측할 수 있습니다.",
@@ -3503,7 +4137,9 @@
       "source": {
         "citation": "arXiv:2512.22946 (2025), Determining habitat anomalies in cross-diffusion predator-prey chemotaxis models",
         "authors": [
-          "arXiv:2512.22946 authors"
+          "Yuhan Li",
+          "Hongyu Liu",
+          "Catharine W. K. Lo"
         ],
         "year": 2025,
         "doi": null,
@@ -3570,11 +4206,10 @@
       "verification_tier": "open",
       "difficulty": 86,
       "source": {
-        "citation": "C. Conradi, A. Iosif & T. Kahle (2024), Network reduction and absence of Hopf Bifurcations in dual phosphorylation networks, arXiv:2405.16179",
+        "citation": "E. Feliu & N. Kaihnsa (2024), Network reduction and absence of Hopf Bifurcations in dual phosphorylation networks with three Intermediates, arXiv:2405.16179",
         "authors": [
-          "C. Conradi",
-          "A. Iosif",
-          "T. Kahle"
+          "E. Feliu",
+          "N. Kaihnsa"
         ],
         "year": 2024,
         "doi": null,
@@ -3781,7 +4416,7 @@
       "source": {
         "citation": "arXiv:2609.38489 (2026), Certified exact bounds for adaptive quantitative group testing with two defectives",
         "authors": [
-          "arXiv:2609.38489 authors"
+          "Fedor Karpelevitch"
         ],
         "year": 2026,
         "doi": null,
@@ -3846,21 +4481,21 @@
       "verification_tier": "open",
       "difficulty": 84,
       "source": {
-        "citation": "H. Chiba et al. (2020), Subcritical Bifurcations in the Kuramoto Model with Positive Coupling, arXiv:2001.11011",
+        "citation": "T. Ferguson (2020), Subcritical Bifurcations in the Kuramoto Model with Positive Coupling, arXiv:2001.11011",
         "authors": [
-          "H. Chiba et al."
+          "T. Ferguson"
         ],
         "year": 2020,
         "doi": null,
         "arxiv": "2001.11011",
         "url": "https://arxiv.org/abs/2001.11011",
-        "target_ref": "Existence of subcritical explosive-synchronization regime under positive coupling"
+        "target_ref": "Section 2: local subcritical saddle-node & reduced Jacobian bifurcation criterion on ring networks"
       },
-      "biological_context": "Abrupt explosive neural synchronization—relevant to epileptic seizure onset and anesthesia transitions—can arise via subcritical bifurcations even when all synaptic couplings are purely excitatory (positive) under bimodal frequency distributions.",
-      "biological_context_ko": "뇌전증 발작 개시나 마취 전이에서 관찰되는 급격한 폭발적 신경 동기화는 모든 시냅스 결합이 순수 흥분성(양의 결합)일 때도 쌍봉 고유진동수 분포 하에서 아임계 분기를 통해 발생할 수 있습니다.",
-      "mathematical_statement": "Establish conditions on the natural-frequency distribution guaranteeing a subcritical synchronization bifurcation in the positively coupled Kuramoto oscillator model.",
+      "biological_context": "Abrupt explosive neural synchronization—relevant to epileptic seizure onset and anesthesia transitions—can arise via subcritical bifurcations even when all synaptic couplings are purely excitatory (positive γ_i > 0) on ring oscillator networks.",
+      "biological_context_ko": "뇌전증 발작 개시나 마취 전이에서 관찰되는 급격한 폭발적 신경 동기화는 모든 시냅스 결합이 순수 흥분성(양의 결합 γ_i > 0)일 때도 고리형 진동자망에서 아임계 분기를 통해 발생할 수 있습니다.",
+      "mathematical_statement": "Establish the reduced-Jacobian bifurcation locus and subcritical saddle-node conditions for the positively coupled ring Kuramoto oscillator network dθ_i/dt = ω_i + σ (γ_i sin(θ_{i+1} - θ_i) - γ_{i-1} sin(θ_i - θ_{i-1})).",
       "equations": [
-        "dθ_i/dt = ω_i + (K/N) ∑_j sin(θ_j - θ_i),   K > 0"
+        "dθ_i/dt = ω_i + σ (γ_i sin(θ_{i+1} - θ_i) - γ_{i-1} sin(θ_i - θ_{i-1})),   γ_i > 0"
       ],
       "open_question": "Complete a clean-room L1 Lean 4 proof of the subcritical bifurcation criterion from scratch.",
       "open_question_ko": "양의 결합 쿠라모토 아임계 분기 판정 정리의 클린룸 L1 Lean 4 독자 증명을 완결합니다.",
@@ -3899,145 +4534,6 @@
         "upstream_id": "arxiv-2001.11011",
         "upstream_url": "https://lefttosolve.com/problems/arxiv-2001.11011",
         "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
-      },
-      "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
-    },
-    {
-      "id": "exogenous-chemotaxis-boundary-stability",
-      "title": "Asymptotic Stability of Exogenous Chemotaxis Systems with Physical Boundary Conditions",
-      "title_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 점근 안정성",
-      "discipline": "development",
-      "cross_disciplines": [
-        "immunology"
-      ],
-      "status": "open",
-      "verification_tier": "open",
-      "difficulty": 82,
-      "source": {
-        "citation": "G. Hong & Z.-A. Wang (2021), Asymptotic stability of exogenous chemotaxis systems with physical boundary conditions, arXiv:2101.07405",
-        "authors": [
-          "G. Hong",
-          "Z.-A. Wang"
-        ],
-        "year": 2021,
-        "doi": null,
-        "arxiv": "2101.07405",
-        "url": "https://arxiv.org/abs/2101.07405",
-        "target_ref": "Remark 2.1 / boundary-asymmetry energy dissipation"
-      },
-      "biological_context": "Bacterial colonization and immune cell chemotaxis often respond to externally supplied nutrient or cytokine gradients across tissue boundaries rather than self-secreted cues. Proving asymptotic convergence determines steady spatial distributions.",
-      "biological_context_ko": "세균 군집과 면역세포 주화성은 스스로 분비하는 신호보다 조직 경계에서 공급되는 외부 영양·사이토카인 농도 구배에 반응하는 경우가 많습니다. 비대칭 물리 경계조건에서 정상 분포로의 점근 수렴과 에너지 감쇠를 증명합니다.",
-      "mathematical_statement": "Prove asymptotic stability and energy decay for the 1D exogenous chemotaxis PDE system under unequal Dirichlet/Robin physical boundary concentrations.",
-      "equations": [
-        "∂_t u = D u_{xx} - χ (u (ln v)_x)_x,   ∂_t v = ε v_{xx} - u v"
-      ],
-      "open_question": "Complete an independent L1 Lean 4 formalization and proof of the boundary-asymmetry energy decay theorem.",
-      "open_question_ko": "비대칭 경계 외인성 주화성 에너지 감쇠 정리의 독자 L1 Lean 4 증명을 완결합니다.",
-      "non_vacuity": {
-        "checked": true,
-        "witness_summary": "Positive constant boundary concentrations v(0) = v_-, v(L) = v_+ > 0 admit smooth positive solutions."
-      },
-      "artifacts": {
-        "lean_statement": null,
-        "lean_reductions": [],
-        "lean_proofs": [],
-        "certificate_script": null,
-        "certificate_json": null
-      },
-      "reduction_tree": [
-        {
-          "id": "root",
-          "parent": null,
-          "label": "Asymptotic Stability of Exogenous Chemotaxis Systems with Physical Boundary Conditions",
-          "label_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 점근 안정성",
-          "status": "open",
-          "tier": "open",
-          "artifact": null,
-          "note": "Seeded from Left-to-Solve (statement PR #230365 by @dr-jun; queued for clean-room L1 proof)."
-        }
-      ],
-      "contributors": [
-        {
-          "handle": "dr-jun",
-          "role": "curator"
-        }
-      ],
-      "provenance": {
-        "kind": "seed_open",
-        "upstream_source": "lefttosolve",
-        "upstream_id": "arxiv-2101.07405",
-        "upstream_url": "https://lefttosolve.com/problems/arxiv-2101.07405",
-        "note": "Seeded from Left-to-Solve (statement PR #230365 by @dr-jun; queued for clean-room L1 proof)."
-      },
-      "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
-    },
-    {
-      "id": "protein-opls-energy-local-optimization",
-      "title": "Local Optimization Algorithms for OPLS Force-Field Energy of Large Protein Structures",
-      "title_ko": "대형 단백질 구조의 OPLS 역장 에너지 국소 최적화 알고리즘 수렴성",
-      "discipline": "pharmacology",
-      "cross_disciplines": [
-        "biochemistry"
-      ],
-      "status": "open",
-      "verification_tier": "open",
-      "difficulty": 82,
-      "source": {
-        "citation": "L. Liberti et al. (2018), Algorithms for local optimization of OPLS energy for large protein structures, arXiv:1810.03358",
-        "authors": [
-          "L. Liberti et al."
-        ],
-        "year": 2018,
-        "doi": null,
-        "arxiv": "1810.03358",
-        "url": "https://arxiv.org/abs/1810.03358",
-        "target_ref": "OPLS molecular mechanics potential local descent guarantees"
-      },
-      "biological_context": "Structure-based drug design relies on energy minimization of protein-ligand complexes under all-atom force fields such as OPLS. Rigorous local descent and distance-geometry guarantees reduce conformational artifacts in docking.",
-      "biological_context_ko": "구조 기반 신약개발에서는 OPLS 같은 전-원자 역장 하에서 단백질-리간드 복합체의 에너지를 최소화합니다. 대형 단백질 구조에서 국소 최적화 알고리즘의 수렴성과 경계를 수학적으로 규명하면 분자 도킹 정확도를 높일 수 있습니다.",
-      "mathematical_statement": "Prove rigorous descent and stationarity guarantees for coordinate/distance-geometry local optimization of the OPLS molecular potential on large protein backbones.",
-      "equations": [
-        "E_OPLS(x) = E_bonds + E_angles + E_torsions + E_vdW + E_elec"
-      ],
-      "open_question": "Produce a clean-room BioProblems L1 formalization and proof of the OPLS local optimization theorem.",
-      "open_question_ko": "OPLS 단백질 에너지 국소 최적화 정리의 클린룸 L1 형식 명제와 증명을 완결합니다.",
-      "non_vacuity": {
-        "checked": true,
-        "witness_summary": "Standard peptide backbone coordinates satisfy strictly positive interatomic pairwise distances."
-      },
-      "artifacts": {
-        "lean_statement": null,
-        "lean_reductions": [],
-        "lean_proofs": [],
-        "certificate_script": null,
-        "certificate_json": null
-      },
-      "reduction_tree": [
-        {
-          "id": "root",
-          "parent": null,
-          "label": "Local Optimization Algorithms for OPLS Force-Field Energy of Large Protein Structures",
-          "label_ko": "대형 단백질 구조의 OPLS 역장 에너지 국소 최적화 알고리즘 수렴성",
-          "status": "open",
-          "tier": "open",
-          "artifact": null,
-          "note": "Seeded from Left-to-Solve (statement PR #234654 by @dr-jun; queued for clean-room L1 proof)."
-        }
-      ],
-      "contributors": [
-        {
-          "handle": "dr-jun",
-          "role": "curator"
-        }
-      ],
-      "provenance": {
-        "kind": "seed_open",
-        "upstream_source": "lefttosolve",
-        "upstream_id": "arxiv-1810.03358",
-        "upstream_url": "https://lefttosolve.com/problems/arxiv-1810.03358",
-        "note": "Seeded from Left-to-Solve (statement PR #234654 by @dr-jun; queued for clean-room L1 proof)."
       },
       "created_at": "2026-12-10",
       "updated_at": "2026-12-10"
@@ -4112,75 +4608,6 @@
       "updated_at": "2026-12-10"
     },
     {
-      "id": "sphere-phase-synchronization-lift",
-      "title": "Continuous Phase Lifting for Synchronization Maps on the Two-Sphere",
-      "title_ko": "2차원 구면 랜덤 기하 그래프 위상 동기화 사상의 연속 실수 위상 리프팅",
-      "discipline": "neuroscience",
-      "cross_disciplines": [],
-      "status": "open",
-      "verification_tier": "open",
-      "difficulty": 76,
-      "source": {
-        "citation": "C. De Vita, P. Groisman & R. Huang (2025), Phase Synchronization in Random Geometric Graphs on the 2D Sphere, arXiv:2504.01151",
-        "authors": [
-          "C. De Vita",
-          "P. Groisman",
-          "R. Huang"
-        ],
-        "year": 2025,
-        "doi": null,
-        "arxiv": "2504.01151",
-        "url": "https://arxiv.org/abs/2504.01151",
-        "target_ref": "Proposition 3.1: every continuous f : S² → S¹ admits a global continuous phase lift"
-      },
-      "biological_context": "Cortical sheets and spherical biological shells host spatially embedded oscillator networks. Unlike circles or tori (which support topologically locked twisted states), simple connectivity of S² forces every continuous phase field to lift globally to ℝ, ruling out topological winding traps.",
-      "biological_context_ko": "대뇌 피질 시트나 구형 생체 조직 위의 공간 결합 진동자망에서는 위상 꼬임 상태(twisted state)가 동기화를 방해할 수 있습니다. 2차원 구면 S²의 단순연결성 덕분에 모든 연속 원 사상 f : S² → S¹이 전역 연속 실수 위상으로 리프팅됨을 증명합니다.",
-      "mathematical_statement": "Every continuous map f : C(S², Circle) from the unit 2-sphere in ℝ³ to the unit circle admits a continuous real-valued lift phase : C(S², ℝ) with f(x) = exp(2π i · phase(x)) for all x ∈ S².",
-      "equations": [
-        "∀ f ∈ C(S², S¹),  ∃ φ ∈ C(S², ℝ),  f(x) = e^{2π i φ(x)}"
-      ],
-      "open_question": "Prove Proposition 3.1 cleanly from scratch in Lean 4 using covering-space / simple-connectivity lifting.",
-      "open_question_ko": "구면의 단순연결성과 피복공간 리프팅을 이용해 명제 3.1을 클린룸 Lean 4로 독자 증명합니다.",
-      "non_vacuity": {
-        "checked": true,
-        "witness_summary": "Constant map f(x) = 1 on S² lifts immediately via φ(x) = 0."
-      },
-      "artifacts": {
-        "lean_statement": null,
-        "lean_reductions": [],
-        "lean_proofs": [],
-        "certificate_script": null,
-        "certificate_json": null
-      },
-      "reduction_tree": [
-        {
-          "id": "root",
-          "parent": null,
-          "label": "Continuous Phase Lifting for Synchronization Maps on the Two-Sphere",
-          "label_ko": "2차원 구면 랜덤 기하 그래프 위상 동기화 사상의 연속 실수 위상 리프팅",
-          "status": "open",
-          "tier": "open",
-          "artifact": null,
-          "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
-        }
-      ],
-      "contributors": [
-        {
-          "handle": "dr-jun",
-          "role": "curator"
-        }
-      ],
-      "provenance": {
-        "kind": "seed_open",
-        "upstream_source": "lefttosolve",
-        "upstream_id": "arxiv-2504.01151",
-        "upstream_url": "https://lefttosolve.com/problems/arxiv-2504.01151",
-        "note": "Seeded from Left-to-Solve (solved by another contributor upstream; queued for clean-room independent re-verification)."
-      },
-      "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
-    },
-    {
       "id": "staged-hpv-pde-characteristics",
       "title": "Method of Characteristics for Multi-Stage HPV Infection Transport PDEs",
       "title_ko": "다단계 인유두종바이러스(HPV) 감염 연령구조 편미분방정식의 특성곡선법 해법",
@@ -4250,144 +4677,6 @@
       "updated_at": "2026-12-10"
     },
     {
-      "id": "epithelial-higher-dimensional-scutoids",
-      "title": "Higher-Dimensional Geometric Characterization of Curved Epithelial Scutoids",
-      "title_ko": "곡면 상피 조직 스쿠토이드(Scutoid) 세포 기하의 고차원 일반화",
-      "discipline": "development",
-      "cross_disciplines": [
-        "stem-cells"
-      ],
-      "status": "open",
-      "verification_tier": "open",
-      "difficulty": 74,
-      "source": {
-        "citation": "MathOverflow 307338 (2018), Higher dimensional scutoids?",
-        "authors": [
-          "MathOverflow contributor"
-        ],
-        "year": 2018,
-        "doi": null,
-        "arxiv": null,
-        "url": "https://mathoverflow.net/questions/307338",
-        "target_ref": "Neighbor-exchange prismatoids in curved d-dimensional epithelial shells"
-      },
-      "biological_context": "Epithelial tissues bend into glands, ducts, and organoids by adopting scutoid cell shapes whose apical and basal Voronoi neighbor graphs differ via a single mid-thickness vertex flip. Extending scutoid geometry characterizes 3D/4D morphogenetic packing.",
-      "biological_context_ko": "상피 조직이 분비샘·관강·오가노이드로 휘어질 때 세포들은 상단과 하단의 이웃 연결이 중간 높이에서 한 번 전환되는 스쿠토이드(scutoid) 입체 형태를 취합니다. 이를 고차원 곡면 세포 채우기로 정식화하고 기하적 조건을 규명합니다.",
-      "mathematical_statement": "Characterize the existence and combinatorial face-transition structure of higher-dimensional scutoid cells interpolating distinct apical and basal Voronoi tessellations.",
-      "equations": [
-        "V_apical ≠ V_basal  via codimension-2 Voronoi flip at z ∈ (0, 1)"
-      ],
-      "open_question": "Formalize and prove the clean-room L1 combinatorial existence criterion for higher-dimensional scutoids.",
-      "open_question_ko": "고차원 스쿠토이드 이웃 전이 존재성의 클린룸 L1 형식 증명을 완결합니다.",
-      "non_vacuity": {
-        "checked": true,
-        "witness_summary": "Two-dimensional concentric circular shells of radii r₁ < r₂ exhibit a Voronoi edge flip."
-      },
-      "artifacts": {
-        "lean_statement": null,
-        "lean_reductions": [],
-        "lean_proofs": [],
-        "certificate_script": null,
-        "certificate_json": null
-      },
-      "reduction_tree": [
-        {
-          "id": "root",
-          "parent": null,
-          "label": "Higher-Dimensional Geometric Characterization of Curved Epithelial Scutoids",
-          "label_ko": "곡면 상피 조직 스쿠토이드(Scutoid) 세포 기하의 고차원 일반화",
-          "status": "open",
-          "tier": "open",
-          "artifact": null,
-          "note": "Seeded from Left-to-Solve (statement PR #230302 by @dr-jun; queued for clean-room L1 proof)."
-        }
-      ],
-      "contributors": [
-        {
-          "handle": "dr-jun",
-          "role": "curator"
-        }
-      ],
-      "provenance": {
-        "kind": "seed_open",
-        "upstream_source": "lefttosolve",
-        "upstream_id": "mo-307338",
-        "upstream_url": "https://lefttosolve.com/problems/mo-307338",
-        "note": "Seeded from Left-to-Solve (statement PR #230302 by @dr-jun; queued for clean-room L1 proof)."
-      },
-      "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
-    },
-    {
-      "id": "growing-tissue-lattice-reparameterization",
-      "title": "Exact Reparameterization of Growing 1D Biological Tissue Lattices onto Fixed Domains",
-      "title_ko": "성장하는 1차원 생체 조직 격자 N(t)의 고정 크기 격자 정밀 변수변환",
-      "discipline": "stem-cells",
-      "cross_disciplines": [
-        "development"
-      ],
-      "status": "open",
-      "verification_tier": "open",
-      "difficulty": 65,
-      "source": {
-        "citation": "MathOverflow 424611 (2022), Turn a growing 1D lattice of size N(t) into a constant size lattice by change of variables",
-        "authors": [
-          "MathOverflow contributor"
-        ],
-        "year": 2022,
-        "doi": null,
-        "arxiv": null,
-        "url": "https://mathoverflow.net/questions/424611",
-        "target_ref": "Exact continuum/discrete pullback onto a fixed reference lattice"
-      },
-      "biological_context": "Embryonic morphogenesis and stem-cell crypt expansion occur on proliferating tissues whose cell count N(t) grows dynamically. Mapping growing-domain diffusion and signaling equations onto a fixed reference domain exposes dilution and advection terms.",
-      "biological_context_ko": "배아 형태형성과 줄기세포 음와(crypt) 증식은 세포 수 N(t)가 시간에 따라 증가하는 성장 도메인에서 일어납니다. 성장 격자를 고정 격자로 정확히 변수변환하면 성장에 따른 농도 희석과 이류 항을 엄밀히 분리할 수 있습니다.",
-      "mathematical_statement": "Derive and verify the exact change-of-variables operator transforming reaction-diffusion dynamics on a time-varying 1D lattice of size N(t) onto a fixed-size lattice.",
-      "equations": [
-        "ξ = x / L(t)  ⇒  ∂_t ũ = (D/L(t)²) ũ_{ξξ} + (ξ L'(t)/L(t)) ũ_ξ + f(ũ)"
-      ],
-      "open_question": "Complete a clean-room L1 Lean 4 proof of the exact growing-lattice transformation identity.",
-      "open_question_ko": "성장 격자 변수변환 항등식의 클린룸 L1 Lean 4 증명을 완결합니다.",
-      "non_vacuity": {
-        "checked": true,
-        "witness_summary": "Exponentially growing tissue length L(t) = L₀ e^{rt} (L₀, r > 0) gives smooth invertible pullback."
-      },
-      "artifacts": {
-        "lean_statement": null,
-        "lean_reductions": [],
-        "lean_proofs": [],
-        "certificate_script": null,
-        "certificate_json": null
-      },
-      "reduction_tree": [
-        {
-          "id": "root",
-          "parent": null,
-          "label": "Exact Reparameterization of Growing 1D Biological Tissue Lattices onto Fixed Domains",
-          "label_ko": "성장하는 1차원 생체 조직 격자 N(t)의 고정 크기 격자 정밀 변수변환",
-          "status": "open",
-          "tier": "open",
-          "artifact": null,
-          "note": "Seeded from Left-to-Solve (statement PR #234342 by @dr-jun; queued for clean-room L1 proof)."
-        }
-      ],
-      "contributors": [
-        {
-          "handle": "dr-jun",
-          "role": "curator"
-        }
-      ],
-      "provenance": {
-        "kind": "seed_open",
-        "upstream_source": "lefttosolve",
-        "upstream_id": "mo-424611",
-        "upstream_url": "https://lefttosolve.com/problems/mo-424611",
-        "note": "Seeded from Left-to-Solve (statement PR #234342 by @dr-jun; queued for clean-room L1 proof)."
-      },
-      "created_at": "2026-12-10",
-      "updated_at": "2026-12-10"
-    },
-    {
       "id": "hopfield-mixed-memories-disproof",
       "title": "Disproof of Universal Mixed-Memory Characterization in Dense Hopfield Networks",
       "title_ko": "고밀도 홉필드 신경망(Hopfield Network) 혼합 기억 보편 특성화 명제 반증",
@@ -4399,7 +4688,7 @@
       "source": {
         "citation": "arXiv:2504.04879 (2025), Mixed memories in Hopfield networks",
         "authors": [
-          "arXiv:2504.04879 authors"
+          "Véronique Gayrard"
         ],
         "year": 2025,
         "doi": null,
@@ -4472,7 +4761,8 @@
       "source": {
         "citation": "arXiv:2604.18903 (2026), AM2 model with a series configuration of interconnected chemostats and distinct reactors",
         "authors": [
-          "arXiv:2604.18903 authors"
+          "Thamer Hmidhi",
+          "Radhouane Fekih-Salem"
         ],
         "year": 2026,
         "doi": null,

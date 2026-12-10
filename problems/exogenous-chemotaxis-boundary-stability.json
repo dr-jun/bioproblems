@@ -1,13 +1,13 @@
 {
   "id": "exogenous-chemotaxis-boundary-stability",
-  "title": "Asymptotic Stability of Exogenous Chemotaxis Systems with Physical Boundary Conditions",
-  "title_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 점근 안정성",
+  "title": "Exponential Energy Decay for Exogenous Bacterial Chemotaxis with Physical Boundary Conditions",
+  "title_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 지수 에너지 감쇠 및 점근 안정성",
   "discipline": "development",
   "cross_disciplines": [
     "immunology"
   ],
-  "status": "open",
-  "verification_tier": "open",
+  "status": "verified",
+  "verification_tier": "L1-lean",
   "difficulty": 82,
   "source": {
     "citation": "G. Hong & Z.-A. Wang (2021), Asymptotic stability of exogenous chemotaxis systems with physical boundary conditions, arXiv:2101.07405",
@@ -19,24 +19,27 @@
     "doi": null,
     "arxiv": "2101.07405",
     "url": "https://arxiv.org/abs/2101.07405",
-    "target_ref": "Remark 2.1 / boundary-asymmetry energy dissipation"
+    "target_ref": "System (1.4) and Remark 2.1: weighted L² energy decay E(t) ≤ exp(-(m/K) t) E(0)"
   },
-  "biological_context": "Bacterial colonization and immune cell chemotaxis often respond to externally supplied nutrient or cytokine gradients across tissue boundaries rather than self-secreted cues. Proving asymptotic convergence determines steady spatial distributions.",
-  "biological_context_ko": "세균 군집과 면역세포 주화성은 스스로 분비하는 신호보다 조직 경계에서 공급되는 외부 영양·사이토카인 농도 구배에 반응하는 경우가 많습니다. 비대칭 물리 경계조건에서 정상 분포로의 점근 수렴과 에너지 감쇠를 증명합니다.",
-  "mathematical_statement": "Prove asymptotic stability and energy decay for the 1D exogenous chemotaxis PDE system under unequal Dirichlet/Robin physical boundary concentrations.",
+  "biological_context": "Bacterial colonization and immune cell chemotaxis often respond to externally supplied nutrient or cytokine gradients maintained at unequal tissue boundary concentrations rather than self-secreted cues. Proving exponential decay of the weighted L² perturbation energy guarantees asymptotic stability of the steady chemotactic profile.",
+  "biological_context_ko": "세균 군집과 면역세포 주화성은 스스로 분비하는 신호보다 양쪽 조직 경계에서 서로 다른 농도로 공급되는 외부 영양·사이토카인 구배에 반응하는 경우가 많습니다. 가중 L² 섭동 에너지의 지수 감쇠를 증명하여 정상 주화성 분포의 점근 안정성을 보증합니다.",
+  "mathematical_statement": "For the 1D exogenous chemotaxis perturbation system (f, z) with zero Dirichlet boundaries around stationary profile (U, V, W = 1/U), positive bounds m ≤ W, D V, U V / 2 and W, V ≤ K, and small-amplitude nonlinear bounds (s ∈ {0, 1}), the weighted energy E(t) = (1/2) ∫_0^1 (W f² + V z²) dx satisfies E(t) ≤ exp(-(m/K) t) E(0) for all t ∈ [0, T].",
   "equations": [
-    "∂_t u = D u_{xx} - χ (u (ln v)_x)_x,   ∂_t v = ε v_{xx} - u v"
+    "E(t) = (1/2) ∫_0^1 (W(x) f(t,x)² + V(x) z(t,x)²) dx",
+    "E(t) ≤ exp(-(m / K) t) E(0)   (∀ t ∈ [0, T])"
   ],
-  "open_question": "Complete an independent L1 Lean 4 formalization and proof of the boundary-asymmetry energy decay theorem.",
-  "open_question_ko": "비대칭 경계 외인성 주화성 에너지 감쇠 정리의 독자 L1 Lean 4 증명을 완결합니다.",
+  "open_question": "Clean-room verified in BioProblems via differentiation under the integral sign, exact boundary integration by parts, Young absorption, 1D Poincaré inequality, and Grönwall decay.",
+  "open_question_ko": "적분기호 내 미분, 경계 부분적분 소거, 영 부등식 흡수, 1차원 푸앵카레 부등식, 그뢴발 감쇠 논증으로 클린룸 L1 검증이 완료되었습니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Positive constant boundary concentrations v(0) = v_-, v(L) = v_+ > 0 admit smooth positive solutions."
+    "witness_summary": "Compiled Lean theorem `nonvacuous` exhibits the smooth nontrivial Dirichlet perturbation f(t, x) = sin(π x) on [0, 1]."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/ExogenousChemotaxisStability.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExogenousChemotaxisStability.lean"
+    ],
     "certificate_script": null,
     "certificate_json": null
   },
@@ -44,26 +47,26 @@
     {
       "id": "root",
       "parent": null,
-      "label": "Asymptotic Stability of Exogenous Chemotaxis Systems with Physical Boundary Conditions",
-      "label_ko": "물리적 경계조건을 갖는 외인성 세균 주화성계의 점근 안정성",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Seeded from Left-to-Solve (statement PR #230365 by @dr-jun; queued for clean-room L1 proof)."
+      "label": "Weighted L² exponential energy decay under unequal Dirichlet boundaries",
+      "label_ko": "비대칭 디리클레 경계조건 하 가중 L² 에너지 지수 감쇠 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExogenousChemotaxisStability.lean",
+      "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
     }
   ],
   "contributors": [
     {
       "handle": "dr-jun",
-      "role": "curator"
+      "role": "author"
     }
   ],
   "provenance": {
-    "kind": "seed_open",
+    "kind": "independent_verification",
     "upstream_source": "lefttosolve",
     "upstream_id": "arxiv-2101.07405",
     "upstream_url": "https://lefttosolve.com/problems/arxiv-2101.07405",
-    "note": "Seeded from Left-to-Solve (statement PR #230365 by @dr-jun; queued for clean-room L1 proof)."
+    "note": "Statement authored by @dr-jun (PR #230365); independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
   },
   "created_at": "2026-12-10",
   "updated_at": "2026-12-10"

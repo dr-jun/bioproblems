@@ -1,0 +1,71 @@
+{
+  "id": "seir-prevalence-peak-asymmetry",
+  "title": "Exact Peak Curvature, Higher-Order Skewness, and Implicit ODE of SEIR Epidemic Prevalence",
+  "title_ko": "SEIR 감염병 유병률 정점의 정밀 곡률·고차 비대칭성 및 암묵적 2계 미분방정식",
+  "discipline": "epidemiology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 78,
+  "source": {
+    "citation": "MathOverflow 368021 (2020), Local shape, Gaussian curvature, and implicit peak equation of constant-rate SEIR models",
+    "authors": [
+      "MathOverflow contributor"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://mathoverflow.net/questions/368021",
+    "target_ref": "Implicit 1D ODE for R(t), exact quadratic peak curvature, and strict negativity of I^(5) when I^(3) = 0"
+  },
+  "biological_context": "Epidemic forecasting often fits empirical bell curves or stretched exponentials to infectious prevalence waves I(t) in SEIR outbreaks (with exposed incubation compartment E). Proving the exact local Taylor structure at the epidemic peak shows why the local peak drop is strictly quadratic (Gaussian curvature) and strictly asymmetric even when the third derivative vanishes.",
+  "biological_context_ko": "감염병 유행 예측에서는 잠복기(E)를 포함한 SEIR 모형의 유병률 정점 I(t)에 가우스 곡선이나 변형 지수 함수를 경험적으로 적합하곤 합니다. 정점 부근의 정밀 테일러 전개와 고차 도함수를 증명하여 국소 곡률이 정확히 2차임을 보이고, 3계 도함수가 0이 되는 특수 경우에도 5계 도함수가 엄격히 음수여서 완전 대칭이 불가능함을 밝힙니다.",
+  "mathematical_statement": "Along a constant-rate SEIR flow (S' = -bSI, E' = bSI - kE, I' = kE - gI, R' = gI) with (S,E,I,R)(0) = (M-1, 0, 1, 0): (1) S(t) = (M-1) exp(-(b/g) R(t)) and R satisfies an explicit autonomous 2nd-order ODE; (2) at any interior peak (I'(t) = 0, b S(t) < g), I''(t) = k(b S - g)I, I'''(t) = -k b² S I² - (k+g) I''(t), I'''(t) = 0 implies I^(5)(t) < 0, and I(z) = I(t) + (I''(t)/2)(z-t)² + o((z-t)²).",
+  "equations": [
+    "S(t) = (M - 1) exp(-(b / g) R(t))",
+    "R'' = k g (M - R - (M - 1) exp(-(b / g) R)) - (k + g) R'",
+    "I'(t) = 0, b S(t) < g, I'''(t) = 0  ⇒  I^(5)(t) < 0"
+  ],
+  "open_question": "Clean-room verified in BioProblems via flow invariants, iterated SEIR derivative algebra, positive-definite factorization of I^(5), and MVT Taylor remainder.",
+  "open_question_ko": "유량 보존량, SEIR 반복 도함수 대수, 5계 도함수의 양정치 인수분해, 평균값 정리 기반 2차 테일러 나머지로 클린룸 L1 검증이 완료되었습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Compiled Lean theorem `nonvacuous` verifies the exact SEIR flow M = 1, b = k = g = 1, S = E = 0, I(t) = e^{-t}, R(t) = 1 - e^{-t} on ℝ."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SEIRPrevalencePeak.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SEIRPrevalencePeak.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "SEIR prevalence peak curvature, 5th-derivative asymmetry, and implicit R(t) ODE",
+      "label_ko": "SEIR 유병률 정점 곡률·5계 비대칭성 및 누적 회복자 2계 ODE 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SEIRPrevalencePeak.lean",
+      "note": "Clean-room L1 Lean 4 proof with 0 sorry, compiled nonvacuous witness, and standard axioms only."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "author"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "lefttosolve",
+    "upstream_id": "mo-368021",
+    "upstream_url": "https://lefttosolve.com/problems/mo-368021",
+    "note": "Statement authored by @dr-jun; independent clean-room Lean 4 proof written from scratch for BioProblems without consulting third-party proofs."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}
