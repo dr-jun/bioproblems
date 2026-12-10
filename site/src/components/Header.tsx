@@ -95,11 +95,8 @@ export function Header({
           aria-label={site.name}
         >
           <span
-            className="glass-control flex size-10 items-center justify-center rounded-xl"
-            style={{
-              color: "var(--brand)",
-              backgroundColor: "color-mix(in oklch, var(--brand) 10%, var(--glass-control))",
-            }}
+            className="flex size-9 items-center justify-center"
+            style={{ color: "var(--brand)" }}
           >
             <StatusGlyph
               activity="thinking"
