@@ -1,0 +1,60 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "tailwindcss";
+@import "./solid-glass.css";
+
+/* BioProblems workbench extensions — strictly aligned to Solid Glass's 4 rules:
+   1. Edge finish only (no face gradients)
+   2. Neutral smoky panes with bio-emerald reserved for verification signals
+   3. Depth by thickness (panel < card < popover)
+   4. One state (.glass-chosen) */
+
+:root {
+  --tier-l1: oklch(0.56 0.14 162);
+  --tier-l1-bg: oklch(0.68 0.13 165 / 12%);
+  --tier-l2: oklch(0.54 0.15 248);
+  --tier-l2-bg: oklch(0.56 0.16 248 / 11%);
+  --tier-l3: oklch(0.6 0.15 62);
+  --tier-l3-bg: oklch(0.66 0.16 58 / 12%);
+  --tier-open: oklch(0.47 0 0);
+  --tier-open-bg: oklch(0.3 0.02 265 / 8%);
+}
+
+.dark {
+  --tier-l1: oklch(0.78 0.13 166);
+  --tier-l1-bg: oklch(0.78 0.13 166 / 13%);
+  --tier-l2: oklch(0.73 0.13 248);
+  --tier-l2-bg: oklch(0.68 0.15 250 / 14%);
+  --tier-l3: oklch(0.8 0.14 66);
+  --tier-l3-bg: oklch(0.77 0.15 62 / 14%);
+  --tier-open: oklch(0.72 0 0);
+  --tier-open-bg: oklch(1 0 0 / 7%);
+}
+
+/* Cut-in equation groove for biological ODE/PDE/stochastic equations */
+.bio-equation-well {
+  background-color: var(--panel);
+  box-shadow:
+    inset 0 1px 2px var(--well-shade),
+    inset 0 -1px 0 var(--well-rim),
+    0 0 0 1px var(--glass-edge);
+}
+
+/* Lightweight syntax highlighting using Solid Glass --syn-* palette */
+.sg-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.sg-code .tok-kw { color: var(--syn-keyword); font-weight: 500; }
+.sg-code .tok-str { color: var(--syn-string); }
+.sg-code .tok-num { color: var(--syn-number); }
+.sg-code .tok-type { color: var(--syn-name); }
+.sg-code .tok-com { color: var(--muted-foreground); font-style: italic; }
+
+/* Select native option readability on dark & light OS menus */
+select option {
+  background-color: var(--background);
+  color: var(--foreground);
+}

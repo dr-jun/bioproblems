@@ -161,6 +161,7 @@ Welcome to {site_cfg['name']} ({site_cfg['url']}), an open research workbench fo
     # Generate sitemap.xml and robots.txt for search / academic crawlers
     urls = [
         f"{site_cfg['url']}/",
+        f"{site_cfg['url']}/atlas",
         f"{site_cfg['url']}/protocol",
         f"{site_cfg['url']}/propose",
         f"{site_cfg['url']}/contribute",

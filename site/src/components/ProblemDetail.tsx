@@ -1,13 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
-import type {
-  Discipline,
-  Lang,
-  ProblemDetailRecord,
-  SiteConfig,
-} from "../types";
-import { provenanceLabel, statusLabel, tierLabel, UI_TEXT } from "../i18n";
+import {
+  ArrowLeft,
+  BookOpen,
+  CheckCircle2,
+  ExternalLink,
+  GitPullRequest,
+  Quote,
+  Users,
+} from "lucide-react";
+import type { Discipline, Lang, ProblemDetailRecord, SiteConfig } from "@/types";
+import { UI_TEXT } from "@/i18n";
+import { cn } from "@/lib/utils";
 import { ReductionTree } from "./ReductionTree";
 import { CitationModal } from "./CitationModal";
+import { Button, ButtonLink } from "./ui/button";
+import { CodeViewer } from "./ui/code-viewer";
+import {
+  DisciplinePill,
+  ProvenancePill,
+  StatusPill,
+  TierPill,
+} from "./ui/tier-pill";
 
 interface ProblemDetailProps {
   problemId: string;
@@ -15,9 +28,10 @@ interface ProblemDetailProps {
   site: SiteConfig;
   lang: Lang;
   onBack: () => void;
+  onSelectDiscipline: (discId: string) => void;
 }
 
-type CodeTabKey = "statement" | "proof" | "cert_script" | "cert_json";
+type CodeTabKey = "proof" | "statement" | "cert_script" | "cert_json";
 
 export function ProblemDetail({
   problemId,
@@ -25,11 +39,12 @@ export function ProblemDetail({
   site,
   lang,
   onBack,
+  onSelectDiscipline,
 }: ProblemDetailProps) {
   const t = UI_TEXT[lang];
   const [detail, setDetail] = useState<ProblemDetailRecord | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<CodeTabKey>("statement");
+  const [activeTab, setActiveTab] = useState<CodeTabKey>("proof");
   const [showCite, setShowCite] = useState(false);
 
   const discMap = useMemo(
@@ -65,12 +80,13 @@ export function ProblemDetail({
 
   if (error) {
     return (
-      <main className="container section">
-        <button className="back-btn" onClick={onBack}>
-          ← {t.backToCatalog}
-        </button>
-        <div className="panel">
-          <p>Could not load problem `{problemId}` ({error}).</p>
+      <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
+        <Button variant="outline" size="sm" onClick={onBack} className="mb-4">
+          <ArrowLeft className="size-3.5" />
+          {t.backToCatalog}
+        </Button>
+        <div className="bg-card rounded-xl p-6 text-[13.5px] text-muted-foreground">
+          Could not load problem <code className="font-mono text-foreground">{problemId}</code> ({error}).
         </div>
       </main>
     );
@@ -78,8 +94,10 @@ export function ProblemDetail({
 
   if (!detail) {
     return (
-      <main className="container section">
-        <div className="panel">Loading {problemId}...</div>
+      <main className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6">
+        <div className="bg-card rounded-xl p-8 text-[13.5px] text-muted-foreground">
+          {lang === "ko" ? `${problemId} 도시에 불러오는 중...` : `Loading dossier for ${problemId}...`}
+        </div>
       </main>
     );
   }
@@ -92,15 +110,36 @@ export function ProblemDetail({
     Boolean(emb.certificate_code) ||
     Boolean(emb.certificate_payload);
 
-  const activeCode = (() => {
-    if (activeTab === "statement") return emb.lean_statement_code || "";
-    if (activeTab === "proof") return emb.lean_proof_codes[0]?.code || "";
-    if (activeTab === "cert_script") return emb.certificate_code || "";
-    if (activeTab === "cert_json")
-      return emb.certificate_payload
-        ? JSON.stringify(emb.certificate_payload, null, 2)
-        : "";
-    return "";
+  const codeInfo = (() => {
+    if (activeTab === "proof" && emb.lean_proof_codes[0]) {
+      return {
+        code: emb.lean_proof_codes[0].code,
+        filename: emb.lean_proof_codes[0].path,
+        lang: "lean" as const,
+      };
+    }
+    if (activeTab === "statement" && emb.lean_statement_code) {
+      return {
+        code: emb.lean_statement_code,
+        filename: detail.artifacts.lean_statement || "Statement.lean",
+        lang: "lean" as const,
+      };
+    }
+    if (activeTab === "cert_script" && emb.certificate_code) {
+      return {
+        code: emb.certificate_code,
+        filename: detail.artifacts.certificate_script || "verify.py",
+        lang: "python" as const,
+      };
+    }
+    if (activeTab === "cert_json" && emb.certificate_payload) {
+      return {
+        code: JSON.stringify(emb.certificate_payload, null, 2),
+        filename: detail.artifacts.certificate_json || "certificate.json",
+        lang: "json" as const,
+      };
+    }
+    return { code: "", filename: "", lang: "lean" as const };
   })();
 
   const handleInspectArtifact = (path: string) => {
@@ -108,208 +147,327 @@ export function ProblemDetail({
     else if (path.includes("Statements/")) setActiveTab("statement");
     else if (path.endsWith(".py")) setActiveTab("cert_script");
     else if (path.endsWith(".json")) setActiveTab("cert_json");
-    const el = document.getElementById("artifacts-inspector");
-    el?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("artifacts-inspector")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <>
-      <section className="detail-header">
-        <div className="container">
-          <button className="back-btn" onClick={onBack}>
-            ← {t.backToCatalog}
+    <main className="mx-auto max-w-[1280px] space-y-4 px-4 py-5 sm:px-6">
+      {/* Top Dossier Header Card */}
+      <section className="bg-card rounded-xl p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <Button variant="outline" size="sm" onClick={onBack}>
+            <ArrowLeft className="size-3.5" />
+            <span>{t.backToCatalog}</span>
+          </Button>
+          <span className="font-mono text-[11.5px] text-muted-foreground">
+            {detail.id} · {t.updatedLabel} {detail.updated_at}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onSelectDiscipline(detail.discipline)}
+            className="cursor-pointer transition-opacity hover:opacity-85"
+          >
+            <DisciplinePill
+              discipline={disc}
+              fallbackId={detail.discipline}
+              lang={lang}
+            />
           </button>
+          <TierPill tier={detail.verification_tier} lang={lang} />
+          <StatusPill status={detail.status} lang={lang} />
+          {detail.provenance && (
+            <ProvenancePill kind={detail.provenance.kind} lang={lang} />
+          )}
+          <span
+            data-slot="badge"
+            data-variant="outline"
+            className="inline-flex h-5 items-center rounded-md px-1.5 font-mono text-[10.5px] text-muted-foreground"
+          >
+            {t.difficultyLabel} {detail.difficulty}/100
+          </span>
+        </div>
 
-          <div className="badges-row">
-            <span className="badge badge-discipline">
-              <span
-                className="disc-dot"
-                style={{ background: disc?.accent || "#64748b" }}
-              />
-              {disc ? (lang === "ko" ? disc.ko : disc.en) : detail.discipline}
-            </span>
-            <span className={`badge badge-tier-${detail.verification_tier}`}>
-              {tierLabel(detail.verification_tier, lang)}
-            </span>
-            <span className={`badge badge-status-${detail.status}`}>
-              {statusLabel(detail.status, lang)}
-            </span>
-            {detail.provenance && (
-              <span className={`badge badge-prov-${detail.provenance.kind}`}>
-                {provenanceLabel(detail.provenance.kind, lang)}
-              </span>
-            )}
-            <span className="badge badge-discipline">
-              {t.difficultyLabel} {detail.difficulty}/100
-            </span>
-          </div>
+        <h1 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-2xl">
+          {lang === "ko" ? detail.title_ko : detail.title}
+        </h1>
 
-          <h1>{lang === "ko" ? detail.title_ko : detail.title}</h1>
-          <div style={{ color: "var(--ink-faint)", fontSize: 13.5, fontFamily: "var(--font-mono)" }}>
-            id: {detail.id} · {t.updatedLabel}: {detail.updated_at}
-            {detail.cross_disciplines && detail.cross_disciplines.length > 0 && (
-              <>
-                {" · "}
-                {t.crossTagPrefix}{" "}
-                {detail.cross_disciplines
-                  .map((cd) => {
-                    const obj = discMap.get(cd);
-                    return obj ? (lang === "ko" ? obj.ko : obj.en) : cd;
-                  })
-                  .join(", ")}
-              </>
-            )}
+        {detail.cross_disciplines && detail.cross_disciplines.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
+            <span>{t.crossTagPrefix}:</span>
+            {detail.cross_disciplines.map((cd) => {
+              const obj = discMap.get(cd);
+              return (
+                <button
+                  key={cd}
+                  type="button"
+                  onClick={() => onSelectDiscipline(cd)}
+                  className="cursor-pointer hover:opacity-85"
+                >
+                  <DisciplinePill discipline={obj} fallbackId={cd} lang={lang} />
+                </button>
+              );
+            })}
           </div>
+        )}
 
-          <div className="detail-actions">
-            <button className="btn-primary" onClick={() => setShowCite(true)}>
-              {t.citeBtn}
-            </button>
-            <a
-              className="btn-secondary"
-              href={detail.source.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {lang === "ko" ? "원 논문 보기 ↗" : "Read Primary Paper ↗"}
-            </a>
-            <a
-              className="btn-secondary"
-              href={`${site.repoUrl}/compare`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t.contributePrBtn} ↗
-            </a>
-          </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Button variant="default" size="sm" onClick={() => setShowCite(true)}>
+            <Quote className="size-3.5" />
+            <span>{t.citeBtn}</span>
+          </Button>
+          <ButtonLink
+            variant="outline"
+            size="sm"
+            href={detail.source.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <BookOpen className="size-3.5" />
+            <span>{lang === "ko" ? "원 논문 보기" : "Read Primary Paper"}</span>
+            <ExternalLink className="size-3" />
+          </ButtonLink>
+          <ButtonLink
+            variant="outline"
+            size="sm"
+            href={`${site.repoUrl}/compare`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <GitPullRequest className="size-3.5" />
+            <span>{t.contributePrBtn}</span>
+            <ExternalLink className="size-3" />
+          </ButtonLink>
         </div>
       </section>
 
-      <main className="container section">
-        <div className="workbench-grid">
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <h2>{t.bioContextTitle}</h2>
-            <p style={{ margin: 0 }}>
-              {lang === "ko" ? detail.biological_context_ko : detail.biological_context}
-            </p>
-            <div className="nonvacuity-box">
-              <strong>✓</strong>
+      {/* Dual Translation Workbench: Biology <-> Formal Math */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="bg-card flex flex-col rounded-xl p-5">
+          <div className="mb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+            {t.bioContextTitle}
+          </div>
+          <p className="text-[14px] leading-relaxed text-foreground/92">
+            {lang === "ko" ? detail.biological_context_ko : detail.biological_context}
+          </p>
+
+          <div className="mt-auto pt-4">
+            <div className="glass-panel flex items-start gap-2.5 rounded-lg p-3.5 text-[12.5px]">
+              <CheckCircle2
+                className="mt-0.5 size-4 shrink-0"
+                style={{ color: "var(--tier-l1)" }}
+              />
               <div>
-                <strong>{t.nonVacuityTitle}</strong> —{" "}
-                {detail.non_vacuity.checked ? t.nonVacuityPass : "Pending"}.{" "}
-                {detail.non_vacuity.witness_summary}
+                <div className="font-medium text-foreground">
+                  {t.nonVacuityTitle} —{" "}
+                  {detail.non_vacuity.checked ? t.nonVacuityPass : "Pending"}
+                </div>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  {detail.non_vacuity.witness_summary}
+                </p>
               </div>
             </div>
           </div>
+        </section>
 
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <h2>{t.mathTitle}</h2>
-            <p style={{ margin: 0 }}>{detail.mathematical_statement}</p>
-            {detail.equations && detail.equations.length > 0 && (
-              <div className="equation-box">
-                {detail.equations.map((eq, idx) => (
-                  <div key={idx}>{eq}</div>
-                ))}
+        <section className="bg-card flex flex-col rounded-xl p-5">
+          <div className="mb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+            {t.mathTitle}
+          </div>
+          <p className="text-[13.5px] leading-relaxed text-foreground/90">
+            {detail.mathematical_statement}
+          </p>
+
+          {detail.equations && detail.equations.length > 0 && (
+            <div className="bio-equation-well mt-3 space-y-1.5 overflow-x-auto rounded-lg px-3.5 py-3 font-mono text-[12.5px] text-foreground">
+              {detail.equations.map((eq, idx) => (
+                <div key={idx} className="whitespace-pre-wrap">
+                  {eq}
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-auto pt-4">
+            <div className="glass-panel rounded-lg p-3.5 text-[13px]">
+              <div className="mb-1 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                {t.openTargetLabel}
               </div>
-            )}
-            <div className="open-callout">
-              <strong>{t.openTargetLabel}:</strong>{" "}
-              {lang === "ko" ? detail.open_question_ko : detail.open_question}
+              <p className="leading-relaxed text-foreground/95">
+                {lang === "ko" ? detail.open_question_ko : detail.open_question}
+              </p>
             </div>
           </div>
-        </div>
+        </section>
+      </div>
 
-        <div className="panel">
-          <h2>{t.reductionTreeTitle}</h2>
-          <ReductionTree
-            nodes={detail.reduction_tree}
-            lang={lang}
-            onInspectArtifact={hasAnyCode ? handleInspectArtifact : undefined}
-          />
+      {/* Reduction & Verification Pipeline */}
+      <section className="bg-card rounded-xl p-5">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <h2 className="text-[13px] font-semibold tracking-wide text-foreground uppercase">
+            {t.reductionTreeTitle}
+          </h2>
+          <span className="font-mono text-[11.5px] text-muted-foreground tabular-nums">
+            {detail.reduction_tree.length} {lang === "ko" ? "단계 노드" : "nodes"}
+          </span>
         </div>
+        <ReductionTree
+          nodes={detail.reduction_tree}
+          lang={lang}
+          onInspectArtifact={hasAnyCode ? handleInspectArtifact : undefined}
+        />
+      </section>
 
-        {hasAnyCode && (
-          <div className="panel" id="artifacts-inspector">
-            <h2>{t.artifactsTitle}</h2>
-            <div className="code-tabs">
-              {emb.lean_statement_code && (
-                <button
-                  className={`code-tab ${activeTab === "statement" ? "active" : ""}`}
-                  onClick={() => setActiveTab("statement")}
-                >
-                  {t.tabStatement}
-                </button>
-              )}
+      {/* Machine-Verified Artifact Workbench */}
+      {hasAnyCode && (
+        <section className="bg-card rounded-xl p-5" id="artifacts-inspector">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-[13px] font-semibold tracking-wide text-foreground uppercase">
+              {t.artifactsTitle}
+            </h2>
+            <div
+              data-slot="tabs-list"
+              data-variant="default"
+              role="tablist"
+              className="inline-flex flex-wrap items-center gap-0.5 rounded-md bg-muted p-0.5"
+            >
               {emb.lean_proof_codes.length > 0 && (
                 <button
-                  className={`code-tab ${activeTab === "proof" ? "active" : ""}`}
+                  type="button"
+                  role="tab"
+                  data-slot="tabs-trigger"
+                  data-active={activeTab === "proof" ? "" : "false"}
                   onClick={() => setActiveTab("proof")}
+                  className={cn(
+                    "h-7 rounded-[5px] border border-transparent px-2.5 text-[12px] font-medium cursor-pointer",
+                    activeTab === "proof" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
                 >
                   {t.tabProof}
                 </button>
               )}
+              {emb.lean_statement_code && (
+                <button
+                  type="button"
+                  role="tab"
+                  data-slot="tabs-trigger"
+                  data-active={activeTab === "statement" ? "" : "false"}
+                  onClick={() => setActiveTab("statement")}
+                  className={cn(
+                    "h-7 rounded-[5px] border border-transparent px-2.5 text-[12px] font-medium cursor-pointer",
+                    activeTab === "statement" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {t.tabStatement}
+                </button>
+              )}
               {emb.certificate_code && (
                 <button
-                  className={`code-tab ${activeTab === "cert_script" ? "active" : ""}`}
+                  type="button"
+                  role="tab"
+                  data-slot="tabs-trigger"
+                  data-active={activeTab === "cert_script" ? "" : "false"}
                   onClick={() => setActiveTab("cert_script")}
+                  className={cn(
+                    "h-7 rounded-[5px] border border-transparent px-2.5 text-[12px] font-medium cursor-pointer",
+                    activeTab === "cert_script" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
                 >
                   {t.tabCertScript}
                 </button>
               )}
               {emb.certificate_payload && (
                 <button
-                  className={`code-tab ${activeTab === "cert_json" ? "active" : ""}`}
+                  type="button"
+                  role="tab"
+                  data-slot="tabs-trigger"
+                  data-active={activeTab === "cert_json" ? "" : "false"}
                   onClick={() => setActiveTab("cert_json")}
+                  className={cn(
+                    "h-7 rounded-[5px] border border-transparent px-2.5 text-[12px] font-medium cursor-pointer",
+                    activeTab === "cert_json" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
                 >
                   {t.tabCertJson}
                 </button>
               )}
             </div>
-            <pre className="code-block">{activeCode}</pre>
           </div>
-        )}
 
-        <div className="workbench-grid">
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <h2>{t.sourceTitle}</h2>
-            <p style={{ margin: "0 0 8px", fontWeight: 500 }}>{detail.source.citation}</p>
-            <div style={{ fontSize: 13, color: "var(--ink-muted)", fontFamily: "var(--font-mono)" }}>
-              Target: {detail.source.target_ref}
-              <br />
-              Link:{" "}
-              <a href={detail.source.url} target="_blank" rel="noreferrer">
+          <CodeViewer
+            code={codeInfo.code}
+            lang={codeInfo.lang}
+            filename={codeInfo.filename}
+            copyLabel={t.copyBtn}
+            copiedLabel={t.copySuccess}
+          />
+        </section>
+      )}
+
+      {/* Primary Literature, Provenance & Audit Roles */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="glass-panel rounded-xl p-5">
+          <div className="mb-2 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+            {t.sourceTitle}
+          </div>
+          <p className="text-[13.5px] font-medium text-foreground">
+            {detail.source.citation}
+          </p>
+          <div className="mt-2.5 space-y-1 font-mono text-[12px] text-muted-foreground">
+            <div>Target: {detail.source.target_ref}</div>
+            <div className="truncate">
+              URL:{" "}
+              <a
+                href={detail.source.url}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link hover:underline"
+              >
                 {detail.source.url}
               </a>
-              {detail.provenance?.upstream_url && (
-                <>
-                  <br />
-                  Seed ({detail.provenance.upstream_source || "upstream"}):{" "}
-                  <a href={detail.provenance.upstream_url} target="_blank" rel="noreferrer">
-                    {detail.provenance.upstream_id || detail.provenance.upstream_url}
-                  </a>
-                </>
-              )}
-              {detail.provenance?.note && (
-                <>
-                  <br />
-                  Note: {detail.provenance.note}
-                </>
-              )}
             </div>
+            {detail.provenance?.upstream_url && (
+              <div className="truncate">
+                Seed ({detail.provenance.upstream_source || "upstream"}):{" "}
+                <a
+                  href={detail.provenance.upstream_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link hover:underline"
+                >
+                  {detail.provenance.upstream_id || detail.provenance.upstream_url}
+                </a>
+              </div>
+            )}
+            {detail.provenance?.note && (
+              <div className="font-sans text-[12px] text-muted-foreground">
+                {detail.provenance.note}
+              </div>
+            )}
           </div>
+        </section>
 
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <h2>{t.contributorsTitle}</h2>
-            <div className="badges-row">
-              {detail.contributors.map((c, idx) => (
-                <span key={idx} className="badge badge-discipline">
-                  @{c.handle} · {c.role}
-                </span>
-              ))}
-            </div>
+        <section className="glass-panel rounded-xl p-5">
+          <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+            <Users className="size-3.5" />
+            <span>{t.contributorsTitle}</span>
           </div>
-        </div>
-      </main>
+          <div className="flex flex-wrap gap-2">
+            {detail.contributors.map((c, idx) => (
+              <span
+                key={idx}
+                className="glass-chosen inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] text-foreground/90"
+              >
+                <span className="font-mono font-medium">@{c.handle}</span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-muted-foreground">{c.role}</span>
+              </span>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {showCite && (
         <CitationModal
@@ -319,6 +477,6 @@ export function ProblemDetail({
           onClose={() => setShowCite(false)}
         />
       )}
-    </>
+    </main>
   );
 }

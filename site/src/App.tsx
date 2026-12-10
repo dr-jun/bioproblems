@@ -3,20 +3,23 @@ import type { CatalogPayload, Lang } from "./types";
 import { UI_TEXT } from "./i18n";
 import { Header, type RouteView } from "./components/Header";
 import { HomeView } from "./components/HomeView";
+import { AtlasView } from "./components/AtlasView";
 import { ProblemDetail } from "./components/ProblemDetail";
 import { ProtocolView } from "./components/ProtocolView";
 import { ContributeView } from "./components/ContributeView";
 import { ProposeView } from "./components/ProposeView";
+import { CommandPalette } from "./components/CommandPalette";
 
 function parseRoute(pathname: string): { view: RouteView; problemId: string | null } {
   const clean = pathname.replace(/\/+$/, "") || "/";
   if (clean.startsWith("/p/")) {
     return { view: "problem", problemId: decodeURIComponent(clean.slice(3)) };
   }
+  if (clean === "/atlas") return { view: "atlas", problemId: null };
   if (clean === "/protocol") return { view: "protocol", problemId: null };
   if (clean === "/contribute") return { view: "contribute", problemId: null };
   if (clean === "/propose") return { view: "propose", problemId: null };
-  return { view: "catalog", problemId: null };
+  return { view: "workbench", problemId: null };
 }
 
 export function App() {
@@ -31,15 +34,33 @@ export function App() {
     }
     return "en";
   });
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light"
+  );
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
+  const [workbenchDisc, setWorkbenchDisc] = useState<string>("all");
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const handleLangChange = (next: Lang) => {
     setLang(next);
     try {
       window.localStorage.setItem("bioproblems_lang", next);
     } catch {
-      // ignore storage errors
+      // ignore
     }
+  };
+
+  const handleThemeToggle = () => {
+    setTheme((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      document.documentElement.classList.toggle("dark", next === "dark");
+      try {
+        window.localStorage.setItem("bioproblems:theme", next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -58,6 +79,25 @@ export function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (
+        e.key === "/" &&
+        !(e.target instanceof HTMLInputElement) &&
+        !(e.target instanceof HTMLTextAreaElement) &&
+        !(e.target instanceof HTMLSelectElement)
+      ) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const navigate = (path: string) => {
     if (window.location.pathname !== path) {
       window.history.pushState({}, "", path);
@@ -66,18 +106,27 @@ export function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const jumpToDiscipline = (discId: string) => {
+    setWorkbenchDisc(discId);
+    navigate("/");
+  };
+
   if (error) {
     return (
-      <div className="container section">
-        <div className="panel">Failed to load catalog data: {error}</div>
+      <div className="mx-auto max-w-2xl px-4 py-16">
+        <div className="bg-card rounded-xl p-6 text-[13.5px] text-foreground">
+          Failed to load BioProblems catalog data: {error}
+        </div>
       </div>
     );
   }
 
   if (!catalog) {
     return (
-      <div className="container section">
-        <div className="panel">Loading BioProblems workbench...</div>
+      <div className="mx-auto max-w-2xl px-4 py-16">
+        <div className="bg-card rounded-xl p-6 text-[13.5px] text-muted-foreground">
+          Loading BioProblems workbench...
+        </div>
       </div>
     );
   }
@@ -85,21 +134,34 @@ export function App() {
   const t = UI_TEXT[lang];
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="flex min-h-screen flex-col">
       <Header
         site={catalog.site}
+        stats={catalog.stats}
         lang={lang}
+        theme={theme}
         view={route.view}
         onLangChange={handleLangChange}
+        onThemeToggle={handleThemeToggle}
+        onOpenSearch={() => setSearchOpen(true)}
         onNavigate={navigate}
       />
 
-      <div style={{ flex: 1 }}>
-        {route.view === "catalog" && (
+      <div className="flex-1">
+        {route.view === "workbench" && (
           <HomeView
             catalog={catalog}
             lang={lang}
+            initialDiscipline={workbenchDisc}
             onSelectProblem={(id) => navigate(`/p/${encodeURIComponent(id)}`)}
+            onOpenAtlas={() => navigate("/atlas")}
+          />
+        )}
+        {route.view === "atlas" && (
+          <AtlasView
+            catalog={catalog}
+            lang={lang}
+            onSelectDiscipline={jumpToDiscipline}
           />
         )}
         {route.view === "problem" && route.problemId && (
@@ -109,6 +171,7 @@ export function App() {
             site={catalog.site}
             lang={lang}
             onBack={() => navigate("/")}
+            onSelectDiscipline={jumpToDiscipline}
           />
         )}
         {route.view === "protocol" && <ProtocolView lang={lang} />}
@@ -122,17 +185,29 @@ export function App() {
         {route.view === "contribute" && <ContributeView site={catalog.site} lang={lang} />}
       </div>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
+      <footer className="mt-6 border-t border-border/60 py-4">
+        <div className="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-2 px-4 text-[12px] text-muted-foreground">
           <span>
-            <strong>{catalog.site.name}</strong> ({catalog.site.domain}) · {t.footerNote}
+            <strong className="font-medium text-foreground">{catalog.site.name}</strong> (
+            {catalog.site.domain}) · {t.footerNote}
           </span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 12 }}>
-            <a href="/api/problems.json">API</a> · <a href="/join.txt">join.txt</a> ·{" "}
-            <a href="/llms.txt">llms.txt</a> · built {catalog.built_at}
+          <span className="font-mono text-[11.5px]">
+            <a href="/api/problems.json" className="hover:text-foreground">API</a> ·{" "}
+            <a href="/join.txt" className="hover:text-foreground">join.txt</a> ·{" "}
+            <a href="/llms.txt" className="hover:text-foreground">llms.txt</a> ·{" "}
+            built {catalog.built_at}
           </span>
         </div>
       </footer>
+
+      <CommandPalette
+        open={searchOpen}
+        catalog={catalog}
+        lang={lang}
+        onClose={() => setSearchOpen(false)}
+        onSelectProblem={(id) => navigate(`/p/${encodeURIComponent(id)}`)}
+        onSelectDiscipline={jumpToDiscipline}
+      />
     </div>
   );
 }

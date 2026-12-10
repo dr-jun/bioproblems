@@ -1,5 +1,7 @@
-import type { Lang } from "../types";
-import { UI_TEXT } from "../i18n";
+import { CheckCircle2, Cpu, GitBranch, ShieldCheck } from "lucide-react";
+import type { Lang } from "@/types";
+import { UI_TEXT } from "@/i18n";
+import { TierPill } from "./ui/tier-pill";
 
 interface ProtocolViewProps {
   lang: Lang;
@@ -7,74 +9,117 @@ interface ProtocolViewProps {
 
 export function ProtocolView({ lang }: ProtocolViewProps) {
   const t = UI_TEXT[lang];
+
   return (
-    <main className="container section">
-      <div className="prose">
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 34, margin: "0 0 10px" }}>
+    <main className="mx-auto max-w-[1080px] space-y-5 px-4 py-6 sm:px-6">
+      <div>
+        <div className="mb-1.5 inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+          <span className="size-1.5 rounded-full" style={{ backgroundColor: "var(--brand)" }} />
+          {lang === "ko" ? "바이오 특화 검증 표준" : "Biomedical Formalization Standard"}
+        </div>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {t.protocolTitle}
         </h1>
-        <p style={{ color: "var(--ink-muted)", fontSize: 16 }}>{t.protocolLead}</p>
-
-        <div className="tier-grid">
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <span className="badge badge-tier-L1-lean">L1 · Lean 4</span>
-            <p style={{ fontSize: 13.5, marginTop: 10 }}>
-              {lang === "ko"
-                ? "Lean 4.33.1 + Mathlib 컴파일, sorry 0건, 표준 공리 3종(propext, Classical.choice, Quot.sound) 전용, 그리고 명제 파일의 비공허성(nonvacuous) 증명 필수."
-                : "Compiled in Lean 4.33.1 + Mathlib with 0 sorry, axioms strictly in {propext, Classical.choice, Quot.sound}, and mandatory `theorem nonvacuous` witness."}
-            </p>
-          </div>
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <span className="badge badge-tier-L2-certified">L2 · Certified</span>
-            <p style={{ fontSize: 13.5, marginTop: 10 }}>
-              {lang === "ko"
-                ? "확률 PDE·고차 분기 등 현재 Mathlib 범위 밖 영역에 대해 SymPy·FLINT·구간연산으로 결정론적 재현과 SHA-256 인증서를 검증."
-                : "Deterministic SymPy, FLINT, or interval-arithmetic verification script (`verify.py`) producing a SHA-256 hashed certificate for PDE/bifurcation regimes beyond current Mathlib."}
-            </p>
-          </div>
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <span className="badge badge-tier-L3-reduction">L3 · Reduction</span>
-            <p style={{ fontSize: 13.5, marginTop: 10 }}>
-              {lang === "ko"
-                ? "큰 미해결 바이오 난제를 이미 증명된 구조 보조정리와 핵심 미결 병목으로 동치 분해한 환원 트리."
-                : "Explicit reduction tree isolating already-proved structural lemmas from the exact residual open research bottleneck."}
-            </p>
-          </div>
-        </div>
-
-        <h2>
-          {lang === "ko"
-            ? "1. 명제 축소(Formalization Drift) 및 공허한 참 방지"
-            : "1. Preventing Formalization Drift & Vacuous Proofs"}
-        </h2>
-        <p>
-          {lang === "ko"
-            ? "형식증명 플랫폼의 가장 치명적인 함정은 원 논문의 어려운 가정을 슬쩍 약화하거나, 가정을 만족하는 예시가 아예 없는 공허한 명제를 증명해 버리는 일입니다. BioProblems는 모든 L1 명제 파일에 실제 양의 모수 예시를 구성하는 `theorem nonvacuous`를 CI 필수 관문으로 강제하며, 명제 작성자·증명자·원문 대조 감사자 역할을 명시적으로 분리 기록합니다."
-            : "The primary failure mode of formal benchmarks is proving a weakened proxy or a vacuous statement whose hypotheses are unsatisfiable. BioProblems enforces a compiled `theorem nonvacuous` witness on every L1 Lean statement in CI, pins every entry to an explicit paper equation or conjecture number, and records separate statement-author, prover, and auditor roles."}
-        </p>
-
-        <h2>
-          {lang === "ko"
-            ? "2. 12개 동등 분과 평면 분류 (Flat Equal-12)"
-            : "2. Twelve Flat, Equal Biomedical Disciplines"}
-        </h2>
-        <p>
-          {lang === "ko"
-            ? "모든 문제는 1단어로 정의된 12개 동등 의생명 분과(종양·줄기세포·약리·뇌과학·생화학·유전체·발달·면역·생리·임상·역학·진화) 중 수학적 핵심 메커니즘이 속한 1개를 주분류로 갖고, 교차 연구 분야는 `cross_disciplines`로 연결합니다."
-            : "Every problem receives exactly one primary discipline among 12 flat, uniform-granularity biomedical fields (Oncology, Stem Cells, Pharmacology, Neuroscience, Biochemistry, Genomics, Development, Immunology, Physiology, Clinical, Epidemiology, Evolution), with interdisciplinary connections tracked via `cross_disciplines`."}
-        </p>
-
-        <h2>
-          {lang === "ko"
-            ? "3. 출처 투명성 및 클린룸 독립 재검증 원칙"
-            : "3. Transparent Provenance & Clean-Room Re-Verification"}
-        </h2>
-        <p>
-          {lang === "ko"
-            ? "모든 문제는 독자 최초 증명(`Original Proof`), 타 플랫폼·문헌에서 이미 해결된 명제를 제3자 풀이 코드 없이 처음부터 새로 증명한 클린룸 독립 재검증(`Independent Re-Verify`), 그리고 미해결·시드 목표(`Open Seed`)로 투명하게 구분 표시합니다. 제3자 증명 코드는 일절 복사하지 않으며, 외부 Apache-2.0 시드 명제는 `NOTICE`에 원출처를 명시합니다."
-            : "Every entry transparently distinguishes Original Proofs, Clean-Room Independent Re-Verifications (proved from scratch from the statement alone without inspecting or copying any third-party proof code), and Open Seeds. No third-party proof code is copied, and all Apache-2.0 seeded statements carry full attribution in `NOTICE`."}
+        <p className="mt-1.5 max-w-3xl text-[14px] leading-relaxed text-muted-foreground">
+          {t.protocolLead}
         </p>
       </div>
+
+      {/* 3-Tier Biomedical Verification Cards */}
+      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        <div className="bg-card rounded-xl p-5">
+          <div className="flex items-center justify-between">
+            <TierPill tier="L1-lean" lang={lang} />
+            <ShieldCheck className="size-4" style={{ color: "var(--tier-l1)" }} />
+          </div>
+          <h2 className="mt-3 text-[15px] font-semibold text-foreground">
+            {lang === "ko" ? "완전 기계 검증 (Lean 4)" : "Kernel-Checked Proof"}
+          </h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+            {lang === "ko"
+              ? "Lean 4.33.1 + Mathlib 컴파일, sorry 0건, 표준 공리 3종(propext, Classical.choice, Quot.sound) 전용, 그리고 명제 파일의 비공허성(theorem nonvacuous) 증명을 CI에서 강제합니다."
+              : "Compiled in Lean 4.33.1 + Mathlib with 0 sorry, axioms strictly in {propext, Classical.choice, Quot.sound}, and mandatory compiled `theorem nonvacuous` witness in CI."}
+          </p>
+        </div>
+
+        <div className="bg-card rounded-xl p-5">
+          <div className="flex items-center justify-between">
+            <TierPill tier="L2-certified" lang={lang} />
+            <Cpu className="size-4" style={{ color: "var(--tier-l2)" }} />
+          </div>
+          <h2 className="mt-3 text-[15px] font-semibold text-foreground">
+            {lang === "ko" ? "결정론적 기호·구간 인증" : "Deterministic Symbolic Cert"}
+          </h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+            {lang === "ko"
+              ? "지연미분방정식·고차 분기·확률 PDE 등 현재 Mathlib 범위 밖 영역에 대해 SymPy·구간연산 검증 스크립트(verify.py)와 SHA-256 해시 인증서를 매 CI마다 재검증합니다."
+              : "For delay PDEs, high-codimension bifurcations, and regimes beyond current Mathlib, deterministic SymPy/interval `verify.py` scripts emit SHA-256 hashed certificates checked in CI."}
+          </p>
+        </div>
+
+        <div className="bg-card rounded-xl p-5">
+          <div className="flex items-center justify-between">
+            <TierPill tier="L3-reduction" lang={lang} />
+            <GitBranch className="size-4" style={{ color: "var(--tier-l3)" }} />
+          </div>
+          <h2 className="mt-3 text-[15px] font-semibold text-foreground">
+            {lang === "ko" ? "명시적 구조 환원 트리" : "Explicit Reduction Tree"}
+          </h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+            {lang === "ko"
+              ? "거대한 미해결 의생명 난제를 이미 증명된 생물학·수학 보조정리와 정확한 잔여 핵심 병목으로 분해해, 생물학자와 수학자가 부분 진전을 추적하게 합니다."
+              : "Decomposes open biomedical conjectures into already-verified structural lemmas and the exact residual research bottleneck, enabling transparent incremental progress."}
+          </p>
+        </div>
+      </div>
+
+      {/* Core Biomedical Safeguards */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="glass-panel rounded-xl p-5">
+          <div className="mb-2 flex items-center gap-2 text-[14px] font-semibold text-foreground">
+            <CheckCircle2 className="size-4" style={{ color: "var(--tier-l1)" }} />
+            <span>
+              {lang === "ko"
+                ? "1. 생물학적 비공허성 및 명제 축소 방지"
+                : "1. Physiological Non-Vacuity & Zero Formalization Drift"}
+            </span>
+          </div>
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
+            {lang === "ko"
+              ? "수리생물학 형식화의 가장 큰 위험은 양의 농도·전파율·확산계수 같은 생물학적 조건을 만족하는 해가 아예 없는 공허한 명제를 증명하거나, 원 논문의 어려운 가정을 몰래 약화하는 것입니다. BioProblems는 모든 L1 명제에 실제 양의 생물학 모수 예시를 구성하는 `theorem nonvacuous`를 필수 관문으로 두고, 모든 항목을 원 논문 식·추측 번호에 고정합니다."
+              : "The primary failure mode of formal benchmarks is proving a vacuous claim with unsatisfiable hypotheses or silently weakening the source paper's conjecture. BioProblems mandates a compiled `theorem nonvacuous` witness exhibiting admissible positive biological parameters on every L1 statement and pins each record to an explicit paper equation or conjecture."}
+          </p>
+        </section>
+
+        <section className="glass-panel rounded-xl p-5">
+          <div className="mb-2 flex items-center gap-2 text-[14px] font-semibold text-foreground">
+            <CheckCircle2 className="size-4" style={{ color: "var(--brand)" }} />
+            <span>
+              {lang === "ko"
+                ? "2. 12개 동등 평면 의생명 분과 (Equal-12)"
+                : "2. Twelve Flat, Equal Biomedical Disciplines"}
+            </span>
+          </div>
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
+            {lang === "ko"
+              ? "상하 계층이나 특정 소수 분야 편중 없이 1단어로 정의된 12개 동등 분과(종양·줄기세포·약리·뇌과학·생화학·유전체·발달·면역·생리·임상·역학·진화) 중 핵심 메커니즘 1개를 주분류로 부여하고, 교차 연구는 `cross_disciplines`로 연결합니다."
+              : "Every entry belongs to exactly one primary field among 12 flat, equal-granularity single-word biomedical disciplines (Oncology, Stem Cells, Pharmacology, Neuroscience, Biochemistry, Genomics, Development, Immunology, Physiology, Clinical, Epidemiology, Evolution), with interdisciplinary connections linked via `cross_disciplines`."}
+          </p>
+        </section>
+      </div>
+
+      <section className="glass-panel rounded-xl p-5">
+        <h2 className="text-[14px] font-semibold text-foreground">
+          {lang === "ko"
+            ? "3. 출처 투명성 및 클린룸 독립 재검증 원칙"
+            : "3. Transparent Provenance & Clean-Room Independent Re-Verification"}
+        </h2>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+          {lang === "ko"
+            ? "모든 난제는 독자 최초 증명(Original), 제3자 증명 코드를 열람·복사하지 않고 명제만으로 처음부터 새로 증명한 클린룸 독립 재검증(Clean-Room), 그리고 미해결 시드(Open Seed)로 구분해 표기합니다. 제3자 증명 코드는 일절 복사하지 않으며, 외부 Apache-2.0 시드 명제와 Solid Glass MIT 디자인 시스템은 모두 `NOTICE`에 원출처를 명시합니다."
+            : "Every record explicitly distinguishes Original Proofs, Clean-Room Independent Re-Verifications (written from scratch from the mathematical statement without inspecting or copying any third-party proof code), and Open Seeds. Zero third-party proof files are copied, and all Apache-2.0 statement seeds and Solid Glass MIT UI components are credited in `NOTICE`."}
+        </p>
+      </section>
     </main>
   );
 }

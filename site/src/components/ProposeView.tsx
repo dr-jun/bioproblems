@@ -1,5 +1,9 @@
 import { useMemo, useState } from "react";
-import type { Discipline, Lang, SiteConfig } from "../types";
+import { AlertTriangle, Check, CheckCircle2, Copy, Download, ExternalLink } from "lucide-react";
+import type { Discipline, Lang, SiteConfig } from "@/types";
+import { cn } from "@/lib/utils";
+import { Button, ButtonLink } from "./ui/button";
+import { CodeViewer } from "./ui/code-viewer";
 
 interface ProposeViewProps {
   disciplines: Discipline[];
@@ -14,6 +18,11 @@ function slugify(input: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 64);
 }
+
+const INPUT_CLS =
+  "h-8.5 w-full rounded-lg border px-2.5 text-[13px] text-foreground placeholder:text-muted-foreground outline-none";
+const TEXTAREA_CLS =
+  "w-full rounded-lg border px-2.5 py-2 text-[13px] text-foreground placeholder:text-muted-foreground outline-none resize-y";
 
 export function ProposeView({ disciplines, site, lang }: ProposeViewProps) {
   const [title, setTitle] = useState("");
@@ -105,6 +114,10 @@ export function ProposeView({ disciplines, site, lang }: ProposeViewProps) {
         },
       ],
       contributors: [{ handle: handle.trim().replace(/^@/, "") || "your-github-handle", role: "curator" }],
+      provenance: {
+        kind: "original",
+        note: `Proposed directly via ${site.domain}/propose.`,
+      },
       created_at: today,
       updated_at: today,
     };
@@ -170,279 +183,345 @@ export function ProposeView({ disciplines, site, lang }: ProposeViewProps) {
   }, [record, jsonString, site]);
 
   return (
-    <main className="container section">
-      <div style={{ maxWidth: 980 }}>
-        <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 34, margin: "0 0 8px" }}>
+    <main className="mx-auto max-w-[1320px] space-y-5 px-4 py-6 sm:px-6">
+      <div>
+        <div className="mb-1.5 inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+          <span className="size-1.5 rounded-full" style={{ backgroundColor: "var(--brand)" }} />
+          {lang === "ko" ? "논문 → 바이오 스키마 빌더" : "Paper-to-Schema Biomedical Builder"}
+        </div>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           {lang === "ko" ? "신규 바이오 난제 제안 빌더" : "Propose a Biomedical Open Problem"}
         </h1>
-        <p style={{ color: "var(--ink-muted)", marginBottom: 22 }}>
+        <p className="mt-1.5 max-w-3xl text-[13.5px] leading-relaxed text-muted-foreground">
           {lang === "ko"
-            ? "Git 없이도 아래 양식을 채우면 스키마에 맞는 problems/<slug>.json 파일이 자동 생성되며, 원클릭 다운로드 또는 GitHub 이슈로 바로 제출할 수 있습니다."
-            : "Fill out this form to generate a schema-valid problems/<slug>.json record — download it for a Pull Request or open a pre-filled GitHub Issue directly from your browser."}
+            ? "Git 없이도 아래 양식을 채우면 스키마에 맞는 problems/<slug>.json 파일이 실시간 생성되며, 원클릭 다운로드 또는 GitHub 이슈로 바로 제출할 수 있습니다."
+            : "Generate a schema-valid problems/<slug>.json record directly in the browser — download for a Pull Request or open a pre-filled GitHub Issue in one click."}
         </p>
+      </div>
 
-        <div className="workbench-grid">
-          <div className="panel" style={{ marginBottom: 0 }}>
-            <h2>{lang === "ko" ? "1. 난제 메타데이터 입력" : "1. Problem Details"}</h2>
-            <div className="form-stack">
-              <label className="form-field">
-                <span>{lang === "ko" ? "영문 제목 *" : "English Title *"}</span>
-                <input
-                  className="search-input"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g., Global stability threshold in tumour-macrophage polarization"
-                />
-              </label>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {/* Form Card */}
+        <section className="bg-card space-y-3.5 rounded-xl p-5">
+          <h2 className="text-[13px] font-semibold tracking-wide text-foreground uppercase">
+            {lang === "ko" ? "1. 난제 메타데이터 입력" : "1. Biomedical Problem Record"}
+          </h2>
 
-              <label className="form-field">
-                <span>{lang === "ko" ? "국문 제목 (선택)" : "Korean Title (optional)"}</span>
-                <input
-                  className="search-input"
-                  value={titleKo}
-                  onChange={(e) => setTitleKo(e.target.value)}
-                  placeholder="예: 종양-대식세포 분극화 모형의 전역 안정 경계"
-                />
-              </label>
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "영문 제목 *" : "English Title *"}
+            </span>
+            <input
+              data-slot="input"
+              className={INPUT_CLS}
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g., Global stability threshold in tumour-macrophage polarization"
+            />
+          </label>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "주분류 (12분과 중 1개) *" : "Primary Discipline (1 of 12) *"}</span>
-                  <select
-                    className="select-input"
-                    value={discipline}
-                    onChange={(e) => setDiscipline(e.target.value)}
-                  >
-                    {disciplines.map((d) => (
-                      <option key={d.id} value={d.id}>
-                        {lang === "ko" ? `${d.ko} (${d.en})` : d.en}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "국문 제목 (선택)" : "Korean Title (optional)"}
+            </span>
+            <input
+              data-slot="input"
+              className={INPUT_CLS}
+              value={titleKo}
+              onChange={(e) => setTitleKo(e.target.value)}
+              placeholder="예: 종양-대식세포 분극화 모형의 전역 안정 경계"
+            />
+          </label>
 
-                <label className="form-field">
-                  <span>{lang === "ko" ? "슬러그 ID (자동생성)" : "Slug ID (auto)"}</span>
-                  <input
-                    className="search-input"
-                    value={customSlug}
-                    onChange={(e) => setCustomSlug(e.target.value)}
-                    placeholder={slug}
-                  />
-                </label>
-              </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "주분류 (12분과 중 1개) *" : "Primary Discipline (1 of 12) *"}
+              </span>
+              <select
+                data-slot="native-select"
+                className={INPUT_CLS}
+                value={discipline}
+                onChange={(e) => setDiscipline(e.target.value)}
+              >
+                {disciplines.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {lang === "ko" ? `${d.ko} (${d.en})` : d.en}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-              <div className="form-field">
-                <span>{lang === "ko" ? "연관 분과 태그 (선택)" : "Cross-Disciplines (optional)"}</span>
-                <div className="discipline-bar" style={{ marginBottom: 0, marginTop: 4 }}>
-                  {disciplines
-                    .filter((d) => d.id !== discipline)
-                    .map((d) => (
-                      <button
-                        type="button"
-                        key={d.id}
-                        className={`code-tab ${crossDiscs.includes(d.id) ? "active" : ""}`}
-                        onClick={() => toggleCross(d.id)}
-                      >
-                        {lang === "ko" ? d.ko : d.en}
-                      </button>
-                    ))}
-                </div>
-              </div>
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "슬러그 ID (자동생성)" : "Slug ID (auto)"}
+              </span>
+              <input
+                data-slot="input"
+                className={cn(INPUT_CLS, "font-mono text-[12px]")}
+                value={customSlug}
+                onChange={(e) => setCustomSlug(e.target.value)}
+                placeholder={slug}
+              />
+            </label>
+          </div>
 
-              <label className="form-field">
-                <span>{lang === "ko" ? "원 논문 URL (DOI / arXiv https://) *" : "Primary Paper URL (https://) *"}</span>
-                <input
-                  className="search-input"
-                  value={sourceUrl}
-                  onChange={(e) => setSourceUrl(e.target.value)}
-                  placeholder="https://arxiv.org/abs/2501.00000 or https://doi.org/10...."
-                />
-              </label>
-
-              <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "논문 서지 인용 *" : "Citation *"}</span>
-                  <input
-                    className="search-input"
-                    value={citation}
-                    onChange={(e) => setCitation(e.target.value)}
-                    placeholder="Smith et al. (2025), J. Math. Biol."
-                  />
-                </label>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "출판 연도" : "Year"}</span>
-                  <input
-                    className="search-input"
-                    value={year}
-                    onChange={(e) => setYear(e.target.value)}
-                    type="number"
-                  />
-                </label>
-              </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "저자 (쉼표 구분)" : "Authors (comma-separated)"}</span>
-                  <input
-                    className="search-input"
-                    value={authors}
-                    onChange={(e) => setAuthors(e.target.value)}
-                    placeholder="A. Smith, B. Lee"
-                  />
-                </label>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "추측·수식 번호 *" : "Conjecture / Eq. Ref *"}</span>
-                  <input
-                    className="search-input"
-                    value={targetRef}
-                    onChange={(e) => setTargetRef(e.target.value)}
-                    placeholder="Conjecture 4.1 / Eq. (12)"
-                  />
-                </label>
-              </div>
-
-              <label className="form-field">
-                <span>{lang === "ko" ? "생물학적·임상적 의미 *" : "Biological / Clinical Significance *"}</span>
-                <textarea
-                  className="search-input"
-                  rows={3}
-                  value={bioContext}
-                  onChange={(e) => setBioContext(e.target.value)}
-                  placeholder="Why does solving this problem matter biologically or clinically?"
-                />
-              </label>
-
-              <label className="form-field">
-                <span>{lang === "ko" ? "수학적 정식화 *" : "Mathematical Statement *"}</span>
-                <textarea
-                  className="search-input"
-                  rows={3}
-                  value={mathStmt}
-                  onChange={(e) => setMathStmt(e.target.value)}
-                  placeholder="Precise PDE/ODE/stochastic/algebraic statement and parameter regime."
-                />
-              </label>
-
-              <label className="form-field">
-                <span>{lang === "ko" ? "핵심 방정식 (줄바꿈 구분)" : "Key Equations (one per line)"}</span>
-                <textarea
-                  className="search-input"
-                  rows={2}
-                  value={equations}
-                  onChange={(e) => setEquations(e.target.value)}
-                  placeholder="du/dt = D Δu + f(u, v)"
-                />
-              </label>
-
-              <label className="form-field">
-                <span>{lang === "ko" ? "핵심 미해결 질문 *" : "Open Question *"}</span>
-                <textarea
-                  className="search-input"
-                  rows={2}
-                  value={openQ}
-                  onChange={(e) => setOpenQ(e.target.value)}
-                  placeholder="What exact claim must be proved or disproved?"
-                />
-              </label>
-
-              <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 10 }}>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "비공허성 예시 메모" : "Non-Vacuity Witness"}</span>
-                  <input
-                    className="search-input"
-                    value={witness}
-                    onChange={(e) => setWitness(e.target.value)}
-                    placeholder="Admissible parameter point..."
-                  />
-                </label>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "GitHub 핸들" : "GitHub Handle"}</span>
-                  <input
-                    className="search-input"
-                    value={handle}
-                    onChange={(e) => setHandle(e.target.value)}
-                    placeholder="your-handle"
-                  />
-                </label>
-                <label className="form-field">
-                  <span>{lang === "ko" ? "난이도(1-100)" : "Difficulty"}</span>
-                  <input
-                    className="search-input"
-                    type="number"
-                    min={1}
-                    max={100}
-                    value={difficulty}
-                    onChange={(e) => setDifficulty(e.target.value)}
-                  />
-                </label>
-              </div>
+          <div className="space-y-1.5">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "연관 분과 태그 (선택)" : "Cross-Disciplines (optional)"}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {disciplines
+                .filter((d) => d.id !== discipline)
+                .map((d) => {
+                  const active = crossDiscs.includes(d.id);
+                  return (
+                    <button
+                      type="button"
+                      key={d.id}
+                      onClick={() => toggleCross(d.id)}
+                      className={cn(
+                        "h-6.5 rounded-md px-2 text-[11.5px] transition-colors outline-none cursor-pointer",
+                        active
+                          ? "glass-chosen font-medium text-foreground"
+                          : "border border-border/70 text-muted-foreground hover:bg-accent hover:text-foreground"
+                      )}
+                    >
+                      {lang === "ko" ? d.ko : d.en}
+                    </button>
+                  );
+                })}
             </div>
           </div>
 
-          <div className="panel" style={{ marginBottom: 0, display: "flex", flexDirection: "column" }}>
-            <h2>
-              {lang === "ko"
-                ? `2. 실시간 스키마 검증 & 미리보기 (problems/${slug}.json)`
-                : `2. Live Schema Check & Preview (problems/${slug}.json)`}
-            </h2>
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "원 논문 URL (DOI / arXiv https://) *" : "Primary Paper URL (https://) *"}
+            </span>
+            <input
+              data-slot="input"
+              className={INPUT_CLS}
+              value={sourceUrl}
+              onChange={(e) => setSourceUrl(e.target.value)}
+              placeholder="https://arxiv.org/abs/2501.00000 or https://doi.org/10...."
+            />
+          </label>
 
-            {validationIssues.length > 0 ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr]">
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "논문 서지 인용 *" : "Citation *"}
+              </span>
+              <input
+                data-slot="input"
+                className={INPUT_CLS}
+                value={citation}
+                onChange={(e) => setCitation(e.target.value)}
+                placeholder="Smith et al. (2025), J. Math. Biol."
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "출판 연도" : "Year"}
+              </span>
+              <input
+                data-slot="input"
+                type="number"
+                className={INPUT_CLS}
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "저자 (쉼표 구분)" : "Authors (comma-separated)"}
+              </span>
+              <input
+                data-slot="input"
+                className={INPUT_CLS}
+                value={authors}
+                onChange={(e) => setAuthors(e.target.value)}
+                placeholder="A. Smith, B. Lee"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "추측·수식 번호 *" : "Conjecture / Eq. Ref *"}
+              </span>
+              <input
+                data-slot="input"
+                className={INPUT_CLS}
+                value={targetRef}
+                onChange={(e) => setTargetRef(e.target.value)}
+                placeholder="Conjecture 4.1 / Eq. (12)"
+              />
+            </label>
+          </div>
+
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "생물학적·임상적 의미 *" : "Biological / Clinical Significance *"}
+            </span>
+            <textarea
+              data-slot="textarea"
+              className={TEXTAREA_CLS}
+              rows={3}
+              value={bioContext}
+              onChange={(e) => setBioContext(e.target.value)}
+              placeholder="Why does solving this problem matter biologically or clinically?"
+            />
+          </label>
+
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "수학적 정식화 *" : "Mathematical Statement *"}
+            </span>
+            <textarea
+              data-slot="textarea"
+              className={TEXTAREA_CLS}
+              rows={3}
+              value={mathStmt}
+              onChange={(e) => setMathStmt(e.target.value)}
+              placeholder="Precise PDE/ODE/stochastic/algebraic statement and parameter regime."
+            />
+          </label>
+
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "핵심 방정식 (줄바꿈 구분)" : "Key Equations (one per line)"}
+            </span>
+            <textarea
+              data-slot="textarea"
+              className={cn(TEXTAREA_CLS, "font-mono text-[12px]")}
+              rows={2}
+              value={equations}
+              onChange={(e) => setEquations(e.target.value)}
+              placeholder="du/dt = D Δu + f(u, v)"
+            />
+          </label>
+
+          <label className="block space-y-1">
+            <span className="text-[12px] font-medium text-foreground/85">
+              {lang === "ko" ? "핵심 미해결 질문 *" : "Open Question *"}
+            </span>
+            <textarea
+              data-slot="textarea"
+              className={TEXTAREA_CLS}
+              rows={2}
+              value={openQ}
+              onChange={(e) => setOpenQ(e.target.value)}
+              placeholder="What exact claim must be proved or disproved?"
+            />
+          </label>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr_1fr]">
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "비공허성 예시 메모" : "Non-Vacuity Witness"}
+              </span>
+              <input
+                data-slot="input"
+                className={INPUT_CLS}
+                value={witness}
+                onChange={(e) => setWitness(e.target.value)}
+                placeholder="Admissible parameter point..."
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "GitHub 핸들" : "GitHub Handle"}
+              </span>
+              <input
+                data-slot="input"
+                className={INPUT_CLS}
+                value={handle}
+                onChange={(e) => setHandle(e.target.value)}
+                placeholder="your-handle"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[12px] font-medium text-foreground/85">
+                {lang === "ko" ? "난이도(1-100)" : "Difficulty"}
+              </span>
+              <input
+                data-slot="input"
+                type="number"
+                min={1}
+                max={100}
+                className={INPUT_CLS}
+                value={difficulty}
+                onChange={(e) => setDifficulty(e.target.value)}
+              />
+            </label>
+          </div>
+        </section>
+
+        {/* Live Schema Preview Card */}
+        <section className="bg-card flex flex-col rounded-xl p-5">
+          <h2 className="mb-3 text-[13px] font-semibold tracking-wide text-foreground uppercase">
+            {lang === "ko"
+              ? `2. 실시간 스키마 검증 & 미리보기`
+              : `2. Live Schema Check & Preview`}
+          </h2>
+
+          {validationIssues.length > 0 ? (
+            <div className="glass-panel mb-3 rounded-lg p-3 text-[12.5px]">
               <div
-                style={{
-                  background: "var(--warn-bg)",
-                  border: "1px solid #fcd34d",
-                  borderRadius: 8,
-                  padding: "10px 12px",
-                  marginBottom: 12,
-                  fontSize: 13,
-                  color: "var(--warn)",
-                }}
+                className="flex items-center gap-2 font-medium"
+                style={{ color: "var(--tier-l3)" }}
               >
-                <strong>
+                <AlertTriangle className="size-3.5 shrink-0" />
+                <span>
                   {lang === "ko"
-                    ? `필수 항목 ${validationIssues.length}건 남음:`
-                    : `${validationIssues.length} required field(s) remaining:`}
-                </strong>
-                <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
-                  {validationIssues.map((msg, i) => (
-                    <li key={i}>{msg}</li>
-                  ))}
-                </ul>
+                    ? `필수 항목 ${validationIssues.length}건 남음`
+                    : `${validationIssues.length} required field(s) remaining`}
+                </span>
               </div>
-            ) : (
-              <div className="nonvacuity-box" style={{ marginTop: 0, marginBottom: 12 }}>
-                <strong>✓</strong>
-                <div>
-                  {lang === "ko"
-                    ? "스키마 필수 검증 통과 — 바로 다운로드하거나 GitHub 이슈로 제출할 수 있습니다."
-                    : "Schema checks passed — ready to download or submit via GitHub Issue / PR."}
-                </div>
-              </div>
-            )}
-
-            <pre className="code-block" style={{ flex: 1, maxHeight: 540 }}>
-              {jsonString}
-            </pre>
-
-            <div className="detail-actions">
-              <button type="button" className="btn-primary" onClick={handleDownload}>
-                {lang === "ko" ? `${slug}.json 다운로드` : `Download ${slug}.json`}
-              </button>
-              <button type="button" className="btn-secondary" onClick={handleCopy}>
-                {copied ? (lang === "ko" ? "복사됨" : "Copied") : lang === "ko" ? "JSON 복사" : "Copy JSON"}
-              </button>
-              <a
-                className="btn-secondary"
-                href={githubIssueUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {lang === "ko" ? "GitHub 이슈로 제출 ↗" : "Submit via GitHub Issue ↗"}
-              </a>
+              <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-muted-foreground">
+                {validationIssues.map((msg, i) => (
+                  <li key={i}>{msg}</li>
+                ))}
+              </ul>
             </div>
+          ) : (
+            <div className="glass-panel mb-3 flex items-center gap-2 rounded-lg p-3 text-[12.5px]">
+              <CheckCircle2 className="size-4 shrink-0" style={{ color: "var(--tier-l1)" }} />
+              <span className="text-foreground">
+                {lang === "ko"
+                  ? "스키마 필수 검증 통과 — 바로 다운로드하거나 GitHub 이슈로 제출할 수 있습니다."
+                  : "Schema checks passed — ready to download or submit via GitHub Issue / PR."}
+              </span>
+            </div>
+          )}
+
+          <div className="flex-1">
+            <CodeViewer
+              code={jsonString}
+              lang="json"
+              filename={`problems/${slug}.json`}
+              maxHeight={560}
+              copyLabel={lang === "ko" ? "복사" : "Copy"}
+              copiedLabel={lang === "ko" ? "복사됨" : "Copied"}
+            />
           </div>
-        </div>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Button variant="default" onClick={handleDownload}>
+              <Download className="size-3.5" />
+              <span>{lang === "ko" ? `${slug}.json 다운로드` : `Download ${slug}.json`}</span>
+            </Button>
+            <Button variant="outline" onClick={handleCopy}>
+              {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+              <span>{copied ? (lang === "ko" ? "복사됨" : "Copied") : lang === "ko" ? "JSON 복사" : "Copy JSON"}</span>
+            </Button>
+            <ButtonLink variant="outline" href={githubIssueUrl} target="_blank" rel="noreferrer">
+              <span>{lang === "ko" ? "GitHub 이슈 제출" : "Submit via GitHub Issue"}</span>
+              <ExternalLink className="size-3" />
+            </ButtonLink>
+          </div>
+        </section>
       </div>
     </main>
   );
