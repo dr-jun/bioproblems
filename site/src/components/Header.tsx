@@ -100,8 +100,6 @@ export function Header({
           >
             <StatusGlyph
               activity="threebody"
-              showBonds
-              showTrails
               className="size-9 [filter:drop-shadow(0_0_5px_color-mix(in_oklch,var(--brand)_60%,transparent))]"
             />
           </span>
