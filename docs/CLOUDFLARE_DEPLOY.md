@@ -1,31 +1,28 @@
-# Deploying BioProblems (`bioproblems.org`) to Cloudflare Pages
+# Deploying BioProblems (`bioproblems.org`) to Cloudflare
 
-## Option 1: Direct GitHub Integration (Zero Secrets Needed)
+BioProblems is deployed via **Cloudflare Workers Static Assets** (`wrangler.jsonc`), which serves `site/dist` with unlimited free static requests, honors `site/public/_headers`, handles SPA fallback via `not_found_handling: "single-page-application"`, and binds `bioproblems.org` and `www.bioproblems.org` automatically as Custom Domains.
 
-1. Push this repository to GitHub (e.g., `https://github.com/dr-jun/bioproblems`).
-2. In Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the `bioproblems` repository and set:
-   - **Production branch**: `main`
-   - **Build command**: `npm --prefix site ci && npm --prefix site run build` *(fast Node-only build using CI-verified generated data)*
-   - **Build output directory**: `site/dist`
-   - **Environment variables**: `NODE_VERSION=22`
-4. Under **Custom domains**, add `bioproblems.org` (and `www.bioproblems.org` redirecting to apex) once the domain is registered via Cloudflare Registrar or pointed to Cloudflare DNS.
-
-## Option 2: GitHub Actions Deployment (Already Configured)
-
-`.github/workflows/deploy-cloudflare.yml` deploys `site/dist` automatically on every push to `main`.
-Add two repository secrets in GitHub Settings → Secrets and variables → Actions:
-- `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit permission)
-- `CLOUDFLARE_ACCOUNT_ID`
-
-## Option 3: Local One-Command Deploy via Wrangler
+## Option 1: One-Command Deploy via Wrangler (Active Setup)
 
 ```bash
 npm run build
-npx wrangler pages deploy site/dist --project-name=bioproblems
+npx wrangler deploy
 ```
+
+## Option 2: GitHub Actions Auto-Deploy (Configured)
+
+`.github/workflows/deploy-cloudflare.yml` builds and runs `wrangler deploy` automatically on every push to `main` once these repository secrets are added in GitHub Settings → Secrets and variables → Actions:
+- `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit, Workers Routes: Edit, Zone: Read, SSL & Certificates: Edit)
+- `CLOUDFLARE_ACCOUNT_ID`
+
+## Option 3: Cloudflare Dashboard Git Integration
+
+Connect `https://github.com/dr-jun/bioproblems` (`main` branch) in Cloudflare Dashboard → **Workers & Pages** → `bioproblems` → **Settings → Build** with:
+- **Build command**: `npm --prefix site ci && npm --prefix site run build`
+- **Deploy command**: `npx wrangler deploy`
+- **Environment variables**: `NODE_VERSION=22`
 
 ## Security Headers & SPA Routing
 
 - `site/public/_headers` sets `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, immutable asset caching, and CORS headers on `/api/*`.
-- `site/public/_redirects` routes SPA URLs (`/p/<id>`, `/protocol`, `/propose`, `/contribute`) to `/index.html` while serving static `/api/problems.json`, `/data/*`, `/join.txt`, `/llms.txt`, `/sitemap.xml`, and `/robots.txt` directly.
+- `wrangler.jsonc` sets `assets.not_found_handling = "single-page-application"`, routing SPA URLs (`/p/<id>`, `/protocol`, `/propose`, `/contribute`) to `/index.html` while serving `/api/problems.json`, `/data/*`, `/join.txt`, `/llms.txt`, `/sitemap.xml`, and `/robots.txt` directly.
