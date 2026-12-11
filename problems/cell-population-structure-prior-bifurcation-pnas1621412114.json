@@ -1,0 +1,113 @@
+{
+  "id": "cell-population-structure-prior-bifurcation-pnas1621412114",
+  "title": "Cell population structure prior to bifurcation predicts efficiency of directed differentiation in human induced pluripotent cells",
+  "title_ko": "인간 역분화줄기세포(iPSC) 계보 분기 전 임계전이 지수(I_C)의 구면 합의거리, 2갈래 분기 붕괴(-1/(2k-1)) 및 부분표본 불편성 정리",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Bargaje R, Trachana K, Shelton MN, McGinnis CS, Zhou JX, Chadick C, Cook S, Cavanaugh C, Huang S, Hood L (2017), Cell population structure prior to bifurcation predicts efficiency of directed differentiation in human induced pluripotent cells, PNAS 114(9):2271–2276 (PMC5338498)",
+    "authors": [
+      "Rhishikesh Bargaje",
+      "Kalliopi Trachana",
+      "Martin N Shelton",
+      "Christopher S McGinnis",
+      "Joseph X Zhou",
+      "Christopher Chadick",
+      "Sean Cook",
+      "Christopher Cavanaugh",
+      "Sui Huang",
+      "Leroy Hood"
+    ],
+    "year": 2017,
+    "doi": "10.1073/pnas.1621412114",
+    "arxiv": null,
+    "url": "https://doi.org/10.1073/pnas.1621412114",
+    "target_ref": "PNAS 114(9):2271–2276 · PMID:28167799 · PMC5338498 · 72 cites · RCR 1.9"
+  },
+  "biological_context": "Directing human induced pluripotent stem cells (iPSCs) into cardiomyocytes often fails due to an early primitive-streak (PS) lineage bifurcation into mesoderm (M) vs endoderm (En). Bargaje et al. (2017) use single-cell qPCR to show that the Critical Transition Index I_C(t) = ⟨|R(g_i, g_j)|⟩ / ⟨R(S_k, S_l)⟩ peaks before bifurcation and remains robust under gene and cell subsampling (Fig. S3).",
+  "biological_context_ko": "인간 역분화줄기세포(iPSC)를 심근세포로 유도 분화할 때 원시선(PS) 단계에서 중배엽(M)과 내배엽(En)으로 갈라지는 분기가 분화 효율을 좌우합니다. 저자들은 유전자간·세포간 상관계수 비율인 임계전이 지수 I_C(t)가 분기 직전에 급등하며 부분표본 추출에서도 보존됨을 보였습니다.",
+  "mathematical_statement": "For Bargaje et al.'s (2017) single-cell Critical Transition Index I_C(t) = ⟨|R(g_i, g_j)|⟩ / ⟨R(S_k, S_l)⟩ and consensus distance d = 1 - R (Methods & Fig. S3): (1) prove for nonzero centered expression profiles x, y ∈ ℝ^n that |R(x, y)| ≤ 1, R(a•x, b•y) = R(x, y) for a, b > 0, and consensus dissimilarity satisfies the exact spherical chord identity 1 - R(x, y) = ‖(‖x‖⁻¹•x) - (‖y‖⁻¹•y)‖² / 2 ∈ [0, 2]; (2) prove bounds and strict monotonicity of I_C = r_G / r_C, plus that when 2k cells (k ≥ 1) bifurcate symmetrically into opposing M vs En branches (+v vs -v), off-diagonal mean cell–cell correlation collapses exactly to -1 / (2k - 1) < 0; (3) prove exact finite-population U-statistic subsampling unbiasedness: for any symmetric pairwise score w on 2-subsets and any 2 ≤ k ≤ n, averaging the subsample off-diagonal mean over all C(n, k) subsets of size k equals the exact full-population off-diagonal mean (grounding Fig. S3).",
+  "equations": [
+    "I_C(t) = ⟨|R(g_i, g_j)|⟩ / ⟨R(S_k, S_l)⟩,   d(x, y) = 1 - R(x, y) = ‖x̂ - ŷ‖² / 2 ∈ [0, 2]",
+    "r_C(two-branch M/En split of 2k cells) = (k(k - 1) - k²) / (k(2k - 1)) = -1 / (2k - 1) < 0",
+    "(1 / C(n, k)) ∑_{|s|=k} (1 / C(k, 2)) ∑_{p ⊆ s, |p|=2} w(p) = (1 / C(n, 2)) ∑_{|p|=2} w(p)   (∀ 2 ≤ k ≤ n)"
+  ],
+  "open_question": "Establishing finite-sample concentration bounds for the ratio estimator I_C(t) under single-cell dropout noise and proving exact causal control laws (e.g., BMP4/CHIR-99021 pulse timing) that maximize mesodermal commitment across donor iPSC lines remain open.",
+  "open_question_ko": "단일세포 결측 잡음 하에서 비율 추정량 I_C(t)의 유한표본 집중 부등식을 증명하고, 다양한 공여자 iPSC 세포주에서 중배엽 분화 효율을 극대화하는 BMP4/CHIR-99021 신호 제어 법칙을 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Pre-bifurcation day-2.5 correlation scale (r_G = 0.6, r_C = 0.3) gives I_C = 2, and a symmetric 2-cell opposing lineage split (k = 1) gives exact cell–cell correlation -1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemCellCriticalTransition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemCellCriticalTransition.lean"
+    ],
+    "certificate_script": "certificates/cell-population-structure-prior-bifurcation-pnas1621412114/verify.py",
+    "certificate_json": "certificates/cell-population-structure-prior-bifurcation-pnas1621412114/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Correlation geometry, pre-bifurcation I_C divergence, subsampling unbiasedness, and optimal iPSC differentiation control",
+      "label_ko": "상관 기하, 분기 전 I_C 급등, 부분표본 불편성 및 iPSC 유도분화 최적 제어",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Pearson/spherical consensus distance identity, I_C monotonicity & -1/(2k-1) two-branch collapse, and exact C(n,k) subsampling unbiasedness verified in Lean 4 (L1) and SymPy (L2); dropout-robust finite-sample concentration & optimal signaling control remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Pearson spherical distance 1 - R = ‖x̂ - ŷ‖²/2, I_C two-branch collapse -1/(2k-1) & exact C(n,k) subsampling unbiasedness",
+      "label_ko": "구면 합의거리 1-R = ‖x̂-ŷ‖²/2, 2갈래 분기 붕괴 -1/(2k-1) 및 C(n,k) 부분표본 불편성 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemCellCriticalTransition.lean",
+      "note": "Lean 4 verified via EuclideanSpace inner-product spaces and Finset double-counting bijection."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic spherical chord identity, two-branch correlation drop & exact U-statistic subsampling checks",
+      "label_ko": "기호 구면 현 거리, 2갈래 상관 붕괴 및 U-통계량 부분표본 불편성 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cell-population-structure-prior-bifurcation-pnas1621412114/verify.py",
+      "note": "SymPy exact symbolic certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample concentration of ratio I_C under single-cell dropout and optimal BMP4/Wnt lineage steering",
+      "label_ko": "단일세포 결측 잡음 하 I_C 비율 집중 경계 및 최적 BMP4/Wnt 계보 제어",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stem-cell systems biology problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC5338498",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5338498/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Bargaje, Huang & Hood (2017) PNAS iPSC critical transition index model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

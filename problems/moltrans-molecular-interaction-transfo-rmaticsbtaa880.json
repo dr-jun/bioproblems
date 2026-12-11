@@ -1,0 +1,107 @@
+{
+  "id": "moltrans-molecular-interaction-transfo-rmaticsbtaa880",
+  "title": "MolTrans: Molecular Interaction Transformer for drug-target interaction prediction",
+  "title_ko": "MolTrans 약물-표적 상호작용(DTI) 트랜스포머의 부분구조 임베딩·직교 불변 상호작용 맵, BCE 엄밀 적정 스코어링 규칙 및 히트맵 임계 수축성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Huang K, Xiao C, Glass LM, Sun J (2021), MolTrans: Molecular Interaction Transformer for drug-target interaction prediction, Bioinformatics 37(6):830–836 (PMC8098026)",
+    "authors": [
+      "Kexin Huang",
+      "Cao Xiao",
+      "Lucas M Glass",
+      "Jimeng Sun"
+    ],
+    "year": 2021,
+    "doi": "10.1093/bioinformatics/btaa880",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btaa880",
+    "target_ref": "Bioinformatics 37(6):830–836 · PMID:33070179 · PMC8098026 · 410 cites · RCR 26.3"
+  },
+  "biological_context": "In silico drug–target interaction (DTI) prediction accelerates virtual screening by identifying which chemical substructures of candidate small molecules interact with specific protein motifs. MolTrans decomposes drugs and proteins via Frequent Consecutive Sub-sequence (FCS) mining, encodes contextual embeddings via Transformer encoders, computes an explicit pairwise sub-structural interaction map, and predicts interaction likelihood via a logistic binary cross-entropy head.",
+  "biological_context_ko": "가상 신약 스크리닝에서 약물-표적 상호작용(DTI) 예측은 후보 저분자 약물의 화학적 부분구조와 단백질 모티프 간 결합을 식별합니다. MolTrans는 빈출 부분구조(FCS) 분해, 트랜스포머 인코더, 명시적 쌍별 상호작용 맵, 로지스틱 이진 교차엔트로피 헤드로 해석 가능한 DTI 예측을 수행합니다.",
+  "mathematical_statement": "For the MolTrans architecture (Huang et al. 2021, Section 2.2 Eqs. 1–6 & Section 3.7): (1) prove that the one-hot content + positional lookup E_i = W_cont M_i + W_pos I_i equals the exact column sum and that dot-product pairwise interaction maps I_{i,j} = ⟨e_i, f_j⟩ are symmetric, satisfy Cauchy–Schwarz |I_{i,j}| ≤ ‖e_i‖‖f_j‖, and are invariant under orthogonal transformations Q ∈ O(d); (2) prove for P = σ(a) = (1 + e⁻ᵃ)⁻¹ and L(y, a) = y log P + (1 - y) log(1 - P) (Eqs. 5–6) that 0 < σ(a) < 1, σ(-a) = 1 - σ(a), d(-L)/da = σ(a) - y, d²(-L)/da² = σ(a)(1 - σ(a)) > 0, and that expected binary cross-entropy is a strictly proper scoring rule uniquely maximized at p = q; (3) prove monotonicity and Frobenius energy contraction for interpretable heatmap threshold masking (Section 3.7).",
+  "equations": [
+    "E_i = W_cont M_i + W_pos I_i,   I_{i,j} = ⟨ẽ_i^p, ẽ_j^d⟩   (Eqs. 1, 3)",
+    "P = σ(W_o FLATTEN(O) + b_o),   σ(a) = 1 / (1 + e^{-a})   (Eq. 5)",
+    "L = Y log(P) + (1 - Y) log(1 - P),   ∂(-L)/∂a = σ(a) - Y,   ∂²(-L)/∂a² = σ(a)(1 - σ(a)) > 0   (Eq. 6)",
+    "∀ q, p ∈ (0, 1):  q log p + (1 - q) log(1 - p) ≤ q log q + (1 - q) log(1 - q)  (eq. iff p = q)"
+  ],
+  "open_question": "Establishing provable generalization bounds for sub-structural transformer DTI models under unseen drug scaffolds and unseen protein families, as well as causal faithfulness guarantees for thresholded interaction heatmaps against 3D binding-pocket contacts, remain open.",
+  "open_question_ko": "미학습 약물 스캐폴드와 신규 단백질 패밀리에 대한 부분구조 트랜스포머 DTI 모델의 일반화 오차 경계와, 임계 필터링된 상호작용 히트맵이 실제 3차원 결합 포켓 접촉을 인과적으로 반영한다는 보장은 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Zero logit a = 0 produces balanced interaction probability P = 1/2, and heatmap thresholding at τ = 1/2 retains active substructure score 3/4 while zeroing background score 1/4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MolTransInteraction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MolTransInteraction.lean"
+    ],
+    "certificate_script": "certificates/moltrans-molecular-interaction-transfo-rmaticsbtaa880/verify.py",
+    "certificate_json": "certificates/moltrans-molecular-interaction-transfo-rmaticsbtaa880/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Embedding geometry, proper scoring calibration, heatmap contraction, and unseen-scaffold generalization of MolTrans",
+      "label_ko": "MolTrans의 임베딩 기하, 적정 스코어링 보정, 히트맵 수축성 및 미학습 스캐폴드 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "One-hot lookup, orthogonal-invariant interaction map bounds, logistic BCE convexity & strict proper scoring rule, and heatmap threshold contraction verified in Lean 4 (L1) and SymPy (L2); unseen-drug/target generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Sub-structure embedding lookup, orthogonal-invariant dot-product map, BCE strict proper scoring & heatmap contraction",
+      "label_ko": "부분구조 임베딩, 직교 불변 상호작용 맵, BCE 엄밀 적정 스코어링 및 히트맵 수축성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MolTransInteraction.lean",
+      "note": "Lean 4 verified with Mathlib calculus, Gibbs log-inequality, and inner-product spaces."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic sigmoid/BCE gradient-Hessian check, proper scoring stationarity & SO(2) dot invariance",
+      "label_ko": "기호 시그모이드·BCE 기울기/헤시안, 적정 스코어링 정류점 및 직교 불변성 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/moltrans-molecular-interaction-transfo-rmaticsbtaa880/verify.py",
+      "note": "SymPy exact symbolic certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Unseen-scaffold / unseen-protein generalization bounds and 3D contact faithfulness of interaction heatmaps",
+      "label_ko": "미학습 약물·표적 일반화 경계 및 상호작용 히트맵의 3차원 결합 접촉 충실도 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery theory problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8098026",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8098026/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Huang et al. (2021) Bioinformatics MolTrans DTI model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

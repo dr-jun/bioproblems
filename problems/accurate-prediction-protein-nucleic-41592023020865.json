@@ -1,0 +1,110 @@
+{
+  "id": "accurate-prediction-protein-nucleic-41592023020865",
+  "title": "Accurate prediction of protein-nucleic acid complexes using RoseTTAFoldNA",
+  "title_ko": "RoseTTAFoldNA 단백질-핵산 복합체 3차원 구조 예측의 평탄바닥 기하 손실, FAPE 독립 SE(3) 불변성 및 2단계 복합 손실 단조성",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "pharmacology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Baek M, McHugh R, Anishchenko I, Jiang H, Baker D, DiMaio F (2024), Accurate prediction of protein-nucleic acid complexes using RoseTTAFoldNA, Nature Methods 21:117–121 (PMC10776382)",
+    "authors": [
+      "Minkyung Baek",
+      "Ryan McHugh",
+      "Ivan Anishchenko",
+      "Hanlun Jiang",
+      "David Baker",
+      "Frank DiMaio"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41592-023-02086-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41592-023-02086-5",
+    "target_ref": "Nature Methods 21:117–121 · PMID:37996753 · PMC10776382 · 310 cites · RCR 38.5"
+  },
+  "biological_context": "Protein–nucleic acid complexes govern transcription, RNA splicing, chromatin remodeling, and CRISPR editing, and represent critical emerging drug targets. RoseTTAFoldNA extends three-track neural structure prediction to joint protein–DNA/RNA complexes using O–P–O phosphate frames, rotatable nucleotide torsion frames, clamped Frame-Aligned Point Error (FAPE), and a two-stage training/fine-tuning physical energy objective.",
+  "biological_context_ko": "단백질-핵산 복합체는 전사·RNA 스플라이싱·유전자 편집을 관장하는 핵심 신약 표적입니다. RoseTTAFoldNA는 핵산 인산기(O–P–O) 프레임, 회전 비틀림 프레임, 절단 FAPE 구조 오차 및 2단계 물리 미세조정 손실함수로 단백질-DNA/RNA 복합체 3차원 구조를 예측합니다.",
+  "mathematical_statement": "For RoseTTAFoldNA's training and fine-tuning loss architecture (Baek et al. 2024, Methods 'Loss functions' & 'Model training'): (1) prove that the flat-bottom bond-length/angle geometry penalty geom(x, x₀, δ) = max(0, |x - x₀| - δ) (δ = 0.02 Å or 3°) is non-negative, vanishes iff |x - x₀| ≤ δ, is convex, 1-Lipschitz, and has exact exterior slopes ±1; (2) prove that clamped FAPE error d_FAPE(Z; (R₁,t₁), x₁; (R₂,t₂), x₂) = min(Z, ‖R₁⁻¹(x₁ - t₁) - R₂⁻¹(x₂ - t₂)‖) is exactly invariant under independent global SE(3) rigid motions on predicted and native complexes, bounded in [0, Z], symmetric, and zero iff local frame coordinates coincide; (3) prove monotonicity and zero-characterization of the two-stage composite objective loss_finetune ≥ loss ≥ 0 under the published weights (w_seq=3, w_6D=1, w_str=10, w_tors=10, w_err=0.1; w_LJ=0.02, w_hbond=0.05, w_geom=0.1, w_pairerr=0.1).",
+  "equations": [
+    "loss = w_seq·seq + w_6D·6D + w_str·str + w_tors·tors + w_err·err",
+    "loss_finetune = loss + w_LJ·LJ + w_hbond·hbond + w_geom·geom + w_pairerr·pairerr",
+    "geom(x; x₀, δ) = max(0, |x - x₀| - δ),   δ ∈ {0.02 Å, 3°}",
+    "d_FAPE(Z; F_p, x_p; F_n, x_n) = min(Z, ‖R_p⁻¹(x_p - t_p) - R_n⁻¹(x_n - t_n)‖)"
+  ],
+  "open_question": "Despite strong performance on short protein–NA interfaces, predicting large multidomain proteins, RNAs >100 nt, single-stranded nucleic acids, and simultaneous binding orientation + interface residues without homologous templates remains an open problem.",
+  "open_question_ko": "상동 주형이 없는 대형 다중도메인 단백질, 100 nt 이상의 긴 RNA, 단일가닥 핵산에서 결합 방향과 계면 잔기를 동시에 고정밀 예측하는 문제는 여전히 미해결 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Phosphodiester P–O bond length x₀ = 1.60 Å with tolerance δ = 0.02 Å gives zero penalty inside [1.58, 1.62] Å and exact 0.08 Å penalty at 1.70 Å; published stage-1 weights sum to 241/10."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RoseTTAFoldNAGeometry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RoseTTAFoldNAGeometry.lean"
+    ],
+    "certificate_script": "certificates/accurate-prediction-protein-nucleic-41592023020865/verify.py",
+    "certificate_json": "certificates/accurate-prediction-protein-nucleic-41592023020865/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Geometric invariance, flat-bottom physical penalties, and template-free generalization of RoseTTAFoldNA",
+      "label_ko": "RoseTTAFoldNA의 기하 불변성, 평탄바닥 물리 손실 및 비상동 복합체 예측 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Flat-bottom geometry penalty regularity, independent SE(3) FAPE invariance, and two-stage loss monotonicity verified in Lean 4 (L1) and SymPy (L2); template-free large RNA / complex interface generalization remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Flat-bottom bond/angle penalty convexity & 1-Lipschitzness, independent SE(3) FAPE invariance & two-stage loss monotonicity",
+      "label_ko": "평탄바닥 결합 기하 손실의 볼록·1-립시츠성, FAPE 독립 SE(3) 불변성 및 2단계 손실 단조성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RoseTTAFoldNAGeometry.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt and EuclideanSpace linear isometry equivalences."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic Euler SO(3) local-frame SE(3) invariance, exterior slopes & exact weight-sum audit",
+      "label_ko": "기호 오일러 SO(3) 국소 프레임 SE(3) 불변성, 외측 기울기 및 가중치 합계 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/accurate-prediction-protein-nucleic-41592023020865/verify.py",
+      "note": "SymPy exact symbolic certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Sample-complexity and generalization guarantees for long RNAs (>100 nt) and induced-fit protein–NA docking without homologs",
+      "label_ko": "상동 서열 없는 장쇄 RNA(>100 nt) 및 유도적합 단백질-핵산 도킹의 일반화 이론 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open structural AI drug-discovery problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC10776382",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10776382/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Baek et al. (2024) Nature Methods RoseTTAFoldNA, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "folding-non-homologous-proteins-meth2021100014",
+  "title": "Folding non-homologous proteins by coupling deep-learning contact maps with I-TASSER assembly simulations",
+  "title_ko": "C-I-TASSER 딥러닝 접촉지도 기반 단백질 접힘의 국소 Cα 정규직교 프레임, C¹ 접촉 포텐셜, REMC 온도 사다리 및 TM-score 젠센 하한",
+  "discipline": "evolution",
+  "cross_disciplines": [
+    "biochemistry",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Zheng W, Zhang C, Li Y, Pearce R, Bell EW, Zhang Y (2021), Folding non-homologous proteins by coupling deep-learning contact maps with I-TASSER assembly simulations, Cell Reports Methods 1(3):100014 (PMC8336924)",
+    "authors": [
+      "Wei Zheng",
+      "Chengxin Zhang",
+      "Yang Li",
+      "Robin Pearce",
+      "Eric W Bell",
+      "Yang Zhang"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.crmeth.2021.100014",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.crmeth.2021.100014",
+    "target_ref": "Cell Reports Methods 1(3):100014 · PMID:34355210 · PMC8336924 · 455 cites · RCR 31.1"
+  },
+  "biological_context": "Predicting 3D structures of non-homologous proteins lacking Protein Data Bank templates is central to drug target structural biology. C-I-TASSER integrates deep-learning inter-residue contact maps into Replica-Exchange Monte Carlo (REMC) fragment assembly using local Cα backbone coordinate frames, smooth contact restraint potentials, and TM-score global fold evaluation.",
+  "biological_context_ko": "PDB에 상동 주형이 없는 비동종 단백질의 3차원 접힘 예측은 신규 신약 표적 구조 규명의 핵심 과제입니다. C-I-TASSER는 딥러닝 잔기 접촉지도를 국소 Cα 좌표계, 매끄러운 접촉 제약 포텐셜, 레플리카 교환 몬테카를로(REMC) 및 TM-score와 결합해 접힘을 수행합니다.",
+  "mathematical_statement": "For C-I-TASSER's STAR★Methods formulation (Zheng et al. 2021, Equations S13–S15, S18, S21, S22): (1) prove that for any two non-collinear unit Cα bond vectors u, v ∈ ℝ³, the local residue frame e_x = (u+v)/‖u+v‖, e_y = (u×v)/‖u×v‖, e_z = (u-v)/‖u-v‖ is automatically mutually orthonormal and obeys ‖u+v‖² + ‖u-v‖² = 4; (2) prove that the 4-branch sinusoidal contact restraint potential E_Scon(d) (Eq. S21) is bounded in [-U, U], monotone non-decreasing, continuous, and C¹ smooth with exact zero derivative at all three switching thresholds d_cut, D, and 80 Å; (3) prove exact boundary interpolation, strict monotonicity, and constant adjacent ratio (T_max/T_min)^(1/(N-1)) of the REMC temperature ladder (Eq. S18), plus global bounds, perfection equivalence, and the universal Jensen lower bound TM-score ≥ (L_ali / L) / (1 + RMSD² / d₀²) (Eq. S22).",
+  "equations": [
+    "e_x = (u + v)/‖u + v‖,   e_y = (u × v)/‖u × v‖,   e_z = (u - v)/‖u - v‖   (Eqs. S13–S15)",
+    "E_Scon(d) ∈ [-U, U],   E_Scon'(d_cut) = E_Scon'(D) = E_Scon'(80) = 0   (Eq. S21)",
+    "T_i = T_min (T_max / T_min)^((i - 1)/(N - 1)),   T_{i+1} / T_i = (T_max / T_min)^(1/(N - 1))   (Eq. S18)",
+    "TM-score = (1/L) ∑ 1/(1 + (d_i/d₀)²) ≥ (L_ali / L) / (1 + RMSD² / d₀²)   (Eq. S22)"
+  ],
+  "open_question": "Structure prediction for orphan and shallow-MSA proteins (low N_eff) lacking homologous templates in the PDB, and exact free-energy convergence rates of REMC sampling under noisy contact restraints, remain open problems.",
+  "open_question_ko": "다중서열정렬(MSA) 깊이가 얕은 고아 단백질의 주형 없는 구조 예측과 잡음이 섞인 접촉 제약 하에서의 REMC 자유에너지 수렴 속도 이론은 여전히 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Orthogonal unit Cα bond vectors (1,0,0) and (0,1,0), standard C-I-TASSER contact cutoffs (d_cut = 8 Å, D = 16 Å, d_max = 80 Å), and a 2-residue exact fold witness (TM-score = 1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CITasserContactFolding.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CITasserContactFolding.lean"
+    ],
+    "certificate_script": "certificates/folding-non-homologous-proteins-meth2021100014/verify.py",
+    "certificate_json": "certificates/folding-non-homologous-proteins-meth2021100014/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Backbone geometry, contact-potential regularity, REMC thermodynamics, and shallow-MSA folding limits in C-I-TASSER",
+      "label_ko": "C-I-TASSER의 주쇄 기하, 접촉 포텐셜 정칙성, REMC 열역학 및 얕은 MSA 접힘 한계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Local Cα orthonormal frame (S13–S15), C¹ sinusoidal contact potential (S21), REMC geometric ladder (S18), and TM-score vs RMSD Jensen bound (S22) verified in Lean 4 (L1) and SymPy (L2); shallow-MSA folding threshold remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Local Cα frame orthonormality (S13–S15), C¹ contact potential smoothness (S21), REMC ladder (S18) & TM-score Jensen bound (S22)",
+      "label_ko": "국소 Cα 프레임 정규직교성, 접촉 포텐셜 C¹ 매끄러움, REMC 기하 사다리 및 TM-score 젠센 하한",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CITasserContactFolding.lean",
+      "note": "Lean 4 verified with Mathlib calculus, trigonometry, and Cauchy–Schwarz."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic cross-product orthogonality, C¹ boundary derivative check, REMC ratio & TM-score convexity check",
+      "label_ko": "기호 외적 직교성, C¹ 경계 도함수, REMC 온도비 및 TM-score 볼록성 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/folding-non-homologous-proteins-meth2021100014/verify.py",
+      "note": "SymPy exact symbolic certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Information-theoretic minimum MSA depth (N_eff) and REMC mixing time for orphan protein folding",
+      "label_ko": "고아 단백질 접힘을 위한 정보이론적 최소 MSA 깊이(N_eff) 및 REMC 혼합 시간 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational structural biology problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8336924",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8336924/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Zheng et al. (2021) Cell Reports Methods C-I-TASSER, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}
