@@ -1,0 +1,111 @@
+{
+  "id": "alphafold-prediction-structural-ensemb-41467025565729",
+  "title": "AlphaFold prediction of structural ensembles of disordered proteins",
+  "title_ko": "AlphaFold-Metainference 무질서 단백질 구조 앙상블의 64구간 디스토그램 Popoviciu 분산 한계, 가우스 메타추론 에너지 볼록성 및 식 (6) 부호 정오표·분산 풀링 상충관계",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "biochemistry",
+    "neuroscience",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Brotzakis ZF, Zhang S, Murtada MH, Vendruscolo M (2025), AlphaFold prediction of structural ensembles of disordered proteins, Nature Communications 16:1632 (PMC11829000)",
+    "authors": [
+      "Z Faidon Brotzakis",
+      "Shengyu Zhang",
+      "Mhd Hussein Murtada",
+      "Michele Vendruscolo"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41467-025-56572-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-025-56572-9",
+    "target_ref": "Nature Communications 16:1632 · PMID:39952928 · PMC11829000 · 91 cites · RCR 23.1"
+  },
+  "biological_context": "Intrinsically disordered proteins (IDPs) and partially disordered proteins—including ALS-associated TDP-43, Machado–Joseph disease ataxin-3, human prion protein, tau, Aβ, and α-synuclein—populate heterogeneous Boltzmann structural ensembles rather than single folded states, making them critical yet challenging therapeutic targets. AlphaFold-Metainference converts AlphaFold's 64-bin inter-residue distogram predictions into maximum-entropy Bayesian structural restraints inside multi-replica CALVADOS-2 coarse-grained molecular dynamics simulations, substantially improving agreement with experimental SAXS pairwise distance distributions.",
+  "biological_context_ko": "근위축성 측삭경화증(ALS) 연관 TDP-43, 마차도-조셉병 아탁신-3, 인간 프리온 단백질, 타우, Aβ 및 α-시누클레인 등 본질적 무질서 단백질(IDP)은 단일 접힘 구조가 아닌 동적 볼츠만 구조 앙상블로 존재하여 핵심 신약 표적이자 난제입니다. AlphaFold-Metainference는 AlphaFold의 64구간 잔기 간 거리 분포(distogram)를 최대 엔트로피 베이지안 메타추론 구속조건으로 다중 복제본 CALVADOS-2 분자동역학에 결합해 실험 SAXS 거리 분포와의 일치도를 크게 높입니다.",
+  "mathematical_statement": "For AlphaFold-Metainference (Brotzakis et al. 2025, Nature Communications 16:1632, Methods Eqs. (1)–(7)): (1) prove that for any probability distribution p on AlphaFold's 64 equal-width distogram bins d^b ∈ [2.15625, 21.84375] Å (step 0.3125 Å), the mean d_hat_ij lies in [69/32, 699/32] Å and the variance σ_ij^2 obeys the Koenig–Huygens identity, the sharp Bhatia–Davis bound σ_ij^2 ≤ (d_max - d_hat_ij)(d_hat_ij - d_min), and the sharp Popoviciu ceiling σ_ij^2 ≤ 99225/1024 Å^2 (σ_ij ≤ 315/32 = 9.84375 Å), attained by the boundary two-point distogram; (2) prove positivity, peak optimality, and the exact -k_B T log p bridge from the Gaussian Metainference likelihood Eq. (4) to the restraint energy Eq. (5), non-negativity, exact Jensen strict-convexity defect, harmonic force/stiffness derivatives in residual r = d^AF - d(X), multi-replica non-negativity, and Gibbs' inequality D_KL(P ‖ Q) ≥ 0 for the SAXS validation metric Eq. (7); (3) prove a genuine mathematical sign erratum in printed Eq. (6) (E_σ = k_B T ∑ [-log(σ_B) + (1/2) log(σ_B^2 + σ_SEM^2)]): its derivative in σ_B > 0 is strictly negative everywhere for all σ_SEM > 0 and r ∈ ℝ, yielding global strict decrease on (0, ∞) with no finite minimizer (explicit counterexample in the Gibbs box [0.0001, 10]: at r = 2, σ_SEM = 1, energy falls from >1 at σ_B = 1 to <1/10 at σ_B = 10), and prove the exact variance-pooling tradeoff for both the sign-corrected scale-Jeffreys energy (+log σ_B) and the unified pooled-variance energy r^2/(2(σ_B^2 + σ_SEM^2)) + c log(σ_B^2 + σ_SEM^2) (c = 1/2 Eq. (4) NLL; c = 1 PLUMED MGAUSS Jeffreys prior), with unique interior optimum (σ_B*)^2 = r^2/(2c) - σ_SEM^2 when r^2 > 2c σ_SEM^2 and unique collapse σ_B* = 0 when r^2 ≤ 2c σ_SEM^2.",
+  "equations": [
+    "d_hat_ij = ∑_{b=1}^{64} d^b p_{ij}^b,   σ_ij = √(∑_{b=1}^{64} (d^b - d_hat_ij)^2 p_{ij}^b),   d^b = 69/32 + (b-1)·5/16 Å",
+    "p(d^AF | X, σ_i^SEM, σ_{r,i}^B) = (2π ((σ_{r,i}^B)^2 + (σ_i^SEM)^2))^{-1/2} exp(-1/2 · (d_{i,j}^AF - d_{ij}(X))^2 / ((σ_{r,i}^B)^2 + (σ_i^SEM)^2))",
+    "E_MI(X, σ) = E_MD(X) + (k_B T / 2) ∑_{r,i} [d_i - f_i(X_r)]^2 / ((σ_{r,i}^B)^2 + (σ_i^SEM)^2) + E_σ",
+    "E_σ^{printed} = k_B T ∑_{r,i} [-log(σ_{r,i}^B) + (1/2) log((σ_{r,i}^B)^2 + (σ_i^SEM)^2)]  [ERRATUM: ∂/∂σ_B < 0 everywhere]",
+    "E_σ^{scale-J} = k_B T ∑_{r,i} [+log(σ_{r,i}^B) + (1/2) log((σ_{r,i}^B)^2 + (σ_i^SEM)^2)],   E_σ^{pooled}(c) = c k_B T ∑_{r,i} log((σ_{r,i}^B)^2 + (σ_i^SEM)^2)",
+    "D_KL(P(r) ‖ Q(r)) = ∑_{i=1}^N P(r_i) log(P(r_i) / Q(r_i)) ≥ 0"
+  ],
+  "open_question": "AlphaFold's distogram cuts off at 21.84375 Å, providing few long-range restraints for extended disordered chains, and the heuristic filtering rules (p_{r ≥ 21.84} ≤ 0.02, PAE < 5 or 10, Kyte–Doolittle hydropathy < -1.4, pLDDT > 75) lack theoretical convergence or Boltzmann-transfer guarantees explaining why a neural network trained solely on folded PDB structures predicts accurate ensemble-averaged short-range distances for disordered proteins and all-atom ensembles.",
+  "open_question_ko": "AlphaFold 디스토그램은 21.84375 Å에서 절단되어 긴 무질서 사슬의 장거리 구속정보가 부족하며, 접힘 PDB 구조만으로 학습된 신경망이 왜 무질서 단백질의 볼츠만 앙상블 평균 거리를 정확히 예측하는지와 경험적 PAE·pLDDT 필터링의 이론적 수렴 보장은 여전히 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Exact 64-bin AlphaFold grid spans 69/32 = 2.15625 Å to 699/32 = 21.84375 Å with sharp Popoviciu ceiling 99225/1024 Å^2 attained at mean 12 Å; inside the paper's Gibbs box [0.0001, 10] at r = 2 Å, σ_SEM = 1 Å, dataRestraintEnergy(1, 2, 1, 1) = 1, printed Eq. (6) drops from 1 + (1/2)log 2 > 1 at σ_B = 1 to < 0.025 at σ_B = 10, whereas pooled energy attains unique interior optima σ_B* = √3 (Eq. 4 NLL) and σ_B* = 1 (PLUMED MGAUSS)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlphaFoldMetainference.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlphaFoldMetainference.lean"
+    ],
+    "certificate_script": "certificates/alphafold-prediction-structural-ensemb-41467025565729/verify.py",
+    "certificate_json": "certificates/alphafold-prediction-structural-ensemb-41467025565729/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Distogram bounds, Metainference likelihood convexity, Eq. (6) sign erratum, variance pooling, and IDP ensemble generalization",
+      "label_ko": "디스토그램 한계, 메타추론 에너지 볼록성, 식 (6) 부호 정오표, 분산 풀링 및 무질서 단백질 앙상블 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "64-bin Popoviciu variance bound, Gaussian likelihood/energy convexity, SAXS KL Gibbs inequality, printed Eq. (6) sign erratum & counterexample, and exact two-regime variance-pooling tradeoff verified in Lean 4 (L1) and SymPy (L2); theoretical folded-to-IDP transfer and long-range (>21.84 Å) restraint completeness remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "64-bin distogram Popoviciu bound, Gaussian Metainference convexity & KL inequality, Eq. (6) sign erratum & variance-pooling theorem",
+      "label_ko": "64구간 디스토그램 Popoviciu 한계, 가우스 메타추론 볼록성·KL 부등식, 식 (6) 부호 정오표 및 분산 풀링 정리",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlphaFoldMetainference.lean",
+      "note": "Machine-checked Lean 4.33.1 + Mathlib proofs (3 theorems, 0 sorry, axioms within {propext, Classical.choice, Quot.sound}), including formal erratum proof and counterexample for printed Eq. (6)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy exact audit of 64-bin grid, NLL bridge, Eq. (6) erratum counterexample, two-regime pooling & SAXS D_KL benchmarks",
+      "label_ko": "64구간 격자, 음의 로그우도 등식, 식 (6) 정오표 반례, 2-체제 분산 풀링 및 SAXS D_KL 벤치마크 기호 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/alphafold-prediction-structural-ensemb-41467025565729/verify.py",
+      "note": "SymPy exact symbolic & rational certificate with 5 verified checks."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Theoretical folded-to-disordered Boltzmann distance transfer bounds and long-range (>21.84 Å) ensemble identifiability",
+      "label_ko": "접힘-무질서 단백질 간 볼츠만 거리 전이 이론 경계 및 장거리(>21.84 Å) 앙상블 식별 가능성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open structural biology & AI drug-discovery problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC11829000",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11829000/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including formal proof of printed Eq. (6) sign erratum and corrected variance-pooling theorems) for Brotzakis et al. (2025) Nature Communications AlphaFold-Metainference, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

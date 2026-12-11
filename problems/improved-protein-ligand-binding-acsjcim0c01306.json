@@ -1,0 +1,113 @@
+{
+  "id": "improved-protein-ligand-binding-acsjcim0c01306",
+  "title": "Improved Protein-Ligand Binding Affinity Prediction with Structure-Based Deep Fusion Inference",
+  "title_ko": "3D-CNN·공간 그래프 신경망 딥 퓨전 단백질-리간드 결합친화도 예측의 에지 네트워크 안정성, 시그모이드 게이트 립시츠성 및 볼록 앙상블 MSE 감소",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Derek Jones, Hyojin Kim, Xiaohua Zhang, Adam Zemla, Garrett Stevenson, William D. Bennett, Dan Kirshner, Sergio Wong, Felice Lightstone, Jonathan E. Allen (2021), Improved Protein-Ligand Binding Affinity Prediction with Structure-Based Deep Fusion Inference, Journal of Chemical Information and Modeling (arXiv:2005.07704)",
+    "authors": [
+      "Derek Jones",
+      "Hyojin Kim",
+      "Xiaohua Zhang",
+      "Adam Zemla",
+      "Garrett Stevenson",
+      "William D. Bennett",
+      "Dan Kirshner",
+      "Sergio Wong",
+      "Felice Lightstone",
+      "Jonathan E. Allen"
+    ],
+    "year": 2021,
+    "doi": "10.1021/acs.jcim.0c01306",
+    "arxiv": "2005.07704",
+    "url": "https://doi.org/10.1021/acs.jcim.0c01306",
+    "target_ref": "Journal of Chemical Information and Modeling · PMID:33754707 · arXiv:2005.07704 · 165 cites · RCR 11.4"
+  },
+  "biological_context": "Predicting accurate protein–ligand binding affinity (pKi/pKd) from 3D binding-pocket structures is central to structure-based drug discovery, yet 3D voxel convolutional networks (3D-CNN) and spatial graph convolutional networks (SG-CNN) exhibit complementary error profiles across protein pockets and docking poses. Jones et al. (2021) fuse independently trained 3D-CNN (48³×19 voxel grid) and SG-CNN (covalent α_c = 1.5 Å and non-covalent α_nc = 4.5 Å message passing with edge networks and gated ligand gather readout) via mid-level and late fusion on PDBBind 2016 crystal structures and Vina/MM-GBSA docking poses.",
+  "biological_context_ko": "3차원 결합 포켓 구조로부터 단백질-리간드 결합친화도(pKi/pKd)를 정밀 예측하는 것은 구조 기반 신약개발의 핵심 과제입니다. Jones 등(2021)은 3D 복셀 합성곱 신경망(3D-CNN)과 공유결합(α_c = 1.5 Å)·비공유결합(α_nc = 4.5 Å) 공간 그래프 신경망(SG-CNN)의 상호보완적 표현을 중간·후기 딥 퓨전으로 통합하여 PDBBind 2016 결정 구조 및 도킹 포즈에서 MM/GBSA 및 단일 모델을 능가하는 예측 성능을 달성했습니다.",
+  "mathematical_statement": "For the Deep Fusion 3D-CNN + SG-CNN architecture (Jones et al. 2021, Sections 2.3–2.4, Tables 1 & 3, SI Eqs. 1–7): (1) prove that the corrected Turian et al. (2009) Softsign activation φ(x) = x / (1 + |x|) in the inner edge network f_θ(e_ij) = φ(f_{θ1}(φ(f_{θ2}(e_ij)))) is strictly bounded in (-1, 1), odd, C¹ with φ'(x) = 1 / (1 + |x|)², strictly monotone, and 1-Lipschitz—while formally refuting the paper's SI Eq. 4 printed erratum '1/1 + |x|' (and its parenthesized reading 1/(1+|x|)) via explicit counterexamples—and prove linearity, covalent/non-covalent cutoff nesting (α_c = 1.5 Å < α_nc = 4.5 Å), strict magnitude contraction, and Lipschitz perturbation stability of the outer edge network f_e(h_i) = Θ h_i + ∑_{j ∈ N(i)} h_j · f_θ(e_ij); (2) prove that the sigmoid-gated attention readout h^{K'} = σ(p) · q and ligand-subgraph gather step h_gather = ∑_{v ∈ G_ligand} σ(p_v) · q_v satisfy σ(z) ∈ (0, 1), symmetry σ(z) + σ(-z) = 1, exact derivative σ'(z) = σ(z)(1 - σ(z)) ∈ (0, 1/4] (attaining 1/4 iff z = 0), sharp 1/4-Lipschitzness, magnitude contraction |σ(p) q| ≤ |q|, and joint Lipschitz stability; (3) prove the exact two-model and general M-model convex fusion ambiguity (bias–diversity) decomposition MSE(ŷ_fuse, y) = ∑ w_m MSE(ŷ_m, y) - ∑ w_m MSD(ŷ_m, ŷ_fuse), yielding Jensen MSE and MAE reductions, strict MSE reduction under model disagreement, and global optimality of w* = (MSD + MSE_3D - MSE_SG) / (2 MSD) dominating both constituent models.",
+  "equations": [
+    "f_e(h_i) = Θ h_i + ∑_{j ∈ N(i)} h_j · f_θ(e_{i,j})",
+    "f_θ(e_{i,j}) = φ(f_{θ1}(φ(f_{θ2}(e_{i,j})))),   φ(x) = x / (1 + |x|)  [SI erratum: printed 1/1 + |x|]",
+    "h^{K'} = σ(p(h^K, h^0)) ⊙ q(h^K),   h_gather = ∑_{v ∈ G_ligand} h_v",
+    "MSE(w ŷ_SG + (1 - w) ŷ_3D, y) = w MSE(ŷ_SG, y) + (1 - w) MSE(ŷ_3D, y) - w(1 - w) MSD(ŷ_SG, ŷ_3D)"
+  ],
+  "open_question": "Establishing sharp out-of-distribution generalization bounds for structure-based deep fusion scoring across unseen protein-pocket clusters and mis-docked ligand poses (RMSD > 2 Å) while jointly classifying native vs. decoy poses remains an open problem.",
+  "open_question_ko": "학습에 포함되지 않은 신규 단백질 포켓 군집 및 오도킹 리간드 포즈(RMSD > 2 Å)에서 결합친화도 회귀와 정확한 포즈 분류를 동시에 보장하는 구조 기반 딥 퓨전의 분포 외 일반화 이론 경계는 여전히 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Covalent/non-covalent thresholds α_c = 1.5 Å < α_nc = 4.5 Å bracket a 1.4 Å covalent bond and 3.0 Å contact; corrected Softsign gives φ(0)=0, φ(±1)=±1/2 vs. SI printed erratum 1/1+|2|=3 and 1/(1+|0|)=1; sigmoid gate gives σ(0)=1/2 and σ(0)·6=3; PDBBind 2016 core Table 1 Late Fusion RMSE 1.326 satisfies 1.326² < (1.375² + 1.501²)/2 and MAE 1.044 < (1.084 + 1.164)/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DeepFusionBindingAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DeepFusionBindingAffinity.lean"
+    ],
+    "certificate_script": "certificates/improved-protein-ligand-binding-acsjcim0c01306/verify.py",
+    "certificate_json": "certificates/improved-protein-ligand-binding-acsjcim0c01306/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "SG-CNN edge-network stability, sigmoid attention Lipschitz bounds, convex fusion MSE reduction, and unseen-pocket generalization",
+      "label_ko": "SG-CNN 에지 네트워크 안정성, 시그모이드 어텐션 립시츠 경계, 볼록 퓨전 MSE 감소 및 미지 포켓 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Outer/inner edge-network stability (with SI Eq. 4 Softsign erratum refutation), sigmoid-gated attention & gather Lipschitz bounds, and convex fusion ambiguity/Jensen MSE & MAE reductions verified in Lean 4 (L1) and SymPy (L2); unseen-pocket & decoy-pose generalization remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Outer/inner edge-network contraction & Softsign erratum refutation, 1/4-Lipschitz sigmoid attention readout, and convex fusion ambiguity MSE/MAE reduction",
+      "label_ko": "외부·내부 에지 네트워크 수축 및 Softsign 오식 반증, 1/4-립시츠 시그모이드 어텐션 및 볼록 퓨전 모호성 분해 MSE/MAE 감소",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DeepFusionBindingAffinity.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, Mean Value Theorem, and finite-sum ambiguity identities."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic Softsign erratum audit, sigmoid 1/4-Lipschitz identity, multi-model ambiguity decomposition, and PDBBind 2016 Table 1 & Table 3 rational audit",
+      "label_ko": "기호 Softsign 오식 감사, 시그모이드 1/4-립시츠 항등식, 다중 모델 모호성 분해 및 PDBBind 2016 표 1·표 3 유리수 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/improved-protein-ligand-binding-acsjcim0c01306/verify.py",
+      "note": "SymPy exact symbolic and rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Out-of-distribution generalization guarantees for novel binding-pocket clusters and joint pose-classification / affinity-regression scoring",
+      "label_ko": "신규 결합 포켓 군집 및 포즈 분류·친화도 회귀 통합 스코어링의 분포 외 일반화 이론 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery & structural pharmacology problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2005.07704",
+    "upstream_url": "https://arxiv.org/abs/2005.07704",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including SI Eq. 4 Softsign erratum audit) for Jones et al. (2021) J. Chem. Inf. Model. Deep Fusion binding affinity prediction, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

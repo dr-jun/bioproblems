@@ -1,0 +1,108 @@
+{
+  "id": "hignn-hierarchical-informative-graph-acsjcim2c01099",
+  "title": "HiGNN: A Hierarchical Informative Graph Neural Network for Molecular Property Prediction Equipped with Feature-Wise Attention",
+  "title_ko": "HiGNN 계층적 분자·BRICS 단편 그래프 신경망의 NTN 메시지 전달, 식 (7) 게이트 시그모이드 누락 정오표, 특징별 어텐션 정규화 및 이중 뷰 판독 불변성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Zhu W, Zhang Y, Zhao D, Xu J, Wang L (2023), HiGNN: A Hierarchical Informative Graph Neural Network for Molecular Property Prediction Equipped with Feature-Wise Attention, Journal of Chemical Information and Modeling, DOI 10.1021/acs.jcim.2c01099",
+    "authors": [
+      "Weimin Zhu",
+      "Yi Zhang",
+      "Duancheng Zhao",
+      "Jianrong Xu",
+      "Ling Wang"
+    ],
+    "year": 2023,
+    "doi": "10.1021/acs.jcim.2c01099",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.jcim.2c01099",
+    "target_ref": "Journal of Chemical Information and Modeling · PMID:36519623 · 52 cites · RCR 6.6"
+  },
+  "biological_context": "Accurately predicting ADMET (absorption, distribution, metabolism, excretion, and toxicity) and pharmacological bioactivities such as β-Secretase 1 (BACE-1) inhibition and blood-brain barrier permeability (BBBP) is central to early-stage drug discovery. HiGNN couples an atom-bond interactive neural tensor GNN encoder (NTNConv) with chemically synthesizable BRICS substructure fragments, a squeeze-and-excitation feature-wise attention (FA) block, and a dual-path inter-attention combiner with molecule-fragment cosine similarity interpretability.",
+  "biological_context_ko": "ADMET(흡수·분포·대사·배설·독성) 및 β-세크레타제 1(BACE-1) 저해 활성·혈액-뇌 장벽 투과성(BBBP)과 같은 약리 물성을 정밀 예측하는 것은 초기 신약개발의 핵심 과제입니다. HiGNN은 원자-결합 상호작용 신경 텐서 인코더(NTNConv), 역합성 BRICS 화학 단편 분해, 특징 채널별 어텐션(FA) 블록 및 이중 경로 교차 어텐션 결합기를 통합하여 분자 물성 예측과 부분구조 해석 가능성을 동시에 달성합니다.",
+  "mathematical_statement": "For HiGNN's hierarchical molecular graph architecture (Zhu et al. 2023, Methods Eqs. 4–13, Training Protocol, and Interpretability): (1) prove that NTNConv bilinear edge scores α_{i,j} = tanh(h_iᵀ W₁^[1:a] h_j + W₂[h_i, e_{ji}, h_j] + b) lie strictly in (-1, 1)^a, that subspace ReLU aggregation m_i = ReLU(∑_{j∈N(i)} Reshape(α_{i,j} h_j, d)) is non-negative, strictly dominated by ∑_j |h_{j,r}| whenever a neighbor coordinate is nonzero, and neighbor-permutation invariant; furthermore document a mathematical erratum in printed Methods Eq. (7) (omitting σ in β = W₃ᵀ[h_i, m_i, h_i - m_i], alongside linear redundancy of h_i - m_i) via explicit counterexamples breaking convex-hull enclosure and non-negativity, and prove strict convex-hull enclosure, stability, and non-negativity for the corrected sigmoid gate β_sig = σ(W₃ᵀ[h_i, m_i, h_i - m_i]); (2) prove sigmoid regularity (σ' = σ(1-σ) ∈ (0, 1/4]), strict (0, 1) bounds, zero-input midpoint 1/2, sign preservation, strict attenuation, atom-permutation invariance/equivariance, and exact sum- and max-pooling commutativity for the FA block c = σ(W₅ δ(W₄ f_{G-sum}) + W₅ δ(W₄ f_{G-max})), h̃'_i = c ⊙ h'_i (Eqs. 10–11), together with strict simplex normalization, shift invariance, and the positive-regime static-attention corollary for Eq. (12) inter-attention α_t = softmax(LeakyReLU(aᵀ[W₆ h_G ‖ W₆ s_t])); (3) prove joint S_N × S_T permutation invariance of the dual-path readout [h_G ‖ s_G] (Eqs. 8, 12–13), convex-hull and ℓ₂-norm bounds on s_G, uncleaved BRICS collapse (T = 1 ⇒ s_G = h_G), molecule-fragment cosine similarity bounds in [-1, 1] with positive scale invariance (Fig. 4a), and strict convexity with exact HasDerivAt derivatives for both squared-error regression and binary cross-entropy logit losses.",
+  "equations": [
+    "α_{i,j} = tanh(h_iᵀ W₁^{[1:a]} h_j + W₂[h_i, e_{ji}, h_j] + b),   m_i = ReLU(∑_{j∈N(i)} Reshape(α_{i,j} h_j, d))",
+    "h'_i = β_sig ⊙ h_i + (1 - β_sig) ⊙ m_i,   β_sig = σ(W₃ᵀ[h_i, m_i, h_i - m_i])  [erratum fix for printed Eq. (7)]",
+    "c = σ(W₅ δ(W₄ f_{G-sum}) + W₅ δ(W₄ f_{G-max})),   h̃'_i = c ⊙ h'_i",
+    "α_t = softmax(LeakyReLU(aᵀ[W₆ h_G ‖ W₆ s_t])),   s_G = ∑_{t=1}^T α_t s_t,   h_G = ∑_{i=1}^N h_i^{(K)}"
+  ],
+  "open_question": "Establishing finite-sample generalization and scaffold-hopping expressivity bounds for BRICS-decomposed hierarchical GNNs—and characterizing task-dependent optimal atomic featurization (such as why adding 6 pharmacophore/scaffold bits improves 7 of 8 datasets yet degrades BACE ROC-AUC)—remains an open theoretical problem in AI-aided drug discovery.",
+  "open_question_ko": "BRICS 단편 기반 계층적 GNN의 유한 표본 일반화·스캐폴드 호핑 표현력 이론 경계를 규명하고, 6개 약리단·스캐폴드 비트 추가가 8개 중 7개 데이터셋 성능을 높이면서 BACE ROC-AUC만 하락시키는 과제 의존적 특징화 현상을 이론적으로 설명하는 문제는 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Literal Eq. (7) counterexample (W3h=1, h=2, m=1) yields h'=3 > max(2,1); FA block at zero features with r=2 (from published r ∈ {1,2,4,8,16}) gives exact weight 1/2; uniform 4-fragment inter-attention gives 1/4; BACE_709 (pIC50=7.25) vs BACE_1263 (pIC50=5.47) gives exact squared error (178/100)²."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HiGNNMolecularGraph.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HiGNNMolecularGraph.lean"
+    ],
+    "certificate_script": "certificates/hignn-hierarchical-informative-graph-acsjcim2c01099/verify.py",
+    "certificate_json": "certificates/hignn-hierarchical-informative-graph-acsjcim2c01099/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Hierarchical NTNConv message passing, feature-wise & inter-attention regularity, dual-view invariance, and scaffold-hopping generalization of HiGNN",
+      "label_ko": "HiGNN의 계층적 NTNConv 메시지 전달, 특징별·교차 어텐션 정규화, 이중 뷰 불변성 및 스캐폴드 호핑 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "NTNConv bounds, Methods Eq. (7) gating erratum + sigmoid correction, FA block equivariance/pooling commutativity, inter-attention softmax & static-regime theorem, dual-view S_N × S_T invariance, cosine bounds, and strict loss convexity verified in Lean 4 (L1) and SymPy (L2); scaffold-hopping generalization and task-dependent featurization remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "NTNConv bounds & Eq. (7) gating erratum/fix, FA block & softmax attention properties, dual-view readout invariance & convex loss proofs",
+      "label_ko": "NTNConv 경계 및 식 (7) 게이트 정오표·수정, FA·소프트맥스 어텐션 성질, 이중 뷰 판독 불변성 및 볼록 손실 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HiGNNMolecularGraph.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, EuclideanSpace inner products, Finset.sup', and zero sorry/custom axioms."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic verification of Eq. (7) linear redundancy & counterexamples, sigmoid/softmax calculus, cosine scale invariance, and Table 1/2 quantitative audit",
+      "label_ko": "식 (7) 선형 중복·반례, 시그모이드·소프트맥스 미적분, 코사인 축척 불변성 및 표 1·2 정량 감사 SymPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/hignn-hierarchical-informative-graph-acsjcim2c01099/verify.py",
+      "note": "SymPy exact symbolic certificate covering 5 checks."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample scaffold-hopping generalization bounds for BRICS-fragment GNNs and theory of task-specific pharmacophore featurization",
+      "label_ko": "BRICS 단편 계층 GNN의 스캐폴드 호핑 유한 표본 일반화 경계 및 과제 의존적 약리단 특징화 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery theory problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "doi",
+    "upstream_id": "10.1021/acs.jcim.2c01099",
+    "upstream_url": "https://doi.org/10.1021/acs.jcim.2c01099",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Zhu et al. (2023) J. Chem. Inf. Model. HiGNN (including Methods Eq. 7 missing-sigmoid erratum & correction), authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "ingnn-dti-prediction-drug-rmaticsbtae135",
+  "title": "iNGNN-DTI: prediction of drug-target interaction with interpretable nested graph neural network and pretrained molecule models",
+  "title_ko": "iNGNN-DTI 해석 가능 중첩 그래프 신경망 약물-표적 상호작용 모델의 pK_d 친화도 변환, 라플라스 평활화 PPM 알파벳 오류·보정 및 부분그래프 풀링·Cross-AFT 불변성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Sun Y, Li YY, Leung CK, Hu P (2024), iNGNN-DTI: prediction of drug-target interaction with interpretable nested graph neural network and pretrained molecule models, Bioinformatics 40(3):btae135 (PMC10957515)",
+    "authors": [
+      "Yan Sun",
+      "Yan Yi Li",
+      "Carson K Leung",
+      "Pingzhao Hu"
+    ],
+    "year": 2024,
+    "doi": "10.1093/bioinformatics/btae135",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btae135",
+    "target_ref": "Bioinformatics 40(3):btae135 · PMID:38449285 · PMC10957515 · 35 cites · RCR 6.2"
+  },
+  "biological_context": "Accurate and interpretable drug-target interaction (DTI) prediction accelerates hit identification and drug repurposing across chemical and proteomic space. iNGNN-DTI encodes small-molecule SMILES graphs (78D RDKit atom features) and AlphaFold2-predicted 3D protein contact maps (8 Å Cα cutoff, 54D residue features including 21-channel multiple-sequence-alignment PPMs) through a k-subgraph Nested Graph Neural Network with a virtual node, couples drug and target substructures via a Cross-Attention-Free Transformer (cross-AFT), and fuses pre-trained Chemformer (512D→128D) and ESM (768D→128D) embeddings across Davis, KIBA, BIOSNAP, and SARS-CoV-2 ACE2 repurposing benchmarks.",
+  "biological_context_ko": "해석 가능한 약물-표적 상호작용(DTI) 예측은 신약 후보 발굴과 약물 재창출의 핵심입니다. iNGNN-DTI는 RDKit 약물 분자 그래프(78차원 원자 특징)와 AlphaFold2 3차원 구조 기반 단백질 접촉 지도(Cα 8 Å 기준, 21차원 MSA 위치확률행렬 포함 54차원 잔기 특징)를 가상 노드가 포함된 k-부분그래프 중첩 그래프 신경망(NGNN)과 Cross-AFT 상호작용 모듈로 인코딩하고, 사전학습 Chemformer·ESM 표현을 결합하여 Davis·KIBA·BIOSNAP 및 SARS-CoV-2 ACE2 약물 재창출에서 성능을 검증합니다.",
+  "mathematical_statement": "For iNGNN-DTI's mathematical formulation (Sun et al. 2024, Methods Sections 2.1–2.3, Section 3.3, Eqs. (1)–(15), Tables 1–3): (1) prove for the Davis binding affinity transform pK_d(K_d) = -log₁₀(K_d / 10^9) (Eq. (1)) its exact closed form 9 - log₁₀(K_d), strict anti-monotonicity, decade-shift and general multiplicative scaling laws, exact Davis binary binding threshold equivalence pK_d ≥ 7 ↔ K_d ≤ 100 nM, exact exponential inverse 10^(9 - pK_d) = K_d, and smooth derivative -1/(K_d ln 10); (2) audit the Laplace-smoothed Position Probability Matrix M_{r,k} = (F_{r,k} + p/4)/(N + p) (Eq. (2)) against Table 3's 21-residue protein alphabet: prove exact simplex normalization and strict positivity at R = 4 (DNA alphabet), prove the exact erratum defect identity ∑_{r=1}^R M_{r,k} = 1 + (R - 4)p/(4(N + p)) (normalizing to 1 iff R = 4) with explicit Table 3 protein counterexample R = 21, N = 100, p = 4 giving column sum 121/104 ≠ 1, and prove exact simplex normalization, strict positivity, < 1 containment (R ≥ 2), and empirical–uniform convex shrinkage for the corrected general-alphabet formula M^{corr}_{r,k} = (F_{r,k} + p/R)/(N + p); (3) prove for the k-subgraph NGNN extractor with virtual node (Eqs. (3)–(6)) local subgraph permutation invariance, graph-isomorphism equivariance, global readout and virtual-node permutation invariance, and explicit Lipschitz stability bounds (|S(u)|·Δ·L_σ·‖W‖·ε for composed k-subgraph pooling), together with Cross-AFT implicit attention decomposition (Eqs. (9), (14)–(15)): strict positivity, exact weight sum σ_q(q) ∈ (0, 1), residue-permutation and key/bias-shift invariance, and amplitude contraction |Y| ≤ σ_q(q)·M.",
+  "equations": [
+    "pK_d = -log₁₀(K_d / 10^9) = 9 - log₁₀(K_d),   pK_d ≥ 7 ⇔ K_d ≤ 100 nM",
+    "M_{r,k}^{printed} = (F_{r,k} + p/4) / (N + p)  ⇒  ∑_{r=1}^R M_{r,k}^{printed} = 1 + (R - 4)p / (4(N + p))  [Erratum for R = 21 in Table 3]",
+    "M_{r,k}^{corr} = (F_{r,k} + p/R) / (N + p)  ⇒  ∑_{r=1}^R M_{r,k}^{corr} = 1,  0 < M_{r,k}^{corr} < 1  (R ≥ 2)",
+    "h_u^{(l+1)} = σ(∑_{j ∈ N(u)} W^{(l)} h_j^{(l)}),   h_u^{pool} = ∑_{k ∈ S(u)} h_k,   v^{(l)} = σ(W_0^{(l)} v^{(l-1)} + ∑_{i ∈ V} W_1^{(l)} h_i^{(l)})",
+    "Y_{drug}^{n,i} = ⟨a_{drug}^{n,i}, V_{prot}^i⟩,   (a_{drug}^{n,i})_m = σ_q(Q_{drug}^{n,i}) exp(K_{prot}^{m,i} + w_{n,m}) / ∑_{n'=1}^{N_{prot}} exp(K_{prot}^{n',i} + w_{n,n'})"
+  ],
+  "open_question": "Establishing provable generalization guarantees under cold-start unseen drug and unseen protein splits (where Davis AUPRC drops from 0.473 in-distribution to 0.224 on unseen drugs and 0.296 on unseen proteins) and theoretical conditions ensuring Cross-AFT protein attention weights align with true 3D ligand-binding pocket residues without explicit binding-site supervision remain open problems.",
+  "open_question_ko": "미학습 신약·미학습 표적 콜드스타트 분할(Davis AUPRC가 분포 내 0.473에서 미학습 약물 0.224, 미학습 단백질 0.296으로 하락)에서의 일반화 오차 경계와, 결합부위 지도학습 없이 Cross-AFT 단백질 어텐션 가중치가 실제 3차원 결합 포켓 잔기와 일치하기 위한 이론적 조건은 여전히 미해결 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Davis binding cutoff K_d = 100 nM gives exact pK_d = 7 and non-binder cap K_d = 10,000 nM gives pK_d = 5; at Table 3 protein alphabet R = 21, N = 100, p = 4, printed Eq. (2) sums to 121/104 ≠ 1 while corrected (F_{r,k} + p/R)/(N + p) sums to 1; Cross-AFT at q = 0 with constant values v = 2 evaluates to 1; Table 1–3 counts match 68 × 442 = 30,056 Davis pairs, 78D atom features, and 54D protein features."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/INGNNDrugTarget.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/INGNNDrugTarget.lean"
+    ],
+    "certificate_script": "certificates/ingnn-dti-prediction-drug-rmaticsbtae135/verify.py",
+    "certificate_json": "certificates/ingnn-dti-prediction-drug-rmaticsbtae135/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mathematical soundness, erratum resolution, equivariance, and cold-start generalization of iNGNN-DTI",
+      "label_ko": "iNGNN-DTI 약물-표적 상호작용 모델의 수리적 건전성, PPM 오류 보정, 등변성 및 콜드스타트 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Eq. (1) affinity transform, Eq. (2) PPM erratum audit & general-R correction, Eqs. (3)–(6) NGNN subgraph pooling permutation invariance & Lipschitz stability, and Eqs. (9), (14)–(15) Cross-AFT implicit attention verified in Lean 4 (L1) and SymPy (L2); cold-start generalization and binding-pocket attention alignment remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Affinity pK_d monotonicity/decade-shift, PPM Eq. (2) R=21 erratum & general-R simplex correction, NGNN pooling/virtual-node invariance & Lipschitz bounds, and Cross-AFT implicit attention",
+      "label_ko": "pK_d 단조성·10배 이동 법칙, PPM 식 (2) R=21 오류 증명·보정, NGNN 부분그래프 풀링·가상노드 불변성·립시츠 경계 및 Cross-AFT 암묵적 어텐션",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/INGNNDrugTarget.lean",
+      "note": "Lean 4 verified with Mathlib Real.logb, HasDerivAt, Finset.sum_bij, Equiv.sum_comp, and ContinuousLinearMap operator norms."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic SymPy audit of Eq. (1) derivatives, Eq. (2) R=21 defect (121/104), 24-permutation NGNN invariance & Lipschitz ratio, Cross-AFT identities, and Tables 1–3 counts",
+      "label_ko": "식 (1) 도함수, 식 (2) R=21 오류(121/104), 24개 치환 NGNN 불변성·립시츠 비, Cross-AFT 항등식 및 표 1–3 수치의 SymPy 기호 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/ingnn-dti-prediction-drug-rmaticsbtae135/verify.py",
+      "note": "SymPy exact symbolic certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Cold-start unseen-drug/unseen-target generalization bounds and provable 3D binding-site localization of Cross-AFT attention weights",
+      "label_ko": "미학습 약물·표적 콜드스타트 일반화 오차 경계 및 Cross-AFT 어텐션의 3차원 결합부위 국소화 이론 조건",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery theory problem highlighted in Sun et al. (2024) Section 3.2 & Section 4."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC10957515",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10957515/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including formal discovery and resolution of the Eq. (2) DNA p/4 vs protein R=21 PPM simplex-normalization erratum, plus note on Eq. (15) index slip) for Sun et al. (2024) Bioinformatics iNGNN-DTI, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

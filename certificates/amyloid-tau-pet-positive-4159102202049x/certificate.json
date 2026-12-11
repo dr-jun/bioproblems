@@ -1,0 +1,84 @@
+{
+  "problem_id": "amyloid-tau-pet-positive-4159102202049x",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "cox_survival_risk_ordering_and_sensitivity",
+      "baseline_S0_obs": "755/781",
+      "mci_cum_risk_at_S0_obs": {
+        "A-T-": 0.03329,
+        "A+T-": 0.07804,
+        "A+T_MTL+": 0.39001,
+        "A+T_NEO-T+": 0.47799
+      },
+      "median_H0_ratio_MTL_to_NEOT": "96/73",
+      "ok": true
+    },
+    {
+      "name": "log_hazard_linearity_and_reference_invariance",
+      "mci_ratio_AposTMTL_vs_AposTneg": "1460/243",
+      "mci_ratio_AposTNEOT_vs_AposTneg": "1919/243",
+      "ok": true
+    },
+    {
+      "name": "wald_ci_geometric_symmetry_and_table2_erratum",
+      "audited_intervals": 27,
+      "non_anomalous_max_rel_err": 0.0098,
+      "erratum_entry": "Table 2 (80+ years, all-cause dementia, A+T-): HR=0.90, printed CI=(0.50, 15.98)",
+      "corrected_lower_exact": "81/1598",
+      "corrected_lower_decimal": 0.05069,
+      "corrected_two_sided_P": 0.9428,
+      "ok": true
+    },
+    {
+      "name": "competing_risk_cif_symbolic_identities_and_bounds",
+      "follow_up_years": 3.4833,
+      "competing_mortality_rate_per_yr": 0.05,
+      "stage_competing_bounds": {
+        "A-T-": {
+          "HR": 1.0,
+          "naive_cox_risk": 0.0333,
+          "lower_sandwich": 0.028,
+          "true_cif1": 0.0306,
+          "lifetime_ceiling": 0.1628,
+          "relative_overestimation_pct": 8.91
+        },
+        "A+T-": {
+          "HR": 2.4,
+          "naive_cox_risk": 0.078,
+          "lower_sandwich": 0.0656,
+          "true_cif1": 0.0717,
+          "lifetime_ceiling": 0.3181,
+          "relative_overestimation_pct": 8.83
+        },
+        "A+T_MTL+": {
+          "HR": 14.6,
+          "naive_cox_risk": 0.39,
+          "lower_sandwich": 0.3277,
+          "true_cif1": 0.3605,
+          "lifetime_ceiling": 0.7395,
+          "relative_overestimation_pct": 8.19
+        },
+        "A+T_NEO-T+": {
+          "HR": 19.2,
+          "naive_cox_risk": 0.478,
+          "lower_sandwich": 0.4016,
+          "true_cif1": 0.4428,
+          "lifetime_ceiling": 0.7887,
+          "relative_overestimation_pct": 7.95
+        }
+      },
+      "ok": true
+    },
+    {
+      "name": "table1_mci_proportion_transposition_audit",
+      "AnegTneg_exact": "26/781",
+      "AposTneg_exact": "26/292",
+      "note": "Table 1 prints 8.9% for A-T- and 3.3% for A+T-, transposed relative to Results text (3.3% and 8.9%).",
+      "ok": true
+    }
+  ],
+  "sha256": "0546d1554ddd1077cf961ad661afcd52312a89abeada53287b296db698ba7fa5"
+}

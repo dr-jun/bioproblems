@@ -1,0 +1,58 @@
+{
+  "problem_id": "neural-network-that-finds-oi101038nn4042",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "rnn_tanh_saturation_and_invariant_box",
+      "tau_s": "1/20",
+      "dt_s": "1/200",
+      "J_inf_norm": "1/4",
+      "Bu_inf_norm": "1/2",
+      "box_radius_coord0": "7/8",
+      "dtanh_residual": 0,
+      "ok": true
+    },
+    {
+      "name": "contraction_stability_g_lt_1_and_linearized_modes",
+      "oscillator_eigenvalues": [
+        "(-1 + I*g)/tau",
+        "(-1 - I*g)/tau"
+      ],
+      "euler_contraction_sq_at_g_half": "361/400",
+      "pure_decay_rate": "-2/tau",
+      "ok": true
+    },
+    {
+      "name": "readout_strong_convexity_and_hessian_audit",
+      "strong_convexity_modulus": "2*alpha",
+      "hessian_excess_det": "(dt/T)^2*(r00*r11 - r01*r10)^2",
+      "concrete_unique_opt": {
+        "w0": "-1/2",
+        "w1": "1/2",
+        "bz": "3"
+      },
+      "ok": true
+    },
+    {
+      "name": "jacobian_regularizer_direct_derivative_and_hessian",
+      "entries_verified": 4,
+      "hessian_is_diagonal_psd": true,
+      "ok": true
+    },
+    {
+      "name": "jpca_skew_symmetric_energy_conservation_and_params",
+      "jpca_d_norm_sq_dt": 0,
+      "N_units": 300,
+      "I_inputs": 7,
+      "C_conditions": 27,
+      "M_muscles_J_N": [
+        7,
+        8
+      ],
+      "ok": true
+    }
+  ],
+  "sha256": "9a66055783d854cf7125327f68cd876ee1e038ee2ca4dee599ed196dbe535ef2"
+}

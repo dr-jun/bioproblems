@@ -1,0 +1,113 @@
+{
+  "id": "large-scale-comparison-machine-1039c8sc00148k",
+  "title": "Large-scale comparison of machine learning methods for drug target prediction on ChEMBL",
+  "title_ko": "ChEMBL 대규모 약물 표적 예측 벤치마크의 라플라시안 보정 나이브 베이즈 가중치, ROC-AUC 대칭성 및 가상-대리 분석 불일치 경계",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Mayr A, Klambauer G, Unterthiner T, Steijaert M, Wegner JK, Ceulemans H, Clevert DA, Hochreiter S (2018), Large-scale comparison of machine learning methods for drug target prediction on ChEMBL, Chemical Science 9:5441–5451 (PMC6011237)",
+    "authors": [
+      "Andreas Mayr",
+      "Günter Klambauer",
+      "Thomas Unterthiner",
+      "Marvin Steijaert",
+      "Jörg K. Wegner",
+      "Hugo Ceulemans",
+      "Djork-Arné Clevert",
+      "Sepp Hochreiter"
+    ],
+    "year": 2018,
+    "doi": "10.1039/c8sc00148k",
+    "arxiv": null,
+    "url": "https://doi.org/10.1039/c8sc00148k",
+    "target_ref": "Chemical Science 9:5441–5451 · PMID:30155234 · PMC6011237 · 316 cites · RCR 13.5"
+  },
+  "biological_context": "High-throughput screening across enzymes, receptors, ion channels, and toxicity pathways (such as CYP450 isoforms, ERK, and Tox21) is slow and costly in wet-lab drug discovery. Mayr et al. benchmarked nine machine-learning families on 456,331 ChEMBL compounds and 1,310 assays under nested cluster-cross-validation (eliminating compound-series and hyperparameter-selection bias), showing that multitask deep neural networks outperform classical baselines and match surrogate in vitro assays across 22 matched target pairs.",
+  "biological_context_ko": "신약개발에서 효소·수용체·이온채널 및 CYP450·ERK 같은 독성·표적 경로에 대한 대규모 습식(in vitro) 생물검정은 막대한 시간과 비용이 소요됩니다. Mayr 등(2018)은 456,331개 ChEMBL 화합물과 1,310개 검정에 대해 중첩 군집 교차검증으로 9개 기계학습 방법을 비교하여, 다중과제 심층신경망이 기존 기법을 능가하고 22개 동일 표적 대리(surrogate) 시험관 검정에 필적하는 가상 검정 정확도를 달성함을 보였습니다.",
+  "mathematical_statement": "For the ChEMBL large-scale virtual assay ML benchmark (Mayr et al. 2018, Methods 'Naive bayes (NB) statistics', Results Table 1–3, citing Xia et al. 2004 Ref. 68 and Hanley & McNeil 1982 Ref. 50): (1) prove that Laplacian-adjusted Naive Bayes posterior probability P_corr(A, B, p, K) = (A + p·K)/(B + K) lies strictly in (0, 1) for all 0 ≤ A ≤ B, p ∈ (0, 1), K > 0, ensuring finiteness of both the Pipeline Pilot log-enrichment weight w_NB = log(P_corr/p) ∈ [log(K/(B+K)), log(1/p)] (reducing to log((A+1)/(p·B+1)) at K = 1/p) and the exact posterior-to-prior log-odds weight LOR = log((P_corr(1-p))/((1-P_corr)p)), with exact positive derivative ∂w_NB/∂A = 1/(A + p·K), strict monotonicity in active count A, and exact vanishing iff A = p·B (independence); (2) prove that the tie-aware Mann–Whitney U / ROC-AUC statistic lies in [0, 1], satisfies exact score-negation and label-swap inversion symmetries AUC(-s) = 1 - AUC(s) and AUC(sNeg, sPos) = 1 - AUC(sPos, sNeg), equals 1/2 on constant scores, is invariant under any strictly increasing score transform (e.g., FNN logistic sigmoid), and attains 1 (resp. 0) iff every active strictly exceeds (resp. falls below) every inactive; (3) prove the exact binary double-error parity identity disc(yVirt, yTrue) = disc(yVirt, ySurr) + disc(ySurr, yTrue) - 2·jointDisc(yVirt, ySurr, yTrue), the metric triangle bound, the two-sided inter-assay discordance sandwich |acc_virt - acc_surr| ≤ disc(yVirt, ySurr) ≤ 2 - acc_virt - acc_surr, and the surrogate-to-ground-truth virtual assay accuracy transfer bounds.",
+  "equations": [
+    "P_corr(A, B, p, K) = (A + p·K) / (B + K),   w_NB(A, B, p, K) = log(P_corr / p)",
+    "w_NB(A, B, p, 1/p) = log((A + 1) / (p·B + 1)),   ∂w_NB/∂A = 1 / (A + p·K)",
+    "LOR(A, B, p, K) = log((P_corr·(1 - p)) / ((1 - P_corr)·p))",
+    "ROC-AUC(s⁺, s⁻) = (1 / (m·n)) ∑_{i=1}^m ∑_{j=1}^n (1_{s⁺_i > s⁻_j} + (1/2)·1_{s⁺_i = s⁻_j})",
+    "disc(y_virt, y_true) = disc(y_virt, y_surr) + disc(y_surr, y_true) - 2·jointDisc(y_virt, y_surr, y_true)",
+    "|acc(y_virt, y_true) - acc(y_surr, y_true)| ≤ disc(y_virt, y_surr) ≤ 2 - acc(y_virt, y_true) - acc(y_surr, y_true)"
+  ],
+  "open_question": "Establishing tight distribution-free generalization bounds for multitask deep virtual assays across novel chemical scaffolds separated by a Jaccard single-linkage distance threshold—explaining quantitatively when multitask feature transfer beats surrogate in vitro assays on sparse ChEMBL targets—remains open.",
+  "open_question_ko": "Jaccard 단일연결 거리 임계값으로 분리된 미지 화학 골격(scaffold) 영역에서 다중과제 심층 가상 검정이 희소 ChEMBL 표적의 대리 시험관 검정을 언제 능가하는지 정량화하는 분포무관 일반화 이론 경계는 여전히 미해결 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Under ChEMBL prior p = 1/100, K = 100 (= 1/p), B = 200, independence (A = 2) yields P_corr = 1/100 and w_NB = 0, whereas 10x enrichment (A = 20) shrinks P_corr from 0.10 to 7/100 (w_NB = log 7); a 2x2 test fold attains exact ROC-AUC = 3/4, and a 4-compound virtual-vs-surrogate witness satisfies acc_virt = 1, acc_surr = 1/2, disc(yVirt, ySurr) = 1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ChEMBLVirtualAssayNB.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ChEMBLVirtualAssayNB.lean"
+    ],
+    "certificate_script": "certificates/large-scale-comparison-machine-1039c8sc00148k/verify.py",
+    "certificate_json": "certificates/large-scale-comparison-machine-1039c8sc00148k/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mathematical foundations of the ChEMBL virtual assay benchmark: Laplacian Naive Bayes, ROC-AUC, and virtual-vs-surrogate discordance",
+      "label_ko": "ChEMBL 가상 검정 벤치마크의 수학적 토대: 라플라시안 나이브 베이즈, ROC-AUC 및 가상-대리 불일치 경계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Laplacian-adjusted Naive Bayes weight regularity/monotonicity/independence, exact Mann–Whitney ROC-AUC bounds and symmetries, and binary virtual-vs-surrogate assay discordance bounds verified in Lean 4 (L1) and SymPy (L2); out-of-scaffold multitask generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Laplacian NB feature log-enrichment/log-odds weights, Mann–Whitney ROC-AUC bounds & symmetries, and binary assay discordance bounds",
+      "label_ko": "라플라시안 NB 특성 가중치, Mann–Whitney ROC-AUC 경계·대칭성 및 이진 검정 불일치 경계",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ChEMBLVirtualAssayNB.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, Real.log, and Finset exact combinatorial identities."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic NB derivatives, ROC-AUC sigmoid invariance, Table 2 (22 pairs) discordance & Table 3 cluster-CV optimism audit",
+      "label_ko": "기호 NB 도함수, ROC-AUC 시그모이드 불변성, Table 2(22쌍) 불일치 및 Table 3 군집 교차검증 편향 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/large-scale-comparison-machine-1039c8sc00148k/verify.py",
+      "note": "SymPy exact symbolic and rational benchmark audit certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Out-of-cluster scaffold transfer generalization bounds for multitask deep virtual assays on sparse ChEMBL targets",
+      "label_ko": "희소 ChEMBL 표적에서 미지 화학 골격에 대한 다중과제 심층 가상 검정의 전이 일반화 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery generalization problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC6011237",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6011237/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Mayr et al. (2018) Chemical Science ChEMBL virtual assay ML benchmark, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "neural-network-that-finds-oi101038nn4042",
+  "title": "A neural network that finds a naturalistic solution for the production of muscle activity",
+  "title_ko": "운동피질 정규화 순환신경망(RNN)의 유계 불변 상자, 연산자 노름 축약 안정성 및 근전도(EMG) 정규화 손실의 볼록성",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Sussillo D, Churchland MM, Kaufman MT, Shenoy KV (2015), A neural network that finds a naturalistic solution for the production of muscle activity, Nature Neuroscience 18:1025–1033 (PMC5113297)",
+    "authors": [
+      "David Sussillo",
+      "Mark M Churchland",
+      "Matthew T Kaufman",
+      "Krishna V Shenoy"
+    ],
+    "year": 2015,
+    "doi": "10.1038/nn.4042",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/nn.4042",
+    "target_ref": "Nature Neuroscience 18:1025–1033 · PMID:26075643 · PMC5113297 · 358 cites · RCR 11.3"
+  },
+  "biological_context": "Primary motor cortex (M1) and dorsal premotor cortex (PMd) transform preparatory states into temporally multiphasic descending muscle commands (EMG) during arm reaching. Sussillo et al. (2015) trained continuous-time recurrent neural networks (N = 300 units, τ = 50 ms, I = 7 inputs across C = 27 reach conditions and M = 7–8 upper-arm muscles) solely to reproduce primate EMG; only when strongly regularized via weight L2, firing-rate, and recurrent Jacobian penalties did the RNN spontaneously converge on a single-fixed-point low-dimensional rotational oscillator matching recorded M1/PMd population dynamics (jPCA frequencies 0.9–2.4 Hz and CCA).",
+  "biological_context_ko": "일차운동피질(M1)과 등쪽전운동피질(PMd)은 준비기 신경 상태를 팔 뻗기 동작의 다상성 근전도(EMG) 명령으로 변환합니다. Sussillo 등(2015)은 영장류 EMG만 재현하도록 연속시간 순환신경망(N = 300, τ = 50 ms, 27개 뻗기 조건, 7–8개 근육)을 학습시켰으며, 가중치 L2·발화율·야코비안 정규화를 강하게 적용할 때만 단일 고정점 주변의 저차원 회전 진동기 동역학이 자발적으로 출현하여 실제 M1/PMd 기록(jPCA 0.9–2.4 Hz 및 CCA)과 일치함을 보였습니다.",
+  "mathematical_statement": "For the Sussillo–Shenoy continuous-time regularized motor-cortex RNN (Nat. Neurosci. 2015, Online Methods 'RNN definition', 'Training the network', 'Model hyperparameters', and 'Fixed-point finding'): (1) for τ ẋ_i = -x_i + ∑_k J_{ik} φ(x_k) + ∑_k B_{ik} u_k + b_i^x with saturating firing-rate nonlinearity φ ∈ {tanh, max(0, tanh)}, prove exact saturation |φ(z)| < 1, 1-Lipschitzness, boundary inwardness, continuous-time exponential trapping and forward invariance of the coordinate box |x_i| ≤ ‖J‖_∞ + ‖Bu‖_∞ + |b_i^x|, equilibrium containment, and forward-Euler invariance for 0 ≤ Δt ≤ τ (including Δt = τ/10 = 5 ms); (2) prove contraction stability when ‖J‖_2 ≤ g < 1 (and Frobenius domination ‖J‖_F ≤ g ⇒ ‖J‖_2 ≤ g): continuous-time exponential decay ‖x(t) - y(t)‖_2^2 ≤ exp(-2(1-g)t/τ) ‖x(0) - y(0)‖_2^2, global fixed-point uniqueness, exact timescale-τ decay of linearized perturbations in the R_J = 0 limit, and Euler contraction factor (1 - (Δt/τ)(1-g))^2 < 1; (3) for linear readout z_m = ∑_k W_{mk} r_k + b_m^z and regularized EMG loss E_R = E + α R_{L2} + β R_{FR} + γ R_J, prove non-negativity 0 ≤ E ≤ E_R, joint convexity in (W, b^z) and exact 2α-strong convexity in W, uniqueness of the global readout minimizer (W*, b^{z*}) for α > 0, exact direct partial derivative ∂R_J/∂J_{kl} = (2/(CT)) ∑_{c,s} J_{kl} (r'_l(c,s))^2 Δt, and convexity of R_J in J.",
+  "equations": [
+    "τ ẋ_i(t) = -x_i(t) + ∑_{k=1}^N J_{ik} r_k(t) + ∑_{k=1}^I B_{ik} u_k(t) + b_i^x,   r_k = φ(x_k) ∈ {tanh(x_k), max(0, tanh(x_k))}",
+    "z_m(t) = ∑_{k=1}^N W_{mk} r_k(t) + b_m^z",
+    "|x_i(t)| ≤ e^{-t/τ} |x_i(0)| + (1 - e^{-t/τ}) (‖J‖_∞ + sup_{s≥0} ‖Bu(s)‖_∞ + |b_i^x|)",
+    "‖x(t) - y(t)‖_2^2 ≤ exp(-2(1 - g)t / τ) ‖x(0) - y(0)‖_2^2   for ‖J‖_2 ≤ g < 1",
+    "E_R = E + α R_{L2} + β R_{FR} + γ R_J,   R_J = (1/(CT)) ∑_c ∫_0^T ‖∂(J r)/∂x‖_F^2 dt"
+  ],
+  "open_question": "Analytically characterizing the critical regularization regime (α, β, γ) and recurrent gain g > 1 under which Hessian-Free optimization of a non-convex multi-condition EMG objective provably collapses chaotic dynamics into a single-fixed-point low-dimensional rotational oscillator matching primate motor-cortex population geometry (and incorporating closed-loop sensory feedback and spinal cord circuits) remains an open mathematical neuroscience problem.",
+  "open_question_ko": "비볼록 다조건 EMG 목적함수의 헤시안-프리(HF) 최적화에서 어떤 정규화 강도 (α, β, γ)와 재귀 이득 g > 1 영역이 혼돈 동역학을 영장류 운동피질의 단일 고정점 저차원 회전 진동기 기하학으로 필연적으로 붕괴시키는지(그리고 감각 피드백 및 척수 회로를 포함한 폐루프 확장)에 대한 엄밀한 해석적 규명은 여전히 미해결 수리뇌과학 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Instantiated with Sussillo et al. (2015) exact time constant τ = 50 ms (1/20 s), Euler step Δt = τ/10 = 5 ms (1/200 s), 2D skew-symmetric rotational matrix J = [[0, 1/4], [-1/4, 0]] (‖J‖_∞ = 1/4, ‖J‖_F^2 = 1/8 ≤ (1/2)^2), input B = [[1/2], [0]], u = [1], and bias b^x = [1/8, 0], yielding exact box radius 7/8 and per-step Euler squared contraction factor 361/400 < 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MotorCortexRNNDynamics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MotorCortexRNNDynamics.lean"
+    ],
+    "certificate_script": "certificates/neural-network-that-finds-oi101038nn4042/verify.py",
+    "certificate_json": "certificates/neural-network-that-finds-oi101038nn4042/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dynamical stability, regularization geometry, and emergent rotational oscillators in motor-cortex RNNs",
+      "label_ko": "운동피질 정규화 순환신경망의 동역학 안정성, 정규화 기하학 및 회전 진동기 출현 기전",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Continuous-time invariant box trapping, g < 1 contraction & fixed-point uniqueness, readout strong convexity, and Jacobian regularizer exact direct derivative verified in Lean 4 (L1) and SymPy (L2); global non-convex convergence to low-dimensional rotational dynamics for g > 1 remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Continuous-time RNN invariant box trapping, ‖J‖_2 ≤ g < 1 contraction decay, readout 2α-strong convexity & R_J direct derivative",
+      "label_ko": "연속시간 RNN 불변 상자 포획, ‖J‖_2 ≤ g < 1 축약 감쇠, 출력 가중치 2α-강볼록성 및 R_J 직접 편도함수",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MotorCortexRNNDynamics.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt integrating-factor ODE bounds, Cauchy-Schwarz Frobenius-to-operator domination, and exact quadratic convexity identities."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic ODE boundary flux, damped-oscillator eigenvalues, readout Hessian strong convexity, R_J direct gradient/Hessian & jPCA norm conservation",
+      "label_ko": "기호 ODE 경계 유속, 감쇠 진동기 고유값, 출력 헤시안 강볼록성, R_J 직접 기울기·헤시안 및 jPCA 노름 보존 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/neural-network-that-finds-oi101038nn4042/verify.py",
+      "note": "SymPy exact symbolic certificate across 5 independent checks."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global non-convex optimization theory explaining spontaneous emergence of single-fixed-point quasi-oscillatory dynamics under strong R_J regularization for g > 1",
+      "label_ko": "g > 1 영역에서 강한 야코비안 정규화(R_J) 하에 단일 고정점 준진동 동역학이 자발 출현하는 비볼록 전역 최적화 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience and nonlinear dynamical systems problem."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC5113297",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5113297/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Sussillo et al. (2015) Nature Neuroscience regularized motor-cortex RNN dynamics, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

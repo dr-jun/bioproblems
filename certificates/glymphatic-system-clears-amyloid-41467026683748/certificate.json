@@ -1,0 +1,58 @@
+{
+  "problem_id": "glymphatic-system-clears-amyloid-41467026683748",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "mass_balance_and_lyapunov_sos",
+      "column_sums": [
+        "0",
+        "0",
+        "0",
+        "-k4e",
+        "-k5e",
+        "0"
+      ],
+      "lyapunov_sos_residual": 0,
+      "ok": true
+    },
+    {
+      "name": "metzler_and_hurwitz_spectrum",
+      "metzler_offdiag_nonneg": true,
+      "abeta42_slowest_eigenvalue_hr_inv": -0.007229,
+      "ptau_slowest_eigenvalue_hr_inv": -0.006826,
+      "all_eigenvalues_strictly_negative": true,
+      "ok": true
+    },
+    {
+      "name": "exact_steady_state_and_sensitivities",
+      "steady_state_residual_zero": true,
+      "mass_partition_exact": true,
+      "plasma_isf_ratio_formula": "(k24 + k_out*k34/(k_in + k34))/k4e",
+      "d_ratio_d_alpha_formula": "k_out*k34^2/(k4e*(alpha*k_in + k34)^2)",
+      "ok": true
+    },
+    {
+      "name": "table1_sleep_vs_wake_exact_rationals",
+      "abeta42_plasma_alpha_half": "1810/451",
+      "abeta42_plasma_alpha_one": "190/39",
+      "abeta42_plasma_alpha_three_half": "5030/953",
+      "abeta42_ratio_alpha_one": "171/2000",
+      "ptau_plasma_alpha_one": "1510/331",
+      "ptau_ratio_alpha_one": "151/2000",
+      "ok": true
+    },
+    {
+      "name": "fig1bc_8h_transient_ratio_discrimination",
+      "ab42_ab40_ratio_null_8h": 1.10792,
+      "ab42_ab40_ratio_glymph_1p5x_8h": 1.17705,
+      "ab42_ab40_ratio_release_1p25x_8h": 1.03974,
+      "ptau_nptau_ratio_null_8h": 1.09889,
+      "ptau_nptau_ratio_glymph_1p5x_8h": 1.16948,
+      "ptau_nptau_ratio_release_1p25x_8h": 1.03675,
+      "ok": true
+    }
+  ],
+  "sha256": "7a87d2c4405a892c7fd79adec11bad0a505717e02f886b009bae13015bdd3ed7"
+}

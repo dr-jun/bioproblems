@@ -1,0 +1,110 @@
+{
+  "id": "brain-wide-neuronal-dynamics-038nature11057",
+  "title": "Brain-wide neuronal dynamics during motor adaptation in zebrafish",
+  "title_ko": "제브라피시 운동 적응의 폐루프 시각-운동 이득 재보정, 지수 수렴 및 이득 전환 과도 비대칭성",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Ahrens MB, Li JM, Orger MB, Robson DN, Schier AF, Engert F, Portugues R (2012), Brain-wide neuronal dynamics during motor adaptation in zebrafish, Nature 485(7399):471–477 (PMC3618960)",
+    "authors": [
+      "Misha B Ahrens",
+      "Jennifer M Li",
+      "Michael B Orger",
+      "Drew N Robson",
+      "Alexander F Schier",
+      "Florian Engert",
+      "Ruben Portugues"
+    ],
+    "year": 2012,
+    "doi": "10.1038/nature11057",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/nature11057",
+    "target_ref": "Nature 485(7399):471–477 · PMID:22622571 · PMC3618960 · 498 cites · RCR 12.8"
+  },
+  "biological_context": "To stabilize position against water flow during the optomotor response, larval zebrafish must continuously recalibrate motor burst strength when muscle efficacy, water viscosity, or optic-flow distance changes. Ahrens et al. (2012) combined panneuronal two-photon GCaMP2 calcium imaging (9,814 units across 32 paralyzed 6–7 dpf larvae) with a 60 Hz closed-loop fictive virtual-reality simulator (baseline grating speed 1 cm/s, feedback gain switched 2–5× between low and high regimes), identifying four brain-wide functional neuronal classes (gain-down α, motor β, gain-up γ, motor-off δ) and showing via infrared laser lesions that the inferior olive is necessary for visuomotor gain adaptation.",
+  "biological_context_ko": "제브라피시 유생은 물살에 맞서 위치를 안정화하는 시각운동반응(OMR) 동안 근력·점도·시각 거리 변화에 맞추어 운동 출력 강도를 지속적으로 재보정해야 합니다. Ahrens 등(2012)은 마비된 6–7 dpf 제브라피시 32마리(9,814개 단위)에서 전뇌 이광자 GCaMP2 칼슘 이미징과 60 Hz 폐루프 가상현실 수영 시뮬레이터(기저 격자 속도 1 cm/s, 이득 2–5배 전환)를 결합하여 4개 기능 신경군(α·β·γ·δ)을 규명하고, 하올리브핵 레이저 병변이 이득 적응에 필수적임을 밝혔습니다.",
+  "mathematical_statement": "For the zebrafish closed-loop fictive virtual-reality visuomotor adaptation system (Ahrens et al. 2012, Methods 1 & Results): (1) under closed-loop stimulus velocity v_stim(m) = v₀ - g·m (dual to virtual fish velocity v_fish = -v₀ + g·m, baseline v₀ = 1 cm/s), prove exact zero-drift recalibration m*(g) = v₀ / g is unique, positive, characterizes undershoot/overshoot slip signs, strictly decreases in gain g with derivative -v₀ / g², and is convex on (0, ∞); (2) under proportional error adaptation dm/dt = k·v_stim(m) (k > 0), prove m(t) = v₀/g + (m₀ - v₀/g)·exp(-k·g·t) preserves the unadapted first-bout drive m(0) = m₀, solves the ODE identically, decays retinal slip as v_stim(0)·exp(-k·g·t), converges monotonically to m*(g) as t → ∞, and contracts squared motor error at rate 2·k·g; (3) prove that switching between adapted low- and high-gain states (0 < g_low < g_high) yields opposite-sign instantaneous transients whose magnitude ratio |v_stim(g_low → g_high)| / |v_stim(g_high → g_low)|, steady motor drive ratio m*(g_low)/m*(g_high), and relaxation time-constant ratio τ(g_low)/τ(g_high) all equal g_high / g_low (bounded in [2, 5] in Methods 1), while net cycle-integrated spatial drift cancels identically to zero.",
+  "equations": [
+    "v_fish(m; v₀, g) = -v₀ + g·m = -v_stim(m; v₀, g),   v₀ = 1 cm/s",
+    "m*(g) = v₀ / g,   dm*/dg = -v₀ / g² < 0",
+    "dm/dt = k·(v₀ - g·m)  ⇒  m(t) = v₀/g + (m₀ - v₀/g)·exp(-k·g·t)",
+    "|v_stim(g_low → g_high)| / |v_stim(g_high → g_low)| = m*(g_low)/m*(g_high) = τ(g_low)/τ(g_high) = g_high / g_low ∈ [2, 5]"
+  ],
+  "open_question": "Whether short-term sensorimotor gain retention in larval zebrafish is implemented by cerebellar synaptic plasticity driven by inferior-olive climbing-fiber error signals, by persistent attractor dynamics across motor and motor-off hindbrain/cerebellar populations, or by a coupled mechanism—and what circuit law explains the complete anatomical/functional segregation (0% overlap) and asymmetry between gain-down and gain-up transient neuronal populations—remains an open problem.",
+  "open_question_ko": "제브라피시 유생의 단기 시각-운동 이득 기억이 하올리브핵 등반섬유 오차 신호에 의한 소뇌 시냅스 가소성으로 구현되는지, 운동·운동억제 신경군의 지속적 끌개(attractor) 동역학으로 유지되는지, 그리고 이득 감소(α)와 이득 증가(γ) 과도 신경군이 0% 중첩으로 완전히 분리·비대칭 모집되는 회로 원리는 여전히 미해결 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Baseline grating speed v₀ = 1 cm/s with low gain g_low = 1/2 and high gain g_high = 2 (bracketing natural gain 1 with ratio 4 ∈ [2, 5]) and error rate k = 1/2 yields m*(1/2) = 2, m*(2) = 1/2, gain-up transient -3 cm/s, gain-down transient +3/4 cm/s, exact ratio 4, time constants τ_low = 4 s and τ_high = 1 s, and zero net cycle drift."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SensorimotorGainAdaptation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SensorimotorGainAdaptation.lean"
+    ],
+    "certificate_script": "certificates/brain-wide-neuronal-dynamics-038nature11057/verify.py",
+    "certificate_json": "certificates/brain-wide-neuronal-dynamics-038nature11057/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Closed-loop visuomotor gain recalibration, exponential convergence, transient asymmetry, and olivocerebellar circuit mechanism in larval zebrafish",
+      "label_ko": "제브라피시 유생의 폐루프 시각-운동 이득 재보정, 지수 수렴, 과도 비대칭성 및 올리브-소뇌 회로 기전",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Closed-loop zero-drift recalibration, proportional-error exponential convergence, exact g_high/g_low transient asymmetry ratio, and periodic cycle drift cancellation verified in Lean 4 (L1) and SymPy (L2); underlying olivocerebellar synaptic vs. attractor circuit implementation remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact zero-drift motor recalibration m*(g) = v₀/g, ODE exponential convergence, g_high/g_low transient ratio, and cycle drift conservation",
+      "label_ko": "영-표류 운동 재보정 m*(g)=v₀/g, 비례오차 ODE 지수 수렴, g_high/g_low 과도 비대칭비 및 주기 표류 보존",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SensorimotorGainAdaptation.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, Filter.Tendsto, and strict monotonicity/convexity."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic ODE residual, improper cycle-drift integration, transient ratio, and Methods 1 parameter audit",
+      "label_ko": "기호 ODE 잔차, 주기 누적 표류 이상적분, 이득 전환 과도비 및 Methods 1 매개변수 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/brain-wide-neuronal-dynamics-038nature11057/verify.py",
+      "note": "SymPy exact symbolic and rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Mechanistic olivocerebellar circuit theory distinguishing climbing-fiber synaptic plasticity from persistent attractor states and directional α/γ segregation",
+      "label_ko": "등반섬유 시냅스 가소성 대 지속 끌개 상태 및 이득 증감(α/γ) 신경군 완전 분리를 설명하는 올리브-소뇌 회로 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open systems-neuroscience mechanistic problem from Discussion & Fig. 4–6."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC3618960",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3618960/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Ahrens et al. (2012) Nature zebrafish brain-wide motor adaptation, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

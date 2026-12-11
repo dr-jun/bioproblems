@@ -1,0 +1,109 @@
+{
+  "id": "movie-viewing-elicits-rich-4146702018717w",
+  "title": "Movie viewing elicits rich and reliable brain state dynamics",
+  "title_ko": "영화 시청 시 14개 뇌 네트워크 은닉 마르코프 모형(HMM) 뇌 상태 동역학의 확률 단순체 불변성, 기하 체류시간 모멘트 및 전환율 보존 법칙",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "van der Meer JN, Breakspear M, Chang LJ, Sonkusare S, Cocchi L (2020), Movie viewing elicits rich and reliable brain state dynamics, Nature Communications 11:5004 (PMC7536385)",
+    "authors": [
+      "Johan N van der Meer",
+      "Michael Breakspear",
+      "Luke J Chang",
+      "Saurabh Sonkusare",
+      "Luca Cocchi"
+    ],
+    "year": 2020,
+    "doi": "10.1038/s41467-020-18717-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-020-18717-w",
+    "target_ref": "Nature Communications 11:5004 · PMID:33020473 · PMC7536385 · 174 cites · RCR 9.8"
+  },
+  "biological_context": "Adaptive perception requires integrating naturalistic audiovisual streams with intrinsic whole-brain network activity. Using a 10-state Hidden Markov Model (HMM) fitted to 20,860 × 14 temporally concatenated fMRI timepoints across 14 canonical brain networks (TR = 2.2 s, 14 dual-session participants scanned 3 months apart during 8-min rest and 20-min viewing of The Butterfly Circus), van der Meer et al. (2020) showed that resting-state dynamics are predominantly bistable (long dwell times in states 5 and 9), whereas movie viewing induces faster multistate turnaround tightly aligned to narrative features, autonomic physiology (heart rate and pupil diameter), and subjective engagement.",
+  "biological_context_ko": "적응적 지각은 자연스러운 시청각 자극을 뇌의 내재적 대규모 네트워크 활동과 동적으로 통합함으로써 이루어집니다. van der Meer 등(2020)은 14개 표준 뇌 네트워크의 20,860×14 fMRI 시계열(TR = 2.2초, 3개월 간격 2회 측정 14명, 휴식 8분 및 영화 20분)에 10개 상태 은닉 마르코프 모형(HMM)을 적합시켜, 휴식 상태는 상태 5·9 중심의 긴 체류시간을 갖는 쌍안정 동역학을 보이는 반면 영화 시청 시에는 서사 사건·자율신경 생리(심박수·동공 직경)·주관적 몰입도와 정렬된 빠른 다중상태 전환이 유도됨을 규명했습니다.",
+  "mathematical_statement": "For the 14-network, 10-state discrete-time Hidden Markov Model of whole-brain fMRI dynamics (van der Meer et al. 2020, Methods 'Hidden Markov Model (HMM)' & Figs. 4–5): (1) prove that any (generally asymmetric) row-stochastic transition matrix P ∈ ℝ^{n×n} satisfies 0 ≤ P_{ij} ≤ 1, leaves the state probability simplex Δ^{n-1} invariant under one-step updates (p P)_j = ∑_i p_i P_{ij}, is closed under matrix multiplication and multi-step powers P^k with associative propagation, and is L¹ (total-variation) non-expansive; (2) prove exact infinite-series (HasSum) normalization, mean E[D_i] = 1/(1 - P_{ii}), second moment E[D_i^2] = (1 + P_{ii})/(1 - P_{ii})^2, and variance Var(D_i) = P_{ii}/(1 - P_{ii})^2 for the geometric dwell-time distribution P(D_i = m + 1) = (1 - P_{ii}) P_{ii}^m (P_{ii} ∈ [0, 1)), together with exact derivatives, strict monotonicity in P_{ii}, and physical TR = 2.2 s scaling; (3) prove fractional occupancy / switching-rate conservation SR(P, π) = ∑_i ∑_{j ≠ i} π_i P_{ij} = 1 - ∑_i π_i P_{ii} = ∑_i π_i / E[D_i], the Cauchy–Schwarz turnaround bound 1 ≤ (∑_i π_i E[D_i])·SR(P, π), dwell-time envelope bounds, per-state stationary flow balance, and the exact 2-state bistable equilibrium SR = 2pq/(p + q) = 2/(E[D_5] + E[D_9]).",
+  "equations": [
+    "(p P)_j = ∑_{i=1}^K p_i P_{ij},   ∑_{j=1}^K P_{ij} = 1,   P_{ij} ≥ 0   (K = 10 states, M = 14 BNs)",
+    "P(D_i = k) = (1 - P_{ii}) P_{ii}^{k-1},   E[D_i] = 1 / (1 - P_{ii}),   Var(D_i) = P_{ii} / (1 - P_{ii})^2",
+    "E[T_i] = TR · E[D_i] = 2.2 / (1 - P_{ii}) s",
+    "SR(P, π) = ∑_i ∑_{j ≠ i} π_i P_{ij} = 1 - ∑_i π_i P_{ii} = ∑_i π_i / E[D_i]"
+  ],
+  "open_question": "The discrete-state whole-brain HMM is a statistical generative fit over 14 coarse-grained networks that enforces abrupt global switches rather than continuously mixed neural states or hierarchically nested regional timescales; deriving biophysical dynamical models that simultaneously capture regional multiscale event segmentation, autonomic visceral coupling, and test–retest clinical biomarkers in large cohorts remains open.",
+  "open_question_ko": "14개 거시 뇌 네트워크 기반의 전뇌 이산상태 HMM은 연속적으로 혼합된 신경 상태나 영역별 계층적 다중 시간척도를 직접 반영하지 못하는 통계적 적합 모형이므로, 국소 서사 분절의 다중 시간척도·자율신경계 결합·대규모 임상 코호트에서의 재검사 신뢰도 바이오마커를 동시에 설명하는 생물물리 동역학 모형 정립은 여전히 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Exact cohort dimensions verified (14 networks, 10 states, 14 × 1,490 = 20,860 concatenated timepoints, 90 off-diagonal transitions, 9 × 2.2 s = 19.8 s sliding window); asymmetric resting-state bistable witness (p = 1/10, q = 1/5) gives E[D_5] = 10 TR (22 s), Var(D_5) = 90 TR², π = (2/3, 1/3), SR_rest = 2/15, strictly slower than a 10-state movie benchmark (P_ii = 7/10, E[T] = 22/3 s ≈ 7.33 s, SR_movie = 3/10)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BrainStateHMMDynamics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BrainStateHMMDynamics.lean"
+    ],
+    "certificate_script": "certificates/movie-viewing-elicits-rich-4146702018717w/verify.py",
+    "certificate_json": "certificates/movie-viewing-elicits-rich-4146702018717w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Discrete-time HMM brain state dynamics, geometric dwell-time laws, switching-rate conservation, and biophysical multiscale neural modelling",
+      "label_ko": "이산시간 HMM 뇌 상태 동역학, 기하 체류시간 법칙, 전환율 보존 및 생물물리 다중시간척도 신경 모형",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Simplex invariance & L¹ contraction, exact geometric dwell-time moments (HasSum), and switching-rate / dwell-time flux conservation verified in Lean 4 (L1) and SymPy (L2); continuous biophysical and hierarchically nested multiscale generative neural models remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Row-stochastic simplex invariance & L¹ contraction, exact geometric dwell-time mean/variance (HasSum), and switching-rate conservation SR = 1 - ∑ π_i P_ii = ∑ π_i / E[D_i]",
+      "label_ko": "행확률 행렬의 단순체 불변성·L¹ 축소성, 기하 체류시간 평균·분산의 무한급수 엄밀 증명 및 전환율 보존 법칙",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BrainStateHMMDynamics.lean",
+      "note": "Lean 4 verified with Mathlib HasSum, HasDerivAt, Matrix powers, and Cauchy–Schwarz turnaround inequality."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic 3×3 & concrete 10×10 HMM transition invariance, PGF/series dwell-time moment audit, and rest-vs-movie turnaround verification",
+      "label_ko": "기호 3×3 및 10×10 HMM 전이 불변성, 확률생성함수 기반 체류시간 모멘트 검증 및 휴식-영화 전환 속도 비교",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/movie-viewing-elicits-rich-4146702018717w/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Biophysical generative models uniting continuous mixed brain states, hierarchically nested regional timescales, and clinical test–retest reliability",
+      "label_ko": "연속 혼합 뇌 상태·영역별 계층적 다중 시간척도·임상 재검사 신뢰도를 통합하는 생물물리 생성 모형",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open systems and computational neuroscience problem highlighted in van der Meer et al. (2020) Discussion."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC7536385",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7536385/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for van der Meer et al. (2020) Nature Communications brain-state HMM dynamics, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

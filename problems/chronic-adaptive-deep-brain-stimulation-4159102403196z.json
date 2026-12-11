@@ -1,0 +1,127 @@
+{
+  "id": "chronic-adaptive-deep-brain-stimulation-4159102403196z",
+  "title": "Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson's disease: a blinded randomized feasibility trial",
+  "title_ko": "파킨슨병 만성 적응형 뇌심부자극술(aDBS)의 이중임계 이력 피드백 제어, 램프율 안전 창 불변성 및 듀티사이클 TEED 에너지 정밀 스케일링",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Oehrn CR, Cernera S, Hammer LH, Shcherbakova M, Yao J, Hahn A, Wang S, Ostrem JL, Little S, Starr PA (2024), Chronic adaptive deep brain stimulation versus conventional stimulation in Parkinson's disease: a blinded randomized feasibility trial, Nature Medicine 30:3345–3356 (PMC11826929)",
+    "authors": [
+      "Carina R. Oehrn",
+      "Stephanie Cernera",
+      "Lauren H. Hammer",
+      "Maria Shcherbakova",
+      "Jiaang Yao",
+      "Amelia Hahn",
+      "Sarah Wang",
+      "Jill L. Ostrem",
+      "Simon Little",
+      "Philip A. Starr"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41591-024-03196-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41591-024-03196-z",
+    "target_ref": "Nature Medicine 30:3345–3356 · PMID:39160351 · PMC11826929 · 206 cites · RCR 37.3"
+  },
+  "biological_context": "Conventional constant-amplitude subthalamic nucleus deep brain stimulation (cDBS) leaves Parkinson's disease patients with residual motor fluctuations (bradykinesia/dystonia in low-dopamine states versus dyskinesia/dysarthria in high-dopamine states) over the levodopa pharmacokinetic cycle. Oehrn et al. (2024) conducted a blinded randomized crossover trial of embedded chronic adaptive DBS (aDBS) driven by stimulation-entrained gamma oscillations (half the stimulation frequency, e.g. 65 Hz during 130 Hz DBS) as a high-dopaminergic biomarker, reducing awake time with the most bothersome motor symptom by 16.3% and improving quality of life via dual-threshold hysteresis control with ramp-rate clamping.",
+  "biological_context_ko": "기존 일정진폭 뇌심부자극술(cDBS)은 파킨슨병 환자의 레보도파 약동학 주기에 따른 저도파민(서동증·근긴장이상) 및 고도파민(이상운동증·구음장애) 잔여 운동 변동을 완전히 해소하지 못합니다. Oehrn 등(2024)은 130 Hz 자극의 1/2 부조화파인 자극-동기화 감마 진동(65 Hz)을 고도파민 생체표지자로 활용하는 이중임계 이력(hysteresis) 및 램프율 제한 적응형 DBS(aDBS)의 맹검 무작위 교차 임상시험에서 주요 불편 증상 시간을 16.3% 단축하고 삶의 질을 유의하게 개선했습니다.",
+  "mathematical_statement": "For the embedded closed-loop Parkinson's aDBS feedback controller of Oehrn et al. (2024, Nature Medicine Methods Steps 5–6, Extended Data Fig. 2c–e, Fig. 6a–f, and Methods TEED evaluation with R = 1000 Ω per McAuley 2020): (1) prove for the 3-state dual-threshold hysteresis policy (θ_low < θ_high) on a high-dopamine entrained-gamma linear detector that the policy induces an exact 3-region partition, is antitone in biomarker level x, preserves [I_low, I_high], is idempotent, exhibits strict path-dependent deadband memory, rejects centered noise |η| ≤ (θ_high − θ_low)/2 with zero erroneous transitions, and requires a strict swing |x₁ − x₂| > θ_high − θ_low to reverse state; (2) prove for the discrete ramp-rate clamped amplitude update I_{t+1} = I_t + max(−r, min(r, I* − I_t)) (r ≥ 0) exact slew boundedness |I_{t+1} − I_t| ≤ r, exact no-overshoot target contraction |I_{t+1} − I*| = max(0, |I_t − I*| − r), inductive forward invariance inside the clinical safety window [I_low, I_high] for arbitrary biomarker trajectories, zero drift in the noise buffer, and exact finite-step upward/downward ramp laws I_n = min(I_high, I_0 + n·r) and I_n = max(I_low, I_0 − n·r); (3) prove exact aDBS vs cDBS duty-cycle TEED savings 1 − (p·I_high² + (1−p)·I_low²)/I_c² with exact (f, pw, R) cancellation, exact upper-capped and on/off energy-saving formulas, the exact bidirectional break-even duty cycle 0 < p* = (I_c² − I_low²)/(I_high² − I_low²) < p_mean < 1 explaining higher TEED in Oehrn et al.'s trial (+15.4% daytime at p = 70.22%, +38.8% nighttime at p = 96.0%), and the exact quadratic variance excess (Jensen gap) p(1−p)(I_high − I_low)²·f·pw·R.",
+  "equations": [
+    "u(x; I_prev) = I_high (x < θ_low),  I_prev (θ_low ≤ x ≤ θ_high),  I_low (x > θ_high),   θ_low < θ_high",
+    "I_{t+1} = I_t + max(−r, min(r, u(x_t; I_t) − I_t)),   I_t ∈ [I_low, I_high],  |I_{t+1} − I_t| ≤ r",
+    "TEED(I) = I² · f · pw · R,   Savings(p) = 1 − (p·I_high² + (1 − p)·I_low²) / I_c²",
+    "p* = (I_c² − I_low²) / (I_high² − I_low²) < p_mean = (I_c − I_low) / (I_high − I_low)",
+    "TEED_aDBS(p) − TEED_const(Ī(p)) = p(1 − p)(I_high − I_low)² · f · pw · R"
+  ],
+  "open_question": "Automating patient-specific closed-loop calibration (jointly optimizing dual thresholds, onset/termination hold counts, blanking intervals, ramp rates, and sleep-aware multi-biomarker policies) with provable stability guarantees under longitudinal Parkinson's disease progression and levodopa pharmacokinetic drift in large multi-center cohorts remains open.",
+  "open_question_ko": "파킨슨병의 장기 진행과 레보도파 약동학 변동 하에서 이중 임계값·개시/종료 유지 횟수·블랭킹 구간·램프율 및 수면 인지 다중 생체표지자 정책을 자동 보정하고 대규모 다기관 코호트에서 폐루프 안정성을 이론적으로 보장하는 문제는 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Extended Data Fig. 2d–e window [2, 4] mA with I_c = 3 mA, θ_low = 10 < θ_high = 20, and r = 0.1 mA/s (20 s full ramp) witnesses path-dependent deadband outputs (4 vs 2 mA at x = 15), exact break-even duty p* = 5/12 < 1/2 = p_mean with −1/9 savings at p = 1/2; cohort median/mean parameters (I_c = 2.85, I_low = 2.28, I_high = 3.40 mA; p_day = 70.22%, p_night = 96.0%) witness negative savings (higher TEED), while upper-capped I_c = I_high = 4 mA at p = 1/2 yields exact 3/8 (37.5%) energy savings."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdaptiveDBSFeedbackControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdaptiveDBSFeedbackControl.lean"
+    ],
+    "certificate_script": "certificates/chronic-adaptive-deep-brain-stimulation-4159102403196z/verify.py",
+    "certificate_json": "certificates/chronic-adaptive-deep-brain-stimulation-4159102403196z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Safety, hysteresis noise immunity, energy scaling, and automated longitudinal calibration of closed-loop Parkinson's aDBS",
+      "label_ko": "파킨슨병 폐루프 aDBS의 안전 창 불변성, 이력 잡음 면역, 에너지 스케일링 및 장기 자동 보정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Dual-threshold hysteresis noise immunity, discrete ramp-rate safety invariance with exact reaching laws, and exact duty-cycle TEED savings / Jensen variance excess are verified in Lean 4 (L1) and SymPy (L2); automated longitudinal multi-biomarker adaptation remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "3-state dual-threshold hysteresis policy, ramp-clamped safety window invariance & exact duty-cycle TEED energy laws",
+      "label_ko": "3상태 이중임계 이력 정책, 램프율 제한 안전 창 불변성 및 듀티사이클 TEED 에너지 정밀 법칙",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdaptiveDBSFeedbackControl.lean",
+      "note": "Machine-checked Lean 4 proofs of all three controller and TEED theorems with zero sorry and standard axioms only."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic TEED cancellation/variance-excess audit, 20-step ramp simulation & Oehrn et al. (2024) cohort duty-cycle verification",
+      "label_ko": "기호 TEED 소거·분산 초과 감사, 20단계 램프 시뮬레이션 및 Oehrn 등(2024) 코호트 듀티사이클 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chronic-adaptive-deep-brain-stimulation-4159102403196z/verify.py",
+      "note": "SymPy exact symbolic and rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Automated closed-loop optimization of thresholds, blanking, and sleep-aware multi-biomarker policies under disease progression",
+      "label_ko": "질병 진행 및 약동학 변화 하의 임계값·블랭킹·수면 인지 다중 생체표지자 자동 폐루프 최적화",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open clinical neuroengineering problem highlighted in Oehrn et al. (2024) Discussion."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC11826929",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11826929/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Oehrn et al. (2024) Nature Medicine chronic adaptive DBS trial, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}
