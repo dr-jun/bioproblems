@@ -1,4 +1,5 @@
 import {
+  Bot,
   Compass,
   FilePlus2,
   GitPullRequest,
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { StatusGlyph } from "./ui/status-glyph";
 import { VerificationRing } from "./ui/verification-ring";
 
-export type RouteView = "workbench" | "atlas" | "problem" | "protocol" | "contribute" | "propose";
+export type RouteView = "workbench" | "atlas" | "problem" | "protocol" | "contribute" | "propose" | "join";
 
 interface HeaderProps {
   site: SiteConfig;
@@ -163,6 +164,21 @@ export function Header({
             aria-label={t.searchShort}
           >
             <Search className="size-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate("/join")}
+            className={cn(
+              "inline-flex h-7.5 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-medium transition-colors outline-none cursor-pointer",
+              view === "join"
+                ? "glass-chosen border-transparent text-foreground"
+                : "border-emerald-400/35 bg-emerald-400/12 text-foreground hover:bg-emerald-400/20"
+            )}
+          >
+            <Bot className="size-3.5" style={{ color: "var(--brand)" }} />
+            <span className="hidden xl:inline">{t.navJoin}</span>
+            <span className="xl:hidden">{lang === "ko" ? "에이전트" : "Join"}</span>
           </button>
 
           <VerificationRing stats={stats} lang={lang} />

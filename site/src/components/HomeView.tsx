@@ -32,6 +32,7 @@ import {
   displayTitle,
   fetchProblemDetail,
   getCachedProblemDetail,
+  queryProblems,
 } from "@/lib/problemLoader";
 import { cn } from "@/lib/utils";
 import { Panel, PanelRow } from "./ui/panel";
@@ -49,20 +50,6 @@ import { CitationModal } from "./CitationModal";
 
 type SortKey = "tier" | "difficulty" | "year" | "title";
 type LayoutMode = "split" | "grid";
-
-const TIER_RANK: Record<VerificationTier, number> = {
-  "L1-lean": 0,
-  "L2-certified": 1,
-  "L3-reduction": 2,
-  open: 3,
-};
-
-const STATUS_RANK: Record<ProblemStatus, number> = {
-  verified: 0,
-  disproved: 1,
-  partial: 2,
-  open: 3,
-};
 
 const PAGE_SIZE = 30;
 
@@ -94,6 +81,9 @@ export function HomeView({
   const [previewDetail, setPreviewDetail] = useState<ProblemDetailRecord | null>(null);
   const [citeProblem, setCiteProblem] = useState<ProblemRecord | ProblemIndexRecord | null>(null);
   const [page, setPage] = useState(1);
+  const [pageItems, setPageItems] = useState<ProblemIndexRecord[]>([]);
+  const [totalMatches, setTotalMatches] = useState<number>(catalog.stats.total);
+  const [loadingPage, setLoadingPage] = useState<boolean>(true);
   const streamRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -111,91 +101,48 @@ export function HomeView({
 
   const l1ByDisc = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const p of catalog.problems) {
-      if (p.verification_tier === "L1-lean") {
-        counts[p.discipline] = (counts[p.discipline] || 0) + 1;
-      }
+    for (const row of catalog.stats.discipline_matrix || []) {
+      counts[row.id] = row.l1;
     }
     return counts;
-  }, [catalog.problems]);
+  }, [catalog.stats.discipline_matrix]);
 
-  const searchHaystacks = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const p of catalog.problems) {
-      map.set(
-        p.id,
-        [
-          p.id,
-          p.title,
-          p.title_ko,
-          p.biological_context,
-          p.biological_context_ko,
-          p.open_question,
-          p.open_question_ko,
-          p.source.citation,
-          p.source.target_ref,
-          p.source.authors.join(" "),
-          p.source.arxiv || "",
-          p.source.doi || "",
-          p.discipline,
-        ]
-          .join(" ")
-          .toLowerCase()
-      );
-    }
-    return map;
-  }, [catalog.problems]);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const delay = query.trim() ? 180 : 0;
+    const timer = window.setTimeout(() => {
+      setLoadingPage(true);
+      queryProblems(
+        {
+          q: query,
+          discipline: selectedDisc,
+          tier: selectedTier,
+          status: selectedStatus,
+          provenance: selectedProv,
+          sort: sortBy,
+          limit: PAGE_SIZE,
+          offset: (page - 1) * PAGE_SIZE,
+        },
+        ctrl.signal
+      )
+        .then((res) => {
+          setPageItems(res.items);
+          setTotalMatches(res.total);
+          setLoadingPage(false);
+        })
+        .catch(() => {
+          if (!ctrl.signal.aborted) setLoadingPage(false);
+        });
+    }, delay);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [selectedDisc, selectedStatus, selectedTier, selectedProv, query, sortBy, page]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = catalog.problems.filter((p) => {
-      if (selectedDisc !== "all") {
-        const hitsPrimary = p.discipline === selectedDisc;
-        const hitsCross = (p.cross_disciplines || []).includes(selectedDisc);
-        if (!hitsPrimary && !hitsCross) return false;
-      }
-      if (selectedStatus !== "all" && p.status !== selectedStatus) return false;
-      if (selectedTier !== "all" && p.verification_tier !== selectedTier) return false;
-      if (selectedProv !== "all" && (p.provenance?.kind || "original") !== selectedProv)
-        return false;
-      if (q) {
-        const hay = searchHaystacks.get(p.id) || "";
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    return [...list].sort((a, b) => {
-      if (sortBy === "tier") {
-        const diff = TIER_RANK[a.verification_tier] - TIER_RANK[b.verification_tier];
-        if (diff !== 0) return diff;
-        const stDiff = STATUS_RANK[a.status] - STATUS_RANK[b.status];
-        if (stDiff !== 0) return stDiff;
-        return b.difficulty - a.difficulty;
-      }
-      if (sortBy === "difficulty") return b.difficulty - a.difficulty;
-      if (sortBy === "year") return b.source.year - a.source.year;
-      return displayTitle(a, lang).localeCompare(displayTitle(b, lang));
-    });
-  }, [
-    catalog.problems,
-    searchHaystacks,
-    selectedDisc,
-    selectedStatus,
-    selectedTier,
-    selectedProv,
-    query,
-    sortBy,
-    lang,
-  ]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(totalMatches / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageStart = (safePage - 1) * PAGE_SIZE;
-  const pageItems = useMemo(
-    () => filtered.slice(pageStart, pageStart + PAGE_SIZE),
-    [filtered, pageStart]
-  );
 
   const goToPage = (next: number) => {
     const clamped = Math.max(1, Math.min(totalPages, next));
@@ -204,9 +151,9 @@ export function HomeView({
   };
 
   const activePreview = useMemo(() => {
-    if (filtered.length === 0) return null;
-    return filtered.find((p) => p.id === previewId) || pageItems[0] || filtered[0];
-  }, [filtered, pageItems, previewId]);
+    if (pageItems.length === 0) return null;
+    return pageItems.find((p) => p.id === previewId) || pageItems[0];
+  }, [pageItems, previewId]);
 
   useEffect(() => {
     if (!activePreview) {
@@ -316,7 +263,7 @@ export function HomeView({
                       style={{ backgroundColor: "var(--tier-l1)" }}
                     />
                   )}
-                  {total}
+                  {total.toLocaleString()}
                 </span>
               </PanelRow>
             );
@@ -357,7 +304,7 @@ export function HomeView({
                 {tier === "all" ? t.filterTierAll : tierLabel(tier, lang)}
               </span>
               <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                {tier === "all" ? catalog.stats.total : catalog.stats.by_tier[tier] || 0}
+                {(tier === "all" ? catalog.stats.total : catalog.stats.by_tier[tier] || 0).toLocaleString()}
               </span>
             </PanelRow>
           ))}
@@ -414,7 +361,7 @@ export function HomeView({
         </div>
         <div className="grid grid-cols-2 gap-1 font-mono text-[11px]">
           <a
-            href="/api/problems.json"
+            href="/api/problems?limit=30"
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-1 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
@@ -575,7 +522,7 @@ export function HomeView({
                 </select>
               </div>
               <span className="hidden shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums sm:inline">
-                {filtered.length.toLocaleString()}/{catalog.stats.total.toLocaleString()}
+                {totalMatches.toLocaleString()}/{catalog.stats.total.toLocaleString()}
               </span>
             </div>
           }
@@ -639,7 +586,11 @@ export function HomeView({
 
           {/* Problems stream */}
           <div ref={streamRef} className="scrollbar-thin flex-1 overflow-y-auto p-2.5">
-            {filtered.length === 0 ? (
+            {loadingPage && pageItems.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-14 text-center text-[13px] text-muted-foreground">
+                {lang === "ko" ? "Cloudflare D1에서 난제 불러오는 중…" : "Querying Cloudflare D1 edge index…"}
+              </div>
+            ) : pageItems.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-14 text-center">
                 <p className="text-[13.5px] text-muted-foreground">{t.noMatches}</p>
                 <Button variant="outline" size="sm" onClick={resetAll} className="mt-3">
@@ -758,29 +709,29 @@ export function HomeView({
             )}
           </div>
 
-          {filtered.length > PAGE_SIZE && (
+          {totalMatches > PAGE_SIZE && (
             <div className="flex items-center justify-between gap-2 border-t border-border/60 px-3 py-2 text-[11.5px]">
               <span className="font-mono text-muted-foreground tabular-nums">
-                {pageStart + 1}–{Math.min(pageStart + PAGE_SIZE, filtered.length)} /{" "}
-                {filtered.length.toLocaleString()}
+                {(pageStart + 1).toLocaleString()}–{Math.min(pageStart + PAGE_SIZE, totalMatches).toLocaleString()} /{" "}
+                {totalMatches.toLocaleString()}
               </span>
               <div className="flex items-center gap-1.5">
                 <Button
                   variant="outline"
                   size="xs"
-                  disabled={safePage <= 1}
+                  disabled={safePage <= 1 || loadingPage}
                   onClick={() => goToPage(safePage - 1)}
                 >
                   <ChevronLeft className="size-3" />
                   <span>{lang === "ko" ? "이전" : "Prev"}</span>
                 </Button>
                 <span className="min-w-14 text-center font-mono text-foreground/90 tabular-nums">
-                  {safePage} / {totalPages}
+                  {safePage.toLocaleString()} / {totalPages.toLocaleString()}
                 </span>
                 <Button
                   variant="outline"
                   size="xs"
-                  disabled={safePage >= totalPages}
+                  disabled={safePage >= totalPages || loadingPage}
                   onClick={() => goToPage(safePage + 1)}
                 >
                   <span>{lang === "ko" ? "다음" : "Next"}</span>

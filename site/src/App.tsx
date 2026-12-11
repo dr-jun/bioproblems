@@ -8,7 +8,9 @@ import { ProblemDetail } from "./components/ProblemDetail";
 import { ProtocolView } from "./components/ProtocolView";
 import { ContributeView } from "./components/ContributeView";
 import { ProposeView } from "./components/ProposeView";
+import { JoinView } from "./components/JoinView";
 import { CommandPalette } from "./components/CommandPalette";
+import { fetchBootstrapStats } from "./lib/problemLoader";
 
 function parseRoute(pathname: string): { view: RouteView; problemId: string | null } {
   const clean = pathname.replace(/\/+$/, "") || "/";
@@ -16,6 +18,7 @@ function parseRoute(pathname: string): { view: RouteView; problemId: string | nu
     return { view: "problem", problemId: decodeURIComponent(clean.slice(3)) };
   }
   if (clean === "/atlas") return { view: "atlas", problemId: null };
+  if (clean === "/join") return { view: "join", problemId: null };
   if (clean === "/protocol") return { view: "protocol", problemId: null };
   if (clean === "/contribute") return { view: "contribute", problemId: null };
   if (clean === "/propose") return { view: "propose", problemId: null };
@@ -64,11 +67,7 @@ export function App() {
   };
 
   useEffect(() => {
-    fetch("/data/catalog.json")
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<CatalogPayload>;
-      })
+    fetchBootstrapStats()
       .then(setCatalog)
       .catch((err) => setError(String(err)));
   }, []);
@@ -183,6 +182,9 @@ export function App() {
           />
         )}
         {route.view === "contribute" && <ContributeView site={catalog.site} lang={lang} />}
+        {route.view === "join" && (
+          <JoinView site={catalog.site} stats={catalog.stats} lang={lang} />
+        )}
       </div>
 
       <footer className="mt-6 border-t border-border/60 py-4">
@@ -192,7 +194,9 @@ export function App() {
             {catalog.site.domain}) · {t.footerNote}
           </span>
           <span className="font-mono text-[11.5px]">
-            <a href="/api/problems.json" className="hover:text-foreground">API</a> ·{" "}
+            <a href="/join" className="hover:text-foreground">Connect Agent</a> ·{" "}
+            <a href="/api/problems?limit=30" className="hover:text-foreground">API</a> ·{" "}
+            <a href="/api/stats" className="hover:text-foreground">stats</a> ·{" "}
             <a href="/join.txt" className="hover:text-foreground">join.txt</a> ·{" "}
             <a href="/llms.txt" className="hover:text-foreground">llms.txt</a> ·{" "}
             built {catalog.built_at}

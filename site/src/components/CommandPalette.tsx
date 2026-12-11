@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
-import type { CatalogPayload, Lang } from "@/types";
-import { displayTitle } from "@/lib/problemLoader";
+import type { CatalogPayload, Lang, ProblemIndexRecord } from "@/types";
+import { displayTitle, queryProblems } from "@/lib/problemLoader";
 import { DisciplineIcon, TierPill } from "./ui/tier-pill";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,8 @@ export function CommandPalette({
 }) {
   const [q, setQ] = useState("");
   const [cursor, setCursor] = useState(0);
+  const [matchedProblems, setMatchedProblems] = useState<ProblemIndexRecord[]>([]);
+  const [searching, setSearching] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const discMap = useMemo(
@@ -37,39 +39,28 @@ export function CommandPalette({
     }
   }, [open]);
 
-  const searchIndex = useMemo(
-    () =>
-      catalog.problems.map((p) => ({
-        p,
-        hay: [
-          p.id,
-          p.title,
-          p.title_ko,
-          p.biological_context,
-          p.biological_context_ko,
-          p.open_question,
-          p.source.citation,
-          p.source.target_ref,
-          p.source.arxiv || "",
-          p.source.doi || "",
-          p.discipline,
-        ]
-          .join(" ")
-          .toLowerCase(),
-      })),
-    [catalog.problems]
-  );
+  useEffect(() => {
+    if (!open) return;
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => {
+      setSearching(true);
+      queryProblems({ q, limit: 12, offset: 0 }, ctrl.signal)
+        .then((res) => {
+          setMatchedProblems(res.items);
+          setSearching(false);
+        })
+        .catch(() => {
+          if (!ctrl.signal.aborted) setSearching(false);
+        });
+    }, q.trim() ? 140 : 0);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [open, q]);
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
-    const matchedProblems = [];
-    for (let i = 0; i < searchIndex.length; i++) {
-      if (!term || searchIndex[i].hay.includes(term)) {
-        matchedProblems.push(searchIndex[i].p);
-        if (matchedProblems.length >= 12) break;
-      }
-    }
-
     const matchedDiscs = term
       ? catalog.disciplines.filter((d) =>
           `${d.id} ${d.en} ${d.ko} ${d.summary_en} ${d.summary_ko}`
@@ -79,7 +70,7 @@ export function CommandPalette({
       : [];
 
     return { matchedProblems, matchedDiscs };
-  }, [catalog.disciplines, searchIndex, q]);
+  }, [catalog.disciplines, matchedProblems, q]);
 
   const flatCount = results.matchedDiscs.length + results.matchedProblems.length;
 
@@ -184,9 +175,13 @@ export function CommandPalette({
 
           <div>
             <div className="px-2 py-1 text-[10.5px] font-medium tracking-wider text-muted-foreground uppercase">
-              {lang === "ko"
-                ? `바이오 난제 (${results.matchedProblems.length})`
-                : `Biomedical Problems (${results.matchedProblems.length})`}
+              {searching
+                ? lang === "ko"
+                  ? "D1 엣지 검색 중..."
+                  : "Searching D1 edge index..."
+                : lang === "ko"
+                  ? `바이오 난제 (${results.matchedProblems.length})`
+                  : `Biomedical Problems (${results.matchedProblems.length})`}
             </div>
             {results.matchedProblems.length === 0 ? (
               <div className="px-3 py-8 text-center text-[13px] text-muted-foreground">

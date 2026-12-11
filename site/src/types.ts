@@ -141,15 +141,40 @@ export interface ProblemIndexRecord {
   has_lean_proof: boolean;
 }
 
+export interface DisciplineMatrixRow {
+  id: string;
+  total: number;
+  cross_count: number;
+  l1: number;
+  l2: number;
+  l3: number;
+  open: number;
+  avg_difficulty: number;
+}
+
+export interface CatalogStats {
+  total: number;
+  by_discipline: Record<string, number>;
+  by_status: Record<ProblemStatus, number>;
+  by_tier: Record<VerificationTier, number>;
+  by_provenance?: Record<ProvenanceKind, number>;
+  discipline_matrix?: DisciplineMatrixRow[];
+}
+
 export interface CatalogPayload {
   site: SiteConfig;
   built_at: string;
   disciplines: Discipline[];
-  stats: {
-    total: number;
-    by_discipline: Record<string, number>;
-    by_status: Record<ProblemStatus, number>;
-    by_tier: Record<VerificationTier, number>;
-  };
-  problems: ProblemIndexRecord[];
+  stats: CatalogStats;
+  problems?: ProblemIndexRecord[];
+}
+
+export interface ProblemsPageResponse {
+  platform: string;
+  domain: string;
+  total: number;
+  limit: number;
+  offset: number;
+  has_more: boolean;
+  items: ProblemIndexRecord[];
 }

@@ -1,6 +1,22 @@
 # Deploying BioProblems (`bioproblems.org`) to Cloudflare
 
-BioProblems is deployed via **Cloudflare Workers Static Assets** (`wrangler.jsonc`), which serves `site/dist` with unlimited free static requests, honors `site/public/_headers`, handles SPA fallback via `not_found_handling: "single-page-application"`, and binds `bioproblems.org` and `www.bioproblems.org` automatically as Custom Domains.
+BioProblems runs on **Cloudflare Workers Static Assets + Cloudflare D1 Edge SQLite (`bioproblems-db`)** (`wrangler.jsonc`):
+- Static SPA shell, fonts, and OG image are served from `site/dist` (~20 files, instant edge CDN).
+- Live full-text FTS5 search, 12-discipline filtering, pagination, single-problem detail JSON, and per-problem `/p/<id>/agent.txt` briefs are served dynamically at the edge by `worker/index.ts` bound to D1 (`env.DB`) via `run_worker_first: ["/api/*", "/data/problems/*", "/p/*/agent.txt"]`.
+- Custom domains `bioproblems.org` and `www.bioproblems.org` are bound directly in `wrangler.jsonc`.
+
+## Syncing & Scaling the D1 Edge Database
+
+```bash
+# Apply schema & FTS5 index
+npx wrangler d1 execute bioproblems-db --remote --yes --file=db/schema.sql
+
+# Sync curated problems/*.json + catalog/harvested/*.jsonl into D1
+python3 scripts/sync_d1.py
+
+# Stream primary biomedical open-question literature from Europe PMC directly into D1 (100k+ scale)
+python3 scripts/ingest_d1_biomedical.py --target 110000 --per-discipline-cap 10000
+```
 
 ## Option 1: One-Command Deploy via Wrangler (Active Setup)
 

@@ -1,55 +1,97 @@
-import type { Lang, ProblemDetailRecord, ProblemIndexRecord, ProblemRecord } from "@/types";
+import type {
+  CatalogPayload,
+  Lang,
+  ProblemDetailRecord,
+  ProblemIndexRecord,
+  ProblemRecord,
+  ProblemsPageResponse,
+} from "@/types";
 
-const shardCache = new Map<string, Record<string, ProblemDetailRecord>>();
-const inflightShards = new Map<string, Promise<Record<string, ProblemDetailRecord>>>();
+const detailCache = new Map<string, ProblemDetailRecord>();
+const inflightDetails = new Map<string, Promise<ProblemDetailRecord>>();
+const pageCache = new Map<string, ProblemsPageResponse>();
 
-export function fnv1aShard(problemId: string): string {
-  const bytes = new TextEncoder().encode(problemId);
-  let h = 0x811c9dc5;
-  for (let i = 0; i < bytes.length; i++) {
-    h ^= bytes[i];
-    h = Math.imul(h, 0x01000193) >>> 0;
+export interface ProblemQueryParams {
+  q?: string;
+  discipline?: string;
+  tier?: string;
+  status?: string;
+  provenance?: string;
+  sort?: "tier" | "difficulty" | "year" | "title";
+  limit?: number;
+  offset?: number;
+}
+
+export async function fetchBootstrapStats(): Promise<CatalogPayload> {
+  const res = await fetch("/api/stats");
+  if (res.ok) {
+    return (await res.json()) as CatalogPayload;
   }
-  return (h & 0xff).toString(16).padStart(2, "0");
+  const fallback = await fetch("/data/bootstrap.json");
+  if (!fallback.ok) throw new Error(`HTTP ${res.status}`);
+  return (await fallback.json()) as CatalogPayload;
+}
+
+export async function queryProblems(
+  params: ProblemQueryParams,
+  signal?: AbortSignal
+): Promise<ProblemsPageResponse> {
+  const sp = new URLSearchParams();
+  if (params.q && params.q.trim()) sp.set("q", params.q.trim());
+  if (params.discipline && params.discipline !== "all") sp.set("discipline", params.discipline);
+  if (params.tier && params.tier !== "all") sp.set("tier", params.tier);
+  if (params.status && params.status !== "all") sp.set("status", params.status);
+  if (params.provenance && params.provenance !== "all") sp.set("provenance", params.provenance);
+  if (params.sort && params.sort !== "tier") sp.set("sort", params.sort);
+  sp.set("limit", String(params.limit ?? 30));
+  sp.set("offset", String(params.offset ?? 0));
+
+  const qs = sp.toString();
+  const cached = pageCache.get(qs);
+  if (cached) return cached;
+
+  const res = await fetch(`/api/problems?${qs}`, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = (await res.json()) as ProblemsPageResponse;
+  if (pageCache.size > 120) {
+    const firstKey = pageCache.keys().next().value;
+    if (firstKey !== undefined) pageCache.delete(firstKey);
+  }
+  pageCache.set(qs, data);
+  return data;
 }
 
 export async function fetchProblemDetail(problemId: string): Promise<ProblemDetailRecord> {
-  const shardHex = fnv1aShard(problemId);
-  const cachedShard = shardCache.get(shardHex);
-  if (cachedShard) {
-    const hit = cachedShard[problemId];
-    if (!hit) throw new Error(`Problem not found: ${problemId}`);
-    return hit;
-  }
+  const cached = detailCache.get(problemId);
+  if (cached) return cached;
 
-  let promise = inflightShards.get(shardHex);
+  let promise = inflightDetails.get(problemId);
   if (!promise) {
-    promise = fetch(`/data/shards/${shardHex}.json`)
+    promise = fetch(`/api/problems/${encodeURIComponent(problemId)}`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<Record<string, ProblemDetailRecord>>;
+        return res.json() as Promise<ProblemDetailRecord>;
       })
       .then((data) => {
-        shardCache.set(shardHex, data);
-        inflightShards.delete(shardHex);
+        if (detailCache.size > 300) {
+          const firstKey = detailCache.keys().next().value;
+          if (firstKey !== undefined) detailCache.delete(firstKey);
+        }
+        detailCache.set(problemId, data);
+        inflightDetails.delete(problemId);
         return data;
       })
       .catch((err) => {
-        inflightShards.delete(shardHex);
+        inflightDetails.delete(problemId);
         throw err;
       });
-    inflightShards.set(shardHex, promise);
+    inflightDetails.set(problemId, promise);
   }
-
-  const shard = await promise;
-  const record = shard[problemId];
-  if (!record) throw new Error(`Problem not found: ${problemId}`);
-  return record;
+  return promise;
 }
 
 export function getCachedProblemDetail(problemId: string): ProblemDetailRecord | null {
-  const shard = shardCache.get(fnv1aShard(problemId));
-  return shard ? shard[problemId] || null : null;
+  return detailCache.get(problemId) || null;
 }
 
 export function displayTitle(

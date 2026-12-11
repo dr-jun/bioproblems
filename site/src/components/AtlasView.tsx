@@ -17,32 +17,31 @@ export function AtlasView({
   const t = UI_TEXT[lang];
 
   const provenanceCounts = useMemo(() => {
-    let original = 0;
-    let independent = 0;
-    let seed = 0;
-    for (const p of catalog.problems) {
-      const k = p.provenance?.kind || "original";
-      if (k === "original") original++;
-      else if (k === "independent_verification") independent++;
-      else seed++;
+    const bp = catalog.stats.by_provenance;
+    if (bp) {
+      return {
+        original: bp.original || 0,
+        independent: bp.independent_verification || 0,
+        seed: bp.seed_open || 0,
+      };
     }
-    return { original, independent, seed };
-  }, [catalog.problems]);
+    return { original: 0, independent: 0, seed: catalog.stats.by_tier.open || 0 };
+  }, [catalog.stats]);
 
   const disciplineRows = useMemo(() => {
+    const matMap = new Map((catalog.stats.discipline_matrix || []).map((m) => [m.id, m]));
     return catalog.disciplines.map((d) => {
-      const items = catalog.problems.filter((p) => p.discipline === d.id);
-      const crossCount = catalog.problems.filter(
-        (p) => p.discipline !== d.id && (p.cross_disciplines || []).includes(d.id)
-      ).length;
-      const l1 = items.filter((p) => p.verification_tier === "L1-lean").length;
-      const l2 = items.filter((p) => p.verification_tier === "L2-certified").length;
-      const l3 = items.filter((p) => p.verification_tier === "L3-reduction").length;
-      const open = items.filter((p) => p.verification_tier === "open").length;
-      const avgDiff = items.length
-        ? Math.round(items.reduce((s, p) => s + p.difficulty, 0) / items.length)
-        : 0;
-      return { d, total: items.length, crossCount, l1, l2, l3, open, avgDiff };
+      const m = matMap.get(d.id);
+      return {
+        d,
+        total: m?.total ?? catalog.stats.by_discipline[d.id] ?? 0,
+        crossCount: m?.cross_count ?? 0,
+        l1: m?.l1 ?? 0,
+        l2: m?.l2 ?? 0,
+        l3: m?.l3 ?? 0,
+        open: m?.open ?? 0,
+        avgDiff: m?.avg_difficulty ?? 0,
+      };
     });
   }, [catalog]);
 
