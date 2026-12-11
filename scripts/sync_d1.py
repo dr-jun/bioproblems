@@ -286,20 +286,48 @@ def main() -> int:
     parser.add_argument("--local", action="store_true", help="Target local Wrangler D1 instead of --remote")
     parser.add_argument("--refresh-only", action="store_true", help="Only rebuild FTS5 and refresh meta stats")
     parser.add_argument("--skip-fts", action="store_true", help="Skip FTS5 rebuild")
+    parser.add_argument("--only-ids", default="", help="Comma-separated problem IDs for fast incremental upsert + FTS update")
     args = parser.parse_args()
 
     wrangler = find_wrangler()
     remote = not args.local
+    only_ids = [x.strip() for x in args.only_ids.split(",") if x.strip()]
 
     if not args.refresh_only:
         tax = json.loads((ROOT / "taxonomy/disciplines.json").read_text(encoding="utf-8"))
         disc_ko_map = {d["id"]: d["ko"] for d in tax["disciplines"]}
         records = load_local_records()
-        print(f"Loaded {len(records):,d} local curated+harvested records for D1 sync.", flush=True)
+        if only_ids:
+            only_set = set(only_ids)
+            records = [r for r in records if r["id"] in only_set]
+            found = {r["id"] for r in records}
+            missing = sorted(only_set - found)
+            if missing:
+                raise RuntimeError(f"--only-ids missing local records: {missing}")
+            print(f"Incremental D1 upsert for {len(records)} promoted record(s).", flush=True)
+        else:
+            print(f"Loaded {len(records):,d} local curated+harvested records for D1 sync.", flush=True)
         prob_stmts, cross_stmts = build_problem_sql_rows(records, disc_ko_map)
 
         with tempfile.TemporaryDirectory(prefix="bp-d1-sync-") as tmpdir:
             tmp = Path(tmpdir)
+            if only_ids:
+                id_list = ", ".join(sql_str(pid) for pid in only_ids)
+                inc_lines = [f"DELETE FROM problem_cross_disciplines WHERE problem_id IN ({id_list});"]
+                inc_lines.extend(prob_stmts)
+                inc_lines.extend(cross_stmts)
+                inc_lines.append(f"DELETE FROM problems_fts WHERE id IN ({id_list});")
+                inc_lines.append(
+                    "INSERT INTO problems_fts(id, title, title_ko, biological_context, open_question, citation, doi, arxiv, discipline) "
+                    "SELECT id, title, title_ko, biological_context, open_question, citation, COALESCE(doi,''), COALESCE(arxiv,''), discipline "
+                    f"FROM problems WHERE id IN ({id_list});"
+                )
+                bf = tmp / "incremental_upsert.sql"
+                bf.write_text("\n".join(inc_lines) + "\n", encoding="utf-8")
+                run_d1_file(wrangler, args.db, bf, remote=remote)
+                refresh_meta_and_fts(wrangler, args.db, remote=remote, rebuild_fts=False)
+                return 0
+
             total_batches = (len(prob_stmts) + args.batch_size - 1) // args.batch_size
             for idx in range(total_batches):
                 chunk = prob_stmts[idx * args.batch_size : (idx + 1) * args.batch_size]

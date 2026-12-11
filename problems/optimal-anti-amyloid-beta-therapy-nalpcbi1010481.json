@@ -1,0 +1,119 @@
+{
+  "id": "optimal-anti-amyloid-beta-therapy-nalpcbi1010481",
+  "title": "Optimal anti-amyloid-beta therapy for Alzheimer's disease via a personalized mathematical model",
+  "title_ko": "알츠하이머병 개인 맞춤형 항-아밀로이드-β 치료의 플라크 제거 임계값·바이오마커 연쇄 단조성 및 폰트랴긴 최적 투약 제어",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "neuroscience"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Hao W et al. (2022), Optimal anti-amyloid-beta therapy for Alzheimer's disease via a personalized mathematical model, PLoS computational biology",
+    "authors": [
+      "Hao W",
+      "Lenhart S",
+      "Petrella JR"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1010481",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1010481",
+    "target_ref": "PLOS Computational Biology 18(9):e1010481 · PMID:36054214 · PMC9477429"
+  },
+  "biological_context": "Anti-amyloid-β monoclonal antibody therapies (such as aducanumab and lecanemab) slow Alzheimer's disease biomarker progression along the amyloid-β → tau → neurodegeneration → cognitive-decline cascade, but incur dose-dependent ARIA side effects. Optimal control theory characterizes individualized time-varying dosing regimens balancing cognitive preservation against toxicity.",
+  "biological_context_ko": "항-아밀로이드-β 단클론항체 치료제는 알츠하이머병(치매)의 아밀로이드-β → 타우(tau) → 신경퇴행 → 인지저하 연쇄 진행을 늦추지만, 용량 의존적 부작용(ARIA 등)과의 균형이 핵심입니다. 개인 맞춤형 5차원 바이오마커 모델에서 최적 투약 임계값과 폰트랴긴 최적 제어 조건을 엄밀히 규명하는 문제입니다.",
+  "mathematical_statement": "For the 5D personalized AD biomarker ODE (Aβ, τ_p, τ_o, N, C) with controlled amyloid clearance dAβ/dt = λ_Aβ Aβ (1 - Aβ/K_Aβ) - u(t) Aβ and quadratic toxicity Hamiltonian H(u) = ε u² - Λ₁ Aβ u + H₀ (Hao, Lenhart & Petrella 2022, Eqs. 1–14), prove the exact amyloid clearance threshold u ≥ λ_Aβ vs unique steady-state plaque Aβ*(u) = K_Aβ(1 - u/λ_Aβ), global uniqueness of the box-projected Pontryagin minimizer u⋆ = min(u_max, max(0, Λ₁ Aβ/(2ε))) (resolving the printed max/min swap in Eq. 14), and strict downstream cascade monotonicity.",
+  "equations": [
+    "dAβ/dt = λ_Aβ Aβ (1 - Aβ / K_Aβ) - u(t) Aβ,   0 ≤ u(t) ≤ u_max",
+    "dτ_p/dt = λ_τ Aβ (1 - τ_p / K_τp),   dτ_o/dt = λ_τo",
+    "dN/dt = (λ_Nτo τ_o + λ_Nτp τ_p)(1 - N / K_N),   dC/dt = (λ_CN N + λ_Cτ τ_p)(1 - C / K_C)",
+    "u⋆(t) = min(u_max, max(0, Λ₁(t) Aβ(t) / (2 ε(Aβ(t), t))))"
+  ],
+  "open_question": "Establish global existence and uniqueness of the coupled 5D state–adjoint Pontryagin two-point boundary-value optimal anti-Aβ dosing schedule over arbitrary clinical horizons [T₁, T₂] with nonlinear side-effect weight ε(Aβ, t) = ε₀ Aβ e^{-γt}.",
+  "open_question_ko": "비선형 부작용 가중치 ε(Aβ, t) = ε₀ Aβ e^{-γt}가 포함된 5차원 알츠하이머 바이오마커 상태-수반(adjoint) 양단 경계값 문제에서 임의의 임상 치료 기간 [T₁, T₂]에 대한 최적 항-Aβ 투약 경로의 전역 유일성을 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ADNI-scale positive biomarker parameters satisfy all positivity hypotheses and admit a strictly positive controlled steady state Aβ*(λ_Aβ/2) = K_Aβ/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerAntiAmyloidControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerAntiAmyloidControl.lean"
+    ],
+    "certificate_script": "certificates/optimal-anti-amyloid-beta-therapy-nalpcbi1010481/verify.py",
+    "certificate_json": "certificates/optimal-anti-amyloid-beta-therapy-nalpcbi1010481/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Personalized optimal anti-amyloid-β control across the 5D Alzheimer's biomarker cascade",
+      "label_ko": "5차원 알츠하이머 바이오마커 연쇄 모델의 개인 맞춤형 항-아밀로이드-β 최적 제어",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Amyloid clearance threshold, unique Pontryagin optimal dosing projection (fixing Eq. 14 typo), cascade monotonicity (L1), and full 5D adjoint system + logistic solution (L2) verified; global TPBVP uniqueness over arbitrary horizons remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact Aβ clearance threshold, unique Pontryagin dosing projection (Eq. 14 fix) & downstream cascade monotonicity",
+      "label_ko": "항-Aβ 제거 임계값, 폰트랴긴 최적 투약 유일 사영(식 14 교정) 및 하위 바이오마커 연쇄 단조성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerAntiAmyloidControl.lean",
+      "note": "Lean 4 verified across arbitrary positive patient biomarker parameters and dosing bounds."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Exact logistic solution (Eq. 2), 5D Pontryagin adjoint ODEs (Eq. 12) & strict convexity check",
+      "label_ko": "로지스틱 해석해(식 2), 5차원 폰트랴긴 수반방정식(식 12) 및 강볼록성 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-anti-amyloid-beta-therapy-nalpcbi1010481/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global uniqueness of coupled 5D state–adjoint Pontryagin TPBVP over arbitrary treatment horizons",
+      "label_ko": "임의 치료 기간에 대한 5차원 상태-수반 양단 경계값 문제의 전역 유일성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear optimal control problem (Hao, Lenhart & Petrella 2022)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1010481",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1010481",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Hao, Lenhart & Petrella (2022) Alzheimer's optimal therapy model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

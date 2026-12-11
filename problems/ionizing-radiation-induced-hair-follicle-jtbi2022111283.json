@@ -1,0 +1,120 @@
+{
+  "id": "ionizing-radiation-induced-hair-follicle-jtbi2022111283",
+  "title": "Modeling of ionizing radiation induced hair follicle regenerative dynamics",
+  "title_ko": "전리방사선 유도 모낭 줄기세포 재생 동역학의 항상성 안정성 및 느린 동원 불안정성 경계",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Duran C et al. (2022), Modeling of ionizing radiation induced hair follicle regenerative dynamics, Journal of theoretical biology",
+    "authors": [
+      "Duran C",
+      "Barcenas M",
+      "Wang Q"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.jtbi.2022.111283",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2022.111283",
+    "target_ref": "Journal of theoretical biology · PMID:36181867 · PMC10151310 (Lemma 2 & Appendix D)"
+  },
+  "biological_context": "Anagen hair follicles (HFs) undergo transient radiation-induced degeneration followed by nearly complete stem-cell-driven regeneration from quiescent and active outer root sheath (ORS) progenitors and matrix (Mx) cells, whereas catagen triggers irreversible follicle regression. Determining exact analytical parameter conditions separating robust homeostatic regeneration from irreversible collapse is central to follicular stem-cell biology and alopecia prevention.",
+  "biological_context_ko": "성장기(anagen) 모낭 줄기세포는 전리방사선(IR) 손상 후 일시적 퇴행을 거쳐 휴지·활성 외모근초(ORS) 줄기세포와 기질(Mx) 세포 분화를 통해 거의 완전한 재생을 이루지만, 퇴행기(catagen)에는 비가역적 퇴행으로 전환됩니다. 모낭 재생 항상성의 엄밀한 안정 조건과 붕괴 경계를 규명하는 문제입니다.",
+  "mathematical_statement": "For the 4-compartment anagen HF stem-cell ODE ([ORS_q], [ORS_a], [Mx], [Apop]) of Duran, Barcenas & Wang (2022) at homeostatic equilibrium (E_q, C_ORS, E_Mx, 0) with zero spontaneous apoptosis (s_2 = s_3 = 0), prove the exact characteristic factorization of the 4×4 Jacobian J, establish universal Routh-Hurwitz stability conditions across all positive biological parameters, and determine whether Lemma 2 holds unconditionally or admits slow-recruitment destabilization when h_ORS < ν_ORS.",
+  "equations": [
+    "d[ORS_q]/dt = -h_ORS (C_ORS - [ORS_a])",
+    "d[ORS_a]/dt = h_ORS (C_ORS - [ORS_a]) + (2 p_ORS^p - 1) ν_ORS [ORS_a]",
+    "d[Mx]/dt = 2 p_ORS^d ν_ORS [ORS_a] + (2 p_Mx^p - 1) ν_Mx [Mx]",
+    "d[Apop]/dt = p_ORS^a ν_ORS [ORS_a] + p_Mx^a ν_Mx [Mx] - d [Apop]",
+    "det(λ I - J) = (λ + d)(λ³ + c₂ λ² + c₁ λ + c₀),  c₁ = h_ORS(e + m) + B(h_ORS - ν_ORS)"
+  ],
+  "open_question": "Characterize the full analytical stability boundary of the anagen homeostatic steady state for s_2 = s_3 = 0 across all positive parameters and determine the exact nonlinear bifurcation threshold separating IR-induced recovery from irreversible catagen collapse when spontaneous apoptosis rates s_2, s_3 > 0.",
+  "open_question_ko": "자발적 세포사멸이 없는 성장기 모낭 항상성 평형점(s₂ = s₃ = 0)의 전체 양의 매개변수 공간에서의 안정 경계를 규명하고, s₂, s₃ > 0일 때 방사선 재생과 퇴행기 비가역적 붕괴를 가르는 비선형 분기 임계값을 엄밀히 결정하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified positive parameter witness (hORS=2, CORS=1, vORS=1, vMx=2, Eq=10, EMx=1, a1=1, n1=2, d=2) satisfies all feasibility bounds and universal Routh-Hurwitz stability; feasible slow-recruitment witness (hORS=1, vORS=10, vMx=20, Eq=10) yields c1 = -79, Δ2 = -1669, and max Re(λ) > 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HairFollicleStemCellStability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HairFollicleStemCellStability.lean"
+    ],
+    "certificate_script": "certificates/ionizing-radiation-induced-hair-follicle-jtbi2022111283/verify.py",
+    "certificate_json": "certificates/ionizing-radiation-induced-hair-follicle-jtbi2022111283/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Analytical stability & catagen bifurcation of IR-induced hair follicle stem-cell dynamics",
+      "label_ko": "방사선 유도 모낭 줄기세포 재생 동역학의 해석적 안정성 및 퇴행 분기 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact zero-apoptosis Routh-Hurwitz stability (h_ORS ≥ ν_ORS) and slow-recruitment instability counterexample sharpening Lemma 2 are Lean 4 + SymPy verified; nonlinear s2,s3 > 0 catagen bifurcation remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact 4×4 Jacobian decoupling, universal Routh-Hurwitz stability (h_ORS ≥ ν_ORS), and slow-recruitment instability witness",
+      "label_ko": "4×4 야코비안 완전 분리, h_ORS ≥ ν_ORS 보편 루스-후르비츠 안정성 및 느린 동원 불안정성 반례",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HairFollicleStemCellStability.lean",
+      "note": "Sharpens Lemma 2 of Duran et al. (2022) from single numerical check to universal stability criterion plus feasible destabilization boundary."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic differentiation of nonlinear 4D ODE confirming Appendix D Jacobian and unstable eigenvalue",
+      "label_ko": "4차원 비선형 ODE 기호 미분·부록 D 야코비안 일치 및 불안정 고유값 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/ionizing-radiation-induced-hair-follicle-jtbi2022111283/verify.py",
+      "note": "SymPy exact symbolic check confirming apoptosis-feedback decoupling and unstable Re(λ) > 1 witness."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global nonlinear basin & Hopf/saddle-node catagen collapse threshold for s₂, s₃ > 0",
+      "label_ko": "자발적 세포사멸(s₂, s₃ > 0) 하의 전역 비선형 흡인영역 및 퇴행 붕괴 분기 임계값",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear bifurcation problem from Duran, Barcenas & Wang (2022)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2022.111283",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2022.111283",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate sharpening Lemma 2 of Duran, Barcenas & Wang (2022), authored by @dr-jun."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

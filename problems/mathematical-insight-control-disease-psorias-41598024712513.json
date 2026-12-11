@@ -1,0 +1,120 @@
+{
+  "id": "mathematical-insight-control-disease-psorias-41598024712513",
+  "title": "A mathematical insight to control the disease psoriasis using mesenchymal stem cell transplantation with a biologic inhibitor",
+  "title_ko": "중간엽 줄기세포 이식과 생물학제제 병용을 통한 건선 면역-각질세포 동역학의 불변 영역·억제 한계 및 주기적 이식 상한",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "immunology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Kushary S et al. (2024), A mathematical insight to control the disease psoriasis using mesenchymal stem cell transplantation with a biologic inhibitor, Scientific reports",
+    "authors": [
+      "Kushary S",
+      "Cao X",
+      "Ghosh T",
+      "Roy PK"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41598-024-71251-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-024-71251-3",
+    "target_ref": "Scientific reports 14:22040 · PMID:39300232 · PMC11413237 (Theorems 1–2 & Impulsive MSC)"
+  },
+  "biological_context": "Psoriasis is driven by chronic T-cell and dendritic-cell cross-activation inducing excessive epidermal keratinocyte hyperproliferation. Mesenchymal stem cell (MSC) transplantation suppresses immune–keratinocyte cross-talk, and periodic impulsive MSC replacement combined with biologic inhibition seeks to keep keratinocyte plaque burden bounded below pathological levels.",
+  "biological_context_ko": "건선(psoriasis)은 T세포와 수지상세포의 만성 상호활성화가 표피 각질세포 과증식을 유발하는 자가면역 피부질환입니다. 중간엽 줄기세포(MSC) 이식과 생물학제제 병용이 각질세포 플라크 상한을 얼마나 엄밀하게 억제하고, 주기적 이식이 어떤 정상상태 상한으로 수렴하는지 규명하는 문제입니다.",
+  "mathematical_statement": "For the 4D psoriasis–MSC ODE (T, D, K, S_M) of Kushary et al. (2024, Eq. 2), verify strict positivity and inward boundary flow on the invariant bounding box Γ = [0, B₁] × [0, B₂] × [0, B₃(S_min)] × [S_min, B₄], prove strict monotone reduction of the keratinocyte cap B₃(S_min) as S_min increases, derive the exact closed-form geometric series and periodic ceiling for impulsive MSC dosing every τ days, and verify the cubic equilibrium equation and 4×4 Jacobian decoupling.",
+  "equations": [
+    "dT/dt = α_T + η T (1 - T / T_max) - β₁ T D / (1 + γ₁ S_M) - ξ T K - μ_T T",
+    "dD/dt = α_D - β₂ T D / (1 + γ₂ S_M) - μ_D D",
+    "dK/dt = α_K + β₁ T D / (1 + γ₁ S_M) + β₂ T D / (1 + γ₂ S_M) - μ_K K",
+    "dS_M/dt = α_SM - μ_SM S_M,  S_M(nτ⁺) = B₄(1 - rⁿ) + δ(1 - rⁿ⁺¹)/(1 - r) < B₄ + δ/(1 - r)"
+  ],
+  "open_question": "Establish global asymptotic stability of the unique interior psoriatic equilibrium E* and exact optimal impulsive MSC dosing intervals (δ, τ) paired with biologic control u*(t) to keep keratinocyte density below clinical remission thresholds.",
+  "open_question_ko": "건선 내부 평형점 E*의 전역 점근 안정성과, 각질세포 밀도를 임상 관해 임계값 이하로 유지하기 위한 생물학제제 제어 u*(t) 및 주기적 MSC 이식 간격·용량 (δ, τ)의 전역 최적 조건을 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified positive parameter vector yields strictly positive bounding caps B1, B3(0), B4 and strict inward flow across all 8 boundary faces of Γ."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PsoriasisMSCControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PsoriasisMSCControl.lean"
+    ],
+    "certificate_script": "certificates/mathematical-insight-control-disease-psorias-41598024712513/verify.py",
+    "certificate_json": "certificates/mathematical-insight-control-disease-psorias-41598024712513/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Invariant dynamics, MSC plaque suppression & optimal impulsive therapy in psoriasis",
+      "label_ko": "건선 MSC 치료 동역학의 불변 영역, 각질세포 상한 억제 및 최적 주기적 이식 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Invariant box Γ, monotone MSC keratinocyte cap suppression, exact impulsive periodic ceiling (L1), and cubic equilibrium + Jacobian decoupling (L2) verified; global stability of E* & coupled optimal control remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Invariant box Γ (Theorems 1–2), strict MSC keratinocyte cap suppression & exact impulsive geometric ceiling",
+      "label_ko": "불변 상자 Γ(정리 1–2), MSC 각질세포 상한 단조 억제 및 주기적 이식 기하급수 상한",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PsoriasisMSCControl.lean",
+      "note": "Lean 4 verified across all positive parameters, dosing sizes δ > 0, and intervals τ > 0."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Exact equilibrium cubic reduction (positive root guarantee) & 4×4 Jacobian decoupling (λ + μ_SM)",
+      "label_ko": "평형점 3차 방정식 환원(양의 근 보장) 및 4×4 야코비안 분리(λ + μ_SM) 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-insight-control-disease-psorias-41598024712513/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global asymptotic stability of E* and coupled Pontryagin–impulsive optimal dosing uniqueness",
+      "label_ko": "내부 평형점 E*의 전역 점근 안정성 및 생물학제제·주기적 MSC 결합 최적 제어 유일성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open optimal impulsive control problem (Kushary et al. 2024)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-024-71251-3",
+    "upstream_url": "https://doi.org/10.1038/s41598-024-71251-3",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Kushary et al. (2024) psoriasis–MSC model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

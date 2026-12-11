@@ -1,0 +1,106 @@
+{
+  "id": "unraveling-mediated-multi-pathway-calcium-phys2021767892",
+  "title": "Unraveling Aβ-Mediated Multi-Pathway Calcium Dynamics in Astrocytes: Implications for Alzheimer's Disease Treatment From Simulations",
+  "title_ko": "알츠하이머병 성상교세포 Aβ 다경로 칼슘 동역학의 총 칼슘 보존, 기저 과부하 및 IP3R 게이트 불변성",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Liu L et al. (2021), Unraveling Aβ-Mediated Multi-Pathway Calcium Dynamics in Astrocytes: Implications for Alzheimer's Disease Treatment From Simulations, Frontiers in physiology",
+    "authors": [
+      "Liu L",
+      "Gao H",
+      "Zaikin A",
+      "Chen S"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fphys.2021.767892",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphys.2021.767892",
+    "target_ref": "Frontiers in physiology 12:767892 · PMID:34777023 · PMC8581622 (Eqs. 1–2, 9, 18–21)"
+  },
+  "biological_context": "Amyloid-β (Aβ) oligomers disrupt astrocytic intracellular calcium homeostasis in Alzheimer's disease through multiple coupled plasma-membrane and endoplasmic-reticulum (ER) channels (VGCC, transmembrane Aβ pores, IP3R, RyR, SERCA, PLCβ/PLCδ), driving aberrant glial excitability and synaptic toxicity.",
+  "biological_context_ko": "알츠하이머병(치매)에서 아밀로이드-β(Aβ) 올리고머는 성상교세포의 세포질-소포체(ER) 칼슘 통로(VGCC, 막 유입, IP3R, RyR, SERCA, PLCβ/PLCδ)를 다중 교란하여 기저 칼슘 과부하와 비정상적 신경교세포 흥분을 유발합니다. 이 다경로 칼슘 동역학의 보존법칙과 경로별 Aβ 단조 효과를 규명하는 문제입니다.",
+  "mathematical_statement": "For the multi-pathway astrocyte cytosolic/ER calcium and IP3 ODE of Liu et al. (2021, Eqs. 1–2, 9, 13, 18–21) parameterized by Aβ concentration a ≥ 0, prove exact cytosol–ER total calcium flux conservation d([Ca²⁺]_i + c₁ [Ca²⁺]_ER)/dt = J_VGCC + J_in(a) - J_out, deduce the unique Aβ-increasing basal cytosolic calcium equilibrium [Ca²⁺]_i* = (J_VGCC + v₅ + k_in a^k)/k₁ independent of internal ER kinetics, establish [0, 1] invariance and Ca²⁺-induced inactivation of the IP3R gate h, and separate the opposing Aβ monotonicities of J_PLCδ and J_RyR.",
+  "equations": [
+    "d[Ca²⁺]_i/dt = J_VGCC - k₁ [Ca²⁺]_i + v₅ + k_in a^k + J_CICR + J_RyR + J_leak - J_SERCA",
+    "d[Ca²⁺]_ER/dt = (J_SERCA - J_CICR - J_RyR - J_leak) / c₁",
+    "[Ca²⁺]_i* = (J_VGCC + v₅ + k_in a^k) / k₁",
+    "dh/dt = a₂ Q₂([IP3]) (1 - h) - a₂ [Ca²⁺]_i h"
+  ],
+  "open_question": "Characterize the exact analytical Hopf bifurcation threshold in amyloid-β concentration a separating quiescent basal calcium overload from pathological astrocytic Ca²⁺ oscillations across multi-pathway channel inhibitions.",
+  "open_question_ko": "다경로 채널 억제 조합 하에서 성상교세포가 안정 기저 칼슘 과부하 상태에서 병적 칼슘 진동 상태로 전이하는 아밀로이드-β 농도 a의 정확한 해석적 호프(Hopf) 분기 임계값을 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified positive astrocyte biophysical parameter witness satisfies all positivity and 0 ≤ α < 1 constraints with strictly positive transmembrane influx and PLCδ synthesis."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerAstrocyteCalcium.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerAstrocyteCalcium.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-pathway Aβ astrocytic calcium overload & Hopf oscillation boundary in Alzheimer's disease",
+      "label_ko": "알츠하이머 성상교세포 Aβ 다경로 칼슘 과부하 및 호프 진동 경계 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact cytosol–ER conservation, unique Aβ-increasing basal cytosolic overload, IP3R gate invariance, and competing PLCδ/RyR monotonicities verified in Lean 4; exact Hopf oscillation threshold in Aβ concentration remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact cytosol–ER calcium conservation, unique Aβ-increasing basal overload, IP3R [0,1] invariance & PLCδ/RyR pathway separation",
+      "label_ko": "세포질-ER 총 칼슘 보존, 유일 Aβ 기저 과부하 공식, IP3R 게이트 불변성 및 PLCδ/RyR 상반 경로 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerAstrocyteCalcium.lean",
+      "note": "Lean 4 verified across arbitrary positive astrocyte parameters and nonlinear ER fluxes."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Analytical Hopf bifurcation boundary in Aβ concentration a for full 4D ([Ca²⁺]_i, [Ca²⁺]_ER, h, [IP3]) oscillations",
+      "label_ko": "4차원 ([Ca²⁺]_i, [Ca²⁺]_ER, h, [IP3]) 시스템의 Aβ 농도 호프 분기 임계값 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open neurobiological bifurcation problem (Liu et al. 2021)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fphys.2021.767892",
+    "upstream_url": "https://doi.org/10.3389/fphys.2021.767892",
+    "note": "Original BioProblems L1 Lean 4 proof for Liu et al. (2021) Alzheimer's astrocyte calcium model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

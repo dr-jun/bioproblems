@@ -1,0 +1,103 @@
+{
+  "id": "persistent-local-laplacian-prediction-protein-260321503",
+  "title": "Persistent local Laplacian prediction of protein-ligand binding affinities",
+  "title_ko": "AI 신약개발 단백질-리간드 결합 친화도 예측을 위한 지속적 국소 라플라시안(PLL)의 스펙트럼 비음성·조화 핵 및 링크 유니터리 동치",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Jian Liu & Hongsong Feng (2026), Persistent local Laplacian prediction of protein-ligand binding affinities, arXiv:2603.21503",
+    "authors": [
+      "Jian Liu",
+      "Hongsong Feng"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2603.21503",
+    "url": "https://arxiv.org/abs/2603.21503",
+    "target_ref": "arXiv:2603.21503 (q-bio.BM · Section 3.2, Definition 3.2 & Theorem 3.3)"
+  },
+  "biological_context": "Structure-based AI drug discovery relies on 3D molecular descriptors of protein–ligand binding pockets to predict binding affinity (e.g., PDBbind benchmarks). Persistent Local Laplacians (PLL) localize simplicial Hodge Laplacians around individual binding-pocket atoms to capture both multiscale local topology (harmonic kernel) and local geometric interaction spectra (non-harmonic eigenvalues) with parallelizable complexity.",
+  "biological_context_ko": "구조 기반 AI 신약개발에서는 단백질-리간드 결합 포켓의 3차원 기하·위상 특성을 정밀하게 표현하는 분자 서술자가 결합 친화도 예측 성능을 좌우합니다. 지속적 국소 라플라시안(PLL)의 자기수반성, 비음성 스펙트럼, 조화 핵 분해, 그리고 국소-링크 라플라시안 유니터리 동치성(정리 3.3)을 기계검증하는 문제입니다.",
+  "mathematical_statement": "For finite-dimensional real inner-product chain complexes modeling relative chains C_*(K, K\\{v}; ℝ) and link chains C_{*-1}(Lk_K(v); ℝ) in Liu & Feng (2026, Definition 3.2 & Theorem 3.3), prove that the combinatorial local Laplacian Δ = d_up ∘ d_up† + d_dn† ∘ d_dn is self-adjoint, positive semi-definite with exact Rayleigh decomposition ⟪Δ x, x⟫ = ‖d_up† x‖² + ‖d_dn x‖² (hence every real eigenvalue satisfies λ ≥ 0), satisfies the exact Hodge harmonic kernel equivalence Δ x = 0 ↔ d_up† x = 0 ∧ d_dn x = 0, and is unitarily equivalent to the shifted link Laplacian under any intertwining isometric chain isomorphism.",
+  "equations": [
+    "Δ_k^{K,v} := ∂̄_{k+1} ∂̄_{k+1}^* + ∂̄_k^* ∂̄_k",
+    "⟪Δ_k^{K,v} x, x⟫ = ‖∂̄_{k+1}^* x‖² + ‖∂̄_k x‖² ≥ 0",
+    "ker Δ_k^{K,v} = ker ∂̄_{k+1}^* ∩ ker ∂̄_k",
+    "U_k ∘ Δ_k^{K,v} = Δ_{k-1}^{Lk_K(v)} ∘ U_k  ⇒  Spec(Δ_k^{K,v}) = Spec(Δ_{k-1}^{Lk_K(v)})"
+  ],
+  "open_question": "Establish sharp Wasserstein / bottleneck stability bounds for persistent local Laplacian non-harmonic eigenvalues under 3D atomic coordinate perturbations of protein–ligand complexes and characterize optimal element-specific filtration radii for binding-affinity generalization.",
+  "open_question_ko": "단백질-리간드 3차원 원자 좌표 섭동 하에서 지속적 국소 라플라시안 비조화(non-harmonic) 고유값의 날카로운 스펙트럼 안정성(Lipschitz/Wasserstein) 상계와 결합 친화도 일반화를 위한 최적 원소별 여과(filtration) 반경을 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Concrete 1-edge protein–ligand contact chain complex (ℝ →[id] ℝ →[0] ℝ) yields Δ₀(1) = 1 = deg(v), witnessing non-vacuous action of localLaplacian."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PersistentLocalLaplacian.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PersistentLocalLaplacian.lean"
+    ],
+    "certificate_script": null,
+    "certificate_json": null
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Operator theory & perturbation stability of Persistent Local Laplacians for AI drug discovery",
+      "label_ko": "AI 신약개발 지속적 국소 라플라시안의 작용소 스펙트럼 이론 및 3D 섭동 안정성 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Self-adjointness, Rayleigh PSD, eigenvalue nonnegativity, Hodge harmonic kernel, and local–link unitary spectral equivalence (Theorem 3.3) verified in Lean 4 + Mathlib; non-harmonic perturbation stability bounds under 3D atomic noise remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Self-adjointness, Rayleigh energy PSD, Hodge harmonic kernel & local–link unitary equivalence (Theorem 3.3)",
+      "label_ko": "자기수반성, 레일리 비음성, 호지 조화 핵 분해 및 국소-링크 라플라시안 유니터리 동치(정리 3.3)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PersistentLocalLaplacian.lean",
+      "note": "Lean 4 + Mathlib proof over arbitrary finite-dimensional real inner-product spaces."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Sharp Lipschitz/Wasserstein stability of non-harmonic PLL spectra under 3D protein–ligand atomic perturbations",
+      "label_ko": "단백질-리간드 3D 원자 좌표 섭동 하 비조화 PLL 스펙트럼의 날카로운 안정성 상계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open topological data analysis problem for structure-based AI drug discovery (arXiv:2603.21503)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2603.21503",
+    "upstream_url": "https://arxiv.org/abs/2603.21503",
+    "note": "Original BioProblems L1 Lean 4 + Mathlib operator-theoretic proof for Liu & Feng (2026) Persistent Local Laplacian drug-discovery framework, authored by @dr-jun."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}

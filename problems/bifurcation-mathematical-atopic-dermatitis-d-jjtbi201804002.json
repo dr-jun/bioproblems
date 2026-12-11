@@ -1,0 +1,121 @@
+{
+  "id": "bifurcation-mathematical-atopic-dermatitis-d-jjtbi201804002",
+  "title": "Bifurcation analysis of a mathematical model of atopic dermatitis to determine patient-specific effects of treatments on dynamic phenotypes",
+  "title_ko": "아토피 피부염 하이브리드 스위치 모델의 평형점 안정성·경계분기 및 치료제 이동 분석",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "immunology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Tanaka G et al. (2018), Bifurcation analysis of a mathematical model of atopic dermatitis to determine patient-specific effects of treatments on dynamic phenotypes, Journal of theoretical biology",
+    "authors": [
+      "Tanaka G",
+      "Domínguez-Hüttinger E",
+      "Christodoulides P",
+      "Aihara K",
+      "Tanaka RJ"
+    ],
+    "year": 2018,
+    "doi": "10.1016/j.jtbi.2018.04.002",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2018.04.002",
+    "target_ref": "Journal of theoretical biology 448:66-79 · PMID:29625204 (Eqs. 6–17)"
+  },
+  "biological_context": "Atopic dermatitis (AD) exhibits four distinct clinical dynamic phenotypes—recovery, bistability, recurrent flare oscillation, and chronic skin-barrier damage—driven by coupled pathogen infiltration P(t), epidermal barrier integrity B(t), and hysteretic innate-immune receptor switching R(t). Analytical bifurcation conditions govern how topical antibiotics, emollients, and corticosteroids steer patient-specific phenotypes back toward recovery.",
+  "biological_context_ko": "아토피 피부염(AD)은 피부장벽 손상 B(t), 병원체 침투 P(t), 선천면역 수용체 히스테리시스 스위치 R(t)의 상호작용으로 회복·쌍안정·반복 악화 진동·만성 손상의 4가지 임상 동역학 표현형을 보입니다. 항생제·보습제·스테로이드 외용제가 표현형 경계분기를 어떻게 이동시키는지 엄밀히 규명하는 문제입니다.",
+  "mathematical_statement": "For the 2D hybrid skin-barrier/pathogen ODE (Eqs. 6–7) of Tanaka et al. (2018) with constant topical antibiotics Ā, emollients Ē, and corticosteroids C̄, verify existence and unconditional local stability of the healthy equilibrium H = (P_H, B_H), exact boundary-equilibrium (BE) bifurcation equivalence P_H < P⁺ ↔ κ_P < κ_P⁺, strict monotone widening of κ_P⁺ under antibiotics and emollients, and the exact stability criterion of the unhealthy Jacobian J_U without the B_U ≈ 0 approximation.",
+  "equations": [
+    "dP/dt = P_env κ_P / (1 + γ_B B) - (c₁ α_I R + δ_P + Ā) P",
+    "dB/dt = κ_B (1 - B) / ((1 + c₂ γ_R R)(1 + c₃ γ_G G*)) - δ_B K B + Ē",
+    "κ_P⁺ = (1 + γ_B B_H)(c₁ α_I R_off + δ_P + Ā) P⁺ / P_env",
+    "κ_P⁻ = (1 + γ_B B_U*)(c₁ α_I R_on + δ_P + Ā) P⁻ / P_env"
+  ],
+  "open_question": "Establish analytical bifurcation boundaries for all four AD dynamic phenotypes—including closed-form or rigorous enclosure conditions for the saddle-node bifurcation of the hybrid Poincaré-map periodic flare orbit O—under combined topical treatment schedules.",
+  "open_question_ko": "항생제·보습제·스테로이드 복합 투여 하에서 아토피 피부염 4대 표현형(회복·쌍안정·진동·만성 손상)의 해석적 분기 경계—특히 하이브리드 푸앵카레 사상 주기적 악화 궤도 O의 안장-마디 분기 조건—를 엄밀히 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Nominal Table 2 parameters of Tanaka et al. (2018) satisfy all positivity constraints and yield exact BE threshold κ_P⁺ = 16/19 ≈ 0.842105, oscillation window κ_P⁺ < κ_P⁻ at α_I = 0.2, and Fig. 4c bistability κ_P⁻ < 0.7 < κ_P⁺ at α_I = 0.05."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AtopicDermatitisBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AtopicDermatitisBifurcation.lean"
+    ],
+    "certificate_script": "certificates/bifurcation-mathematical-atopic-dermatitis-d-jjtbi201804002/verify.py",
+    "certificate_json": "certificates/bifurcation-mathematical-atopic-dermatitis-d-jjtbi201804002/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Analytical phenotype bifurcation boundaries & personalized topical treatment control in AD",
+      "label_ko": "아토피 피부염 4대 동역학 표현형 분기 경계 및 맞춤형 외용제 제어 규명",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Healthy/unhealthy equilibrium stability, exact BE thresholds, and monotone antibiotic/emollient shifts are Lean 4 + SymPy verified; analytical Poincaré-map periodic SN curve remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Unconditional healthy equilibrium stability, exact BE threshold (Eq. 13), monotone Ā/Ē shift & exact J_U criterion",
+      "label_ko": "건강 평형점 무조건 안정성, 경계분기 임계값(식 13), 항생제·보습제 단조 개선 및 비건강 야코비안 엄밀 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AtopicDermatitisBifurcation.lean",
+      "note": "Machine-checked across arbitrary positive parameters and treatment doses."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic equilibrium/Jacobian check & Table 2 nominal BE thresholds (κ_P⁺ = 16/19, Fig. 4a/4c regimes)",
+      "label_ko": "평형·야코비안 기호 검증 및 Table 2 기준 분기값(κ_P⁺ = 16/19, Fig. 4a/4c 영역) 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bifurcation-mathematical-atopic-dermatitis-d-jjtbi201804002/verify.py",
+      "note": "SymPy exact symbolic & rational regime verification."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Rigorous enclosure of hybrid Poincaré-map saddle-node bifurcation curve for periodic flare orbit O",
+      "label_ko": "하이브리드 푸앵카레 사상 주기적 악화 궤도 O의 안장-마디 분기 곡선 엄밀 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open piecewise-smooth hybrid bifurcation problem (Section 3.2, Tanaka et al. 2018)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2018.04.002",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2018.04.002",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Tanaka et al. (2018) atopic dermatitis model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-10"
+}
