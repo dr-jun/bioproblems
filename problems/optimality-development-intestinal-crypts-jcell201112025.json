@@ -1,0 +1,98 @@
+{
+  "id": "optimality-development-intestinal-crypts-jcell201112025",
+  "title": "Optimality in the development of intestinal crypts",
+  "title_ko": "장 크립트 줄기세포 발생의 전역 뱅뱅(Bang-Bang) 최적 제어 충분성 및 할인 보존법칙",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 82,
+  "source": {
+    "citation": "Itzkovitz S, Blat IC, Jacks T, Clevers H, van Oudenaarden A (2012), Optimality in the development of intestinal crypts, Cell 148(3):608–619",
+    "authors": [
+      "Itzkovitz S",
+      "Blat IC",
+      "Jacks T",
+      "Clevers H",
+      "van Oudenaarden A"
+    ],
+    "year": 2012,
+    "doi": "10.1016/j.cell.2011.12.025",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cell.2011.12.025",
+    "target_ref": "Cell 148(3):608–619 · PMID:22304925 · PMC3696183 · 156 Crossref / 120 NIH cites (RCR 2.4)"
+  },
+  "biological_context": "During postnatal intestinal morphogenesis, Lgr5⁺ crypt stem cells must rapidly generate both the mature stem-cell pool and differentiated transit-amplifying epithelial cells under hostile lumen turnover. Itzkovitz, Clevers, and van Oudenaarden showed experimentally and via Pontryagin optimal control that murine crypts execute a pure bang-bang switch from 100% symmetric self-renewal to asymmetric differentiation.",
+  "biological_context_ko": "출생 후 장 크립트 형태형성 과정에서 Lgr5⁺ 장 줄기세포는 가혹한 장내 세포 탈락 환경 속에서 성숙한 줄기세포 풀과 분화 상피세포를 최단 시간에 구축해야 합니다. 이츠코비츠·클레버스·반 우데나르덴(*Cell* 2012)은 줄기세포가 100% 대칭 자가복제에서 비대칭 분화로 단번에 전환하는 뱅뱅(Bang-Bang) 최적 제어를 따름을 보였습니다.",
+  "mathematical_statement": "For the crypt stem-cell (n) and non-stem (N) developmental ODE dn/dt = β_n p(t) n, dN/dt = β_n (1 - p(t)) n + (β_N - α) N with measurable/differentiable symmetric-division control p(t) ∈ [0, 1] and r = β_N - α (Itzkovitz et al. 2012, Eqs. 1–4): prove the exact control-independent conservation identity d/dt [e^{-rt}(N + n)] = (β_n - r) e^{-rt} n, the sharp pointwise trajectory envelope max(n₀, n_T e^{-β_n(T-t)}) ≤ n(t) ≤ min(n₀ e^{β_n t}, n_T), full global bang-bang sufficiency across all three regimes (β_n > r uniquely maximized by symmetric-first bang-bang, β_n < r by asymmetric-first bang-bang, β_n = r strictly control-independent), exact reduction of symmetric non-stem division q(t) to p' = p - q, and Pontryagin switching transversality.",
+  "equations": [
+    "dn/dt = β_n p(t) n,   dN/dt = β_n (1 - p(t)) n + (β_N - α) N,   p(t) ∈ [0, 1]",
+    "d/dt [e^{-r t} (N(t) + n(t))] = (β_n - r) e^{-r t} n(t),   r = β_N - α",
+    "max(n₀, n_T e^{-β_n(T - t)}) ≤ n(t) ≤ min(n₀ e^{β_n t}, n_T)  ∀ t ∈ [0, T]",
+    "e^{-r T}(N(T) + n_T) - (N₀ + n₀) = (β_n - r) ∫₀ᵀ e^{-r t} n(t) dt"
+  ],
+  "open_question": "Extend global bang-bang sufficiency from deterministic mean-field crypt ODEs to finite-size stochastic branching processes with demographic extinction risk and nonlinear niche carrying-capacity feedback.",
+  "open_question_ko": "결정론적 평균장 크립트 ODE에서 증명된 전역 뱅뱅 최적 제어 충분성을 유한 개체수 확률 분지 과정(소멸 위험 포함)과 비선형 줄기세포 니치 수용능력 피드백이 결합된 경우로 확장하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Equal maximal proliferation regime β_n = β_N = 1, α = 0.2 satisfies β_n > β_N - α and gives strict bang-bang dominance N_sym(4) > N_const(4) > N_asym(4)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CryptStemCellOptimality.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CryptStemCellOptimality.lean"
+    ],
+    "certificate_script": "certificates/optimality-development-intestinal-crypts-jcell201112025/verify.py",
+    "certificate_json": "certificates/optimality-development-intestinal-crypts-jcell201112025/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global bang-bang time-optimality of stem-cell symmetric vs. asymmetric division in crypt development (Eqs. 1–4)",
+      "label_ko": "장 크립트 발생에서 줄기세포 대칭·비대칭 분열의 전역 뱅뱅 최단시간 최적성 (식 1–4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CryptStemCellOptimality.lean",
+      "note": "Strengthens the paper's local Pontryagin necessary condition to full global sufficiency across all differentiable controls p(t) ∈ [0,1] via exact discounted conservation + FTC integral comparison in Lean 4."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Control-independent conservation law, sharp pointwise trajectory envelope & global 3-regime bang-bang sufficiency",
+      "label_ko": "제어 독립적 할인 보존법칙, 정밀 점별 궤적 포락선 및 3대 영역 전역 뱅뱅 충분성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CryptStemCellOptimality.lean",
+      "note": "Lean 4 verified with Mathlib FTC (intervalIntegral) and monotone derivative envelope."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Closed-form SymPy comparison of symmetric-first, constant-p, and asymmetric-first yields across all 3 regimes",
+      "label_ko": "대칭우선·일정비율·비대칭우선 전략의 3대 영역 닫힌 해 기호 비교 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimality-development-intestinal-crypts-jcell201112025/verify.py",
+      "note": "SymPy exact symbolic integration and Pontryagin adjoint verification."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.cell.2011.12.025",
+    "upstream_url": "https://doi.org/10.1016/j.cell.2011.12.025",
+    "note": "Original BioProblems L1 Lean 4 global sufficiency proof & L2 SymPy certificate for Itzkovitz, Clevers & van Oudenaarden (2012) Cell optimal crypt control model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

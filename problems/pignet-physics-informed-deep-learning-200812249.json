@@ -1,0 +1,108 @@
+{
+  "id": "pignet-physics-informed-deep-learning-200812249",
+  "title": "PIGNet: A physics-informed deep learning model toward generalized drug-target interaction predictions",
+  "title_ko": "물리 기반 딥러닝 신약 결합력 예측 모델(PIGNet)의 레너드-존스 우물·조화 강성, 비공유 경계, 회전 엔트로피 수축 및 SE(3) 불변성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Moon S, Zhung W, Yang S, Lim J, Kim WY (2020/2022), PIGNet: A physics-informed deep learning model toward generalized drug-target interaction predictions, Chemical Science 13:3661–3673 (arXiv:2008.12249)",
+    "authors": [
+      "Seokhyun Moon",
+      "Wonho Zhung",
+      "Soojung Yang",
+      "Jaechang Lim",
+      "Woo Youn Kim"
+    ],
+    "year": 2020,
+    "doi": "10.1039/d1sc06946b",
+    "arxiv": "2008.12249",
+    "url": "https://arxiv.org/abs/2008.12249",
+    "target_ref": "Chemical Science 13:3661–3673 · arXiv:2008.12249 · 250+ cites"
+  },
+  "biological_context": "Physics-informed deep learning models for structure-based drug discovery (such as PIGNet) decompose predicted protein–ligand binding free energy ΔG into differentiable physical interaction potentials (van der Waals, hydrogen bonding, metal–ligand, hydrophobic) divided by a ligand rotatable-bond conformational entropy penalty, improving out-of-distribution generalization to unseen drug targets.",
+  "biological_context_ko": "구조 기반 AI 신약개발에서 PIGNet 같은 물리 기반 딥러닝 모델은 단백질-리간드 결합 자유에너지 ΔG를 반데르발스·수소결합·금속배위·소수성 상호작용과 회전결합 엔트로피 페널티로 분해해 학습되지 않은 신규 타깃에 대한 일반화 성능을 크게 높입니다.",
+  "mathematical_statement": "For PIGNet's physics-informed protein–ligand energy architecture (Moon et al. 2020/2022, Eqs. 1–6, 9) E_total = (E_vdw + E_hbond + E_metal + E_hydrophobic)/(1 + C_rotor N_rotor) with Lennard-Jones 12–6 potential E_vdw(d) = c((d'/d)^12 - 2(d'/d)^6) and piecewise-linear noncovalent potentials e_ij(d): prove global well optimality E_vdw(d) ≥ -c with unique equilibrium d = d', steric clash threshold 2 d^6 < (d')^6, exact zero force dE_vdw/dd(d') = 0 and harmonic stiffness d²E_vdw/dd²(d') = 72 c/(d')² > 0 (justifying L_derivative Eq. 9), range [w, 0], boundary continuity and radial monotonicity of e_ij, rotor-entropy contraction and favorable-affinity attenuation, and exact SE(3) rigid-motion invariance.",
+  "equations": [
+    "E_total = (E_vdw + E_hbond + E_metal + E_hydrophobic) / (1 + C_rotor N_rotor)",
+    "E_vdw(d) = c ((d'/d)^12 - 2 (d'/d)^6) ≥ -c,   dE_vdw/dd(d') = 0,   d²E_vdw/dd²(d') = 72 c / (d')² > 0",
+    "e_ij(d) ∈ [w, 0]  (w < 0, c₁ < c₂),   continuous at d' + c₁, d' + c₂ and monotone in d",
+    "∀ R ∈ O(3), t ∈ ℝ³:  E_ij(‖(R x_i + t) - (R x_j + t)‖) = E_ij(‖x_i - x_j‖)"
+  ],
+  "open_question": "Prove distribution-free generalization error bounds for physics-informed graph neural scoring functions (PIGNet/PIGNet2) under scaffold and protein-family shifts, accounting for multi-body solvation entropy and protein conformational flexibility.",
+  "open_question_ko": "스캐폴드 이동과 미학습 단백질 패밀리 분포 이동 환경에서 다체 용매화 엔트로피와 단백질 유연성을 고려할 때 물리 기반 그래프 신경망 스코어링 함수(PIGNet/PIGNet2)의 분포 무관 일반화 오차 상한을 엄밀히 증명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "AutoDock Vina / PIGNet atomic interaction scale (c = 0.25 kcal/mol, d' = 3.5 Å, w = -0.6 kcal/mol, c₁ = -0.7 Å, c₂ = 0 Å) achieves exact equilibrium well E_vdw = -0.25 kcal/mol and zero cutoff boundary value."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PIGNetBindingEnergy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PIGNetBindingEnergy.lean"
+    ],
+    "certificate_script": "certificates/pignet-physics-informed-deep-learning-200812249/verify.py",
+    "certificate_json": "certificates/pignet-physics-informed-deep-learning-200812249/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Physical consistency, thermodynamic bounds, symmetry invariance, and OOD generalization of PIGNet binding energy prediction",
+      "label_ko": "PIGNet 결합 자유에너지 예측의 물리적 정합성, 열역학 경계, 대칭 불변성 및 OOD 일반화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact LJ 12–6 well/force/stiffness, piecewise-linear noncovalent bounds, rotor-entropy contraction, and SE(3) invariance verified in Lean 4 (L1) and SymPy (L2); OOD generalization bounds under protein-family shift remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lennard-Jones 12–6 global well & stiffness 72c/(d')², piecewise-linear bounds, rotor contraction & SE(3) invariance",
+      "label_ko": "레너드-존스 12-6 전역 우물·조화 강성 72c/(d')², 비공유 경계·단조성, 회전 엔트로피 수축 및 SE(3) 불변성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PIGNetBindingEnergy.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt calculus and EuclideanSpace linear isometries."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic LJ clash/inflection ratios, rotor sensitivity derivative & Euler SO(3) invariance check",
+      "label_ko": "기호 레너드-존스 충돌/변곡비, 회전 민감도 도함수 및 오일러 SO(3) 불변성 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pignet-physics-informed-deep-learning-200812249/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Distribution-free OOD generalization bounds under novel protein-family and ligand-scaffold shifts",
+      "label_ko": "신규 단백질 패밀리 및 리간드 스캐폴드 이동 하의 분포 무관 OOD 일반화 오차 상한",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open statistical learning theory problem for AI drug discovery."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2008.12249",
+    "upstream_url": "https://arxiv.org/abs/2008.12249",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Moon et al. (2020/2022) Chemical Science PIGNet AI drug-discovery model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

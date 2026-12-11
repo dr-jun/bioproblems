@@ -1,0 +1,109 @@
+{
+  "id": "influence-sodium-potassium-dynamics-excitabi-s1082700801324",
+  "title": "The influence of sodium and potassium dynamics on excitability, seizures, and the stability of persistent states: I. Single neuron dynamics",
+  "title_ko": "신경세포 나트륨·칼륨 이온 동역학의 전기발생 3:2 ATPase 상쇄법칙, 세포외 칼륨 포획 상한 및 발작 네른스트 전위 단조성",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Cressman JR Jr et al. (2009), The influence of sodium and potassium dynamics on excitability, seizures, and the stability of persistent states: I. Single neuron dynamics, Journal of Computational Neuroscience",
+    "authors": [
+      "Cressman JR Jr",
+      "Ullah G",
+      "Ziburkus J",
+      "Schiff SJ",
+      "Barreto E"
+    ],
+    "year": 2009,
+    "doi": "10.1007/s10827-008-0132-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10827-008-0132-4",
+    "target_ref": "Journal of Computational Neuroscience 26(2):159–170 · PMID:19169801 · PMC2704057 · 294 Crossref / 178 NIH cites (RCR 4.9, 92nd %ile)"
+  },
+  "biological_context": "Epileptic seizures and neurodegenerative cortical hyperexcitability are tightly coupled to slow intra- and extracellular Na⁺ and K⁺ concentration shifts governed by the electrogenic 3:2 Na⁺/K⁺-ATPase pump, astrocytic glial potassium buffering, and bath diffusion. Rigorous global bounds on ion buffering, ATPase stoichiometry, and Nernst reversal potentials explain both seizure runaway depolarization and sodium-depletion-driven self-termination.",
+  "biological_context_ko": "간질 발작과 신경퇴행성 과흥분성은 전기발생적 3:2 Na⁺/K⁺-ATPase 펌프, 성상교세포의 세포외 칼륨 완충, 확산이 조절하는 느린 나트륨·칼륨 이온 농도 변화와 직결됩니다. 이온 완충 상한과 네른스트 평형전위 단조성을 엄밀히 증명하면 발작 개시(탈분극 폭주)와 나트륨 고갈에 의한 자발적 종결 메커니즘을 동시에 규명할 수 있습니다.",
+  "mathematical_statement": "For the Cressman–Ullah–Ziburkus–Schiff–Barreto slow ion-concentration ODE (Eqs. 2–5, 10) with electrogenic Na⁺/K⁺-ATPase pump I_pump([Na]_i,[K]_o), glial uptake I_glia([K]_o), diffusion I_diff([K]_o) = ε([K]_o - k_{o,∞}), electroneutrality [K]_i = K_{i,0} + (Na_{i,0} - [Na]_i), volume conservation [Na]_o = Na_{o,0} - β([Na]_i - Na_{i,0}), and Nernst potentials V_Na, V_K: prove global saturation bounds and strict monotonicity of I_pump and I_glia, exact 3:2 electrogenic ATPase cancellation 3 d[K]_o/dt - 2β d[Na]_i/dt independent of ρ, the global extracellular potassium trapping ceiling k_{o,∞} + γ I_max / ε, and strict Nernst reversal-potential monotonicity (decreasing V_Na and increasing V_K under Na⁺/K⁺ accumulation).",
+  "equations": [
+    "d[K]_o/dt = -γ I_K - 2 β I_pump([Na]_i, [K]_o) - I_glia([K]_o) - ε([K]_o - k_{o,∞})",
+    "d[Na]_i/dt = (γ / β) I_Na - 3 I_pump([Na]_i, [K]_o)",
+    "3 d[K]_o/dt - 2 β d[Na]_i/dt = -3 γ I_K - 2 γ I_Na - 3 I_glia([K]_o) - 3 I_diff([K]_o)",
+    "V_Na = (RT/F) ln((Na_{o,0} - β([Na]_i - Na_{i,0})) / [Na]_i),   V_K = (RT/F) ln([K]_o / (K_{i,0} + Na_{i,0} - [Na]_i))"
+  ],
+  "open_question": "Analytically locate the exact codimension-2 Bautin and saddle-node-of-limit-cycles (SNLC) bifurcation curves separating silent, periodic seizure bursting, and persistent depolarization-block states in the coupled full Hodgkin–Huxley–ion system across (k_{o,∞}, ρ, G_glia, ε).",
+  "open_question_ko": "완전 호지킨-헉슬리-이온 결합계에서 매개변수 (k_{o,∞}, ρ, G_glia, ε)에 따라 침묵 상태, 주기적 발작 군발(bursting), 지속적 탈분극 차단 상태를 가르는 정확한 바우틴(Bautin) 및 주기궤도 안장-노드 분기 곡선을 해석적으로 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Nominal Cressman et al. (2009) physiological constants (ρ=1.25, G_glia=66, ε=4/3, β=7, γ=0.33, k_{o,∞}=4, Ki0=140, Nai0=18, Nao0=144) satisfy all positivity hypotheses and yield resting Nernst potentials V_Na ≈ +55.4 mV, V_K ≈ -94.7 mV."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SeizureIonDynamics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SeizureIonDynamics.lean"
+    ],
+    "certificate_script": "certificates/influence-sodium-potassium-dynamics-excitabi-s1082700801324/verify.py",
+    "certificate_json": "certificates/influence-sodium-potassium-dynamics-excitabi-s1082700801324/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global excitability, seizure-bursting, and depolarization-block bifurcation structure of Na⁺/K⁺ ion dynamics",
+      "label_ko": "나트륨·칼륨 이온 동역학의 흥분성·발작 군발·탈분극 차단 전역 분기 구조",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Pump/glial bounds & monotonicity, 3:2 ATPase cancellation, K⁺ trapping ceiling, and Nernst monotonicity verified in Lean 4 (L1) and SymPy (L2); analytic SNLC/Bautin boundaries of full coupled HH-ion dynamics remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "3:2 electrogenic ATPase cancellation, K⁺ buffering ceiling, clearance uniqueness & Nernst seizure monotonicity",
+      "label_ko": "3:2 전기발생 ATPase 상쇄, 세포외 칼륨 포획 상한, 제거 단조성 및 네른스트 발작 전위 단조성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SeizureIonDynamics.lean",
+      "note": "Lean 4 verified across arbitrary positive biophysical parameters."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic partial derivatives, pump invariance & nominal physiological Nernst verification",
+      "label_ko": "기호 편미분, 펌프 독립성 및 정상 생리 네른스트 전위 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/influence-sodium-potassium-dynamics-excitabi-s1082700801324/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact analytic codimension-2 Bautin/SNLC seizure termination boundaries in the coupled 5D/6D system",
+      "label_ko": "완전 결합 5D/6D 신경-이온계에서 해석적 바우틴/SNLC 발작 종결 경계 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear slow-fast bifurcation problem (Cressman et al. 2009)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s10827-008-0132-4",
+    "upstream_url": "https://doi.org/10.1007/s10827-008-0132-4",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Cressman et al. (2009) seizure ion dynamics model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

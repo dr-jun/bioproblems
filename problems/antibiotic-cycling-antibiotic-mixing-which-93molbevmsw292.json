@@ -1,0 +1,108 @@
+{
+  "id": "antibiotic-cycling-antibiotic-mixing-which-93molbevmsw292",
+  "title": "Antibiotic Cycling and Antibiotic Mixing: Which One Best Mitigates Antibiotic Resistance?",
+  "title_ko": "임상 항생제 내성 억제를 위한 정보 기반 최적 배정, 2균주 뱅뱅 부담 최소화 및 혼합-단독요법 평형 트레이드오프",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "epidemiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Beardmore RE, Peña-Miller R, Gori F, Iredell J (2017), Antibiotic Cycling and Antibiotic Mixing: Which One Best Mitigates Antibiotic Resistance?, Molecular Biology and Evolution 34(4):802–817",
+    "authors": [
+      "Beardmore RE",
+      "Peña-Miller R",
+      "Gori F",
+      "Iredell J"
+    ],
+    "year": 2017,
+    "doi": "10.1093/molbev/msw292",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/molbev/msw292",
+    "target_ref": "Molecular Biology and Evolution 34(4):802–817 · PMID:28096304 · PMC5400377 · 51 NIH cites (RCR 2.0, Clinical citation)"
+  },
+  "biological_context": "Whether hospital clinics should deploy two antibiotics simultaneously (50–50 mixing) or rotate them over time (cycling / adaptive switching) to suppress antimicrobial resistance has been a flagship clinical pharmacology controversy for two decades. Beardmore et al. show mathematically that clinical resistance information breaks the optimality of 50–50 mixing and favors adaptive switching.",
+  "biological_context_ko": "병원 내 항생제 내성을 최소화하기 위해 두 항생제를 동시에 50:50으로 나누어 쓰는 혼합요법(mixing)과 시간에 따라 교체하는 순환·적응 전환요법(cycling) 중 무엇이 최적인지는 20년간 이어진 핵심 임상약리학 난제입니다. 베어드모어 등(*Mol. Biol. Evol.* 2017)은 내성 유병률 정보가 있을 때 50:50 혼합이 엄밀히 비최적이며 적응형 뱅뱅 전환이 우월함을 규명했습니다.",
+  "mathematical_statement": "For the Beardmore–Peña-Miller–Gori–Iredell clinical allocation and Reluga two-strain resistance ODEs (Eqs. 1–3b) dI₁/dt = m₁ + I₁(1 - I₁ - I₂) - γ₁ a I₁, dI₂/dt = m₂ + I₂(1 - I₁ - I₂) - γ₂ (1 - a) I₂ with a ∈ [0, 1]: prove (1) exact static cohort excess appropriate-treatment margin |p - q|/2 over 50–50 mixing, (2) positive orthant invariance and instantaneous total-burden minimization by the bang-bang law a_opt = 1_{γ₁ I₁ ≥ γ₂ I₂} with exact excess rate |γ₁ I₁ - γ₂ I₂|/2 over mixing, and (3) the symmetric steady-state trade-off showing static monotherapy always admits resistant takeover (S = 1) whereas 50–50 mixing lowers equilibrium burden to 1 - γ/2 for γ < 2 and achieves global eradication for γ ≥ 2.",
+  "equations": [
+    "E(a; p, q) = a(1 - p) + (1 - a)(1 - q),   max_{a∈[0,1]} E - E(1/2) = |p - q| / 2",
+    "dI₁/dt = m₁ + I₁(1 - I₁ - I₂) - γ₁ a I₁,   dI₂/dt = m₂ + I₂(1 - I₁ - I₂) - γ₂(1 - a) I₂",
+    "d(I₁ + I₂)/dt|_{a=1/2} - min_{a∈[0,1]} d(I₁ + I₂)/dt = |γ₁ I₁ - γ₂ I₂| / 2",
+    "Symmetric steady burden (m=0): S_mono = 1  vs  S_mix = max(0, 1 - γ/2)"
+  ],
+  "open_question": "Characterize analytically the global Hamilton–Jacobi–Bellman (HJB) optimal switching surface a*(t, I₁, I₂) minimizing cumulative infected patient-days ∫₀ᵀ (I₁ + I₂) dt over finite horizons T with asymmetric admittance (m₁ ≠ m₂), asymmetric clearance (γ₁ ≠ γ₂), and diagnostic delay.",
+  "open_question_ko": "비대칭 환자 유입(m₁ ≠ m₂), 비대칭 제균율(γ₁ ≠ γ₂), 진단 지연이 존재하는 유한 기간 T에서 누적 감염 환자일수 ∫₀ᵀ (I₁ + I₂) dt를 최소화하는 전역 해밀턴-야코비-벨만(HJB) 최적 전환 곡면 a*(t, I₁, I₂)을 해석적으로 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The paper's clinical 90% vs. 10% resistance scenario (p = 0.9, q = 0.1) achieves exact 40% appropriate-treatment gain (90% vs. 50% mixing)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AntibioticCyclingMixing.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AntibioticCyclingMixing.lean"
+    ],
+    "certificate_script": "certificates/antibiotic-cycling-antibiotic-mixing-which-93molbevmsw292/verify.py",
+    "certificate_json": "certificates/antibiotic-cycling-antibiotic-mixing-which-93molbevmsw292/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Optimal antibiotic stewardship: cycling vs. mixing in multi-strain resistance dynamics (Eqs. 1–8)",
+      "label_ko": "다균주 항생제 내성 동역학에서 순환요법 대 혼합요법의 최적 투약 제어 (식 1–8)",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Cohort information margin, two-strain positive invariance, instantaneous bang-bang burden minimization, and symmetric monotherapy-vs-mixing trade-off verified in Lean 4 (L1) and SymPy (L2); full finite-horizon HJB switching surface remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Clinical information margin |p-q|/2, instantaneous bang-bang burden minimization & monotherapy-vs-mixing steady-state trade-off",
+      "label_ko": "임상 정보 이득 |p-q|/2, 순간 뱅뱅 부담 최소화 및 단독-혼합 평형 트레이드오프",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AntibioticCyclingMixing.lean",
+      "note": "Lean 4 verified across arbitrary positive clearance and nonnegative admittance rates."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic Jacobian eigenvalues of monotherapy takeover vs. mixing coexistence and eradication threshold γ = 2",
+      "label_ko": "단독요법 내성 점령 대 혼합 공존 평형 야코비안 고유값 및 근절 임계값 γ = 2 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/antibiotic-cycling-antibiotic-mixing-which-93molbevmsw292/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Closed-form finite-horizon HJB optimal feedback switching law a*(t, I₁, I₂) under asymmetric parameters and clinical delay",
+      "label_ko": "비대칭 매개변수·진단 지연 하의 유한 기간 HJB 최적 피드백 전환 법칙 a*(t, I₁, I₂) 해석해",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open optimal control problem (Beardmore et al. 2017)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1093/molbev/msw292",
+    "upstream_url": "https://doi.org/10.1093/molbev/msw292",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Beardmore et al. (2017) Mol. Biol. Evol. antibiotic stewardship model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}
