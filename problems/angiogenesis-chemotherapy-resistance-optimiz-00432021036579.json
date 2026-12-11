@@ -1,0 +1,106 @@
+{
+  "id": "angiogenesis-chemotherapy-resistance-optimiz-00432021036579",
+  "title": "Angiogenesis and chemotherapy resistance: optimizing chemotherapy scheduling using mathematical modeling",
+  "title_ko": "종양 신생혈관 형성 및 항암제 내성 모델의 정정된 유일 양평형 해, 내성 선택 단조성 및 무조건적 루스-후르비츠 국소 안정성",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 78,
+  "source": {
+    "citation": "Bodzioch M, Bajger P, Foryś U (2021), Angiogenesis and chemotherapy resistance: optimizing chemotherapy scheduling using mathematical modeling, Journal of Cancer Research and Clinical Oncology 147:2281–2295",
+    "authors": [
+      "Bodzioch M",
+      "Bajger P",
+      "Foryś U"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s00432-021-03657-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00432-021-03657-9",
+    "target_ref": "J Cancer Res Clin Oncol 147:2281–2295 · PMID:34050795 · PMC8236485 · 22 NIH cites (RCR 1.3, 59.9th pct)"
+  },
+  "biological_context": "Metronomic (low-dose continuous) chemotherapy suppresses tumor vasculature while delaying acquired drug resistance compared to maximum-tolerated-dose regimens. Bodzioch, Bajger, and Foryś coupled Hahnfeldt-type tumor angiogenesis with two-compartment sensitive/resistant Gompertzian tumor dynamics under cytotoxic and anti-angiogenic therapy. Formal Lean 4 and SymPy verification not only proves global well-posedness and equilibrium uniqueness, but discovers and corrects two published algebraic errors in the Appendix (swapped N̄₁/N̄₂ numerators in Eq. 2 and a missing factor N₁+N₂ in column 3 of the Jacobian), strengthening Propositions 4–5 to unconditional local asymptotic stability.",
+  "biological_context_ko": "저용량 지속 항암요법(메트로노믹 요법)은 종양 신생혈관을 억제하면서 획득 약물 내성 출현을 늦추는 전략으로 주목받습니다. 보지오흐·바이게르·포리스(*J. Cancer Res. Clin. Oncol.* 2021)는 한펠트 혈관신생 모델과 감수성·내성 2구획 곰페르츠 종양 모델을 결합했습니다. 본 Lean 4 및 SymPy 형식 검증은 전역 유계성과 유일성을 증명할 뿐 아니라, 원논문 부록의 두 가지 대수 오류(식 2의 N̄₁/N̄₂ 분자 뒤바뀜과 야코비안 3열의 N₁+N₂ 누락)를 발견·정정하여 양평형점이 존재할 때마다 조건 없이 항상 국소 점근 안정함을 강화 증명합니다.",
+  "mathematical_statement": "For the 3D Bodzioch–Bajger–Foryś vascularized chemo-resistance ODE system (System 1) dN₁/dt = -λ₁ N₁ ln((N₁+N₂)/K) - τ₁ N₁ + τ₂ N₂ - β₁ N₁ u, dN₂/dt = -λ₂ N₂ ln((N₁+N₂)/K) + τ₁ N₁ - τ₂ N₂, dK/dt = -μ K + b(N₁+N₂) - d(N₁+N₂)^{2/3} K - β K u - γ K v: prove (1) inward flow on K = 0 and global sub-exponential growth d(N₁+N₂+K)/dt ≤ max(λ₁+λ₂, τ₁+b, τ₂+b)(N₁+N₂+K) (Props. 1–2), (2) the corrected unique positive equilibrium N̄₁ = K̄ e^α (√Δ - B)/(2A - B + √Δ), N̄₂ = K̄ e^α (2A)/(2A - B + √Δ) (correcting the numerator swap in printed Eq. 2), necessary-and-sufficient existence threshold b e^α > μ + β u + γ v (Eq. 3), and strict decrease of R(u) = N̄₁/N̄₂ with chemotherapy dose u, and (3) for the true dimensionally consistent Jacobian J_true(S*) (restoring ∂(dNᵢ/dt)/∂K = λᵢ Nᵢ/K = λᵢ(Nᵢ/(N₁+N₂))e^α), all Routh–Hurwitz conditions a₂ > 0, a₁ > 0, a₀ > 0, a₁ a₂ > a₀ hold unconditionally whenever b e^α > μ + β u + γ v (eliminating the spurious stability constraints Eqs. 7–8 in Props. 4–5).",
+  "equations": [
+    "dN₁/dt = -λ₁ N₁ ln((N₁+N₂)/K) - τ₁ N₁ + τ₂ N₂ - β₁ N₁ u,   dN₂/dt = -λ₂ N₂ ln((N₁+N₂)/K) + τ₁ N₁ - τ₂ N₂",
+    "dK/dt = -μ K + b(N₁+N₂) - d(N₁+N₂)^{2/3} K - β K u - γ K v",
+    "Corrected Eq. (2): N̄₁ = K̄ e^α (√Δ - B)/(2A - B + √Δ),   N̄₂ = K̄ e^α (2A)/(2A - B + √Δ)   (N̄₁/N̄₂ = R)",
+    "True J(S*) unconditional Routh–Hurwitz (X = b e^α - μ - βu - γv > 0): a₀ = (2/3)X(λ₁τ₁R + λ₂τ₂/R) > 0, a₁a₂ > a₀"
+  ],
+  "open_question": "Characterize analytically the Pontryagin optimal singular-arc and metronomic switching structure u*(t) minimizing the resistance-penalized objective functional J(u) (Eq. 6) across arbitrary clinical horizons T and combined anti-angiogenic schedules v(t).",
+  "open_question_ko": "내성 지배 구간을 페널티로 포함한 목적 범함수 J(u)(식 6)를 최소화하는 폰트랴긴 특이호(singular arc) 및 메트로노믹 항암·항혈관신생 병용 투약 스케줄 u*(t), v*(t)의 전역 해석 구조를 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Explicit positive parameter witness (λ₁ = λ₂ = 1, τ₁ = 1, τ₂ = 2, β₁ = 1, u = 1, b = 5, d = 0.1) yields A = 1, B = 0, C = -2, Δ = 8, corrected ratio N̄₁/N̄₂ = √2, and all 87 monomials of a₁a₂ - a₀ strictly positive."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AngiogenesisChemoResistance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AngiogenesisChemoResistance.lean"
+    ],
+    "certificate_script": "certificates/angiogenesis-chemotherapy-resistance-optimiz-00432021036579/verify.py",
+    "certificate_json": "certificates/angiogenesis-chemotherapy-resistance-optimiz-00432021036579/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Well-posedness, equilibrium stability, and metronomic optimal control in vascularized chemo-resistance (System 1)",
+      "label_ko": "혈관신생 결합 항암 내성 모델의 전역 유계성, 평형 안정성 및 메트로노믹 최적 제어 (System 1)",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Global growth bound, corrected Prop. 3 unique positive equilibrium (fixing Eq. 2 swap), dose-selection monotonicity, and unconditional Routh–Hurwitz local stability (fixing Jacobian col. 3 and eliminating Eqs. 7–8) verified in Lean 4 (L1) and SymPy (L2); finite-horizon optimal control synthesis remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Global growth bound, corrected Prop. 3 equilibrium (fixing Eq. 2 swap) & unconditional Routh–Hurwitz stability",
+      "label_ko": "전역 준지수 유계성, 정정된 명제 3 유일 평형(식 2 오류 수정) 및 무조건적 루스-후르비츠 국소 안정성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AngiogenesisChemoResistance.lean",
+      "note": "Lean 4 verified; catches and resolves two published algebraic errata in Bodzioch et al. (2021) Appendix."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy check of true Jacobian col. 3, 87-monomial positivity of a₁a₂ - a₀ & dose-ratio derivative dR/du < 0",
+      "label_ko": "정정 야코비안 3열, a₁a₂ - a₀ 87개 단항식 전원 양수성 및 항암제 내성비 단조감소 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/angiogenesis-chemotherapy-resistance-optimiz-00432021036579/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical Pontryagin singular-arc synthesis for resistance-penalized chemotherapy objective J(u) (Eq. 6)",
+      "label_ko": "내성 페널티 목적함수 J(u)(식 6)에 대한 폰트랴긴 특이호 최적 투약 해석해",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open optimal scheduling problem (Bodzioch et al. 2021)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s00432-021-03657-9",
+    "upstream_url": "https://doi.org/10.1007/s00432-021-03657-9",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including formal errata correction to Propositions 3–5) for Bodzioch, Bajger & Foryś (2021) J. Cancer Res. Clin. Oncol., authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

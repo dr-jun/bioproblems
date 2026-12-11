@@ -1,0 +1,110 @@
+{
+  "id": "mathematical-mechanotransduction-reveals-how-s129180170429x",
+  "title": "A mathematical model of mechanotransduction reveals how mechanical memory regulates mesenchymal stem cell fate decisions",
+  "title_ko": "중간엽 줄기세포 기계적 기억과 4계보 분화 결정의 포획상자 불변성, 피드백 제거 유일성 및 단봉 강성 피크 법칙",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Peng T, Liu L, MacLean AL, Wong CW, Zhao W, Nie Q (2017), A mathematical model of mechanotransduction reveals how mechanical memory regulates mesenchymal stem cell fate decisions, BMC Systems Biology 11:55",
+    "authors": [
+      "Peng T",
+      "Liu L",
+      "MacLean AL",
+      "Wong CW",
+      "Zhao W",
+      "Nie Q"
+    ],
+    "year": 2017,
+    "doi": "10.1186/s12918-017-0429-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-017-0429-x",
+    "target_ref": "BMC Systems Biology 11:55 · PMID:28511648 · PMC5434622 · 49 NIH cites (RCR 1.8, 69.1st pct)"
+  },
+  "biological_context": "Mesenchymal stem cells (MSCs) sense extracellular matrix stiffness through integrin adhesion area (SAA) and nuclear YAP/TAZ localization to differentiate into four distinct lineages—neurogenic (TUBB3), adipogenic (PPARG), myogenic (MYOD1), and osteogenic (RUNX2)—while retaining 'mechanical memory' of prior substrate stiffness. Peng et al. formulated a 6-variable Hill ODE network demonstrating mechanical memory regions across all four lineages and numerically observing that blocking lineage-to-adhesion feedback abolishes hysteresis.",
+  "biological_context_ko": "중간엽 줄기세포(MSC)는 세포외기질의 강성(stiffness)을 접착면적(SAA)과 핵 내 YAP/TAZ 전사인자로 감지해 신경(TUBB3)·지방(PPARG)·근육(MYOD1)·골(RUNX2) 4개 계보로 분화하며 이전 배양 강성의 '기계적 기억'을 유지합니다. 펑 등(*BMC Syst. Biol.* 2017)은 6변수 힐(Hill) 동역학 모델로 4개 계보 모두에서 기계적 기억 영역이 나타남과 피드백 차단 시 이력현상이 소멸함을 보였습니다.",
+  "mathematical_statement": "For the 6-variable Peng et al. (2017) MSC mechanotransduction ODE system (Eqs. 1–6) governing [SAA], [YAP/TAZ], [TUBB3], [PPARG], [MYOD1], and [RUNX2] under substrate stiffness S ≥ 0 and feedback gain fb ≥ 0: prove (1) global nonnegative orthant invariance and the compact 6D trapping hyper-rectangle [0, (k₁+k₂+k₃+k₄)/d₁] × [0, k₅ SAA_max/d₂] × ∏ [0, kᵢ/dⱼ], (2) exact 1D equilibrium reduction in [SAA] and the Feedback-Ablation Uniqueness Theorem proving that for fb = 0 every S ≥ 0 yields a unique strictly S-increasing steady state with lower-triangular stable Jacobian {-d₁,…,-d₆} (ruling out hysteresis and mechanical memory), and (3) the exact derivative and K_a-independent unimodal peak criterion (x / K_r)^q = p / (q - p) whenever 0 < p < q, analytically reproducing the Table 2 four-lineage peak ordering TUBB3 < PPARG < MYOD1 < RUNX2.",
+  "equations": [
+    "d[SAA]/dt = Σ_{j=1}^4 k_j ((S/K_{2j-1})^{n_{2j-1}} + fb·(x_{j+2}/K_{2j})^{n_{2j}}) / (1 + …) - d₁[SAA]",
+    "d[YAP/TAZ]/dt = k₅[SAA] - d₂[YAP/TAZ],   d(L_i)/dt = k_i u_i / (1 + u_i + v_i) - d_j L_i",
+    "R'(x) = (k/d)(x^{p-1}/K_a^p)(p - (q - p)(x/K_r)^q) / (1 + (x/K_a)^p + (x/K_r)^q)^2",
+    "Unique lineage peak (p < q): (x_peak / K_r)^q = p / (q - p)  (independent of K_a)"
+  ],
+  "open_question": "Characterize analytically the exact codimension-2 saddle-node hysteresis boundaries in substrate-stiffness and culture-duration parameter space for the full 6-variable coupled feedback system (Eqs. 1–6) and its stochastic Fokker–Planck cell-fate landscape (Eqs. 12–16).",
+  "open_question_ko": "완전 결합 피드백 6변수 모델(식 1–6)과 확률 포커-플랑크 세포운명 지형(식 12–16)에서 4개 줄기세포 계보별 기계적 기억(쌍안정 이력현상)을 가르는 여차원-2 안장-마디 분기 경계와 최소 배양시간 임계식을 해석적으로 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Peng et al. (2017) Table 2 exact parameters certify saaMax = 16.4, neurogenic TUBB3 exponent ratio p/(q - p) = 1/3, and strict peak ordering TUBB3 (0.109) < PPARG (0.872) < MYOD1 (2.966) < RUNX2 (4.625)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MSCMechanotransductionMemory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MSCMechanotransductionMemory.lean"
+    ],
+    "certificate_script": "certificates/mathematical-mechanotransduction-reveals-how-s129180170429x/verify.py",
+    "certificate_json": "certificates/mathematical-mechanotransduction-reveals-how-s129180170429x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multistability, mechanical memory, and four-lineage fate windows in MSC mechanotransduction (Eqs. 1–16)",
+      "label_ko": "중간엽 줄기세포 기계전달망의 다중안정성, 기계적 기억 및 4계보 분화 창 (식 1–16)",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "6D trapping box, exact 1D reduction, feedback-ablation uniqueness (Fig. 6), and exact unimodal lineage peak law verified in Lean 4 (L1) and SymPy (L2); full coupled hysteresis boundaries and Fokker–Planck landscape transitions remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "6D compact trapping box, feedback-ablation uniqueness & K_a-independent unimodal lineage peak law",
+      "label_ko": "6차원 포획상자 불변성, 피드백 제거 시 유일·단조 평형 정리 및 K_a 독립 단봉 계보 피크 법칙",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MSCMechanotransductionMemory.lean",
+      "note": "Lean 4 machine-checked across arbitrary positive kinetic parameters and integer Hill exponents."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy check of feedback-ablated lower-triangular Jacobian {-d₁,…,-d₆} and Table 2 four-lineage peak ordering",
+      "label_ko": "피드백 제거 하삼각 야코비안 고유값 {-d₁,…,-d₆} 및 Table 2 4계보 피크 순서 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-mechanotransduction-reveals-how-s129180170429x/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact saddle-node mechanical-memory boundaries and stochastic barrier-crossing times in Eqs. (12–16)",
+      "label_ko": "완전 피드백 안장-마디 기계기억 경계 및 포커-플랑크 전이시간 해석식 (식 12–16)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open global multistability & stochastic landscape problem (Peng et al. 2017)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12918-017-0429-x",
+    "upstream_url": "https://doi.org/10.1186/s12918-017-0429-x",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Peng et al. (2017) BMC Systems Biology MSC mechanotransduction model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}

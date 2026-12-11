@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -80,17 +81,22 @@ def run_d1_file(wrangler: str, db_name: str, sql_path: Path, remote: bool = True
         raise RuntimeError(f"wrangler d1 execute failed on {sql_path.name}:\n{res.stdout}\n{res.stderr}")
 
 
-def run_d1_json(wrangler: str, db_name: str, sql: str, remote: bool = True) -> list[dict]:
+def run_d1_json(wrangler: str, db_name: str, sql: str, remote: bool = True, retries: int = 4) -> list[dict]:
     cmd = [wrangler, "d1", "execute", db_name]
     if remote:
         cmd.append("--remote")
     cmd.extend(["--yes", "--json", "--command", sql])
-    res = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
-    if res.returncode != 0:
+    for attempt in range(retries):
+        res = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+        if res.returncode == 0:
+            payload = json.loads(res.stdout)
+            if isinstance(payload, list) and payload and "results" in payload[0]:
+                return payload[0]["results"]
+            return []
+        if "7429" in (res.stdout + res.stderr) and attempt + 1 < retries:
+            time.sleep(6 * (attempt + 1))
+            continue
         raise RuntimeError(f"wrangler d1 query failed:\n{res.stdout}\n{res.stderr}")
-    payload = json.loads(res.stdout)
-    if isinstance(payload, list) and payload and "results" in payload[0]:
-        return payload[0]["results"]
     return []
 
 
@@ -182,7 +188,7 @@ def refresh_meta_and_fts(wrangler: str, db_name: str, remote: bool = True, rebui
             print("  Rebuilding D1 FTS5 full-text search index...", flush=True)
             run_d1_file(wrangler, db_name, fts_sql, remote=remote)
 
-        # Query exact live aggregates directly from D1
+        # Query exact live aggregates in a single pass over problems + cross table
         disc_rows = run_d1_json(
             wrangler,
             db_name,
@@ -191,6 +197,13 @@ def refresh_meta_and_fts(wrangler: str, db_name: str, remote: bool = True, rebui
             "SUM(CASE WHEN verification_tier='L2-certified' THEN 1 ELSE 0 END) AS l2, "
             "SUM(CASE WHEN verification_tier='L3-reduction' THEN 1 ELSE 0 END) AS l3, "
             "SUM(CASE WHEN verification_tier='open' THEN 1 ELSE 0 END) AS open_cnt, "
+            "SUM(CASE WHEN status='open' THEN 1 ELSE 0 END) AS st_open, "
+            "SUM(CASE WHEN status='partial' THEN 1 ELSE 0 END) AS st_partial, "
+            "SUM(CASE WHEN status='verified' THEN 1 ELSE 0 END) AS st_verified, "
+            "SUM(CASE WHEN status='disproved' THEN 1 ELSE 0 END) AS st_disproved, "
+            "SUM(CASE WHEN provenance_kind='original' THEN 1 ELSE 0 END) AS pr_original, "
+            "SUM(CASE WHEN provenance_kind='independent_verification' THEN 1 ELSE 0 END) AS pr_indep, "
+            "SUM(CASE WHEN provenance_kind='seed_open' THEN 1 ELSE 0 END) AS pr_seed, "
             "ROUND(AVG(difficulty)) AS avg_diff "
             "FROM problems GROUP BY discipline;",
             remote=remote,
@@ -199,15 +212,6 @@ def refresh_meta_and_fts(wrangler: str, db_name: str, remote: bool = True, rebui
             wrangler,
             db_name,
             "SELECT discipline, COUNT(*) AS cross_cnt FROM problem_cross_disciplines GROUP BY discipline;",
-            remote=remote,
-        )
-        status_rows = run_d1_json(
-            wrangler, db_name, "SELECT status, COUNT(*) AS cnt FROM problems GROUP BY status;", remote=remote
-        )
-        prov_rows = run_d1_json(
-            wrangler,
-            db_name,
-            "SELECT provenance_kind, COUNT(*) AS cnt FROM problems GROUP BY provenance_kind;",
             remote=remote,
         )
 
@@ -236,6 +240,13 @@ def refresh_meta_and_fts(wrangler: str, db_name: str, remote: bool = True, rebui
             by_tier["L2-certified"] += l2
             by_tier["L3-reduction"] += l3
             by_tier["open"] += op
+            by_status["open"] += int(row.get("st_open") or 0)
+            by_status["partial"] += int(row.get("st_partial") or 0)
+            by_status["verified"] += int(row.get("st_verified") or 0)
+            by_status["disproved"] += int(row.get("st_disproved") or 0)
+            by_provenance["original"] += int(row.get("pr_original") or 0)
+            by_provenance["independent_verification"] += int(row.get("pr_indep") or 0)
+            by_provenance["seed_open"] += int(row.get("pr_seed") or 0)
             matrix.append({
                 "id": did,
                 "total": cnt,
@@ -246,11 +257,6 @@ def refresh_meta_and_fts(wrangler: str, db_name: str, remote: bool = True, rebui
                 "open": op,
                 "avg_difficulty": avg_d,
             })
-
-        for r in status_rows:
-            by_status[r["status"]] = int(r["cnt"])
-        for r in prov_rows:
-            by_provenance[r["provenance_kind"]] = int(r["cnt"])
 
         stats_payload = {
             "site": site_cfg,

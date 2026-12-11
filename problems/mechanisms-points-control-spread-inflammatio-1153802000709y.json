@@ -1,0 +1,108 @@
+{
+  "id": "mechanisms-points-control-spread-inflammatio-1153802000709y",
+  "title": "Mechanisms and Points of Control in the Spread of Inflammation: A Mathematical Investigation",
+  "title_ko": "만성 염증(알츠하이머·암·관절염) 공간 확산 PDE의 건강 상태 튜링 불안정 불능성 및 대식세포 포식·호중구 사멸 전역 해소 임계정리",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "neuroscience",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 77,
+  "source": {
+    "citation": "Bayani A, Dunster JL, Crofts JJ, Nelson MR (2020), Mechanisms and Points of Control in the Spread of Inflammation: A Mathematical Investigation, Bulletin of Mathematical Biology 82:45",
+    "authors": [
+      "Bayani A",
+      "Dunster JL",
+      "Crofts JJ",
+      "Nelson MR"
+    ],
+    "year": 2020,
+    "doi": "10.1007/s11538-020-00709-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11538-020-00709-y",
+    "target_ref": "Bulletin of Mathematical Biology 82:45 · PMID:32222839 · PMC7103018 · 13 NIH cites (RCR 0.7, 39.2nd pct)"
+  },
+  "biological_context": "Unresolved chronic inflammation drives progression in Alzheimer's disease, cancer, arthritis, and asthma, motivating active pro-resolution therapeutics that enhance neutrophil apoptosis (ν) and macrophage efferocytosis/phagocytosis (φ). Bayani, Dunster, Crofts, and Nelson extended a 5-variable acute-to-chronic inflammation model to a spatial reaction-diffusion-chemotaxis PDE to identify therapeutic points of control preventing spatially spreading damage.",
+  "biological_context_ko": "해소되지 않는 만성 염증은 알츠하이머 치매·암·관절염·천식의 핵심 병인으로, 호중구 세포사멸(ν)과 대식세포 탐식(φ)을 촉진하는 능동적 염증 해소 치료제 개발이 활발합니다. 바야니·던스터·크로프츠·넬슨(*Bull. Math. Biol.* 2020)은 5변수 반응-확산-주화성 PDE로 염증 손상의 공간 확산과 치료 제어점을 분석했습니다.",
+  "mathematical_statement": "For the dimensionless 5-variable Bayani–Dunster–Crofts–Nelson reaction-diffusion-chemotaxis inflammation model (Eqs. 3a–3e) tracking active neutrophils n, apoptotic neutrophils a, macrophages m, pro-inflammatory mediators c, and anti-inflammatory mediators g: prove (1) the healthy resolved state E₀ = (0,0,0,0,0) is always an equilibrium whose 5×5 spatial Fourier dispersion matrix J(E₀) - k² diag(D_n, 0, D_m, D_c, D_g) has exact strictly negative eigenvalues {-(ν + D_n k²), -γ_a, -(γ_m + D_m k²), -(1 + D_c k²), -(γ_g + D_g k²)} for all k² ≥ 0 (proving both universal local asymptotic stability of health and exact impossibility of Turing bifurcation from E₀), (2) nonnegative orthant invariance, strict inward flow for c ≥ γ_a + k_n, and explicit equilibrium upper bounds, and (3) the analytical Therapeutic Global-Resolution Threshold: whenever R_ctrl := γ_m/(4 φ β_a²) + k_n(1 + (γ_a + k_n)/β_c)/(2 β_n ν) < 1, no positive chronic-inflammation steady state exists (every nonnegative equilibrium equals E₀).",
+  "equations": [
+    "∂n/∂t = -ν((1 + g/β_g)/(1 + c/β_c))n + c/(1 + g) + D_n∇²n - θ_n∇·(n∇c),   ∂a/∂t = ν((1 + g/β_g)/(1 + c/β_c))n - γ_a a - φ m a",
+    "∂m/∂t = c - γ_m m + D_m∇²m - θ_m∇·(m∇c),   ∂c/∂t = γ_a a²/(β_a²+a²) + k_n n²/(β_n²+n²) - c + D_c∇²c,   ∂g/∂t = k_g φ m a - γ_g g + D_g∇²g",
+    "spec(J(E₀) - k² D) = {-(ν + D_n k²), -γ_a, -(γ_m + D_m k²), -(1 + D_c k²), -(γ_g + D_g k²)} ⊂ (-∞, 0)  ∀ k² ≥ 0",
+    "Guaranteed chronic-equilibrium elimination: R_ctrl = γ_m/(4 φ β_a²) + k_n(1 + (γ_a + k_n)/β_c)/(2 β_n ν) < 1 ⇒ E = E₀"
+  ],
+  "open_question": "Determine analytically the critical initial-damage radius and finite-amplitude excitability threshold separating uniform spatial resolution from persistent travelling or oscillatory inflammatory patterns in the full 2D chemotaxis PDE (Eqs. 3a–3e) beyond the homogeneous Hopf bifurcation.",
+  "open_question_ko": "균일계 호프 분기 이후 완전 2차원 주화성 PDE(식 3a–3e)에서 염증의 완전 해소와 지속적 공간 패턴·진동 확산을 가르는 임계 초기 손상 반경 및 유한 진폭 흥분 임계조건을 해석적으로 규명하는 문제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Bayani et al. (2020) Table 2 baseline parameters with therapeutically boosted macrophage phagocytosis φ = 0.5 and neutrophil apoptosis ν = 1.0 satisfy R_ctrl = 233/240 ≈ 0.971 < 1, guaranteeing elimination of all chronic steady states."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InflammationSpreadControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InflammationSpreadControl.lean"
+    ],
+    "certificate_script": "certificates/mechanisms-points-control-spread-inflammatio-1153802000709y/verify.py",
+    "certificate_json": "certificates/mechanisms-points-control-spread-inflammatio-1153802000709y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Spatial inflammatory spread, Turing/Hopf bifurcations, and therapeutic resolution thresholds (Eqs. 3a–3e)",
+      "label_ko": "만성 염증의 공간 확산, 튜링·호프 분기 및 능동 해소 치료 임계조건 (식 3a–3e)",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Universal stability & Turing-instability impossibility at healthy state E₀, orthant invariance + absorbing bounds, and analytical therapeutic global-resolution threshold R_ctrl < 1 verified in Lean 4 (L1) and SymPy (L2); finite-amplitude 2D chemotaxis pattern thresholds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Healthy-state 5×5 spatial dispersion stability (no Turing onset), absorbing bounds & therapeutic threshold R_ctrl < 1",
+      "label_ko": "건강 상태 5×5 공간 분산 안정성(튜링 분기 불능), 흡수 유계성 및 만성 평형 완전 제거 임계정리 R_ctrl < 1",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InflammationSpreadControl.lean",
+      "note": "Lean 4 verified across all positive kinetic parameters and nonnegative diffusivities."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy check of 5×5 Fourier dispersion polynomial and Table 2 therapeutic witness R_ctrl = 233/240 < 1",
+      "label_ko": "5×5 푸리에 분산 다항식 인수분해 및 Table 2 치료 증인 R_ctrl = 233/240 < 1 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mechanisms-points-control-spread-inflammatio-1153802000709y/verify.py",
+      "note": "SymPy exact symbolic check."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Critical initial-damage radius and nonlinear chemotaxis pattern bifurcation in 2D Eqs. (3a–3e)",
+      "label_ko": "2차원 주화성 PDE(식 3a–3e)의 임계 초기 손상 반경 및 비선형 공간 패턴 분기 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear chemotaxis PDE problem (Bayani et al. 2020)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s11538-020-00709-y",
+    "upstream_url": "https://doi.org/10.1007/s11538-020-00709-y",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Bayani, Dunster, Crofts & Nelson (2020) Bull. Math. Biol. inflammation spread model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-11"
+}
