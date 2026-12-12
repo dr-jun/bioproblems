@@ -1,0 +1,110 @@
+{
+  "id": "estimating-dormant-active-hematopoietic-stem-nalpone0006972",
+  "title": "Estimating dormant and active hematopoietic stem cell kinetics through extensive modeling of bromodeoxyuridine label-retaining cell dynamics",
+  "title_ko": "휴면·활성 조혈줄기세포(HSC) BrdU 표지 유지 동역학 ODE 계층의 항상성 평형 분율, 해석적 포아송 희석 해 및 장기 휴면 지배 법칙",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "biochemistry",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "van der Wath RC, Wilson A, Laurenti E, Trumpp A, Liò P (2009), Estimating Dormant and Active Hematopoietic Stem Cell Kinetics through Extensive Modeling of Bromodeoxyuridine Label-Retaining Cell Dynamics, PLoS ONE 4(9):e6972 (PMC2745578)",
+    "authors": [
+      "Richard C. van der Wath",
+      "Anne Wilson",
+      "Elisa Laurenti",
+      "Andreas Trumpp",
+      "Pietro Liò"
+    ],
+    "year": 2009,
+    "doi": "10.1371/journal.pone.0006972",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0006972",
+    "target_ref": "PLoS ONE 4(9):e6972 · PMID:19771180 · PMC2745578 · 61 cites · RCR 1.0"
+  },
+  "biological_context": "Long-term bromodeoxyuridine (BrdU) label-retaining cell (LRC) assays revealed that adult murine hematopoietic stem cells (HSCs) divide far less uniformly than predicted by a single homogeneous pool. van der Wath et al. (2009) coupled multi-division BrdU uptake and chase linear ODE cascades (Eqs. 1–4) with stochastic master-equation simulations over an extended 220-day chase, showing that a two-population model comprising ~40% deeply dormant HSCs (dividing once every ~165 days) feeding ~60% active HSCs (dividing once every ~31 days) explains long-term label retention whereas single-population kinetics fail.",
+  "biological_context_ko": "장기 BrdU 표지 유지 세포(LRC) 추적 실험은 성체 마우스 조혈줄기세포(HSC)가 단일 균질 집단이 아님을 시사했습니다. van der Wath 등(2009)은 다중 분열 구획 BrdU 흡수·추적 선형 ODE 연쇄 모형(식 1–4)과 220일 장기 추적 데이터를 결합해, 약 165일 주기로 분열하는 40% 휴면 HSC(d-HSC)가 약 31일 주기로 분열하는 60% 활성 HSC(a-HSC)로 분화·공급하는 2-집단 모형만이 장기 표지 유지를 설명할 수 있음을 규명했습니다.",
+  "mathematical_statement": "For the one-population and two-population n-division linear BrdU uptake and chase ODE cascades (van der Wath et al. 2009, Methods, Eqs. 1–4): (1) prove exact total population conservation ∑_{i=0}^n dA_{u_i}/dt = (σ_a - δ_a - γ_a) A_tot (Eq. 1) and dD_tot/dt = (σ_d - δ_d - γ_d) D_tot, dA_tot/dt = δ_d D_tot + (σ_a - δ_a - γ_a) A_tot (Eq. 3), showing that simultaneous positive two-population homeostasis forces dormant balance σ_d = δ_d + γ_d, a strict active-HSC self-renewal deficit σ_a < δ_a + γ_a, and the exact equilibrium dormant fraction f_D = (δ_a + γ_a - σ_a) / (δ_d + δ_a + γ_a - σ_a) ∈ (0, 1); (2) prove the exact closed-form Erlang-type analytic HasDerivAt solution A_j(t) = A_0 ((2 σ_a t)^j / j!) exp(-λ_a t) for the arbitrary-depth chase cascade (Eq. 2), together with homeostatic Poisson infinite-series normalization (HasSum = 1) and strictly negative telescoping derivative dL_n/dt = -2 σ_a ((2 σ_a t)^{n-1}/(n-1)!) exp(-2 σ_a t) of the label-retaining fraction L_n(t); (3) prove the exact coupled two-population zero-division bi-exponential solution (Eq. 4, j = 0), strict positivity for t ≥ 0, and exact asymptotic dormant dominance (A_0(t) + D_0(t)) / (D_0 exp(-λ_d t)) → 1 + δ_d / (λ_a - λ_d) as t → ∞ whenever λ_d < λ_a.",
+  "equations": [
+    "dD_tot/dt = (σ_d - δ_d - γ_d) D_tot,   dA_tot/dt = δ_d D_tot + (σ_a - δ_a - γ_a) A_tot",
+    "f_D = D_tot / (D_tot + A_tot) = (δ_a + γ_a - σ_a) / (δ_d + δ_a + γ_a - σ_a)",
+    "A_j(t) = A_0 · ((2 σ_a t)^j / j!) · exp(-λ_a t),   λ_a = σ_a + δ_a + γ_a",
+    "L_n(t) = ∑_{j=0}^{n-1} ((2 σ_a t)^j / j!) exp(-2 σ_a t),   dL_n/dt = -2 σ_a ((2 σ_a t)^{n-1}/(n-1)!) exp(-2 σ_a t)",
+    "A_{c0}(t) = A_0 exp(-λ_a t) + (δ_d D_0 / (λ_a - λ_d)) (exp(-λ_d t) - exp(-λ_a t))"
+  ],
+  "open_question": "The piecewise-constant-rate linear ODE cascade assumes stage-wise fixed rates without explicit niche feedback, reversible active-to-dormant return dynamics during injury recovery, or continuous age/division-structured heterogeneity; identifying coupled nonlinear dormant–active HSC niche feedback models uniquely from single-cell lineage barcoding and BrdU data remains open.",
+  "open_question_ko": "구간별 상수 비율 선형 ODE 계층은 조혈 니치 피드백, 손상 후 활성 HSC의 휴면 상태 가역 회귀 동역학, 연속적인 분열 이질성을 직접 반영하지 못하므로, 단일세포 계보 바코딩과 BrdU 데이터를 결합해 비선형 휴면-활성 HSC 니치 피드백 모형을 유일하게 동정하는 과제는 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Best-fit Table 2 two-population parameters (40% dormant HSC fraction, dormant division period 165.1 d vs. active period 30.5 d, mouse minimum chromosome BrdU fraction 1/80 = 1.25%) verified in Lean 4 nonvacuous witness with σ_d = δ_d + γ_d, σ_a < δ_a + γ_a, f_D = 2/5, and λ_d < λ_a."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HSCDormantActiveBrdUKinetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HSCDormantActiveBrdUKinetics.lean"
+    ],
+    "certificate_script": "certificates/estimating-dormant-active-hematopoietic-stem-nalpone0006972/verify.py",
+    "certificate_json": "certificates/estimating-dormant-active-hematopoietic-stem-nalpone0006972/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dormant and active HSC BrdU label-retaining ODE kinetics, homeostatic equilibrium, analytic chase dilution, and nonlinear niche feedback",
+      "label_ko": "휴면·활성 HSC BrdU 표지 유지 ODE 동역학, 항상성 평형, 해석적 희석 해 및 비선형 니치 피드백",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact population conservation, two-population homeostasis dormant fraction, arbitrary-depth Erlang/Poisson chase cascade solution, and bi-exponential dormant tail dominance verified in Lean 4 (L1) and SymPy (L2); reversible active-to-dormant niche feedback identifiability remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Total population conservation (Eqs. 1 & 3), two-population homeostasis equilibrium f_D, arbitrary-depth Erlang/Poisson chase cascade HasDerivAt & HasSum, and asymptotic dormant tail dominance (Eq. 4)",
+      "label_ko": "전체 세포 수 보존(식 1·3), 2-집단 항상성 휴면 분율 f_D, 임의 분열 깊이 포아송 추적 해 및 장기 휴면 지배 극한(식 4) 기계검증",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HSCDormantActiveBrdUKinetics.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, HasSum, StrictAntiOn, and Filter.Tendsto."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic n=6 uptake conservation, 9-bin chase cascade ODE audit, infinite Poisson summation, and Table 2 best-fit witness verification",
+      "label_ko": "기호 7-구획 흡수 보존, 9-구획 추적 연쇄 미분방정식 검증, 무한 포아송 급수 및 Table 2 적합 파라미터 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/estimating-dormant-active-hematopoietic-stem-nalpone0006972/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Identifiable nonlinear niche-feedback models with reversible active-to-dormant HSC return under stress hematopoiesis",
+      "label_ko": "스트레스 조혈 환경에서 활성→휴면 가역 회귀를 포함하는 비선형 니치 피드백 모형의 파라미터 동정",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stem-cell kinetics problem highlighted by van der Wath et al. (2009) Discussion."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC2745578",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2745578/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for van der Wath et al. (2009) PLoS ONE HSC BrdU LRC kinetics, authored by @dr-jun."
+  },
+  "created_at": "2026-12-12",
+  "updated_at": "2026-12-12"
+}

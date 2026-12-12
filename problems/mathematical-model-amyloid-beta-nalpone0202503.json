@@ -1,0 +1,108 @@
+{
+  "id": "mathematical-model-amyloid-beta-nalpone0202503",
+  "title": "A mathematical model for the effects of amyloid beta on intracellular calcium",
+  "title_ko": "알츠하이머 아밀로이드-β 세포내 칼슘 ODE 모형의 PMCA 포화 폭주 임계치(a = 1.2932) 해석 도출, 양방향 SERCA 평형 및 RyR 민감도 방향 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Latulippe J, Lotito D, Murby D (2018), A mathematical model for the effects of amyloid beta on intracellular calcium, PLoS ONE 13(8):e0202503 (PMC6105003)",
+    "authors": [
+      "Joe Latulippe",
+      "Derek Lotito",
+      "Donovan Murby"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pone.0202503",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0202503",
+    "target_ref": "PLoS ONE 13(8):e0202503 · PMID:30133494 · PMC6105003 · 24 cites · RCR 1.0"
+  },
+  "biological_context": "Disruption of intracellular Ca²⁺ homeostasis is a central early driver of synaptic dysfunction and neurodegeneration in Alzheimer's disease. Latulippe, Lotito & Murby (2018) formulated a 12-variable whole-cell Ca²⁺ signaling ODE model incorporating IP3 receptors, ryanodine receptors (RyR), a bidirectional 4-state Markov SERCA pump, Hill-2 PMCA efflux, plasma-membrane amyloid-β (Aβ) pore influx k_β a^4, and Aβ-modulated RyR kinetics, uncovering mixed-mode oscillations (MMOs), aberrant Ca²⁺ spikes, and an empirical steady-state blow-up asymptote as Aβ concentration approaches a ≈ 1.293.",
+  "biological_context_ko": "세포내 칼슘(Ca²⁺) 항상성 붕괴는 알츠하이머병의 시냅스 기능장애와 신경퇴행을 촉발하는 핵심 초기 기전입니다. Latulippe 등(2018)은 IP3 수용체, 리아노딘 수용체(RyR), 양방향 4-상태 마르코프 SERCA 펌프, 힐-2 PMCA 배출, 세포막 아밀로이드-β(Aβ) 공극 유입(k_β a^4) 및 Aβ 조절 RyR 속도론을 통합한 12-변수 전세포 칼슘 ODE 모형을 구축하고, 혼합모드 진동(MMO), 비정상 칼슘 스파이크, 그리고 a ≈ 1.293 부근의 정상상태 발산 현상을 보고했습니다.",
+  "mathematical_statement": "For the Latulippe–Lotito–Murby (2018) cytosolic/ER Ca²⁺ ODE system (Methods Eqs. 2–10, 16–19, Table 1, with p_s = 0): (1) prove exact total calcium flux conservation d(c + c_e/γ)/dt = J_in(p, a) - J_pm(c) = (a_1 + a_2 p + k_β a^m) - V_pm c^2/(K_pm^2 + c^2), necessary and sufficient existence and uniqueness of the closed-form basal equilibrium c*(p, a) = K_pm √(J_in / (V_pm - J_in)) iff J_in(p, a) < V_pm (strictly increasing in a and completely independent of ER channels), and exact PMCA saturation blow-up dC_tot/dt > 0 for all c ≥ 0 whenever a ≥ a_crit(p) := ((V_pm - a_1 - a_2 p)/k_β)^{1/m}—analytically deriving the paper's numerical asymptote a_crit(0) = 2.797^{1/4} ≈ 1.2932 ∈ (1.293, 1.294); (2) prove exact reversal (J_SERCA > 0 ↔ c > K_1 c_e), strict monotonicity (∂J_SERCA/∂c > 0, ∂J_SERCA/∂c_e < 0), saturation cap J_SERCA < 1/K_3, and existence/uniqueness of the ER equilibrium c_e* ∈ (c*, c*/K_1) solving G(c_e - c*) = J_SERCA(c*, c_e) for any open ER conductance G > 0 and K_1 < 1; (3) prove exact bounds k_1 < k_3(c, a) < k_1 + k_2, strictly negative derivative ∂k_3/∂a < 0, and exact half-activation EC₅₀(a) = k_d + k_α a for Eq. (17) k_3(c, a) = k_1 + k_2 c^3 / ((k_d + k_α a)^3 + c^3), clarifying the paper's verbal remark after Eq. (17) that positive k_α raises EC₅₀ and strictly decreases open-channel rate k_3.",
+  "equations": [
+    "d(c + c_e/γ)/dt = (a_1 + a_2 p + k_β a^m) - V_pm c^2 / (K_pm^2 + c^2)",
+    "c*(p, a) = K_pm √(J_in(p, a) / (V_pm - J_in(p, a)))   iff   a < a_crit(p) = ((V_pm - a_1 - a_2 p)/k_β)^{1/m}",
+    "a_crit(0) = (2.797)^{1/4} ≈ 1.293204 ∈ (1.293, 1.294)   [exact derivation of numerical asymptote a = 1.293]",
+    "J_SERCA(c, c_e) = (c - K_1 c_e)/(K_2 + K_3 c + K_4 c_e + K_5 c c_e),   ∂J_SERCA/∂c > 0,   ∂J_SERCA/∂c_e < 0",
+    "∂k_3/∂a = -3 k_2 k_α c^3 (k_d + k_α a)^2 / ((k_d + k_α a)^3 + c^3)^2 < 0,   EC₅₀(a) = k_d + k_α a"
+  ],
+  "open_question": "While basal equilibrium existence, the PMCA saturation catastrophe a_crit(p), unique ER coupling, and RyR sensitivity monotonicity are now settled analytically, rigorously characterizing the canard/period-doubling mixed-mode oscillation (MMO) manifolds and full 12D voltage-coupled (p_s > 0) excitability transitions under chronic dynamic Aβ accumulation remains open.",
+  "open_question_ko": "기저 평형 존재·유일성, PMCA 포화 폭주 임계치 a_crit(p), 유일 소포체(ER) 평형 및 RyR 민감도 단조성은 해석적으로 규명되었으나, 만성 동적 Aβ 축적과 막전위 결합(p_s > 0)을 포함한 12차원 전체 계에서 카나드·주기배가 혼합모드 진동(MMO) 다양체를 엄밀히 분류하는 문제는 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Exact Table 1 parameters (V_pm = 2.8, K_pm = 0.425, a_1 = 0.003, a_2 = 0.02, k_β = 1, m = 4, K_1 = 10^{-4}, k_d = 0.13, k_α = 0.75) verified in Lean 4: proves 1.293^4 < 2.797 < 1.294^4 (matching paper's asymptote a = 1.293) and EC₅₀ shift from 0.13 μM (a = 0) to 0.88 μM (a = 1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AmyloidBetaCalciumSaturation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AmyloidBetaCalciumSaturation.lean"
+    ],
+    "certificate_script": "certificates/mathematical-model-amyloid-beta-nalpone0202503/verify.py",
+    "certificate_json": "certificates/mathematical-model-amyloid-beta-nalpone0202503/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Amyloid-β whole-cell Ca²⁺ conservation, PMCA saturation catastrophe, bidirectional SERCA/ER coupling, and 12D MMO bifurcation structure",
+      "label_ko": "아밀로이드-β 전세포 칼슘 보존, PMCA 포화 폭주, 양방향 SERCA/ER 평형 및 12차원 MMO 분기 구조",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact total calcium conservation, closed-form basal Ca²⁺ equilibrium & PMCA blow-up threshold a_crit(0) ≈ 1.2932, unique bidirectional SERCA/ER equilibrium, and Eq. (17) RyR sensitivity derivative audit verified in Lean 4 (L1) and SymPy (L2); full 12D MMO/canard and voltage-coupled bifurcation analysis remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Total Ca²⁺ conservation, unique basal equilibrium c*(p, a) & PMCA blow-up threshold a_crit(p), unique bidirectional SERCA ER equilibrium, and Eq. (17) RyR ∂k_3/∂a < 0 audit",
+      "label_ko": "총 칼슘 보존, 유일 기저 평형 c*(p,a) 및 PMCA 폭주 임계치 a_crit(p), 유일 SERCA/ER 평형, 식 (17) RyR ∂k_3/∂a < 0 감사 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AmyloidBetaCalciumSaturation.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, Real.rpow, and intermediate_value_Icc."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic flux conservation, Table 1 a_crit(0) = 2.797^{1/4} audit, SERCA partial derivatives, and Eq. (17) RyR EC₅₀ sensitivity audit",
+      "label_ko": "기호 플럭스 보존, Table 1 a_crit(0) = 2.797^{1/4} 검증, SERCA 편미분 및 식 (17) RyR EC₅₀ 민감도 감사",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-model-amyloid-beta-nalpone0202503/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical classification of canard/period-doubling MMO manifolds and voltage-coupled (p_s > 0) Ca²⁺ instability under dynamic Aβ accumulation",
+      "label_ko": "동적 Aβ 축적 및 막전위 결합(p_s > 0) 하에서의 카나드·주기배가 혼합모드 진동 다양체 해석적 분류",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open Alzheimer's mathematical biophysics problem in Latulippe et al. (2018)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC6105003",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6105003/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (explaining numerical asymptote a = 1.293 and auditing Eq. 17 RyR sensitivity direction) for Latulippe et al. (2018) PLoS ONE, authored by @dr-jun."
+  },
+  "created_at": "2026-12-12",
+  "updated_at": "2026-12-12"
+}
