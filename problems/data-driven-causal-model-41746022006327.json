@@ -1,0 +1,109 @@
+{
+  "id": "data-driven-causal-model-41746022006327",
+  "title": "Data-driven causal model discovery and personalized prediction in Alzheimer's disease",
+  "title_ko": "알츠하이머병 데이터 기반 인과 바이오마커 연쇄 ODE(Aβ→τ→N→C)의 로지스틱 해, Table 1 유한시간 발산 감사 및 소볼 식(12) 이중계산 오식 증명",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Zheng H, Petrella JR, Doraiswamy PM, Lin G, Hao W (2022), Data-driven causal model discovery and personalized prediction in Alzheimer's disease, npj Digital Medicine 5:137 (PMC9458727)",
+    "authors": [
+      "Haoyang Zheng",
+      "Jeffrey R. Petrella",
+      "P. Murali Doraiswamy",
+      "Guang Lin",
+      "Wenrui Hao"
+    ],
+    "year": 2022,
+    "doi": "10.1038/s41746-022-00632-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41746-022-00632-7",
+    "target_ref": "npj Digital Medicine 5:137 · PMID:36076010 · PMC9458727 · 23 cites · RCR 1.8"
+  },
+  "biological_context": "Alzheimer's disease progresses over decades through a hypothesized amyloid-β (Aβ) → tau (τ) → neurodegeneration (N) → cognitive decline (C) biomarker cascade. Zheng et al. (2022) used ADNI longitudinal data, sigmoid progression curves (Eq. 4), L1-regularized sparse ODE discovery (Eqs. 5–6, Table 1), and Sobol global sensitivity analysis (Eqs. 11–13) to calibrate a 4D polynomial causal cascade and predict personalized patient biomarker trajectories.",
+  "biological_context_ko": "알츠하이머병은 수십 년에 걸쳐 아밀로이드-β(Aβ) → 타우(τ) → 신경퇴행(N) → 인지저하(C)의 연쇄 경로로 진행합니다. Zheng 등(2022)은 ADNI 종단 코호트 데이터에 시그모이드 곡선(식 4)과 희소 회귀 기반 4차원 다항 미분방정식(식 6·Table 1), 소볼 전역 민감도 분석(식 11–13)을 결합해 개인 맞춤형 진행 예측 모형을 구축했습니다.",
+  "mathematical_statement": "For the Zheng et al. (2022) ADNI causal ODE cascade (Methods Eqs. 4, 6, 11–13 and Table 1): (1) prove that every 4-parameter ADNI biomarker sigmoid g(s) = a/(1 + exp(-b(s - c))) + d (Eq. 4) satisfies an exact autonomous quadratic ODE (HasDerivAt), that the Aβ sub-ODE dAβ/ds = w_{A1} Aβ + w_{A2} Aβ^2 (w_{A0} = 0, w_{A1} > 0, w_{A2} < 0) admits the unique strictly monotone logistic solution converging (Filter.Tendsto) to K_A = -w_{A1}/w_{A2}, and that the 4×4 lower-triangular cascade Jacobian determinant factors identically into its four diagonal partial derivatives; (2) audit Table 1's calibrated cognitive-decline ODE dC/ds = w_{C2} C^2 + (w_{C1} + w_{C5} N) C + (w_{C3} N + w_{C4} N^2): prove that the LMCI+AD cohort (w_{C2} = -0.067 < 0) possesses a unique positive locally asymptotically stable equilibrium, whereas the CN+LMCI+AD cohort (w_{C2} = +0.202 > 0) has strictly negative quadratic discriminant Δ = -0.023143 < 0 at N = 1, zero real equilibria, strictly positive lower bound dC/ds ≥ 0.0286, and an exact closed-form tangent Riccati solution blowing up to +∞ in finite Disease Progression Score s; (3) prove a published erratum in Eq. (12): under Hoeffding–Sobol orthogonal ANOVA decomposition, joint pair sensitivity is S^{joint}_{m,n} = S_m + S_n + S^{int}_{m,n} ≤ 1 and pure interaction is S^{int}_{m,n} = S^{joint}_{m,n} - S_m - S_n ≥ 0, whereas printed Eq. (12) adds S_m + S_n onto Var[E(y|w_m,w_n)]/Var(y), double-counting first-order terms and yielding S^{Eq.12}_{(1,2)} = 2 > 1 on the exact additive counterexample y = w_1 + w_2.",
+  "equations": [
+    "dg/ds = -(b d (a + d)/a) + (b(a + 2d)/a) g - (b/a) g^2   for g(s) = a/(1 + exp(-b(s - c))) + d",
+    "A_β(s) = K_A / (1 + (K_A/y_0 - 1) exp(-w_{A1}(s - s_0))),   K_A = -w_{A1}/w_{A2}",
+    "C_blow(s) = -b/(2a) + (ω/a) tan(ω(s - s_*)) → +∞ as s → (s_* + π/(2ω))^-   (CN+LMCI+AD, w_{C2} = +0.202 > 0)",
+    "S^{int}_{m,n} = Var[E(y|w_m,w_n)]/Var(y) - S_m - S_n ≥ 0   (corrected Eq. 12; printed '+' gives S^{Eq.12} = 2 > 1 for y = w_1 + w_2)"
+  ],
+  "open_question": "Designing sparsity-promoting causal ODE discovery constraints that guarantee global forward boundedness (preventing positive-quadratic finite-time Riccati blow-up such as Table 1's w_{C2} = +0.202) and identifiability of patient-specific time-warp parameters (α_i, β_i) under censored longitudinal observations remains open.",
+  "open_question_ko": "희소 인과 ODE 탐색 과정에서 Table 1의 w_{C2} = +0.202 같은 양의 2차항 유한시간 발산을 원천 차단하고, 결측 종단 데이터 아래에서 환자별 시간변환 계수 (α_i, β_i)의 유일 동정성과 전역 유계성을 함께 보장하는 제약 학습 이론은 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Exact Table 1 calibrated parameters for both CN+LMCI+AD (w_{A1}=0.917, w_{A2}=-0.873, w_{C2}=+0.202, Δ < 0 at N=1) and LMCI+AD (w_{A1}=0.745, w_{A2}=-0.749, w_{C2}=-0.067) verified in Lean 4 nonvacuous witness."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerCausalCascadeSobol.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerCausalCascadeSobol.lean"
+    ],
+    "certificate_script": "certificates/data-driven-causal-model-41746022006327/verify.py",
+    "certificate_json": "certificates/data-driven-causal-model-41746022006327/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "ADNI data-driven causal biomarker ODE cascade, boundedness/blow-up audit, Sobol Eq. (12) erratum, and globally bounded sparse causal discovery",
+      "label_ko": "ADNI 인과 바이오마커 연쇄 ODE, 유계성·발산 감사, 소볼 식(12) 오식 및 전역 유계 희소 인과 탐색",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Sigmoid-to-quadratic equivalence, exact Aβ logistic solution, triangular spectrum, Table 1 CN+LMCI+AD finite-time Riccati blow-up vs LMCI+AD saturation, and Eq. (12) Sobol double-counting erratum verified in Lean 4 (L1) and SymPy (L2); globally bounded causal discovery remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Sigmoid ODE equivalence, Aβ logistic solution, 4x4 triangular spectrum, Table 1 tangent Riccati blow-up proof, and Sobol Eq. (12) counterexample",
+      "label_ko": "시그모이드-2차 ODE 동치, Aβ 로지스틱 해, 4×4 하삼각 고유값, Table 1 탄젠트 리카티 유한시간 발산 및 소볼 식(12) 반례 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerCausalCascadeSobol.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, Matrix.det, and Filter.Tendsto to atTop."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic ODE differentiation, Table 1 cohort discriminant/equilibrium calculations, and exact discrete uniform {-1,+1}^2 Sobol counterexample",
+      "label_ko": "기호 미분 검증, Table 1 코호트 판별식·평형점 계산 및 균일 {-1,+1}^2 소볼 반례 SymPy 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/data-driven-causal-model-41746022006327/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Globally bounded, structurally identifiable sparse polynomial ODE discovery for personalized Alzheimer's biomarker trajectories",
+      "label_ko": "개인 맞춤형 알츠하이머 바이오마커 궤적 예측을 위한 전역 유계·구조적 동정 가능 희소 다항 ODE 탐색",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open inverse problem motivated by the Table 1 finite-time blow-up audit."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC9458727",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9458727/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (with two published errata/audits) for Zheng et al. (2022) npj Digital Medicine Alzheimer's causal ODE model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "mathematical-modeling-therapy-induced-01038srep22498",
+  "title": "Mathematical Modeling of Therapy-induced Cancer Drug Resistance: Connecting Cancer Mechanisms to Population Survival Rates",
+  "title_ko": "표적항암제 유도 암 약물내성·미세환경 DIRF 피드백 ODE의 내성 독점 평형, 혈관신생 수용력 및 BRAF+MEK vs BRAF+PI3K 병용 시너지 정리",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Sun X, Bao J, Shao Y (2016), Mathematical Modeling of Therapy-induced Cancer Drug Resistance: Connecting Cancer Mechanisms to Population Survival Rates, Scientific Reports 6:22498 (PMC4772546)",
+    "authors": [
+      "Xiaoqiang Sun",
+      "Jiguang Bao",
+      "Yongzhao Shao"
+    ],
+    "year": 2016,
+    "doi": "10.1038/srep22498",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/srep22498",
+    "target_ref": "Scientific Reports 6:22498 · PMID:26928089 · PMC4772546 · 89 cites · RCR 2.9"
+  },
+  "biological_context": "Targeted BRAF inhibitors (e.g., vemurafenib, dabrafenib) induce rapid tumor regression in BRAF-V600-mutant melanoma but almost inevitably fail through both mutation-driven resistance and therapy-induced secretion of drug-induced resistance factors (DIRFs such as HGF and IGF) by drug-sensitive tumor cells. Sun, Bao, and Shao (2016) coupled jump-diffusion cellular dynamics, angiogenesis, pharmacokinetics, DIRF microenvironment feedback, and BRAF/MEK/PI3K inhibitor combinations (Eqs. 1–16) to link molecular resistance mechanisms to progression-free survival.",
+  "biological_context_ko": "BRAF 변이 흑색종 표적항암제는 초기에는 빠르게 종양을 줄이지만, 돌연변이 내성 전환뿐 아니라 약물 민감 암세포가 분비하는 미세환경 내성 인자(DIRF: HGF, IGF 등)가 내성 세포의 증식·전이를 가속해 재발을 초래합니다. Sun·Bao·Shao(2016)는 종양 세포 동역학·혈관신생·약동학·DIRF 피드백·BRAF/MEK/PI3K 병용 요법(식 1–16)을 결합해 분자 기전과 환자 무진행생존율(PFS)을 연결했습니다.",
+  "mathematical_statement": "For the Sun–Bao–Shao (2016) targeted-therapy cancer drug-resistance model (Methods Eqs. 1–16): (1) prove in the deterministic primary-tumor core (Eqs. 1–2) that for any positive mutation rate u > 0 no coexistence equilibrium with C_S > 0, C_R ≥ 0 exists, so the resistant-takeover state (0, T_max) is the unique nontrivial nonnegative equilibrium with unconditionally stable lower-triangular Jacobian eigenvalues -(u + d̃_S) < 0 and -r̃_R < 0, and prove that the angiogenic ODE (Eq. 4) admits the unique positive steady state C_K*(y) = r̃_K K_max y / (r̃_K y + d_K K_max) ∈ (0, K_max) (y = (C_S + C_R)^{1/3}) strictly increasing in y and driving the saturating carrying capacity T_max(C_K) = C_K / (1 + C_K / K_Tm) ∈ (0, K_Tm); (2) prove the exact analytic HasDerivAt solution and exponential Filter.Tendsto convergence of the DIRF ODE (Eq. 6) to the quasi-steady state [DIRF]* = (V_DS / d_DIRF)(D / (K_DS + D)) C_S (Eq. 7), plus tight bounds and strict monotonicity of DIRF-modulated growth, dissemination, and metastasis rates (Eqs. 8–11); (3) prove mechanistically why BRAFi+MEKi (Eqs. 13–14) raises both sensitive killing d̃_S and resistance-promoting [DIRF], whereas BRAFi+PI3Ki (Eq. 15) strictly suppresses [DIRF]_Eff and lowers r̃_R, q̃_M, λ̃ without reducing d̃_S, audit the sign boundary of 1 - d̃_S in Eq. (3) under dual BRAFi+MEKi (strictly positive for all doses iff d_S ≤ 1/2, turning negative at high doses when d_S > 1/2), and verify the exact Bliss Independence survival identity CI = (1 - R_1)(1 - R_2) - (1 - R_12) (Eq. 16).",
+  "equations": [
+    "dC_S/dt = r̃_S C_S (1 - (C_S + C_R)/T_max) - (u + d̃_S) C_S,   dC_R/dt = r̃_R C_R (1 - (C_S + C_R)/T_max) + u C_S",
+    "C_K*(y) = r̃_K K_max y / (r̃_K y + d_K K_max),   T_max(C_K) = C_K / (1 + C_K / K_Tm)",
+    "[DIRF](t) = [DIRF]* + ([DIRF]_0 - [DIRF]*) exp(-d_DIRF t),   [DIRF]* = (V_DS / d_DIRF) (D / (K_DS + D)) C_S",
+    "d̃_S(B, M) = d_S (B/(K_B + B) + M/(K_M + M)),   [DIRF]_Eff = [DIRF]_BRAFi · K_PI3Ki / (K_PI3Ki + PI3Ki)",
+    "CI(R_1, R_2, R_12) = R_12 - (R_1 + R_2 - R_1 R_2) = (1 - R_1)(1 - R_2) - (1 - R_12)"
+  ],
+  "open_question": "Establishing sharp analytical bounds on the progression-free survival hitting-time distribution T_PFS = inf{t : C_S(t) + C_R(t) + C_M(t) ≥ C_Th} (Eq. 12) for the full 5D coupled Wiener–Poisson jump-diffusion SDE with adaptive intermittent BRAF+PI3K dosing schedules remains open.",
+  "open_question_ko": "브라운 운동과 포아송 전이 도약이 결합된 5차원 확률미분방정식(SDE) 전체 체계에서 간헐적 BRAF+PI3K 적응 투약 일정에 따른 무진행생존 도달시간 T_PFS(식 12) 분포의 해석적 상·하한을 유도하는 문제는 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Dimensionless melanoma BRAF/MEK/PI3K parameter tuple verified in Lean 4 nonvacuous witness, confirming strict positivity and explicitly witnessing 1 - d̃_S < 0 for d_S = 0.6 > 0.5 at dual doses B/K_B = M/K_M = 9."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TherapyInducedDrugResistanceDIRF.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TherapyInducedDrugResistanceDIRF.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-therapy-induced-01038srep22498/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-therapy-induced-01038srep22498/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Therapy-induced cancer drug resistance, DIRF microenvironment feedback, targeted drug synergy, and jump-diffusion PFS hitting-time analysis",
+      "label_ko": "표적항암제 유도 내성, DIRF 미세환경 피드백, 병용 시너지 및 도약-확산 PFS 도달시간 해석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Deterministic resistant takeover, angiogenic equilibrium, DIRF ODE QSS convergence, BRAFi+PI3Ki vs BRAFi+MEKi synergy theorem, Eq. (3) sign boundary audit, and Bliss identity verified in Lean 4 (L1) and SymPy (L2); full jump-diffusion PFS hitting-time bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Unconditional resistant takeover (0, T_max), angiogenic equilibrium C_K*, DIRF QSS convergence, BRAFi+PI3Ki vs BRAFi+MEKi synergy, Eq. (3) sign audit, and Bliss identity",
+      "label_ko": "내성 독점 평형 (0, T_max)·혈관신생 평형 C_K*·DIRF QSS 지수 수렴·BRAFi+PI3Ki 시너지 우위·식(3) 부호 임계치 및 Bliss 항등식 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TherapyInducedDrugResistanceDIRF.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt, Filter.Tendsto, and constructive counterexample witness."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic Jacobian eigenvalues, angiogenesis & DIRF ODE differentiation, PI3K/MEK partial-derivative signs, and Bliss identity verification",
+      "label_ko": "기호 야코비안 고유값, 혈관신생·DIRF ODE 미분, PI3K/MEK 편미분 부호 및 Bliss 항등식 SymPy 기호 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-therapy-induced-01038srep22498/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical bounds on progression-free survival hitting-time T_PFS under intermittent adaptive dosing in the full 5D jump-diffusion SDE",
+      "label_ko": "5차원 도약-확산 SDE에서 간헐적 적응 투약에 따른 무진행생존 도달시간 T_PFS 분포의 해석적 경계 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stochastic optimal-dosing problem arising from Eqs. (1)–(5), (12) of Sun et al. (2016)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC4772546",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4772546/",
+    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Sun et al. (2016) Scientific Reports therapy-induced cancer drug resistance model, authored by @dr-jun."
+  },
+  "created_at": "2026-12-13",
+  "updated_at": "2026-12-13"
+}
