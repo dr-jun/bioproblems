@@ -33,13 +33,16 @@ export function ProtocolView({ lang }: ProtocolViewProps) {
             <ShieldCheck className="size-4" style={{ color: "var(--tier-l1)" }} />
           </div>
           <h2 className="mt-3 text-[15px] font-semibold text-foreground">
-            {lang === "ko" ? "완전 기계 검증 (Lean 4)" : "Kernel-Checked Proof"}
+            {lang === "ko" ? "커널 완전 기계증명" : "Kernel-Checked Mathematical Proof"}
           </h2>
           <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
             {lang === "ko"
               ? "Lean 4.33.1 + Mathlib 컴파일, sorry 0건, 표준 공리 3종(propext, Classical.choice, Quot.sound) 전용, 그리고 명제 파일의 비공허성(theorem nonvacuous) 증명을 CI에서 강제합니다."
               : "Compiled in Lean 4.33.1 + Mathlib with 0 sorry, axioms strictly in {propext, Classical.choice, Quot.sound}, and mandatory compiled `theorem nonvacuous` witness in CI."}
           </p>
+          <div className="mt-2.5 font-mono text-[11px] text-muted-foreground/80">
+            API: tier=L1-lean
+          </div>
         </div>
 
         <div className="bg-card rounded-xl p-5">
@@ -48,13 +51,16 @@ export function ProtocolView({ lang }: ProtocolViewProps) {
             <Cpu className="size-4" style={{ color: "var(--tier-l2)" }} />
           </div>
           <h2 className="mt-3 text-[15px] font-semibold text-foreground">
-            {lang === "ko" ? "결정론적 기호·구간 인증" : "Deterministic Symbolic Cert"}
+            {lang === "ko" ? "재현 가능한 수치·기호 검증" : "Reproducible Symbolic & Numeric Check"}
           </h2>
           <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
             {lang === "ko"
               ? "지연미분방정식·고차 분기·확률 PDE 등 현재 Mathlib 범위 밖 영역에 대해 SymPy·구간연산 검증 스크립트(verify.py)와 SHA-256 해시 인증서를 매 CI마다 재검증합니다."
               : "For delay PDEs, high-codimension bifurcations, and regimes beyond current Mathlib, deterministic SymPy/interval `verify.py` scripts emit SHA-256 hashed certificates checked in CI."}
           </p>
+          <div className="mt-2.5 font-mono text-[11px] text-muted-foreground/80">
+            API: tier=L2-certified
+          </div>
         </div>
 
         <div className="bg-card rounded-xl p-5">
@@ -63,13 +69,16 @@ export function ProtocolView({ lang }: ProtocolViewProps) {
             <GitBranch className="size-4" style={{ color: "var(--tier-l3)" }} />
           </div>
           <h2 className="mt-3 text-[15px] font-semibold text-foreground">
-            {lang === "ko" ? "명시적 구조 환원 트리" : "Explicit Reduction Tree"}
+            {lang === "ko" ? "단계별 문제 분해 (로드맵)" : "Structured Problem Decomposition"}
           </h2>
           <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
             {lang === "ko"
-              ? "거대한 미해결 의생명 난제를 이미 증명된 생물학·수학 보조정리와 정확한 잔여 핵심 병목으로 분해해, 생물학자와 수학자가 부분 진전을 추적하게 합니다."
+              ? "거대한 미해결 의생명 난제를 이미 검증된 생물학·수학 보조정리와 정확한 잔여 핵심 병목으로 분해해, 생물학자와 수학자가 부분 진전을 추적하게 합니다."
               : "Decomposes open biomedical conjectures into already-verified structural lemmas and the exact residual research bottleneck, enabling transparent incremental progress."}
           </p>
+          <div className="mt-2.5 font-mono text-[11px] text-muted-foreground/80">
+            API: tier=L3-reduction
+          </div>
         </div>
       </div>
 
@@ -86,8 +95,8 @@ export function ProtocolView({ lang }: ProtocolViewProps) {
           </div>
           <p className="text-[13px] leading-relaxed text-muted-foreground">
             {lang === "ko"
-              ? "수리생물학 형식화의 가장 큰 위험은 양의 농도·전파율·확산계수 같은 생물학적 조건을 만족하는 해가 아예 없는 공허한 명제를 증명하거나, 원 논문의 어려운 가정을 몰래 약화하는 것입니다. BioProblems는 모든 L1 명제에 실제 양의 생물학 모수 예시를 구성하는 `theorem nonvacuous`를 필수 관문으로 두고, 모든 항목을 원 논문 식·추측 번호에 고정합니다."
-              : "The primary failure mode of formal benchmarks is proving a vacuous claim with unsatisfiable hypotheses or silently weakening the source paper's conjecture. BioProblems mandates a compiled `theorem nonvacuous` witness exhibiting admissible positive biological parameters on every L1 statement and pins each record to an explicit paper equation or conjecture."}
+              ? "수리생물학 형식화의 가장 큰 위험은 양의 농도·전파율·확산계수 같은 생물학적 조건을 만족하는 해가 아예 없는 공허한 명제를 증명하거나, 원 논문의 어려운 가정을 몰래 약화하는 것입니다. BioProblems는 모든 Lean 4 형식증명 명제에 실제 양의 생물학 모수 예시를 구성하는 `theorem nonvacuous`를 필수 관문으로 두고, 모든 항목을 원 논문 식·추측 번호에 고정합니다."
+              : "The primary failure mode of formal benchmarks is proving a vacuous claim with unsatisfiable hypotheses or silently weakening the source paper's conjecture. BioProblems mandates a compiled `theorem nonvacuous` witness exhibiting admissible positive biological parameters on every Lean 4 formal statement and pins each record to an explicit paper equation or conjecture."}
           </p>
         </section>
 

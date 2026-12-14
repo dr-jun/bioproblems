@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, X } from "lucide-react";
 import type { Lang, ProblemIndexRecord, ProblemRecord, SiteConfig } from "@/types";
-import { UI_TEXT } from "@/i18n";
+import { tierLabel, UI_TEXT } from "@/i18n";
 import { Button } from "./ui/button";
 
 interface CitationModalProps {
@@ -32,7 +32,7 @@ export function CitationModal({ problem, site, lang, onClose }: CitationModalPro
   author       = {${problem.source.authors.join(" and ")}},
   year         = {${problem.source.year}},
   howpublished = {${site.name} Open Biomedical Research Workbench (${site.url}/p/${problem.id})},
-  note         = {Primary reference: ${citationLine}. Status: ${problem.status} (${problem.verification_tier}).},
+  note         = {Primary reference: ${citationLine}. Status: ${problem.status} (${tierLabel(problem.verification_tier, "en")}).},
   url          = {${problem.source.url}}
 }`;
 

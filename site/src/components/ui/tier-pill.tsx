@@ -23,7 +23,7 @@ import type {
   ProvenanceKind,
   VerificationTier,
 } from "@/types";
-import { provenanceLabel, statusLabel, tierLabel } from "@/i18n";
+import { provenanceLabel, statusLabel, tierDescription, tierLabel } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export function DisciplineIcon({ id, className }: { id: string; className?: string }) {
@@ -78,9 +78,10 @@ export function TierPill({
     <span
       data-slot="badge"
       data-variant="secondary"
+      title={tierDescription(tier, lang)}
       style={{ color: s.color, backgroundColor: s.bg }}
       className={cn(
-        "inline-flex h-5 items-center gap-1 rounded-md px-1.5 font-mono text-[10.5px] font-medium whitespace-nowrap",
+        "inline-flex h-5 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium whitespace-nowrap",
         className
       )}
     >

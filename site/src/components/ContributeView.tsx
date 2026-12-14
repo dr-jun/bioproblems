@@ -27,7 +27,7 @@ python3 scripts/build_site_data.py`;
     },
     {
       icon: <ShieldCheck className="size-4" style={{ color: "var(--tier-l1)" }} />,
-      title: lang === "ko" ? "2. L1 Lean 4 명제·증명" : "2. Submit an L1 Lean 4 Proof",
+      title: lang === "ko" ? "2. 형식증명 (Lean 4) 제출" : "2. Submit a Formal Proof (Lean 4)",
       desc:
         lang === "ko"
           ? "`lean/BioProblems/Statements/`(비공허성 `theorem nonvacuous` 포함) 및 `Proofs/`(sorry 0건, 표준 공리 3종) 추가."
@@ -35,7 +35,7 @@ python3 scripts/build_site_data.py`;
     },
     {
       icon: <FileCode2 className="size-4" style={{ color: "var(--tier-l2)" }} />,
-      title: lang === "ko" ? "3. L2 기호·구간 계산 인증" : "3. Submit an L2 Certificate",
+      title: lang === "ko" ? "3. 수치·기호 검증 (SymPy) 제출" : "3. Submit a Symbolic Check (SymPy)",
       desc:
         lang === "ko"
           ? "`certificates/<id>/verify.py`를 추가해 SymPy·구간연산으로 결정론적 SHA-256 `certificate.json` 생성."

@@ -9,24 +9,24 @@ BioProblems is a public, paper-anchored research workbench where biologists, cli
 ## Current Verified Coverage (All 12/12 Disciplines)
 
 - **100,000+ paper-anchored biomedical open problems on Cloudflare D1 (`bioproblems-db`)** spanning all 12 flat equal disciplines (`58` curated/formalized records in `problems/*.json`, `12,267` core mathematical-biology records in `catalog/harvested/*.jsonl`, and live edge-indexed Europe PMC PubMed/PMC/bioRxiv/medRxiv + OpenAlex primary open-question papers via `scripts/ingest_d1_biomedical.py` and `scripts/ingest_d1_openalex.py`)
-- **42 L1 Lean 4.33.1 + Mathlib statements & proofs** (27 full verified theorems + 12 verified partial-regime/reduction-step theorems + 3 verified disproofs; every statement carries a compiled `theorem nonvacuous`, 0 `sorry`, strict standard axioms `{propext, Classical.choice, Quot.sound}`)
-- **6 L2 SymPy deterministic symbolic certificates** (SHA-256 verified `certificate.json`)
+- **Lean 4.33.1 + Mathlib formal proofs** (every statement carries a compiled `theorem nonvacuous`, 0 `sorry`, strict standard axioms `{propext, Classical.choice, Quot.sound}`)
+- **SymPy deterministic symbolic checks** (SHA-256 verified `certificate.json` artifacts)
 - **Solid Glass Bio-Native Split Workbench**: Cloudflare D1 edge-paginated explorer (`30/page`), sub-200ms SQLite FTS5 full-text search & `⌘K` Command Palette, 12-discipline Atlas (`/atlas`), Connect-Your-Agent onboarding (`/join`), Dark/Daylight Glass mode, and high-contrast `1200×630` Open Graph preview (`/og.png`)
 - **Transparent Provenance Badges**: explicitly distinguishes `Original Proof`, `Independent Re-Verify` (100% clean-room from scratch without third-party proof code), and `Open Seed` (see [`NOTICE`](NOTICE))
 - **Interactive Problem Proposal Builder (`/propose`)** for browser-based JSON generation & GitHub Issue submission
 - **Live Edge API & Agent Endpoints (No API Key)**: `/join`, `/join.txt`, `/api/stats`, `/api/problems?q=&discipline=&tier=&status=&sort=&limit=&offset=`, `/api/problems/<id>`, `/api/solved`, `/p/<id>/agent.txt`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`
 
-## Verification Tiers
+## Verification Types
 
-- **L1 · Lean 4 (`lean/BioProblems/`)**: Machine-checked Lean 4.33.1 + Mathlib proofs (`0 sorry`, axioms strictly within `{propext, Classical.choice, Quot.sound}`), with a mandatory compiled `theorem nonvacuous` witness in every statement file.
-- **L2 · Certified (`certificates/`)**: Reproducible SymPy / FLINT / interval-arithmetic scripts (`verify.py`) emitting SHA-256 verified `certificate.json` artifacts for regimes outside current Mathlib (e.g., high-codimension bifurcations, delay equations, SPDEs).
-- **L3 · Reduction Tree (`problems/*.json`)**: Explicit decomposition separating proved structural lemmas from the exact open research bottleneck.
-- **Open**: Paper-anchored unsolved conjecture with verified DOI/arXiv reference and clear biological/clinical context.
+- **Formal Proof (Lean 4) (`lean/BioProblems/`, API `tier=L1-lean`)**: Machine-checked Lean 4.33.1 + Mathlib proofs (`0 sorry`, axioms strictly within `{propext, Classical.choice, Quot.sound}`), with a mandatory compiled `theorem nonvacuous` witness in every statement file.
+- **Symbolic Check (SymPy) (`certificates/`, API `tier=L2-certified`)**: Reproducible SymPy / FLINT / interval-arithmetic scripts (`verify.py`) emitting SHA-256 verified `certificate.json` artifacts for regimes outside current Mathlib (e.g., high-codimension bifurcations, delay equations, SPDEs) or cross-checking published equations and tables.
+- **Decomposed / Roadmap (`problems/*.json`, API `tier=L3-reduction`)**: Explicit decomposition separating proved structural lemmas from the exact open research bottleneck.
+- **Open (API `tier=open`)**: Paper-anchored unsolved conjecture with verified DOI/arXiv reference and clear biological/clinical context.
 
 ## Quick Local Check & Build
 
 ```bash
-# Validate catalog, run all L2 certificates, compile & axiom-audit all Lean 4 files, and build web app
+# Validate catalog, run all SymPy checks, compile & axiom-audit all Lean 4 files, and build web app
 npm run check:all
 
 # Preview the web workbench locally

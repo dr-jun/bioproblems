@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { CatalogPayload, Lang } from "@/types";
+import type { CatalogPayload, Lang, VerificationTier } from "@/types";
+import { tierDescription, tierLabel } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 /**
@@ -45,28 +46,38 @@ export function VerificationRing({
   const r = 6;
   const around = 2 * Math.PI * r;
 
-  const parts = [
+  const parts: Array<{
+    key: VerificationTier;
+    label: string;
+    desc: string;
+    count: number;
+    color: string;
+  }> = [
     {
-      key: "l1",
-      label: lang === "ko" ? "L1 · Lean 4 형식증명" : "L1 · Lean 4 Formal",
+      key: "L1-lean",
+      label: tierLabel("L1-lean", lang),
+      desc: tierDescription("L1-lean", lang),
       count: l1,
       color: "var(--tier-l1)",
     },
     {
-      key: "l2",
-      label: lang === "ko" ? "L2 · SymPy 계산인증" : "L2 · SymPy Certified",
+      key: "L2-certified",
+      label: tierLabel("L2-certified", lang),
+      desc: tierDescription("L2-certified", lang),
       count: l2,
       color: "var(--tier-l2)",
     },
     {
-      key: "l3",
-      label: lang === "ko" ? "L3 · 구조 환원 트리" : "L3 · Reduction Tree",
+      key: "L3-reduction",
+      label: tierLabel("L3-reduction", lang),
+      desc: tierDescription("L3-reduction", lang),
       count: l3,
       color: "var(--tier-l3)",
     },
     {
       key: "open",
-      label: lang === "ko" ? "미해결 연구 목표" : "Open Research Targets",
+      label: tierLabel("open", lang),
+      desc: tierDescription("open", lang),
       count: openCount,
       color: "var(--muted-foreground)",
     },
@@ -80,8 +91,8 @@ export function VerificationRing({
         aria-expanded={open}
         aria-label={
           lang === "ko"
-            ? `검증 현황: L1 ${l1}/${stats.total} (${pct}%)`
-            : `Verification coverage: L1 ${l1}/${stats.total} (${pct}%)`
+            ? `형식증명 현황: ${l1}/${stats.total} (${pct}%)`
+            : `Formal proof coverage: ${l1}/${stats.total} (${pct}%)`
         }
         onClick={() => setOpen((v) => !v)}
         className={cn(
@@ -105,7 +116,7 @@ export function VerificationRing({
         <span className="font-mono text-[11.5px] tabular-nums">
           {l1.toLocaleString()}/{stats.total.toLocaleString()}
         </span>
-        <span className="hidden text-[11px] text-muted-foreground sm:inline">L1</span>
+        <span className="hidden text-[11px] text-muted-foreground sm:inline">Lean 4</span>
       </button>
 
       {open && (
@@ -138,7 +149,7 @@ export function VerificationRing({
 
           <ul className="space-y-1.5 text-[12px]">
             {parts.map((p) => (
-              <li key={p.key} className="flex items-center gap-2">
+              <li key={p.key} title={p.desc} className="flex items-center gap-2">
                 <span
                   aria-hidden="true"
                   className="size-2 shrink-0 rounded-[2px]"
@@ -157,8 +168,8 @@ export function VerificationRing({
 
           <p className="mt-3 border-t border-border/70 pt-2.5 text-[11px] leading-relaxed text-muted-foreground">
             {lang === "ko"
-              ? "모든 L1 증명은 Lean 4.33.1 + Mathlib, sorry 0건, 표준 공리 3종, 비공허성 증명을 CI에서 통과했습니다."
-              : "All L1 proofs compile in Lean 4.33.1 + Mathlib with 0 sorry, standard 3 axioms, and compiled non-vacuity witnesses."}
+              ? "모든 형식증명(Lean 4)은 Lean 4.33.1 + Mathlib, sorry 0건, 표준 공리 3종, 비공허성 증명을 CI에서 통과했습니다."
+              : "All Lean 4 formal proofs compile in Lean 4.33.1 + Mathlib with 0 sorry, standard 3 axioms, and compiled non-vacuity witnesses."}
           </p>
         </div>
       )}

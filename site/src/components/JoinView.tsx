@@ -76,7 +76,7 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
   const weeklyPrompt =
     `Every week, 24 hours before my weekly usage limit resets, check how much quota remains. ` +
     `If more than 15% is unused, read ${site.url}/join.txt and work on open biomedical problems ` +
-    `(L1 Lean 4 proofs or L2 SymPy certificates) until ~5% remains, then open a PR with verified results.`;
+    `(Lean 4 formal proofs or SymPy symbolic checks) until ~5% remains, then open a PR with verified results.`;
 
   const copyLabel = lang === "ko" ? "복사" : "Copy";
   const copiedLabel = lang === "ko" ? "복사됨" : "Copied";
@@ -120,8 +120,8 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
           <li>
             <strong className="text-foreground">git, curl, python3</strong>{" "}
             {lang === "ko"
-              ? "가 설치되어 있어야 합니다 (L2 기호 인증에는 "
-              : "on your machine (for L2 symbolic certificates, install "}
+              ? "가 설치되어 있어야 합니다 (수치·기호 검증에는 "
+              : "on your machine (for SymPy symbolic checks, install "}
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[12px] text-foreground">
               sympy
             </code>
@@ -141,12 +141,14 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
           </li>
           <li>
             <strong className="text-foreground">
-              {lang === "ko" ? "L2·L3는 Lean 설치 불필요 (0 GB)" : "Zero Lean setup for L2 & L3 (0 GB)"}
+              {lang === "ko" ? "수치·기호 검증과 문제 분해는 Lean 설치 불필요 (0 GB)" : "Zero Lean setup for Symbolic Checks & Decomposed roadmaps (0 GB)"}
             </strong>
             {lang === "ko"
-              ? ": L2 SymPy 인증서·L3 환원 트리·원논문 난제 제안은 Python만으로 즉시 참여할 수 있습니다. "
-              : ": L2 SymPy certificates, L3 reduction trees, and problem proposals need only Python + git + gh. "}
-            <strong className="text-foreground">L1 Lean 4</strong>
+              ? ": SymPy 검증 스크립트·문제 분해(로드맵)·원논문 난제 제안은 Python만으로 즉시 참여할 수 있습니다. "
+              : ": SymPy symbolic checks, problem decomposition roadmaps, and problem proposals need only Python + git + gh. "}
+            <strong className="text-foreground">
+              {lang === "ko" ? "형식증명 (Lean 4)" : "Formal Proofs (Lean 4)"}
+            </strong>
             {lang === "ko"
               ? " 형식 증명에만 "
               : " formal proofs additionally require "}
@@ -207,8 +209,8 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
             </span>
             <span>
               {lang === "ko"
-                ? "로컬에서 L1 Lean 4 증명(비공허성 theorem nonvacuous 포함), L2 SymPy 결정론적 인증 스크립트, 또는 L3 구조 환원 트리를 작성해 로컬 검증 스크립트를 통과시킵니다."
-                : "Locally, it writes either an L1 Lean 4 proof (with compiled theorem nonvacuous), an L2 deterministic SymPy certificate, or an L3 reduction tree, passing local verification scripts."}
+                ? "로컬에서 형식증명(Lean 4, 비공허성 theorem nonvacuous 포함), 수치·기호 검증 스크립트(SymPy), 또는 문제 분해 로드맵을 작성해 로컬 검증 스크립트를 통과시킵니다."
+                : "Locally, it writes either a Formal Proof in Lean 4 (with compiled theorem nonvacuous), a deterministic SymPy verification script, or a problem decomposition roadmap, passing local verification scripts."}
             </span>
           </li>
           <li className="flex gap-3">
@@ -218,7 +220,7 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
             <span>
               {lang === "ko"
                 ? "GitHub Pull Request를 열면 CI가 스키마, SymPy 인증서, Lean 4.33.1 컴파일·표준 공리 3종·비공허성을 자동 검증합니다. 통과 후 병합되면 본인 GitHub 핸들에 공로가 기록되고 D1 라이브 카탈로그에 반영됩니다."
-                : "It opens a GitHub Pull Request. GitHub Actions automatically verifies the schema, re-runs L2 certificates, and compiles Lean 4.33.1 proofs against standard axioms. Accepted contributions are credited to your GitHub handle."}
+                : "It opens a GitHub Pull Request. GitHub Actions automatically verifies the schema, re-runs SymPy verification scripts, and compiles Lean 4.33.1 proofs against standard axioms. Accepted contributions are credited to your GitHub handle."}
             </span>
           </li>
         </ol>
@@ -230,13 +232,13 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
           <div className="flex items-center gap-2">
             <ShieldCheck className="size-4" style={{ color: "var(--tier-l1)" }} />
             <h2 className="text-[15px] font-semibold text-foreground">
-              {lang === "ko" ? "검증 등급과 난이도 기준" : "Verification tiers & difficulty"}
+              {lang === "ko" ? "검증 유형과 난이도 기준" : "Verification types & difficulty"}
             </h2>
           </div>
           <p className="text-[13px] leading-relaxed text-muted-foreground">
             {lang === "ko"
-              ? "L1 Lean 4는 기계 커널이 증명·비공허성·표준 공리 3종을 검증한 최고 등급이며, L2는 SymPy/구간연산 SHA-256 결정론적 인증, L3는 명시적 환원 트리입니다. 난이도 점수(1–100)는 PDE/비국소성, 미해결 추측 여부, 분기·전역안정성, 확률과정 여부로 산출한 참고 휴리스틱입니다."
-              : "L1 Lean 4 requires kernel-checked proofs with 0 sorry, 3 standard axioms, and compiled theorem nonvacuous. L2 provides deterministic SHA-256 symbolic/interval certificates, and L3 decomposes open bottlenecks. Difficulty (1–100) is a heuristic reflecting PDE/nonlocal structure, explicit open-conjecture status, bifurcation/global stability, and stochasticity."}
+              ? "형식증명(Lean 4)은 컴퓨터 커널이 증명·비공허성·표준 공리 3종을 검증한 완전 증명이며, 수치·기호 검증(SymPy)은 SHA-256 해시로 고정한 재현 계산 검증, 문제 분해(로드맵)는 핵심 하위 과제 구조화입니다. 난이도 점수(1–100)는 PDE/비국소성, 미해결 추측 여부, 분기·전역안정성, 확률과정 여부로 산출한 참고 휴리스틱입니다."
+              : "Formal Proof (Lean 4) requires kernel-checked proofs with 0 sorry, 3 standard axioms, and compiled theorem nonvacuous. Symbolic Check (SymPy) provides deterministic SHA-256 verification scripts, and Decomposed breaks open bottlenecks into structured sub-goals. Difficulty (1–100) is a heuristic reflecting PDE/nonlocal structure, explicit open-conjecture status, bifurcation/global stability, and stochasticity."}
           </p>
         </div>
 
@@ -335,8 +337,8 @@ export function JoinView({ site, stats, lang }: JoinViewProps) {
             </a>
             <span className="ml-2">
               {lang === "ko"
-                ? "실시간 12개 분과 통계 및 L1/L2 검증 완료 목록"
-                : "Live 12-discipline counters and verified L1/L2 solutions"}
+                ? "실시간 12개 분과 통계 및 검증 완료 목록"
+                : "Live 12-discipline counters and verified solutions"}
             </span>
           </li>
         </ul>

@@ -25,7 +25,7 @@ import type {
   ProvenanceKind,
   VerificationTier,
 } from "@/types";
-import { provenanceLabel, statusLabel, tierLabel, UI_TEXT } from "@/i18n";
+import { provenanceLabel, statusLabel, tierDescription, tierLabel, UI_TEXT } from "@/i18n";
 import {
   displayBio,
   displayOpenQuestion,
@@ -258,7 +258,7 @@ export function HomeView({
                 <span className="flex items-center gap-1.5 font-mono text-[10.5px] text-muted-foreground tabular-nums">
                   {l1 > 0 && (
                     <span
-                      title={`${l1}/${total} L1 Lean 4`}
+                      title={`${l1}/${total} ${tierLabel("L1-lean", lang)}`}
                       className="size-1.5 rounded-full"
                       style={{ backgroundColor: "var(--tier-l1)" }}
                     />
@@ -271,16 +271,23 @@ export function HomeView({
         </div>
       </div>
 
-      {/* Verification tier lens */}
+      {/* Verification type lens */}
       <div className="border-t border-border/60 pt-3">
         <div className="mb-1 px-2 text-[10.5px] font-medium tracking-wider text-muted-foreground uppercase">
-          {lang === "ko" ? "검증 계층" : "Verification Tier"}
+          {lang === "ko" ? "검증 유형" : "Verification Type"}
         </div>
         <div className="space-y-0.5">
           {(["all", "L1-lean", "L2-certified", "L3-reduction", "open"] as const).map((tier) => (
             <PanelRow
               key={tier}
               chosen={selectedTier === tier}
+              title={
+                tier === "all"
+                  ? lang === "ko"
+                    ? "모든 검증 유형의 난제를 표시합니다."
+                    : "Show problems across all verification types."
+                  : tierDescription(tier, lang)
+              }
               onClick={() => {
                 setSelectedTier(tier);
                 setMobileRailOpen(false);
@@ -515,7 +522,7 @@ export function HomeView({
                   aria-label="Sort problems"
                   className="h-7 rounded-md border px-2 text-[11.5px] text-foreground outline-none cursor-pointer"
                 >
-                  <option value="tier">{lang === "ko" ? "검증순" : "Tier"}</option>
+                  <option value="tier">{lang === "ko" ? "검증순" : "Verification"}</option>
                   <option value="difficulty">{lang === "ko" ? "난이도순" : "Difficulty"}</option>
                   <option value="year">{lang === "ko" ? "최신 논문순" : "Newest"}</option>
                   <option value="title">{lang === "ko" ? "이름순" : "Title"}</option>
@@ -852,8 +859,8 @@ export function HomeView({
                               ? "비공허 생물학 파라미터 증인 검증 완료."
                               : "Explicit positive biological parameter witness verified."
                             : lang === "ko"
-                              ? "원논문 기반 미해결 난제 (L1/L2 형식화 시 양수 생물학 파라미터 증인 검증 예정)."
-                              : "Primary literature open problem; positive parameter witness pending L1/L2 formalization.")}
+                              ? "원논문 기반 미해결 난제 (형식증명·수치 검증 시 양수 생물학 파라미터 증인 검증 예정)."
+                              : "Primary literature open problem; positive parameter witness pending formal proof or symbolic check.")}
                       </p>
                     </div>
                   </div>

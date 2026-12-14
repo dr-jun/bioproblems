@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { ArrowUpRight, CheckCircle2, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import type { CatalogPayload, Lang } from "@/types";
-import { UI_TEXT } from "@/i18n";
+import { tierDescription, tierLabel, UI_TEXT } from "@/i18n";
 import { DisciplineIcon } from "./ui/tier-pill";
 import { RollingNumber } from "./ui/status-glyph";
 
@@ -190,32 +190,39 @@ export function AtlasView({
               <div className="mt-4">
                 <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-muted-foreground">
                   <span>
-                    L1 {l1} · L2 {l2} · L3 {l3} · {lang === "ko" ? "미해결" : "Open"}{" "}
-                    {open.toLocaleString()}
+                    {lang === "ko"
+                      ? `형식증명 ${l1} · 수치검증 ${l2} · 문제분해 ${l3} · 미해결 ${open.toLocaleString()}`
+                      : `Lean 4 ${l1} · SymPy ${l2} · Decomposed ${l3} · Open ${open.toLocaleString()}`}
                   </span>
-                  <span className="tabular-nums">{Math.round((l1 / denom) * 100)}% L1</span>
+                  <span className="tabular-nums">
+                    {Math.round((l1 / denom) * 100)}% {lang === "ko" ? "증명" : "proved"}
+                  </span>
                 </div>
                 <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-secondary">
                   {l1 > 0 && (
                     <div
+                      title={`${tierLabel("L1-lean", lang)}: ${l1} — ${tierDescription("L1-lean", lang)}`}
                       style={{ width: `${(l1 / denom) * 100}%`, backgroundColor: "var(--tier-l1)" }}
                       className="h-full"
                     />
                   )}
                   {l2 > 0 && (
                     <div
+                      title={`${tierLabel("L2-certified", lang)}: ${l2} — ${tierDescription("L2-certified", lang)}`}
                       style={{ width: `${(l2 / denom) * 100}%`, backgroundColor: "var(--tier-l2)" }}
                       className="h-full"
                     />
                   )}
                   {l3 > 0 && (
                     <div
+                      title={`${tierLabel("L3-reduction", lang)}: ${l3} — ${tierDescription("L3-reduction", lang)}`}
                       style={{ width: `${(l3 / denom) * 100}%`, backgroundColor: "var(--tier-l3)" }}
                       className="h-full"
                     />
                   )}
                   {open > 0 && (
                     <div
+                      title={`${tierLabel("open", lang)}: ${open.toLocaleString()} — ${tierDescription("open", lang)}`}
                       style={{ width: `${(open / denom) * 100}%`, backgroundColor: "var(--border)" }}
                       className="h-full"
                     />

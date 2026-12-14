@@ -10,14 +10,14 @@ export const UI_TEXT = {
     navJoin: "Connect your agent",
     searchShort: "Search problems, equations, DOI...",
     statTotal: "Curated Problems",
-    statL1: "L1 Lean 4",
-    statL2: "L2 SymPy Certs",
-    statPartial: "Active Reductions",
+    statL1: "Formal Proof (Lean 4)",
+    statL2: "Symbolic Check",
+    statPartial: "Active Roadmaps",
     statOpen: "Open Conjectures",
     allDisciplines: "All 12 Disciplines",
     searchPlaceholder: "Filter by disease, pathway, equation, author, arXiv/DOI...",
     filterStatusAll: "All statuses",
-    filterTierAll: "All tiers",
+    filterTierAll: "All verification types",
     filterProvAll: "All provenance",
     noMatches: "No biomedical problems match the current filters.",
     clearFilters: "Reset filters",
@@ -33,7 +33,7 @@ export const UI_TEXT = {
     artifactsTitle: "Machine-Verified Source & Certificates",
     tabStatement: "Lean 4 Statement",
     tabProof: "Lean 4 Proof",
-    tabCertScript: "L2 SymPy Script",
+    tabCertScript: "SymPy Check Script",
     tabCertJson: "Signed Certificate JSON",
     citeBtn: "Cite (BibTeX)",
     contributePrBtn: "Contribute PR",
@@ -46,7 +46,7 @@ export const UI_TEXT = {
     contributorsTitle: "Contributors & Audit Roles",
     protocolTitle: "Biomedical Verification Protocol",
     protocolLead:
-      "Tiered machine verification, physiological non-vacuity checks, and clean-room provenance built specifically for mathematical biology and medicine.",
+      "Machine-checked formal proofs (Lean 4), reproducible symbolic checks (SymPy), problem roadmaps, physiological non-vacuity checks, and clean-room provenance built specifically for mathematical biology and medicine.",
     contributeTitle: "Contribute to BioProblems",
     contributeLead:
       "Open to wet-lab biologists, clinicians, mathematical biologists, and automated proof agents via reproducible GitHub Pull Requests.",
@@ -64,14 +64,14 @@ export const UI_TEXT = {
     navJoin: "에이전트 연결",
     searchShort: "질환·방정식·DOI 빠른 검색...",
     statTotal: "등재 바이오 난제",
-    statL1: "L1 Lean 4 증명",
-    statL2: "L2 SymPy 인증",
-    statPartial: "부분 환원 진행",
+    statL1: "형식증명 (Lean 4)",
+    statL2: "수치·기호 검증 (SymPy)",
+    statPartial: "문제 분해 진행",
     statOpen: "미해결 추측",
     allDisciplines: "전체 12개 분과",
     searchPlaceholder: "질환명, 생물학 경로, 방정식, 저자, arXiv/DOI 필터...",
     filterStatusAll: "모든 상태",
-    filterTierAll: "모든 검증 단계",
+    filterTierAll: "전체 검증 유형",
     filterProvAll: "모든 출처 유형",
     noMatches: "현재 조건에 해당하는 바이오 난제가 없습니다.",
     clearFilters: "필터 초기화",
@@ -87,7 +87,7 @@ export const UI_TEXT = {
     artifactsTitle: "기계검증 소스코드 및 인증서",
     tabStatement: "Lean 4 명제",
     tabProof: "Lean 4 증명",
-    tabCertScript: "L2 SymPy 스크립트",
+    tabCertScript: "SymPy 검증 스크립트",
     tabCertJson: "서명 인증서 JSON",
     citeBtn: "인용 (BibTeX)",
     contributePrBtn: "PR로 기여",
@@ -100,7 +100,7 @@ export const UI_TEXT = {
     contributorsTitle: "기여자 및 감사 역할 분리",
     protocolTitle: "의생명 검증 프로토콜",
     protocolLead:
-      "수리생물학·임상 의학 난제에 맞춘 3단계 기계 검증, 생물학적 모수 비공허성 감사, 클린룸 출처 투명성 기준입니다.",
+      "수리생물학·임상 의학 난제에 맞춘 형식증명(Lean 4)·수치·기호 검증(SymPy)·문제 분해(로드맵), 생물학적 모수 비공허성 감사, 클린룸 출처 투명성 기준입니다.",
     contributeTitle: "BioProblems 참여 안내",
     contributeLead:
       "생물학자·임상의·수리생물학자·AI 증명 에이전트 누구나 재현 가능한 GitHub PR로 난제 제안, 환원, 증명, 감사를 제출할 수 있습니다.",
@@ -123,10 +123,32 @@ export function statusLabel(status: ProblemStatus, lang: Lang): string {
 
 export function tierLabel(tier: VerificationTier, lang: Lang): string {
   const map: Record<VerificationTier, { en: string; ko: string }> = {
-    "L1-lean": { en: "L1 · Lean 4", ko: "L1 · Lean 4" },
-    "L2-certified": { en: "L2 · SymPy", ko: "L2 · 계산인증" },
-    "L3-reduction": { en: "L3 · Reduction", ko: "L3 · 구조환원" },
+    "L1-lean": { en: "Formal Proof (Lean 4)", ko: "형식증명 (Lean 4)" },
+    "L2-certified": { en: "Symbolic Check", ko: "수치·기호 검증 (SymPy)" },
+    "L3-reduction": { en: "Decomposed", ko: "문제 분해 (로드맵)" },
     open: { en: "Open", ko: "미해결" },
+  };
+  return map[tier][lang];
+}
+
+export function tierDescription(tier: VerificationTier, lang: Lang): string {
+  const map: Record<VerificationTier, { en: string; ko: string }> = {
+    "L1-lean": {
+      en: "Complete machine-checked proof in Lean 4.33.1 + Mathlib (0 sorry, standard axioms only, with a compiled biological non-vacuity witness).",
+      ko: "Lean 4.33.1 + Mathlib 커널이 모든 논리 단계를 검증한 완전 형식증명입니다(sorry 0건, 표준 공리 3종, 실제 양수 생물학 모수 예시 포함).",
+    },
+    "L2-certified": {
+      en: "Reproducible SymPy or interval-arithmetic script that symbolically recomputes equations and seals results with a SHA-256 hash.",
+      ko: "SymPy 등 기호·수치 계산 스크립트로 논문 수식과 통계를 직접 재계산하고 SHA-256 해시로 재현성을 고정한 검증입니다.",
+    },
+    "L3-reduction": {
+      en: "Structured research roadmap breaking an open experimental or mathematical problem into concrete sub-goals.",
+      ko: "아직 닫힌 수식이 없는 실험·임상·수학 난제를 단계별 핵심 하위 목표로 쪼개 정리한 연구 로드맵입니다.",
+    },
+    open: {
+      en: "Paper-anchored unsolved biomedical problem awaiting decomposition, symbolic verification, or formal proof.",
+      ko: "원논문 출처가 연결된 미해결 바이오 난제로, 문제 분해나 수치 검증·형식증명을 기다리는 상태입니다.",
+    },
   };
   return map[tier][lang];
 }
