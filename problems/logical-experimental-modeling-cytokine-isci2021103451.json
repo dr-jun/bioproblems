@@ -1,0 +1,108 @@
+{
+  "id": "logical-experimental-modeling-cytokine-isci2021103451",
+  "title": "Logical and experimental modeling of cytokine and eicosanoid signaling in psoriatic keratinocytes",
+  "title_ko": "건선 각질형성세포 88노드 불리언 신호전달망의 전역 고정점 이분법, 필라그린(FLG) 모순 오식 증명 및 비타민 D(VDR)·프로스타글란딘(EP4/PKA) 치료 제어 정리",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "clinical",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Tsirvouli E, Ashcroft F, Johansen B, Kuiper M (2021), Logical and experimental modeling of cytokine and eicosanoid signaling in psoriatic keratinocytes, iScience 24(12):103451 (PMC8633970)",
+    "authors": [
+      "Eirini Tsirvouli",
+      "Felicity Ashcroft",
+      "Berit Johansen",
+      "Martin Kuiper"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.isci.2021.103451",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2021.103451",
+    "target_ref": "iScience 24(12):103451 · PMID:34877506 · PMC8633970 · 8 cites · RCR 0.54"
+  },
+  "biological_context": "Chronic plaque psoriasis is driven by hyperproliferative, aberrantly differentiated epidermal keratinocytes responding to Th17/Th1 cytokines (IL-17, IL-22, TNF-α, IFN-γ) together with cytosolic phospholipase A2α (cPLA2α)-mediated arachidonic acid and prostaglandin E2 (PGE2/EP2/EP4) eicosanoid signaling. Tsirvouli et al. (2021) integrated HaCaT 3D keratinocyte experiments into an 88-node Boolean regulatory network (`psoKC_model.zginml`, BioModels `MODEL2109300001`) to predict keratinocyte steady states and systematically screen single and combinatorial drug targets capable of restoring homeostatic skin phenotypes.",
+  "biological_context_ko": "만성 판상 건선은 Th17/Th1 사이토카인(IL-17, IL-22, TNF-α, IFN-γ)과 cPLA2α-아라키돈산-프로스타글란딘 E2(PGE2/EP2/EP4) 에이코사노이드 신호에 반응하는 표피 각질형성세포의 과증식·분화 이상으로 발생합니다. Tsirvouli 등(2021)은 3D HaCaT 각질형성세포 실험과 88노드 불리언 조절망(`psoKC_model.zginml`, BioModels `MODEL2109300001`)을 결합해 정상 피부 표현형을 복원할 수 있는 약물 표적을 체계적으로 탐색했습니다.",
+  "mathematical_statement": "For the exact full 88-node Boolean regulatory network `step : PsoKCState → PsoKCState` verbatim from `psoKC_model.zginml` (`GINsim-data/regulatoryGraph.ginml`, 9 external receptor inputs + 79 internal signaling/eicosanoid/marker nodes): (1) prove the complete global fixed-point dichotomy across all 512 receptor input configurations: the network has a unique feedback strongly connected component `{IKBKB, NFKBIA, NFKB, TNFAIP3}` whose upstream IKK trigger collapses identically to `IL17R || TNFRSF1A`, so a fixed point `step s = s` exists iff `VDR || !((EP2 || EP4) && !EP3) || IL17R || TNFRSF1A` (488/512 inputs, always unique, zero multistable inputs) and fails to exist on the exact complementary 24 oscillatory inputs (`!VDR ∧ (EP2 || EP4) ∧ !EP3 ∧ !IL17R ∧ !TNFRSF1A`); (2) prove exact steady-state collapse identities `STAT3 = ERK1_2 = CCND1 = CCL20 = S100A8 = S100A9 = CXCL3 = !VDR` and expose a structural modeling erratum: because `STAT1 = IFNGR && !VDR` contradicts `VDR` inside `FLG = STAT1 && !ERK1_2 && !P38 && !IL22R && VDR`, the terminal barrier marker `FLG` is identically `false` at every fixed point of the published model; (3) prove universal Vitamin D (`VDR = true`) homeostatic rescue (`NFKB = STAT3 = CCND1 = false`, `CDKN1A = KRT1 = CASP8 = true`), universal prostaglandin/PKA blockade (`PRKACA = false` shuts down `NFKB`, `CFLAR`, `IL36`, `CREB1`, `DEFB4A`, `IL23`, `EP4_g`), and sustained Th17/TNF + prostaglandin pathology (`NFKB = CFLAR = CCND1 = cPLA2a = COX2 = PGE2 = true`, `CASP8 = false`).",
+  "equations": [
+    "∃! s, step(s) = s  ⟺  VDR ∨ ¬((EP2 ∨ EP4) ∧ ¬EP3) ∨ IL17R ∨ TNFRSF1A   (488/512 unique; 24/512 oscillatory)",
+    "NFKBIA = (¬IKBKB ∧ NFKB) ∨ VDR,   NFKB = IKBKB ∧ ¬NFKBIA ∧ PRKACA,   TNFAIP3 = NFKB,   IKBKB = U ∨ ¬TNFAIP3",
+    "STAT3 = ERK1_2 = CCND1 = CCL20 = S100A8 = S100A9 = CXCL3 = ¬VDR   (at every 88-node fixed point)",
+    "STAT1 = IFNGR ∧ ¬VDR,   FLG = STAT1 ∧ ¬ERK1_2 ∧ ¬P38 ∧ ¬IL22R ∧ VDR  ⇒  FLG ≡ false  (published model erratum)"
+  ],
+  "open_question": "Characterizing asynchronous trap-space reachability probabilities and designing a repaired `STAT1`/`VDR`/`FLG` barrier-differentiation rule set that preserves all in vitro HaCaT perturbation validations while permitting physiologically reachable `FLG = true` homeostasis remains open.",
+  "open_question_ko": "비동기 업데이트(asynchronous update) 하에서의 트랩 공간 도달 확률 분포를 해석적으로 규명하고, 기존 3D HaCaT 실험 검증 결과를 모두 보존하면서 생리적 장벽 분화(`FLG = true`)가 도달 가능하도록 `STAT1`/`VDR`/`FLG` 규칙을 수정하는 문제는 미해결로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified three biologically distinct receptor regimes in Lean 4 and exhaustively checked all 2^9 = 512 input states (488 unique fixed points, 24 oscillatory states, 0 multistable states) over all 88 nodes in SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PsoriaticKeratinocyteBooleanNetwork.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PsoriaticKeratinocyteBooleanNetwork.lean"
+    ],
+    "certificate_script": "certificates/logical-experimental-modeling-cytokine-isci2021103451/verify.py",
+    "certificate_json": "certificates/logical-experimental-modeling-cytokine-isci2021103451/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "88-node psoriatic keratinocyte Boolean network attractor dichotomy, FLG erratum, and drug target control",
+      "label_ko": "88노드 건선 각질형성세포 불리언망 고정점 이분법, FLG 모순 오식 및 약물 표적 제어 분석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Full 88-node synchronous fixed-point dichotomy, STAT3/CCND1 collapse, FLG=false erratum, and VDR/PRKACA/Th17 intervention theorems verified in Lean 4 and SymPy; asynchronous stochastic phenotype probabilities and repaired FLG barrier rule design remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact 88-node global fixed-point dichotomy, FLG=false contradiction erratum, and VDR/EP4 therapeutic theorems",
+      "label_ko": "88노드 전역 고정점 이분법, FLG=false 모순 오식 및 VDR·EP4 치료 제어 정리 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PsoriaticKeratinocyteBooleanNetwork.lean",
+      "note": "Zero-sorry Lean 4 formalization of all 88 verbatim rules from psoKC_model.zginml."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Exhaustive 512-input 88-node fixed-point census and SymPy logic proof of FLG contradiction",
+      "label_ko": "512개 전체 수용체 입력 조합 88노드 전수검사 및 FLG 모순 SymPy 논리 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/logical-experimental-modeling-cytokine-isci2021103451/verify.py",
+      "note": "Exact 488 unique fixed points, 24 NF-κB oscillatory states, 0 multistable states."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Asynchronous Markovian reachability and experimentally validated repair of the STAT1/VDR/FLG differentiation module",
+      "label_ko": "비동기 마르코프 도달 확률 해석 및 실험 정합성을 유지한 STAT1/VDR/FLG 분화 모듈 보정",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open modeling & asynchronous dynamical systems problem from Tsirvouli et al. (2021)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8633970",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8633970/",
+    "note": "Original BioProblems formal proof & symbolic verification of the full 88-node psoKC_model.zginml from Tsirvouli et al. (2021) iScience, including formal discovery of the FLG=false contradiction erratum, authored by @dr-jun."
+  },
+  "created_at": "2026-12-15",
+  "updated_at": "2026-12-15"
+}

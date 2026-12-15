@@ -1,0 +1,108 @@
+{
+  "id": "unsupervised-protein-ligand-binding-energy-230110814",
+  "title": "Unsupervised Protein-Ligand Binding Energy Prediction via Neural Euler's Rotation Equation",
+  "title_ko": "신경 오일러 회전 방정식(NERE) 기반 비지도 단백질-리간드 결합에너지 예측의 관성텐서 양정치성, Proposition 1 SO(3)/O(3) 유사벡터 등변성 및 로드리게스 강체 등변 정리",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Jin W, Sarkizova S, Chen X, Hacohen N, Uhler C (2023), Unsupervised Protein-Ligand Binding Energy Prediction via Neural Euler's Rotation Equation, ICML 2023 / arXiv:2301.10814",
+    "authors": [
+      "Wengong Jin",
+      "Siranush Sarkizova",
+      "Xun Chen",
+      "Nir Hacohen",
+      "Caroline Uhler"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2301.10814",
+    "url": "https://arxiv.org/abs/2301.10814",
+    "target_ref": "ICML 2023 · arXiv:2301.10814 (q-bio.BM, cs.LG)"
+  },
+  "biological_context": "Predicting protein-ligand and antibody-antigen binding affinity without scarce experimental ΔG labels is a foundational challenge in AI drug discovery. Jin et al. (2023) introduced the Neural Euler's Rotation Equation (NERE), an unsupervised energy-based model trained via SE(3) denoising score matching on crystal structures: atomic forces f_i = -∂E/∂x_i induce rotational torque τ = ∑(x_i - μ) × f_i and angular velocity ω = I_N⁻¹ τ Δt via the ligand's moment-of-inertia tensor I_N, updating rigid poses via Rodrigues' rotation formula without distorting internal covalent geometry.",
+  "biological_context_ko": "실험적 결합친화도(ΔG) 라벨이 부족한 상황에서 단백질-리간드 및 항체-항원 결합에너지를 예측하는 것은 AI 신약개발의 핵심 난제입니다. Jin 등(2023)은 결정 구조의 SE(3) 디노이징 스코어 매칭으로 학습하는 신경 오일러 회전 방정식(NERE)을 제안해, 원자 힘 f_i = -∂E/∂x_i가 만드는 토크 τ와 리간드 관성텐서 I_N으로 각속도 ω = I_N⁻¹ τ Δt를 계산하고 공유결합 기하를 보존하는 로드리게스 강체 회전을 수행했습니다.",
+  "mathematical_statement": "For the Neural Euler's Rotation Equation (NERE) geometric layer (`methods.tex` Eqs. 5–13 & `appendix.tex` Proposition 1): (1) prove for any n-atom centered ligand {r_i ∈ ℝ³} that the inertia tensor I_N = ∑_i (‖r_i‖² I_3 - r_i r_iᵀ) is symmetric, has exact trace 2 ∑_i ‖r_i‖², satisfies the exact cross-product rotational kinetic energy identity vᵀ I_N v = ∑_i ‖r_i × v‖² ≥ 0, and is strictly positive definite (hence invertible for ω = I_N⁻¹ τ Δt) iff the ligand atoms are non-collinear; (2) prove the complete O(3)/SO(3) equivariance theorem refining Proposition 1: for any orthogonal R ∈ O(3) (det R ∈ {+1, -1}), center of mass satisfies μ' = R μ, inertia conjugates as I_N' = R I_N Rᵀ identically for ALL R ∈ O(3), and torque & angular velocity transform as axial pseudovectors τ' = (det R) R τ and ω' = (det R) R ω solving I_N' ω' = Δt τ' (recovering Proposition 1's τ' = R τ, ω' = R ω strictly for proper rotations R ∈ SO(3) while proving the minus-sign flip under reflections det R = -1); (3) prove that Rodrigues' rotation R_ω x = x + c_1(ω × x) + c_2(ω × (ω × x)) fixes the rotation axis (R_ω ω = ω), is an exact rigid-body isometry preserving all pairwise inner products and squared norms, and satisfies **full O(3) coordinate equivariance** R_{(det R) R ω}(R x) = R(R_ω x) even under reflections because (det R)² = 1.",
+  "equations": [
+    "I_N = ∑_i (‖r_i‖² I_3 - r_i r_iᵀ),   vᵀ I_N v = ∑_i ‖r_i × v‖² ≥ 0,   tr(I_N) = 2 ∑_i ‖r_i‖²",
+    "I_N > 0 (invertible)  ⟺  ∀ v ≠ 0, ∃ i, r_i × v ≠ 0   (non-collinear ligand atoms)",
+    "∀ R ∈ O(3):  I_N' = R I_N Rᵀ,   τ' = (det R) R τ,   ω' = (det R) R ω   (Proposition 1 holds for SO(3), det R = +1)",
+    "R_ω x = x + (sin θ / θ)(ω × x) + ((1 - cos θ)/θ²)(ω × (ω × x)):  ⟨R_ω x, R_ω y⟩ = ⟨x, y⟩ ∧ R_{(det R)R ω}(R x) = R(R_ω x)"
+  ],
+  "open_question": "Establishing finite-sample generalization error bounds and statistical consistency between SE(3) rotational denoising score matching on crystal complexes and true thermodynamic binding free energy ΔG under flexible side-chain and torsion degrees of freedom remains open.",
+  "open_question_ko": "유연한 측쇄·비틀림 자유도가 포함된 단백질-리간드 복합체에서 SE(3) 회전 디노이징 스코어 매칭 손실이 실제 열역학적 결합 자유에너지(ΔG)로 수렴하기 위한 유한 표본 일반화 오차 한계와 통계적 일치성 증명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified non-collinear 3-atom ligand witness (tr(I_N) = 8, det(I_N) > 0, strictly SPD) vs collinear 2-atom singular witness (det(I_N) = 0), 90° proper rotation Rz ∈ SO(3) (det = +1), and z-reflection RefZ ∈ O(3) (det = -1) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NeuralEulersRotationBindingEnergy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NeuralEulersRotationBindingEnergy.lean"
+    ],
+    "certificate_script": "certificates/unsupervised-protein-ligand-binding-energy-230110814/verify.py",
+    "certificate_json": "certificates/unsupervised-protein-ligand-binding-energy-230110814/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Neural Euler's Rotation Equation (NERE) rigid-body equivariance, inertia invertibility, and SE(3) score matching",
+      "label_ko": "신경 오일러 회전 방정식(NERE) 강체 등변성, 관성텐서 가역성 및 SE(3) 스코어 매칭 분석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Inertia tensor SPD/non-collinearity criterion, Proposition 1 SO(3)/O(3) pseudovector equivariance refinement, and Rodrigues rigid-body isometry & full O(3) equivariance verified in Lean 4 and SymPy; flexible-docking ΔG score-matching consistency remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Inertia tensor non-collinearity SPD criterion, Proposition 1 SO(3)/O(3) pseudovector law, and Rodrigues isometry/O(3) equivariance",
+      "label_ko": "관성텐서 비공선 양정치 조건, Proposition 1 SO(3)/O(3) 유사벡터 법칙 및 로드리게스 등거리·O(3) 등변성 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NeuralEulersRotationBindingEnergy.lean",
+      "note": "Complete machine-verified 3D geometric algebra proof in Lean 4."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic O(3)/SO(3) conjugation, pseudovector reflection test, and triangular vs collinear ligand inertia audit",
+      "label_ko": "O(3)/SO(3) 켤레·유사벡터 반사 검산 및 삼각형 vs 공선 리간드 관성텐서 가역성 SymPy 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/unsupervised-protein-ligand-binding-energy-230110814/verify.py",
+      "note": "SymPy exact symbolic matrix & trigonometric certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Statistical consistency and finite-sample bounds for SE(3) denoising score matching vs true binding free energy ΔG",
+      "label_ko": "SE(3) 디노이징 스코어 매칭과 실제 결합 자유에너지(ΔG) 간 통계적 일치성 및 유한 표본 한계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open statistical learning & statistical mechanics problem from Jin et al. (2023)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "2301.10814",
+    "upstream_url": "https://arxiv.org/abs/2301.10814",
+    "note": "Original BioProblems formal proof & symbolic verification of Jin et al. (2023) ICML / arXiv:2301.10814 Neural Euler's Rotation Equation (NERE), including exact O(3) pseudovector refinement of Proposition 1 and non-collinearity invertibility criterion, authored by @dr-jun."
+  },
+  "created_at": "2026-12-15",
+  "updated_at": "2026-12-15"
+}

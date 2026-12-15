@@ -1,0 +1,108 @@
+{
+  "id": "licensing-niche-competition-spermatogenesis-01242dev202796",
+  "title": "Licensing and niche competition in spermatogenesis: mathematical models suggest complementary regulation of tissue maintenance",
+  "title_ko": "정자형성 줄기세포 라이선싱(SL)·니치 경쟁(vSL) 모형의 안정성, 초푸아송 파노 하한 정리 및 식 (5) 분산 오식 규명",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "García-Tejera R, Tian JY, Amoyel M, Grima R, Schumacher LJ (2025), Licensing and niche competition in spermatogenesis: mathematical models suggest complementary regulation of tissue maintenance, Development 152(2):dev202796 (PMC11829763)",
+    "authors": [
+      "Rodrigo García-Tejera",
+      "Jian Y. Tian",
+      "Marc Amoyel",
+      "Ramon Grima",
+      "Linus J. Schumacher"
+    ],
+    "year": 2025,
+    "doi": "10.1242/dev.202796",
+    "arxiv": null,
+    "url": "https://doi.org/10.1242/dev.202796",
+    "target_ref": "Development 152(2):dev202796 · PMID:39745313 · PMC11829763 · 2 cites · RCR 0.37"
+  },
+  "biological_context": "Adult stem cell pools maintain tissue homeostasis while resisting stochastic extinction and recovering rapidly from injury. In the Drosophila testis, somatic cyst stem cells (CySCs) transition reversibly between a niche-contacting proliferative 'naive' state (S) and a detached differentiation-primed 'licensed' state (L) before differentiating in pairs to envelop germ cells. García-Tejera et al. (2025) combined deterministic ODEs, Gillespie simulations, Van Kampen's Linear Noise Approximation (LNA), and starvation/re-feeding experiments to prove that licensing with pairwise differentiation (SL) prevents fast extinction while finite niche-space competition (vSL) is additionally required to explain low experimental CySC pool fluctuations.",
+  "biological_context_ko": "성체 줄기세포 군집은 확률적 소멸을 막고 손상 후 신속히 복구하면서 조직 항상성을 유지해야 합니다. 초파리 정소의 체세포 낭포 줄기세포(CySC)는 니치에 접촉한 증식성 '미성숙(S)' 상태와 분화 준비된 '라이선스(L)' 상태를 가역적으로 오간 뒤 쌍으로 분화합니다. García-Tejera 등(2025)은 결정론적 ODE, 선형 잡음 근사(LNA) 및 단식-재급식 실험을 결합해 라이선싱(SL)만으로는 실험적 저변동성을 설명할 수 없으며 유한 니치 공간 경쟁(vSL)이 상호보완적으로 필요함을 밝혔습니다.",
+  "mathematical_statement": "For the García-Tejera et al. (2025) licensing (`SL`, Eqs. 1–2) and niche-competition (`vSL`, Eqs. 3–4) stem cell models and Van Kampen LNA system (Eq. 5): (1) prove for the SL model with k_3* = (α - 1)n_S*/n_L* and k_4* = n_S*/(2 n_L*²) that positive de-licensing holds iff α > 1, (n_S*, n_L*) is the unique strictly positive equilibrium, and its Jacobian satisfies tr(J_SL) < 0 and det(J_SL) > 0 for all α > 1; (2) prove that (σ_S², cov, σ_L²) from Eq. (5) with A = 2(α - 1)[(α - 1)(n_L* + n_S*) + 2 n_S*] exactly solves the 2×2 LNA Lyapunov equation J_SL Σ + Σ J_SL^T + D = 0, and formally expose a **published erratum in Eq. (5)**: summing σ_{S+L}² = σ_S² + σ_L² + 2 cov yields numerator constant term 2(2 n_S* + n_L*)² = 8 n_S*² + 8 n_S* n_L* + 2 n_L*², whereas the printed Eq. (5) states `+ 8` (matching only when 2 n_S* + n_L* = 2 and strictly underestimating true fluctuations for every realistic niche, e.g. numerator gap 7,680 at n_S* = 18, n_L* = 26); moreover prove strict super-Poissonian fluctuation floors σ_S² > n_S*(2 n_L* + 3 n_S*)/(2(n_L* + n_S*)) > n_S* and σ_{S+L}² > (3/2)(n_S* + n_L*) for all α > 1 with exact α → +∞ limits (`Filter.Tendsto`), explaining why licensing alone cannot suppress fluctuations; (3) prove for the vSL model (Eqs. 3–4) with niche carrying capacity N > n_S* that positive de-licensing relaxes to α > 1 - n_S*/N, (n_S*, n_L*) is an exact equilibrium, and tr(J_vSL) < 0, det(J_vSL) > 0 unconditionally.",
+  "equations": [
+    "dn_S/dτ = (1 - α) n_S + k_3* n_L,   dn_L/dτ = α n_S - k_3* n_L - 2 k_4* n_L²   (SL model, unique stable eq iff α > 1)",
+    "J_SL Σ + Σ J_SL^T + D = 0  ⇒  σ_{S+L}² > (3/2)(n_S* + n_L*)  ∀ α > 1,   lim_{α→∞} σ_{S+L}² = (3/2)(n_S* + n_L*)",
+    "Eq. (5) erratum: exact constant term = 2(2 n_S* + n_L*)²  ≠  printed 8   (gap = 7,680 / A at n_S* = 18, n_L* = 26)",
+    "vSL model (Eqs. 3–4): positive de-licensing iff α > 1 - n_S*/N,   tr(J_vSL) < 0 ∧ det(J_vSL) > 0 unconditionally"
+  ],
+  "open_question": "Deriving exact closed-form mean extinction times and large-deviation WKB quasi-stationary distributions for the discrete stochastic vSL niche-competition master equation across finite carrying capacities N ≥ 50 remains open.",
+  "open_question_ko": "유한 니치 수용력 N ≥ 50을 갖는 이산 확률 vSL 마스터 방정식에서 평균 소멸 시간과 WKB 대편차 준정상 분포를 닫힌 해석식으로 유도하는 문제는 여전히 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Drosophila testis experimental CySC homeostatic counts n_S* = 18, n_L* = 26, carrying capacity N = 50, α = 2 (confirming SL/vSL stability and exact Eq. 5 erratum numerator gap 2(2·18+26)² - 8 = 7,680) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemCellLicensingNicheCompetition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemCellLicensingNicheCompetition.lean"
+    ],
+    "certificate_script": "certificates/licensing-niche-competition-spermatogenesis-01242dev202796/verify.py",
+    "certificate_json": "certificates/licensing-niche-competition-spermatogenesis-01242dev202796/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Stem cell licensing (SL) & niche competition (vSL) stability, LNA super-Poissonian floor, and Eq. (5) erratum",
+      "label_ko": "줄기세포 라이선싱(SL)·니치 경쟁(vSL) 안정성, LNA 초푸아송 하한 및 식 (5) 오식 분석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "SL/vSL equilibria and Routh-Hurwitz stability, exact LNA Lyapunov solution, super-Poissonian Fano floor > 3/2, and Eq. (5) erratum verified in Lean 4 and SymPy; exact WKB stochastic extinction time asymptotics for vSL remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "SL/vSL stability, exact LNA Lyapunov solution, super-Poissonian Fano floor, and Eq. (5) erratum",
+      "label_ko": "SL·vSL 안정성, LNA 리아푸노프 엄밀해, 초푸아송 파노 하한 및 식 (5) 오식 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemCellLicensingNicheCompetition.lean",
+      "note": "Lean 4 verified including Mathlib Filter.Tendsto asymptotic Fano factor limits."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic Lyapunov matrix check, Eq. (5) erratum quantification, and vSL Jacobian factorization",
+      "label_ko": "LNA 리아푸노프 행렬 방정식, 식 (5) 오식 정량화 및 vSL 야코비안 인수분해 SymPy 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/licensing-niche-competition-spermatogenesis-01242dev202796/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Closed-form WKB quasi-stationary distribution and mean extinction time for stochastic vSL niche competition",
+      "label_ko": "확률적 vSL 니치 경쟁 모형의 WKB 준정상 분포 및 평균 소멸 시간 해석적 유도",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stochastic stem-cell extinction problem from García-Tejera et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC11829763",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11829763/",
+    "note": "Original BioProblems formal proof & symbolic verification of García-Tejera et al. (2025) Development SL/vSL stem cell models, including formal discovery of the Eq. (5) total-variance constant-term erratum, authored by @dr-jun."
+  },
+  "created_at": "2026-12-15",
+  "updated_at": "2026-12-15"
+}

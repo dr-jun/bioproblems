@@ -1,0 +1,107 @@
+{
+  "id": "mathematical-drug-resistance-tb-dynamics-4159802526270z",
+  "title": "Mathematical model analysis of drug resistance TB dynamics with immigrants and impact of media efficiency",
+  "title_ko": "이민자 유입 및 미디어 개입을 포함한 약제내성 결핵(DR-TB) 5구획 ODE 모형의 무질병 평형점(DFEP) 비존재 치명적 오식 감사, 미디어 민감도 및 보정 정리 3.3 Routh-Hurwitz 안정성",
+  "discipline": "epidemiology",
+  "cross_disciplines": [
+    "pharmacology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Mulugeta KT, Dawed MY, Teklu SW (2025), Mathematical model analysis of drug resistance TB dynamics with immigrants and impact of media efficiency, Scientific Reports 15:42419 (PMC12660975)",
+    "authors": [
+      "Kassahun Tesfaye Mulugeta",
+      "Mohammed Yiha Dawed",
+      "Shewafera Wondimagegnhu Teklu"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41598-025-26270-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-025-26270-z",
+    "target_ref": "Sci Rep 15:42419 · PMID:41309726 · PMC12660975 · 0 cites · RCR 0.0"
+  },
+  "biological_context": "Multidrug-resistant tuberculosis (DR-TB) emerges from incomplete treatment and poor adherence in active TB patients and poses a major pharmacological and public-health burden, amplified by cross-border migration and mitigated by media-driven transmission reduction. Mulugeta et al. (2025) formulated a 5-compartment ODE model `(S, L, I, I_D, R)` incorporating susceptible and active-TB immigrant inflows `b φ` and `(1 - b) φ`, treatment recovery fraction `p`, DR-TB emergence `(1 - p) γ`, and media efficacy `m ∈ [0, 1)`.",
+  "biological_context_ko": "다제내성 결핵(DR-TB)은 활동성 결핵 환자의 불완전한 약물 치료와 순응도 저하에서 발생하며, 국경 간 인구 이동과 공중보건 미디어 개입이 확산 역학에 큰 영향을 미칩니다. Mulugeta 등(2025)은 감수성·활동성 결핵 이민자 유입 `b φ`, `(1 - b) φ`, 치료 성공률 `p`, 내성 전환 `(1 - p) γ`, 미디어 효율 `m ∈ [0, 1)`을 포함한 5구획 ODE 모형 `(S, L, I, I_D, R)`을 제시했습니다.",
+  "mathematical_statement": "For the Mulugeta–Dawed–Teklu (2025) 5-compartment DR-TB ODE system (Model 1, Eqs. 1–25): (1) prove a **critical published erratum audit** of the claimed Disease-Free Equilibrium Point `E^0 = ((b φ + Λ)/μ, 0, 0, 0, 0)`: evaluating Model (1) at `E^0` yields `f_S = f_L = f_{I_D} = f_R = 0` but `f_I(E^0) = (1 - b) φ`, so `E^0` is an equilibrium **if and only if** `b = 1 ∨ φ = 0`; whenever infected immigration `(1 - b) φ > 0` (including the paper's own baseline Table 4 values `φ = 1630, b = 1/4`, where `f_I(E^0) = 1222.5 > 0`), **no disease-free equilibrium `(S, 0, 0, 0, R)` exists anywhere**, while the exact total-population identity `dN/dt = φ + Λ - μ N - d I - d_1 I_D ≤ φ + Λ - μ N` confirms the positively invariant region `N ≤ (φ + Λ)/μ` (Theorem 3.2); (2) prove for the border-screened regime `b = 1` (where `E^0` genuinely exists) that the rank-1 Next-Generation Matrix `F V⁻¹` has exact spectral radius equal to Eq. (22)'s `R_0`, prove exact `HasDerivAt` media sensitivity `∂R_0/∂m = -R_0/(1 - m) < 0`, normalized forward sensitivity index `Υ_m = -m/(1 - m)` (`-1` at `m = 1/2`), and sharp critical media threshold `m_c = 1 - 1/R_0(0)` (`R_0(m) < 1 ↔ m_c < m`); (3) prove the **corrected Theorem 3.3** (valid at `b = 1` or `φ = 0`): the infected 3×3 Jacobian characteristic polynomial `λ³ + a_1 λ² + a_2 λ + a_3` satisfies `a_3 = k_1 k_2 k_3 (1 - R_0)`, obeys all four strict Routh-Hurwitz stability inequalities (`a_1, a_2, a_3 > 0`, `a_1 a_2 > a_3`) whenever `R_0 < 1`, and admits a strictly positive unstable real eigenvalue `λ* > 0` whenever `R_0 > 1`.",
+  "equations": [
+    "f_I(E^0) = (1 - b) φ   ⇒   E^0 is an equilibrium iff (b = 1 ∨ φ = 0)   [Table 4 erratum: f_I(E^0) = 1222.5 > 0]",
+    "dN/dt = φ + Λ - μ N - d I - d_1 I_D ≤ φ + Λ - μ N   ⇒   Ω = {N ≤ (φ + Λ)/μ}",
+    "R_0(m) = (1 - m) β (α + c(μ + δ))((μ + θ + d_1) + (1 - p) ω γ) / (k_1 k_2 k_3),   Υ_m = -m / (1 - m)",
+    "a_3 = k_1 k_2 k_3 (1 - R_0),   R_0 < 1 ⇒ a_1, a_2, a_3 > 0 ∧ a_1 a_2 > a_3,   R_0 > 1 ⇒ ∃ λ* > 0, P(λ*) = 0"
+  ],
+  "open_question": "Establishing global asymptotic stability of the unique positive endemic equilibrium in the realistic open-border infected-immigration regime `(1 - b) φ > 0` (where no disease-free equilibrium exists) and solving the optimal joint media-plus-chemotherapy Pontryagin control problem remain open.",
+  "open_question_ko": "무질병 평형점이 존재하지 않는 실제 감염 이민자 유입 영역 `(1 - b) φ > 0`에서 유일한 양의 풍토병 평형점의 전역 점근 안정성을 증명하고, 미디어 개입과 항결핵 약물 치료를 결합한 폰트랴긴 최적 제어 문제를 해석적으로 푸는 것은 미해결로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified exact baseline Table 4 parameters of Mulugeta et al. (2025) (Λ = 250, φ = 1630, b = 1/4, m = 1/2, β = 7/100, etc.) in Lean 4 and SymPy, proving f_I(E^0) = 2445/2 = 1222.5 > 0, Υ_m = -1, and R_0 ≈ 0.082858 < 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DrugResistantTBImmigrantMediaAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DrugResistantTBImmigrantMediaAudit.lean"
+    ],
+    "certificate_script": "certificates/mathematical-drug-resistance-tb-dynamics-4159802526270z/verify.py",
+    "certificate_json": "certificates/mathematical-drug-resistance-tb-dynamics-4159802526270z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "DR-TB immigrant-influx ODE model: fatal DFEP non-existence audit, media sensitivity, and corrected Routh-Hurwitz stability",
+      "label_ko": "약제내성 결핵 이민자 유입 ODE 모형: 무질병 평형점 비존재 오식 감사, 미디어 민감도 및 보정 Routh-Hurwitz 안정성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Fatal DFEP non-existence erratum for (1-b)φ > 0, invariant region, rank-1 NGM R_0 & media sensitivity, and corrected b=1 Theorem 3.3 Routh-Hurwitz equivalence verified in Lean 4 and SymPy; global endemic stability under infected immigration (1-b)φ > 0 remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "DFEP non-existence erratum, invariant region, media sensitivity, and corrected b=1 Theorem 3.3 Routh-Hurwitz proof",
+      "label_ko": "DFEP 비존재 오식, 불변 영역, 미디어 민감도 및 b=1 보정 정리 3.3 Routh-Hurwitz Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DrugResistantTBImmigrantMediaAudit.lean",
+      "note": "Lean 4 verified with Mathlib HasDerivAt and intermediate_value_Icc."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Symbolic ODE residual at E^0, rank-1 F V^-1 audit, Routh-Hurwitz sum-of-positives identity, and Table 4 check",
+      "label_ko": "E^0 잔차, rank-1 차세대 행렬, Routh-Hurwitz 양항 합 항등식 및 Table 4 수치 SymPy 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-drug-resistance-tb-dynamics-4159802526270z/verify.py",
+      "note": "SymPy exact symbolic & rational certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global asymptotic stability of the unique endemic equilibrium under active-TB immigrant influx (1-b)φ > 0",
+      "label_ko": "활동성 결핵 이민자 유입 (1-b)φ > 0 조건에서의 유일 풍토병 평형점 전역 점근 안정성 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open dynamical systems problem corrected from Mulugeta et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12660975",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660975/",
+    "note": "Original BioProblems formal proof & mathematical audit of Mulugeta et al. (2025) Scientific Reports DR-TB model, formally uncovering the fatal DFEP non-existence erratum whenever (1-b)φ > 0 and proving corrected b=1 Routh-Hurwitz stability, authored by @dr-jun."
+  },
+  "created_at": "2026-12-15",
+  "updated_at": "2026-12-15"
+}
