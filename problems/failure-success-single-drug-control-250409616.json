@@ -1,0 +1,108 @@
+{
+  "id": "failure-success-single-drug-control-250409616",
+  "title": "Failure and Success in Single-Drug Control of Antimicrobial Resistance",
+  "title_ko": "항생제 내성(AMR) 단일 약물 PK/PD 제어 모형의 주기적 충격 투약 생존성(Prop. 1), 숙주 면역 단독 평형점 3분법(Prop. 2) 및 치료 성공·실패 장벽 영역(Ω̄₀, Ω̄_∞) 정리",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "immunology",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Anderson A, Katz R, Calà Campana F, Giordano G (2025), Failure and Success in Single-Drug Control of Antimicrobial Resistance, IEEE Control Systems Letters / arXiv:2504.09616",
+    "authors": [
+      "Alejandro Anderson",
+      "Rami Katz",
+      "Francesca Calà Campana",
+      "Giulia Giordano"
+    ],
+    "year": 2025,
+    "doi": "10.1109/LCSYS.2025.3576308",
+    "arxiv": "2504.09616",
+    "url": "https://arxiv.org/abs/2504.09616",
+    "target_ref": "IEEE Control Syst. Lett. (2025) · arXiv:2504.09616 (q-bio.PE)"
+  },
+  "biological_context": "Antimicrobial resistance (AMR) frequently causes single-antibiotic regimens to fail when treatment drives resistance mutations faster than the host immune response can eradicate surviving pathogens. Anderson et al. (2025) formulated a host–bacteria PK/PD impulsive control ODE tracking total load `b = s + r` and susceptible load `s` under saturating host immunity `I(b) = βK/(K+b)`, Hill killing `D(u)`, and MIC-triggered resistance mutation `M(u) = μ H(u - u_M)` to characterize exactly which initial bacterial states admit single-drug clearance versus inevitable treatment failure.",
+  "biological_context_ko": "항생제 내성(AMR) 환경에서는 단일 항생제 투여가 감수성 균을 죽이는 동시에 내성 돌연변이를 유발해 숙주 면역계가 잔존 내성균을 제거하지 못하면 치료가 실패합니다. Anderson 등(2025)은 포화 면역 반응 `I(b) = βK/(K+b)`, 힐 약력학 사멸 `D(u)`, 최소억제농도(MIC) 이상 내성 돌연변이 `M(u)`를 결합한 PK/PD 충격 제어 모형으로 단일 항생제 치료가 성공하는 초기 조건 집합과 필연적으로 실패하는 초기 조건 집합을 정식 규명했습니다.",
+  "mathematical_statement": "For the host–bacteria AMR PK/PD control system (Anderson et al. 2025, Eqs. 2–9, Propositions 1–4): (1) **Proposition 1 (Periodic Impulsive PK Viability)**: for `0 < ℓ ≤ u_max/u_M - 1`, `w = ℓ u_M`, and exact dosing period `Δτ = δ⁻¹ ln(ℓ + 1)`, prove `u(Δτ⁻) = (w + u_M) e^{-δ Δτ} = u_M` and continuous viability `u_M ≤ u(t) ≤ u_max` across every dosing cycle `[0, Δτ]` and initial test phase `[0, τ₀]`; (2) **Proposition 2 & Assumption 1 (Immune-Only Equilibria Trichotomy)**: with `q = N/K > 1`, `n = β/α > 1`, and discriminant `𝒟 = (q - 1)² - 4 q (n - 1)`, prove exact factorization `ḃ = (α b / (N(K + b)))(-b² + K(q - 1)b - K N(n - 1))`, proving global clearance (`ḃ < 0` on `(0, ∞)`) when `𝒟 < 0`, unique positive semi-stable equilibrium `b* = K(q - 1)/2 ∈ (0, N)` when `𝒟 = 0`, and under `𝒟 > 0 ⇔ n < 1 + (q - 1)²/(4q)` exactly two positive equilibria `0 < b₁* < b₂* < N` satisfying Vieta identities `b₁* + b₂* = K(q - 1)`, `b₁* b₂* = K N(n - 1)` and exact sign partition `ḃ < 0` on `(0, b₁*) ∪ (b₂*, ∞)`, `ḃ > 0` on `(b₁*, b₂*)`; (3) **Hill PD, Domain `𝔻` Invariance & Success/Failure Barriers**: prove `D(EC₅₀) = E_max/2`, `0 ≤ D(u) < E_max`, monotonicity of `D(u)`, inward boundary invariance of `𝔻 = {0 ≤ s ≤ b ≤ N}` (`ṡ|_{s=0} = 0`, `ḃ|_{b=N} < 0`, `ṡ - ḃ = -μ b < 0` on `s = b > 0`), exponential susceptible clearance `ṡ < -μ s` whenever `D(u) ≥ α`, universal clearance drift `ḃ < 0` on `Ω̄₀ = {0 < b < b₁*}`, and inescapable pathogenic drift `ḃ > 0` on `Ω̄_∞ = {b₁* < b < b₂*, 0 ≤ s < ψ(b)}` for all `u ∈ [0, u_max]`.",
+  "equations": [
+    "Δτ = δ⁻¹ ln(ℓ + 1)  ⟹  u(Δτ⁻) = (ℓ + 1) u_M e^{-δ Δτ} = u_M,   u_M ≤ u(t) ≤ u_max",
+    "ḃ = (α b / (N(K + b))) (-(b - b₁*)(b - b₂*)),   𝒟 = (q - 1)² - 4 q (n - 1) > 0",
+    "b₁* + b₂* = K(q - 1),   b₁* b₂* = K N (n - 1),   0 < b₁* < b₂* < N",
+    "(b, s) ∈ Ω̄₀ ⇒ ḃ < 0;   (b, s) ∈ Ω̄_∞ ⇒ ḃ > 0  ∀ u ∈ [0, u_max];   (ṡ - ḃ)|_{s=b} = -μ b < 0"
+  ],
+  "open_question": "Characterizing the exact sharp separatrix `∂Ω₀ = ∂Ω_∞` between the maximal single-drug success set `Ω₀` and failure set `Ω_∞` across arbitrary non-periodic measurable dosing controls `u(t) ∈ [u_M, u_max]` (beyond the inner/outer subsets `Ω̄₀, Ω̄_∞`) and extending the global optimality analysis to multi-drug combination cycling remain open.",
+  "open_question_ko": "주기적 투약을 넘어 임의의 가측(measurable) 단일 항생제 투약 제어 `u(t) ∈ [u_M, u_max]` 하에서 정확한 성공·실패 경계(separatrix `∂Ω₀ = ∂Ω_∞`)를 해석적으로 규명하고, 다중 항생제 병용·순환 최적 제어로 확장하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Anderson et al. (2025) Fig. 1 parameters (N = 10⁸, K = 10⁴, α = 0.88, β = 100, D > 0, b₁* ≈ 1.13×10⁶, b₂* ≈ 9.89×10⁷) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SingleDrugAMRControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SingleDrugAMRControl.lean"
+    ],
+    "certificate_script": "certificates/failure-success-single-drug-control-250409616/verify.py",
+    "certificate_json": "certificates/failure-success-single-drug-control-250409616/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Single-drug PK/PD control of antimicrobial resistance: impulsive viability, immune equilibria, and clearance vs failure sets",
+      "label_ko": "항생제 내성 단일 약물 PK/PD 제어: 충격 투약 생존성, 면역 평형 및 성공·실패 영역 해석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Propositions 1–2, Hill PD monotonicity, invariant triangle 𝔻, and vector-field barriers for Ω̄₀ and Ω̄_∞ verified in Lean 4 and SymPy; exact sharp boundary ∂Ω₀ under general measurable controls remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prop. 1 periodic impulsive viability, Prop. 2 equilibria trichotomy, domain 𝔻 invariance, and Ω̄₀/Ω̄_∞ barriers",
+      "label_ko": "Prop. 1 주기적 충격 투약 생존성, Prop. 2 면역 평형 3분법, 영역 𝔻 불변성 및 Ω̄₀·Ω̄_∞ 장벽 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SingleDrugAMRControl.lean",
+      "note": "Complete machine-verified Lean 4 proof covering PK viability, PD Hill law, and AMR dynamics."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic factorization, Vieta relations, Fig. 1 equilibrium stability, and Hill derivative verification",
+      "label_ko": "SymPy 기호 인수분해, 비에타 항등식, Fig. 1 평형 안정성 및 힐 미분 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/failure-success-single-drug-control-250409616/verify.py",
+      "note": "Independent SymPy symbolic & numerical certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact sharp separatrix ∂Ω₀ under non-periodic measurable controls and multi-drug AMR optimal control",
+      "label_ko": "비주기 가측 제어 하에서의 정확한 성공·실패 경계 ∂Ω₀ 및 다중 약물 AMR 최적 제어",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open optimal control problem from Anderson et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "2504.09616",
+    "upstream_url": "https://arxiv.org/abs/2504.09616",
+    "note": "Original BioProblems formal proof & symbolic verification of Anderson et al. (2025) IEEE Control Systems Letters / arXiv:2504.09616, authored by @dr-jun."
+  },
+  "created_at": "2026-12-16",
+  "updated_at": "2026-12-16"
+}

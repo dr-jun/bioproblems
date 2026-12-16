@@ -1,0 +1,106 @@
+{
+  "id": "psll-persistent-sheaf-laplacian-learning-260905475",
+  "title": "PSLL: Persistent Sheaf Laplacian Learning for Protein-Ligand Binding Affinity Prediction",
+  "title_ko": "단백질-리간드 결합친화도 예측용 지속 층 라플라시안 학습(PSLL)의 부분전하 조화핵 정리, 알파 복합체 비-가브리엘(Non-Gabriel) 공경계 불일치 감사 및 호지 커널 정리",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Zia M, Jones B, Wei GW (2026), PSLL: Persistent Sheaf Laplacian Learning for Protein-Ligand Binding Affinity Prediction, arXiv:2609.05475",
+    "authors": [
+      "Mushal Zia",
+      "Benjamin Jones",
+      "Guo-Wei Wei"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2609.05475",
+    "url": "https://arxiv.org/abs/2609.05475",
+    "target_ref": "arXiv:2609.05475 (q-bio.BM)"
+  },
+  "biological_context": "Accurate prediction of protein–ligand binding affinity (ΔG / pKd) requires simultaneously capturing multiscale 3D interface geometry and local electrostatic partial-charge interactions. Zia, Jones, and Wei (2026) introduced Persistent Sheaf Laplacian Learning (PSLL), which assigns atomic partial charges `q_i` to scalar cellular-sheaf restriction maps over Vietoris–Rips (VR) cross-interface graphs and Alpha-complex triangles, combining multiscale sheaf Laplacian spectra with ESM2 protein and SMILES ligand embeddings.",
+  "biological_context_ko": "단백질-리간드 결합친화도(ΔG / pKd)를 정밀하게 예측하려면 3차원 계면 기하 구조와 국소 원자 부분전하(partial charge) 상호작용을 동시에 포착해야 합니다. Zia, Jones, Wei(2026)는 비에토리스-립스(VR) 계면 그래프와 알파 복합체 삼각형 위의 세포 층(cellular sheaf) 제한 사상에 원자 부분전하를 결합한 지속 층 라플라시안 학습(PSLL) 프레임워크를 제안했습니다.",
+  "mathematical_statement": "For the Persistent Sheaf Laplacian Learning (PSLL) spectral operators in Zia, Jones & Wei (2026), Eqs. (23)–(25) and (30)–(38): (1) **0D Vietoris–Rips Charge-Weighted Sheaf Laplacian & Partial-Charge Harmonic Kernel** (Eqs. 30–31): for any `n`-atom complex with partial charges `q : Fin n → ℝ` and `e` edges `(i_k, j_k)` at distances `r_k > 0`, prove `Δ_{0,VR} = D_VRᵀ D_VR` is symmetric, satisfies the exact charge-weighted Dirichlet energy `uᵀ Δ_{0,VR} u = ∑_k ((q_{i_k} u_{j_k} - q_{j_k} u_{i_k}) / r_k)² ≥ 0` (PSD) and trace `tr(Δ_{0,VR}) = ∑_k (q_{i_k}² + q_{j_k}²)/r_k²`, always contains the **atomic partial-charge vector `q`** in its harmonic kernel (`D_VR q = 0`, `Δ_{0,VR} q = 0`), and forces exact charge proportionality `u_{i_k}/q_{i_k} = u_{j_k}/q_{j_k}` across every edge with nonzero charges; (2) **1D Alpha-Complex Cochain Criterion & Non-Gabriel Audit** (Eqs. 35, 37): prove for every oriented triangle `[v₀, v₁, v₂]` that `(D_{1,α} D_{0,α})_0 = (q₁ q₂ / r₁₂)(1/(r₀₁ ρ₀₂) - 1/(r₀₂ ρ₀₁))` (and cyclic counterparts), so for nonzero charges `D_{1,α} D_{0,α} = 0` holds **if and only if** `ρ₀₁/r₀₁ = ρ₀₂/r₀₂ = ρ₁₂/r₁₂`; hence cochain exactness holds identically on every Gabriel/Delaunay triangle (`ρ = r`), **but fails on non-Gabriel obtuse Alpha triangles** (`ρ₀₂ > r₀₂` while `ρ₀₁ = r₀₁, ρ₁₂ = r₁₂`, witnessed explicitly at `r = (3, 5, 3), ρ = (3, 6, 3)` where `(D₁ D₀)_0 = -1/270 ≠ 0`), while replacing `r` with `ρ` in `D_{1,α}` restores `D₁_corr D₀ = 0` unconditionally; (3) **Abstract Persistent Sheaf Laplacian Hodge Kernel Theorem** (Eqs. 23–25): for any finite-dimensional `A = d_{K,L}^k`, `B = d_K^{k-1}` with `A B = 0`, prove `Δ_k^{K,L} = Aᵀ A + B Bᵀ` is symmetric PSD with exact energy splitting `vᵀ Δ v = ‖Av‖² + ‖Bᵀv‖²`, Hodge kernel `ker Δ = ker A ∩ ker Bᵀ`, and orthogonality `ker Δ ⊥ im B`.",
+  "equations": [
+    "uᵀ Δ_{0,VR} u = ∑_{e=(i,j)} ((q_i u_j - q_j u_i)/r_{ij})² ≥ 0,   D_VR q = 0,   Δ_{0,VR} q = 0",
+    "(D_{1,α} D_{0,α})_0 = (q₁ q₂ / r₁₂)(1/(r₀₁ ρ₀₂) - 1/(r₀₂ ρ₀₁))",
+    "D_{1,α} D_{0,α} = 0  ⟺  ρ₀₁/r₀₁ = ρ₀₂/r₀₂ = ρ₁₂/r₁₂   (exact on Gabriel edges; violated on non-Gabriel edges)",
+    "Δ_k^{K,L} = Aᵀ A + B Bᵀ:   vᵀ Δ v = ‖Av‖² + ‖Bᵀv‖²,   ker Δ = ker A ∩ ker Bᵀ ⊥ im B"
+  ],
+  "open_question": "Establishing Lipschitz stability bounds for the nonzero persistent sheaf Laplacian eigenvalues `λ_j(Δ_k^{K,L})` under simultaneous atomic coordinate perturbations `Δx_i` and partial-charge assignment noise `Δq_i`, and quantifying the predictive impact of replacing raw `r_{ij}` with scale-consistent `ρ_{ij}` in `D_{1,α}` on PDBbind benchmarks, remain open.",
+  "open_question_ko": "원자 3차원 좌표 섭동(`Δx_i`)과 부분전하 추정 오차(`Δq_i`)가 동시에 발생할 때 지속 층 라플라시안의 비영(non-zero) 고유값 스펙트럼에 대한 립시츠 안정성 한계를 증명하고, `D_{1,α}`에서 `r_{ij}`를 일관된 알파 척도 `ρ_{ij}`로 보정했을 때 PDBbind 결합친화도 예측 정확도 변화를 정량 규명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified 3-atom charged complex, Gabriel exactness (r = ρ = 2, β₁ = 0), and explicit non-Gabriel obtuse triangle witness (r = (3,5,3), ρ = (3,6,3), (D₁D₀)_0 = -1/270 ≠ 0) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PersistentSheafLaplacianBinding.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PersistentSheafLaplacianBinding.lean"
+    ],
+    "certificate_script": "certificates/psll-persistent-sheaf-laplacian-learning-260905475/verify.py",
+    "certificate_json": "certificates/psll-persistent-sheaf-laplacian-learning-260905475/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Persistent Sheaf Laplacian Learning (PSLL) spectral geometry, partial-charge kernel, and Alpha cochain compatibility",
+      "label_ko": "지속 층 라플라시안 학습(PSLL) 스펙트럼 기하, 부분전하 조화핵 및 알파 공경계 정합성 분석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "0D VR Dirichlet energy & partial-charge harmonic kernel, 1D Alpha non-Gabriel cochain violation criterion & repair, and abstract PSL Hodge kernel verified in Lean 4 and SymPy; perturbation stability bounds for nonzero eigenvalues remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "VR partial-charge harmonic kernel, Alpha non-Gabriel cochain criterion/repair, and PSL Hodge kernel theorems",
+      "label_ko": "VR 부분전하 조화핵, 알파 비-가브리엘 공경계 조건·보정 및 PSL 호지 커널 정리 Lean 4 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PersistentSheafLaplacianBinding.lean",
+      "note": "Complete machine-verified Lean 4 linear algebra & cellular sheaf proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic D1*D0 audit, non-Gabriel counterexample (-1/270), and Gabriel L1 spectrum certificate",
+      "label_ko": "SymPy 기호 D1·D0 감사, 비-가브리엘 반례(-1/270) 및 가브리엘 L1 스펙트럼 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/psll-persistent-sheaf-laplacian-learning-260905475/verify.py",
+      "note": "Independent SymPy symbolic matrix & eigenvalue certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Lipschitz perturbation stability bounds for nonzero persistent sheaf Laplacian eigenvalues under (Δx, Δq)",
+      "label_ko": "좌표·부분전하 동시 섭동(Δx, Δq) 하에서의 비영 지속 층 라플라시안 고유값 립시츠 안정성 한계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open topological data analysis & AI drug discovery problem from Zia, Jones & Wei (2026)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "2609.05475",
+    "upstream_url": "https://arxiv.org/abs/2609.05475",
+    "note": "Original BioProblems formal proof & symbolic audit of Zia, Jones & Wei (2026) arXiv:2609.05475, including exact partial-charge harmonic kernel characterization and discovery of the non-Gabriel Alpha-complex D1*D0 != 0 discrepancy between Eqs. (35) and (37), authored by @dr-jun."
+  },
+  "created_at": "2026-12-16",
+  "updated_at": "2026-12-16"
+}
