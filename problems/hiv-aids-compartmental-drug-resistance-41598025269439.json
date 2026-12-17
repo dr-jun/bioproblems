@@ -1,0 +1,109 @@
+{
+  "id": "hiv-aids-compartmental-drug-resistance-41598025269439",
+  "title": "HIV/AIDS compartmental model analysis with drug resistance treatment, vertical transmission, and optimal control theory",
+  "title_ko": "항레트로바이러스 약제내성·수직감염·최적제어 HIV/AIDS 6구획 모형: 정밀 랭크-2 차세대행렬을 통한 정리 4 반증, 정리 7 랴푸노프 오식 교정 및 폰트랴긴 수반방정식 식(17) 중복항 감사",
+  "discipline": "epidemiology",
+  "cross_disciplines": [
+    "pharmacology",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 78,
+  "source": {
+    "citation": "Peter OJ, Teklu SW, Balogun GB, Bolarin G, Asfaw MD (2025), HIV/AIDS compartmental model analysis with drug resistance treatment, vertical transmission, and optimal control theory, Scientific Reports 15 (PMC12717074)",
+    "authors": [
+      "Olumuyiwa James Peter",
+      "Shewafera Wondimagegnhu Teklu",
+      "Ghaniyyat Bolanle Balogun",
+      "Gbolahan Bolarin",
+      "Manalebish Debalike Asfaw"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41598-025-26943-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-025-26943-9",
+    "target_ref": "Sci Rep 15 (2025) · PMID:41419776 · PMC12717074"
+  },
+  "biological_context": "Antiretroviral therapy (ART) controls HIV progression, yet incomplete adherence drives drug-resistant viral strains (R), healthcare capacity limits saturate ART initiation (`θ I_b / (1 + ρ I_b)`), and mother-to-child vertical transmission (`q κ I_{inf}/N`) continuously seeds newly infected individuals. Peter et al. (2025) formulated a 6-compartment HIV/AIDS ODE with three optimal controls—screening (`u₁`), ART initiation (`u₂`), and adherence/resistance prevention (`u₃`).",
+  "biological_context_ko": "항레트로바이러스 치료(ART)는 HIV 진행을 억제하지만 복약 순응도 저하로 약제내성 균주(R)가 출현하고, 의료 수용 한계로 치료 개시가 포화(`θ I_b/(1+ρ I_b)`)되며, 모자 수직감염(`q κ I_{inf}/N`)이 감염 풀을 지속 공급합니다. Peter 등(2025)은 선별검사(`u₁`), ART 개시(`u₂`), 순응도·내성 예방(`u₃`) 3대 최적제어를 결합한 6구획 HIV/AIDS 모형을 제시했습니다.",
+  "mathematical_statement": "For Peter et al. (2025) Eqs. (1)–(3), (19)–(27), (39)–(46), and (52)–(59), we establish a complete formal verification and **three-part refutation/repair audit**: (1) **Invariant Region, Exact 5×5 Rank-2 NGM Factorization & Refutation of Theorem 4**: prove exact balance `dN/dt = κ - μ N - δ A ≤ κ - μ N` and prove via exact `Matrix (Fin 5) (Fin 5) ℝ` factorization `V - F_{true} = (I - K_{true}) V` (including vertical transmission `q μ` in row 2 of `F_{true}` matching Eq. 27) that `det(V - F_{true}) = (k₁ k₂' k₃ k₄ k₅) · ((1 - R_{hh})(1 - R_{vv}) - R_{hv} R_{vh})`, where `R_{hh} = R₀^{pub}` is published Eq. (22). Because Eq. (19)–(22) omitted vertical transmission from `F`, **Theorem 4 is false**: at the explicit rational witness `B = 1/6, q = 1/2, μ = α = σ = θ = ξ = ω = η = 1/10, δ = 1/100, (τ₁..τ₄) = (1/2, 1/3, 1/4, 1/5)`, we prove `R₀^{pub} = 11885/14256 ≈ 0.8337 < 1` (and even `R_{vv} = 127/264 < 1`), YET `det(I₂ - M₂) = -4789/28512 < 0` and `det(V - F_{true}) < 0`, so `E₀` is **exponentially unstable**; (2) **Refutation of Theorem 7 Published Lyapunov Proof (Eqs. 41–46) & Exact Dual Restoration**: prove published weights Eq. (41) yield `dL_{pub}/dt > 0` even at `B = 0` (`R₀^{pub} = 0 < 1`) due to dropped positive transfer inflows; prove Eq. (45)'s saturation term has the **opposite sign** (`θ I_b/(1 + ρ I_b) - θ I_b = -(θ ρ I_b²)/(1 + ρ I_b) < 0`) and exact total saturation contribution `(c₂ - c₃) θ ρ I_b²/(1 + ρ I_b)`; and construct the exact positive dual left-eigenvector weights `c* = V⁻ᵀ (1, τ₁, τ₂, τ₃, τ₄)ᵀ > 0` satisfying `dL*/dt ≤ (R₀^{pub} - 1)(I_a + τ₁ I_b + τ₂ T + τ₃ R + τ₄ A)` identically at `q = ρ = 0` for all `0 ≤ S ≤ N`; (3) **Pontryagin Adjoint Eq. (17) Audit & Optimal Control Projection**: prove via `HasDerivAt` that published Eq. (17)'s `dλ_S/dt` double-counts `+λ_S φ` (`dλ_S^{pub} - dλ_S^{exact} = λ_S φ`), while proving the strictly convex quadratic optimality of the projected controls Eq. (59).",
+  "equations": [
+    "det(V - F_{true}) = (k₁ k₂' k₃ k₄ k₅) · [ (1 - R₀^{pub})(1 - R_{vv}) - R_{hv} R_{vh} ]",
+    "Refutation of Thm 4:  R₀^{pub} = 11885/14256 < 1,  R_{vv} = 127/264 < 1,  yet  det(I₂ - M₂) = -4789/28512 < 0  (E₀ unstable)",
+    "Dual Lyapunov fix:  c* = V⁻ᵀ (1, τ₁, τ₂, τ₃, τ₄)ᵀ > 0  ⟹  (c*)ᵀ (F_{pub} - V) = (R₀^{pub} - 1) (1, τ₁, τ₂, τ₃, τ₄)",
+    "Pontryagin Eq. (17) audit:  dλ_S^{pub}/dt - (-∂H/∂S) = +λ_S φ"
+  ],
+  "open_question": "Characterizing the exact backward-bifurcation threshold `R_c < 1` and global uniqueness of the Pontryagin two-point boundary-value optimal control trajectory `(u₁*, u₂*, u₃*)` on `[0, T_f]` under simultaneous saturating ART (`ρ > 0`) and corrected rank-2 vertical transmission (`q > 0`) remains open.",
+  "open_question_ko": "포화 ART 치료(`ρ > 0`)와 보정된 랭크-2 수직감염(`q > 0`)이 동시에 작용할 때 정확한 후방 분기 임계값 `R_c < 1`과 유한 시간 구간 `[0, T_f]`에서의 폰트랴긴 이점 경계값 최적제어 해의 전역 유일성 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified explicit positive rational counterexample to Theorem 4 (R0_pub = 11885/14256 < 1, det(I2 - M2) = -4789/28512 < 0) and exact dual Lyapunov / Pontryagin adjoint identities in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HIVDrugResistanceOptimalControlAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HIVDrugResistanceOptimalControlAudit.lean"
+    ],
+    "certificate_script": "certificates/hiv-aids-compartmental-drug-resistance-41598025269439/verify.py",
+    "certificate_json": "certificates/hiv-aids-compartmental-drug-resistance-41598025269439/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "HIV/AIDS drug-resistance & vertical-transmission optimal control: rank-2 NGM Theorem 4 refutation, Lyapunov repair & Eq. (17) audit",
+      "label_ko": "HIV/AIDS 약제내성·수직감염 최적제어: 랭크-2 NGM 정리 4 반증, 랴푸노프 교정 및 식(17) 수반방정식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact 5x5 rank-2 NGM determinant factorization, Theorem 4 counterexample, Theorem 7 Lyapunov audit + exact dual weights restoration, Eq. (45) sign fix, and Pontryagin Eq. (17) audit proved in Lean 4 & SymPy; coupled backward-bifurcation threshold R_c and BVP uniqueness remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of 5×5 NGM factorization, Theorem 4 refutation, dual Lyapunov repair & Pontryagin audit",
+      "label_ko": "5×5 NGM 인수분해, 정리 4 반증, 쌍대 랴푸노프 교정 및 폰트랴긴 감사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HIVDrugResistanceOptimalControlAudit.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy 5×5 matrix determinant, spectral radius counterexample, dual weights & Hamiltonian derivative audit",
+      "label_ko": "SymPy 5×5 행렬식, 스펙트럼 반경 반례, 쌍대 가중치 및 해밀토니안 미분 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/hiv-aids-compartmental-drug-resistance-41598025269439/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact backward-bifurcation critical threshold R_c < 1 and uniqueness of optimal control BVP with coupled q > 0, ρ > 0",
+      "label_ko": "수직감염 q > 0과 포화치료 ρ > 0 결합 시 정확한 후방분기 임계값 R_c 및 최적제어 BVP 유일성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical pharmacology/epidemiology control problem from Peter et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12717074",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12717074/",
+    "note": "Original BioProblems formal proof & three-part published-paper audit of Peter et al. (2025) Sci Rep (PMC12717074), authored by @dr-jun."
+  },
+  "created_at": "2026-12-17",
+  "updated_at": "2026-12-17"
+}

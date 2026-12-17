@@ -1,0 +1,108 @@
+{
+  "id": "firing-rate-homeostasis-counteracts-nalpcbi1007790",
+  "title": "Firing rate homeostasis counteracts changes in stability of recurrent neural networks caused by synapse loss in Alzheimer's disease",
+  "title_ko": "알츠하이머 시냅스 소실 순환신경망의 발화율 항상성·가우시안 구조적 가소성 평형, 외부 잡음 스펙트럼 반경 상계(시냅스 소실 분산 증폭 정리) 및 식(15) 흥분성 분산 분모 오식 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Bachmann C, Tetzlaff T, Duarte R, Morrison A (2020), Firing rate homeostasis counteracts changes in stability of recurrent neural networks caused by synapse loss in Alzheimer's disease, PLoS Computational Biology 16(8):e1007790 (PMC7505475)",
+    "authors": [
+      "Claudia Bachmann",
+      "Tom Tetzlaff",
+      "Renato Duarte",
+      "Abigail Morrison"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pcbi.1007790",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1007790",
+    "target_ref": "PLoS Comput Biol 16(8):e1007790 · PMID:32841234 · PMC7505475 · 15 cites · RCR 0.77"
+  },
+  "biological_context": "Progressive loss of excitatory-to-excitatory (EE) cortical synapses is the strongest neuropathological correlate of cognitive decline in Alzheimer's disease, yet cortical networks attempt to preserve population firing rates near the edge of chaos via global synaptic scaling and calcium-driven structural plasticity. Bachmann, Tetzlaff, Duarte, and Morrison (2020) analyzed a sparse excitatory-inhibitory leaky integrate-and-fire recurrent network using mean-field linear-response theory to explain why firing-rate homeostasis preserves the effective connectivity spectral radius ρ despite severe EE synapse loss.",
+  "biological_context_ko": "대뇌피질 흥분성-흥분성(EE) 시냅스의 진행성 소실은 알츠하이머병 인지 저하의 핵심 병리 지표이나, 신경망은 시냅스 크기 증폭(synaptic scaling) 및 칼슘 기반 구조적 가소성으로 집단 발화율을 유지해 혼돈 경계(edge of chaos) 근처의 동역학적 안정성을 보존하려 합니다. Bachmann 등(2020)은 평균장 선형응답 이론으로 발화율 항상성이 극심한 시냅스 소실에도 유효 연결행렬의 스펙트럼 반경 ρ를 유지하는 수리적 기전을 제시했습니다.",
+  "mathematical_statement": "For Bachmann, Tetzlaff, Duarte & Morrison (2020) Eqs. (1)–(2), (7), (12), (14)–(18): (1) **Exact Gaussian Structural-Plasticity Homeostasis (Eq. 1)**: prove `dz/dt = κ_lh [2 exp(-((C - ξ_lh)/ζ_lh)²) - 1]` with `ξ_lh = (η_lh + ε_lh)/2`, `ζ_lh = (ε_lh - η_lh)/(2√(ln 2))` vanishes iff `C ∈ {η_lh, ε_lh}`, is strictly positive iff `η_lh < C < ε_lh`, and attains its strict global maximum `κ_lh` at `ξ_lh` (making `η_lh` unstable and `ε_lh` locally stable); (2) **Exact Spectral Radius Law, External-Noise Bound & Synapse-Loss Variance Amplification (Eqs. 2, 7, 17–18)**: prove at equal stationary firing rate `ν_E* = ν_I* = ν* > 0` that `ρ² = (η²/(ν* τ_m)) [(N_E/N) σ_{rec,E}²/(σ_{rec,E}² + σ_X²) + (N_I/N) σ_{rec,I}²/(σ_{rec,I}² + σ_X²)] ≤ η²/(ν* τ_m)`, with exact equality (Eq. 18) iff external Poisson variance `σ_X² = 0`; moreover, under Alzheimer's EE synapse loss `K_EE ↦ s K_EE` (`0 < s < 1`) with TSCA-preserving homeostatic upscaling `J_EE ↦ J_EE / s` (Eq. 2), recurrent excitatory variance amplifies strictly by `1/s > 1`, strictly increasing `ρ²(s)` toward `η²/(ν* τ_m)` whenever `σ_X² > 0`; (3) **Published Eq. (15) Text Erratum Audit on `v_E`**: the paper defines `v_E = w_EE² K_EE N_E / (N N_E) + w_IE² K_IE N_I / (N N_I)` and asserts `ρ² = N_E v_E + N_I v_I`, but the misprinted denominator `N N_I` (instead of `N N_E`) creates an exact discrepancy `K_IE w_IE² (N_E - N_I)/(N_E + N_I)`, which equals `(3/5) K_IE w_IE² > 0` at the paper's cortical parameters `N_E = 1000, N_I = 250` (`4×` inflation of the `IE` variance term in `N_E v_E`). Replacing `N N_I` by `N N_E` restores Eq. (15) identically.",
+  "equations": [
+    "dz/dt = κ_lh [2 exp(-((C - ξ_lh) / ζ_lh)²) - 1] = 0  ⟺  C ∈ {η_lh, ε_lh},   max = κ_lh at ξ_lh",
+    "ρ² = (η² / (ν* τ_m)) [ (N_E/N) σ_{rec,E}²/(σ_{rec,E}² + σ_X²) + (N_I/N) σ_{rec,I}²/(σ_{rec,I}² + σ_X²) ] ≤ η² / (ν* τ_m)",
+    "K_EE' = s K_EE,  J_EE' = J_EE / s  (0 < s < 1)  ⟹  K_EE' J_EE'² = (1/s) K_EE J_EE²  &  ρ²(s) > ρ²(1)  ∀ σ_X² > 0",
+    "N_E v_E^{printed} + N_I v_I - ρ²_{Eq.(15)} = K_IE w_IE² (N_E - N_I) / (N_E + N_I) = (3/5) K_IE w_IE²  (N_E=1000, N_I=250)"
+  ],
+  "open_question": "Deriving the exact nonlinear Lyapunov exponent and edge-of-chaos transition curve for finite-size spiking LIF networks with non-negligible variance-modulation susceptibility `∂G/∂σ_i` (dropped in Eq. 12) and spatial correlation of amyloid-induced local synapse loss remains open.",
+  "open_question_ko": "식(12)에서 생략된 분산 변조 감수성(`∂G/∂σ_i`)과 아밀로이드 유발 국소 시냅스 소실의 공간적 상관관계를 포함한 유한 크기 스파이킹 LIF 신경망의 정확한 비선형 랴푸노프 지수 및 혼돈 경계 전이 곡선 도출은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Bachmann et al. (2020) cortical network parameters (N_E=1000, N_I=250, K_EE=K_IE=100, K_EI=K_II=25, g=6, tau_m=0.02s) with exact symbolic & Lean 4 witnesses."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerHomeostasisRNNStability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerHomeostasisRNNStability.lean"
+    ],
+    "certificate_script": "certificates/firing-rate-homeostasis-counteracts-nalpcbi1007790/verify.py",
+    "certificate_json": "certificates/firing-rate-homeostasis-counteracts-nalpcbi1007790/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Alzheimer's synapse-loss RNN homeostasis: structural plasticity equilibria, spectral radius law, and Eq. (15) audit",
+      "label_ko": "알츠하이머 시냅스 소실 신경망 항상성: 구조적 가소성 평형, 스펙트럼 반경 법칙 및 식(15) 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact Gaussian plasticity homeostasis, external-noise spectral radius decomposition, TSCA synapse-loss amplification, and Eq. (15) v_E denominator erratum proved in Lean 4 & SymPy; nonlinear spiking Lyapunov exponent with variance susceptibility remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Eq. (1) homeostasis, Eqs. (17)-(18) spectral radius & amplification, and Eq. (15) audit",
+      "label_ko": "식(1) 항상성, 식(17)-(18) 스펙트럼 반경·분산 증폭 및 식(15) 분모 오식 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerHomeostasisRNNStability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Independent SymPy symbolic differentiation, sensitivity, and cortical 4:1 erratum verification",
+      "label_ko": "독립 SymPy 기호 미분·민감도 및 피질 4:1 비율 오식 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/firing-rate-homeostasis-counteracts-nalpcbi1007790/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonlinear spiking Lyapunov exponent incorporating ∂G/∂σ_i variance susceptibility and spatially correlated synapse loss",
+      "label_ko": "분산 감수성 ∂G/∂σ_i 및 공간 상관 시냅스 소실을 반영한 비선형 스파이킹 랴푸노프 지수 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical neuroscience problem in Alzheimer's disease modeling."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC7505475",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7505475/",
+    "note": "Original BioProblems formal proof & published-formula audit of Bachmann et al. (2020) PLoS Comput Biol (PMC7505475), authored by @dr-jun."
+  },
+  "created_at": "2026-12-17",
+  "updated_at": "2026-12-17"
+}

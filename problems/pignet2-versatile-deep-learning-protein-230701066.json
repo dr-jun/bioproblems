@@ -1,0 +1,107 @@
+{
+  "id": "pignet2-versatile-deep-learning-protein-230701066",
+  "title": "PIGNet2: A Versatile Deep Learning-based Protein-Ligand Interaction Prediction Model for Binding Affinity Scoring and Virtual Screening",
+  "title_ko": "AI 신약개발 물리기반 결합력 예측 모형 PIGNet2: 구간 비대칭 모스 퍼텐셜의 C¹ 매끄러움·C² 곡률 도약·최대 인력점 해석, 가상스크리닝 농축계수 상계 및 식(4) KL 발산 부호 역전 오식 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Moon S, Hwang SY, Lim J, Kim WY (2023/2024), PIGNet2: A Versatile Deep Learning-based Protein-Ligand Interaction Prediction Model for Binding Affinity Scoring and Virtual Screening, arXiv:2307.01066 (Chemical Science 2024)",
+    "authors": [
+      "Seokhyun Moon",
+      "Sang-Yeon Hwang",
+      "Jaechang Lim",
+      "Woo Youn Kim"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2307.01066",
+    "url": "https://arxiv.org/abs/2307.01066",
+    "target_ref": "arXiv:2307.01066 (q-bio.BM, cs.LG) · Chemical Science (2024)"
+  },
+  "biological_context": "Physics-informed graph neural networks such as PIGNet2 predict protein–ligand binding free energies by combining gated graph attention embeddings with explicit intermolecular physical energy terms (van der Waals, hydrogen bond, metal–ligand, hydrophobic, and rotatable-bond entropy regularization). Replacing the rigid Lennard–Jones term with a piecewise-asymmetric Morse potential allows the neural network to modulate the attractive well width while keeping a fixed steep repulsive wall (a_- = 2.1) for simultaneous binding-affinity scoring and virtual screening.",
+  "biological_context_ko": "PIGNet2와 같은 물리정보 기반 그래프 신경망(GNN)은 반데르발스·수소결합·금속배위·소수성 상호작용 및 회전가능 결합 엔트로피 정규화 항을 신경망에 직접 내재화해 단백질-리간드 결합 자유에너지를 예측합니다. 특히 레너드-존스 항 대신 인력 구간 폭 `a_+`를 신경망이 예측하고 반발 벽 폭 `a_- = 2.1`을 고정한 구간 비대칭 모스 퍼텐셜을 도입해 결합력 정밀 예측과 가상스크리닝을 동시에 달성합니다.",
+  "mathematical_statement": "For PIGNet2 (Moon et al. 2023/2024, `arXiv:2307.01066`, Eqs. 1–4): (1) **Piecewise-Asymmetric Morse Potential Smoothness, Curvature Jump & Max Restoring Force (Eq. 2)**: for `E^{vdW}(d) = w ((1 - exp(-a(d)(d - r)))² - 1)` with `a(d) = a_+ > 0` for `d > r` and `a_- = 21/10` for `d ≤ r` (`w > 0`), prove: (a) `E^{vdW}(r) = -w` is the unique strict global minimum; (b) exact repulsive zero-crossing is `d₀ = r - (ln 2)/a_- < r` (`E^{vdW} > 0 ↔ d < d₀`); (c) global `C¹`-smoothness holds at `d = r` (`HasDerivAt E^{vdW} 0 r`), whereas the second derivative jumps by exactly `E''(r⁺) - E''(r⁻) = 2 w (a_+² - (21/10)²)` (so `E^{vdW}` is `C²` at `d = r` **iff** the GNN predicts `a_+ = 2.1`); (d) on `(r, ∞)`, the unique inflection point is `d_{infl} = r + (ln 2)/a_+` where `E^{vdW}(d_{infl}) = -(3/4) w` and the attractive restoring force attains its strict global maximum `E'(d_{infl}) = (1/2) w a_+`; (2) **Virtual Screening Enrichment Factor Upper Bounds (Eq. 3)**: prove `0 ≤ EF_α ≤ min(1/α, N/NTB_{total})`, so in DUD-E's 1:50 active-to-decoy ratio at `α = 1%`, the tight ceiling is `51 < 100 = 1/α`; (3) **Published Sign Erratum in Eq. (4) (Inverted KL Divergence)**: Section 3.2.1 prints `D_{KL}^{printed}(D_{active} ‖ D_{decoy}) = ∑_x D_{active}(x) log(D_{decoy}(x) / D_{active}(x))` and claims *'The KL divergence always has a positive value'*. Using Gibbs' inequality (`log u ≤ u - 1`), we prove for ALL finite positive probability distributions `P, Q` that `D_{KL}^{printed}(P ‖ Q) = -D_{KL}^{true}(P ‖ Q) ≤ 0`, and is **strictly negative** iff `P ≠ Q` (explicit Bernoulli witness `P = (3/4, 1/4), Q = (1/4, 3/4)` gives `D_{KL}^{printed} = -(1/2) ln 3 ≈ -0.5493 < 0`).",
+  "equations": [
+    "E^{vdW}(d) = w((1 - e^{-a(d)(d-r)})² - 1):   E'(r⁻) = E'(r⁺) = 0  (C¹),   E''(r⁺) - E''(r⁻) = 2w(a_+² - 441/100)  (C² ⟺ a_+ = 2.1)",
+    "d₀ = r - (ln 2)/a_-,   d_{infl} = r + (ln 2)/a_+,   E^{vdW}(d_{infl}) = -(3/4)w,   max_{d > r} E'(d) = (1/2) w a_+",
+    "0 ≤ EF_α ≤ min(1/α, N / NTB_{total})   (DUD-E 1:50 at α = 1%:  EF_{1%} ≤ 51 < 100)",
+    "Audit Eq. (4):  ∑ P(x) log(Q(x)/P(x)) = -D_{KL}(P ‖ Q) ≤ 0   (< 0 ⟺ P ≠ Q;  refutes Sec. 3.2.1 positivity claim)"
+  ],
+  "open_question": "Establishing sharp PAC-generalization bounds linking the active-decoy KL separation `D_{KL}(D_{active} ‖ D_{decoy})` and explicit solvent-exposure regularization terms to top-1% screening enrichment `EF_{1%}` and congeneric-series activity-cliff correlation (e.g., resolving the Eg5 exposed-flexible-chain anti-correlation) remains open.",
+  "open_question_ko": "활성-유인물 KL 발산 분리도(`D_{KL}`) 및 명시적 용매 노출 정규화 항이 상위 1% 가상스크리닝 농축계수(`EF_{1%}`)와 유도체 계열 활성 절벽 상관계수(예: Eg5 용매 노출 사슬의 역상관 문제 해결)에 미치는 정밀한 일반화 오차 상계 도출은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified PIGNet2 fixed repulsive width a_- = 21/10 = 2.1 with distinct GNN-predicted attractive width a_+ = 3/2, DUD-E 1:50 enrichment cap 51, and Bernoulli KL sign counterexample -(1/2) ln 3 < 0 in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PIGNet2MorsePotentialKLAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PIGNet2MorsePotentialKLAudit.lean"
+    ],
+    "certificate_script": "certificates/pignet2-versatile-deep-learning-protein-230701066/verify.py",
+    "certificate_json": "certificates/pignet2-versatile-deep-learning-protein-230701066/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "PIGNet2 physics-informed PLI model: piecewise Morse smoothness/Hessian jump, enrichment bounds & Eq. (4) KL sign audit",
+      "label_ko": "PIGNet2 물리기반 단백질-리간드 모형: 구간 모스 퍼텐셜 매끄러움·곡률 도약, 농축계수 상계 및 식(4) KL 부호 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact C^1 smoothness, C^2 Hessian jump, zero-crossing, max restoring force, enrichment ceiling, and Gibbs-inequality refutation of Eq. (4) proved in Lean 4 & SymPy; solvation-aware generalization bounds for congeneric series remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of piecewise Morse C¹/C² analysis, EF bounds, and Gibbs-inequality audit of Eq. (4)",
+      "label_ko": "구간 모스 퍼텐셜 C¹/C² 해석, 농축계수 상계 및 깁스 부등식 기반 식(4) 오식 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PIGNet2MorsePotentialKLAudit.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic derivatives, inflection force, Hessian jump, and KL counterexample verification",
+      "label_ko": "SymPy 기호 미분, 변곡 최대인력, 헤시안 도약 및 KL 부호 반례 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pignet2-versatile-deep-learning-protein-230701066/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Solvation-aware physics-informed generalization bounds connecting KL separation to EF_{1%} and congeneric ranking",
+      "label_ko": "KL 분리도와 EF_{1%}·유도체 순위 상관을 연결하는 용매화 인식 물리기반 일반화 상계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery mathematical problem from Moon et al. (2023/2024)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2307.01066",
+    "upstream_url": "https://arxiv.org/abs/2307.01066",
+    "note": "Original BioProblems formal proof & published-formula audit of Moon et al. (2023/2024) PIGNet2 (arXiv:2307.01066), authored by @dr-jun."
+  },
+  "created_at": "2026-12-17",
+  "updated_at": "2026-12-17"
+}
