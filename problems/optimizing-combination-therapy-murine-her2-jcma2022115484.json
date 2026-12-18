@@ -1,0 +1,123 @@
+{
+  "id": "optimizing-combination-therapy-murine-her2-jcma2022115484",
+  "title": "Optimizing combination therapy in a murine model of HER2+ breast cancer",
+  "title_ko": "HER2 양성 유방암의 두 약물 병용 일정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 75,
+  "source": {
+    "citation": "Lima EABF et al. (2022), Optimizing combination therapy in a murine model of HER2+ breast cancer, Computer methods in applied mechanics and engineering",
+    "authors": [
+      "Lima EABF",
+      "Wyde RAF",
+      "Sorace AG",
+      "Yankeelov TE"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.cma.2022.115484",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cma.2022.115484",
+    "target_ref": "Computer methods in applied mechanics and engineering · PMID:37800167 · Eqs. (1), (3)–(5), (13)–(17), Fig. 5"
+  },
+  "biological_context": "Human epidermal growth factor receptor 2 positive (HER2+) breast cancer is frequently treated with drugs that target the HER2 receptor, such as trastuzumab, in combination with chemotherapy, such as doxorubicin. However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+  "biological_context_ko": "일별 약물 농도와 종양량의 정확한 계산식을 구했습니다. 식 (16)의 제곱합은 총량과 다른 일정을 선호할 수 있어 200개 표본의 전역 최적성은 남습니다.",
+  "mathematical_statement": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control. Working with data quantifying temporal changes in tumor volume due to different trastuzumab and doxorubicin treatment protocols in a murine model of human HER2+ breast cancer, we propose a complete framework for model development, calibration, selection, and treatment optimization to find the optimal treatment protocol. The selected model permits exact interval propagation and a convergent global search on a fixed daily grid. The second criterion penalizes squared doses and need not order schedules by total dose.",
+  "equations": [
+    "logit(ϕ/K)′=r−λ_t ψ_t−λ_td ψ_d ψ_t",
+    "J₁=∫ϕ², J₂=∫u_d², ∫ϕ=ϕ̄"
+  ],
+  "open_question": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+  "open_question_ko": "두 약의 총량을 고정할 때와 종양 부담을 고정할 때 최적 일정과 용량은 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "On the normalized daily box (1,0) and (3/4,1/2) have reversed rankings. The separate iso-burden construction is given below."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HerTwoDoseEnergy.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HerTwoDoseEnergy.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimizing-combination-therapy-murine-her2-jcma2022115484/verify.py",
+    "certificate_json": "certificates/optimizing-combination-therapy-murine-her2-jcma2022115484/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+      "label_ko": "두 약의 총량을 고정할 때와 종양 부담을 고정할 때 최적 일정과 용량은 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB12Analysis_v1.0.0.md",
+      "note": "The selected model permits exact interval propagation and a convergent global search on a fixed daily grid. The second criterion penalizes squared doses and need not order schedules by total dose. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB12Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Logit derivative, interaction algebra, energy reversal criterion and saturated doses.",
+      "label_ko": "형식증명 (Lean 4) · HER2 양성 유방암의 두 약물 병용 일정",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HerTwoDoseEnergy.lean",
+      "note": "Logit derivative, interaction algebra, energy reversal criterion and saturated doses."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Integrated kernel, first variation and daily energy and dose comparison.",
+      "label_ko": "수치·기호 검증 (SymPy) · HER2 양성 유방암의 두 약물 병용 일정",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimizing-combination-therapy-murine-her2-jcma2022115484/verify.py",
+      "note": "Integrated kernel, first variation and daily energy and dose comparison."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Certify the two global optima for the 200 parameter draws and the actual experimental comparator, including the coincident-delivery convention and reported reductions.",
+      "label_ko": "문제 분해 (로드맵) · 일별 약물 농도와 종양량의 정확한 계산식을 구했습니다. 식 (16)의 제곱합은 총량과 다른 일정을 선호할 수 있어 200개 표본의 전역 최적성은 남습니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Certify the two global optima for the 200 parameter draws and the actual experimental comparator, including the coincident-delivery convention and reported reductions."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.cma.2022.115484",
+    "upstream_url": "https://doi.org/10.1016/j.cma.2022.115484",
+    "note": "The selected model permits exact interval propagation and a convergent global search on a fixed daily grid. The second criterion penalizes squared doses and need not order schedules by total dose. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Selected 3CLM0, both fixed-total and reduced-dose objectives, delivery days and daily caps, experimental benchmark, all 200 posterior cases including dose and burden comparisons.",
+    "seed_open_question": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+    "seed_mathematical_statement": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control. Working with data quantifying temporal changes in tumor volume due to different trastuzumab and doxorubicin treatment protocols in a murine model of human HER2+ breast cancer, we propose a complete framework for model development, calibration, selection, and treatment optimization to find the optimal treatment protocol.",
+    "seed_detail_sha256": "0ee39e2feb7d42bf444654c0f78c59d3510f8ea4bbf4293fc03a0c3c46d2d3b5",
+    "scope_fixed_at": "2026-12-18T19:28:18.047808+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10552906.1/PMC10552906.1.xml": "57d6d7a726d6d77b09de793825b50dbf7db01a629a1a6301d5e3898c6cdf899d"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB12Analysis_v1.0.0.md",
+    "proof_note_sha256": "f9e9f271fc47cbc2291e153816da002664721fde786a4b05308c9400ab992572"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

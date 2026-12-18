@@ -1,0 +1,112 @@
+{
+  "id": "optimal-radiotherapy-dose-scheduling-variabl-phro2026101003",
+  "title": "Optimal radiotherapy dose scheduling with variable fraction sizes and breaks via sequential mixed-integer convex programming",
+  "title_ko": "저산소 두경부암의 방사선 분할 최적화",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Fu A et al. (2026), Optimal radiotherapy dose scheduling with variable fraction sizes and breaks via sequential mixed-integer convex programming, Physics and imaging in radiation oncology",
+    "authors": [
+      "Fu A",
+      "Gouw Z",
+      "Jeong J",
+      "Deasy JO"
+    ],
+    "year": 2026,
+    "doi": "10.1016/j.phro.2026.101003",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.phro.2026.101003",
+    "target_ref": "Physics and imaging in radiation oncology · PMID:42255163 · Eqs. (1)–(13), Supplement references A and B"
+  },
+  "biological_context": "Background and purpose Radiotherapy is typically delivered in consecutive equi-dose fractions, but research suggests a non-uniform dose schedule may produce a higher tumor control probability (TCP). We developed an optimization method that automatically constructs the best dose schedule with variable fraction sizes and treatment breaks based on a tumor dose-response model calibrated to head-and-neck squamous cell carcinoma, which captures the impact of cellular resource competition and hypoxia.",
+  "biological_context_ko": "보충식이 생존 세포와 사멸 예정 세포의 재배치를 구분하지 않습니다. 원식의 로그 정의역에서는 마지막 단계 직전에 표지만 바꿔 목적값을 계속 낮출 수 있습니다.",
+  "mathematical_statement": "We developed an optimization method that automatically constructs the best dose schedule with variable fraction sizes and treatment breaks based on a tumor dose-response model calibrated to head-and-neck squamous cell carcinoma, which captures the impact of cellular resource competition and hypoxia. Materials and methods We formulated the dose scheduling problem as a finite-horizon optimal control problem. The printed constraints fail to encode label conservation. With the log domain and total counts of Eq. (1), any feasible path with at least two steps admits a strict improvement, so no best path exists in that formulation.",
+  "equations": [
+    "P⁺=c₂p+(c₁−c₂)sx",
+    "s=exp(−αᴾd−βᴾd²)",
+    "BED₃=Σ(d+d²/3)"
+  ],
+  "open_question": "Materials and methods We formulated the dose scheduling problem as a finite-horizon optimal control problem.",
+  "open_question_ko": "정상 조직 제약과 세포 재배치를 모두 반영한 최적 조사 일정은 무엇이며 근사법이 이를 보장하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Halve a strictly positive viable P count before the last step, moving the balance into its doomed label. All doses stay fixed."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HypoxiaDoseEnvelope.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HypoxiaDoseEnvelope.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-radiotherapy-dose-scheduling-variabl-phro2026101003/verify.py",
+    "certificate_json": "certificates/optimal-radiotherapy-dose-scheduling-variabl-phro2026101003/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Materials and methods We formulated the dose scheduling problem as a finite-horizon optimal control problem.",
+      "label_ko": "정상 조직 제약과 세포 재배치를 모두 반영한 최적 조사 일정은 무엇이며 근사법이 이를 보장하는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB12Analysis_v1.0.0.md",
+      "note": "The printed constraints fail to encode label conservation. With the log domain and total counts of Eq. (1), any feasible path with at least two steps admits a strict improvement, so no best path exists in that formulation. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB12Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Strict improvement at the final step, label nonconservation, a repair and the capacity map.",
+      "label_ko": "형식증명 (Lean 4) · 저산소 두경부암의 방사선 분할 최적화",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HypoxiaDoseEnvelope.lean",
+      "note": "Strict improvement at the final step, label nonconservation, a repair and the capacity map."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Surviving and doomed mass identities, capacity boundary, and sign of the growth gap.",
+      "label_ko": "수치·기호 검증 (SymPy) · 저산소 두경부암의 방사선 분할 최적화",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-radiotherapy-dose-scheduling-variabl-phro2026101003/verify.py",
+      "note": "Surviving and doomed mass identities, capacity boundary, and sign of the growth gap."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.phro.2026.101003",
+    "upstream_url": "https://doi.org/10.1016/j.phro.2026.101003",
+    "note": "The printed constraints fail to encode label conservation. With the log domain and total counts of Eq. (1), any feasible path with at least two steps admits a strict improvement, so no best path exists in that formulation. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Finite treatment horizon, nonnegative doses and breaks, BED and linear caps, three post-treatment configurations and two cell labels. Solve the global scheduling problem and check what the proposed approximation certifies.",
+    "seed_open_question": "Materials and methods We formulated the dose scheduling problem as a finite-horizon optimal control problem.",
+    "seed_mathematical_statement": "We developed an optimization method that automatically constructs the best dose schedule with variable fraction sizes and treatment breaks based on a tumor dose-response model calibrated to head-and-neck squamous cell carcinoma, which captures the impact of cellular resource competition and hypoxia. Materials and methods We formulated the dose scheduling problem as a finite-horizon optimal control problem.",
+    "seed_detail_sha256": "939e984ed15a546291cdc24625cac46a699b1f70d7eeaa58e5a82a2c71eb0add",
+    "scope_fixed_at": "2026-12-18T19:28:18.047907+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC13235518.1/PMC13235518.1.xml": "87702e4702df494150d273f0ee7ddf2706132bb65891908d93ec534ba86bbf39"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB12Analysis_v1.0.0.md",
+    "proof_note_sha256": "f9e9f271fc47cbc2291e153816da002664721fde786a4b05308c9400ab992572"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
