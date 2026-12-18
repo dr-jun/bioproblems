@@ -1,0 +1,121 @@
+{
+  "id": "microscopic-chromosomal-structural-dynamical-2advs202001572",
+  "title": "Microscopic Chromosomal Structural and Dynamical Origin of Cell Differentiation and Reprogramming",
+  "title_ko": "배아줄기세포 염색체의 접촉 확률로 에너지 계수 찾기",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Chu X & Wang J (2020), Microscopic Chromosomal Structural and Dynamical Origin of Cell Differentiation and Reprogramming, Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+    "authors": [
+      "Chu X",
+      "Wang J"
+    ],
+    "year": 2020,
+    "doi": "10.1002/advs.202001572",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/advs.202001572",
+    "target_ref": "Advanced science (Weinheim, Baden-Wurttemberg, Germany) · PMID:33101859 · PMC7578896 · Eqs. (1)–(2), maximum-entropy restraints"
+  },
+  "biological_context": "The chromosome model adds contact penalties to a polymer energy. To isolate one calibration step, fix the other restraints and group reference weights by absence or presence of a single step-function contact.",
+  "biological_context_ko": "염색체의 두 지점이 접촉하는 빈도로 에너지 계수를 정합니다. 다른 계수를 고정한 뒤 한 쌍만 바꿀 때, 목표 빈도에서 계수를 유일하게 정할 수 있는지 살폈습니다.",
+  "mathematical_statement": "Consider a binary contact in the maximum-entropy model of (1)–(2). In thermal units let A,B be the reference partition sums for absence and presence. For A,B>0 prove strict decrease, the response derivative and unique finite calibration for every interior target. The paper sets adjacent contacts to one. If absence is structurally impossible (A=0), every field gives one, so the coefficient is unidentifiable. This is a one-coordinate equilibrium specialization. No typographical discrepancy was needed.",
+  "equations": [
+    "V = V_polymer + V_Hi-C, ΔV = u I, I ∈ {0,1}",
+    "p(u) = B exp(−u)/(A+B exp(−u))",
+    "p′ = −p(1−p), p(u)=f ↔ u=−log(Af/(B(1−f))) for 0<f<1"
+  ],
+  "open_question": "Which linear dependencies among simultaneous contact indicators prevent joint identification of the restraints?",
+  "open_question_ko": "여러 접촉 지표를 함께 쓰면 어떤 선형 관계가 계수의 유일성을 깨뜨릴까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A=3, B=2 give p(0)=2/5 and p(log 2)=1/4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ChromatinContactTilt.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ChromatinContactTilt.lean"
+    ],
+    "certificate_script": "certificates/microscopic-chromosomal-structural-dynamical-2advs202001572/verify.py",
+    "certificate_json": "certificates/microscopic-chromosomal-structural-dynamical-2advs202001572/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Microscopic Chromosomal Structural and Dynamical Origin of Cell Differentiation and Reprogramming",
+      "label_ko": "배아줄기세포 염색체의 접촉 확률로 에너지 계수 찾기",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the stated mathematical subproblems are checked."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Invert the binary tilt and characterize forced contacts",
+      "label_ko": "접촉 확률의 감소와 역함수, 항상 접촉할 때 계수를 구별할 수 없는 이유",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ChromatinContactTilt.lean",
+      "note": "Lean 4 with Mathlib. The statement records the exact hypotheses."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check grouped weights, curvature and endpoint behavior",
+      "label_ko": "다섯 상태의 가중치 합, 곡률과 두 끝값 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/microscopic-chromosomal-structural-dynamical-2advs202001572/verify.py",
+      "note": "Exact SymPy calculations with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which linear dependencies among simultaneous contact indicators prevent joint identification of the restraints?",
+      "label_ko": "여러 접촉 지표를 함께 쓰면 어떤 선형 관계가 계수의 유일성을 깨뜨릴까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up proposed for this catalog. Its novelty in the literature is unassessed."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC7578896",
+    "upstream_url": "https://doi.org/10.1002/advs.202001572",
+    "note": "Original mathematical audit of PMC7578896, Eqs. (1)–(2), maximum-entropy restraints. Results apply to the cited text and stated assumptions. Examples are constructed. A correction here is a model calculation, without any claim of an author-issued erratum or a clinical finding.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7578896.1/PMC7578896.1.xml": "8c689c02307ab899105648ff05ea83e18a712131aee57da4bdd8192991a32a83"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "oscillations-white-blood-cell-production-181202017",
+  "title": "Oscillations in a white blood cell production model with multiple differentiation stages",
+  "title_ko": "백혈구 생성 모형에서 미성숙 세포와 성숙 세포의 비율 상한",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Franziska Knauer et al. (2018), Oscillations in a white blood cell production model with multiple differentiation stages, arXiv:1812.02017",
+    "authors": [
+      "Franziska Knauer",
+      "Thomas Stiehl",
+      "Anna Marciniak-Czochra"
+    ],
+    "year": 2018,
+    "doi": "10.1007/s00285-019-01432-6",
+    "arxiv": "1812.02017",
+    "url": "https://arxiv.org/abs/1812.02017",
+    "target_ref": "arXiv:1812.02017 · M1*–M3*, proof of uniform boundedness, v₁ and v₂ estimates"
+  },
+  "biological_context": "Feedback from mature white cells changes the fraction of dividing precursors that renew themselves. Ratio bounds are used to control growth along the maturation chain.",
+  "biological_context_ko": "성숙 백혈구 수가 앞 단계 세포의 자기 재생을 조절합니다. 원문에서 미성숙 세포와 성숙 세포의 비율이 감소한다고 제시한 경계를 검사했습니다.",
+  "mathematical_statement": "Write a=a₁, b=a₂, p=p₂/p₁ and d=d₃/p₁ in the dimensionless system. The displayed v₂ comparison drops p in the quadratic loss. Its threshold can be crossed with positive derivative even below the first ratio cap. Assuming 0<a,b<1, p,d>0, 0<q≤1 and positive compartments, prove r′<0 for r≥B₁ and s′<0 for s≥C(M) whenever r≤M. The first comparison polynomial itself is zero at B₁. These are instantaneous inequalities, leaving the initial-data-independent compact set and Hopf claim separate.",
+  "equations": [
+    "q=1/(1+kz), r=x/y, s=y/z",
+    "r′=r[(2aq−1)−(2bq−1)p−2(1−aq)r]",
+    "s′=s[(2bq−1)p+d+2(1−aq)r−2(1−bq)ps]",
+    "B₁=(1+p)/(2(1−a)), C(M)=(p+d+2M)/(2(1−b)p)"
+  ],
+  "open_question": "Can the repaired ratio bounds give a sharp absorbing set independent of initial values, including initially empty downstream compartments?",
+  "open_question_ko": "뒤 단계 세포 수가 처음에 0인 경우까지 포함해 초기값과 무관한 장기 상한을 얼마나 좁힐 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At a=3/4, b=q=1/2, p=1/5, d=k=1 and (x,y,z)=(14,7,1), r=2 and s=7. The printed threshold is 6 but s′=91/10. C(B₁)=30."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WhiteCellRatioBarrier.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WhiteCellRatioBarrier.lean"
+    ],
+    "certificate_script": "certificates/oscillations-white-blood-cell-production-181202017/verify.py",
+    "certificate_json": "certificates/oscillations-white-blood-cell-production-181202017/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Oscillations in a white blood cell production model with multiple differentiation stages",
+      "label_ko": "백혈구 생성 모형에서 미성숙 세포와 성숙 세포의 비율 상한",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the stated mathematical subproblems are checked."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Derive both ratio drifts and restore the second division rate",
+      "label_ko": "두 비율의 변화율과 빠진 분열률을 복원한 감소 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WhiteCellRatioBarrier.lean",
+      "note": "Lean 4 with Mathlib. The statement records the exact hypotheses."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check comparison margins, total balance and the explicit sign reversal",
+      "label_ko": "두 비교식의 차이, 세포 수지와 부호 반전 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/oscillations-white-blood-cell-production-181202017/verify.py",
+      "note": "Exact SymPy calculations with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can the repaired ratio bounds give a sharp absorbing set independent of initial values, including initially empty downstream compartments?",
+      "label_ko": "뒤 단계 세포 수가 처음에 0인 경우까지 포함해 초기값과 무관한 장기 상한을 얼마나 좁힐 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up proposed for this catalog. Its novelty in the literature is unassessed."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "1812.02017",
+    "upstream_url": "https://arxiv.org/abs/1812.02017",
+    "note": "Original mathematical audit of 1812.02017, M1*–M3*, proof of uniform boundedness, v₁ and v₂ estimates. Results apply to the cited text and stated assumptions. Examples are constructed. A correction here is a model calculation, without any claim of an author-issued erratum or a clinical finding.",
+    "source_sha256": {
+      "https://arxiv.org/src/1812.02017": "025e606ca90a9eef2f06cff06cf2dcb6dcd0ccf132a34fcf0fac7c1bbfea41a3"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

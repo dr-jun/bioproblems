@@ -1,0 +1,121 @@
+{
+  "id": "minimal-stem-cell-differentiation-13037319",
+  "title": "Minimal Model for Stem-Cell Differentiation",
+  "title_ko": "줄기세포 사이의 단백질 확산과 총량 보존",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Yusuke Goto & Kunihiko Kaneko (2013), Minimal Model for Stem-Cell Differentiation, arXiv:1303.7319",
+    "authors": [
+      "Yusuke Goto",
+      "Kunihiko Kaneko"
+    ],
+    "year": 2013,
+    "doi": "10.1103/PhysRevE.88.032718",
+    "arxiv": "1303.7319",
+    "url": "https://arxiv.org/abs/1303.7319",
+    "target_ref": "arXiv:1303.7319 · Eq. (2) and the definition of alpha in Differentiation before Eq. (3)"
+  },
+  "biological_context": "The model exchanges a protein between cells using the population mean. Passive exchange should vanish at synchrony. Compare the parenthesized formula with the later mean-field definition between cell divisions.",
+  "biological_context_ko": "분열 사이에 세포 수를 고정하고 단백질이 오가는 항만 살폈습니다. 모든 세포의 농도가 같을 때 이 항이 사라지는지, 전체 농도 합이 보존되는지 비교했습니다.",
+  "mathematical_statement": "Read the sum in (2) literally with the subtraction outside its scope. The resulting total drift is D(N−1)μ. The later mean-field expression D(μ−yᵢ) conserves the sum and dissipates quadratic disagreement, with equality only at synchrony for D>0. The exponential in the prose is the denominator component of the bounded gate. These identities concern exchange alone and do not decide the full bifurcation.",
+  "equations": [
+    "μ=Σⱼ yⱼ/N, N>0",
+    "Lᵢ=(D/N)(Σⱼ yⱼ−yᵢ), Cᵢ=D(μ−yᵢ)",
+    "Σᵢ Cᵢ=0, Σᵢ yᵢCᵢ=−DΣᵢ(yᵢ−μ)²"
+  ],
+  "open_question": "What coupling strength controls deviations uniformly through divisions and nonlinear production?",
+  "open_question_ko": "분열과 비선형 단백질 생성까지 포함하면 어느 정도의 확산이 농도 차이를 억제할까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For N=D=2, y=(1/2,1/2) the literal term adds 1 in total. For y=(1/4,3/4) corrected fluxes are 1/2 and −1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemCellDiffusionBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemCellDiffusionBalance.lean"
+    ],
+    "certificate_script": "certificates/minimal-stem-cell-differentiation-13037319/verify.py",
+    "certificate_json": "certificates/minimal-stem-cell-differentiation-13037319/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Minimal Model for Stem-Cell Differentiation",
+      "label_ko": "줄기세포 사이의 단백질 확산과 총량 보존",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the stated mathematical subproblems are checked."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove conservation, pairwise contraction and equality in the energy estimate",
+      "label_ko": "임의의 세포 수에서 총량 보존과 농도 차이의 감소 조건 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemCellDiffusionBalance.lean",
+      "note": "Lean 4 with Mathlib. The statement records the exact hypotheses."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Verify the exchange propagator for two, three and five cells",
+      "label_ko": "세포 수가 2, 3, 5일 때 시간에 따른 확산 행렬 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/minimal-stem-cell-differentiation-13037319/verify.py",
+      "note": "Exact SymPy calculations with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "What coupling strength controls deviations uniformly through divisions and nonlinear production?",
+      "label_ko": "분열과 비선형 단백질 생성까지 포함하면 어느 정도의 확산이 농도 차이를 억제할까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up proposed for this catalog. Its novelty in the literature is unassessed."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "1303.7319",
+    "upstream_url": "https://arxiv.org/abs/1303.7319",
+    "note": "Original mathematical audit of 1303.7319, Eq. (2) and the definition of alpha in Differentiation before Eq. (3). Results apply to the cited text and stated assumptions. Examples are constructed. A correction here is a model calculation, without any claim of an author-issued erratum or a clinical finding.",
+    "source_sha256": {
+      "https://arxiv.org/src/1303.7319": "f7baeb1b30b2b1c9b353b20d23eae16624b12af24d73bda5d108f1e26f41fcbf"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
