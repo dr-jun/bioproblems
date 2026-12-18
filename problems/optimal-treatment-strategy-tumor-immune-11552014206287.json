@@ -1,0 +1,122 @@
+{
+  "id": "optimal-treatment-strategy-tumor-immune-11552014206287",
+  "title": "Optimal treatment strategy for a tumor model under immune suppression",
+  "title_ko": "면역 억제 유무에 따른 항암·면역 치료 시점",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Kim KS et al. (2014), Optimal treatment strategy for a tumor model under immune suppression, Computational and mathematical methods in medicine",
+    "authors": [
+      "Kim KS",
+      "Cho G",
+      "Jung IH"
+    ],
+    "year": 2014,
+    "doi": "10.1155/2014/206287",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2014/206287",
+    "target_ref": "Computational and mathematical methods in medicine · PMID:25140193 · Eqs. (1), (3)–(5), (8)–(16), Theorems 1–2, Figures 3–4"
+  },
+  "biological_context": "We propose a mathematical model describing tumor-immune interactions under immune suppression. These days evidences indicate that the immune suppression related to cancer contributes to its progression.",
+  "biological_context_ko": "두 치료의 최적해 존재와 종료 직전 투약 조건을 증명했습니다. 그림별 총 투여 시간 순서는 미확정입니다.",
+  "mathematical_statement": "We propose a mathematical model describing tumor-immune interactions under immune suppression. The mathematical model for tumor-immune interactions would provide a new methodology for more sophisticated treatment options of cancer. Both settings admit global minimizers and a convergent schedule construction. Both inputs are positive close to terminal time in the positive response setting. The reported relative durations are not certified.",
+  "equations": [
+    "u_E=clip(−ω₁λ₃/(2B))",
+    "u_M=clip(−ω₂λ₁₁/(2C))"
+  ],
+  "open_question": "Using optimal control theory and numerical simulations, we obtain appropriate treatment strategies according to the ratio of the cost for two therapies, which suggest an optimal timing of each administration for the two types of models, without and with immunosuppressive effects.",
+  "open_question_ko": "면역 억제 유무와 비용 비율별로 두 치료를 언제 시작하고 끝내야 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive cost and response parameters with either positive tumour initial size."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SuppressedImmuneTiming.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SuppressedImmuneTiming.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-treatment-strategy-tumor-immune-11552014206287/verify.py",
+    "certificate_json": "certificates/optimal-treatment-strategy-tumor-immune-11552014206287/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using optimal control theory and numerical simulations, we obtain appropriate treatment strategies according to the ratio of the cost for two therapies, which suggest an optimal timing of each administration for the two types of models, without and with immunosuppressive effects.",
+      "label_ko": "면역 억제 유무와 비용 비율별로 두 치료를 언제 시작하고 끝내야 하는가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB16Analysis_v1.0.0.md",
+      "note": "Both settings admit global minimizers and a convergent schedule construction. Both inputs are positive close to terminal time in the positive response setting. The reported relative durations are not certified. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Strict pointwise minimization, terminal positivity, cost tradeoff and a denominator mismatch.",
+      "label_ko": "형식증명 (Lean 4) · 면역 억제 유무에 따른 항암·면역 치료 시점",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SuppressedImmuneTiming.lean",
+      "note": "Strict pointwise minimization, terminal positivity, cost tradeoff and a denominator mismatch."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Effector and drug derivatives, saturation derivative, terminal integration and comparison.",
+      "label_ko": "수치·기호 검증 (SymPy) · 면역 억제 유무에 따른 항암·면역 치료 시점",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-treatment-strategy-tumor-immune-11552014206287/verify.py",
+      "note": "Effector and drug derivatives, saturation derivative, terminal integration and comparison."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Decide the reported duration ordering on both figures at both initial tumour sizes for each cost pair, with and without suppression.",
+      "label_ko": "문제 분해 (로드맵) · 두 치료의 최적해 존재와 종료 직전 투약 조건을 증명했습니다. 그림별 총 투여 시간 순서는 미확정입니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Decide the reported duration ordering on both figures at both initial tumour sizes for each cost pair, with and without suppression."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1155/2014/206287",
+    "upstream_url": "https://doi.org/10.1155/2014/206287",
+    "note": "Both settings admit global minimizers and a convergent schedule construction. Both inputs are positive close to terminal time in the positive response setting. The reported relative durations are not certified. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Box controls, 50 days, both initial tumour counts and both suppression settings, positive relative weights. Existence, necessary conditions, globally minimizing timing and the figure-specific cost comparisons.",
+    "seed_open_question": "Using optimal control theory and numerical simulations, we obtain appropriate treatment strategies according to the ratio of the cost for two therapies, which suggest an optimal timing of each administration for the two types of models, without and with immunosuppressive effects.",
+    "seed_mathematical_statement": "We propose a mathematical model describing tumor-immune interactions under immune suppression. The mathematical model for tumor-immune interactions would provide a new methodology for more sophisticated treatment options of cancer.",
+    "seed_detail_sha256": "aa4011eec1a4ecb0a83aad503b69aae0261f966820e9859e7f1f35404e2d53af",
+    "scope_fixed_at": "2026-12-18T20:06:33.943202+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4129922.1/PMC4129922.1.xml": "3db31a242b807b7cb7f5a7649abbf144b8b7e693f1a90e9e7eb061cb0f0738da"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md",
+    "proof_note_sha256": "404d743d3d42ab19455205f9969a48f335cbcac5d518aae88e8cbe61522a9e08"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

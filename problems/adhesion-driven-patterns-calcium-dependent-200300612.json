@@ -1,0 +1,113 @@
+{
+  "id": "adhesion-driven-patterns-calcium-dependent-200300612",
+  "title": "Adhesion-driven patterns in a calcium-dependent model of cancer cell movement",
+  "title_ko": "암세포 부착과 공간 무늬의 발생 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L2-certified",
+  "difficulty": 71,
+  "source": {
+    "citation": "Katerina Kaouri et al. (2020), Adhesion-driven patterns in a calcium-dependent model of cancer cell movement, arXiv:2003.00612",
+    "authors": [
+      "Katerina Kaouri",
+      "Vasiliki Bitsouni",
+      "Andreas Buttenschön",
+      "Rüdiger Thul"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": "2003.00612",
+    "url": "https://arxiv.org/abs/2003.00612",
+    "target_ref": "arXiv:2003.00612 (q-bio.CB, math.DS) · KernelTranslateGauss, Nondim_AtriCellsDiff_nonlocal, lin_stability, lambda1_ss and Figs. 1–2"
+  },
+  "biological_context": "Cancer cells exhibit increased motility and proliferation, which are instrumental in the formation of tumours and metastases. These pathological changes can be traced back to malfunctions of cellular signalling pathways, and calcium signalling plays a prominent role in these.",
+  "biological_context_ko": "부착력과 반발력의 불안정 영역을 파수별 부등식으로 구했습니다. 원문이 유한 구간 대신 전구간 가우스 적분을 사용한 차이도 보였습니다.",
+  "mathematical_statement": "We formulate a new model for cancer cell movement which for the first time explicitly accounts for the dependence of cell proliferation and cell-cell adhesion on calcium. At the heart of our work is a non-linear, integro-differential (non-local) equation for cancer cell movement, accounting for cell diffusion, advection and proliferation. An exact union of half-planes determines the complete linear instability region. The finite sensing transform differs strictly from the whole-line Gaussian formula even with the tabulated kernel.",
+  "equations": [
+    "Iⱼ(k)=∫₀ᴿ Gⱼ(r)sin(kr)dr",
+    "λ=−Dᵤk²+2kH(qₐIₐ−qᵣIᵣ)−r"
+  ],
+  "open_question": "Performing a linear stability analysis, we identify parameter regions corresponding to ADI.",
+  "open_question_ko": "암세포가 유한한 거리만 감지할 때 어떤 부착력과 칼슘 조건에서 공간 무늬가 자라는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "R=5, attraction shift 1, width 1/8, repulsion zero, k=π."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdhesionFiniteSensing.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdhesionFiniteSensing.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/adhesion-driven-patterns-calcium-dependent-200300612/verify.py",
+    "certificate_json": "certificates/adhesion-driven-patterns-calcium-dependent-200300612/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Performing a linear stability analysis, we identify parameter regions corresponding to ADI.",
+      "label_ko": "암세포가 유한한 거리만 감지할 때 어떤 부착력과 칼슘 조건에서 공간 무늬가 자라는가?",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB16Analysis_v1.0.0.md",
+      "note": "An exact union of half-planes determines the complete linear instability region. The finite sensing transform differs strictly from the whole-line Gaussian formula even with the tabulated kernel. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Half-plane equivalence, uniform-mode value, finite frequency cutoff and strict correction.",
+      "label_ko": "형식증명 (Lean 4) · 암세포 부착과 공간 무늬의 발생 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdhesionFiniteSensing.lean",
+      "note": "Half-plane equivalence, uniform-mode value, finite frequency cutoff and strict correction."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Block determinant, sine cancellation, tail pairing and slope correction.",
+      "label_ko": "수치·기호 검증 (SymPy) · 암세포 부착과 공간 무늬의 발생 조건",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/adhesion-driven-patterns-calcium-dependent-200300612/verify.py",
+      "note": "Block determinant, sine cancellation, tail pairing and slope correction."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2003.00612",
+    "upstream_url": "https://arxiv.org/abs/2003.00612",
+    "note": "An exact union of half-planes determines the complete linear instability region. The finite sensing transform differs strictly from the whole-line Gaussian formula even with the tabulated kernel. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Full linear advection-driven instability test for both homogeneous cell states, calcium subsystem and attraction/repulsion strengths, including zero attraction, finite sensing radius and neutral boundary. Test the Gaussian substitution used to plot regions.",
+    "seed_open_question": "Performing a linear stability analysis, we identify parameter regions corresponding to ADI.",
+    "seed_mathematical_statement": "We formulate a new model for cancer cell movement which for the first time explicitly accounts for the dependence of cell proliferation and cell-cell adhesion on calcium. At the heart of our work is a non-linear, integro-differential (non-local) equation for cancer cell movement, accounting for cell diffusion, advection and proliferation.",
+    "seed_detail_sha256": "3867358876441079604494915b7f365dd525f319e085b00c4c3aedcdd4190147",
+    "scope_fixed_at": "2026-12-18T20:06:33.943070+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2003.00612": "e8da4d073bcdbba54db3533764a808d035eac9d5bfe89995425c71a167500f12"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md",
+    "proof_note_sha256": "404d743d3d42ab19455205f9969a48f335cbcac5d518aae88e8cbe61522a9e08"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

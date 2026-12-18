@@ -1,0 +1,113 @@
+{
+  "id": "forward-backward-sweep-backpropagation-optim-00285026024752",
+  "title": "From forward-backward sweep to backpropagation for optimal control in tumor-immune dynamics",
+  "title_ko": "종양 치료 제어기의 학습과 최적성 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 73,
+  "source": {
+    "citation": "Zhang W et al. (2026), From forward-backward sweep to backpropagation for optimal control in tumor-immune dynamics, Journal of mathematical biology",
+    "authors": [
+      "Zhang W",
+      "Ding W",
+      "Zhu H"
+    ],
+    "year": 2026,
+    "doi": "10.1007/s00285-026-02475-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00285-026-02475-2",
+    "target_ref": "Journal of mathematical biology · PMID:42955091 · Eqs. (11)–(15), (19)–(22) and Theorem 1"
+  },
+  "biological_context": "Optimal control problems in mathematical biology are commonly solved by the forward-backward sweep on the Pontryagin's Maximum Principle necessary conditions. The sweep has known stability issues at constraint-saturated optima.",
+  "biological_context_ko": "학습 손실의 기울기가 0이지만 매 순간의 최적성 조건을 위반하는 매끄러운 제어기를 구성했습니다.",
+  "mathematical_statement": "Optimal control problems in mathematical biology are commonly solved by the forward-backward sweep on the Pontryagin's Maximum Principle necessary conditions. The sweep has known stability issues at constraint-saturated optima. Stationarity in a neural controller’s parameters only tests the Hamiltonian residual against the available parameter directions. The claimed pointwise conclusion of Theorem 1 fails even with exact integration.",
+  "equations": [
+    "u=σ(vσ(wt+b)+d)",
+    "J=∫₀¹(u−t)²dt",
+    "Hᵤ=1−2t at p=0"
+  ],
+  "open_question": "Optimal control problems in mathematical biology are commonly solved by the forward-backward sweep on the Pontryagin's Maximum Principle necessary conditions.",
+  "open_question_ko": "학습 손실의 기울기가 0이면 매 순간의 최적제어 필요조건도 따라오는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "One sigmoid hidden unit, sigmoid output, zero weights and biases."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ControllerGradientProjection.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ControllerGradientProjection.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/forward-backward-sweep-backpropagation-optim-00285026024752/verify.py",
+    "certificate_json": "certificates/forward-backward-sweep-backpropagation-optim-00285026024752/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Optimal control problems in mathematical biology are commonly solved by the forward-backward sweep on the Pontryagin's Maximum Principle necessary conditions.",
+      "label_ko": "학습 손실의 기울기가 0이면 매 순간의 최적제어 필요조건도 따라오는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB16Analysis_v1.0.0.md",
+      "note": "Stationarity in a neural controller’s parameters only tests the Hamiltonian residual against the available parameter directions. The claimed pointwise conclusion of Theorem 1 fails even with exact integration. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "All constant-direction integrals via an antiderivative, pointwise failure and a zero-square criterion.",
+      "label_ko": "형식증명 (Lean 4) · 종양 치료 제어기의 학습과 최적성 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ControllerGradientProjection.lean",
+      "note": "All constant-direction integrals via an antiderivative, pointwise failure and a zero-square criterion."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "All four exact parameter gradients, residual, cost gap and missing test.",
+      "label_ko": "수치·기호 검증 (SymPy) · 종양 치료 제어기의 학습과 최적성 조건",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/forward-backward-sweep-backpropagation-optim-00285026024752/verify.py",
+      "note": "All four exact parameter gradients, residual, cost gap and missing test."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s00285-026-02475-2",
+    "upstream_url": "https://doi.org/10.1007/s00285-026-02475-2",
+    "note": "Stationarity in a neural controller’s parameters only tests the Hamiltonian residual against the available parameter directions. The claimed pointwise conclusion of Theorem 1 fails even with exact integration. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Continuous-time parameterized control with smooth data. Does zero loss gradient imply Hamiltonian criticality at every time as asserted, even before time discretization?",
+    "seed_open_question": "Optimal control problems in mathematical biology are commonly solved by the forward-backward sweep on the Pontryagin's Maximum Principle necessary conditions.",
+    "seed_mathematical_statement": "Optimal control problems in mathematical biology are commonly solved by the forward-backward sweep on the Pontryagin's Maximum Principle necessary conditions. The sweep has known stability issues at constraint-saturated optima.",
+    "seed_detail_sha256": "bda0f39fc5a9458f8810146993c1d83d9e142ca9634799817fae3c54c3e7529b",
+    "scope_fixed_at": "2026-12-18T20:06:33.942993+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC13719735.1/PMC13719735.1.xml": "1691fd64cdd2877dddb1f3b046c9048d25013df4a2831784c9a6c54af58a1795"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md",
+    "proof_note_sha256": "404d743d3d42ab19455205f9969a48f335cbcac5d518aae88e8cbe61522a9e08"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

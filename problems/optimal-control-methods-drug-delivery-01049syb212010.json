@@ -1,0 +1,123 @@
+{
+  "id": "optimal-control-methods-drug-delivery-01049syb212010",
+  "title": "Optimal control methods for drug delivery in cancerous tumour by anti-angiogenic therapy and chemotherapy",
+  "title_ko": "항암제와 혈관신생 억제제의 투약 일정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Khalili P et al. (2021), Optimal control methods for drug delivery in cancerous tumour by anti-angiogenic therapy and chemotherapy, IET systems biology",
+    "authors": [
+      "Khalili P",
+      "Zolatash S",
+      "Vatankhah R",
+      "Taghvaei S"
+    ],
+    "year": 2021,
+    "doi": "10.1049/syb2.12010",
+    "arxiv": null,
+    "url": "https://doi.org/10.1049/syb2.12010",
+    "target_ref": "IET systems biology · PMID:33491873 · Eqs. (1), (7)–(13), (21)–(23), Remark 4 and numerical comparison"
+  },
+  "biological_context": "There are numerous mathematical models simulating the behaviour of cancer by considering variety of states in different treatment strategies, such as chemotherapy. Among the models, one is developed which is able to consider the blood vessel-production (angiogenesis) in the vicinity of the tumour and the effect of anti-angiogenic therapy.",
+  "biological_context_ko": "두 목적함수를 구분하고 누락된 약물 효과 미분항을 복원했습니다. 논문에 제시된 두 일정 자체의 최적성은 미확정입니다.",
+  "mathematical_statement": "There are numerous mathematical models simulating the behaviour of cancer by considering variety of states in different treatment strategies, such as chemotherapy. Among the models, one is developed which is able to consider the blood vessel-production (angiogenesis) in the vicinity of the tumour and the effect of anti-angiogenic therapy. The two costs are distinct. A convergent global schedule construction works for each and two state derivatives are absent from (22). The published policies have not been shown to attain those optima.",
+  "equations": [
+    "J₁=∫(x₂²+y²+10w²+δ²+5ϕ²)/2",
+    "J₂=∫(0.043x₂²+0.5δ²+0.001ϕ²)"
+  ],
+  "open_question": "Two optimal control strategies, an open-loop (calculus of variations) and a closed-loop (state-dependent Riccati equation), are applied on the system in order to find an optimal time scheduling for each drug injection.",
+  "open_question_ko": "두 약물의 투여 비용과 최종 조건을 적용하면 원문의 두 방법이 각각 최적 일정을 보장하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive saturation constants, unit box controls and the published initial state."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DualDrugHorizon.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DualDrugHorizon.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-control-methods-drug-delivery-01049syb212010/verify.py",
+    "certificate_json": "certificates/optimal-control-methods-drug-delivery-01049syb212010/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Two optimal control strategies, an open-loop (calculus of variations) and a closed-loop (state-dependent Riccati equation), are applied on the system in order to find an optimal time scheduling for each drug injection.",
+      "label_ko": "두 약물의 투여 비용과 최종 조건을 적용하면 원문의 두 방법이 각각 최적 일정을 보장하는가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB16Analysis_v1.0.0.md",
+      "note": "The two costs are distinct. A convergent global schedule construction works for each and two state derivatives are absent from (22). The published policies have not been shown to attain those optima. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Nonzero missing sensitivity, adjoint repair, endpoint sign and averaging inequality.",
+      "label_ko": "형식증명 (Lean 4) · 항암제와 혈관신생 억제제의 투약 일정",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DualDrugHorizon.lean",
+      "note": "Nonzero missing sensitivity, adjoint repair, endpoint sign and averaging inequality."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Drug and vessel derivatives, two-state repair and action variance.",
+      "label_ko": "수치·기호 검증 (SymPy) · 항암제와 혈관신생 억제제의 투약 일정",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-methods-drug-delivery-01049syb212010/verify.py",
+      "note": "Drug and vessel derivatives, two-state repair and action variance."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Compare the actual saturated SDRE and steepest-descent trajectories on the given horizon with certified optimal values for their own costs, including the numerical schedule comparison.",
+      "label_ko": "문제 분해 (로드맵) · 두 목적함수를 구분하고 누락된 약물 효과 미분항을 복원했습니다. 논문에 제시된 두 일정 자체의 최적성은 미확정입니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Compare the actual saturated SDRE and steepest-descent trajectories on the given horizon with certified optimal values for their own costs, including the numerical schedule comparison."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1049/syb2.12010",
+    "upstream_url": "https://doi.org/10.1049/syb2.12010",
+    "note": "The two costs are distinct. A convergent global schedule construction works for each and two state derivatives are absent from (22). The published policies have not been shown to attain those optima. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Five states, stated initial values, two bounded controls, fixed treatment horizon and free terminal states. Test both the SDRE feedback and open-loop claims under their respective published costs.",
+    "seed_open_question": "Two optimal control strategies, an open-loop (calculus of variations) and a closed-loop (state-dependent Riccati equation), are applied on the system in order to find an optimal time scheduling for each drug injection.",
+    "seed_mathematical_statement": "There are numerous mathematical models simulating the behaviour of cancer by considering variety of states in different treatment strategies, such as chemotherapy. Among the models, one is developed which is able to consider the blood vessel-production (angiogenesis) in the vicinity of the tumour and the effect of anti-angiogenic therapy.",
+    "seed_detail_sha256": "8912ffaabefa8017e2c6033da7f699fb8f214f13285bcc062c5ae263bfc85e5b",
+    "scope_fixed_at": "2026-12-18T20:06:33.943261+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8675840.1/PMC8675840.1.xml": "a03ef5b4b2d3c3907b50d35bc1dd113875bc9745534feedfa0bc4341bbdb7053"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB16Analysis_v1.0.0.md",
+    "proof_note_sha256": "404d743d3d42ab19455205f9969a48f335cbcac5d518aae88e8cbe61522a9e08"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
