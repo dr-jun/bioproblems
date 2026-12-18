@@ -1,0 +1,120 @@
+{
+  "id": "dose-dependent-thresholds-dexamethasone-dest-nalpcbi1009504",
+  "title": "Dose-dependent thresholds of dexamethasone destabilize CAR T-cell treatment efficacy",
+  "title_ko": "덱사메타손 소실과 CAR T세포·종양 공존의 안정성",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology",
+    "clinical"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 73,
+  "source": {
+    "citation": "Brummer AB et al. (2022), Dose-dependent thresholds of dexamethasone destabilize CAR T-cell treatment efficacy, PLoS computational biology",
+    "authors": [
+      "Brummer AB",
+      "Yang X",
+      "Ma E",
+      "Gutova M",
+      "Brown CE",
+      "Rockne RC"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1009504",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1009504",
+    "target_ref": "PLoS computational biology · PMID:35081104 · PMC8820647 · Eqs (1)–(10), Fig 5 and its discussion"
+  },
+  "biological_context": "Chimeric antigen receptor (CAR) T-cell therapy is potentially an effective targeted immunotherapy for glioblastoma, yet there is presently little known about the efficacy of CAR T-cell treatment when combined with the widely used anti-inflammatory and immunosuppressant glucocorticoid, dexamethasone. Here we present a mathematical model-based analysis of three patient-derived glioblastoma cell lines treated in vitro with CAR T-cells and dexamethasone.",
+  "biological_context_ko": "각 시점의 농도를 고정한 모형과 농도가 감소하는 원래 모형을 함께 검토했습니다. 일시적인 진동과 주기해의 발생을 구분했습니다.",
+  "mathematical_statement": "At every positive frozen coexistence point both roots have negative real part. No nonzero imaginary pair occurs even on the signed continuation. The full clearance system adds one negative eigenvalue at equilibrium. A loss of feasibility can occur, but the asserted Hopf mechanism cannot. The argument leaves the measured transient responses intact.",
+  "equations": [
+    "r=ρ−c₀D, d=θ+c₃D, b=ρ/K, k=κ₁, l=κ₂",
+    "x′=x(r−bx−ky), y′=y(lx−d), D′=−σD",
+    "x*=d/l, y*=(r−bx*)/k",
+    "χ(z)=z²+b x_eq z+k l x_eq y_eq"
+  ],
+  "open_question": "Using time as a bifurcation parameter, we show that (1) dexamethasone destabilizes coexistence equilibria between CAR T-cells and tumor cells in a dose-dependent manner and (2) as dexamethasone is cleared from the system, a stable coexistence equilibrium returns in the form of a Hopf bifurcation.",
+  "open_question_ko": "약물 농도에 따라 양의 공존 평형이 불안정해지고, 약물이 사라질 때 홉프 분기로 안정성이 회복되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At r=2, d=b=k=l=1 the positive stationary point is (1,1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DexCoexistenceSpectrum.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DexCoexistenceSpectrum.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/dose-dependent-thresholds-dexamethasone-dest-nalpcbi1009504/verify.py",
+    "certificate_json": "certificates/dose-dependent-thresholds-dexamethasone-dest-nalpcbi1009504/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using time as a bifurcation parameter, we show that (1) dexamethasone destabilizes coexistence equilibria between CAR T-cells and tumor cells in a dose-dependent manner and (2) as dexamethasone is cleared from the system, a stable coexistence equilibrium returns in the form of a Hopf bifurcation.",
+      "label_ko": "약물 농도에 따라 양의 공존 평형이 불안정해지고, 약물이 사라질 때 홉프 분기로 안정성이 회복되는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBSeven_v1.0.0.md",
+      "note": "Full mathematical argument in §2 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBSeven_v1.0.0.md. The no-cycle argument and the interpretation of the original time-dependent system are supplied separately."
+    },
+    {
+      "id": "algebra",
+      "parent": "root",
+      "label": "Positive branch, complex spectral exclusion, discriminant test and boundary signs.",
+      "label_ko": "형식증명 (Lean 4) · 덱사메타손 소실과 CAR T세포·종양 공존의 안정성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DexCoexistenceSpectrum.lean",
+      "note": "Positive branch, complex spectral exclusion, discriminant test and boundary signs."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Jacobian, three-state factorization, boundary spectra and Dulac divergence.",
+      "label_ko": "수치·기호 검증 (SymPy) · 덱사메타손 소실과 CAR T세포·종양 공존의 안정성",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dose-dependent-thresholds-dexamethasone-dest-nalpcbi1009504/verify.py",
+      "note": "Jacobian, three-state factorization, boundary spectra and Dulac divergence."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1009504",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1009504",
+    "note": "Original seed question retained. The no-cycle argument and the interpretation of the original time-dependent system are supplied separately. The proof combines written mathematics with machine checks. No claim of independent peer review or priority.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8820647.1/PMC8820647.1.xml": "876510a29c10338f559d11ad292bd851c6e5f7363f02f6f047f1c43d7b4c04ea"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBSeven_v1.0.0.md",
+    "seed_detail_sha256": "db6d004ea081c0750512b1157ab1777b63ff238ae90ae2c4cdb360b978f09b17",
+    "scope": "Table 2 positive base rates, signed drug effects, frozen time and original clearance system. Both destabilization and Hopf return, all boundaries including zero effective death, zero growth and vanishing discriminant.",
+    "seed_open_question": "Using time as a bifurcation parameter, we show that (1) dexamethasone destabilizes coexistence equilibria between CAR T-cells and tumor cells in a dose-dependent manner and (2) as dexamethasone is cleared from the system, a stable coexistence equilibrium returns in the form of a Hopf bifurcation.",
+    "proof_note_sha256": "72ccf7e5731515740e91a0fc67d81c4f6ca91403738412c249427a8782a78c1b"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

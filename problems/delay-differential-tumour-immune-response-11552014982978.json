@@ -1,0 +1,149 @@
+{
+  "id": "delay-differential-tumour-immune-response-11552014982978",
+  "title": "Delay differential model for tumour-immune response with chemoimmunotherapy and optimal control",
+  "title_ko": "정상세포 하한이 있는 항암·면역 병행 치료의 최적성 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Rihan FA et al. (2014), Delay differential model for tumour-immune response with chemoimmunotherapy and optimal control, Computational and mathematical methods in medicine",
+    "authors": [
+      "Rihan FA",
+      "Abdelrahman DH",
+      "Al-Maskari F",
+      "Ibrahim F",
+      "Abdeen MA"
+    ],
+    "year": 2014,
+    "doi": "10.1155/2014/982978",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2014/982978",
+    "target_ref": "Computational and mathematical methods in medicine · PMID:25197319 · PMC4147205 · §§4–6 Eqs (15)–(16), Thms 5–6, Eqs (24)–(32) and §7 Eqs (33)–(37)"
+  },
+  "biological_context": "We present a delay differential model with optimal control that describes the interactions of the tumour cells and immune response cells with external therapy. The intracellular delay is incorporated into the model to justify the time required to stimulate the effector cells.",
+  "biological_context_ko": "단독 치료와 병행 치료에서 정상세포가 마지막 순간에만 하한에 닿는 예를 만들었습니다. 각 예의 유일한 최적 투여가 논문의 조건과 충돌합니다.",
+  "mathematical_statement": "The feasible measurable-control problem (15)–(16) has a maximizer. Both Theorem 6 and the two-input characterization (35)–(37) fail even for unique continuous optima. In the two-input example the immune gain is positive. General attainment under the stricter piecewise-continuous requirement (34) is left open.",
+  "equations": [
+    "N≥3/4, 0≤v,w≤1, F=1/100, τ=1",
+    "q=1−exp(−u), u′=v−u",
+    "E′=1+w−(1+2q)E",
+    "(log T)′=1−T−E−N−3q",
+    "(log N)′=1−N−T−q"
+  ],
+  "open_question": "We present a delay differential model with optimal control that describes the interactions of the tumour cells and immune response cells with external therapy.",
+  "open_question_ko": "면역 반응이 지연될 때 정상세포를 75% 이상 유지하는 최적 투여가 존재하며, 논문의 최적성 조건을 만족하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Short horizon and continuous histories. Shooting N₀ between 3/4 and 4/5 gives strict slack until the final instant."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DelayedChemoConstraint.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DelayedChemoConstraint.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/delay-differential-tumour-immune-response-11552014982978/verify.py",
+    "certificate_json": "certificates/delay-differential-tumour-immune-response-11552014982978/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We present a delay differential model with optimal control that describes the interactions of the tumour cells and immune response cells with external therapy.",
+      "label_ko": "면역 반응이 지연될 때 정상세포를 75% 이상 유지하는 최적 투여가 존재하며, 논문의 최적성 조건을 만족하는가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBSeven_v1.0.0.md",
+      "note": "Full mathematical argument in §4 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBSeven_v1.0.0.md. Compactness, shooting, integrating factors and endpoint expansions are written arguments."
+    },
+    {
+      "id": "algebra",
+      "parent": "root",
+      "label": "Exposure obstruction, two-input comparison and contradiction, corrected projection and adjoint sign.",
+      "label_ko": "형식증명 (Lean 4) · 정상세포 하한이 있는 항암·면역 병행 치료의 최적성 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DelayedChemoConstraint.lean",
+      "note": "Exposure obstruction, two-input comparison and contradiction, corrected projection and adjoint sign."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Costate derivatives, strong concavity, comparison constants and two-input bounds.",
+      "label_ko": "수치·기호 검증 (SymPy) · 정상세포 하한이 있는 항암·면역 병행 치료의 최적성 조건",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/delay-differential-tumour-immune-response-11552014982978/verify.py",
+      "note": "Costate derivatives, strong concavity, comparison constants and two-input bounds."
+    },
+    {
+      "id": "existence",
+      "parent": "root",
+      "label": "Attainment for feasible bounded measurable controls",
+      "label_ko": "실행 가능한 유계 가측 제어에서 최적해 존재",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBSeven_v1.0.0.md",
+      "note": "Direct method, finite horizon, equations (15) and (16)."
+    },
+    {
+      "id": "controls",
+      "parent": "root",
+      "label": "Necessity of (28)–(32) and (35)–(37)",
+      "label_ko": "단독·병행 치료의 두 최적성 조건에 대한 반례",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBSeven_v1.0.0.md",
+      "note": "Two terminal-contact examples. The two-input example uses a positive immunotherapy gain."
+    },
+    {
+      "id": "piecewise",
+      "parent": "root",
+      "label": "General attainment in the piecewise-continuous two-input class of (34)",
+      "label_ko": "식 (34)의 구간별 연속인 병행 투여에서 일반적인 최적해 존재 여부",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "The weak limit argument gives no guarantee of piecewise continuity."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1155/2014/982978",
+    "upstream_url": "https://doi.org/10.1155/2014/982978",
+    "note": "Original seed question retained. Compactness, shooting, integrating factors and endpoint expansions are written arguments. The proof combines written mathematics with machine checks. No claim of independent peer review or priority.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4147205.1/PMC4147205.1.xml": "ad78fe7c7e241e401403709f60b4308302eb028c35003194ad39e6ba7b590646"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBSeven_v1.0.0.md",
+    "seed_detail_sha256": "0614610203dcbbb5d7d2711ffc0b76a916797c61a3e6d65d8d00607aec3d9ff5",
+    "scope": "Finite horizon, continuous nonnegative histories, bounded infusion, normal population ≥3/4. Existence for feasible L∞ problem, validity of claimed necessary optimality system including active constraint. Distinguish piecewise controls. Also check (33)–(37) with positive immune gain and piecewise-continuous controls.",
+    "seed_open_question": "We present a delay differential model with optimal control that describes the interactions of the tumour cells and immune response cells with external therapy.",
+    "proof_note_sha256": "72ccf7e5731515740e91a0fc67d81c4f6ca91403738412c249427a8782a78c1b"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

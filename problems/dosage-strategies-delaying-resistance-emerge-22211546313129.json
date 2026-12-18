@@ -1,0 +1,115 @@
+{
+  "id": "dosage-strategies-delaying-resistance-emerge-22211546313129",
+  "title": "Dosage strategies for delaying resistance emergence in heterogeneous tumors",
+  "title_ko": "내성세포가 처음 우세해지는 시점과 마지막 동률의 차이",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "epidemiology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Vakil V & Trappe W (2021), Dosage strategies for delaying resistance emergence in heterogeneous tumors, FEBS open bio",
+    "authors": [
+      "Vakil V",
+      "Trappe W"
+    ],
+    "year": 2021,
+    "doi": "10.1002/2211-5463.13129",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/2211-5463.13129",
+    "target_ref": "FEBS open bio · PMID:33638275 · PMC8091820 · Eqs (7)–(12), Optimal dosage for containment"
+  },
+  "biological_context": "Drug resistance in cancer treatments is a frequent problem that, when it arises, leads to failure in therapeutic efforts. Tumor heterogeneity is the primary reason for resistance emergence and a precise treatment design that takes heterogeneity into account is required to postpone the rise of resistant subpopulations in the tumor environment.",
+  "biological_context_ko": "한 번 투여할 수 있는 8단위 기간을 가정했습니다. 마지막 시점에 두 세포 수가 같아지는 투여량이 오히려 첫 추월을 앞당기는 반례입니다.",
+  "mathematical_statement": "The general equivalence fails for the displayed program (12). A unique dose above 8 attains equality at the horizon. Its first upward crossing occurs strictly earlier than under dose 8, which uniquely maximizes first passage. Explicitly requiring first passage changes the program. The witness is separate from the Table 2 simulation.",
+  "equations": [
+    "r=x₁/x₀, r′=(c−1)r+10⁻⁶",
+    "T₁=4, 8≤D≤10, H(s)=D(1−exp(−s))−s",
+    "R₈(2)>6/5, R₈(4)<1/2, R₁₀(4)>3"
+  ],
+  "open_question": "We present an optimal control problem that finds the dosing strategy that maximizes the delay in resistance emergence for a given period of containment treatment.",
+  "open_question_ko": "식 (12)의 두 세포 수가 같아지는 시점 최대화가 내성세포의 첫 추월을 가장 늦추는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "One legal integer time, two endpoint doses and an interior horizon hit. All true first contacts are upward."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ResistanceFirstCrossing.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ResistanceFirstCrossing.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/dosage-strategies-delaying-resistance-emerge-22211546313129/verify.py",
+    "certificate_json": "certificates/dosage-strategies-delaying-resistance-emerge-22211546313129/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We present an optimal control problem that finds the dosing strategy that maximizes the delay in resistance emergence for a given period of containment treatment.",
+      "label_ko": "식 (12)의 두 세포 수가 같아지는 시점 최대화가 내성세포의 첫 추월을 가장 늦추는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBSeven_v1.0.0.md",
+      "note": "Full mathematical argument in §3 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBSeven_v1.0.0.md. ODE positivity, the integrating factor and strict monotonicity in the dose are supplied in the proof note."
+    },
+    {
+      "id": "algebra",
+      "parent": "root",
+      "label": "Ratio cancellation, first-hit existence by compactness and strict reversal for every equality maximizer.",
+      "label_ko": "형식증명 (Lean 4) · 내성세포가 처음 우세해지는 시점과 마지막 동률의 차이",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ResistanceFirstCrossing.lean",
+      "note": "Ratio cancellation, first-hit existence by compactness and strict reversal for every equality maximizer."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Rational exponential enclosures with geometric remainder, strict endpoint inequalities and Hill expansion.",
+      "label_ko": "수치·기호 검증 (SymPy) · 내성세포가 처음 우세해지는 시점과 마지막 동률의 차이",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dosage-strategies-delaying-resistance-emerge-22211546313129/verify.py",
+      "note": "Rational exponential enclosures with geometric remainder, strict endpoint inequalities and Hill expansion."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/2211-5463.13129",
+    "upstream_url": "https://doi.org/10.1002/2211-5463.13129",
+    "note": "Original seed question retained. ODE positivity, the integrating factor and strict monotonicity in the dose are supplied in the proof note. The proof combines written mathematics with machine checks. No claim of independent peer review or priority.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8091820.1/PMC8091820.1.xml": "ac4e030aa0211424b1b052bc718dabcc8ec36d3de39296c9a8d3ac01bc198117"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBSeven_v1.0.0.md",
+    "seed_detail_sha256": "f3d5e5dc8a12896428433305ad05dd589a01c9d24dd28f05583aa5caa18c1066",
+    "scope": "First emergence during a fixed horizon vs the maximizer of (12) with positive integer times, dose box, spacing and terminal gap, linear PKPD and two clones. Test the general equivalence, distinguish Table 2 simulations.",
+    "seed_open_question": "We present an optimal control problem that finds the dosing strategy that maximizes the delay in resistance emergence for a given period of containment treatment.",
+    "proof_note_sha256": "72ccf7e5731515740e91a0fc67d81c4f6ca91403738412c249427a8782a78c1b"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
