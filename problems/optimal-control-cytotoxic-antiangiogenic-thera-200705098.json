@@ -1,0 +1,116 @@
+{
+  "id": "optimal-control-cytotoxic-antiangiogenic-thera-200705098",
+  "title": "Optimal control of cytotoxic and antiangiogenic therapies on prostate cancer growth",
+  "title_ko": "전립선암의 세포독성·혈관신생 억제 최적제어",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "verified",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Pierluigi Colli et al. (2020), Optimal control of cytotoxic and antiangiogenic therapies on prostate cancer growth, arXiv:2007.05098",
+    "authors": [
+      "Pierluigi Colli",
+      "Hector Gomez",
+      "Guillermo Lorenzo",
+      "Gabriela Marinoschi",
+      "Alessandro Reali",
+      "Elisabetta Rocca"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": "2007.05098",
+    "url": "https://arxiv.org/abs/2007.05098",
+    "target_ref": "arXiv:2007.05098 (math.OC, cs.CE) · LaTeX labels 1–5, J, Uad, Problem (P), 40–46"
+  },
+  "biological_context": "Prostate cancer can be lethal in advanced stages, for which chemotherapy may become the only viable therapeutic option. While there is no clear clinical management strategy fitting all patients, cytotoxic chemotherapy with docetaxel is currently regarded as the gold standard.",
+  "biological_context_ko": "일곱 항을 모두 포함해 전역 최적해의 존재와 근사법을 증명했습니다. 비용이 0인 제어는 나눗셈 없이 끝값과 동률을 구분합니다.",
+  "mathematical_statement": "This situation calls for new delivery strategies and drug compounds enabling an improved therapeutic outcome. Here, we capitalize on our prior work on mathematical modeling of prostate cancer growth subjected to combined cytotoxic and antiangiogenic therapies, and propose an optimal control framework to robustly compute the drug-independent cytotoxic and antiangiogenic effects enabling an optimal therapeutic control of tumor dynamics. Problem (P) has a global minimizer, recoverable by progressively finer finite box searches. The adjoint characterization includes both zero penalty branches and the PSA threshold.",
+  "equations": [
+    "φ_t=λΔφ−F′+(m−U)h′",
+    "σ_t=ηΔσ+S_h+(S_ch−S)φ−(γ_h+γ_ch φ)σ",
+    "p_t=DΔp+α_h+α_ch φ−γ_p p"
+  ],
+  "open_question": "Here, we capitalize on our prior work on mathematical modeling of prostate cancer growth subjected to combined cytotoxic and antiangiogenic therapies, and propose an optimal control framework to robustly compute the drug-independent cytotoxic and antiangiogenic effects enabling an optimal therapeutic control of tumor dynamics.",
+  "open_question_ko": "약물의 종류와 무관하게 두 작용의 시간별·공간별 최적 강도를 어떻게 구하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Both zero and maximum controls are feasible, even if either quadratic weight is zero."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProstateEffectBox.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProstateEffectBox.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-control-cytotoxic-antiangiogenic-thera-200705098/verify.py",
+    "certificate_json": "certificates/optimal-control-cytotoxic-antiangiogenic-thera-200705098/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Here, we capitalize on our prior work on mathematical modeling of prostate cancer growth subjected to combined cytotoxic and antiangiogenic therapies, and propose an optimal control framework to robustly compute the drug-independent cytotoxic and antiangiogenic effects enabling an optimal therapeutic control of tumor dynamics.",
+      "label_ko": "약물의 종류와 무관하게 두 작용의 시간별·공간별 최적 강도를 어떻게 구하는가?",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB13Analysis_v1.0.0.md",
+      "note": "Problem (P) has a global minimizer, recoverable by progressively finer finite box searches. The adjoint characterization includes both zero penalty branches and the PSA threshold. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB13Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Positive-part convexity and box variation, including both signs at zero penalty.",
+      "label_ko": "형식증명 (Lean 4) · 전립선암의 세포독성·혈관신생 억제 최적제어",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProstateEffectBox.lean",
+      "note": "Positive-part convexity and box variation, including both signs at zero penalty."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Phase endpoints, two control gradients, nutrient and PSA couplings.",
+      "label_ko": "수치·기호 검증 (SymPy) · 전립선암의 세포독성·혈관신생 억제 최적제어",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-cytotoxic-antiangiogenic-thera-200705098/verify.py",
+      "note": "Phase endpoints, two control gradients, nutrient and PSA couplings."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2007.05098",
+    "upstream_url": "https://arxiv.org/abs/2007.05098",
+    "note": "Problem (P) has a global minimizer, recoverable by progressively finer finite box searches. The adjoint characterization includes both zero penalty branches and the PSA threshold. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Spatial time-dependent box controls, smooth bounded domain and paper data, all seven nonnegative weights not all zero, including vanishing penalties, terminal and positive-part terms. Global solution and optimality conditions for drug-independent effects.",
+    "seed_open_question": "Here, we capitalize on our prior work on mathematical modeling of prostate cancer growth subjected to combined cytotoxic and antiangiogenic therapies, and propose an optimal control framework to robustly compute the drug-independent cytotoxic and antiangiogenic effects enabling an optimal therapeutic control of tumor dynamics.",
+    "seed_mathematical_statement": "This situation calls for new delivery strategies and drug compounds enabling an improved therapeutic outcome. Here, we capitalize on our prior work on mathematical modeling of prostate cancer growth subjected to combined cytotoxic and antiangiogenic therapies, and propose an optimal control framework to robustly compute the drug-independent cytotoxic and antiangiogenic effects enabling an optimal therapeutic control of tumor dynamics.",
+    "seed_detail_sha256": "12fd55ec9b791825cab66afb41cdcd62a3adf939a4136c240e98919cabcf02c0",
+    "scope_fixed_at": "2026-12-18T19:38:05.822127+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2007.05098": "04b68a4a8c8295816f4e0ff2320eb022009d7a90e5a07cef022541bae9cdf697"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB13Analysis_v1.0.0.md",
+    "proof_note_sha256": "2bb51e1c2c73585b9ebeb079147bed98faa7fc0560d93078c0744930fdeb840b"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

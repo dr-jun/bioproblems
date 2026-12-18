@@ -1,0 +1,123 @@
+{
+  "id": "threshold-awareness-adaptive-cancer-therapy-nalpcbi1012165",
+  "title": "Threshold-awareness in adaptive cancer therapy",
+  "title_ko": "치료비용 한도 안에서의 종양 억제 확률",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 71,
+  "source": {
+    "citation": "Wang M et al. (2024), Threshold-awareness in adaptive cancer therapy, PLoS computational biology",
+    "authors": [
+      "Wang M",
+      "Scott JG",
+      "Vladimirsky A"
+    ],
+    "year": 2024,
+    "doi": "10.1371/journal.pcbi.1012165",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1012165",
+    "target_ref": "PLoS computational biology · PMID:38875286 · Boxes 4–6, Eqs. (2.10)–(2.15), (2.19)–(2.20), §3.2"
+  },
+  "biological_context": "Although adaptive cancer therapy shows promise in integrating evolutionary dynamics into treatment scheduling, the stochastic nature of cancer evolution has seldom been taken into account. Various sources of random perturbations can impact the evolution of heterogeneous tumors, making performance metrics of any treatment policy random as well.",
+  "biological_context_ko": "공통 잡음일 때 식 (2.20)에 사라져야 할 항이 남습니다. 예산에 따른 양 끝값 선택식을 구했지만 수정한 두 모형의 최적 정책은 아직 확정하지 못했습니다.",
+  "mathematical_statement": "Although adaptive cancer therapy shows promise in integrating evolutionary dynamics into treatment scheduling, the stochastic nature of cancer evolution has seldom been taken into account. In this paper, we propose an efficient method for selecting optimal adaptive treatment policies under randomly evolving tumor dynamics. The budget transformation yields an endpoint selector in both examples. The printed stochastic coordinate changes do not in general preserve the original laws, including at the reported equal volatilities.",
+  "equations": [
+    "v_s=max_d (L_d v)/(δ+d)",
+    "Q=Z_S/(Z_S+mZ_R)",
+    "corr=−(1−P)²Q(1−Q)(σ_S−σ_R)[Qσ_S+(1−Q)σ_R]"
+  ],
+  "open_question": "We use a novel Stochastic Optimal Control formulation and Dynamic Programming to find such \"threshold-aware\" optimal treatment policies.",
+  "open_question_ko": "두 확률 모형의 좌표 변환과 남은 예산에 따른 최적 치료 선택이 정확한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Section 3.2 uses two volatilities equal to 0.15. At Q=P=1/2 the printed drift error is 9/6400."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BudgetTumorNoise.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BudgetTumorNoise.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/threshold-awareness-adaptive-cancer-therapy-nalpcbi1012165/verify.py",
+    "certificate_json": "certificates/threshold-awareness-adaptive-cancer-therapy-nalpcbi1012165/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We use a novel Stochastic Optimal Control formulation and Dynamic Programming to find such \"threshold-aware\" optimal treatment policies.",
+      "label_ko": "두 확률 모형의 좌표 변환과 남은 예산에 따른 최적 치료 선택이 정확한가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB13Analysis_v1.0.0.md",
+      "note": "The budget transformation yields an endpoint selector in both examples. The printed stochastic coordinate changes do not in general preserve the original laws, including at the reported equal volatilities. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB13Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Exact common-noise correction, extra factor test and monotonicity of the budget ratio.",
+      "label_ko": "형식증명 (Lean 4) · 치료비용 한도 안에서의 종양 억제 확률",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BudgetTumorNoise.lean",
+      "note": "Exact common-noise correction, extra factor test and monotonicity of the budget ratio."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Itô Hessian, volatility cancellation and budget derivative.",
+      "label_ko": "수치·기호 검증 (SymPy) · 치료비용 한도 안에서의 종양 억제 확률",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/threshold-awareness-adaptive-cancer-therapy-nalpcbi1012165/verify.py",
+      "note": "Itô Hessian, volatility cancellation and budget derivative."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Complete the feedback existence and global value argument with the corrected coefficients at degenerate boundaries and nonsmooth switching sets, including the two examples.",
+      "label_ko": "문제 분해 (로드맵) · 공통 잡음일 때 식 (2.20)에 사라져야 할 항이 남습니다. 예산에 따른 양 끝값 선택식을 구했지만 수정한 두 모형의 최적 정책은 아직 확정하지 못했습니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Complete the feedback existence and global value argument with the corrected coefficients at degenerate boundaries and nonsmooth switching sets, including the two examples."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1012165",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1012165",
+    "note": "The budget transformation yields an endpoint selector in both examples. The printed stochastic coordinate changes do not in general preserve the original laws, including at the reported equal volatilities. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Budget-dependent maximization of hitting probability before failure, both stochastic coordinate changes, stated positive volatilities, success and failure barriers, zero budget and actual threshold feedback.",
+    "seed_open_question": "We use a novel Stochastic Optimal Control formulation and Dynamic Programming to find such \"threshold-aware\" optimal treatment policies.",
+    "seed_mathematical_statement": "Although adaptive cancer therapy shows promise in integrating evolutionary dynamics into treatment scheduling, the stochastic nature of cancer evolution has seldom been taken into account. In this paper, we propose an efficient method for selecting optimal adaptive treatment policies under randomly evolving tumor dynamics.",
+    "seed_detail_sha256": "e7c8c2689bac0324307498d9d53deeac5ccd736a9316cb3cb492a30ba4ac0902",
+    "scope_fixed_at": "2026-12-18T19:38:05.821983+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC11210878.1/PMC11210878.1.xml": "901cc31080dd7265a91d603f4fc99c00c2073d1c39be0950333f0d0dabd85ed5"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB13Analysis_v1.0.0.md",
+    "proof_note_sha256": "2bb51e1c2c73585b9ebeb079147bed98faa7fc0560d93078c0744930fdeb840b"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

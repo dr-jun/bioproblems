@@ -1,0 +1,122 @@
+{
+  "id": "reconciling-flux-experiments-quantitat-temcr202102020",
+  "title": "Reconciling Flux Experiments for Quantitative Modeling of Normal and Malignant Hematopoietic Stem/Progenitor Dynamics",
+  "title_ko": "조혈줄기세포 표지 실험의 해석",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 54,
+  "source": {
+    "citation": "Munetomo Takahashi et al. (2021), Reconciling Flux Experiments for Quantitative Modeling of Normal and Malignant Hematopoietic Stem/Progenitor Dynamics, Stem cell reports",
+    "authors": [
+      "Munetomo Takahashi",
+      "Melania Barile",
+      "Richard H Chapple",
+      "Yu-Jung Tseng",
+      "Daisuke Nakada"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.stemcr.2021.02.020",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.stemcr.2021.02.020",
+    "target_ref": "Stem cell reports · PMID:33770496 · Eqs. (1)–(5), (8), Figs. 2–4"
+  },
+  "biological_context": "Hematopoiesis serves as a paradigm for how homeostasis is maintained within hierarchically organized cell populations. However, important questions remain as to the contribution of hematopoietic stem cells (HSCs) toward maintaining steady state hematopoiesis.",
+  "biological_context_ko": "같은 분화 속도에서도 표지 위치가 달라지면 하류 세포의 관측 속도가 달라집니다. 실제 표본의 수치 적합은 남았습니다.",
+  "mathematical_statement": "A number of in vivo lineage labeling and propagation studies have given rise to contradictory interpretations, leaving key properties of stem cell function unresolved. Common kinetic rates can support different apparent downstream fluxes. Exact compatibility equations and the full asymptotic clone criterion include tied growth rates. Empirical parameter estimates are not recovered here.",
+  "equations": [
+    "fᵢ′=αᵢ₋₁ nᵢ₋₁(fᵢ₋₁−fᵢ)/nᵢ",
+    "gᵢ=(m−1)λᵢ−κᵢ"
+  ],
+  "open_question": "A number of in vivo lineage labeling and propagation studies have given rise to contradictory interpretations, leaving key properties of stem cell function unresolved.",
+  "open_question_ko": "표지 방법에 따라 관찰 결과가 달라도 하나의 분화 속도로 설명되는가? 돌연변이 세포의 장기 존속 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At equal counts, label fractions (1,0) or (0,1) in the two HSC pools give equal pooled frequency but unequal downstream slopes."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowLabelFlux.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowLabelFlux.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/reconciling-flux-experiments-quantitat-temcr202102020/verify.py",
+    "certificate_json": "certificates/reconciling-flux-experiments-quantitat-temcr202102020/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A number of in vivo lineage labeling and propagation studies have given rise to contradictory interpretations, leaving key properties of stem cell function unresolved.",
+      "label_ko": "표지 방법에 따라 관찰 결과가 달라도 하나의 분화 속도로 설명되는가? 돌연변이 세포의 장기 존속 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB13Analysis_v1.0.0.md",
+      "note": "Common kinetic rates can support different apparent downstream fluxes. Exact compatibility equations and the full asymptotic clone criterion include tied growth rates. Empirical parameter estimates are not recovered here. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB13Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Frequency cancellation, pooled output and downstream derivatives, and the neutral multiplier.",
+      "label_ko": "형식증명 (Lean 4) · 조혈줄기세포 표지 실험의 해석",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowLabelFlux.lean",
+      "note": "Frequency cancellation, pooled output and downstream derivatives, and the neutral multiplier."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Chain transfer function for all four states, repeated pole and threshold test.",
+      "label_ko": "수치·기호 검증 (SymPy) · 조혈줄기세포 표지 실험의 해석",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/reconciling-flux-experiments-quantitat-temcr202102020/verify.py",
+      "note": "Chain transfer function for all four states, repeated pole and threshold test."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Fit and test the actual pooled time series, including inferred reporter ratios, independent validation and the numerical mutation cutoffs in Fig. 4.",
+      "label_ko": "문제 분해 (로드맵) · 같은 분화 속도에서도 표지 위치가 달라지면 하류 세포의 관측 속도가 달라집니다. 실제 표본의 수치 적합은 남았습니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Fit and test the actual pooled time series, including inferred reporter ratios, independent validation and the numerical mutation cutoffs in Fig. 4."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.stemcr.2021.02.020",
+    "upstream_url": "https://doi.org/10.1016/j.stemcr.2021.02.020",
+    "note": "Common kinetic rates can support different apparent downstream fluxes. Exact compatibility equations and the full asymptotic clone criterion include tied growth rates. Empirical parameter estimates are not recovered here. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Constant common kinetics, four compartments, reporter-specific initial labels and pooled HSC observations. Resolve flux compatibility, identifiability, mutation thresholds and quantitative reconciliation of the experiments.",
+    "seed_open_question": "A number of in vivo lineage labeling and propagation studies have given rise to contradictory interpretations, leaving key properties of stem cell function unresolved.",
+    "seed_mathematical_statement": "A number of in vivo lineage labeling and propagation studies have given rise to contradictory interpretations, leaving key properties of stem cell function unresolved.",
+    "seed_detail_sha256": "e42def5ce6d5b7df2866b0d759d94173851d4311d768a7d8f6ac4bb12c455e29",
+    "scope_fixed_at": "2026-12-18T19:38:05.822194+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8072066.1/PMC8072066.1.xml": "84a8c6aabdeaabf630db2ccf343d1c095487b2027702cf6ae46a2e5df25cd49d"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB13Analysis_v1.0.0.md",
+    "proof_note_sha256": "2bb51e1c2c73585b9ebeb079147bed98faa7fc0560d93078c0744930fdeb840b"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}
