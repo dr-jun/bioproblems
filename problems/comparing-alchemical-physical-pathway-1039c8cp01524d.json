@@ -1,0 +1,126 @@
+{
+  "id": "comparing-alchemical-physical-pathway-1039c8cp01524d",
+  "title": "Comparing Alchemical and Physical Pathway Methods for Computing the Absolute Binding Free Energy of Charged Ligands",
+  "title_ko": "[약리] 하전 리간드 단백질-리간드 절대 결합 자유에너지 연금술(DDM)·물리경로(PMF) 비교 이론: 명시적 결합부위 부피·가우시안/보레쉬 구속적분·경로독립성·Woo–Roux 곡률보정·주기경계 정전 유한크기 보정 형식검증과 원논문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Deng N, Cui D, Zhang BW, Xia J, Cruz J & Levy R (2018), Comparing Alchemical and Physical Pathway Methods for Computing the Absolute Binding Free Energy of Charged Ligands, Physical Chemistry Chemical Physics (PCCP) 20(25):17081–17092, doi:10.1039/c8cp01524d",
+    "authors": [
+      "Nanjie Deng",
+      "Di Cui",
+      "Bin W. Zhang",
+      "Junchao Xia",
+      "Jeffrey Cruz",
+      "Ronald Levy"
+    ],
+    "year": 2018,
+    "doi": "10.1039/c8cp01524d",
+    "arxiv": null,
+    "url": "https://doi.org/10.1039/c8cp01524d",
+    "target_ref": "Physical Chemistry Chemical Physics (PCCP) 20(25):17081–17092 · PMC6061996 · PMID:29896599 · Eqs. (1)–(17) (36 display equations), Tables 1–3"
+  },
+  "biological_context": "Accurately predicting absolute protein–ligand binding free energies (ΔG°_bind) for charged drug molecules is a central challenge in computational biophysics and structure-based antiviral drug discovery, because carboxylate and other ionized pharmacophores incur ~100–180 kcal/mol aqueous desolvation costs that must be balanced against equally large intermolecular receptor–ligand electrostatic interactions and periodic-box lattice-sum artifacts. Deng et al. (2018, Phys. Chem. Chem. Phys. 20:17081–17092, PMC6061996) rigorously formulate and compare the alchemical Double Decoupling Method (DDM) with an explicit flat-bottom binding-site volume V_site alongside harmonic restraints, and the physical Potential of Mean Force (PMF) pulling pathway (reconciled with Woo & Roux 2005), benchmarking both methods with Rocklin et al. (2013) periodic-box electrostatic finite-size corrections on three anionic allosteric HIV-1 integrase inhibitors (ALLINIs: KF134, KF116, BI-224436) targeting the catalytic core domain (CCD) dimer interface.",
+  "biological_context_ko": "하전된 약물 분자의 단백질-리간드 절대 결합 자유에너지(ΔG°_bind)를 정밀하게 예측하는 것은 계산생물물리학 및 구조기반 항바이러스 신약개발의 핵심 난제입니다. 카복실레이트 등 하전 약리단은 수용액에서 ~100–180 kcal/mol에 달하는 거대한 탈용매화 에너지 비용을 수반하며, 이는 수용체-리간드 정전기 상호작용 및 주기경계조건(PBC) 격자합 오차와 정밀하게 상쇄되어야 합니다. Deng 등(2018, PCCP 20:17081–17092, PMC6061996)은 조화 구속 퍼텐셜과 명시적 결합부위 부피 V_site 지시함수를 결합한 연금술적 이중분리법(DDM)과 물리적 평균력 퍼텐셜(PMF) 경로 공식(Woo & Roux 2005 공식과의 동치성 규명 포함)을 정립하고, Rocklin 등(2013)의 주기경계 정전 유한크기 보정을 적용해 HIV-1 인테그레이즈 촉매핵심도메인(CCD) 이합체 알로스테릭 저해제(ALLINI) 3종(KF134, KF116, BI-224436)의 절대 결합 친화도를 비교 평가했습니다.",
+  "mathematical_statement": "For the statistical-mechanical absolute binding free energy theory and HIV-1 integrase ALLINI benchmark of Deng et al. (2018, PMC6061996, 36 display equations Eqs. 1–17, Tables 1–3): (1) **DDM Thermodynamic Cycle Exactness, Restraint Independence & Volume Invariance (Eqs. 1–5, 15–16)**: prove exact telescoping cancellation of all intermediate restrained/decoupled configuration integrals (`Z_{R...L,N}^{V_site}`, `Z_{R,N...L_gas}^{V_site}`, `Z_{R,N+L_gas}^{V_site}`, `Z_{L_gas}`) yielding `ΔG°_DDM = ΔG°_exact = -k_B T ln((V/V_0) Z_{RL,N} Z_{0,N} / (Z_{R,N} Z_{L,N}))`, exact restraint-independence, exact cancellation of BOTH simulation box volume `V` and binding-site prefactor `V_site` in Eq. (5) (`ΔG_restr^gas = -k_B T ln(J_site / V_0)`), exact standard-state transformation `ΔG°(V_0') - ΔG°(V_0) = k_B T ln(V_0' / V_0)`, and exact Coulomb + Lennard-Jones alchemical decomposition (Eqs. 15–16); (2) **Exact 1D/3D/6-DOF Harmonic Gaussian Restraint Integrals, Flat-Bottom Truncation & Monotonicity (Eqs. 5–6, 10.2–10.3, 11)**: prove via real Lebesgue integration in Mathlib the 1D shifted Gaussian integral `sqrt(2π k_B T / k_r)` and the 3D spherical harmonic integral `4π ∫_0^∞ r² exp(-k_r r² / (2 k_B T)) dr = (2π k_B T / k_r)^{3/2}` (Eq. 6), strict positivity and monotonicity of finite spherical flat-bottom truncation `0 < J_site(R_1) < J_site(R_2) < J_∞` (strictly increasing `ΔG_restr^gas`, reproducing `3.239 kcal/mol` and `+0.05085 kcal/mol` at `R = 2 Å, k_r = 1 kcal/(mol Å²)`), and exact `HasDerivAt` sensitivities `∂ΔG_restr^gas/∂k_r = 3 k_B T / (2 k_r) > 0`, `∂ΔG_restr^bulk/∂k_i = k_B T / (2 k_i) > 0`, and `∂ΔG_restr^bulk/∂r* = -2 k_B T / r* < 0`; (3) **Alchemical–Physical Path Independence (`ΔG°_PMF = ΔG°_DDM = ΔG°_exact`) & Triple Gauge Invariance of Eq. (11) (Eqs. 7–11)**: prove single-box dilute-transfer cancellation of `Z_{0,N}` (Eqs. 7–8), exact telescoping closure of Eq. (9) proving `ΔG°_PMF = ΔG°_DDM = ΔG°_exact`, exact box-volume `V` cancellation with Eq. (10.3), and triple gauge invariance of Eq. (11): exact algebraic elimination of radial force constant `k_r`, PMF zero-point shift invariance `w(r) ↦ w(r) + c`, and bulk reference radius `r*`-invariance under `w(r*) = w_0 - k_B T ln(r*^2)`; (4) **Exact Difference Identity vs. Woo & Roux (2005) & Spherical-Jacobian Curvature Correction (Eqs. 12–14.2)**: prove the general difference identity `ΔG°_Deng - ΔG°_WR = k_B T ln(J_a / J_a^stiff) + k_B T ln(J_o / J_o^stiff)`, exact stiff-restraint equivalence (Eqs. 13–14.2), and via Mathlib's Fourier–Gaussian integral prove `∫_{-∞}^∞ sin(θ_0 + u) exp(-k_θ u² / (2 k_B T)) du = sin(θ_0) sqrt(2π k_B T / k_θ) exp(-k_B T / (2 k_θ))`, yielding exact curvature shift `-(k_B T)² / 2 · (1/k_θ + 1/k_Θ) < 0` (verified to `1.67×10⁻¹⁶` against SciPy `[0, π]` quadrature); (5) **Rocklin et al. (2013) Periodic-Box Electrostatic Finite-Size Scaling & Cancellation (Eq. 17, Ref. 19)**: prove exact four-term decomposition (`ΔΔG_NET + ΔΔG_USV + ΔΔG_DSC + ΔΔG_RIP`), exact vanishing at `Q_L = 0`, exact `O(1/L)` cancellation when `Q_R = 0` and `L_comp = L_bulk = L`, exact `A_1/L + A_3/L^3` decomposition with `A_1 ∝ Q_R Q_L`, strictly opposite signs of `ΔG_NET` and `ΔG_USV` with exact cancellation radius `R_I / L = sqrt(3 |ξ_EW| / (4π (ε_S - 1)))` (`0.084` for TIP3P `ε_S = 97`), strictly negative anionic discrete-solvent shift `ΔΔG_DSC < 0` when protein excluded volume dominates, and thermodynamic-limit convergence `ΔG_elec_corr(L) → 0` as `L → ∞`; (6) **Formal Audit & Repairs of Verbatim Published Errata 1–5 (`PMC6061996.xml`)**: **Erratum 1 (`M34`, after Eq. 4.4)** reverse-ensemble Zwanzig formula `+k_B T ln ⟨exp(+U/(k_B T))⟩_{U_restr}` printed for an unrestrained `λ_restr = 0` simulation (proved via strict discrete Cauchy–Schwarz to strictly overestimate `ΔG_restr^bound` on any non-constant `λ = 0` ensemble), **Erratum 2 (`FD9`/`M40`, Eq. 5)** missing `=` sign doubling `ΔG_restr^gas` (`6.46` vs `3.23 kcal/mol`), **Erratum 3 (`FD20`/`M91`, Eq. 10.2.6)** missing minus sign in `exp(+H/(k_B T))` inflating Boltzmann weight by `exp(2H/(k_B T)) > 1`, **Erratum 4 (`M138`, before Eq. 14.1)** missing factor `1/2` in inline Gaussian integral yielding `sqrt(π k_B T / k_ξ)` off by `sqrt(2)` per DOF (`+(5/2) k_B T ln 2 ≈ +1.033 kcal/mol` 5-DOF shift at `300 K`), and **Erratum 5 (`M143`, PMF setup)** angular force constants printed as `1000 kJ rad⁻¹ mol⁻¹` instead of `kJ rad⁻² mol⁻¹` (leaving angle exponent `+1` in `U_θ` and `-5/2` in Eq. 11); (7) **HIV-1 Integrase ALLINI Benchmark Tables 1–3 & Erratum 6 (`FD36`/`M155`, `T3`/`M200`)**: prove exact Table 2–3 closures, audit **Erratum 6** (Eq. 17 prints `G_Coulomb` without `ΔΔ`; Table 3 Row 1 misprints `ΔG_{decoupl-Coulomb}^{bulk}` instead of `-ΔG_{decoupl-Coulomb}^{bound}`, causing `211.46`, `359.30`, and `183.10 kcal/mol` errors if read literally), prove `>98.3%` electrostatic desolvation cancellation (`99.57%` KF134, `99.50%` KF116, `98.35%` BI-224436) and `>8×` nonpolar LJ dominance (`24.89×`, `11.67×`, `8.20×`), and prove PMF preserves experimental affinity rank order while DDM inverts KF134 vs. KF116 (with exact Table 1 KF116 DDM error `1.5` vs. printed `1.6 kcal/mol`).",
+  "equations": [
+    "ΔG°_DDM = ΔG°_PMF = ΔG°_exact = -k_B T ln((V/V_0) Z_{RL,N} Z_{0,N} / (Z_{R,N} Z_{L,N})),   ΔG_restr^gas = -k_B T ln(J_site / V_0)",
+    "4π ∫_0^∞ r² exp(-k_r r² / (2 k_B T)) dr = (2π k_B T / k_r)^{3/2},   ∂ΔG_restr^gas/∂k_r = 3 k_B T / (2 k_r) > 0",
+    "ΔG°_Deng - ΔG°_WR = k_B T ln(J_a / J_a^stiff) + k_B T ln(J_o / J_o^stiff) = -(k_B T)²/2 · (1/k_θ + 1/k_Θ) < 0",
+    "ΔG_elec_corr^finite_size(L, L) = A_1 / L + A_3 / L³ → 0 (L → ∞),   A_1 = -(ξ_EW / (4π ε_0 ε_S)) Q_R Q_L  (= 0 when Q_R = 0 or Q_L = 0)",
+    "ΔG_restr^bound = -k_B T ln ⟨exp(-U/(k_B T))⟩_0 = +k_B T ln ⟨exp(+U/(k_B T))⟩_U < +k_B T ln ⟨exp(+U/(k_B T))⟩_0  (non-constant U)"
+  ],
+  "open_question": "Establishing non-asymptotic sampling-error and variance bounds for alchemical DDM decoupling of high-charge ligands versus explicit-solvent PMF umbrella sampling in flexible protein pockets, proving rigorous finite-size convergence rates for inhomogeneous protein–solvent dielectric boundaries beyond continuum Poisson–Boltzmann APBS residual integrated potential estimates, and designing automatic collision-free minimum-free-energy pulling paths for bulky ligands (such as BI-224436's tricyclic arene in HIV-1 integrase) with provable hysteresis bounds remain open.",
+  "open_question_ko": "유연한 단백질 결합 포켓 내에서 고하전 리간드의 연금술 DDM 분리 시뮬레이션과 명시적 용매 PMF 우산 샘플링의 비점근적 샘플링 분산·오차 한계 규명, 연속체 Poisson–Boltzmann(APBS) 잔여적분퍼텐셜(RIP) 근사를 넘어서는 비균질 단백질-용매 유전 경계의 엄밀한 유한크기 수렴속도 증명, 그리고 부피가 큰 리간드(예: HIV-1 인테그레이즈의 BI-224436 삼환식 방향족 고리)에서 충돌 없는 최소 자유에너지 인출 경로의 자동 탐색 및 이력현상 오차 상계 증명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete physical parameter and benchmark witnesses in Lean 4 (`witnessThermo`, `witnessPMFRestraints`, `witnessHIV1Elec`, `witnessTable2KF134`, `witnessTable2KF116`, `witnessTable2BI224436`, `witnessTable3KF134`, `witnessTable3KF116`, `witnessTable3BI224436`) and SymPy+SciPy: `T = 300 K` (`k_B T = 0.59616 kcal/mol`), `V_0 = 1660 A^3` (`C° = 1/1660`), `k_r = k_ang = 1000`, HIV-1 integrase CCD dimer + carboxylate ligand charge change `(Q_R + Q_L)^2 - Q_R^2 = -3` (`Q_R = +2, Q_L = -1`), exact Table 2–3 closures (`-7.0`, `-9.8`, `-12.5 kcal/mol`), and repaired Eq. (11) dimensional exponent `eq11LogArgDim (-2) = ⟨0, 0, 0⟩`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlchemicalPhysicalBindingFreeEnergy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlchemicalPhysicalBindingFreeEnergy.lean"
+    ],
+    "certificate_script": "certificates/comparing-alchemical-physical-pathway-1039c8cp01524d/verify.py",
+    "certificate_json": "certificates/comparing-alchemical-physical-pathway-1039c8cp01524d/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Statistical-mechanical absolute binding free energy of charged ligands: explicit-V_site DDM vs. physical PMF path independence, Gaussian/Boresch restraint integrals, Woo & Roux curvature shift, Rocklin finite-size scaling & 6 published-paper errata",
+      "label_ko": "하전 리간드 절대 결합 자유에너지 통계역학 이론: 명시적 V_site DDM vs. 물리경로 PMF 경로독립성·가우시안/보레쉬 구속적분·Woo–Roux 곡률보정·Rocklin 정전 유한크기 스케일링 및 원논문 6개 오류 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (DDM cycle exactness & V/V_site cancellation, exact 1D/3D/6-DOF Gaussian restraint integrals & monotonicity, alchemical-physical path independence & triple gauge invariance of Eq. 11, Woo & Roux difference identity & Fourier-Gaussian curvature shift, Rocklin finite-size O(1/L) & O(1/L^3) scaling & neutral cancellation, verbatim Errata 1–5 audit, and HIV-1 integrase Tables 1–3 & Erratum 6 audit) are formally proved in Lean 4 & SymPy+SciPy; non-asymptotic MD variance bounds, atomistic dielectric boundary finite-size convergence, and hysteresis-free PMF path finding for bulky ligands remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 statistical-mechanical theorem suites and 6 verbatim published-paper errata with repairs (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 통계역학 정리군 및 원논문 6개 오류 감사·보정 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlchemicalPhysicalBindingFreeEnergy.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, including real Lebesgue & Fourier-Gaussian integrals, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy quadrature verification of all 7 theorem suites and 6 published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 6개 오류 감사 항목에 대한 SymPy 기호 및 SciPy 수치적분 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/comparing-alchemical-physical-pathway-1039c8cp01524d/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix e902625019c2)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-asymptotic sampling-variance bounds for charged-ligand DDM vs. PMF, inhomogeneous dielectric finite-size convergence beyond continuum PB, and automated collision-free PMF path optimization",
+      "label_ko": "하전 리간드 DDM·PMF 비점근적 샘플링 분산 상계, 연속체 PB를 넘어서는 비균질 유전 유한크기 수렴성 및 충돌 없는 자동 PMF 경로 최적화",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational biophysics and statistical-mechanics sampling problem extending Deng et al. (2018)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1039/c8cp01524d",
+    "upstream_url": "https://doi.org/10.1039/c8cp01524d",
+    "note": "Original BioProblems formalization and analytical audit of Deng, Cui, Zhang, Xia, Cruz & Levy (2018), Phys. Chem. Chem. Phys. 20(25):17081–17092, PMC6061996, PMID:29896599, DOI:10.1039/c8cp01524d (36 display equations Eqs. 1–17, Tables 1–3), authored by @dr-jun. Documents 6 rigorously verified published errata (all checked verbatim against raw MathML in PMC6061996.xml) plus structural statistical-mechanics theorems: (1) Erratum 1 (M34, after Eq. 4.4): prints the reverse-ensemble Zwanzig formula Delta G_restr^bound = +k_B T ln <exp(+U_restr/(k_B T))>_{U_restr} while instructing evaluation from a single unrestrained lambda_restr = 0 simulation (whose exact forward formula is -k_B T ln <exp(-U_restr/(k_B T))>_0); applying the printed +k_B T ln <exp(+U/(k_B T))> on a non-constant lambda_restr = 0 ensemble is proved via strict Cauchy-Schwarz to strictly overestimate Delta G_restr^bound; (2) Erratum 2 (FD9/M40, Eq. 5): omits the '=' sign between the partition-ratio logarithm and its 3-term expansion, concatenating two equal expressions into 2 Delta G_restr^gas != Delta G_restr^gas whenever J_site != V_0 (doubling Table 3's 3.23 to 6.46 kcal/mol); (3) Erratum 3 (FD20/M91, Eq. 10.2.6): omits the minus sign in the Boltzmann factor exp(+H/(k_B T)) of the first integral, inflating the integrand by exp(2 H / (k_B T)) > 1 for every H > 0 and contradicting Eq. 10.2.5 and the RHS of Eq. 10.2.6; (4) Erratum 4 (M138, inline Gaussian before Eq. 14.1): omits the factor 1/2 in exp(-k_xi (xi - xi_0)^2 / (k_B T)) = (2 pi k_B T / k_xi)^(1/2), whereas the exact integral is (pi k_B T / k_xi)^(1/2), off by sqrt(2) per DOF and producing an exact 5-DOF free-energy shift +(5/2) k_B T ln 2 (+1.033 kcal/mol at 300 K); (5) Erratum 5 (M143, PMF setup): reports angular harmonic force constants as 1000 kJ rad^-1 mol^-1 instead of kJ rad^-2 mol^-1, leaving angle exponent +1 in U_theta and -5/2 inside Eq. (11)'s dimensionless logarithm; (6) Erratum 6 (FD36/M155 Eq. 17 & T3/M200 Table 3 Row 1): Eq. (17) omits DeltaDelta on G_Coulomb, and Table 3 Row 1 mislabels -Delta G_{decoupl-Coulomb}^{bound} (-105.5, -179.2, -92.3 kcal/mol) as Delta G_{decoupl-Coulomb}^{bulk} (identical to Row 3!), causing 211.46, 359.30, and 183.10 kcal/mol errors if read literally; Table 1 also yields exact KF116 DDM unsigned error 1.5 kcal/mol vs. printed 1.6 kcal/mol in the Abstract/Results. Structural theorems proved: exact DDM=PMF=exact path independence, real Lebesgue 1D/3D Gaussian restraint integrals & flat-bottom monotonicity, triple gauge invariance of Eq. (11) (k_r, zero-point shift, bulk r*), exact Fourier-Gaussian curvature shift -(k_B T)^2/2 * (1/k_theta + 1/k_Theta) vs. Woo & Roux (2005), and Rocklin O(1/L) & O(1/L^3) finite-size cancellation & thermodynamic limit."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

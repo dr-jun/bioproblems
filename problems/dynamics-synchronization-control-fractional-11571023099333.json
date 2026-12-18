@@ -1,0 +1,121 @@
+{
+  "id": "dynamics-synchronization-control-fractional-11571023099333",
+  "title": "Dynamics and synchronization control of fractional conformable neuron system",
+  "title_ko": "[뇌과학] 등각 분수계 FitzHugh-Nagumo 뉴런 계의 동역학·아도미안 분해·전기적 결합 및 리아푸노프 동기화 제어: 시간 재매개화·아임계 호프 분기·전역 지수 동기화 형식검증과 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Saçu İE (2024), Dynamics and synchronization control of fractional conformable neuron system, Cognitive Neurodynamics 18:1833–1848, doi:10.1007/s11571-023-09933-3",
+    "authors": [
+      "İbrahim Ethem Saçu"
+    ],
+    "year": 2024,
+    "doi": "10.1007/s11571-023-09933-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11571-023-09933-3",
+    "target_ref": "Cognitive Neurodynamics 18:1833–1848 · PMC11333422 · PMID:39170599 · Eqs. (1)–(23), Figs. 1–11"
+  },
+  "biological_context": "Electrical gap-junction synapses enable rapid, nearly lag-free intercellular ionic current transmission and rhythmic synchronization across biological neuronal populations such as brainstem respiratory pacemakers. Saçu (2024, Cognitive Neurodynamics 18:1833–1848, PMC11333422) formulates a fractional conformable FitzHugh–Nagumo (FHN) excitable neuron model (with standard biophysical parameters a = 0.7, b = 0.8, c = 3), applies the Adomian Decomposition Method (ADM) for series integration, investigates external stimulus current I_e and conformable fractional order α ∈ (0, 1] as bifurcation parameters, analyzes uncontrolled gap-junction electrical coupling between two conformable FHN neurons across coupling strengths C_e ∈ [-1, 1], derives a Lyapunov feedback controller K_C intended to guarantee synchronization independent of C_e, and validates the numerical dynamics on a Texas Instruments F28335 Delfino DSP board.",
+  "biological_context_ko": "전기적 간극연접(gap junction) 시냅스는 뇌간 호흡 박동조율 신경망 등 생물학적 뉴런 집단에서 지연이 거의 없는 빠른 이온 전류 전달과 리듬 동기화를 가능하게 합니다. Saçu(2024, Cognitive Neurodynamics 18:1833–1848, PMC11333422)는 등각 분수계 미분(conformable fractional derivative)을 적용한 FitzHugh–Nagumo(FHN) 흥분성 뉴런 모형(a = 0.7, b = 0.8, c = 3)을 정식화하고, 아도미안 분해법(ADM) 급수 해법으로 외부 자극 전류 I_e 및 분수 차수 α ∈ (0, 1]에 따른 발화 동역학을 분석했으며, 두 등각 FHN 뉴런의 무제어 전기적 결합(C_e ∈ [-1, 1])과 C_e에 무관한 동기화를 목표로 한 리아푸노프 제어기 K_C를 설계하여 TI F28335 Delfino DSP 보드로 실험 검증했습니다.",
+  "mathematical_statement": "For the fractional conformable FitzHugh–Nagumo (FHN) neuron, Adomian decomposition, electrical coupling, and Lyapunov synchronization control framework of Saçu (2024, PMC11333422, Eqs. 1–23, Figs. 1–11): (1) **Conformable Fractional Calculus Operational Laws & Eqs. (1)–(3) FTC Anchor-Mismatch Audit (Erratum 1)**: prove exact equivalence of the Eq. (1) limit definition `T_t^α g(t) = lim_{ε→0} (g(t + ε t^{1-α}) - g(t))/ε` with `t^{1-α} g'(t)`, prove all 5 operational rules (representation, power rule, linearity, Leibniz product rule, quotient rule) and the exact Eq. (5) `n`-fold shifted integral recurrence `(I_{t0}^α)^n C_0 = C_0 (t - t_0)^{nα}/(n! α^n)`; audit **Erratum 1** (pairing Eq. 1's zero-anchored `T_t^α` with Eq. 2's `t_0`-shifted `I_{t0}^α` strictly violates Eq. 3's FTC for every `0 < α < 1`, `0 < t_0 < t`: on `g(x) = x^α/α`, `T_t^α g = 1` identically yet `I_{t0}^α(1) - (g(t) - g(t_0)) = ((t - t_0)^α + t_0^α - t^α)/α > 0` by strict `rpow` subadditivity, repaired via matched anchors `T_{t0}^α` and `I_{t0}^α`), and note **Erratum 2** (typographic integer superscripts in Eq. 4 `I_{t0}^n … I_{t0}^1` for `α_n … α_1` and Eq. 12 `T_{t0}^1 y_1, T_{t0}^2 y_2` for `α_1, α_2`); (2) **Exact Time-Reparameterization Equivalence & Piecewise Step-Reset ADM Speed Paradox (Eqs. 1–2, 5, 11–12, Fig. 2)**: prove that `y_i(t) = Y_i(t^α/α)` (zero-anchored) and `Y_i((t - t_0)^α/α)` (`t_0`-shifted) convert any classical FHN solution into an exact conformable FHN solution (rigorously explaining qualitative phase-portrait and bifurcation invariance across `α`); prove that under the **true** zero-anchored conformable ODE over `[0, 100]`, instantaneous speed `ds/dt = t^{α-1}` strictly decreases and total conformal time `s(100, α) = 100^α/α` strictly **decreases** as `α` drops (`20 < 42.16 < 58.96 < 83.61 < 100`), whereas re-anchoring Eq. (2)/(5)'s shifted operator `I_{t_k}^α` at every mesh step `0 < h < 1` rescales the classical ODE by `Λ(h, α) = h^{α-1}/α` (`∂Λ/∂α < 0`, reproducing Fig. 2's frequency increase with decreasing `α`—`1.49×, 3.32×, 7.50×, 63.25×` at `h = 0.001`—while diverging to `+∞` as `h → 0+`, proving mesh inconsistency); (3) **FHN Resting Equilibrium Uniqueness, Bounded Hopf Window & Subcriticality at `I_e = 0.34` (Eq. 12, Fig. 1)**: prove that for `0 < b < 1`, `Φ(y_1) = y_1^3/3 + (1/b - 1) y_1 + a/b` is strictly increasing and bijective onto `ℝ` (unique equilibrium for every `I_e`), `det(J(y_1)) = (1 - b) + b y_1^2 ≥ 1 - b > 0` globally (no saddle-node bifurcations), and linear instability holds strictly on the bounded window `(I_{e,H}^-, I_{e,H}^+)` (depolarization block above `I_{e,H}^+`); at Saçu's `a = 7/10, b = 4/5, c = 3`, prove `y_{1,H}^2 = 41/45`, `0.346 < I_{e,H}^- = 7/8 - 299√205/8100 < 0.347`, `1.403 < I_{e,H}^+ < 1.404`, so at Fig. 1g/i's firing benchmark `I_e = 0.34 < I_{e,H}^-` the unique resting equilibrium is still Hurwitz-stable, and prove the exact Guckenheimer–Holmes first Lyapunov coefficient `a_GH(b, c) = c^3 (c^2 (2b - 1) - b^2) / (8 (c^2 - b^2)) = 3213/1672 > 0` (strictly subcritical Hopf bifurcation explaining bistable spiking at `I_e = 0.34`); (4) **Exact Eq. (14) Adomian Polynomials & Eq. (15) Order-Matching (Eqs. 6–15)**: prove the generating-function expansion recovering all 5 cubic Adomian polynomials `A_0 … A_4` in Eq. (14), weighted homogeneity under `y_m ↦ s^m y_m`, exact Eq. (13) splitting, exact `HasDerivAt` / shifted conformable ODE recurrence for explicit iterates `y^(0), y^(1), y^(2)` in `s = (t - t_0)^α/α`, and `O(s^2)` residual vanishing of the `K = 2` partial sum; (5) **Uncontrolled Electrical Coupling Sync, Transverse Saddle Instability & Eq. (17) SD Audit (Eqs. 16–17, Erratum 3)**: prove global cubic monotonicity `(y_1^3 - z_1^3)(y_1 - z_1) ≥ 0` and exact weighted-energy cross-term cancellation (`V_unc = (1/2)(e_1^2/c + c e_2^2)`), yielding **unconditional global conformable exponential synchronization** whenever `C_e > c/2` (`C_e > 3/2` for `c = 3`); prove the exact negative-coupling transverse saddle threshold `det(J_⊥(0, C_e)) < 0 ⇔ C_e < -c(1 - b)/(2b)` (`-3/8`, yielding `det = -1/75 < 0` and a positive real unstable transverse eigenvalue at Fig. 4's `C_e = -0.4`); and audit **Erratum 3** (Eq. 17 divides the already-`1/N`-averaged population variance by an extra `N - 1`, giving `(σ_e^{Eq17})^2 = Var_pop/(N - 1) = Var_sample/N`: coincidentally equal to population SD `|u - v|/2` at `N = 2`, strictly biased downward for every `N ≥ 3`, e.g. `1/3 < 2/3 < 1` on `[0, 1, 2]`); (6) **Lyapunov Controller Audit (Erratum 4) & Rigorous Strict Completion (Eqs. 18–23)**: prove `K_C^{Eq23}` cancels `C_e`, `I_e`, `a`, and `y_1^3 - z_1^3` identically to yield `T^α e_1 = -e_2/c`, `T^α e_2 = (e_1 - b e_2)/c` and `T^α V_L = -(b/c) e_2^2 ≤ 0`; audit **Erratum 4** (`T^α V_L` vanishes identically on the entire nonzero `e_1`-axis where `V_L = e_1^2/2 > 0`, refuting any strict decay inequality `T^α V_L ≤ -λ V_L` on `V_L` alone); then rigorously **complete** the global exponential synchronization proof for verbatim Eq. (23) via the unconditional Hurwitz spectrum (`-2/15 ± i √21/15` at benchmark) and exact Lyapunov-equation matrix `W(e_1, e_2) = (c/(4b))((2 + b^2) e_1^2 - 2 b e_1 e_2 + 2 e_2^2)` satisfying `T^α W = -V_L ≤ -λ_W W` (`λ_W = 20/129`), plus prove monotone Euclidean contraction for the proportionally damped repair `K_C^(k) = K_C^{Eq23} + k e_1` (`k > 0`); (7) **Global SOS Dissipativity, Absorbing Ellipsoid & Fractional Sync Crossover**: prove the exact SOS identity `T^α E_FHN ≤ -(b/c) E_FHN + R` (preserved by passive coupling `C_e ≥ 0` via `-(C_e/c)(y_1 - z_1)^2 ≤ 0`), yielding a finite globally absorbing ellipsoid (`R/μ = 9829/1152` at benchmark, ruling out blow-up for all `I_e, α`), and prove the exact fractional-order synchronization crossover time `t_* = (α_2/α_1)^{1/(α_2 - α_1)} ∈ (e^{1/α_2}, e^{1/α_1})` (`t_* = (19/15)^5 ≈ 3.261 < 4 < 100` for Fig. 7's `α_1 = 0.75, α_2 = 0.95`) separating early-time conformable acceleration from late-time slowdown.",
+  "equations": [
+    "I_{t_0}^α(T_t^α g)(t) - (g(t) - g(t_0)) = ((t - t_0)^α + t_0^α - t^α) / α > 0  (g(x) = x^α / α, 0 < α < 1, 0 < t_0 < t)",
+    "y_i(t) = Y_i(t^α / α),   Λ_{reset}(h, α) = h^{α-1} / α  (∂Λ/∂α < 0, lim_{h→0^+} Λ = +∞)",
+    "I_{e,H}^± = 7/8 ± 299√205 / 8100,   a_{GH}(b, c) = c^3 (c^2 (2b - 1) - b^2) / (8 (c^2 - b^2)) = 3213/1672 > 0",
+    "T^α V_{unc} ≤ -2 min(2 C_e - c, b/c) V_{unc}  (C_e > c/2);   (σ_e^{Eq17})^2 = Var_{pop}/(N - 1) = Var_{sample}/N",
+    "T^α V_L = -(b/c) e_2^2 ≤ 0,   W(e) = (c/(4b))((2+b^2)e_1^2 - 2 b e_1 e_2 + 2 e_2^2),   T^α W = -V_L ≤ -(20/129) W"
+  ],
+  "open_question": "Determining the sharp critical electrical coupling threshold C_e^*(I_e, a, b, c) for global synchronization on the nonlinear FHN limit cycle (bridging the unconditional global Lyapunov sufficiency C_e > c/2 = 1.5 and the numerically observed positive-coupling synchronization regime around C_e ≈ 0.4), establishing rigorous global synchronization and chimera/cluster bifurcation diagrams for N ≥ 3 networks of non-identical incommensurate-order (α_1 ≠ α_2) or true memory-bearing Caputo/Riemann–Liouville FHN neurons under heterogeneous gap-junction and chemical synapses, and proving tight finite-precision fixed-point / DSP quantization error bounds remain open.",
+  "open_question_ko": "비선형 FHN 극한주기 위에서 전역 동기화를 보장하는 정확한 임계 전기결합 강도 C_e^*(I_e, a, b, c) 규명(무조건적 전역 리아푸노프 충분조건 C_e > c/2 = 1.5와 수치적으로 관찰된 양의 결합 동기화 구간 C_e ≈ 0.4 사이의 간극 해소), N ≥ 3 비동일 뉴런 및 비통약 분수차수(α_1 ≠ α_2) 또는 진성 기억 효과를 지닌 Caputo/Riemann–Liouville 분수계 FHN 신경망에서의 전기·화학 시냅스 혼합 결합 동기화 및 군집 분기 이론, 그리고 DSP 고정소수점 구현에서의 엄밀한 양자화 오차 한계 증명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Saçu (2024) parameter witnesses in Lean 4 (`witnessFHN_rest`, `witnessFHN_bistable`, `witnessFHN_firing`, `witnessOrder95`, `witnessOrder85`, `witnessOrder75`, `witnessOrder50`) and SymPy+SciPy: exact `a_GH(4/5, 3) = 3213/1672 > 0`, `tr(J(0)) = 41/15`, `det(J(0)) = 1/5`, `det(J_perp(0, -2/5)) = -1/75`, `lambda_W = 20/129`, `mu = 4/15`, and absorbing ellipsoid radius `R / mu = 9829/1152`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ConformableFHNNeuronSync.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ConformableFHNNeuronSync.lean"
+    ],
+    "certificate_script": "certificates/dynamics-synchronization-control-fractional-11571023099333/verify.py",
+    "certificate_json": "certificates/dynamics-synchronization-control-fractional-11571023099333/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Fractional conformable FitzHugh–Nagumo neuron system: conformable calculus, ADM series, subcritical Hopf bistability, uncontrolled electrical coupling, Lyapunov synchronization control & global dissipativity",
+      "label_ko": "등각 분수계 FitzHugh–Nagumo 뉴런 계: 등각 미적분·ADM 급수·아임계 호프 쌍안정성·무제어 전기적 결합·리아푸노프 동기화 제어 및 전역 소산성 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (conformable calculus & FTC mismatch, exact time reparameterization & step-reset ADM speed paradox, FHN equilibrium uniqueness & subcritical Hopf bistability at I_e = 0.34, Adomian polynomials A_0..A_4 & Eq. 15 O(s^2) accuracy, uncontrolled electrical coupling global sync & transverse saddle instability, Lyapunov Eq. 23 audit & strict cross-term completion W, and global SOS absorbing ellipsoid & fractional sync crossover time) plus 4 verbatim-verified published errata are formally proved in Lean 4 & SymPy+SciPy; sharp limit-cycle coupling threshold C_e^* < c/2, N >= 3 incommensurate/Caputo networks, and DSP quantization error bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 conformable FHN & synchronization theorem suites and published-paper errata with repairs (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 등각 FHN 동역학·동기화 정리군 및 원논문 오류 감사·보정 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ConformableFHNNeuronSync.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy ODE verification of all 7 theorem suites and published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 오류 감사 항목에 대한 SymPy 기호 및 SciPy ODE 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-synchronization-control-fractional-11571023099333/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256=4558b61192ab4a45...)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Sharp limit-cycle electrical coupling threshold C_e^* < c/2, N >= 3 incommensurate/Caputo neuronal networks, and DSP fixed-point quantization error analysis",
+      "label_ko": "극한주기 위 정확한 전기결합 임계값 C_e^* < c/2, N >= 3 비통약/Caputo 분수계 신경망 및 DSP 고정소수점 양자화 오차 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open fractional neurodynamics and synchronization control problem extending Saçu (2024)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s11571-023-09933-3",
+    "upstream_url": "https://doi.org/10.1007/s11571-023-09933-3",
+    "note": "Original BioProblems formalization and analytical audit of İ. E. Saçu (2024), Cognitive Neurodynamics 18:1833–1848, PMC11333422, PMID:39170599, DOI:10.1007/s11571-023-09933-3 (Eqs. 1–23, Figs. 1–11), authored by @dr-jun. Documents 4 verbatim-verified published errata (all checked directly against raw MathML in PMC11333422.html) plus deep structural neurodynamics theorems: (1) Erratum 1 (Eqs. 1–3 FTC Anchor Mismatch): Eq. (1) and its property box define the zero-anchored Khalil derivative T_t^alpha g(t) = t^(1-alpha) g'(t) (despite left subscript a), whereas Eq. (2) defines the t_0-shifted Abdeljawad integral I_{t0}^alpha g(t) = int_{t0}^t (x - t0)^(alpha-1) g(x) dx; consequently Eq. (3)'s claimed FTC I_{t0}^alpha T_t^alpha g = g(t) - g(t0) strictly fails for every 0 < alpha < 1 and 0 < t0 < t (closed-form counterexample g(x) = x^alpha/alpha has discrepancy ((t-t0)^alpha + t0^alpha - t^alpha)/alpha > 0), repaired by matching anchors (T_{t0}^alpha with I_{t0}^alpha); moreover, re-anchoring I_{t_k}^alpha at every ADM mesh step h = 0.001 < 1 produces an effective classical time-rescaling speed Lambda(h, alpha) = h^(alpha-1)/alpha that increases as alpha decreases (explaining Fig. 2's claimed frequency rise despite the true zero-anchored conformable clock s(100, alpha) = 100^alpha/alpha slowing down over [0, 100]) yet diverges to +infty as h -> 0+ (mesh inconsistency); (2) Erratum 2 (Notational Order Slips in Eqs. 4 & 12): Eq. (4) prints integer superscripts I_{t0}^n ... I_{t0}^1 instead of I_{t0}^{alpha_n} ... I_{t0}^{alpha_1}, and Eq. (12) prints integer orders T_{t0}^1 y_1, T_{t0}^2 y_2 instead of T_{t0}^{alpha_1} y_1, T_{t0}^{alpha_2} y_2; (3) Erratum 3 (Eq. 17 Double-Normalized Standard Deviation): Eq. (17) divides the already 1/N-averaged population variance by an extra factor (N - 1), yielding (sigma_e^{Eq17})^2 = Var_pop/(N - 1) = Var_sample/N, which accidentally equals population SD |y_1 - y_2|/2 at N = 2 (since N - 1 = 1) but strictly underestimates both population and sample SD for every N >= 3; (4) Erratum 4 (Eqs. 22–23 Negative-Semidefinite Lyapunov Gap): Substituting Eq. (23)'s K_C into Eq. (22) gives T^alpha V_L = -(b/c) e_2^2 <= 0, which vanishes identically along the entire nonzero e_1-axis so no strict decay inequality T^alpha V_L <= -lambda V_L holds on V_L alone—rigorously completed here via the exact Lyapunov-equation strict cross-term energy W(e_1, e_2) = (c/(4b))((2 + b^2) e_1^2 - 2 b e_1 e_2 + 2 e_2^2) proving global conformable exponential synchronization for Eq. (23) with rate lambda_W = 20/129, alongside a proportionally damped repair K_C^(k) = K_C^{Eq23} + k e_1 making V_L itself strictly contractive. Structural theorems also formalized: exact subcritical Hopf bistability at Saçu's firing benchmark I_e = 0.34 < I_{e,H}^- = 7/8 - 299*sqrt(205)/8100 (a_GH(4/5, 3) = 3213/1672 > 0), unconditional global synchronization of uncontrolled gap-junction coupling for C_e > c/2 = 3/2 vs. negative-coupling transverse saddle instability below C_e = -3/8 (det = -1/75 at C_e = -0.4), exact Eq. (14)-(15) Adomian O(s^2) accuracy, global SOS absorbing ellipsoid (R/mu = 9829/1152), and exact fractional-order synchronization crossover time t_* = (alpha_2/alpha_1)^(1/(alpha_2 - alpha_1))."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

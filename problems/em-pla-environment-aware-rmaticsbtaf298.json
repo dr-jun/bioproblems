@@ -1,0 +1,125 @@
+{
+  "id": "em-pla-environment-aware-rmaticsbtaf298",
+  "title": "EM-PLA: environment-aware heterogeneous graph-based multimodal protein–ligand binding affinity prediction",
+  "title_ko": "[약리] 환경인식 이종 그래프 다중모달 단백질–리간드 결합친화도 예측 모형(EM-PLA): 3D 포켓 EGNN E(3)-등변성·교차어텐션 립시츠 안정성·이종 SAGEConv 수식 오류·OLS 회귀 SD 상한 및 벤치마크 표 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Xie Z, Zhang P, Fan Z, Zhang Q & Lin Q (2025), EM-PLA: environment-aware heterogeneous graph-based multimodal protein–ligand binding affinity prediction, Bioinformatics 41(7):btaf298, pp. 4406–4414, doi:10.1093/bioinformatics/btaf298",
+    "authors": [
+      "Zhiqi Xie",
+      "Peng Zhang",
+      "Zipeng Fan",
+      "Qingpeng Zhang",
+      "Qianxi Lin"
+    ],
+    "year": 2025,
+    "doi": "10.1093/bioinformatics/btaf298",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btaf298",
+    "target_ref": "Bioinformatics 41(7):btaf298 · PMC12255879 · PMID:40354612 · Eqs. (1)–(4), Tables 1–4"
+  },
+  "biological_context": "Accurate and fast prediction of protein–ligand binding affinity (pK_d / pK_i) is a core bottleneck in structure-based virtual screening and lead optimization. Local physicochemical microenvironments around the binding pocket—including aromaticity, rotatable bonds, isoelectric point, hydrophilicity, net charge, topological polar surface area, octanol–water partition coefficient, and hydrogen-bond donors/acceptors—strongly modulate non-covalent drug–target binding free energies. Xie et al. (2025, Bioinformatics 41(7):btaf298, PMC12255879) introduce EM-PLA, a multimodal deep learning framework combining (i) a 5-layer 1D dilated CNN on full-length protein sequences (Pro ∈ ℝ^{1024×40}, dilations [1,2,4,8,16]), (ii) bidirectional 2-head scaled dot-product cross-attention and 4-layer dilated CNNs on binding pocket sequences (Poc ∈ ℝ^{64×40}) and ligand SMILES (Lig ∈ ℝ^{150×18}, dilations [1,2,4,8]), and (iii) a 3D complex module separating covalent interactions (3-layer E(3)-equivariant EGNN on 5 Å amino-acid pocket graphs and AttentiveFP on ligand graphs) from non-covalent interactions modeled by a 3-layer environment-aware heterogeneous SAGEConv network with three virtual biochemical environment nodes (V_e ∈ ℝ^{3×5}), trained with MSE loss on PDBbind 2016 (11,906 training complexes) and benchmarked on Core-290, CASF-195, CSAR-51, and CSAR-36.",
+  "biological_context_ko": "단백질–리간드 결합친화도(pK_d / pK_i)의 정확하고 신속한 예측은 구조 기반 가상 스크리닝과 선도물질 최적화의 핵심 과제입니다. 결합 포켓 주변의 방향족성, 회전 가능 결합, 등전점, 친수성 지수, 전하, 위상 극성 표면적(TPSA), 옥탄올–물 분배계수, 수소결합 공여·수용체 등 국소 생화학적 미세환경은 비공유 결합 자유에너지에 큰 영향을 미칩니다. Xie 등(2025, Bioinformatics 41(7):btaf298, PMC12255879)은 (i) 전체 단백질 서열(Pro ∈ ℝ^{1024×40})의 5층 1D 확장합성곱(확장률 [1,2,4,8,16]), (ii) 포켓 서열(Poc ∈ ℝ^{64×40})과 리간드 SMILES(Lig ∈ ℝ^{150×18}) 간 양방향 2-헤드 교차어텐션 및 4층 확장합성곱([1,2,4,8]), (iii) 공유결합(5 Å 3D 포켓 그래프의 3층 EGNN 및 리간드 AttentiveFP)과 3개 가상 생화학 환경 노드(V_e ∈ ℝ^{3×5})를 도입한 비공유결합 이종 SAGEConv를 분리·통합하는 다중모달 모형 EM-PLA를 제안하고, PDBbind 2016(11,906개 훈련 복합체) 및 4개 벤치마크(Core-290, CASF-195, CSAR-51, CSAR-36)에서 검증했습니다.",
+  "mathematical_statement": "For the multimodal protein–ligand binding affinity architecture EM-PLA of Xie et al. (2025, PMC12255879, Eqs. 1–4, Tables 1–4): (1) **3D Pocket EGNN `E(3)`-Equivariance & Multi-Layer `P_{3d}` Invariance (Eq. 2, Sec. 2.2.3 & 2.3.3)**: prove that for every orthogonal transformation `Q ∈ O(3)` (`Q^T Q = I`, covering both proper rotations `SO(3)` and improper reflections) and translation `t ∈ ℝ^3`, pairwise squared distances `‖(Q x_u + t) - (Q x_v + t)‖^2 = ‖x_u - x_v‖^2` and the `5 Å` (`r_c^2 = 25`) amino-acid pocket contact graph `E_p` are strictly invariant; prove every EGNN layer satisfies exact `E(3)`-invariance of node features `V_p^{i+1}`, exact `E(3)`-equivariance of 3D coordinates `X_p^{i+1}(Q X + t) = Q X_p^{i+1}(X) + t`, exact center-of-mass conservation `∑_u X_p^{i+1}(u) = ∑_u X_p^i(u)` under symmetric edge messages `φ_e(h_u, h_v, d^2) = φ_e(h_v, h_u, d^2)`, exact amino-acid permutation equivariance, and exact `E(3)`-invariance of the 3-layer concatenated readout `P_{3d} = Concat(V_p^1, V_p^2, V_p^3)`; (2) **Multi-Head Scaled Dot-Product Cross-Attention Stability (Eq. 1, Sec. 2.2.2 & 2.3.2)**: prove exact simplex normalization (`0 < w_j ≤ 1`, `∑_j w_j = 1`), row-wise shift invariance, convex-hull / `ℓ_∞` and Euclidean `ℓ_2` value-norm contractions (`‖Attention^i(Q, K, V)_p‖_2 ≤ max_j ‖(V_i)_j‖_2`), exact directional softmax covariance derivative `d/dt E_{softmax(z + t u)}[v] = Cov_w(u, v)` (`HasDerivAt`), tight `ℓ_∞` Lipschitz stability scaling as `1 / √d_k` (`|Attention(Q', K', V) - Attention(Q, K, V)| ≤ (Δ / √d_k) M_V`), key-value token permutation invariance, and the 2-head `Concat(Attention^1, Attention^2) W^O` projection norm bound; (3) **Environment-Aware Heterogeneous `SAGEConv` Stability & Published Errata 1–2 (Eq. 3, Sec. 2.2.3 & 2.3.3)**: prove simultaneous `(σ_c, σ_e)` permutation equivariance, exact `E(3)`-invariance of distance-parameterized heterogeneous message passing (clarifying Sec. 3.1/4's distinction between `E(3)`-invariance vs `E(3)`-equivariance), and `k`-layer `ℓ_∞` non-expansive norm stability for the coupled `e → c → c → e` cascade; formally audit **Published Erratum 1** (verbatim Eq. 3 prints `V_c^{i+1}` on the LHS of BOTH Step 1 and Step 2 while feeding un-updated `V_c^i` into Steps 2 and 3, creating declarative overdetermination and proving **total zero environmental sensitivity** `(hgtRolloutPublished k (V_c^0, V_e^0)).1 = (hgtRolloutPublished k (V_c^0, V_e'^0)).1` across ALL `k` layers under sequential execution, repaired via intermediate state `Ṽ_c^{i+1}`) and **Published Erratum 2** (Sec. 2.2.3 `IM17` misprints `A_l` instead of `A_c`, colliding 12-dim ligand covalent bond features with 1-dim complex distance features); (4) **`L_MSE` Strict Convexity, Bias–Variance & Evaluation Metrics (Eq. 4, Sec. 2.4–2.5)**: prove `L_MSE ≥ 0`, unique global minimizer `ŷ = y`, exact strong-convexity quadratic excess `t L(u) + (1 - t) L(v) - L(t u + (1 - t) v) = t(1 - t) L_MSE(u, v)` (modulus `2/N`), directional gradient vanishing, exact bias–variance decomposition `L_MSE = ē^2 + Var_pop(e)`, Cauchy–Schwarz sandwich `0 ≤ MAE ≤ RMSE ≤ √N · MAE`, Pearson `|R| ≤ 1` with positive affine invariance and negative sign flip, and Concordance Index (`CI`) bounds and strict monotone invariance; (5) **OLS Regression `SD` Identity, Universal `SD`–`RMSE` Ceiling & Published Errata 3–4 (Sec. 2.5, 3.1–3.2, Tables 1–4)**: prove the exact OLS orthogonal decomposition, dataset-invariant variance-reduction identity `SD^2 = s_y^2 (1 - R^2)`, and universal bound `SD^2 ≤ (N / (N - 1)) · RMSE^2`; formally audit **Published Erratum 3** (proving mathematical **non-existence** of any `(y, ŷ) ∈ ℝ^{290} × ℝ^{290}` realizing Table 1's OnionNet `RMSE = 1.278, SD = 1.45` because `1.45^2 > (290/289) · 1.278^2` by `+28.28%` squared / `+13.26%` SD, tracing `1.45` to Table 2's CASF-195 SD, while confirming EM-PLA's `SD > RMSE` on CSAR-36 and CSAR-51 strictly obeys the bound) and **Published Erratum 4** (auditing Sec. 3.2's inverted 'RMSE decreased' / 'lower than those of the full model' claims and denominator inversion in Table 4's printed `18.6%` (`241/1296`) and `15.3%` (`38/249`) vs the true degradation `(abl - full)/full` of `+22.84%` (`241/1055`) and `+18.01%` (`38/211`)); (6) **Multimodal 1D Dilated Receptive Fields & Adam Decay Schedule (Sec. 2.2–2.4)**: prove exact closed-form dilated receptive-field recurrence `RF(L) = 1 + (k - 1) ∑ d_l`, exponential dyadic advantage `1 + (k - 1)(2^L - 1)` for EM-PLA's 5-layer protein `[1,2,4,8,16]` (`RF_{k=3} = 63` vs `11`) and 4-layer ligand `[1,2,4,8]` (`RF_{k=3} = 31` vs `9`) schedules, and exact geometric convergence of EM-PLA's Adam decay schedule (`η_0 = 10^{-4}`, `γ = 0.1`, cumulative ceiling `1/9000`).",
+  "equations": [
+    "P_{3d} = Concat(V_p^1, V_p^2, V_p^3),   V_p^{i+1}(Q X + t) = V_p^{i+1}(X),   X_p^{i+1}(Q X + t) = Q X_p^{i+1}(X) + t   ∀ (Q, t) ∈ O(3) ⋉ ℝ^3",
+    "‖Attention^i(Q, K, V)_p‖_2 ≤ max_j ‖(V_i)_j‖_2,   |Attention(Q', K', V) - Attention(Q, K, V)| ≤ (Δ / √d_k) M_V",
+    "Ṽ_c^{i+1} = SAGEConv_{e→c}^i(V_c^i, V_e^i),   V_c^{i+1} = SAGEConv_{c→c}^i(Ṽ_c^{i+1}),   V_e^{i+1} = SAGEConv_{c→e}^i(V_c^{i+1}, V_e^i)",
+    "t L_{MSE}(y, u) + (1 - t) L_{MSE}(y, v) - L_{MSE}(y, t u + (1 - t) v) = t(1 - t) L_{MSE}(u, v),   MAE ≤ RMSE ≤ √N · MAE",
+    "SD^2 = s_y^2 (1 - R^2) ≤ (N / (N - 1)) · RMSE^2   (refuting Table 1 OnionNet Core-290: 1.45^2 > (290/289)·1.278^2)"
+  ],
+  "open_question": "Designing a provably E(3)-equivariant (not merely scalar-distance-invariant) environment-aware heterogeneous graph neural network that updates directional non-covalent interaction vectors and multipolar/electrostatic pocket-environment fields jointly with covalent ligand and protein coordinates, establishing tight finite-sample generalization error bounds under out-of-distribution scaffold and protein-family shifts (such as CSAR-36/51 and cold-target splits), and proving thermodynamic free-energy cycle closure (ΔΔG path independence) for multimodal binding affinity predictors remain open.",
+  "open_question_ko": "단순 스칼라 거리 불변성을 넘어 비공유 상호작용 방향 벡터와 다극자·정전기 포켓 미세환경 장을 단백질·리간드 3차원 좌표와 함께 엄밀하게 E(3)-등변으로 갱신하는 환경인식 이종 그래프 신경망 설계, CSAR-36/51 및 미지 표적·골격 분할 등 분포 외 일반화에 대한 유한표본 오차 상한 규명, 그리고 다중모달 결합친화도 예측 모형의 열역학적 자유에너지 순환 일관성(ΔΔG 경로 독립성) 형식 보장은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete architectural and training parameter witnesses verbatim from Xie et al. (2025, PMC12255879, Sections 2.1–2.4) in Lean 4 (`witnessArch`, `witnessTrain`, `theorem nonvacuous`) and SymPy+NumPy+SciPy: `proFeatDim = 21 + 8 + 11 = 40`, `ligFeatDim = 9 + 4 + 5 = 18`, `pocketCutoffAngstrom^2 = 5^2 = 25 Å^2`, `envNodeCount * envNodeFeatDim = 3 * 5 = 15`, dyadic dilation sums `31` (protein `[1,2,4,8,16]`) and `15` (ligand `[1,2,4,8]`), and Adam learning-rate geometric ceiling `10^{-4} / (1 - 0.1) = 1/9000`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EMPLAHeterogeneousGraphAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EMPLAHeterogeneousGraphAffinity.lean"
+    ],
+    "certificate_script": "certificates/em-pla-environment-aware-rmaticsbtaf298/verify.py",
+    "certificate_json": "certificates/em-pla-environment-aware-rmaticsbtaf298/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "EM-PLA environment-aware heterogeneous graph multimodal binding affinity framework: 3D pocket EGNN E(3)-equivariance, Cross-Attention Lipschitz bounds, heterogeneous SAGEConv stability & Eq. (3) erratum, L_MSE convexity, OLS SD universal ceiling & Tables 1–4 audit, and dilated CNN receptive fields",
+      "label_ko": "EM-PLA 환경인식 이종 그래프 다중모달 결합친화도 모형: 3D 포켓 EGNN E(3)-등변성·교차어텐션 립시츠 안정성·이종 SAGEConv 안정성 및 식 (3) 오류·L_MSE 볼록성·OLS 회귀 SD 상한 및 표 1–4 감사·확장합성곱 수용장 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 6 analytical theorem suites (3D pocket EGNN E(3)-equivariance & 3-layer P_{3d} invariance, multi-head Cross-Attention simplex/norm/Lipschitz stability, heterogeneous SAGEConv permutation/E(3)/norm stability, L_MSE strong convexity & metric identities, CASF/PDBbind OLS SD universal ceiling, and dyadic dilated receptive fields + Adam lr decay) plus 4 verbatim-verified published errata are formally proved in Lean 4 & SymPy+NumPy+SciPy; fully E(3)-equivariant directional non-covalent environmental HGTs, OOD generalization bounds, and ΔΔG thermodynamic cycle consistency remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 6 EM-PLA mathematical theorem suites and 4 published-paper errata with repairs (6 solution_* theorems + nonvacuous)",
+      "label_ko": "EM-PLA 6개 수학적 정리군 및 원논문 4개 오류 감사·보정 Lean 4 형식증명 (solution_* 정리 6개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EMPLAHeterogeneousGraphAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (6 solution_* theorems + nonvacuous, 775 statement lines + 1407 proof lines, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy/SciPy numerical verification of all 6 theorem suites and 4 published-paper errata",
+      "label_ko": "6개 핵심 정리군 및 원논문 4개 오류 감사 항목에 대한 SymPy 기호 및 NumPy/SciPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/em-pla-environment-aware-rmaticsbtaf298/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy verification with SHA-256 certificate (6/6 check suites passed, sha256 prefix 15e2c7aa8361)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Provably E(3)-equivariant directional environment-aware heterogeneous GNNs, finite-sample OOD scaffold/protein-family generalization bounds, and ΔΔG thermodynamic cycle consistency",
+      "label_ko": "방향성 비공유 미세환경의 완전 E(3)-등변 이종 그래프 신경망 설계, 분포 외 표적·골격 일반화 오차 상한 및 ΔΔG 열역학 순환 일관성 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open geometric deep learning and computational pharmacology problem extending Xie et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1093/bioinformatics/btaf298",
+    "upstream_url": "https://doi.org/10.1093/bioinformatics/btaf298",
+    "note": "Original BioProblems formalization and analytical audit of Xie, Zhang, Fan, Zhang & Lin (2025), Bioinformatics 41(7):btaf298, pp. 4406–4414, PMC12255879, PMID:40354612, DOI:10.1093/bioinformatics/btaf298 (Eqs. 1–4, Tables 1–4), authored by @dr-jun. Documents 4 rigorously verified published errata (all checked verbatim against raw MathML and tables in PMC12255879.xml): (1) Erratum 1 (Eq. 3, <disp-formula id=\"E3\">, Sec. 2.3.3): Steps 1 and 2 both assign the identical LHS symbol V_c^{i+1} while feeding un-updated V_c^i (not Step 1's output) into Step 2 and Step 3, creating declarative overdetermination (explicit inconsistent witness 1 != 0) and proving under imperative sequential execution that V_c^k is identically independent of initial environmental features V_e^0 across ALL layers k >= 0 (dV_c^3/dV_e^0 = 0), directly defeating EM-PLA's central environment-aware mechanism; repaired via intermediate state Ṽ_c^{i+1} = SAGEConv_{e_to_c}^i(V_c^i, V_e^i), V_c^{i+1} = SAGEConv_{c_to_c}^i(Ṽ_c^{i+1}), V_e^{i+1} = SAGEConv_{c_to_e}^i(V_c^{i+1}, V_e^i); (2) Erratum 2 (Sec. 2.2.3, <inline-formula id=\"IE13\"> vs <inline-formula id=\"IE17\">): Complex graph is defined as G_c(V_c, V_e, E_c, A_c), yet two sentences later the text defines A_l (already defined in the preceding paragraph as the 12-dimensional ligand covalent bond feature tensor) instead of A_c as the 1-dimensional complex distance edge feature (12 != 1); (3) Erratum 3 (Table 1, <table-wrap id=\"btaf298-T1\">, Core-290 N=290): OnionNet is reported with R=0.816, RMSE=1.278, SD=1.45, which is mathematically impossible under the exact CASF/PDBbind OLS theorem SD^2 = s_y^2 (1 - R^2) <= (N/(N-1)) RMSE^2: 1.45^2 = 2.1025 > (290/289) * 1.278^2 = 1.6389 (+28.28% squared excess, +13.26% SD excess; implied s_y = 2.5084 vs Core-290 consensus s_y = 2.180 across all other methods), revealing that OnionNet's Table 2 CASF-195 SD=1.450 was accidentally copied into Table 1; conversely, the same theorem validates EM-PLA's SD > RMSE on CSAR-36 (1.253 <= sqrt(36/35)*1.246 = 1.2637) and CSAR-51 (1.653 <= sqrt(51/50)*1.651 = 1.6674); (4) Erratum 4 (Sec. 3.2 points (i) and (iii) vs Table 4 <table-wrap id=\"btaf298-T4\">): Sec. 3.2 states that Core-290 RMSE 'decreased' by 18.6%–15.3% upon module removal and that W/O environmental info shows 'both RMSE and MAE metrics lower than those of the full model', inverting the error direction (Full RMSE 1.055 < 1.245..1.296, Full MAE 0.827 < 0.952) and inverting the percentage denominator ((abl - full)/abl = 241/1296 = 18.60%, 38/249 = 15.26% rather than true relative degradation (abl - full)/full = 241/1055 = +22.84%, 38/211 = +18.01%)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

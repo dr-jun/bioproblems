@@ -1,0 +1,124 @@
+{
+  "id": "network-diffusion-modeling-explains-nins2020566876",
+  "title": "Network Diffusion Modeling Explains Longitudinal Tau PET Data",
+  "title_ko": "[뇌과학] 알츠하이머 종단 타우 PET 뇌 커넥톰 네트워크 Fisher–KPP 확산 모형: 그래프 라플라시안·[0,1]^N 불변성·공간분산 성장억제·전역 엔트로피 리아푸노프·식별성·오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Schäfer A, Mormino EC & Kuhl E (2020), Network Diffusion Modeling Explains Longitudinal Tau PET Data, Frontiers in Neuroscience 14:566876, doi:10.3389/fnins.2020.566876",
+    "authors": [
+      "Amelie Schäfer",
+      "Elizabeth C. Mormino",
+      "Ellen Kuhl"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fnins.2020.566876",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fnins.2020.566876",
+    "target_ref": "Frontiers in Neuroscience 14:566876 · PMC7785976 · PMID:33424532 · Eqs. (1)–(5), Sections 2.2–3.5"
+  },
+  "biological_context": "Alzheimer's disease (AD) is driven by the cerebral accumulation and prion-like trans-neuronal propagation of hyperphosphorylated tau neurofibrillary tangles, which correlate closely with regional cortical atrophy and cognitive decline. Schäfer, Mormino & Kuhl (2020, Frontiers in Neuroscience 14:566876, PMC7785976) calibrate two competing 83-ROI network Fisher–Kolmogorov–Petrovsky–Piskunov (Fisher–KPP) reaction–diffusion models—anisotropic intracellular transport along the Budapest Reference Connectome (A^con_ij = n_ij / l_ij from 418 HCP DTI scans) versus isotropic extracellular inverse-distance diffusion (A^dist_ij = 1 / d_ij)—against longitudinal [18F]-AV-1451 tau PET scans (3–4 annual visits, 66 high-confidence cortical ROIs) from 46 ADNI participants, stratifying 21 subjects with positive tau production (α > 0; intracellular α = 0.21 ± 0.15, κ = 0.34 ± 0.43; extracellular α = 0.20 ± 0.14, κ = 0.01 ± 0.01) from 25 clearance-fit subjects (α < 0) and generating 15-year personalized progression forecasts.",
+  "biological_context_ko": "알츠하이머병(AD)은 과인산화된 타우 신경원섬유매듭의 대뇌 축적과 프리온 유사 신경연결 전파로 진행되며, 국소 뇌위축 및 인지저하와 밀접하게 연관됩니다. Schäfer, Mormino & Kuhl(2020, Frontiers in Neuroscience 14:566876, PMC7785976)은 46명의 ADNI 참가자 종단 [18F]-AV-1451 타우 PET(3~4회 연간 스캔, 66개 고신뢰 피질 영역)를 이용해 83개 뇌영역 그래프 위의 두 경쟁 네트워크 Fisher–KPP 반응-확산 모형—구조 커넥톰 기반 이방성 세포내 전파(A^con_ij = n_ij / l_ij)와 유클리드 역거리 기반 등방성 세포외 확산(A^dist_ij = 1 / d_ij)—을 개인별 보정했습니다. 생산률이 양수인 21명(α > 0; 세포내 α = 0.21 ± 0.15, κ = 0.34 ± 0.43; 세포외 α = 0.20 ± 0.14, κ = 0.01 ± 0.01)과 음수인 25명(α < 0)으로 층화하고 15년 장기 예측을 비교했습니다.",
+  "mathematical_statement": "For the continuum and discrete connectome Fisher–KPP tau PET network diffusion framework of Schäfer, Mormino & Kuhl (2020, PMC7785976, Eqs. 1–5, Sections 2.2–3.5): (1) **Weighted Connectome Graph Laplacian & Published Erratum 2 (Eqs. 3–4, Sec. 2.3)**: prove exact symmetry (`L^T = L`), zero row/column sums, constant kernel `L (c · 1) = 0`, Dirichlet edge quadratic form `x^T L x = (1/2) Σ_{i,j} A_{ij} (x_i - x_j)^2`, positive semi-definiteness and zero-energy characterization (`x^T L x = 0 ⇔ ∀ i,j, A_{ij} > 0 → x_i = x_j`), trace identity `tr(L) = Σ_{i,j} A_{ij}`, Gershgorin max-degree Rayleigh bound `x^T L x ≤ 2 d_max ||x||^2`, and **Published Erratum 2** (Eq. 3 prints `D_{ii} = diag Σ_{j≠i} A_{ij}`, conflating scalar entry and matrix operator, while Sec. 2.3's `A^dist_{ij} = 1/d_{ij}` has `d_{ii} = 0` on the diagonal and any nonzero `A_{ii}` yields `Σ_j (D_offdiag - A)_{ij} = -A_{ii} ≠ 0`, breaking zero row-sum and diffusion mass conservation); (2) **Positive Invariance of `[0, 1]^N`, Total Tau-Burden Law & Spatial-Variance Growth Penalty (Eq. 2, Sec. 2.6)**: prove Nagumo inward boundary conditions on `[0, 1]^N` for all `κ ≥ 0` and arbitrary `α ∈ ℝ` (and strict breakdown of non-negativity whenever `κ < 0` on any non-empty graph), exact total-burden ODE `dM/dt = α Σ_i c_i (1 - c_i)` (diffusion conserves total tau), the exact **Spatial Mean–Variance Penalty Identity** `d(c̄)/dt = α c̄(1 - c̄) - α Var_spatial(c) ≤ α c̄(1 - c̄) ≤ α/4` proving that spatial heterogeneity preserved by the intracellular connectome strictly suppresses global mean tau growth compared to a homogenized extracellular brain, and Null Model 1 (`α = 0`) exact mass conservation plus `L^2` Lyapunov dissipation `-κ x^T L x ≤ 0`; (3) **Closed-Form Logistic Dynamics, 15-Year Horizon & `α < 0` Clearance/Blow-Up Dichotomy (Eq. 2, Secs. 2.6–2.7, 3.3, 3.5)**: prove exact logistic trajectories `u(t) = c_0 / (c_0 + (1 - c_0) e^{-α t})` for both Null Model 2 (`κ = 0`) and spatially uniform solutions of full Eq. (2), global saturation `u(t) → 1` with exact inflection `t_{1/2} = α⁻¹ ln((1 - c_0)/c_0)` and peak slope `α/4` when `α > 0` (21/46 AD-progression subjects), global clearance `u(t) → 0` when `α < 0` (25/46 clearance subjects), and the sharp **Overshoot Separatrix at `c_0 > 1`**: global decay to `1` for `α > 0` versus finite-time blow-up at `T_blow = (-1/α) ln(c_0/(c_0 - 1))` (`u(t) → +∞` as `t ↑ T_blow`) for `α < 0`; (4) **Equilibria, Linearized Spectral Stability Exchange & Global Nonlinear Entropic Lyapunov Functionals (Eq. 2)**: prove exact equilibria `0` and `1`, exact spectral shift of `J_0 = -κ L + α I` and `J_1 = -κ L - α I` (`λ_k(L) ≥ 0`), exact transcritical stability exchange at `α = 0` (`1` unconditionally negative-definite for `α > 0` while `1^T J_0 1 = n α > 0` regardless of `κ`; reversed for `α < 0`), and two exact **Global Nonlinear Entropic Lyapunov Functionals**: `V_sat(c) = Σ_i (-ln c_i)` on `(0, 1]^n` (`α > 0`) with `dV_sat/dt = -(κ/2) Σ_{i,j} A_{ij}(c_i - c_j)^2/(c_i c_j) - α Σ_i (1 - c_i) ≤ -α δ V_sat(c)` (for `c_i ≥ δ > 0`), and `V_clr(c) = Σ_i (-ln(1 - c_i))` on `[0, 1)^n` (`α < 0`) with `dV_clr/dt = -(κ/2) Σ_{i,j} A_{ij}(c_i - c_j)^2/((1 - c_i)(1 - c_j)) + α Σ_i c_i ≤ α δ V_clr(c)` (for `c_i ≤ 1 - δ`); (5) **Adjacency Scale-Invariance & Intracellular vs. Extracellular Spectral Mixing Dichotomy (Secs. 2.3–2.4, 3.3, 3.5, Figs. 2, 8–11)**: prove exact identifiability equivalence `F(s A, κ/s, α, c) = F(A, κ, α, c)`, max-normalization bounds `D_{ii} ≤ n - 1`, complete distance-weighted Fiedler lower bound `x^T L^dist x ≥ w_min n Σ_i (x_i - x̄)^2` (`λ_2 ≥ n w_min`), exact two-hemisphere modular cut Rayleigh quotient `n W(S, S^c) / (|S| |S^c|)`, and concrete 4-node max-normalized witnesses showing a `20×` hemisphere mixing slowdown (`1/10` vs. `2`) at equal max edge weight `1`, analytically explaining both the `34×` (cohort) / `19×` (Subject #12) `κ` compensation and 15-year spatial heterogeneity preservation; (6) **PET SUVR Normalization, Least-Squares Objective (Eq. 5) & Continuum PDE Erratum 1 (Eqs. 1, 5, Secs. 2.4–2.6)**: prove `[0, 1]` range, monotonicity, and naive-affine negative leakage for thresholded PET scaling (`τ_th = 1.1`), exact `β`-homogeneity and minimizer invariance of Eq. (5), exact logit-space square completion & unique closed-form `α*` for `κ = 0`, nested null-model residual error monotonicity verified against Section 3.4's empirical sequence (`2.3861 < 2.4618 < 2.7269 < 4.2912 < 4.3736 < 4.5624`), continuum minimal wave speed `2√(α e^T D e)`, and **Published Erratum 1** (Eq. 1 writes total/material derivative `dc/dt` instead of `∂c/∂t`, introducing convective mismatch `v · ∇c` on deforming/atrophying brain tissue); (7) **Published Erratum 3 (Section 3.4 Fisher's `R`-to-`z` Audit) & ADNI Cohort Diagnostics (Secs. 3.3–3.5)**: prove exact rational-logarithm Fisher `z`-differences (`(1/2) ln(64207/60207)` for `0.9756` vs. `0.9740`, `(1/2) ln(10699/10199)` for `0.9752` vs. `0.9740`, `(1/2) ln(153109/150609)` for `0.9756` vs. `0.9752`) and sharp upper bounds proving Section 3.4's reported `p_R = 0.0012` for 'not significantly lower' both contradicts the paper's own significance threshold (`p_err = 0.0051, 0.002, 0.0015, 0.0012` declared significant in adjacent sentences) and is mathematically impossible under standard two-sample Fisher `R`-to-`z` across both the 21-subject `α > 0` cohort (`n ≤ 4158 ⇒ Z^2 < 1.96^2`) and the entire 46-subject 4-scan ceiling (`n ≤ 12144 ⇒ Z^2 < 3^2`, needing `n > 17,820`), plus cohort diffusivity overdispersion (`CV = 43/34 > 1`, `κ - σ = -0.09 < 0`).",
+  "equations": [
+    "x^T L x = (1/2) Σ_{i,j} A_{ij} (x_i - x_j)^2 ≥ 0,   Σ_j (D_offdiag - A)_{ij} = -A_{ii}",
+    "d(c̄)/dt = α c̄(1 - c̄) - α Var_spatial(c) ≤ α c̄(1 - c̄) ≤ α / 4",
+    "d/dt [Σ_i (-ln c_i)] = -(κ/2) Σ_{i,j} A_{ij}(c_i - c_j)^2/(c_i c_j) - α Σ_i (1 - c_i) ≤ -α δ V_sat(c)",
+    "F(s A, κ/s, α, c) = F(A, κ, α, c),   λ_2(L^dist) ≥ n w_min,   R(hemiVec S) = n W(S, S^c)/(|S| |S^c|)",
+    "z(0.9756) - z(0.9740) = (1/2) ln(64207/60207) ≤ 2000/60207  ⇒  Z^2 < 1.96^2 (n ≤ 4158) ∧ Z^2 < 9 (n ≤ 12144)"
+  ],
+  "open_question": "Establishing statistical identifiability and posterior uncertainty bounds for coupled (κ, α) estimation under noisy multi-site longitudinal tau PET partial-volume effects and short 2–4 year follow-up windows (including hierarchical Bayesian shrinkage across ADNI subjects), proving sharp non-asymptotic regional arrival-time and Braak-stage ordering theorems on weighted heterogeneous human structural connectomes with region-specific gene-expression-modulated production α_i, and coupling calibrated tau network dynamics to bidirectional amyloid-β pathology and longitudinal structural MRI brain atrophy remain open.",
+  "open_question_ko": "다기관 종단 타우 PET의 부분부피효과(PVE) 잡음과 짧은 2~4년 추적 기간 하에서 연성 매개변수 (κ, α)의 통계적 식별성 및 계층적 베이지안 사후 불확실성 정량화, 영역별 유전자 발현에 따라 변하는 국소 생산률 α_i를 포함한 이질적 인간 구조 커넥톰 위에서의 비점근적 브라크(Braak) 병기 도달시간 순서 정리 증명, 그리고 보정된 타우 네트워크 동역학과 아밀로이드-β 병리 및 종단 구조 MRI 대뇌위축의 양방향 연성 모형 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete ADNI cohort, Subject #12, PET-scaling, and 4-node modular vs. distance-weighted network witnesses in Lean 4 (`witnessCohortIntra`, `witnessCohortExtra`, `witnessSubject12Intra`, `witnessSubject12Extra`, `witnessModular4`, `witnessDistance4`) and SymPy+SciPy: exact diffusivity compensation ratios `kappa_con / kappa_dist = 34` (cohort) and `19` (Subject #12), exact 4-node Laplacian traces `21/5` vs. `8`, hemisphere cut weights `1/10` vs. `2` (`20×` Rayleigh mixing ratio), and exact PET midpoint `petScale(1.1, 1.1, 2.5, 1.8) = 1/2`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerTauNetworkDiffusion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerTauNetworkDiffusion.lean"
+    ],
+    "certificate_script": "certificates/network-diffusion-modeling-explains-nins2020566876/verify.py",
+    "certificate_json": "certificates/network-diffusion-modeling-explains-nins2020566876/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Connectome network Fisher–KPP diffusion model for longitudinal Alzheimer's tau PET: graph Laplacian spectrum, [0,1]^N invariance, spatial-variance growth penalty, global entropic Lyapunov convergence, scale identifiability & published errata audit",
+      "label_ko": "알츠하이머 종단 타우 PET 뇌 커넥톰 Fisher–KPP 확산 모형: 그래프 라플라시안 스펙트럼·[0,1]^N 불변성·공간분산 성장억제·전역 엔트로피 리아푸노프 수렴·척도 식별성 및 원논문 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (graph Laplacian spectral/Dirichlet structure, [0,1]^N Nagumo invariance & spatial mean-variance growth penalty, exact logistic dynamics & alpha<0 overshoot blow-up dichotomy, linearized stability exchange & global nonlinear entropic Lyapunov functionals for both saturation and clearance, (A, kappa) scale-invariance & intracellular-vs-extracellular spectral mixing gap, PET scaling / Eq. 5 beta-invariance / logit convexity, and Section 3.4 Fisher R-to-z audit) plus 3 verbatim-verified published mathematical/statistical errata are formally proved in Lean 4 & SymPy+SciPy; noisy short-window Bayesian identifiability, heterogeneous alpha_i Braak-stage arrival ordering, and coupled MRI atrophy extension remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 network Fisher–KPP theorem suites and 3 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 커넥톰 Fisher–KPP 정리군 및 원논문 3개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerTauNetworkDiffusion.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy ODE verification of all 7 theorem suites, 15-year mixing trajectories, and 3 published-paper errata",
+      "label_ko": "7개 핵심 정리군, 15년 확산 궤적 및 원논문 3개 오류 감사 항목에 대한 SymPy 기호 및 SciPy ODE 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/network-diffusion-modeling-explains-nins2020566876/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 2ce663495c2f)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Hierarchical Bayesian (κ, α) identifiability under PET partial-volume noise, heterogeneous α_i Braak-stage ordering on 83-ROI connectomes, and coupled tau–atrophy longitudinal modeling",
+      "label_ko": "PET 부분부피 잡음 하 계층적 베이지안 (κ, α) 식별성, 이질적 α_i 83-영역 커넥톰 브라크 병기 도달순서 정리 및 타우-위축 연성 종단 모형",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open quantitative neuroimaging and neurodegenerative network PDE/ODE inference problem extending Schäfer, Mormino & Kuhl (2020)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fnins.2020.566876",
+    "upstream_url": "https://doi.org/10.3389/fnins.2020.566876",
+    "note": "Original BioProblems formalization and analytical audit of Schäfer, Mormino & Kuhl (2020), Frontiers in Neuroscience 14:566876, PMC7785976, PMID:33424532, DOI:10.3389/fnins.2020.566876 (Eqs. 1–5, Sections 2.2–3.5), authored by @dr-jun. Documents 3 rigorously proved mathematical/statistical published errata (all verified verbatim against PMC7785976.xml) plus 2 editorial caption errata: (1) Erratum 1: Eq. (1) prints total/material time derivative dc/dt instead of partial derivative ∂c/∂t for the spatially distributed Fisher–KPP PDE, introducing an unstated advective gap v · ∇c on deforming/atrophying brain tissue (agreeing with ∂c/∂t iff v · ∇c = 0); (2) Erratum 2: Eq. (3) prints D_ii = diag Σ_{j=1, j≠i}^N A_ij, conflating the scalar diagonal entry D_ii with the matrix constructor diag(·), while Section 2.3 defines A^dist_ij = 1/d_ij between every pair of nodes without stipulating A^dist_ii = 0 (at i = j, d_ii = 0 causes division by zero, and any nonzero A_ii breaks zero row-sum in Eq. 4 via Σ_j L_ij = -A_ii ≠ 0); (3) Erratum 3: Section 3.4 verbatim states that R = 0.9740 (no-diffusion model) 'is not significantly lower ... (p_R = 0.0012)' while adjacent sentences classify p_err = 0.0051, 0.002, 0.0015, and 0.0012 as statistically significant—an internal threshold contradiction (likely copy-pasted from p_err = 0.0012 two sentences earlier)—and under standard two-sample Fisher's R-to-z transform, z(0.9756) - z(0.9740) = (1/2) ln(64207/60207) ≤ 2000/60207 gives Z^2 < 1.96^2 (p > 0.14) across the 21-subject α > 0 cohort (n ≤ 4158) and Z^2 < 9 (p > 0.012) even across the 46-subject 4-scan ceiling (n ≤ 12144), requiring n > 17,820 (one-sided) or n > 20,286 (two-sided) to reach p_R = 0.0012. Minor verbatim editorial caption errata also noted in PMC7785976.xml: Figure 11 ('Model prediction of extracellular model') prints 'Simulated tau concentrations c^sim with connectivity-weighted intracellular model', and Figures 8–9 captions reference 'subject #12 from Figures 9, 10' instead of 'Figures 10, 11'. Structural analytical discoveries also proved in Lean 4: exact spatial mean–variance growth-penalty identity d(c̄)/dt = α c̄(1 - c̄) - α Var_spatial(c), global nonlinear entropic Lyapunov functionals V_sat = Σ(-ln c_i) (α > 0) and V_clr = Σ(-ln(1 - c_i)) (α < 0), exact c_0 > 1 finite-time blow-up separatrix in the α < 0 clearance regime, and the 20× modular-vs-distance hemisphere Rayleigh mixing dichotomy explaining both the 34×/19× κ ratio and 15-year spatial heterogeneity preservation."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

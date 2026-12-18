@@ -1,0 +1,135 @@
+{
+  "id": "binding-free-energy-calculation-90ijms25010671",
+  "title": "Binding Free Energy Calculation Based on the Fragment Molecular Orbital Method and Its Application in Designing Novel SHP-2 Allosteric Inhibitors",
+  "title_ko": "[약리] 양자 분절분자궤도(FMO2·PIEDA) 및 선형회귀(FMOScore) 기반 단백질-리간드 결합자유에너지와 SHP-2 알로스테릭 억제제 설계: 열역학 순환·상호작용 엔트로피·OLS/Ridge 최적성·Cheng-Prusoff 형식검증과 원논문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Yuan Z, Chen X, Fan S, Chang L, Chu L, Zhang Y, Wang J, Li S, Xie J, Hu J, Miao R, Zhu L, Zhao Z, Li H & Li S (2024), Binding Free Energy Calculation Based on the Fragment Molecular Orbital Method and Its Application in Designing Novel SHP-2 Allosteric Inhibitors, International Journal of Molecular Sciences 25(1):671, doi:10.3390/ijms25010671",
+    "authors": [
+      "Zhen Yuan",
+      "Xingyu Chen",
+      "Sisi Fan",
+      "Longfeng Chang",
+      "Linna Chu",
+      "Ying Zhang",
+      "Jie Wang",
+      "Shuang Li",
+      "Jinxin Xie",
+      "Jianguo Hu",
+      "Runyu Miao",
+      "Lili Zhu",
+      "Zhenjiang Zhao",
+      "Honglin Li",
+      "Shiliang Li"
+    ],
+    "year": 2024,
+    "doi": "10.3390/ijms25010671",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/ijms25010671",
+    "target_ref": "International Journal of Molecular Sciences 25(1):671 · PMC10779950 · PMID:38203841 · Eqs. (1)–(11), Tables 1–2"
+  },
+  "biological_context": "Accurate prediction of protein–ligand binding free energy is a central challenge in structure-based drug design (SBDD), particularly when weak electronic interactions (CH–π, Cl–π, cation–π) and ionized ligand fragments govern binding affinity. Yuan et al. (2024, Int. J. Mol. Sci. 25(1):671, PMC10779950) develop FMOScore, a hybrid quantum-mechanical/empirical linear scoring protocol combining ab initio two-body Fragment Molecular Orbital (FMO2-MP2/6-31G*) pair interaction energies with Pair Interaction Energy Decomposition Analysis (PIEDA: electrostatic ES, exchange-repulsion EX, charge-transfer CT+MIX, dispersion DI), semiempirical PM7/COSMO implicit solvation free energy, B3LYP/6-31G(d,p) ab initio ligand deformation energy, and Duan et al.'s MD-based Interaction Entropy (IE). Benchmarked across the 8-target (258-complex) Schrödinger FEP+ dataset, a retrospective 18-compound THR-β agonist series, and prospective lead optimization targeting the oncogenic tyrosine phosphatase SHP-2 (PTPN11, allosteric tunnel site of PDB: 5EHR), FMOScore guided scaffold hopping from SHP099 to discover compound 8 (IC50 = 2.290 μM, a 4.9-fold potency gain over compound 7).",
+  "biological_context_ko": "단백질-리간드 결합 자유에너지의 정확한 예측은 구조 기반 신약개발(SBDD)의 핵심 과제이며, 특히 CH–π·Cl–π·양이온–π 같은 약한 전자 상호작용과 이온화 분절이 결합친화도를 지배할 때 고전 역장 모형이 한계를 보입니다. Yuan 등(2024, Int. J. Mol. Sci. 25(1):671, PMC10779950)은 ab initio 2체 분절분자궤도(FMO2-MP2/6-31G*) 쌍상호작용에너지 및 PIEDA 분해(정전기 ES·교환반발 EX·전하이동 CT+MIX·분산 DI), 반경험적 PM7/COSMO 용매화 자유에너지, B3LYP/6-31G(d,p) 리간드 변형에너지, 그리고 MD 기반 상호작용 엔트로피(IE)를 선형회귀로 결합한 FMOScore를 제안했습니다. 8개 표적·258개 복합체 Schrödinger FEP+ 벤치마크, 18종 THR-β 작용제 후향 검증, 그리고 암 표적 인산가수분해효소 SHP-2(PTPN11, PDB: 5EHR 알로스테릭 터널 부위) 선도물질 최적화에 적용하여 SHP099로부터 신규 알로스테릭 억제제 화합물 8(IC50 = 2.290 μM, 화합물 7 대비 약 4.9배 활성 향상)을 도출했습니다.",
+  "mathematical_statement": "For the FMO2/PIEDA/PM7-COSMO/Interaction-Entropy binding free energy and empirical regression framework (FMOScore) of Yuan et al. (2024, PMC10779950, Eqs. 1–11, Tables 1–2): (1) **Eq. (1) Sign Reversal, Logarithm Scaling, Molar Unit Slip & Cheng–Prusoff Audit (Eq. 1, Table 2 Footnote b)**: prove **Published Erratum 1a** that verbatim Eq. (1) `ΔG_bind = -k_B T log(K_d) ≈ -k_B T log(IC_50)` carries the reversed thermodynamic sign for a dissociation constant (`K_d = K_a⁻¹`), yielding `ΔG_bind^{Eq1} > 0` (unfavorable binding, `+9.593 kcal/mol` for SHP099) for every sub-molar binder `0 < K_d < 1 M` and contradicting both Table 2's negative `ΔG_exp` values and Table 2 Footnote b (`+k_B T log IC_50`), plus **Published Erratum 1b** quantifying the `ln 10 > 2` (`2.3026×`) base-10 vs. natural-log ratio and the `N_A` per-molecule `k_B T` (and Eq. 11 `K T`) vs. molar `R T` unit slip; prove the exact competitive Cheng–Prusoff absolute bias `ΔG(IC_50) - ΔG(K_i) = +R T ln(1 + [S]/K_m) > 0` (sign-flipped under Eq. 1) and exact cancellation in relative binding free energy `ΔΔG = R T ln(K_{i,2}/K_{i,1})`; (2) **Thermodynamic Cycle Cancellation, Conformational Optimality & Protein Reorganization Omission (Eqs. 2–8)**: prove exact `E_lig(com)` cancellation `ΔE_int + ΔE_lig^def = ΔH_bind^gas` and full equivalence with Eq. (8), prove **Published Erratum 2** that reusing unbound `E_pro` inside bound-state Eq. (6) silently omits the protein deformation penalty `ΔE_pro^def = E_pro(com) - E_pro` from Eqs. (5) and (8) (exact discrepancy vanishing iff `E_pro(com) = E_pro`), prove `ΔE_lig^def ≥ 0` from global conformational optimality, and prove that unweighted Eq. (8) yields strictly positive (`+50.82` to `+87.72 kcal/mol`) sums across all 9 Table 2 SHP-2 complexes (vs. `ΔG_exp < -6 kcal/mol`); (3) **FMO2 Two-Body Many-Body Collapse & PIEDA Additive Separability (Eqs. 9–10)**: prove the universal Kitaura–Fedorov monomer-multiplicity collapse `E_FMO2 = ∑_{I>J} E_{IJ} - (N - 2) ∑_I E_I` for all `N : ℕ`, exact dimer completeness (`N = 2`), exact protein–ligand partition identity `E_FMO2(P ∪ L) - E_FMO2(P) - E_FMO2(L) = ∑_{i∈P, j∈L} ΔE_{ij}^int` under frozen monomer/dimer energies, linear PIEDA decomposition into Hartree–Fock (`ES + EX + CT+MIX`) plus MP2 dispersion (`DI`), and transparent accounting of SHP099's Section 2.5 integer PIEDA sum (`-140` vs. `-141.73 kcal/mol`); (4) **Interaction Entropy Statistical Mechanics (Eq. 11)**: prove exact energy-shift invariance, universal non-negativity `-T ΔS ≥ 0` (`ΔS ≤ 0`) via `e^u ≥ 1 + u` with equality iff the trajectory is constant (proving why IE cannot capture entropy-driven binding `ΔS > 0` in Section 2.2's HIF-2α failure), exact two-sided extreme-value dominance bounds `δ_{m₀} - k_B T ln M ≤ -T ΔS ≤ U` explaining outlier sensitivity across `M = 100,000` MD frames, temperature-energy scaling homogeneity, two-state `k_B T ln cosh(a / k_B T)`, and Gaussian cumulant limit `σ² / (2 k_B T)`; (5) **OLS & Ridge Regression Optimality, ANOVA & MUE–RMSE Bounds**: prove the exact global quadratic excess-loss identity for Ridge (`λ ≥ 0`) and OLS (`λ = 0`), strict uniqueness for `λ > 0`, OLS residual orthogonality and `SST = SSR + SSE`, nested-model in-sample SSE monotonicity, and sharp Cauchy–Schwarz bounds `0 ≤ MUE ≤ RMSE ≤ √N · MUE` with uniform and single-outlier equality characterizations; (6) **Table 1 Benchmark Audit & Section 2.1 Published Erratum 3**: certify exact relative changes vs. baseline FMO (documenting 1-decimal truncation toward zero), strict dominance over FEP+/MM-GBSA/MM-PBSA/Vina, and **Published Erratum 3** (Section 2.1 Para. 3 mislabels `FMO_COSMO_SE` as function form 5 = `FMO_PCM`, the worst model with `R = 0.43, RMSE = 1.36`, and `FMO_COSMO_SE_IE` as function form 6 = `FMO_SMD`, while claiming IE slightly elevated performance despite 4/5 metrics tying and Kendall `τ` strictly dropping `0.69 → 0.68`); (7) **Table 2 SHP-2 SAR Audit & Published Erratum 4**: prove exact rational 4-parameter OLS normal equations on Compounds 1–8 with full-rank Gram determinant `det(XᵀX) = 1898176180298779573/25000000000 > 0` certifying strict uniqueness and reproducing all 9 published `ΔG_pred` values (including holdout SHP099) within `0.0011 kcal/mol`, proving **Published Erratum 4a** (physical sign inversion `w_sol ≈ -0.008561 < 0` opposing Eq. 8's `+ΔG^sol` penalty, whereas sign-constrained SciPy optimization sets `w_sol = 0`), exact `R²` (`120565200625/137280460681 ≈ 0.878` and `R²_adj < 0.79` on Compounds 1–8 vs. `0.769` on all 9 with SHP099 residual `+1.629 kcal/mol`), and **Published Erratum 4b** (Section 2.5 attributes Compound 3's potency to having less solvation free energy than Compound 1, whereas Table 2 gives `ΔG^sol_3 = 190.95 > 190.18 = ΔG^sol_1`, `+0.77 kcal/mol` higher; Compound 3 instead has `1.84 kcal/mol` lower ligand deformation energy `7.74 < 9.58`).",
+  "equations": [
+    "ΔG_bind° = +R T ln(K_d) = -R T ln(K_a) = -ΔG_bind^{Eq1};   ΔG(IC_50) - ΔG(K_i) = +R T ln(1 + [S]/K_m) > 0",
+    "ΔH_bind^gas = ΔE_int^bound + ΔE_lig^def + ΔE_pro^def;   ΔE_lig^def = E(q_b) - min_q E(q) ≥ 0",
+    "E_FMO2 = ∑_{I>J} E_{IJ} - (N - 2) ∑_I E_I;   E_FMO2(P ∪ L) - E_FMO2(P) - E_FMO2(L) = ∑_{i∈P, j∈L} ΔE_{ij}^int",
+    "max(0, δ_{m₀} - k_B T ln M) ≤ -T ΔS = k_B T ln ⟨e^{β ΔE_pl^int}⟩ ≤ max_m δ_m,   -T ΔS_Gauss = σ² / (2 k_B T)",
+    "MUE ≤ RMSE ≤ √N · MUE;   w_SHP2 = (+0.03180, +0.18460, -0.00856 < 0),   b = -3.16958,   R²_{1–8} = 0.8782"
+  ],
+  "open_question": "Deriving transferable, target-independent and physically sign-constrained (`w_int, w_def, w_sol ≥ 0`) quantum-mechanical binding free energy models that incorporate receptor reorganization (`ΔE_pro^def`), explicit binding-site water displacement and entropic gain (`ΔS > 0` for entropy-driven pockets such as HIF-2α where Interaction Entropy Eq. 11 is mathematically constrained to `-T ΔS ≥ 0`), FMO3 three-body and electrostatic-embedding polarization corrections, and provable generalization bounds across structurally diverse drug targets remains open.",
+  "open_question_ko": "표적별 재적합 없이도 물리적 부호 제약(`w_int, w_def, w_sol ≥ 0`)을 만족하고, 수용체 재배열 에너지(`ΔE_pro^def`), 결합포켓 물 분자 방출에 따른 엔트로피 이득(상호작용 엔트로피 식 11이 수학적으로 `-TΔS ≥ 0`에 갇히는 HIF-2α 같은 엔트로피 구동 표적에서 `ΔS > 0` 포착), FMO3 삼체 및 정전기장 분극 보정을 통합하며, 구조적으로 다양한 신약 표적 전반에서 일반화 오차 한계를 보장하는 양자-기계학습 결합자유에너지 모형 구축은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified exact paper-derived witnesses in Lean 4 (`witnessThermal298`, `witnessPiedaSHP099`, `tab1FMO`–`tab1FMOScoreIE`, `shp099`, `cmp1`–`cmp8`, `shp2OlsW`, `shp2OlsB`) and SymPy+SciPy: `molarRT = 296063/500000 kcal/mol`, Table 1 FMOScore `MUE = 53/100 < 71/100 = RMSE`, SHP099 PIEDA total `-140 kcal/mol` (`HF = -63`, `DI = -77`), unweighted Eq. (8) sums `+62.04` (SHP099) and `+50.82 kcal/mol` (Compound 8), and exact full-rank SHP-2 Gram determinant `det(XᵀX) = 1898176180298779573/25000000000 > 0`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FMOScoreBindingFreeEnergy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FMOScoreBindingFreeEnergy.lean"
+    ],
+    "certificate_script": "certificates/binding-free-energy-calculation-90ijms25010671/verify.py",
+    "certificate_json": "certificates/binding-free-energy-calculation-90ijms25010671/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "FMO2/PIEDA/PM7-COSMO/IE binding free energy (FMOScore) & SHP-2 allosteric SAR: Eq. 1 sign/Cheng-Prusoff audit, thermodynamic cycle & protein deformation omission, FMO2 collapse & PIEDA additivity, Interaction Entropy Jensen/outlier bounds, OLS/Ridge optimality & Table 1–2 errata",
+      "label_ko": "FMO2·PIEDA·PM7/COSMO·상호작용엔트로피 결합자유에너지(FMOScore) 및 SHP-2 SAR: 식(1) 부호·Cheng-Prusoff 감사·열역학 순환·FMO2 2체 축약·상호작용 엔트로피 젠센/이상치 한계·OLS/Ridge 최적성 및 표 1–2 오류 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (Eq. 1 sign/log/Cheng-Prusoff audit, Eqs. 2–8 cycle cancellation & protein deformation omission, Eqs. 9–10 FMO2 monomer-multiplicity collapse & PIEDA separability, Eq. 11 Interaction Entropy non-negativity & outlier bounds, OLS/Ridge optimality & MUE–RMSE Cauchy–Schwarz bounds, Table 1 benchmark & Sec. 2.1 misnumbering audit, and Table 2 exact rational SHP-2 OLS reconstruction & SAR audit) plus 4 rigorously verified published errata are formally proved in Lean 4 & SymPy+SciPy; physically sign-constrained transferable QM/ML scoring capturing protein reorganization and favorable entropy-driven binding (DeltaS > 0) remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 FMO/statistical-mechanics/regression theorem suites and 4 published-paper errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 FMO·통계역학·회귀 정리군 및 원논문 4개 오류 감사 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FMOScoreBindingFreeEnergy.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy/NumPy numerical verification of all 7 theorem suites and 4 published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 4개 오류 감사 항목에 대한 SymPy 기호 및 SciPy/NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/binding-free-energy-calculation-90ijms25010671/verify.py",
+      "note": "Reproducible SymPy + SciPy/NumPy verification with SHA-256 certificate (7/7 check suites passed)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Transferable sign-constrained QM/ML binding free energy models incorporating protein reorganization (ΔE_pro^def), explicit hydration entropy gain (ΔS > 0), and FMO3 polarization with provable out-of-target generalization",
+      "label_ko": "수용체 재배열(ΔE_pro^def)·수화 엔트로피 이득(ΔS > 0)·FMO3 분극을 통합하고 표적 간 일반화 한계를 보장하는 부호제약 양자-기계학습 결합자유에너지 모형",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open quantum-pharmacology and physics-informed ML generalization problem extending Yuan et al. (2024)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/ijms25010671",
+    "upstream_url": "https://doi.org/10.3390/ijms25010671",
+    "note": "Original BioProblems formalization and analytical audit of Yuan et al. (2024), Int. J. Mol. Sci. 25(1):671, PMC10779950, PMID:38203841, DOI:10.3390/ijms25010671 (Eqs. 1–11, Tables 1–2), authored by @dr-jun. Documents 4 rigorously verified published errata (all checked verbatim against raw MathML and XML in PMC10779950.xml) plus deep structural theorems: (1) Erratum 1: Eq. (1) prints DeltaG_bind = -k_B T log(K_d) ≈ -k_B T log(IC_50) with the wrong minus sign for a dissociation constant (predicting +9.593 kcal/mol unbinding for SHP099, contradicting Table 2's -9.593 kcal/mol and Table 2 Footnote b's +k_B T log IC_50), uses per-molecule k_B T (and uppercase K T in Eq. 11) instead of molar R T = N_A k_B T for kcal/mol values, and uses ambiguous log instead of ln (base-10 underestimates |DeltaG| by exact factor ln 10 ≈ 2.3026); (2) Erratum 2: Eqs. (5)–(6) and (8) reuse unbound E_pro inside bound-state DeltaE_int = E_com - E_pro - E_lig(com), silently omitting the receptor deformation penalty DeltaE_pro^def = E_pro(com) - E_pro (which vanishes iff E_pro(com) = E_pro); (3) Erratum 3: Section 2.1 Paragraph 3 misnumbers FMO_COSMO_SE as 'function form 5' three times and FMO_COSMO_SE_IE as 'function form 6' (colliding with Table 1's actual Function 5 = FMO_PCM, the worst model at R = 0.43, RMSE = 1.36, and Function 6 = FMO_SMD), and contradicts Table 1 by claiming IE gave a 'slight performance boost' / 'slightly elevated' prediction power when 4/5 metrics are identically tied (R=0.87, rho=0.87, MUE=0.53, RMSE=0.71) and Kendall tau strictly decreased from 0.69 to 0.68; (4) Erratum 4: Exact rational 4-parameter OLS reconstruction on Table 2's designed SHP-2 compounds 1–8 (det(X^T X) = 1898176180298779573/25000000000 > 0, matching all 9 published DeltaG_pred including holdout SHP099 to <0.0011 kcal/mol and reproducing Section 2.5's R^2 = 0.87 vs 0.56) reveals a physically sign-inverted solvation weight w_sol ≈ -0.008561 < 0 opposing Eq. (8)'s +DeltaG^sol penalty (sign-constrained SciPy optimization sets w_sol = 0), and Section 2.5 directly contradicts Table 2 by stating Compound 3 was nearly equipotent to Compound 1 due to 'having less solvation free energy' when DeltaG^sol_3 = 190.95 > 190.18 = DeltaG^sol_1 (+0.77 kcal/mol higher; Compound 3 instead has 1.84 kcal/mol lower deformation energy 7.74 < 9.58), alongside minor verbatim typos (DeltaG_prep in Table 2 Footnote c and 'compounds 1 to 10' in Section 3.5 for an 8-compound series). Structural theorems also formalized: exact Kitaura–Fedorov FMO2 collapse E_FMO2 = sum_{I>J} E_IJ - (N - 2) sum_I E_I and protein–ligand partition identity, Interaction Entropy Eq. (11) universal non-negativity (-T DeltaS >= 0, explaining HIF-2alpha entropy-driven failure) and two-sided extreme-value instability bounds, exact competitive Cheng–Prusoff bias & DeltaDeltaG cancellation, and finite-sample OLS/Ridge global quadratic excess-loss identity with sharp MUE <= RMSE <= sqrt(N) MUE bounds."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
