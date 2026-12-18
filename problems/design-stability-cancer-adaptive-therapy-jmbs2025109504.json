@@ -1,0 +1,135 @@
+{
+  "id": "design-stability-cancer-adaptive-therapy-jmbs2025109504",
+  "title": "On the design and stability of cancer adaptive therapy cycles: Deterministic and stochastic models",
+  "title_ko": "적응형 항암치료에서 시간 평균과 반복 주기의 안정성이 서로 뒤바뀌는 두 반례",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 81,
+  "source": {
+    "citation": "Vilela YG et al. (2025), On the design and stability of cancer adaptive therapy cycles: Deterministic and stochastic models, Mathematical biosciences",
+    "authors": [
+      "Vilela YG",
+      "Fassoni AC",
+      "Neves AGM"
+    ],
+    "year": 2025,
+    "doi": "10.1016/j.mbs.2025.109504",
+    "arxiv": "2409.06867",
+    "url": "https://doi.org/10.1016/j.mbs.2025.109504",
+    "target_ref": "PMID:40675323 · arXiv:2409.06867v1 §§3.1, 3.3 · Lotka–Volterra model and cycle stability"
+  },
+  "biological_context": "The same fixed holiday and two drug phases repeat in a competitive sensitive/resistant cell model. Do perturbations of the starting populations decay on successive returns when the duration-weighted mean field predicts stable coexistence?",
+  "biological_context_ko": "약물에 민감한 세포와 내성세포가 경쟁하는 모형에서 휴약과 두 약물 투여를 순서대로 반복합니다. 각 단계의 변화율을 시간에 따라 평균한 모형과 실제 반복 모형에서 작은 교란이 줄어드는지 비교했습니다. 두 반례는 수학적으로 구성한 값이며 환자 치료 자료가 아닙니다.",
+  "mathematical_statement": "Both universal implications in the cycle stability conjecture fail. In the three-phase competitive Lotka–Volterra family, A has an unstable averaged coexistence equilibrium but an attracting positive cycle. B has global asymptotic coexistence in the positive interior for the averaged field but an unstable positive cycle. Here averaging acts on the vector fields with duration weights. The two examples disprove the general statement. No separate conclusion is drawn about adjusted replicator dynamics or fixation in stochastic models.",
+  "equations": [
+    "F = (rx(1−(x+ay)/k), sy(1−(bx+y)/l))",
+    "F̄ = (T₁F₁ + T₂F₂ + T₃F₃)/(T₁+T₂+T₃)",
+    "P = Φ₃(T₃) ∘ Φ₂(T₂) ∘ Φ₁(T₁), P(z*) = z*",
+    "A: det D F̄(q) = −23717/463212, 0.777 < ρ(DP) < 0.778",
+    "B: det D F̄(q) = 410816601/509658776000, 1.096 < ρ(DP) < 1.097",
+    "B: V = 5E(q₁,x)+2E(q₂,y), E(q,x) = x−q−q log(x/q), V′ ≤ −((x−q₁)²+(y−q₂)²)/200"
+  ],
+  "open_question": "We conjecture that a cycle is stable whenever the averaged treatment is stable, conversely it is unstable when the averaged treatment is also unstable.",
+  "open_question_ko": "세 단계 치료의 시간 평균 모형에서 공존 평형이 안정하면 실제 반복 주기도 안정하고, 공존 평형이 불안정하면 반복 주기도 불안정한가? 두 방향 모두 반례가 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two rational three-phase schedules with positive parameters. The exact mean equilibria are (5550/4289, 9615/4289) and (3305549/1053014, 4922145/7371098). Strict interval bounds give actual nonconstant periodic points in positive squares of radius 10^(-14)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdaptiveCycleReversal.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdaptiveCycleReversal.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/design-stability-cancer-adaptive-therapy-jmbs2025109504/verify.py",
+    "certificate_json": "certificates/design-stability-cancer-adaptive-therapy-jmbs2025109504/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We conjecture that a cycle is stable whenever the averaged treatment is stable, conversely it is unstable when the averaged treatment is also unstable.",
+      "label_ko": "시간 평균으로 주기 안정성을 예측할 수 있다는 추측의 양방향 반증",
+      "artifact": "certificates/design-stability-cancer-adaptive-therapy-jmbs2025109504/verify.py",
+      "note": "Computer-assisted disproof. Lean handles the abstract derivative-to-stability steps and global convergence for positive forward solutions of the B mean. The interval program encloses the flows. See https://github.com/dr-jun/bioproblems/blob/main/docs/AdaptiveCycleReversal_v1.0.0.md for the mathematical bridge.",
+      "status": "disproved",
+      "tier": "L2-certified"
+    },
+    {
+      "id": "admissibility",
+      "parent": "root",
+      "label": "Both cycles satisfy the phase conditions and the strict initial slope test",
+      "label_ko": "세 단계의 제약과 초기 기울기 조건, 두 세포 집단의 양수성 검증",
+      "artifact": "certificates/design-stability-cancer-adaptive-therapy-jmbs2025109504/verify.py",
+      "note": "Exact parameters and validated tubes. In each case the signs of the velocities throughout the three phases are (+,+), (−,+), (−,−).",
+      "status": "verified",
+      "tier": "L2-certified"
+    },
+    {
+      "id": "bounds",
+      "parent": "root",
+      "label": "Enclose both exact time maps and their derivatives",
+      "label_ko": "두 주기의 복귀 오차와 미분값 범위를 구간 연산으로 검증",
+      "artifact": "certificates/design-stability-cancer-adaptive-therapy-jmbs2025109504/verify.py",
+      "note": "Outward integer rounding at scale 10^46, strict first-exit tubes and Taylor remainders of order 22. P and its preconditioned residual map are distinguished.",
+      "status": "verified",
+      "tier": "L2-certified"
+    },
+    {
+      "id": "dynamics",
+      "parent": "root",
+      "label": "Prove existence, attraction and escape under the certified row bounds",
+      "label_ko": "구간으로 확인한 미분값 조건에서 고정점의 존재와 수렴·이탈을 증명",
+      "artifact": "lean/BioProblems/Proofs/AdaptiveCycleReversal.lean",
+      "note": "Theorems solution_case_A and solution_case_B turn derivative bounds on segments into opposite dynamical classifications. The averaging comparison uses sampled autonomous flows in rescaled coordinates.",
+      "status": "verified",
+      "tier": "L1-lean"
+    },
+    {
+      "id": "global",
+      "parent": "root",
+      "label": "Confirm the stronger global stability premise for the B mean",
+      "label_ko": "사례 B의 평균 모형에서 모든 양의 해의 수렴과 안정성 증명",
+      "artifact": "lean/BioProblems/Proofs/AdaptiveCycleReversal.lean",
+      "note": "solution_global_mean_B proves convergence for every positive forward orbit and stability via a weighted entropy. Existence and positivity for all forward times follow by the comparison and continuation argument in the accompanying proof.",
+      "status": "verified",
+      "tier": "L1-lean"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.mbs.2025.109504",
+    "upstream_url": "https://doi.org/10.1016/j.mbs.2025.109504",
+    "note": "The seeded English conjecture is preserved. The witnesses and enclosure proof address the Lotka–Volterra part of the universal assertion. The flow enclosure engine is outside the Lean kernel. No priority, clinical claim or independent peer review is implied.",
+    "source_sha256": {
+      "https://arxiv.org/src/2409.06867": "72e55f3353c946e53903327790d93f086cfd6601ffb3f072d97349389380d118",
+      "adaptive_cancer_therapy_preprint2.tex": "735a2a47f260f74ae76623ed9fd9ebd716945861edc1df80fbac929fc7c975e4"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/AdaptiveCycleReversal_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
