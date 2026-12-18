@@ -1,0 +1,120 @@
+{
+  "id": "optimal-radiation-dose-induce-90ijms19113377",
+  "title": "The Optimal Radiation Dose to Induce Robust Systemic Anti-Tumor Immunity",
+  "title_ko": "분할 방사선과 전신 면역 반응",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 66,
+  "source": {
+    "citation": "Jan Poleszczuk & Heiko Enderling (2018), The Optimal Radiation Dose to Induce Robust Systemic Anti-Tumor Immunity, International journal of molecular sciences",
+    "authors": [
+      "Jan Poleszczuk",
+      "Heiko Enderling"
+    ],
+    "year": 2018,
+    "doi": "10.3390/ijms19113377",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/ijms19113377",
+    "target_ref": "International journal of molecular sciences · PMID:30380596 · Eqs. (1)–(10), Table 1, §2.3 and Fig. 4A–D"
+  },
+  "biological_context": "The synergy of radiation and the immune system is currently receiving significant attention in oncology as numerous studies have shown that cancer irradiation can induce strong anti-tumor immune responses. It remains unclear, however, what are the best radiation fractionation protocols to maximize the therapeutic benefits of this synergy.",
+  "biological_context_ko": "모형에서 한 번 조사한 직후의 면역원성 사멸 비율이 최대가 되는 조건을 구했습니다. 두 종양의 32일째 부피 합이 가장 작은 일정은 아직 확정하지 못했습니다.",
+  "mathematical_statement": "Here, we present a novel mathematical model that can be used to predict and dissect the complexity of the immune-mediated response at multiple tumor sites after applying focal irradiation and systemic immunotherapy. The immunogenic jump has a unique optimum under the fitted interpolation. The physical and BED constraints select distinct schedules. The coupled day-32 objective still requires validation.",
+  "equations": [
+    "SF=exp(−αD−βG(λT)D²), G(t)=2(t+exp(−t)−1)/t²",
+    "AI=min(γ exp(−(log D−μ)²/ρ)/D,1)",
+    "J=(1−SF)AI, BED=nD(1+D/20)"
+  ],
+  "open_question": "It remains unclear, however, what are the best radiation fractionation protocols to maximize the therapeutic benefits of this synergy.",
+  "open_question_ko": "두 종양의 32일째 부피 합을 최소화하는 분할 일정은 총량 또는 생물학적 유효량을 고정했을 때 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The 60-unit constraints give four fractions of 10 for BED and five of 12 for physical total in the quoted 10–13 interval."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TwoSiteFractionation.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TwoSiteFractionation.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-radiation-dose-induce-90ijms19113377/verify.py",
+    "certificate_json": "certificates/optimal-radiation-dose-induce-90ijms19113377/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unclear, however, what are the best radiation fractionation protocols to maximize the therapeutic benefits of this synergy.",
+      "label_ko": "두 종양의 32일째 부피 합을 최소화하는 분할 일정은 총량 또는 생물학적 유효량을 고정했을 때 무엇인가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB10Analysis_v1.0.0.md",
+      "note": "The immunogenic jump has a unique optimum under the fitted interpolation. The physical and BED constraints select distinct schedules. The coupled day-32 objective still requires validation. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB10Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Volume conservation, BED uniqueness, dose-window separation, recruitment cancellation and curvature inequality.",
+      "label_ko": "형식증명 (Lean 4) · 분할 방사선과 전신 면역 반응",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TwoSiteFractionation.lean",
+      "note": "Volume conservation, BED uniqueness, dose-window separation, recruitment cancellation and curvature inequality."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Repair derivatives, log-normal cap, inverse BED and jump identities.",
+      "label_ko": "수치·기호 검증 (SymPy) · 분할 방사선과 전신 면역 반응",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-radiation-dose-induce-90ijms19113377/verify.py",
+      "note": "Repair derivatives, log-normal cap, inverse BED and jump identities."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Certify the coupled terminal-volume rankings for the tested total and BED schedules and address the broader optimum within a specified admissible class.",
+      "label_ko": "문제 분해 (로드맵) · 모형에서 한 번 조사한 직후의 면역원성 사멸 비율이 최대가 되는 조건을 구했습니다. 두 종양의 32일째 부피 합이 가장 작은 일정은 아직 확정하지 못했습니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Certify the coupled terminal-volume rankings for the tested total and BED schedules and address the broader optimum within a specified admissible class."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/ijms19113377",
+    "upstream_url": "https://doi.org/10.3390/ijms19113377",
+    "note": "The immunogenic jump has a unique optimum under the fitted interpolation. The physical and BED constraints select distinct schedules. The coupled day-32 objective still requires validation. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Two sites, day 32 summed volume, daily equal fractions from day 12 and concurrent immunotherapy. Fixed total dose and BED with θ=20, including the 40 and 60 comparisons and uncertainty about best protocols beyond tested ones.",
+    "seed_open_question": "It remains unclear, however, what are the best radiation fractionation protocols to maximize the therapeutic benefits of this synergy.",
+    "seed_mathematical_statement": "Here, we present a novel mathematical model that can be used to predict and dissect the complexity of the immune-mediated response at multiple tumor sites after applying focal irradiation and systemic immunotherapy.",
+    "seed_detail_sha256": "af62e5a3a95738ae2a8322874e4149c94543f585811eb13d8a337c8e234393de",
+    "scope_fixed_at": "2026-12-18T19:03:11.053488+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6275030.1/PMC6275030.1.xml": "f89565dfd6446dcae63e9ede1872dc58736f478ae00034cd3120a8b7cf3abe09"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB10Analysis_v1.0.0.md",
+    "proof_note_sha256": "8945bb34f6e7fd51e270e78345926c9cd9267cea5b3bad534039d4b77f8d7847"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

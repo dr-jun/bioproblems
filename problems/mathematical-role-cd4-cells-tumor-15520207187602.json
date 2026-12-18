@@ -1,0 +1,113 @@
+{
+  "id": "mathematical-role-cd4-cells-tumor-15520207187602",
+  "title": "Mathematical Modelling for the Role of CD4 + T Cells in Tumor-Immune Interactions",
+  "title_ko": "CD4 양성 T세포와 종양의 상호작용",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 73,
+  "source": {
+    "citation": "Makhlouf AM et al. (2020), Mathematical Modelling for the Role of CD4 + T Cells in Tumor-Immune Interactions, Computational and mathematical methods in medicine",
+    "authors": [
+      "Makhlouf AM",
+      "El-Shennawy L",
+      "Elkaranshawy HA"
+    ],
+    "year": 2020,
+    "doi": "10.1155/2020/7187602",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2020/7187602",
+    "target_ref": "Computational and mathematical methods in medicine · PMID:32148558 · Eqs. (1)–(7), (20)–(30), Tables 1–2, §3.4"
+  },
+  "biological_context": "Mathematical modelling has been used to study tumor-immune cell interaction. Some models were proposed to examine the effect of circulating lymphocytes, natural killer cells, and CD8 + T cells, but they neglected the role of CD4 + T cells.",
+  "biological_context_ko": "두 환자의 계수 모두에서 종양이 없는 평형은 국소 점근 안정합니다. 0에서 비율이 정해지지 않는 살상항 때문에 원문의 선형화가 성립하지 않습니다.",
+  "mathematical_statement": "Mathematical modelling has been used to study tumor-immune cell interaction. Some models were proposed to examine the effect of circulating lymphocytes, natural killer cells, and CD8 + T cells, but they neglected the role of CD4 + T cells. The universal instability conclusion in §3.4.3 is false for both parameter sets. Each tumour-free state is locally asymptotically stable in the biological cone.",
+  "equations": [
+    "D=d(L/T)^ℓ/(s+(L/T)^ℓ), R=L/T",
+    "T′/T=a(1−bT)−cN−D−c₁I/(a₁+T)",
+    "R′=r₁N+r₂C+R[−m+jD²T²/(k+D²T²)−qT−uNL+pᵢI/(gᵢ+I)−T′/T]"
+  ],
+  "open_question": "Stability analysis is performed for the studied patients.",
+  "open_question_ko": "두 환자 모형에서 표에 나오는 모든 평형이 불안정하다는 결론이 성립하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The common zero state has C=6.25×10¹⁰ and N=eC/f. The paper’s proposed first eigenvalue is strictly positive."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CdFourCone.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CdFourCone.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/mathematical-role-cd4-cells-tumor-15520207187602/verify.py",
+    "certificate_json": "certificates/mathematical-role-cd4-cells-tumor-15520207187602/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Stability analysis is performed for the studied patients.",
+      "label_ko": "두 환자 모형에서 표에 나오는 모든 평형이 불안정하다는 결론이 성립하는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB10Analysis_v1.0.0.md",
+      "note": "The universal instability conclusion in §3.4.3 is false for both parameter sets. Each tumour-free state is locally asymptotically stable in the biological cone. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB10Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Nonexistence of the proposed linear jet, cone entrance, two lysis margins and contraction after entrance.",
+      "label_ko": "형식증명 (Lean 4) · CD4 양성 T세포와 종양의 상호작용",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CdFourCone.lean",
+      "note": "Nonexistence of the proposed linear jet, cone entrance, two lysis margins and contraction after entrance."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Ratio identity, Table 1 bounds for both patients, lymphocyte and cytokine decay.",
+      "label_ko": "수치·기호 검증 (SymPy) · CD4 양성 T세포와 종양의 상호작용",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-role-cd4-cells-tumor-15520207187602/verify.py",
+      "note": "Ratio identity, Table 1 bounds for both patients, lymphocyte and cytokine decay."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1155/2020/7187602",
+    "upstream_url": "https://doi.org/10.1155/2020/7187602",
+    "note": "The universal instability conclusion in §3.4.3 is false for both parameter sets. Each tumour-free state is locally asymptotically stable in the biological cone. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Two patient parameter sets and all reported equilibrium stability claims without therapy, continuous extension at zero. Test universal instability including the singular zero state.",
+    "seed_open_question": "Stability analysis is performed for the studied patients.",
+    "seed_mathematical_statement": "Mathematical modelling has been used to study tumor-immune cell interaction. Some models were proposed to examine the effect of circulating lymphocytes, natural killer cells, and CD8 + T cells, but they neglected the role of CD4 + T cells.",
+    "seed_detail_sha256": "152c7c8049bc7b3f0af9d310201fdc25a44cb3ffc4ad4a3fe730d3404c1154a1",
+    "scope_fixed_at": "2026-12-18T19:03:11.053424+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7049850.1/PMC7049850.1.xml": "ac6afab76a1c35e9afc9c95e6416ed1b1c8a0580097238e1632b4315a5da4517"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB10Analysis_v1.0.0.md",
+    "proof_note_sha256": "8945bb34f6e7fd51e270e78345926c9cd9267cea5b3bad534039d4b77f8d7847"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
