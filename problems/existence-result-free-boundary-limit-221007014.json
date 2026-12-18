@@ -1,0 +1,119 @@
+{
+  "id": "existence-result-free-boundary-limit-221007014",
+  "title": "Existence result and free boundary limit of a tumor growth model with necrotic core",
+  "title_ko": "괴사핵 종양 모형의 비압축성 극한",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 85,
+  "source": {
+    "citation": "Samiha Belmor (2022), Existence result and free boundary limit of a tumor growth model with necrotic core, arXiv:2210.07014",
+    "authors": [
+      "Samiha Belmor"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2210.07014",
+    "url": "https://arxiv.org/abs/2210.07014",
+    "target_ref": "arXiv:2210.07014 (math.AP) · Press, Eq2, (A1)–(A4), (H1)–(H7), Cond1–2, Theo-conv-rate, Conv-n and Conv-c"
+  },
+  "biological_context": "We analyze a system of cross-diffusion equations that models the growth of an avascular-tumor spheroid. The model incorporates two nonlinear diffusion effects, degeneracy type and super diffusion.",
+  "biological_context_ko": "가정 A2와 H4의 성장률 부호가 충돌합니다. 증가 조건을 택해도 세포가 빠져나가지 못하면 총량이 용량을 넘는 반례가 생깁니다. 수렴률은 미확정입니다.",
+  "mathematical_statement": "We analyze a system of cross-diffusion equations that models the growth of an avascular-tumor spheroid. The model incorporates two nonlinear diffusion effects, degeneracy type and super diffusion. The stated monotonicities contradict each other. With increasing growth a no-flux mass obstruction survives the natural sign repair. The pressure multiplier also requires correction.",
+  "equations": [
+    "p=κn/(1−n)",
+    "np′=p(p+κ)/κ",
+    "M_l′≥2M_l"
+  ],
+  "open_question": "We also investigate the convergence rate of the solutions in $L^1-$Lebesgue spaces.",
+  "open_question_ko": "압력 계수가 0에 가까워질 때 전체 세포와 영양 농도의 수렴 속도 부등식은 어떤 조건에서 성립하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive initial living mass 1/4 on the unit interval for the increasing-growth repair."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NecroticLimitMass.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NecroticLimitMass.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/existence-result-free-boundary-limit-221007014/verify.py",
+    "certificate_json": "certificates/existence-result-free-boundary-limit-221007014/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We also investigate the convergence rate of the solutions in $L^1-$Lebesgue spaces.",
+      "label_ko": "압력 계수가 0에 가까워질 때 전체 세포와 영양 농도의 수렴 속도 부등식은 어떤 조건에서 성립하는가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB17Analysis_v1.0.0.md",
+      "note": "The stated monotonicities contradict each other. With increasing growth a no-flux mass obstruction survives the natural sign repair. The pressure multiplier also requires correction. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB17Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Incompatible assumptions, corrected pressure coefficient, explicit mismatch and capacity bound.",
+      "label_ko": "형식증명 (Lean 4) · 괴사핵 종양 모형의 비압축성 극한",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NecroticLimitMass.lean",
+      "note": "Incompatible assumptions, corrected pressure coefficient, explicit mismatch and capacity bound."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Pressure chain rule, initial integral and reaction bounds.",
+      "label_ko": "수치·기호 검증 (SymPy) · 괴사핵 종양 모형의 비압축성 극한",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/existence-result-free-boundary-limit-221007014/verify.py",
+      "note": "Pressure chain rule, initial integral and reaction bounds."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "A nonvacuous theorem still requires compatible growth assumptions, a viable time or outflow regime, and estimates vanishing with κ for both total density and nutrient.",
+      "label_ko": "문제 분해 (로드맵) · 가정 A2와 H4의 성장률 부호가 충돌합니다. 증가 조건을 택해도 세포가 빠져나가지 못하면 총량이 용량을 넘는 반례가 생깁니다. 수렴률은 미확정입니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "A nonvacuous theorem still requires compatible growth assumptions, a viable time or outflow regime, and estimates vanishing with κ for both total density and nutrient."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2210.07014",
+    "upstream_url": "https://arxiv.org/abs/2210.07014",
+    "note": "The stated monotonicities contradict each other. With increasing growth a no-flux mass obstruction survives the natural sign repair. The pressure multiplier also requires correction. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "No cell flux, boundary nutrient one, total initial and nutrient L¹ convergence. Investigate the claimed unique strong limit and both rate bounds for arbitrary positive time under all printed assumptions. Distinguish any consistent repaired variants.",
+    "seed_open_question": "We also investigate the convergence rate of the solutions in $L^1-$Lebesgue spaces.",
+    "seed_mathematical_statement": "We analyze a system of cross-diffusion equations that models the growth of an avascular-tumor spheroid. The model incorporates two nonlinear diffusion effects, degeneracy type and super diffusion.",
+    "seed_detail_sha256": "c5b0557cff542a8976ebc1946df6dc9cbf028de7940e0d3327489e019c3b1843",
+    "scope_fixed_at": "2026-12-18T20:23:03.874314+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2210.07014": "a664c6e4efa9d62489122c31b8dc927f291b3afefd1605218ac5963404afcd24"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB17Analysis_v1.0.0.md",
+    "proof_note_sha256": "49c11aee12b927b82470741f8e22579f8332697de17d93d634e96394d2a534eb"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

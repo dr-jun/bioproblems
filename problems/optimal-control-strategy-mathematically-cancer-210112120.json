@@ -1,0 +1,110 @@
+{
+  "id": "optimal-control-strategy-mathematically-cancer-210112120",
+  "title": "An Optimal Control Strategy for Mathematically Modeling Cancer Combination Therapy",
+  "title_ko": "항암 병용 치료의 최적 일정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Jayanth Pratap (2021), An Optimal Control Strategy for Mathematically Modeling Cancer Combination Therapy, arXiv:2101.12120",
+    "authors": [
+      "Jayanth Pratap"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2101.12120",
+    "url": "https://arxiv.org/abs/2101.12120",
+    "target_ref": "arXiv:2101.12120 (math.OC, q-bio.TO) · Eqs. (2a)–(2e), Optimal Control, all three K objectives and immune average L"
+  },
+  "biological_context": "While the use of combination therapy is increasing in prevalence for cancer treatment, it is often difficult to predict the exact interactions between different treatment forms, and their synergistic/antagonistic effects on patient health and therapy outcome. In this research, a system of ordinary differential equations is constructed to model nonlinear dynamics between tumor cells, immune cells, and three forms of therapy: chemotherapy, immunotherapy, and radiotherapy.",
+  "biological_context_ko": "원문의 양의 초기 종양량에서는 유한 시간에 정확히 0을 달성할 수 없습니다. 세 번째 일정의 제약을 반증하고 나머지 목적의 최적 제어 구성과 끝점 조건을 제시했습니다.",
+  "mathematical_statement": "In this research, a system of ordinary differential equations is constructed to model nonlinear dynamics between tumor cells, immune cells, and three forms of therapy: chemotherapy, immunotherapy, and radiotherapy. This model is then used to generate optimized combination therapy plans using optimal control theory. The third reported schedule cannot satisfy its exact terminal constraint for the specified positive initial tumour. A compact control construction solves the feasible objectives and handles the zero initial face.",
+  "equations": [
+    "N(T)=N(0) exp(∫₀ᵀ F dt)",
+    "uᵢ ∈ argmin v(cᵢ+λᵢ), 0≤v≤1"
+  ],
+  "open_question": "This model is then used to generate optimized combination therapy plans using optimal control theory.",
+  "open_question_ko": "세 치료 강도를 함께 조절할 때 세 목적함수별 최적 계획은 어떻게 결정하며 종양의 완전 소멸 제약도 가능한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The plotted N(0)=600000000 is strictly positive."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinationControlEndpoints.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinationControlEndpoints.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-control-strategy-mathematically-cancer-210112120/verify.py",
+    "certificate_json": "certificates/optimal-control-strategy-mathematically-cancer-210112120/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This model is then used to generate optimized combination therapy plans using optimal control theory.",
+      "label_ko": "세 치료 강도를 함께 조절할 때 세 목적함수별 최적 계획은 어떻게 결정하며 종양의 완전 소멸 제약도 가능한가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB17Analysis_v1.0.0.md",
+      "note": "The third reported schedule cannot satisfy its exact terminal constraint for the specified positive initial tumour. A compact control construction solves the feasible objectives and handles the zero initial face. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB17Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Exact endpoint obstruction, zero face and affine box minimizer including a boundary counterexample.",
+      "label_ko": "형식증명 (Lean 4) · 항암 병용 치료의 최적 일정",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinationControlEndpoints.lean",
+      "note": "Exact endpoint obstruction, zero face and affine box minimizer including a boundary counterexample."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Multiplicative growth, signs and control derivatives.",
+      "label_ko": "수치·기호 검증 (SymPy) · 항암 병용 치료의 최적 일정",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-strategy-mathematically-cancer-210112120/verify.py",
+      "note": "Multiplicative growth, signs and control derivatives."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2101.12120",
+    "upstream_url": "https://arxiv.org/abs/2101.12120",
+    "note": "The third reported schedule cannot satisfy its exact terminal constraint for the specified positive initial tumour. A compact control construction solves the feasible objectives and handles the zero initial face. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Fixed positive T, finite nonnegative states, positive denominators and rates, measurable controls in the unit cube. Construct global minimizing plans for the weighted terminal, mean and treatment objectives, including the exact elimination constraint and the claimed necessary conditions. Check interpretation of the numerical schedules.",
+    "seed_open_question": "This model is then used to generate optimized combination therapy plans using optimal control theory.",
+    "seed_mathematical_statement": "In this research, a system of ordinary differential equations is constructed to model nonlinear dynamics between tumor cells, immune cells, and three forms of therapy: chemotherapy, immunotherapy, and radiotherapy. This model is then used to generate optimized combination therapy plans using optimal control theory.",
+    "seed_detail_sha256": "3b7662c20f440f4c313265fd3cacf03f66f29ade230fe79859eee63688dcf52b",
+    "scope_fixed_at": "2026-12-18T20:23:03.874030+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2101.12120": "faa6e0e807b0fa0b218b3c52390552f30107dc79c827d16fb02b7dfe0e127b7d"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB17Analysis_v1.0.0.md",
+    "proof_note_sha256": "49c11aee12b927b82470741f8e22579f8332697de17d93d634e96394d2a534eb"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
