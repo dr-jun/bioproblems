@@ -1,0 +1,124 @@
+{
+  "id": "pharmacokinetics-drug-interactions-det-85472can162871",
+  "title": "Pharmacokinetics and Drug Interactions Determine Optimum Combination Strategies in Computational Models of Cancer Evolution",
+  "title_ko": "병용 항암제의 상승·길항 효과와 농도 배분",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Shaon Chakrabarti & Franziska Michor (2017), Pharmacokinetics and Drug Interactions Determine Optimum Combination Strategies in Computational Models of Cancer Evolution, Cancer research",
+    "authors": [
+      "Shaon Chakrabarti",
+      "Franziska Michor"
+    ],
+    "year": 2017,
+    "doi": "10.1158/0008-5472.CAN-16-2871",
+    "arxiv": null,
+    "url": "https://doi.org/10.1158/0008-5472.CAN-16-2871",
+    "target_ref": "Cancer research · PMID:28566331 · PMC5553595 · Quick Guide, A simple model for drug interactions, XML FD3–FD5"
+  },
+  "biological_context": "In the two-drug branching model the product of concentrations controls the interaction multiplier. Its sign relative to one determines how sensitive-cell growth is shifted at a fixed total concentration.",
+  "biological_context_ko": "두 약물의 농도를 곱한 값이 상호작용 계수 α를 바꿉니다. 두 농도의 합이 같을 때 어느 배분에서 계수가 1로부터 가장 멀어지는지 살폈습니다.",
+  "mathematical_statement": "For S>−1 and Q>0 the strict upper bound immediately after FD4 fails for −1<S≤0. For antagonism 1+S<α<1, at zero α=1, and for synergy 1<α<1+S. For nonzero S and a fixed positive sum of nonnegative exposures the equal split uniquely maximizes α for S>0 and minimizes it for S<0. This instantaneous result does not optimize a schedule.",
+  "equations": [
+    "Q=AB, α(Q)=1+SQ/(1+Q)",
+    "α((A+B)²/4)−α(AB)=S(A−B)²/[(4+(A+B)²)(1+AB)]",
+    "Q=(α−1)/(1+S−α) for S≠0"
+  ],
+  "open_question": "When does an instantaneous extremum also minimize cumulative resistant-clone risk with unequal clearance rates?",
+  "open_question_ko": "두 약물의 제거 속도가 다를 때에도 순간 극값과 누적 내성 위험의 최솟값이 일치하는 조건은 무엇일까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "S=−1/2 and Q=1 give α=3/4, exceeding 1+S=1/2. At S=1/2 and A=B=2 one obtains 7/5."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinationInteractionEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinationInteractionEnvelope.lean"
+    ],
+    "certificate_script": "certificates/pharmacokinetics-drug-interactions-det-85472can162871/verify.py",
+    "certificate_json": "certificates/pharmacokinetics-drug-interactions-det-85472can162871/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Pharmacokinetics and Drug Interactions Determine Optimum Combination Strategies in Computational Models of Cancer Evolution",
+      "label_ko": "병용 항암제의 상승·길항 효과와 농도 배분",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Correct the sign cases, invert the response and prove the unique equal-split extremum",
+      "label_ko": "부호별 범위와 역함수, 같은 농도로 나눌 때의 유일한 극값 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinationInteractionEnvelope.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check the interaction curvature and its time derivative under exponential clearance",
+      "label_ko": "농도 배분에 따른 곡률과 약물 제거에 따른 변화율 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pharmacokinetics-drug-interactions-det-85472can162871/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "When does an instantaneous extremum also minimize cumulative resistant-clone risk with unequal clearance rates?",
+      "label_ko": "두 약물의 제거 속도가 다를 때에도 순간 극값과 누적 내성 위험의 최솟값이 일치하는 조건은 무엇일까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1158/0008-5472.CAN-16-2871",
+    "upstream_url": "https://doi.org/10.1158/0008-5472.CAN-16-2871",
+    "note": "Mathematical audit of PMC5553595, Quick Guide, A simple model for drug interactions, XML FD3–FD5. Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5553595.1/PMC5553595.1.xml": "3a20a92c11e432abe843fb7368501e4b6d71da0018b383ec217acb208de0e136"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

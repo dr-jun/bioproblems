@@ -1,0 +1,124 @@
+{
+  "id": "confidence-building-exercise-data-identifiab-jjtbi201707018",
+  "title": "A confidence building exercise in data and identifiability: Modeling cancer chemotherapy as a case study",
+  "title_ko": "항암제가 세포 분열을 멈추게 하는 두 속도의 구별",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Eisenberg MC & Jain HV (2017), A confidence building exercise in data and identifiability: Modeling cancer chemotherapy as a case study, Journal of theoretical biology",
+    "authors": [
+      "Eisenberg MC",
+      "Jain HV"
+    ],
+    "year": 2017,
+    "doi": "10.1016/j.jtbi.2017.07.018",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2017.07.018",
+    "target_ref": "Journal of theoretical biology · PMID:28733187 · PMC6007023 · Eqs. (1)–(3), sections 2.1.1–2.1.3"
+  },
+  "biological_context": "Drug exposure arrests cycling cells in different phases. Total counts hide transfers between these compartments. Compare ideal initial derivatives under matched treated and untreated conditions.",
+  "biological_context_ko": "총세포 수에는 세포가 어느 분열 단계에서 멈췄는지가 바로 드러나지 않습니다. 시작할 때 정지한 세포가 없고 약물 농도가 일정한 조건에서 처리군과 대조군의 초기 곡률을 비교했습니다.",
+  "mathematical_statement": "For fixed effective arrest rates a,b, death rate d and division rate λ, total slope is λP−d(X+Y). At X=Y=0 the matched control minus treated curvature equals (λ+d)aP+dbR. One mixture admits an ambiguity line. Two known initial mixtures (P,R),(Q,S) with PS−QR≠0 give a unique inverse when λ,d are known and positive. This identifies effective rates, not every Hill parameter.",
+  "equations": [
+    "N=P+R+X+Y, N′=λP−d(X+Y)",
+    "G=N″control−N″treated=(λ+d)aP+dbR",
+    "det=(λ+d)d(PS−QR)"
+  ],
+  "open_question": "How accurately can the two effective arrest rates be recovered from sparse noisy measurements without differentiating raw counts?",
+  "open_question_ko": "간격이 넓고 오차가 있는 세포 수 자료에서 직접 미분하지 않고 두 정지 속도를 얼마나 정확하게 추정할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For λ=d=P=R=1 the pairs (a,b)=(1,4) and (2,2) both give gap 6. A second mixture (2,1) gives 8 and 10."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ChemotherapyCurvatureRecovery.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ChemotherapyCurvatureRecovery.lean"
+    ],
+    "certificate_script": "certificates/confidence-building-exercise-data-identifiab-jjtbi201707018/verify.py",
+    "certificate_json": "certificates/confidence-building-exercise-data-identifiab-jjtbi201707018/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A confidence building exercise in data and identifiability: Modeling cancer chemotherapy as a case study",
+      "label_ko": "항암제가 세포 분열을 멈추게 하는 두 속도의 구별",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove cancellation, differentiate the total slope and invert two matched curvature gaps",
+      "label_ko": "총량의 변화율과 두 초기 세포 조합에서 정지 속도를 복원하는 식 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ChemotherapyCurvatureRecovery.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Compute the Lie derivative and test the rank and singular cases",
+      "label_ko": "벡터장을 따라 총량을 두 번 미분하고 역산 가능 조건 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/confidence-building-exercise-data-identifiab-jjtbi201707018/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How accurately can the two effective arrest rates be recovered from sparse noisy measurements without differentiating raw counts?",
+      "label_ko": "간격이 넓고 오차가 있는 세포 수 자료에서 직접 미분하지 않고 두 정지 속도를 얼마나 정확하게 추정할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2017.07.018",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2017.07.018",
+    "note": "Mathematical audit of PMC6007023, Eqs. (1)–(3), sections 2.1.1–2.1.3. Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6007023.1/PMC6007023.1.xml": "e8c9781aa2e90c5544d9614929f87022626f4f01890c629f004f61c10d39a17c"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

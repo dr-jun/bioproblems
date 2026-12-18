@@ -1,0 +1,128 @@
+{
+  "id": "predictive-pharmacokinetic-pharmacodyn-s0028001322088",
+  "title": "A predictive pharmacokinetic-pharmacodynamic model of tumor growth kinetics in xenograft mice after administration of anticancer agents given in combination",
+  "title_ko": "두 항암제에 손상된 종양세포의 구획 간 이동",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Nadia Terranova et al. (2013), A predictive pharmacokinetic-pharmacodynamic model of tumor growth kinetics in xenograft mice after administration of anticancer agents given in combination, Cancer chemotherapy and pharmacology",
+    "authors": [
+      "Nadia Terranova",
+      "Massimiliano Germani",
+      "Francesca Del Bene",
+      "Paolo Magni"
+    ],
+    "year": 2013,
+    "doi": "10.1007/s00280-013-2208-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00280-013-2208-8",
+    "target_ref": "Cancer chemotherapy and pharmacology · PMID:23812004 · PMC3718992 · Eqs. (1)–(3), definitions of u and v in XML Equa and Fig. 1"
+  },
+  "biological_context": "The model has sixteen compartments indexed by damage from two agents. Internal transfers between them should cancel in the derivative of the total mass if each transition moves the same mass.",
+  "biological_context_ko": "두 약물에 의한 손상 단계를 각각 네 단계로 나눈 모형입니다. 세포가 한 구획에서 다른 구획으로 옮겨갈 때 빠져나간 양과 들어온 양이 같은지 확인했습니다.",
+  "mathematical_statement": "Write A=k₂ₐcₐ, B=k₂ᵦcᵦ, h=γcₐcᵦ, x=x₀₀. Under a mass-conserving transfer interpretation, literal summation gives a defect Au+Bv+hx(1−x). Subtract hx once at the source and supply the missing donor losses on the two axes. The sum then equals proliferation minus terminal exits. Signed h can still give negative inflow at an empty x₁₁. A face-specific lower cap is one possible modification, separate from the printed model.",
+  "equations": [
+    "u=Σⱼ₌₁³ x₀ⱼ, v=Σᵢ₌₁³ xᵢ₀",
+    "v₁₁=hx, ẋ₀₀=f−(A+B+v₁₁)x",
+    "E=k₁ₐΣⱼx₃ⱼ+k₁ᵦΣᵢxᵢ₃",
+    "ẇprinted=f−E+Au+Bv+hx(1−x)",
+    "ẇbalanced=f−E"
+  ],
+  "open_question": "Which conservative nonnegative interaction law retains the observed time shifts under antagonism?",
+  "open_question_ko": "길항 작용에서도 각 구획의 양을 음수로 만들지 않으면서 관측된 성장 지연을 재현할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "With x=2, h=1, empty damaged states and f=1, the printed total derivative is −1 instead of 1. At h=0, A=1, u=2 and v=0 the other defect is 2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DualDamageTransitBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DualDamageTransitBalance.lean"
+    ],
+    "certificate_script": "certificates/predictive-pharmacokinetic-pharmacodyn-s0028001322088/verify.py",
+    "certificate_json": "certificates/predictive-pharmacokinetic-pharmacodyn-s0028001322088/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A predictive pharmacokinetic-pharmacodynamic model of tumor growth kinetics in xenograft mice after administration of anticancer agents given in combination",
+      "label_ko": "두 항암제에 손상된 종양세포의 구획 간 이동",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove telescoping, transfer defects and a conservative receiving-face condition",
+      "label_ko": "행과 열의 이동량 합산, 이중 계수 반례와 보존 보정식 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DualDamageTransitBalance.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Assemble both sixteen-equation systems and compare every mass coefficient",
+      "label_ko": "16개 방정식을 직접 합산해 각 구획의 계수와 보정 후 잔차 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predictive-pharmacokinetic-pharmacodyn-s0028001322088/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which conservative nonnegative interaction law retains the observed time shifts under antagonism?",
+      "label_ko": "길항 작용에서도 각 구획의 양을 음수로 만들지 않으면서 관측된 성장 지연을 재현할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s00280-013-2208-8",
+    "upstream_url": "https://doi.org/10.1007/s00280-013-2208-8",
+    "note": "Mathematical audit of PMC3718992, Eqs. (1)–(3), definitions of u and v in XML Equa and Fig. 1. Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3718992.1/PMC3718992.1.xml": "4a336c30c9d6c475b56aa8c806b251837a6d7c1fb6ccd2ed6b0f13e97742c301"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

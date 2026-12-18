@@ -1,0 +1,129 @@
+{
+  "id": "optimal-control-reach-eco-evolutionary-nalpone0243386",
+  "title": "Optimal control to reach eco-evolutionary stability in metastatic castrate-resistant prostate cancer",
+  "title_ko": "전립선암에서 내성세포가 늘기 시작하는 경계",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Cunningham J et al. (2020), Optimal control to reach eco-evolutionary stability in metastatic castrate-resistant prostate cancer, PloS one",
+    "authors": [
+      "Cunningham J",
+      "Thuijsman F",
+      "Peeters R",
+      "Viossat Y",
+      "Brown J",
+      "Gatenby R",
+      "Staňková K"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pone.0243386",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0243386",
+    "target_ref": "PloS one · PMID:33290430 · PMC7723267 · Eqs. (1)–(5), competition matrix (7) and Fig. 1"
+  },
+  "biological_context": "For a fixed normalized control Λ, two resident prostate tumour cell types can coexist. The per-capita growth of a rare resistant type tests whether it can invade that equilibrium.",
+  "biological_context_ko": "두 세포군이 공존할 때 소수의 내성세포가 증가하는지 살폈습니다. Λ는 논문 모형에서 약물의 영향을 0과 1 사이로 나타내는 값입니다.",
+  "mathematical_statement": "On the positive T+,TP face with T− absent let x=T+, y=TP, L=Λ and D=132−40L. Then x=(0.8−L)y and Dy=100(10000−9900L). The sign of the rare T− growth rate is the sign of a strictly increasing quadratic on [0,1]. Its unique crossing falls in (0.48278,0.48279). At TP=0 the T+ capacity vanishes and the interior field has path-dependent limits. An explicit absent-type restriction restores a resistant-only equilibrium on that face. Full stability and optimal reachability remain separate questions.",
+  "equations": [
+    "10D(1−(x/2+2y)/10000)=−495L²+2476L−1080",
+    "D(x+y−9000)=1000(990L²−2422L+612)",
+    "L*=(1238−2√249511)/495"
+  ],
+  "open_question": "Which initial mixtures can reach the viable invasion-resistant branch under the full constrained control problem?",
+  "open_question_ko": "총량 제약을 지키면서 내성세포가 늘지 않는 평형에 도달할 수 있는 초기 조합은 무엇일까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At Λ=2/5, x=60400/29, y=151000/29, total <9000 and invasion growth is negative. At Λ=1, z=10000 the T+ rate divided by its growth constant approaches 0 or −16000 along x=0 or x=y."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProstateInvasionThreshold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProstateInvasionThreshold.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-reach-eco-evolutionary-nalpone0243386/verify.py",
+    "certificate_json": "certificates/optimal-control-reach-eco-evolutionary-nalpone0243386/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Optimal control to reach eco-evolutionary stability in metastatic castrate-resistant prostate cancer",
+      "label_ko": "전립선암에서 내성세포가 늘기 시작하는 경계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Isolate the invasion root, derive the viability test and audit the singular boundary",
+      "label_ko": "내성세포 증가 임계점의 유일성, 총량 조건과 경계에서 분모가 0이 되는 문제 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProstateInvasionThreshold.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Compute the invasion eigenvalue, exact radical, resident determinant and ray limits",
+      "label_ko": "야코비 행렬의 고유값과 정확한 근, 두 접근 경로의 극한 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-reach-eco-evolutionary-nalpone0243386/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which initial mixtures can reach the viable invasion-resistant branch under the full constrained control problem?",
+      "label_ko": "총량 제약을 지키면서 내성세포가 늘지 않는 평형에 도달할 수 있는 초기 조합은 무엇일까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pone.0243386",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0243386",
+    "note": "Mathematical audit of PMC7723267, Eqs. (1)–(5), competition matrix (7) and Fig. 1. Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7723267.1/PMC7723267.1.xml": "f798f591a6b89181fa3cec87be2c3c6f580832f066ea962fb119cbe22fa73d78"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

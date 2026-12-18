@@ -1,0 +1,125 @@
+{
+  "id": "spatio-temporal-phenotypic-heterogeneity-tumou-211010105",
+  "title": "Spatio-temporal modelling of phenotypic heterogeneity in tumour tissues and its impact on radiotherapy treatment",
+  "title_ko": "암 줄기세포의 증식률과 방사선 민감도 보정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 87,
+  "source": {
+    "citation": "Giulia L. Celora et al. (2021), Spatio-temporal modelling of phenotypic heterogeneity in tumour tissues and its impact on radiotherapy treatment, arXiv:2110.10105",
+    "authors": [
+      "Giulia L. Celora",
+      "Helen M. Byrne",
+      "P. G. Kevrekidis"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.jtbi.2022.111248",
+    "arxiv": "2110.10105",
+    "url": "https://arxiv.org/abs/2110.10105",
+    "target_ref": "arXiv:2110.10105 (q-bio.CB, nlin.PS) · LaTeX eq:P, eq:p_coeff_with_ox, eq:SF3, eq:LQ, tab:parameters1 and tab:parameters2"
+  },
+  "biological_context": "The proliferation profile adds two oxygen-dependent Gaussian peaks. A radiation response factor divides by a rate described as the maximum of that sum.",
+  "biological_context_ko": "암 줄기세포와 분화한 세포의 증식률을 두 종 모양 곡선의 합으로 나타냅니다. 방사선 민감도 계산에서 쓰는 분모가 실제 전체 증식률을 포괄하는지 확인했습니다.",
+  "mathematical_statement": "In the arXiv source the text after eq:SF3 sets the maximum to p₀max=0.005. At s=0.55, c=1 the second term alone is 200/10081, strictly larger. A global maximum exists at c=1. The sum U of separately saturated-at-c=1 peak amplitudes is an upper bound, not an exact maximizer. Using U gives a multiplier in [1,2] for occupancy in [0,1]. Oxygen enhancement scaling is exact with other factors held fixed.",
+  "equations": [
+    "pᵢ(c)=pᵢmax c⁴/(Kᵢ⁴+c⁴)",
+    "P(s,c)=p₀(c)exp(−s²/0.01)+p₁(c)exp(−(s−0.55)²/0.04)",
+    "U=p₀(1)+p₁(1)<1/40",
+    "1≤1+P(1−φ)/U≤2"
+  ],
+  "open_question": "How much does the treatment response change when the normalization uses the true maximum of the two-peak profile?",
+  "open_question_ko": "두 곡선을 합한 실제 최댓값을 분모로 쓰면 모형의 방사선 반응 예측이 얼마나 바뀔까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At (s,c,φ)=(11/20,1,0), P>200/10081>1/200. The printed normalization gives a factor above two."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemnessPeakNormalization.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemnessPeakNormalization.lean"
+    ],
+    "certificate_script": "certificates/spatio-temporal-phenotypic-heterogeneity-tumou-211010105/verify.py",
+    "certificate_json": "certificates/spatio-temporal-phenotypic-heterogeneity-tumou-211010105/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Spatio-temporal modelling of phenotypic heterogeneity in tumour tissues and its impact on radiotherapy treatment",
+      "label_ko": "암 줄기세포의 증식률과 방사선 민감도 보정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Refute the stated maximum and prove a uniform normalization with existence of a true peak",
+      "label_ko": "최대 증식률의 반례, 실제 최댓값의 존재와 대체 상한 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemnessPeakNormalization.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check the center values, derivative signs and oxygen scaling of the radiation law",
+      "label_ko": "두 중심에서의 값과 미분 부호, 산소 계수에 따른 방사선 반응식 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/spatio-temporal-phenotypic-heterogeneity-tumou-211010105/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How much does the treatment response change when the normalization uses the true maximum of the two-peak profile?",
+      "label_ko": "두 곡선을 합한 실제 최댓값을 분모로 쓰면 모형의 방사선 반응 예측이 얼마나 바뀔까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2110.10105",
+    "upstream_url": "https://arxiv.org/abs/2110.10105",
+    "note": "Mathematical audit of arXiv:2110.10105, LaTeX eq:P, eq:p_coeff_with_ox, eq:SF3, eq:LQ, tab:parameters1 and tab:parameters2. Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://arxiv.org/src/2110.10105": "8ba716d7bea57ffa7dd62d68cc5076e9d0d0c54c1f3b8fd506f8b1a41d771843"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

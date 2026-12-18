@@ -1,0 +1,125 @@
+{
+  "id": "hematopoiesis-mediated-growth-factors-applicat-09042501",
+  "title": "Modelling hematopoiesis mediated by growth factors with applications to periodic hematological diseases",
+  "title_ko": "조혈모세포의 분열 지연과 혈구 생성 평형",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "epidemiology",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Mostafa Adimy et al. (2009), Modelling hematopoiesis mediated by growth factors with applications to periodic hematological diseases, arXiv:0904.2501",
+    "authors": [
+      "Mostafa Adimy",
+      "Fabien Crauste",
+      "Shigui Ruan"
+    ],
+    "year": 2009,
+    "doi": "10.1007/s11538-006-9121-9",
+    "arxiv": "0904.2501",
+    "url": "https://arxiv.org/abs/0904.2501",
+    "target_ref": "arXiv:0904.2501 (math.CA, math.DS) · LaTeX steadystate and Numerical Illustrations, val1–val3, Fig. 1"
+  },
+  "biological_context": "Growth factors regulate the return of resting marrow cells to cycle. The duration of division changes the surviving fraction of daughters. We use the seventh-power feedback in the numerical section.",
+  "biological_context_ko": "분열에 걸리는 시간이 길어질 때 조혈모세포와 성숙 혈구, 성장인자가 모두 양수인 평형이 언제 사라지는지 살폈습니다. 논문의 수치 예시에서 사용한 7제곱 되먹임 모형을 적용했습니다.",
+  "mathematical_statement": "Set d=δ+G, b=β₀, z=2 exp(−γτ)−1 and m=M. Eliminate Q=μm/G and E=a/[k(1+Km⁷)]. For positive rates there is a unique positive steady m exactly when ab z>d(a+k). The delay cutoff follows by taking logs. Along this branch larger delay strictly lowers m and raises E. Existence does not imply stability.",
+  "equations": [
+    "d=bzE/(1+E), E=a/[k(1+Km⁷)]",
+    "dkKm⁷=abz−d(a+k)",
+    "τ<log(2ab/[d(a+k)+ab])/γ"
+  ],
+  "open_question": "Can the stability switches on this positive branch be isolated rigorously for the parameter set in Fig. 1?",
+  "open_question_ko": "그림 1의 매개변수에서 이 평형의 안정성이 바뀌는 지연 시간을 엄밀히 구분할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "d=k=K=γ=1, a=b=2, τ=0 gives m=E=1. For the published parameters the cutoff lies between 2.98 and 3 days."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowFeedbackThreshold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowFeedbackThreshold.lean"
+    ],
+    "certificate_script": "certificates/hematopoiesis-mediated-growth-factors-applicat-09042501/verify.py",
+    "certificate_json": "certificates/hematopoiesis-mediated-growth-factors-applicat-09042501/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Modelling hematopoiesis mediated by growth factors with applications to periodic hematological diseases",
+      "label_ko": "조혈모세포의 분열 지연과 혈구 생성 평형",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove existence and uniqueness of the positive branch and its strict delay ordering",
+      "label_ko": "양의 평형이 하나만 존재하는 필요충분조건과 지연에 따른 변화 방향 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowFeedbackThreshold.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Substitute into all three balances and bound the logarithmic threshold with rational series",
+      "label_ko": "평형식 세 개에 대입하고 로그 급수의 유리수 범위로 임계값 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/hematopoiesis-mediated-growth-factors-applicat-09042501/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can the stability switches on this positive branch be isolated rigorously for the parameter set in Fig. 1?",
+      "label_ko": "그림 1의 매개변수에서 이 평형의 안정성이 바뀌는 지연 시간을 엄밀히 구분할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:0904.2501",
+    "upstream_url": "https://arxiv.org/abs/0904.2501",
+    "note": "Mathematical audit of arXiv:0904.2501, LaTeX steadystate and Numerical Illustrations, val1–val3, Fig. 1. Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://arxiv.org/src/0904.2501": "0316074bc784056133d53d4b0a2c5fe38e5012f822d24554014c892f04718287"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "dosing-time-optimization-antihypertensive-me-nalpcbi1010711",
+  "title": "Dosing time optimization of antihypertensive medications by including the circadian rhythm in pharmacokinetic-pharmacodynamic models",
+  "title_ko": "혈압약 농도와 반응을 혈압만으로 구별할 수 있는 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Cortés-Ríos J et al. (2022), Dosing time optimization of antihypertensive medications by including the circadian rhythm in pharmacokinetic-pharmacodynamic models, PLoS computational biology",
+    "authors": [
+      "Cortés-Ríos J",
+      "Hermida RC",
+      "Rodriguez-Fernandez M"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1010711",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1010711",
+    "target_ref": "PLoS computational biology · PMID:36374862 · PMC9704759 · PK-PD modeling, Eqs. (4)–(7), parameter estimation Eqs. (14)–(15)"
+  },
+  "biological_context": "In the non-prodrug model both pressures depend on the same Hill function. Here F/Vd and IC50 are treated as free, with no concentration measurements. The article also uses external parameter information.",
+  "biological_context_ko": "활성화 과정이 필요 없는 약물 모형에서 수축기와 이완기 혈압은 같은 농도 반응식을 사용합니다. 혈압만 관찰하고 F/Vd와 IC50을 모두 모른다고 가정했습니다. 원논문은 일부 약물에 외부 매개변수 정보도 사용했습니다.",
+  "mathematical_statement": "For s>0 the concentration ODE is equivariant under (F/Vd,C,IC50)↦s(F/Vd,C,IC50), including compatible initial values. Both pressure derivatives are invariant. A positive concentration observation fixes this scaling. At IC50 the inhibition is Imax/2. For k independent Gaussian channels with N times per channel as in (14), the constant in (15) needs kN observations. For a common data layout the omitted constant cancels from likelihood differences.",
+  "equations": [
+    "b=F/Vd, C′=bXaKa(t)−Ke(t)C",
+    "H=Cⁿ/(IC50ⁿ+Cⁿ), P′=kin(t)(1−Imax H)−kout P",
+    "log Ljoint−log Lprinted=−(k−1)N log(2π)/2"
+  ],
+  "open_question": "Which free parameters remain indistinguishable when the observation schedule includes a positive concentration measurement?",
+  "open_question_ko": "양의 농도 측정값을 하나 추가한 뒤에도 구분할 수 없는 매개변수 조합이 남을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Scaling concentration and IC50 together preserves H=1/2 at C=IC50=2, n=1. With Imax=1/2 the inhibition is 1/4. With k=2, N=1 the two likelihood constants differ."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CircadianPressureSymmetry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CircadianPressureSymmetry.lean"
+    ],
+    "certificate_script": "certificates/dosing-time-optimization-antihypertensive-me-nalpcbi1010711/verify.py",
+    "certificate_json": "certificates/dosing-time-optimization-antihypertensive-me-nalpcbi1010711/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dosing time optimization of antihypertensive medications by including the circadian rhythm in pharmacokinetic-pharmacodynamic models",
+      "label_ko": "혈압약 농도와 반응을 혈압만으로 구별할 수 있는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "The listed subproblems cover only part of the source model."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove trajectory scaling, half-maximal response and the joint likelihood correction",
+      "label_ko": "농도 궤적의 배율 대칭과 최대 억제량의 절반, 우도 상수 보정 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CircadianPressureSymmetry.lean",
+      "note": "Formal results apply under the hypotheses in the Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check differential sensitivity and Gaussian normalization for several channel counts",
+      "label_ko": "같은 배율로 바꿀 때의 민감도와 여러 관측 수에 대한 우도 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dosing-time-optimization-antihypertensive-me-nalpcbi1010711/verify.py",
+      "note": "Independent exact arithmetic in SymPy with a SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which free parameters remain indistinguishable when the observation schedule includes a positive concentration measurement?",
+      "label_ko": "양의 농도 측정값을 하나 추가한 뒤에도 구분할 수 없는 매개변수 조합이 남을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed continuation for this catalog. No claim of literature priority."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1010711",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1010711",
+    "note": "Mathematical audit of PMC9704759, PK-PD modeling, Eqs. (4)–(7), parameter estimation Eqs. (14)–(15). Algebraic examples are illustrative. Interpretations apply to the indicated version only and do not establish a clinical effect, an implementation error or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9704759.1/PMC9704759.1.xml": "f71c4948e350094c1a0f29731674fd491d90970084c4e5c0e0fa0b4cab5e011b"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
