@@ -1,0 +1,127 @@
+{
+  "id": "dynamics-exponential-integrate-fire-slow-s1082701304940",
+  "title": "Dynamics of the exponential integrate-and-fire model with slow currents and adaptation",
+  "title_ko": "[뇌과학] 느린 적응전류(무스카린 M-전류·칼슘 AHP)를 포함한 지수적 적분-발화(EIF/mEIF/aEIF/cEIF) 뉴런 모형: 볼록성·류베이스·호프/보그다노프-타켄스 제2형 흥분성 증명 및 원논문 4개 수식 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Victor J. Barranca, Daniel C. Johnson, Jennifer L. Moyher, Joshua P. Sauppe, Maxim S. Shkarayev, Gregor Kovačič & David Cai (2014), Dynamics of the exponential integrate-and-fire model with slow currents and adaptation, Journal of Computational Neuroscience 37(1), 161–180, doi:10.1007/s10827-013-0494-0 (PMID:24443127, PMCID:PMC4082791)",
+    "authors": [
+      "Victor J. Barranca",
+      "Daniel C. Johnson",
+      "Jennifer L. Moyher",
+      "Joshua P. Sauppe",
+      "Maxim S. Shkarayev",
+      "Gregor Kovačič",
+      "David Cai"
+    ],
+    "year": 2014,
+    "doi": "10.1007/s10827-013-0494-0",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10827-013-0494-0",
+    "target_ref": "Journal of Computational Neuroscience 37(1), 161–180 · PMID:24443127 · PMCID:PMC4082791 · Eqs. (1)–(17), Tables 1–10, Figs. 1–15"
+  },
+  "biological_context": "Mammalian neocortical pyramidal neurons exhibit pronounced spike-frequency adaptation driven by two biophysically distinct slow outward potassium currents: the non-inactivating voltage-gated muscarinic current I_M (which primarily elevates the firing threshold over long timescales) and the calcium-dependent after-hyperpolarization current I_AHP (which reduces the firing-rate f–I slope and dramatically lengthens interspike intervals). Full conductance-based Hodgkin–Huxley (HH) pyramidal models incorporating I_M (mHH), I_AHP (cHH), or both (bHH) become computationally stiff during steep Na+/K+ action potentials, requiring tiny integration steps (<= 0.08 ms) that prohibit million-neuron cortical network simulations. Barranca et al. (2014, J. Comput. Neurosci. 37(1):161–180, DOI:10.1007/s10827-013-0494-0, PMID:24443127, PMCID:PMC4082791) replace the fast HH action-potential currents with the exponential integrate-and-fire (EIF) nonlinearity while retaining the exact physiological ODEs for I_M and/or I_AHP supplemented by post-spike activation jumps j (yielding mEIF, cEIF, and bEIF models). Optimizing (g_L, V_L, Delta_T, V_T) from AMPA Poisson-driven I–V curves and j via the van Rossum spike-train metric achieves >= 95%–96% spike coincidence at 0.5–2.0 ms step sizes (> 85% runtime reduction) while reproducing subthreshold voltage statistics, phase-response curves, spike-frequency adaptation, finite-to-infinite spiking critical exponents, periodically forced ISI bifurcation diagrams, and N = 10–100 network gain curves.",
+  "biological_context_ko": "포유류 신피질 추체 뉴런은 두 가지 생물물리학적으로 구분되는 느린 외향성 칼륨 전류, 즉 비불활성화 전압개폐 무스카린 전류 I_M(주로 발화 전류 역치를 상승시킴)과 칼슘 의존성 후과분극 전류 I_AHP(f–I 기울기를 감소시키고 스파이크 간격을 크게 연장함)에 의해 뚜렷한 발화빈도 적응(spike-frequency adaptation)을 보입니다. I_M(mHH), I_AHP(cHH), 또는 둘 다(bHH)를 포함한 전도도 기반 호지킨-헉슬리(HH) 모형은 급격한 활동전위 구간에서 극심한 수치적 강성(stiffness)을 보여 0.08 ms 이하의 미세 시간간격이 필요하므로 대규모 피질 신경망 모사에 제약이 큽니다. Barranca 등(2014, J. Comput. Neurosci. 37(1):161–180, DOI:10.1007/s10827-013-0494-0, PMID:24443127, PMCID:PMC4082791)은 빠른 활동전위 전류를 지수적 적분-발화(EIF) 비선형항으로 치환하되 I_M 및 I_AHP의 생리학적 미분방정식과 발화 직후 도약 상수 j를 보존한 mEIF·cEIF·bEIF 모형을 제안했습니다. AMPA 포아송 구동 I–V 곡선과 반 로섬(van Rossum) 스파이크열 거리로 매개변수를 최적화하면 0.5–2.0 ms의 큰 시간간격에서도 95–96% 스파이크 일치도와 85% 이상의 계산시간 단축을 달성하면서 역치하 전압 통계, 위상응답곡선, 발화빈도 적응, 임계지수, 주기구동 ISI 분기선도 및 네트워크 이득곡선을 충실히 재현합니다.",
+  "mathematical_statement": "For the pure EIF, phenomenological adaptive EIF (aEIF), muscarinic conductance-based EIF (mEIF), calcium-AHP conductance-based EIF (cEIF), and Appendix Hodgkin–Huxley equations of Barranca et al. (2014, J. Comput. Neurosci. 37(1):161–180, PMC4082791, Eqs. 1–17 & Tables 1–10): (1) **Pure EIF Strict Convexity, Exact Rheobase Saddle-Node, P24 Parameter-Recovery Bijection & Verbatim Erratum 2 (Eqs. 6, 11, 12, IEq5, P24)**: prove strict convexity of the Eq. (6) EIF voltage vector field, its unique global minimum at `V = V_T` and exact rheobase `I_rh = g_L(V_T - V_L - Delta_T)` (`0.5916 nA` for Tables 1–2) separating supercritical firing (`I > I_rh`), unique saddle-node (`I = I_rh`), and bistable two-equilibrium threshold (`I < I_rh`); prove exact bijection of the `P24` exponential-linear regression recovery `(alpha, beta, gamma, delta) -> (g_L, V_L, Delta_T, V_T) = (-C beta, -alpha/beta, 1/delta, -(1/delta) ln(-gamma delta / beta))`; and prove **Verbatim Erratum 2** showing that combining Eq. (11) `C dV/dt = -I_ionic + I_syn` with verbatim `IEq5` (`I_ionic^EIF = C F(V)`) and Eq. (12) (`F(V) = g_L [V_L - V + Delta_T exp((V-V_T)/Delta_T)]`, missing `1/C`) yields `I_ionic^EIF_verb(V) = -C * I_ionic^EIF_rep(V)` — simultaneously inverting the sign (making the EIF field strictly concave and destroying spike blow-up) and inserting a spurious capacitance factor `C = 0.29 nF` (`-0.171564 nA` vs `+0.5916 nA` at `V = -46 mV`); (2) **Analytic Finite-Time Spike Blow-Up (Eqs. 9–10), P21 Switching Audit, AMPA Alpha Kernel (Eq. 5) & Van Rossum Metric (`Equb`–`Equc`)**: prove Eq. (10) solves Eq. (9) identically on `(-inf, t_spike)` with exact finite-time blow-up at `t_spike = t_0 + (C/g_L) exp(-(V_0 - V_T)/Delta_T)` (`0.117436 ms` from `V_switch = -30 mV`), prove the quantitative `P21` audit showing that at `V_switch = -30 mV` the exponential-to-leak ratio is `(9/100) exp(40/9) = 7.6637 in (7, 9)` (under one order of magnitude, well below the stated two orders), prove the AMPA alpha kernel Eq. (5) has exact unit integral `1` and global maximum `(e tau_syn)^{-1}` at `t = tau_syn`, and prove the exact closed-form van Rossum squared distance integral `(1/t_c) int_0^inf (f - g)^2 dt = 1 - exp(-|t_1 - t_2|/t_c) in [0, 1)`; (3) **Adaptive EIF (`aEIF`, P14 & P28) Nullclines, Saddle-Node / Andronov–Hopf / Bogdanov–Takens Bifurcations & Type I/II Excitability**: prove exact `aEIF` saddle-node `(V_SN, I_SN)` with `V_SN = V_T + Delta_T ln(1 + a/g_L)`, Andronov–Hopf locus `V_H = V_T + Delta_T ln(1 + C/(g_L tau_w))`, exact trace-determinant classification (`tr J(V_SN) = (a tau_w - C)/(C tau_w)`, `det J(V_H) = (a tau_w - C)/(C tau_w^2)`), exact Bogdanov–Takens excitability boundary `a tau_w = C` separating Type I (`a tau_w < C`) from Type II (`a tau_w > C`), and prove that Barranca et al.'s `P28` fitted `aEIF` (`a = 0.003 uS`, `tau_w = 120 ms`, `C = 0.29 nF`) is strictly Type II (`a tau_w = 0.36 > 0.29 = C`, `V_H = -45.71 mV < V_SN = -45.65 mV`, `I_H < I_SN`); (4) **Muscarinic `I_M` Kinetics (Eqs. 2–3), Exact Boltzmann Reduction & Verbatim Erratum 1 (Eq. 3a vs Eq. 3e)**: prove strict positivity of `alpha_n, beta_n`, exact algebraic reduction of Eq. (3d) to the Boltzmann sigmoid `n_inf(V) = 1 / (1 + exp(-(V+30)/9))`, reflection symmetry and strict global ceiling `tau_n^rep(V) <= tau_n^rep(-30) = 5000/3 ms`, and **Verbatim Erratum 1** proving that printed Eq. (3e) `tau_n^err = (1/3)/(alpha_n + beta_n)` equals `(1/9) tau_n^rep` and contradicts Eq. (3a) by an exact factor of `9` for every `V` and every `n != n_inf(V)` (`5000/27 ms` vs `5000/3 ms` at `V = -30 mV`); (5) **Conductance-Based 2D mEIF Bifurcations (Eqs. 7a–7b), Spike-Jump Threshold Elevation & Type II Proof Answering Discussion `P58`**: prove strict convexity of the fixed-`n` fast subsystem, the envelope theorem `dI_rh^fast/dn = g_M(V_min(n) - V_K) > 0` yielding per-spike threshold elevation `>= g_M j (V_T - V_K) = 0.012505 nA`, exact 2D Jacobian determinant `det J_mEIF = (1/(C tau_n^rep)) dI_eq^mEIF/dV`, the **Master Conductance Bogdanov–Takens Identity** `tr J_mEIF(V_SN) = (a_eff(V_SN) tau_n^rep(V_SN) - C)/(C tau_n^rep(V_SN))` with `a_eff(V) = g_M(V - V_K) n_inf'(V)`, and prove explicitly for Barranca et al.'s Tables 1–2 pyramidal `mEIF` that an Andronov–Hopf equilibrium `V_H in (-46, -45)` (`-45.617 mV`, `I_H = 0.7261 nA`) strictly precedes the saddle-node `V_SN in (-45, -43.5)` (`-44.260 mV`, `I_SN = 0.7352 nA`) with `a_eff(V_SN) tau_n^rep(V_SN) > 10 C` (`~69.7 C`), directly answering `P58` by establishing Type II excitability; (6) **Spike-to-Spike Adaptation Return Map (Eq. 8), Exact Cycle-Mean & Linearized Steady-State f–I Law, and Calcium AHP Kinetics (Eq. 16, `Eque`–`Equg`, Tables 9–10)**: prove strict contraction of `Phi_T(n) = n_inf + (n - n_inf) exp(-T/tau) + j`, exact cycle-mean cancellation `(1/T) int_0^T n(t) dt = n_inf + j tau / T`, self-consistent adapted f–I law `f_ss(I) = kappa(I - I_0 - g_ad n_inf)/(1 + kappa g_ad j tau)` (threshold shift + divisive gain reduction), strict concavity and positive invariance of Michaelis–Menten AHP calcium gating `c/(30 + c)`, unified `cEIF` Bogdanov–Takens identity, and Table 9 ratio `g_AHP / g_M = 400/7`; (7) **Appendix HH Verbatim Errata 3 & 4 (`Equr`, `Equw`), Critical-Exponent Scaling (Eq. 13, Table 7), Periodic Drive (Eq. 14) & Network Benchmarks (Eq. 15, Tables 4 & 8)**: prove **Verbatim Erratum 3** (`Equr`: dropped parentheses in `beta_h(V) = 4/(1 + exp((-V+10)/5))` shift Destexhe–Paré 1999 by `+20 mV`, suppressing `beta_h(-10)` by `(1 + e^4)/2 > 27`), **Verbatim Erratum 4** (`Equw`: missing `/5` divisor in `alpha_n(V) = -0.032(V+35)/(exp(-(V+35)) - 1)` reduces the `-35 mV` limit by `5x` and collapses `alpha_n(-70)` by `< exp(-28) < 10^{-12}`), plus Eq. (13) critical divergence, Table 7 relative error `3/29 = 10.34%`, Eq. (14) subthreshold-crossing envelope `[0.5, 2.5] nA`, Eq. (15) mean-field conductance `0.06134 uS`, and Tables 4 & 8 speedups `> 85%`.",
+  "equations": [
+    "C dV/dt = g_L [V_L - V + Delta_T exp((V - V_T)/Delta_T)] - g_M n (V - V_K) + I_syn + I_ext,   dn/dt = (n_inf(V) - n)/tau_n^rep(V) + j sum_i delta(t - t_i)",
+    "n_inf(V) = 1 / (1 + exp(-(V + 30)/9)),   tau_n^rep(V) = 3 / (alpha_n(V) + beta_n(V))   vs.   tau_n^err(V) = (1/3)/(alpha_n(V) + beta_n(V)) [Eq. 3e: 9x error]",
+    "I_ionic^EIF_rep(V) = -C F_rep(V) = g_L [V - V_L - Delta_T exp((V - V_T)/Delta_T)]   vs.   I_ionic^EIF_verb(V) = -C * I_ionic^EIF_rep(V) [Eqs. 11-12]",
+    "tr J_mEIF(V_SN) = (a_eff(V_SN) tau_n^rep(V_SN) - C) / (C tau_n^rep(V_SN)),   a_eff(V) = g_M (V - V_K) n_inf'(V)   [Conductance Bogdanov-Takens]",
+    "n_bar(T) = n_inf + j tau / T,   f_ss(I) = kappa (I - I_0 - g_ad n_inf) / (1 + kappa g_ad j tau)"
+  ],
+  "open_question": "Extending the conductance-based EIF + slow-adaptation bifurcation theory from single-compartment point neurons (mEIF, cEIF, bEIF) to multi-compartment dendritic pyramidal models with spatial electrotonic attenuation (Discussion P58), proving rigorous global convergence bounds between the hybrid reset mEIF/cEIF Poincaré return maps and the full 5D/6D mHH/cHH/bHH spike-time bifurcation diagrams under arbitrary time-periodic and stochastic Poisson AMPA forcing (including the exact analytical origin of the finite-to-infinite spiking critical exponent Delta ~ 0.06 in Table 7), and characterizing full codimension-2 homoclinic/canard/bursting boundaries of the hybrid reset (V -> V_R, n -> n + j) map remain open.",
+  "open_question_ko": "단일 구획 점-뉴런(mEIF·cEIF·bEIF)에서 정립된 전도도 기반 적응 EIF 분기 이론을 수상돌기 전기긴장 감쇠를 포함한 다구획 추체 뉴런 모형으로 확장하는 문제(Discussion P58), 주기적 및 포아송 AMPA 시냅스 구동하에서 하이브리드 리셋 mEIF/cEIF 푸앵카레 사상과 5~6차원 mHH/cHH/bHH 스파이크 시점 분기선도 사이의 엄밀한 전역 수렴 오차한계 및 Table 7의 유한-무한 발화 전이 임계지수(Delta ≈ 0.06)의 해석적 기원 규명, 그리고 리셋 도약(V → V_R, n → n + j)이 유도하는 호모클리닉·카나드·군발발화 여차원-2 경계 분류는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete mammalian pyramidal neuron witnesses from Barranca et al. (2014) in Lean 4 (`witnessEIFTable12`, `witnessEIFFig6`, `witnessCEIFTable10`, `witnessBEIFTable10`, `witnessAEIFP28`, `witnessMEIFTable12`, `witnessAHPTable9`, `witnessTable7`) and SymPy+NumPy: exact membrane time constant `tau_m = C/g_L = 10 ms`, `g_M/g_L = 7/10`, pure EIF rheobase `I_rh = 7395/12500 = 0.5916 nA`, `aEIF` Type II witness `a*tau_w = 0.36 > 0.29 = C` (`V_H = -45.71 mV < V_SN = -45.65 mV`), muscarinic ceiling `tau_n^rep(-30) = 5000/3 ms`, `mEIF` Type II witness `V_H = -45.617 mV in (-46, -45) < V_SN = -44.260 mV in (-45, -43.5)` with `a_eff(V_SN)*tau_n^rep(V_SN) = 69.72 C > 10 C`, and AHP conductance ratio `g_AHP/g_M = 400/7`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ExponentialIFAdaptation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExponentialIFAdaptation.lean"
+    ],
+    "certificate_script": "certificates/dynamics-exponential-integrate-fire-slow-s1082701304940/verify.py",
+    "certificate_json": "certificates/dynamics-exponential-integrate-fire-slow-s1082701304940/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Exponential integrate-and-fire models with slow muscarinic (mEIF), linear (aEIF) and calcium-AHP (cEIF) adaptation: convexity, conductance Bogdanov-Takens Type II excitability proof & 4 verbatim published errata",
+      "label_ko": "느린 무스카린(mEIF)·선형(aEIF)·칼슘 AHP(cEIF) 적응 지수적 적분-발화 모형: 볼록성·전도도 보그다노프-타켄스 제2형 흥분성 증명 및 원논문 4개 수식 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (pure EIF convexity/rheobase & P24 regression bijection, analytic blow-up/AMPA kernel/van Rossum metric, aEIF nullclines/Hopf/BT/SN Type I-II trichotomy, muscarinic Boltzmann kinetics, 2D conductance-based mEIF fast-subsystem threshold elevation + Master Bogdanov-Takens criterion + explicit Type II proof for Barranca et al.'s Tables 1-2 pyramidal neuron answering Discussion P58, spike-to-spike adaptation return map + exact cycle-mean f-I law + AHP Michaelis-Menten kinetics/cEIF criterion, and Appendix HH errata + Eqs. 13-15/Tables 4,7,8 benchmarks) plus 4 verbatim-verified published mathematical errata are formally proved in Lean 4 & SymPy+NumPy; multi-compartment extension, global hybrid-reset vs HH spike-train error bounds, and analytical derivation of critical exponent Delta ~ 0.06 remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 EIF/aEIF/mEIF/cEIF adaptation & bifurcation theorem suites and 4 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 EIF/aEIF/mEIF/cEIF 적응·분기 정리군 및 원논문 4개 수식 오류감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExponentialIFAdaptation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy numerical verification of all 7 theorem suites, Barranca et al. pyramidal parameter witnesses, and 4 published-paper errata",
+      "label_ko": "7개 정리군, Barranca 등 추체 뉴런 매개변수 증인 및 원논문 4개 오류감사 항목에 대한 SymPy 기호 및 NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-exponential-integrate-fire-slow-s1082701304940/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 83399e708cc5)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Multi-compartment dendritic slow-current EIF reduction, hybrid-reset global HH approximation bounds, and analytical origin of critical exponent Delta ~ 0.06",
+      "label_ko": "다구획 수상돌기 느린전류 EIF 축약, 하이브리드 리셋 전역 HH 근사오차 한계 및 임계지수 Delta ≈ 0.06의 해석적 도출",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open dynamical systems and biophysical reduction challenges highlighted in Results (Table 7, P38-P40) and Discussion (P58) of Barranca et al. (2014)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s10827-013-0494-0",
+    "upstream_url": "https://doi.org/10.1007/s10827-013-0494-0",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Barranca et al. (2014), Journal of Computational Neuroscience 37(1), 161–180, DOI:10.1007/s10827-013-0494-0, PMID:24443127, PMCID:PMC4082791 (PMC4082791.xml), authored by @dr-jun. Documents 4 rigorously proved verbatim published mathematical errata (all verified directly against PMC4082791.xml) plus verified quantitative/editorial slips: (1) Verbatim Erratum 1 (9-Fold Temperature-Factor Inversion in Muscarinic Time Constant Eq. 3e [Equ8] vs Eq. 3a [Equ4], P9): Eq. (3a) states dn/dt = (1/3)[alpha_n(V)(1-n) - beta_n(V)n] = (n_inf - n)/tau_n with n_inf = alpha_n/(alpha_n + beta_n) (Eq. 3d), which algebraically forces tau_n^rep(V) = 3/(alpha_n(V) + beta_n(V)); verbatim Eq. (3e) instead prints tau_n^err(V) = (1/3)/(alpha_n(V) + beta_n(V)) = (1/9) tau_n^rep(V), producing an exact factor-of-9 discrepancy (n_inf - n)/tau_n^err = 9*(1/3)[alpha_n(1-n) - beta_n n] for every V and every n != n_inf(V) (5000/27 = 185.19 ms vs 5000/3 = 1666.67 ms at V = -30 mV, shifting the Tables 1-2 mEIF Hopf bifurcation from -45.617 mV to -45.424 mV and multiplying det J by 9), rooted in P9 mislabeling tau_n as 'the relaxation rate' rather than time constant; (2) Verbatim Erratum 2 (Opposite Sign & Spurious Capacitance Factor C in EIF I-V Fitting Eqs. 11-12 & IEq5, P24): Eq. (11) writes C dV/dt = -I_ionic + I_syn, inline IEq5 defines I_ionic^EIF = +C F(V), and Eq. (12) defines F(V) = g_L[V_L - V + Delta_T exp((V-V_T)/Delta_T)] without 1/C, while P24 fits F(V) to {(V_k, -(1/C) I_k)}; substituting verbatim IEq5 and Eq. (12) into Eq. (11) yields I_ionic^EIF_verb(V) = -C * I_ionic^EIF_rep(V) (both opposite sign — turning EIF into a strictly concave non-spiking field — and a spurious factor C = 0.29 nF, giving -0.171564 nA vs +0.5916 nA at V = V_T = -46 mV), repaired by F_rep(V) = (g_L/C)[V_L - V + Delta_T exp((V-V_T)/Delta_T)] and I_ionic^EIF_rep(V) = -C F_rep(V); (3) Verbatim Erratum 3 (Dropped Parentheses in Appendix HH Sodium Inactivation Rate beta_h [Equr]): while all five other Appendix gating rates (Equl, Equm, Equq, Equw, Equx) use Destexhe & Paré (1999) with V_T = -50 mV, Equr prints beta_h^err(V) = 4/(1 + exp((-V+10)/5)) instead of 4/(1 + exp(-(V+10)/5)), shifting the entire inactivation curve by +20 mV (beta_h^err(V) = beta_h^rep(V - 20)), strictly underestimating beta_h everywhere and reducing beta_h(-10) by (1 + e^4)/2 = 27.80 > 27 (inflating h_inf(-10) 18.9x from 0.0175 to 0.3314 and tau_h(-10) from 0.49 ms to 9.29 ms); (4) Verbatim Erratum 4 (Missing '/5' Voltage-Scale Divisor in Appendix HH Delayed-Rectifier K+ Rate alpha_n [Equw]): Equw prints alpha_n^err(V) = -0.032(V+35)/(exp(-(V+35)) - 1) instead of Destexhe & Paré (1999)'s -0.032(V+35)/(exp(-(V+35)/5) - 1), attenuating the removable-singularity limit at V = -35 mV by 5x (0.032 vs 0.16 ms^-1) and collapsing subthreshold opening rates exponentially (< exp(4(V+35)/5), reaching 6.91e-13 < 10^-12 at resting V = -70 mV). Verified quantitative and editorial slips also documented: P21 claims that at V_switch = -30 mV the exponential term is ~2 orders of magnitude larger than the remaining terms, whereas for Tables 1-2 parameters the exact exponential-to-leak ratio is (9/100)exp(40/9) = 7.664 in (7, 9) (6.65 including I_M; 100x over leak requires V_switch ~ -19.8 mV); Eq. (7a) prints undefined V_M instead of V_K (Eq. 2, Table 1); Eq. (15) prints extraneous superscript j in t^j_{k,l} and P46 mislabels synaptic conductance g^j_syn as 'synaptic current'; Table 6 prints voltage variance units as 'mV' instead of 'mV^2'; P54 swaps Figs. 11 and 12 (text cites cEIF in Fig. 11 and bEIF in Fig. 12, opposite to captions); Table 9 omits g_Ca and V_Ca used in Equf; and symbol n is overloaded for both muscarinic (Eqs. 2-3) and delayed-rectifier K+ (Appendix) activation."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

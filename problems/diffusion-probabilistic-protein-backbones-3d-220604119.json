@@ -1,0 +1,128 @@
+{
+  "id": "diffusion-probabilistic-protein-backbones-3d-220604119",
+  "title": "Diffusion probabilistic modeling of protein backbones in 3D for the motif-scaffolding problem",
+  "title_ko": "[생화학] 3D 단백질 백본 확산 확률 모형(ProtDiff) 및 순차 몬테카를로 모티프-스캐폴딩(SMCDiff): E(3) 등변성·키랄성·DDPM 사후분포·파인만-카츠 정확성 및 원논문 5개 수식 오류감사",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Brian L. Trippe, Jason Yim, Doug Tischer, David Baker, Tamara Broderick, Regina Barzilay & Tommi Jaakkola (2022/2023), Diffusion probabilistic modeling of protein backbones in 3D for the motif-scaffolding problem, ICLR 2023 / arXiv:2206.04119",
+    "authors": [
+      "Brian L. Trippe",
+      "Jason Yim",
+      "Doug Tischer",
+      "David Baker",
+      "Tamara Broderick",
+      "Regina Barzilay",
+      "Tommi Jaakkola"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2206.04119",
+    "url": "https://arxiv.org/abs/2206.04119",
+    "target_ref": "arXiv:2206.04119 (ICLR 2023, q-bio.BM / cs.LG) · Secs. 2–5, Eq. (1), Props. 1 & D.1, Cor. 1, Lemmas 1–2, Algs. 1–3, Apps. C–G"
+  },
+  "biological_context": "De novo protein engineering for vaccines, biologics, and biocatalytic enzymes frequently centers on the motif-scaffolding problem: given the 3D atomic coordinates of a functional structural motif M (such as a viral neutralization epitope or enzyme catalytic site), construct a stabilizing surrounding protein scaffold S so that the full folded protein recapitulates the motif geometry with sub-Angstrom precision. Prior machine-learning methods were restricted to short scaffolds (<20 residues) or slow MCMC hallucination taking hours per candidate. Trippe et al. (2022/2023, ICLR 2023, arXiv:2206.04119) introduce a two-stage generative framework: (1) ProtDiff, an E(3)-equivariant denoising diffusion probabilistic model over 3D Cα protein backbone coordinates (scaled to nanometers, 4 EGCL layers, T = 1024 steps, trained on 4,269 monomeric PDB chains of length 40–128), and (2) SMCDiff, a Sequential Monte Carlo particle-filtering algorithm (K = 64 particles, residual resampling) that repurposes an unconditionally trained diffusion model for conditional scaffold generation given a fixed motif. Evaluating backbone designability via ProteinMPNN sequence design and AlphaFold2 self-consistency (scTM > 0.5, motif RMSD < 1 Å), they generate diverse scaffolds up to 80 residues (e.g., PDB 5trv and 6exz), while diagnosing reflection-symmetry chirality failures (45% of unconditional samples contain biologically invalid left-handed α-helices) and open generalization bottlenecks on discontiguous/loop targets such as RSV (5tpn) and EF-hand (1prw).",
+  "biological_context_ko": "백신, 바이오의약품 및 촉매 효소를 위한 드노보(de novo) 단백질 설계의 핵심 난제는 모티프-스캐폴딩(motif-scaffolding) 문제입니다. 이는 바이러스 중화 항원결정기나 효소 활성부위와 같은 기능성 구조 모티프 M의 3차원 좌표가 주어졌을 때, 모티프의 기하학을 1 Å 미만의 정밀도로 지지·안정화하는 주변 스캐폴드 S를 설계하는 과제입니다. 기존 기계학습 기법은 20잔기 미만의 짧은 스캐폴드에만 국한되거나 단일 후보 생성에 수 시간이 소요되었습니다. Trippe 등(2022/2023, ICLR 2023, arXiv:2206.04119)은 (1) 3D Cα 단백질 백본 좌표(나노미터 스케일, 4층 EGCL, T = 1024 단계, 길이 40–128의 PDB 단량체 4,269개 학습)에 대한 E(3)-등변 확산 확률 모형 ProtDiff와, (2) 무조건부 확산 모형으로부터 고정 모티프에 조건부인 스캐폴드를 표집하는 순차 몬테카를로 입자필터 알고리즘 SMCDiff(K = 64 입자, 잔여 재표집)를 결합한 2단계 생성 프레임워크를 제안했습니다. ProteinMPNN 서열 설계와 AlphaFold2 자기일관성 평가(scTM > 0.5, 모티프 RMSD < 1 Å)를 통해 최대 80잔기의 다양한 스캐폴드(5trv, 6exz)를 생성하는 한편, E(3) 반사 대칭으로 인한 비생물학적 왼손잡이 α-나선 생성(무조건부 표본의 45%)과 RSV(5tpn)·EF-hand(1prw) 같은 비연속·루프 모티프 일반화 한계를 규명했습니다.",
+  "mathematical_statement": "For the 3D equivariant backbone diffusion model (ProtDiff) and Sequential Monte Carlo conditional sampler (SMCDiff) of Trippe et al. (2022/2023, arXiv:2206.04119, Secs. 2–5 & Apps. C–G): (1) **Zero-CoM Subspace Projection, ProtDiff EGNN E(3)-Equivariance & CoM Drift (Sec. 3, Eq. 1, App. C)**: prove that `projectZeroCoM` is an idempotent linear projection annihilating rigid translations, commuting with every `Q ∈ O(3)`, and preserving all pairwise distances; prove by induction on depth `L` that multi-layer ProtDiff EGCL/EGNN updates (`protdiff_appendix.tex` L8–11) are strictly `E(3)`-equivariant in coordinates and `E(3)`-invariant in node features; prove that the ProtDiff noise head `ε_θ(X, t) = EGNN[X, h(t)] - X` (`method.tex` Eq. 1) is strictly `O(3)`-equivariant and translation-invariant; and prove that the DDPM reverse mean `μ_θ(X, t)` amplifies translations by `1/√(1 - β_t) > 1` (requiring centering) while strictly preserving the zero-CoM subspace whenever `X` and `ε_θ(X, t)` are zero-CoM; (2) **Reflection Symmetry & 4-Atom Cα Helix Chirality (Sec. 6, App. E, App. G)**: prove that isotropic Gaussian reverse transitions are identically invariant under all `Q ∈ O(3)` (`det Q = ±1`), whereas the 4-atom Cα tetrahedral chirality volume transforms as a pseudoscalar `signedHelixVolume(Q X) = det(Q) · signedHelixVolume(X)` (`SO(3)`-invariant, reflection-reversing), verified on an explicit 4-residue α-helix motif (`helixRight4`, `3.84 Å` Cα spacing, volume `+3/80` vs `-3/80`, dihedral `+0.7447 rad ∈ [0.6, 1.2]` vs `-0.7447 rad`), formally explaining ProtDiff's generation of invalid left-handed helices; (3) **VP-DDPM Schedule, Exact Posterior, ELBO/Noise Equivalence & Verbatim Erratum 1 (Sec. 2.2, preliminaries.tex L38–48)**: prove exact Chapman–Kolmogorov recursion and unit-variance forward marginal preservation for `ᾱ_t = ∏_{s=1}^t (1 - β_s)`, precision-addition derivation of the exact Gaussian posterior `q(x^(t-1) | x^(t), x^(0))` (`β̃_t = β_t(1 - ᾱ_{t-1})/(1 - ᾱ_t) < β_t`), exact equivalence `μ̃_t = (1/√α_t)(x^(t) - (β_t/√(1 - ᾱ_t)) ε)` and ELBO Gaussian KL = weighted `ε`-prediction MSE, unit-variance spherical latent noise interpolation (`(√α)² + (√(1 - α))² = 1`), and **Verbatim Erratum 1** (`preliminaries.tex` L45 prints `ᾱ^(t) := ∏_{s=1}^t α^(t) = (α^(t))^t` with outer index `t` instead of `s`, strictly underestimating `ᾱ_t` for every strictly increasing schedule `t ≥ 2`: `1/4 < 3/8` on a 2-step witness and `> 30,500×` error at `T = 1024`); (4) **Replacement Method KL Error (Prop. D.1, Lemma 1, Cor. 1) & Verbatim Errata 2 and 3 (App. D.1, KL_bound_proposition.tex)**: prove Gibbs nonnegativity and variance monotonicity of 1D Gaussian KL, exact proof of Lemma 1 (`Var[x_S^(t) | x_S^(t+1), x_M^(0)] = β(1 - αρ²)/(1 - (1 - β)αρ²) ≤ β(1 - βαρ²)`) and Corollary 1 (`E_cor ≥ -(1/2)(log(1 - βαρ²) + βαρ²) > 0`), **Verbatim Erratum 2** (`KL_bound_proposition.tex` L42–56 omits the strictly positive terminal `t = T` conditional boundary KL term `terminalBoundaryKL(ᾱ_T, ρ, x_M) = (1/2)(ᾱ_T ρ²(x_M² - 1) - log(1 - ᾱ_T ρ²)) > 0` for all `x_M ∈ ℝ`, invalidating the stated equality in Eq. `eqn:KL_Song` even when marginal `q_{S,T} = N(0, 1)`), and **Verbatim Erratum 3** (`smc_appendix.tex` L121–143 drops `x_M^(t+1)` from `prop:KL_div`'s summand, strictly inflating EKL by `(1/2) log((1 - (1 - β)²α²ρ²)/(1 - (1 - β)α²ρ²)) > 0` and reversing small-noise monotonicity—true error drops `15.86×` from `α = 1/2` to `α = 999/1000` at `β = 1/100, ρ = 1/2`—while Corollary 1's lower bound still holds for the true summand via an exact 4-term positivity decomposition); (5) **SMCDiff Feynman–Kac Exactness (Repaired Prop. 1 & Lemma 2) & Verbatim Erratum 4 (Sec. 4.2, App. D.2–D.3, particl_filtering_lemma.tex)**: prove for arbitrary finite state spaces and arbitrary horizon `T = n + 1 ≥ 1` that under explicit transition and terminal factorization across `M` and `S`, SMCDiff's Feynman–Kac target recovers the exact conditional trajectory posterior and exact marginal posterior `smcdiffPosterior = exactPosterior`; prove **Verbatim Erratum 4** showing that exact matching `p_θ = q` and `M`/`S` factorization are mutually inconsistent in discrete time (`β > 0`) for every correlated bivariate Gaussian (`ρ ≠ 0`), with exact nonzero reverse cross-covariance `α β² ρ / (1 - (1 - β)² α² ρ²) ≠ 0` and exact Step-(3) SMCDiff posterior mean bias `-β² ρ / (1 - (1 - β)² ρ²) ≠ 0`, alongside the fine-discretization asymptotic recovery bound `|Corr_q(x_M^(t), x_S^(t) | x^(t+1))| ≤ (|ρ|/(1 - ρ²)) β = O(β)`; (6) **SMC Weight Normalization, ESS Bounds, Residual Resampling & Verbatim Erratum 5 (Alg. 1 L10–12, Alg. 3 L250–258)**: prove simplex normalization, scale invariance, sharp ESS bounds `1 ≤ ESS ≤ K` with exact equality characterizations (`ESS = K ↔ uniform`, `ESS = 1 ↔ degenerate`), **Verbatim Erratum 5** (Algorithm 3 Line 5 draws `Multinomial(r_{1:K}, R)` where unnormalized residuals satisfy `∑_k r_k = R ≠ 1` whenever `R ≠ 1`, witnessed at `K = 4` with `R = 2` and `R = 0`), and repaired residual resampling (`r̄_k = r_k / R`): valid simplex, exact unbiasedness `E[N_k^res] = K w_k`, and universal Liu–Chen variance reduction `Var(N_k^res) ≤ Var(N_k^mult)`; (7) **Concrete 3D Helical Motif & Coupled 2-Step Motif-Scaffolding Witness**: verify zero-CoM centering, `3.84 Å` spacing, and explicit `rotZ90`/translation EGCL equivariance on `helixRight4`, and evaluate an explicit coupled 2-step motif-scaffolding model (`witness2StepModel`) where exact posterior = SMCDiff posterior = `61/100` while replacement posterior = `5283/10000` (strict error `817/10000 > 0`).",
+  "equations": [
+    "ε_θ(X^(t), t) = EGNN[X^(t), h(t)] - X^(t),   ε_θ(Q X + b, t) = Q ε_θ(X, t)   ∀ Q ∈ O(3), b ∈ ℝ³",
+    "ᾱ^(t) = ∏_{s=1}^t (1 - β^(s))   vs.   ᾱ_verb^(t) = ∏_{s=1}^t α^(t) = (α^(t))^t [Erratum 1, preliminaries.tex L45]",
+    "KL(q_{1:T}(· | x_M^(0)) || p^Repl_{1:T}(· | x_M^(0))) = KL(q_{S,T}(· | x_M^(0)) || p_{S,T}) + ∑_{t=1}^{T-1} EKL[q_{S,t}(· | x^(t+1), x_M^(0)) || q_{S,t}(· | x^(t+1))]",
+    "Cov_q(x_M^(t), x_S^(t) | x^(t+1)) = α β² ρ / (1 - (1 - β)² α² ρ²) ≠ 0,   |Corr_q| ≤ (|ρ|/(1 - ρ²)) β",
+    "1 ≤ ESS(w̃) ≤ K,   r̄_k = r_k / R,   Var(N_k^res) = R r̄_k (1 - r̄_k) ≤ K w̃_k (1 - w̃_k) = Var(N_k^mult)"
+  ],
+  "open_question": "Achieving a general solution to the 3D protein motif-scaffolding problem remains open: breaking E(3) reflection symmetry with SE(3)-equivariant full-atom/frame backbone and side-chain representations to eliminate invalid left-handed helices and chain breaks, jointly diffusing sequence and structure to remove the ProtDiff–ProteinMPNN domain shift, generalizing conditional sampling to out-of-distribution discontiguous and loop motifs (such as RSV 5tpn and calcium-binding EF-hand 1prw) without requiring known scaffold length or motif placement a priori, and scaling unconditionally trained 3D diffusion models beyond 128 monomeric residues remain open research challenges.",
+  "open_question_ko": "3D 단백질 모티프-스캐폴딩 문제의 보편적 해법은 여전히 미해결입니다. E(3) 반사 대칭을 깨는 SE(3)-등변 전-원자·프레임 백본 및 곁사슬 표현으로 비생물학적 왼손잡이 나선과 사슬 끊어짐을 제거하는 문제, ProtDiff와 ProteinMPNN 간 도메인 이동을 없애기 위한 서열·구조 공동 확산 모형 구축, 스캐폴드 길이와 모티프 위치를 사전에 알지 못한 상태에서 분포 외 비연속·루프 모티프(RSV 5tpn, 칼슘 결합 EF-hand 1prw)로 조건부 표집을 일반화하는 문제, 그리고 128잔기 이상의 대형·다량체 단백질로 3D 확산 모형을 확장하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete protein backbone and motif-scaffolding witnesses in Lean 4 (`helixRight4`, `helixLeft4`, `rotZ90`, `reflectZ`, `witnessEGCL`, `scheduleTwoStep`, `erratum5Weights`, `uniformWeights4`, `witness2StepModel`) and SymPy+NumPy: 4-residue right-handed C_alpha alpha-helix in nm with exact consecutive bond squared length 59/400 nm^2 (3.841 A), chirality volume +3/80 vs -3/80 under reflection, exact IUPAC dihedral angle +0.7447 rad in [0.6, 1.2] vs -0.7447 rad, exact zero-CoM centering, 2-step Erratum 1 schedule (1/4 vs 3/8), K=4 Erratum 5 weight simplex (R=2 = sum r_k != 1), and coupled 2-step factorized motif-scaffolding model separating exact/SMCDiff posterior (61/100) from replacement method (5283/10000, error 817/10000, path KL 0.1182 nats)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProteinBackboneDiffusionSMC.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProteinBackboneDiffusionSMC.lean"
+    ],
+    "certificate_script": "certificates/diffusion-probabilistic-protein-backbones-3d-220604119/verify.py",
+    "certificate_json": "certificates/diffusion-probabilistic-protein-backbones-3d-220604119/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "3D protein backbone diffusion probabilistic modeling (ProtDiff) & SMC conditional motif-scaffolding (SMCDiff): E(3)-equivariance, chirality, VP-DDPM posterior/ELBO, replacement KL, Feynman–Kac exactness, ESS/residual resampling & 5 verbatim published errata",
+      "label_ko": "3D 단백질 백본 확산 모형(ProtDiff) 및 순차 몬테카를로 모티프-스캐폴딩(SMCDiff): E(3) 등변성·키랄성·VP-DDPM 사후분포·치환법 KL·파인만-카츠 정확성·ESS/잔여재표집 및 원논문 5개 수식 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 mathematical theorem suites (zero-CoM projection & multi-layer EGNN E(3)-equivariance, reflection symmetry vs 4-atom Cα helix chirality, VP-DDPM schedule/posterior/ELBO equivalence, replacement-method KL bounds & Lemma 1 / Corollary 1, arbitrary-horizon SMCDiff Feynman–Kac exact conditional posterior recovery, particle-weight ESS bounds & residual-resampling variance reduction, and concrete 3D helix + 2-step coupled motif-scaffolding witnesses) plus 5 verbatim-verified published mathematical errata are formally proved in Lean 4 and SymPy+NumPy; SE(3)-chiral full-atom joint sequence-structure diffusion and general out-of-distribution motif scaffolding remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 ProtDiff/SMCDiff theorem suites and 5 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 ProtDiff/SMCDiff 정리군 및 원논문 5개 수식 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProteinBackboneDiffusionSMC.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy numerical verification of all 7 ProtDiff/SMCDiff theorem suites, concrete witnesses, and 5 published-paper errata",
+      "label_ko": "7개 정리군, 3D 나선/2단계 증인 및 원논문 5개 오류 감사 항목에 대한 SymPy 기호 및 NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/diffusion-probabilistic-protein-backbones-3d-220604119/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 30fe4cab225a)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "General 3D motif-scaffolding via SE(3)-chiral full-atom/side-chain joint sequence-structure diffusion for discontiguous out-of-distribution motifs and scaffolds > 128 residues",
+      "label_ko": "비연속·분포 외 모티프 및 128잔기 이상 스캐폴드를 위한 SE(3) 키랄 전-원자·서열-구조 공동 확산 기반 보편적 모티프-스캐폴딩",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open protein-design research challenge highlighted in Section 6 (Discussion) and Appendix B (caveats.tex) of Trippe et al. (2022/2023)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2206.04119",
+    "upstream_url": "https://arxiv.org/abs/2206.04119",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Brian L. Trippe, Jason Yim, Doug Tischer, David Baker, Tamara Broderick, Regina Barzilay & Tommi Jaakkola (2022/2023), 'Diffusion probabilistic modeling of protein backbones in 3D for the motif-scaffolding problem', ICLR 2023 / arXiv:2206.04119 (verified directly against the official arXiv LaTeX sources), authored by @dr-jun. Documents 5 rigorously proved verbatim published mathematical errata plus minor verbatim editorial inconsistencies: (1) Erratum 1 (Bound-Index Error in Cumulative Retention ᾱ^(t), preliminaries.tex L45): prints `\\bar{\\alpha}^{(t)} := \\prod_{s=1}^t \\alpha^{(t)}` using outer index `t` instead of dummy index `s`, yielding `(\\alpha^{(t)})^t < \\prod_{s=1}^t \\alpha^{(s)}` for every strictly increasing variance schedule `t ≥ 2` (2-step witness: `1/4 < 3/8`; paper's linear schedule `T = 1024`, `β ∈ [10^{-4}, 0.02]`: `1.036e-9` vs true `3.166e-5`, a `>30,500×` discrepancy); (2) Erratum 2 (Omitted Terminal `t = T` Boundary KL Term in Prop. `prop:KL_div`, smc_appendix.tex L94–114 & KL_bound_proposition.tex L42–56): drops the `t = T` term `log(q_{S,T}(x_S^(T) | x_M^(0:T)) / p^Repl_{S,T}(x_S^(T) | x_M^(0:T)))` claiming `q_{S,T}(·) = p^Repl_{S,T}(·) = N(0, I)`, conflating marginal and conditional `q_{S,T}`. In the paper's own bivariate Gaussian model with exact marginal `q_{S,T} = N(0, 1)`, the omitted term equals `(1/2)(ᾱ_T ρ²(x_M² - 1) - log(1 - ᾱ_T ρ²)) > 0` for EVERY `x_M ∈ ℝ`, `ᾱ_T ∈ (0, 1)`, `ρ ≠ 0`, strictly falsifying the stated equality in Eq. `eqn:KL_Song`; (3) Erratum 3 (Dropped Motif Conditioning `x_M^(t+1)` in Corollary `corollary:diverging_error` & Reversed Small-Noise Monotonicity, smc_appendix.tex L121–143): Proposition `prop:KL_div` sums `EKL[q_{S,t}(· | x^(t+1), x_M^(0)) || q_{S,t}(· | x^(t+1))]` conditioning on full `x^(t+1) = (x_M^(t+1), x_S^(t+1))`, whereas Corollary 1 drops `x_M^(t+1)`, strictly inflating EKL by `(1/2) log((1 - (1 - β)²α²ρ²)/(1 - (1 - β)α²ρ²)) > 0` and producing a monotone-in-`ᾱ_t` quantity, whereas the true summand is non-monotonic and drops `15.86×` from `ᾱ_t = 1/2` to `ᾱ_t = 999/1000` at `β = 1/100, ρ = 1/2` (though Corollary 1's lower bound remains valid for the true summand via an exact 4-term positivity identity); (4) Erratum 4 (Mutually Inconsistent Exact-Matching & Factorization Hypotheses in Prop. `prop:asymptotic_accuracy` & Finite-`β` Bias, conditional_sampling.tex L75–82, smc_appendix.tex L163–168, particl_filtering_lemma.tex L33–38): Proposition 1 assumes `p_θ(x^(t) | x^(t+1)) = q(x^(t) | x^(t+1))`, while its proof crucially invokes `M`/`S` conditional factorization (`smc_appendix.tex` L167, `particl_filtering_lemma.tex` L33–35) and terminal factorization (`L35–36`). For any correlated bivariate Gaussian (`ρ ≠ 0`, `0 < β < 1`), the true reverse kernel `q(x^(t) | x^(t+1))` has strictly nonzero cross-covariance `α β² ρ / (1 - (1 - β)² α² ρ²) ≠ 0` and diagonal variance `< β`, making exact matching and factorization mutually impossible in discrete time; even if `p_θ = q` and Step (2) are exact on a 1-step Gaussian, Step (3) produces strictly biased posterior mean `(ρ - β² ρ / (1 - (1 - β)² ρ²)) x_M^(0)`. Repaired Theorem proves exact Feynman–Kac posterior recovery under explicit factorization and shows `|Corr_q| ≤ (|ρ|/(1 - ρ²)) β = O(β) → 0` as `β → 0⁺`; (5) Erratum 5 (Missing `1/R` Normalization in Residual Resampling Alg. 3 L5, smc_appendix.tex L251–256): draws `[i_1, ..., i_R] ~ Multinomial(r_{1:K}, R)` where `r_k = K w_k - ⌊K w_k⌋` sums identically to `R`, NOT `1` (`K = 4`, `w = (1/8, 1/8, 3/8, 3/8)` gives `∑ r_k = R = 2 ≠ 1`; uniform gives `∑ r_k = R = 0`). Repairing to `r̄_k = r_k / R` restores a valid simplex, exact unbiasedness, and universal Liu–Chen variance reduction `Var(N_k^res) ≤ Var(N_k^mult)`. Minor verbatim editorial inconsistencies also documented: `inpainting_experiments.tex` L12 gives `6exz` length 69 while Table 1 (`additional_results.tex` L43) gives 72; `additional_results.tex` L28 states RSV (`5tpn`, 19-residue motif `163–181`) placed at `42–62` (21 residues, copy-pasted from `5trv`) whereas Table 1 L51 gives `16–34` (19 residues); `unconditional_sampling.tex` L23–25 writes 'minimum TM-score across the training set' instead of 'maximum/highest' (Fig. 3B caption L5); `additional_metrics.tex` L37 writes 'helical stretches less than one amino acid' instead of `≤ 1`; `training.tex` L11 writes `β_0 = 0.0001` vs 1-indexed `β^(1)` in `preliminaries.tex` L38; and `particl_filtering_lemma.tex` L7 asserts weak convergence on all Borel sets `A` rather than continuity sets (`μ(∂A) = 0`)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
