@@ -1,0 +1,105 @@
+{
+  "id": "structure-preserving-universal-differential-eq-261123291",
+  "title": "Structure-Preserving Universal Differential Equations for Epidemic Dynamics",
+  "title_ko": "구조보존 보편미분방정식(UDE) 기반 감염병 동역학: 랭크-1 기초감염재생산수(R₀) 정량적 식별가능성·신경망 SEIR 후방분기 및 분리형 SIR 랴푸노프 전역안정성",
+  "discipline": "epidemiology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Alsammani A, Martcheva M (2026), Structure-Preserving Universal Differential Equations for Epidemic Dynamics, arXiv:2611.23291",
+    "authors": [
+      "Abdallah Alsammani",
+      "Maia Martcheva"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2611.23291",
+    "url": "https://arxiv.org/abs/2611.23291",
+    "target_ref": "arXiv:2611.23291 (math.DS, q-bio.MN)"
+  },
+  "biological_context": "Universal Differential Equations (UDEs) embed neural networks inside mechanistic compartmental ODEs to learn unknown transmission rates beta_phi(x) from epidemic surveillance data. Unlike naive additive neural closures that violate positivity and mass balance, structure-preserving stoichiometric closures preserve positivity, dissipativity, the disease-free manifold, and analytical reproduction-number formulas while introducing fundamental trajectory-data identifiability limits for R0 and learned backward bifurcations.",
+  "biological_context_ko": "보편미분방정식(UDE)은 감염병 구획 상미분방정식 내부에 신경망을 내재화해 관측 데이터로부터 미지의 전파율 β_φ(x)를 학습하는 과학 AI 모형입니다. 단순 가산 신경망 보정과 달리 화학양론적 구조보존 폐합은 양수성·소산성·무병 평형 다양체를 보존하면서도, 궤적 데이터로부터 기초감염재생산수 R₀를 식별할 수 있는 정량적 한계와 학습된 전파율에 의한 후방분기 임계조건을 결정합니다.",
+  "mathematical_statement": "For structure-preserving epidemic UDEs (Alsammani & Martcheva 2026, `arXiv:2611.23291`): (1) **Rank-One Next-Generation Spectrum & Monotone Lipschitz Bounds (`thm:R0closed`, `thm:R0bounds`, `eq:R0lip`)**: prove that `K = (z* w)(beta^T V^{-1})` satisfies `K(z* w) = R0 (z* w)` and `K^2 = R0 K` with `R0 = z* beta^T V^{-1} w`, monotone sandwich bounds when `V^{-1} w >= 0`, and `|R0(beta1) - R0(beta2)| <= z* (1^T V^{-1} w) ||beta1 - beta2||_inf`; (2) **Quantitative Trajectory Identifiability & Sharpness (`thm:quantid`)**: for `L_beta`-Lipschitz closures agreeing within `eps` at a data state `x_flat` at distance `<= d` from `E0`, prove `|R0(beta1) - R0(beta2)| <= z* (1^T V^{-1} w) (eps + 2 L_beta d)`, and prove the exact sharpness sum `|R0(beta1) - R0(0)| + |R0(beta1) - R0(Gbar 1)| = Gbar z* (1^T V^{-1} w)`, forcing worst-case error `>= (1/2) Gbar z* (1^T V^{-1} w)` (hence `L_beta d >= Gbar / 4` when `eps = 0`); (3) **4D Neural SEIR Backward Bifurcation (`thm:backward`, `cor:backprev`)**: verify the 4x4 DFE null vectors `J w = 0`, `J^T v = 0`, `v^T w = (delt + gam + 2 mu + sig)/(mu + sig) > 0`, exact Castillo-Chavez–Song coefficients `b = Lam b0 sig / (mu (mu + sig)) > 0` and `a = 2 (sig/(mu + sig)) S* kappa* [bI + (gam/mu) bR + (S* b0 kappa*/(mu+sig)) bE - (kappa* b0/mu)(b0 + S* bS)]`, proving the prevalence-only threshold `bI/b0 > (mu+sig)(mu+gam+delt)/(sig Lam)` and unconditional forward bifurcation (`a < 0`) for constant `beta_phi`; (4) **Separable Neural SIR Global Lyapunov Dissipation (`thm:GASEE`)**: prove the exact Goh-Volterra derivative decomposition `W'(S, I) = -mu (S - S*)^2 / S + S* h* [(3 - 1/s - iota/zeta - s zeta/iota) + (zeta - 1)(zeta - iota)/zeta] <= 0` via 3-variable AM-GM whenever `(h/h* - 1)(h/h* - I/I*) <= 0`; (5) **Rank-One Neural Weight Sensitivity (`prop:neuralsens`) & Integrating-Factor Dissipativity (`thm:region`)**: prove `(upsilon^T dK omega)/(upsilon^T omega) = z* dbeta^T V^{-1} w - z* beta^T V^{-1} dV V^{-1} w` and `N'(t) <= Lam - mu N(t) => N(t) <= N(0) e^{-mu t} + (Lam/mu)(1 - e^{-mu t})`.",
+  "equations": [
+    "K^2 = R0 K,   R0 = z* beta^T V^{-1} w,   |R0(beta1) - R0(beta2)| <= z* (1^T V^{-1} w) (eps + 2 L_beta d)",
+    "a = 2 (sig/(mu+sig)) S* kappa* [bI + (gam/mu) bR + (S* b0 kappa*/(mu+sig)) bE - (kappa* b0/mu)(b0 + S* bS)]",
+    "W'(S, I) = -mu (S - S*)^2 / S + S* h* [(3 - 1/s - iota/zeta - s zeta/iota) + (zeta - 1)(zeta - iota)/zeta] <= 0",
+    "(upsilon^T dK omega) / (upsilon^T omega) = z* dbeta^T V^{-1} w - z* beta^T V^{-1} dV V^{-1} w"
+  ],
+  "open_question": "Establishing finite-sample statistical minimax rates for jointly estimating both R0 and the backward-bifurcation sign a(phi) from noisy, partially observed epidemic incidence trajectories when training regularized neural UDEs remains open.",
+  "open_question_ko": "잡음과 부분 관측이 존재하는 감염병 발생률 시계열 데이터로 정규화된 신경망 UDE를 학습할 때, 기초감염재생산수 R₀와 후방분기 부호 a(φ)를 동시에 추정하는 유한표본 통계적 미니맥스 오차 한계 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified positive 4D Neural SEIR parameter witness (Lam=10, mu=1/10, sig=1/5, gam=1/7, delt=1/100, b0=1/20) with kappa* > 0, b > 0, constant-beta a < 0, and symbolic m=2 rank-one sensitivity and SIR Lyapunov identities in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StructurePreservingEpidemicUDE.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StructurePreservingEpidemicUDE.lean"
+    ],
+    "certificate_script": "certificates/structure-preserving-universal-differential-eq-261123291/verify.py",
+    "certificate_json": "certificates/structure-preserving-universal-differential-eq-261123291/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Structure-preserving epidemic UDEs: R0 identifiability, neural SEIR backward bifurcation & SIR Lyapunov stability",
+      "label_ko": "구조보존 감염병 UDE: R₀ 정량적 식별가능성, 신경망 SEIR 후방분기 및 분리형 SIR 전역안정성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Rank-one R0 spectrum/identifiability/sharpness, 4D neural SEIR backward bifurcation, separable SIR Goh-Volterra dissipation, neural weight sensitivity, and dissipativity proved in Lean 4 & SymPy; noisy finite-sample statistical minimax rates remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of rank-one R0 identifiability, neural SEIR backward bifurcation, SIR AM-GM Lyapunov & dissipativity",
+      "label_ko": "랭크-1 R₀ 식별가능성, 신경망 SEIR 후방분기, SIR AM-GM 랴푸노프 및 소산성 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StructurePreservingEpidemicUDE.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic rank-one sensitivity, 4D SEIR Hessian CCS coefficients & SIR Lyapunov decomposition",
+      "label_ko": "SymPy 기호 랭크-1 민감도, 4차원 SEIR 헤시안 후방분기 계수 및 SIR 랴푸노프 분해 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/structure-preserving-universal-differential-eq-261123291/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample noisy partial-observation minimax estimation rates for R0 and backward-bifurcation sign in neural UDEs",
+      "label_ko": "잡음·부분관측 시계열에서 신경망 UDE의 R₀ 및 후방분기 부호 유한표본 미니맥스 추정률",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open scientific-ML & mathematical epidemiology problem from Alsammani & Martcheva (2026)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2611.23291",
+    "upstream_url": "https://arxiv.org/abs/2611.23291",
+    "note": "Original BioProblems formal proof of Alsammani & Martcheva (2026) (arXiv:2611.23291), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

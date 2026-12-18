@@ -1,0 +1,106 @@
+{
+  "id": "subcritical-hopf-bifurcation-stochastic-reso-fncom201800006",
+  "title": "Subcritical Hopf Bifurcation and Stochastic Resonance of Electrical Activities in Neuron under Electromagnetic Induction",
+  "title_ko": "전자기 유도 멤리스터 FitzHugh-Nagumo 뉴런의 아임계 호프 분기, 3차원 쿠즈네초프 제1 랴푸노프 계수 비대칭성 증명 및 G·H 초임계/횡단분기 오분류 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 78,
+  "source": {
+    "citation": "Fu YX, Kang YM, Xie Y (2018), Subcritical Hopf Bifurcation and Stochastic Resonance of Electrical Activities in Neuron under Electromagnetic Induction, Frontiers in Computational Neuroscience 12:6",
+    "authors": [
+      "Fu YX",
+      "Kang YM",
+      "Xie Y"
+    ],
+    "year": 2018,
+    "doi": "10.3389/fncom.2018.00006",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fncom.2018.00006",
+    "target_ref": "Frontiers in Computational Neuroscience 12:6 · PMC5808182 · PMID:29467642"
+  },
+  "biological_context": "Electromagnetic fields can modulate neuronal membrane excitability via trans-membrane magnetic flux. Fu, Kang & Xie (2018) couple the FitzHugh-Nagumo neuron to a flux-controlled memristor W(phi) = k(alpha + 3 beta phi^2) obeying Faraday-like flux relaxation phi' = k1 v - k2 phi + phi_ext. Subcritical Hopf bifurcations create bistability between resting and repetitive-firing states, enabling stochastic resonance to amplify weak subthreshold electromagnetic oscillations.",
+  "biological_context_ko": "외부 전자기장은 세포막을 관통하는 자속을 통해 신경세포의 흥분성과 발화 패턴을 변조할 수 있습니다. Fu, Kang & Xie(2018)는 FitzHugh-Nagumo 뉴런에 자속 제어 멤리스터 W(φ) = k(α + 3βφ²)와 패러데이 유도 방정식 φ̇ = k₁v - k₂φ + φ_ext를 결합해 3차원 뉴런 동역학 모형을 제시하고, 아임계 호프 분기에 의한 이중안정성과 확률공명 현상을 분석했습니다.",
+  "mathematical_statement": "For the 3D flux-controlled memristive FitzHugh-Nagumo ODE (Fu, Kang & Xie 2018, Eq. 2): `v' = v(v-a)(1-v) - w + k(alpha + 3 beta phi^2) v`, `w' = eps (v - d w)`, `phi' = k1 v - k2 phi + phi_ext`: (1) **Equilibrium & Spectrum Factorization**: prove every equilibrium satisfies `w = v/d`, `phi = (k1 v + phi_ext)/k2`, and `v (A v^2 + B v + C) = 0`, that `E_01 = (0, 0, phi_ext/k2)` persists for all `phi_ext`, and that `det(lam I - J(E_01)) = (lam + k2)((lam - A1)(lam + eps d) + eps)` with `det(-J(E_01)) = -eps d k2 C(phi_ext)`. At paper parameters (`a=1/2, eps=1/50, d=1, k=1, alpha=1/10, beta=1/50, k1=1/2, k2=9/10`), `E_01` is strictly Hurwitz stable iff `phi_ext^2 < 567/100`, undergoing Hopf bifurcations `A, B` at `phi_ext = ±(9/10) sqrt(7) ≈ ±2.3812` with exact rational frequency `omega = 7/50` and non-zero transversality `dA1/dphi_ext = 6 k beta phi_ext / k2^2`; (2) **Exact 3D Kuznetsov First Lyapunov Coefficient & Hysteresis Asymmetry (resolving the paper's analytical gap)**: the paper could not prove subcriticality analytically and relied on numerical hysteresis plots (Fig. 2). Verifying the exact 3D complexified eigenbasis (`A q = i omega q`, `A^T p = -i omega p`, `<p, q> = 1`) and solving `A u0 = B(q, qbar)` and `(2 i omega I - A) u2 = B(q, q)` directly, we prove the exact closed-form rational expression for `l1` and obtain `l1(A) = 19272822129075/3276877321228 - 564915500 sqrt(7)/789989711 ≈ +3.9895 > 0` and `l1(B) = 19272822129075/3276877321228 + 564915500 sqrt(7)/789989711 ≈ +7.7734 > 0`, proving BOTH `A` and `B` are strictly subcritical AND proving the nearly 2x asymmetry `l1(B) - l1(A) > 3.7 > 0` that explains the asymmetric hysteresis in Fig. 2; (3) **Published Bifurcation Audit**: Fu et al. label `G` and `H` (`phi_ext = ±(3/10) sqrt(210) ≈ ±4.3474`, where `E_01` and `E_02` intersect) as 'saddle-knot' (saddle-node) bifurcations. We prove `C(phi_ext) = 0` crosses zero transversely while `E_01` persists for all `phi_ext` with simple zero eigenvalue `det(lam I - J(E_01)) = (lam + 9/10) lam (lam - 49/50)` and `B ≠ 0`, establishing that `G` and `H` are **transcritical bifurcations** (not saddle-node), whereas the true saddle-node (fold) points where `E_02` and `E_03` coalesce (`B^2 - 4 A C = 0`) occur asymmetrically at `phi_ext = -3/8 ± sqrt(17755)/40` (`≈ -3.7062` and `+2.9562`).",
+  "equations": [
+    "v' = v(v - a)(1 - v) - w + k(alpha + 3 beta phi^2) v,   w' = eps(v - d w),   phi' = k1 v - k2 phi + phi_ext",
+    "det(lam I - J(E_01)) = (lam + k2)((lam - A1)(lam + eps d) + eps),   phi_H = ±(9/10) sqrt(7),   omega = 7/50",
+    "l1(A) = 19272822129075/3276877321228 - 564915500 sqrt(7)/789989711 ≈ +3.9895 > 0,   l1(B) ≈ +7.7734 > 0",
+    "Audit: G, H at phi_ext = ±(3/10) sqrt(210) ≈ ±4.3474 are transcritical (not saddle-node); true folds at -3/8 ± sqrt(17755)/40"
+  ],
+  "open_question": "Establishing sharp analytical Kramers-escape / signal-to-noise ratio (SNR) scaling laws for the noise-induced stochastic resonance peak in the 3D non-gradient memristive FHN SDE (Eq. 3) across the asymmetric subcritical hysteresis loops near A and B remains open.",
+  "open_question_ko": "3차원 비기울기(non-gradient) 멤리스터 FHN 확률미분방정식(식 3)에서 비대칭 아임계 히스테리시스 구간 A·B 주변의 확률공명 신호대잡음비(SNR) 극대값과 최적 잡음 세기에 대한 엄밀한 해석적 크라머스 탈출 법칙 유도는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified paper parameter set at Hopf point B (phi_ext = 9 sqrt(7) / 10, omega = 7/50), exact 3D Kuznetsov first Lyapunov coefficients l1(A) > 3.9 and l1(B) > 7.7, transcritical classification at G/H (+/- 3 sqrt(210)/10), and true asymmetric saddle-node folds (-3/8 +/- sqrt(17755)/40) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MemristiveFHNSubcriticalHopf.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MemristiveFHNSubcriticalHopf.lean"
+    ],
+    "certificate_script": "certificates/subcritical-hopf-bifurcation-stochastic-reso-fncom201800006/verify.py",
+    "certificate_json": "certificates/subcritical-hopf-bifurcation-stochastic-reso-fncom201800006/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Memristive FHN neuron: exact 3D Kuznetsov subcritical Hopf proof, hysteresis asymmetry & transcritical audit",
+      "label_ko": "멤리스터 FHN 뉴런: 3차원 쿠즈네초프 아임계 호프 증명, 히스테리시스 비대칭성 및 횡단분기 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Deterministic 3D bifurcation structure, exact first Lyapunov coefficients l1(A), l1(B), and transcritical vs fold audit proved in Lean 4 & SymPy; 3D non-gradient SDE stochastic-resonance SNR asymptotics remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of 3D Kuznetsov l1 > 0, asymmetry l1(B) > l1(A), and transcritical audit of G, H",
+      "label_ko": "3차원 쿠즈네초프 제1 랴푸노프 계수 양수성·비대칭성 및 G·H 횡단분기 감사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MemristiveFHNSubcriticalHopf.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic eigenbasis, Kuznetsov l1, and bifurcation-point verification",
+      "label_ko": "SymPy 기호 고유기저·제1 랴푸노프 계수 및 전체 분기점 수치·기호 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/subcritical-hopf-bifurcation-stochastic-reso-fncom201800006/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical SNR peak and Kramers escape asymptotics for 3D non-gradient memristive FHN stochastic resonance",
+      "label_ko": "3차원 비기울기 멤리스터 FHN 확률공명의 해석적 SNR 극대값 및 크라머스 탈출 점근법칙",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stochastic nonlinear neuroscience problem from Fu, Kang & Xie (2018)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC5808182",
+    "upstream_url": "https://doi.org/10.3389/fncom.2018.00006",
+    "note": "Original BioProblems formal proof & bifurcation audit of Fu, Kang & Xie (2018) (PMC5808182), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

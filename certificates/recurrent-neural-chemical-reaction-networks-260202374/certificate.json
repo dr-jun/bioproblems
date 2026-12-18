@@ -1,0 +1,62 @@
+{
+  "problem_id": "recurrent-neural-chemical-reaction-networks-260202374",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0+numpy-2.5.3",
+  "verified": true,
+  "checks": [
+    {
+      "name": "chemical_perceptron_normal_hyperbolicity_and_relu_bounds",
+      "fenichel_eigenvalue_bound": "-sqrt(A^2 + 4*tau*gam) <= -2*sqrt(tau*gam) < 0",
+      "duality": "sigma(A) * sigma(-A) = gam / tau",
+      "sharp_relu_error_at_0": "sqrt(gam / tau)",
+      "ok": true
+    },
+    {
+      "name": "published_erratum_1_eq31_activation_A2_bug_and_eq32_x1_typo",
+      "printed_residual": "-A*(A-1)*(A^2 - A + 2*sqrt(A^2 + 4*tau*gam))/(4*tau)",
+      "solves_steady_state_iff": "A in {0, 1}",
+      "witness_A_neg1_gam1_tau1": "residual = -(1 + sqrt(5)) < 0",
+      "ok": true
+    },
+    {
+      "name": "canonical_bifurcation_targets_hopf_and_homoclinic_eq8_eq9",
+      "hopf_positive_quadrant_iff": "lam < 27",
+      "homoclinic_saddle_window": "31/20 < lam < 18/5 (det < 0, tr < 0)",
+      "homoclinic_lam2_exact_equilibria": [
+        "(5,5) saddle",
+        "(217/45, 13/3) unstable focus",
+        "(365/64, 89/16) stable node"
+      ],
+      "ok": true
+    },
+    {
+      "name": "certified_trained_toggle_rncrn_and_xor_classifier_app_b",
+      "toggle_lam0_signs_at_1_3_6_8": [
+        24.0088,
+        -12.0175,
+        4.7812,
+        -3.9899
+      ],
+      "toggle_lam1_signs_at_4_5": [
+        4.4494,
+        -0.8781
+      ],
+      "xor_quadrant_outputs": {
+        "(0.5,0.5)": 0.001874,
+        "(1.5,1.5)": 0.001918,
+        "(0.5,1.5)": 1.02187,
+        "(1.5,0.5)": 0.979967
+      },
+      "ok": true
+    },
+    {
+      "name": "published_erratum_2_app_c5_pulse_classifier_threshold_and_polarity",
+      "r_pulse_at_0": 0.010853,
+      "r_pulse_at_025": 0.012178,
+      "r_pulse_at_3": 1.026663,
+      "discrepancy": "Eq. target_Glu_R specifies 1 on [0, 0.25] and 0.1 on (0.25, inf), whereas trained weights give ~0.01 on [0, 0.25] and ~1.03 at lam=3 (switching at ~2.5, 10x threshold + inverted polarity)",
+      "ok": true
+    }
+  ],
+  "sha256": "405066e88bcfb6ff8075a6d7157ffaed81230c422b66f50ba52c33d14be29d25"
+}

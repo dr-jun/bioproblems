@@ -1,0 +1,44 @@
+{
+  "problem_id": "mean-field-equations-stochastic-11082407",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "one_layer_pitchfork_ellipse_exact",
+      "threshold": "(J^2 * theta^2 * g^2 / (2*pi) - 1) * (2 / (theta * g^2))",
+      "ok": true
+    },
+    {
+      "name": "line_383_turing_hopf_threshold_missing_2_over_theta_audit",
+      "true_threshold": "(theta / pi) * C_k(s) - 2 / (theta * g^2)",
+      "printed_threshold": "(theta^2 / (2*pi)) * C_k(s) - 1 / g^2",
+      "ratio_true_over_printed": "2 / theta",
+      "theta1_false_negative_witness": {
+        "Lam_printed": 0.053595,
+        "Lam_true": 0.107189,
+        "N_witness": 0.080392
+      },
+      "theta4_false_positive_witness": {
+        "Lam_printed": 1.007513,
+        "Lam_true": 0.503756,
+        "N_witness": 0.755635
+      },
+      "ok": true
+    },
+    {
+      "name": "network1_hopf_cascade_and_line_505_lambert_limit_audit",
+      "lambda_star_sq": "2 * (1/pi - 1/g^2)",
+      "lambert_mod_limit_Lam_inf": "0",
+      "lambert_mod_limit_tau_inf": "+oo (refutes line 505 claim of -> 0)",
+      "ok": true
+    },
+    {
+      "name": "variance_ode_thm2_covariance_blowup_and_line_346_probit_audit",
+      "covariance_discrepancy": "(theta * Lam^2 / 2) * (exp(t/theta) - exp(-t/theta))^2 > 0",
+      "probit_vs_printed_dy_coincidence": "x = 0 or g^2 x^2 / (1 + g^2 y) = 3 * log(2)",
+      "ok": true
+    }
+  ],
+  "sha256": "b2228d18270e1dd28d23b8fc9e6773004578d5b216702bc1fade04fbc6229e96"
+}

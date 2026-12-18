@@ -1,0 +1,95 @@
+{
+  "id": "multiple-timescale-neural-networks-generatio-ncom2021743537",
+  "title": "Multiple-Timescale Neural Networks: Generation of History-Dependent Sequences and Inference Through Autonomous Bifurcations",
+  "title_ko": "다중 시간척도 순환신경망의 자율 분기 기반 비마르코프 서열 생성: 느린 기억 커널·θ=0.5 최적 임계값, 꼭지 수상돌기 이득 창, 불변 단위구 리만 정렬 상승 및 각주 1 부호 역전·오일러 구 이탈 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Kurikawa T & Kaneko K (2021), Multiple-Timescale Neural Networks: Generation of History-Dependent Sequences and Inference Through Autonomous Bifurcations, Frontiers in Computational Neuroscience 15:743537 (PMC8702558)",
+    "authors": [
+      "Tomoki Kurikawa",
+      "Kunihiko Kaneko"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fncom.2021.743537",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fncom.2021.743537",
+    "target_ref": "Frontiers in Computational Neuroscience 15:743537 · PMID:34955798 · PMC8702558"
+  },
+  "biological_context": "Cortical hierarchies exhibit a gradient of intrinsic neural timescales from fast sensory regions to slow association areas (prefrontal and orbitofrontal cortices). Kurikawa & Kaneko (2021) modeled coupled fast (X, τ_x = 1) and slow (Y, τ_y = 100) populations linked via nonlinear apical-dendrite feedback (Eqs. 1–3) and a local Hebbian/anti-Hebbian synaptic plasticity rule (Eq. 4, τ_syn = 100). The slow population retains an exponentially weighted memory of prior neural patterns and drives autonomous saddle-node bifurcations of fast-population fixed points to generate robust non-Markov sequences and sequence concatenation inference.",
+  "biological_context_ko": "대뇌 피질 계층은 빠른 감각피질에서 느린 연합피질(전전두피질·안와전두피질)에 이르는 다중 시간척도를 보입니다. Kurikawa & Kaneko (2021)는 비선형 꼭지 수상돌기(apical dendrite) 피드백으로 결합된 빠른 뉴런 집단(X, τ_x = 1)과 느린 뉴런 집단(Y, τ_y = 100)(식 1–3), 그리고 국소 헤브/반헤브 시냅스 가소성 규칙(식 4, τ_syn = 100)을 제안했습니다. 느린 집단이 과거 패턴 이력을 저장해 빠른 집단의 고정점 분기를 자율적으로 유도함으로써 강건한 비마르코프 서열 생성과 서열 추론을 구현합니다.",
+  "mathematical_statement": "For the multiple-timescale neural network of Kurikawa & Kaneko (2021, *Front. Comput. Neurosci.* 15:743537, Eqs. 1–4, Footnote 1, Secs. 2.1–2.3, 3.1, 3.3–3.4): (1) **Hypercube Trapping, Constant 2N-D Divergence & Saturation Stability (Eqs. 1–3)**: prove inward flow on the boundary of `(-1, 1)^N × (-1, 1)^N`, apical ceiling `|tanh(r_i)| < 1`, exact partial-derivative Jacobian `J_fast` with constant trace `-N/τ_x` and full `2N`-D divergence `-N(1/τ_x + 1/τ_y) < 0` (`-101` at default `N = 100, τ_x = 1, τ_y = 100`), and Gershgorin/`ℓ_∞` local stability (`λ < 0` for every real eigenvalue whenever `β_x (1 - x_i²) ∑_{j≠i} |J_{ij}^X| < 1`); (2) **Slow Exponential History Kernel, Non-Markov Branch Separation & Exact Optimality of `θ = 0.5` (Eq. 2, Secs. 2.3 & 3.3)**: integrate Eq. (2) on constant binary patterns `ξ_i ∈ {±1}`, prove exact shared-state non-Markov separation `y^{(1)}(t) - y^{(2)}(t) = e^{-t/τ_y}(y^{(1)}(0) - y^{(2)}(0))`, and prove that under normalized step-termination overlap `θ ∈ (0, 1)` (`Δ(θ) = τ_y ln(1/(1-θ))`), the `k`-step history amplitude `H_k(θ) = θ(1-θ)^k` attains its unique global maximum `k^k / (k+1)^{k+1}` at `θ_k^* = 1/(k+1)`—yielding `θ_1^* = 1/2` (analytically explaining Sec. 2.3's `0.5` criterion) and geometric decay `H_k(1/2) = 2^{-(k+1)}` (explaining Fig. 5G's collapse at `M = 10, k = 4, H_4 = 1/32`); (3) **Quenched-Slow Fast-Subsystem Bifurcation & Two-Sided Apical-Dendrite Gain Window (Eqs. 1, 3, Secs. 3.1 & 3.4)**: for `τ_x dm/dt = tanh(β_x(J m + h)) - m`, prove fixed-point inversion `h = invBias(β_x, J, m)`, sharp pitchfork dichotomy (`β_x J ≤ 1` forces a unique fixed point; `β_x J > 1` yields saddle-node folds `m_± = ±√(1 - 1/(β_x J))` and critical threshold `h_c > 0` with three distinct fixed points—two stable attractors plus an unstable saddle—for all `|h| < h_c`, and annihilation for `|h| > h_c`), and at `β_x = 2` establish the two-sided apical-dendrite gain window (`J = 25/18` gives `m_+ = 4/5, h_c = 10/9 - (1/2) ln 3 ∈ (0, 1)`, destabilizable; `J = 289/128` gives `m_+ = 15/17, h_c = 255/128 - ln 2 > 1`, permanently trapped against all bounded apical inputs `|tanh(r)| < 1`); (4) **Invariant Unit Sphere & Riemannian Alignment Ascent (Sec. 2.1–2.2, Eq. 4)**: prove binary initialization `J_{ij}^X(0) = ±(N-1)^{-1/2}` lies identically on `W_i = ∑_{j≠i}(J_{ij}^X)² = 1`, derive exact row-norm ODE `Ẇ_i = (2/(N τ_syn))(ξ_i - x_i) u_i (1 - W_i)`, prove continuous-time unit-sphere invariance (`W_i(0) = 1 ⟹ ∀ t, W_i(t) = 1`), and prove Cauchy-Schwarz on-sphere local-field alignment ascent `τ_syn ξ_i ∑_{j≠i} x_j J̇_{ij}^X = ((1 - ξ_i x_i)/N)(‖x_{-i}‖² - u_i²) ≥ 0`; (5) **Published Audit of Footnote 1 Sign-Reversal Repulsion, Forward-Euler Sphere Exit & Text Errata**: prove `sgn((ξ_i - x_i) u_i) = sgn(ξ_i u_i)` for `|x_i| < 1`, refuting Footnote 1's unconditional normalization claim whenever `ξ_i u_i < 0` (where `(W_i - 1) Ẇ_i > 0` repels `W_i` strictly away from `1`; explicit `N = 100, τ_syn = 100` witness at `W_i = 11/10, u_i = -1, ξ_i = 1, x_i = 0` yields `Ẇ_i = +1/50000 > 0`), prove every nonzero forward-Euler step from `W_i = 1` strictly exits outside the sphere (`W_i^+ = 1 + h² ∑ (J̇_{ij}^X)² > 1`), and audit Sec. 3.4's inverted timescale inequality (`τ_x = 1 < τ_y = 100 = τ_syn`, not smaller) and Sec. 4's transposed Hebbian index pair (`ξ_i x_j ≠ ξ_j x_i`).",
+  "equations": [
+    "tr(J_fast) = -N / τ_x,    div(F_x, F_y) = -N (1/τ_x + 1/τ_y) < 0   (-101 at N=100, τ_x=1, τ_y=100)",
+    "y^{(1)}(t) - y^{(2)}(t) = e^{-t/τ_y}(y^{(1)}(0) - y^{(2)}(0)),    max_{θ ∈ [0,1]} θ(1-θ)^k = k^k/(k+1)^{k+1} at θ_k^* = 1/(k+1)  (θ_1^* = 1/2)",
+    "h_c(2, 25/18) = 10/9 - (1/2) ln 3 ≈ 0.5618 < 1  (destabilizable)   vs   h_c(2, 289/128) = 255/128 - ln 2 ≈ 1.2990 > 1  (trapped by |tanh(r)| < 1)",
+    "Audit Footnote 1:  dW_i/dt = (2/(N τ_syn))(ξ_i - x_i) u_i (1 - W_i)  ⟹  ξ_i u_i < 0 repels W_i from 1;   Euler exit: W_i^+ = 1 + h² ∑ (J̇_{ij}^X)² ≥ 1"
+  ],
+  "open_question": "Establishing sharp analytical finite-N capacity bounds for maximum non-Markov sequence length M(N, K, τ_y/τ_syn) and proving global convergence of coupled dual-plasticity fast-slow trajectories under simultaneous intra-areal (J^X) and inter-areal (J^{XY}) synaptic modification remain open.",
+  "open_question_ko": "유한 뉴런 수 N에서 비마르코프 서열 최대 저장 용량 M(N, K, τ_y/τ_syn)의 정밀한 해석적 한계 도출과, 피질 내 연결(J^X) 및 피질 간 연결(J^{XY})이 동시에 가소성을 갖는 이중 가소성(dual plasticity) 시스템의 전역 수렴성 증명은 후속 연구 과제로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Kurikawa & Kaneko (2021) default parameters (N=100, β_x=2, β_y=20, τ_x=1, τ_y=100, τ_syn=100), rational saddle-node witnesses J=25/18 (m_+=4/5, h_c ∈ (0,1)) and J=289/128 (m_+=15/17, h_c > 1), optimal stopping threshold θ=1/2 (H_1=1/4), and Footnote 1 sign-reversal repulsion witness W_i=11/10, u_i=-1 giving Ẇ_i=+1/50000 > 0 in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MultipleTimescaleRNNBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MultipleTimescaleRNNBifurcation.lean"
+    ],
+    "certificate_script": "certificates/multiple-timescale-neural-networks-generatio-ncom2021743537/verify.py",
+    "certificate_json": "certificates/multiple-timescale-neural-networks-generatio-ncom2021743537/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multiple-timescale RNN autonomous bifurcations, non-Markov history optimality, invariant weight sphere & Footnote 1 audit",
+      "label_ko": "다중 시간척도 RNN 자율 분기, 비마르코프 이력 최적성, 불변 단위구 및 각주 1 오식 감사",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MultipleTimescaleRNNBifurcation.lean",
+      "note": "All five core analytical theorem groups—hypercube/2N-D divergence & Gershgorin stability, slow history kernel & θ=1/2 optimality, quenched saddle-node coexistence & apical gain window, Eq. (4) invariant sphere & alignment ascent, and Footnote 1 sign-reversal / Euler exit / text audits—verified in Lean 4.33.1 and SymPy."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 multiple-timescale RNN dynamics, bifurcation, invariant-sphere, and Footnote 1 errata theorems",
+      "label_ko": "다중 시간척도 RNN 동역학·분기·불변 단위구 및 각주 1 오식 감사 5대 정리 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MultipleTimescaleRNNBifurcation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof with zero sorry and standard axioms only."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic verification of 2N-D divergence, H_k(θ) optima, apical ceiling J_max, Eq. (4) norm ODE, and Euler exit",
+      "label_ko": "SymPy 2N차원 발산, H_k(θ) 최적점, 꼭지 수상돌기 상계 J_max, 식(4) 노름 ODE 및 오일러 이탈 기호 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multiple-timescale-neural-networks-generatio-ncom2021743537/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fncom.2021.743537",
+    "upstream_url": "https://doi.org/10.3389/fncom.2021.743537",
+    "note": "Original BioProblems formal proof & published-equation audit of Kurikawa & Kaneko (2021) Front. Comput. Neurosci. 15:743537 (PMC8702558), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

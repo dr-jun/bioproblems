@@ -109,6 +109,25 @@ def run_d1_json(wrangler: str, db_name: str, sql: str, remote: bool = True, retr
     return []
 
 
+def chunk_utf8_text(s: str, max_sql_bytes: int = 55000) -> list[str]:
+    """Split text into chunks whose SQL-escaped UTF-8 representation stays well under D1's 100KB statement limit."""
+    chunks: list[str] = []
+    cur: list[str] = []
+    cur_bytes = 2  # enclosing single quotes
+    for ch in s:
+        b = 2 if ch == "'" else len(ch.encode("utf-8"))
+        if cur and cur_bytes + b > max_sql_bytes:
+            chunks.append("".join(cur))
+            cur = [ch]
+            cur_bytes = 2 + b
+        else:
+            cur.append(ch)
+            cur_bytes += b
+    if cur or not chunks:
+        chunks.append("".join(cur))
+    return chunks
+
+
 def build_problem_sql_rows(records: list[dict], disc_ko_map: dict[str, str]) -> tuple[list[str], list[str]]:
     prob_stmts: list[str] = []
     cross_stmts: list[str] = []
@@ -144,6 +163,7 @@ def build_problem_sql_rows(records: list[dict], disc_ko_map: dict[str, str]) -> 
         raw_tko = rec.get("title_ko") or ""
         tko = "" if (is_seed and raw_tko == f"[{disc_ko}] {rec['title']}") else raw_tko
 
+        detail_chunks = chunk_utf8_text(detail_json, max_sql_bytes=55000)
         stmt = (
             "INSERT OR REPLACE INTO problems ("
             "id,title,title_ko,discipline,cross_disciplines,status,verification_tier,"
@@ -167,10 +187,14 @@ def build_problem_sql_rows(records: list[dict], disc_ko_map: dict[str, str]) -> 
             f"{1 if (rec.get('non_vacuity') or {}).get('checked') else 0},"
             f"{sql_str(json.dumps([n.get('status', 'open') for n in nodes[:5]], separators=(',', ':')))},"
             f"{len(nodes)},{1 if arts.get('lean_proofs') else 0},"
-            f"{TIER_RANK.get(tier, 3)},{STATUS_RANK.get(status, 3)},{sql_str(detail_json)}"
+            f"{TIER_RANK.get(tier, 3)},{STATUS_RANK.get(status, 3)},{sql_str(detail_chunks[0])}"
             ");"
         )
         prob_stmts.append(stmt)
+        for extra_chunk in detail_chunks[1:]:
+            prob_stmts.append(
+                f"UPDATE problems SET detail_json = detail_json || {sql_str(extra_chunk)} WHERE id = {sql_str(rec['id'])};"
+            )
         for cd in cross:
             cross_stmts.append(
                 f"INSERT OR IGNORE INTO problem_cross_disciplines (discipline, problem_id) VALUES ({sql_str(cd)}, {sql_str(rec['id'])});"

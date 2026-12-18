@@ -1,0 +1,113 @@
+{
+  "id": "multi-frequency-whole-brain-neural-nalpcbi1013463",
+  "title": "A multi-frequency whole-brain neural mass model with homeostatic feedback inhibition",
+  "title_ko": "항상성 억제 시냅스 가소성(ISP)을 결합한 다중주파수 전뇌 Jansen-Rit 신경질량 모형: 7차원 야코비안 행렬식 소거·안장-마디 불가능성 정리 및 식(7·10–12) 출판 오식 2건 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Coronel-Oliveros C, Lehue F, Herzog R, Mindlin I, Gatica M, Kowalczyk-Grębska N, Medel V, Cruzat J, Gonzalez-Gomez R, Hernandez H (2026), A multi-frequency whole-brain neural mass model with homeostatic feedback inhibition, PLOS Computational Biology",
+    "authors": [
+      "Coronel-Oliveros C",
+      "Lehue F",
+      "Herzog R",
+      "Mindlin I",
+      "Gatica M",
+      "Kowalczyk-Grębska N",
+      "Medel V",
+      "Cruzat J",
+      "Gonzalez-Gomez R",
+      "Hernandez H"
+    ],
+    "year": 2026,
+    "doi": "10.1371/journal.pcbi.1013463",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1013463",
+    "target_ref": "PLOS Computational Biology (2026) · PMC13183287 · PMID:42127149"
+  },
+  "biological_context": "Whole-brain EEG and fMRI modeling requires capturing broadband rhythms spanning alpha (~10 Hz) and gamma (~45 Hz) bands while preventing hyperexcitable saturation as structural connectivity coupling increases. Coronel-Oliveros et al. (2026) extend the Jansen-Rit neural mass model with coupled alpha/gamma laminar subpopulations and soft-bound homeostatic inhibitory synaptic plasticity (ISP) dynamically adapting pyramidal feedback inhibition C4(t) toward a target pyramidal firing rate rho.",
+  "biological_context_ko": "전뇌 EEG·fMRI 모형은 알파(~10 Hz)와 감마(~45 Hz) 대역의 다중주파수 리듬을 동시에 재현하면서도 구조적 연결 결합이 커질 때 발생하는 과흥분 포화를 방지해야 합니다. Coronel-Oliveros 등(2026)은 Jansen-Rit 신경질량 모형에 알파·감마 층별 아집단과 피라미드 뉴런 목표 발화율 ρ를 유지하는 항상성 억제 시냅스 가소성(ISP) 방정식을 결합해 넓은 입력 범위에서 안정적인 진동을 유지하는 전뇌 모형을 제안했습니다.",
+  "mathematical_statement": "For the multi-frequency Jansen-Rit whole-brain neural mass model with soft-bound ISP (Coronel-Oliveros et al. 2026, *PLOS Comput. Biol.*, PMC13183287, Section 4.4 & Table 2): (1) **Sigmoid & PSP Kernel Properties**: prove `0 < S(v) < zmax`, exact derivative `S'(v) = r S(v) (1 - S(v)/zmax) <= r zmax / 4` (max uniquely at `v = vth`), exact inverse `v*(rho) = vth - (1/r) log(zmax/rho - 1)` (`v*(2.5) = 6 mV`), and that the alpha-function PSP kernel `h(t) = A a t exp(-a t)` satisfies `h'' + 2 a h' + a^2 h = 0` with `h(0) = 0, h'(0) = A a` and peak at `t = 1/a`; (2) **Exact Homeostatic ISP Equilibrium & Affine Law**: prove no interior homeostatic equilibrium (`C4 ≠ C4_min`) exists for `rho <= 0` or `rho >= zmax`; for `0 < rho < zmax`, the unique interior equilibrium pins `x0* = (A/a) rho` (independent of input `p`) and `x1* - x2* = v*(rho)`, yielding the exact affine adaptation law `C4*(p, rho) = [(A/a)(p + C2 S(C1 (A/a) rho)) - v*(rho)] / [(B/b) S(C3 (A/a) rho)]` with `C4* > C4_min <=> p > p_crit(rho)`; (3) **Exact 7x7 Jacobian Cancellation & Saddle-Node Impossibility**: prove that on the interior homeostatic branch, ALL local loop gains `A, C1, C2, C3, S'(C1 x0*), S'(C3 x0*)` cancel identically from the 7x7 Jacobian determinant, giving `det(J7) = -B a^4 b S'(v*) zinh^2 (C4 - C4_min) / (C tau)`. Hence `det(J7) < 0` unconditionally whenever `C4 > C4_min`, proving **no saddle-node bifurcation can ever occur along the interior homeostatic branch** (zero eigenvalue occurs iff `C4 = C4_min`, i.e., boundary transcritical collision); (4) **Published Equation Errata Audits (2 confirmed in XML/MathML)**: (a) *Formulas 10–12*: Table 2 constructs exact DC gain invariance `A_alpha/a_alpha = A_gamma/a_gamma = 13/400` and `B_alpha/b_alpha = B_gamma/b_gamma = 11/25`, under which the corrected convex readout `r_alpha x^alpha + (1 - r_alpha) x^gamma` leaves all single-node steady states strictly `r_alpha`-invariant; however, Formulas 10–12 print a **minus sign** `r_alpha x^alpha - (1 - r_alpha) x^gamma`, causing exact total steady-state annihilation (`x0 = x1 = x2 = 0`) at default `r_alpha = 1/2` and sign inversion (`-x^gamma`) at `r_alpha = 0`; (b) *Formula 7*: printing `+ K C sum M_{ij} S(...)` outside `A^alpha a^alpha (...)` breaks dimensional consistency and attenuates gamma-band steady-state coupling relative to alpha-band by `(a_alpha / a_gamma)^2 = (120/660)^2 = 4/121` (a 30.25x distortion).",
+  "equations": [
+    "x0* = (A/a) rho,   x1* - x2* = v*(rho) = vth - (1/r) ln(zmax/rho - 1),   C4*(p, rho) > C4_min <=> p > p_crit(rho)",
+    "det(J7) = -B a^4 b S'(v*) zinh^2 (C4 - C4_min) / (C tau) < 0  for all C4 > C4_min  (no interior saddle-node)",
+    "Audit Formulas 10-12: printed x_k = r_a x_k^a - (1 - r_a) x_k^g annihilates steady states at r_a = 1/2 (A_a/a_a = A_g/a_g = 13/400)",
+    "Audit Formula 7: K C sum M_{ij} S outside A a (...) attenuates gamma steady-state coupling by (120/660)^2 = 4/121"
+  ],
+  "open_question": "Characterizing the exact codimension-2 Hopf–Torus (Neimark–Sacker) and global cross-frequency alpha–gamma phase-locking boundaries across the 90-node structural connectome with homeostatic ISP remains open.",
+  "open_question_ko": "90개 뇌영역 구조적 연결망(AAL90)에 항상성 억제 가소성(ISP)이 결합된 다중주파수 모형에서 호프–토러스(네이마크-자커) 여차원-2 분기 경계와 알파–감마 교차주파수 위상고정 조건의 해석적 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Table 2 alpha/gamma parameters (A_a/a_a = A_g/a_g = 13/400, B_a/b_a = B_g/b_g = 11/25), default target rho = 2.5 Hz (v* = 6 mV, C4*(220) ≈ 57.84), exact 7x7 Jacobian cancellation, and both Formula 7 and Formulas 10-12 errata in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/JansenRitHomeostaticPlasticity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/JansenRitHomeostaticPlasticity.lean"
+    ],
+    "certificate_script": "certificates/multi-frequency-whole-brain-neural-nalpcbi1013463/verify.py",
+    "certificate_json": "certificates/multi-frequency-whole-brain-neural-nalpcbi1013463/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-frequency Jansen-Rit neural mass with ISP: affine equilibrium law, 7D Jacobian cancellation & equation audits",
+      "label_ko": "항상성 ISP 결합 다중주파수 Jansen-Rit 모형: 아핀 평형 법칙, 7차원 야코비안 소거 및 식 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact sigmoid/PSP analysis, homeostatic equilibrium uniqueness, 7x7 Jacobian cancellation, and published errata in Formulas 7 and 10-12 proved in Lean 4 & SymPy; 90-node coupled Torus/cross-frequency boundaries remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of homeostatic affine law, 7x7 Jacobian cancellation, and Formulas 7 & 10-12 audits",
+      "label_ko": "항상성 아핀 평형 법칙, 7x7 야코비안 소거 및 식 7·10–12 오식 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/JansenRitHomeostaticPlasticity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic Jacobian determinant, Table 2 DC gain, and numerical witness verification",
+      "label_ko": "SymPy 기호 야코비안 행렬식, 표 2 DC 이득 및 수치 증인 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-frequency-whole-brain-neural-nalpcbi1013463/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Whole-brain 90-node alpha-gamma cross-frequency phase-locking and Neimark-Sacker bifurcation boundaries",
+      "label_ko": "전뇌 90노드 알파-감마 교차주파수 위상고정 및 네이마크-자커 분기 경계 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open multi-frequency whole-brain network dynamics problem from Coronel-Oliveros et al. (2026)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC13183287",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1013463",
+    "note": "Original BioProblems formal proof & published-equation audit of Coronel-Oliveros et al. (2026) (PMC13183287), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

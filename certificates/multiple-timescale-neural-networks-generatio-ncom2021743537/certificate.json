@@ -1,0 +1,75 @@
+{
+  "problem_id": "multiple-timescale-neural-networks-generatio-ncom2021743537",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "fast_slow_hypercube_and_2N_divergence",
+      "default_parameters": {
+        "N": 100,
+        "tau_x": 1,
+        "tau_y": 100,
+        "tau_syn": 100,
+        "beta_x": 2,
+        "beta_y": 20
+      },
+      "exact_2N_divergence": "-N * (1/tau_x + 1/tau_y) = -101",
+      "ok": true
+    },
+    {
+      "name": "slow_exponential_history_and_optimal_half_threshold",
+      "k_step_optimum": "theta_k* = 1/(k + 1), H_k(theta_k*) = k^k / (k + 1)^(k + 1)",
+      "k1_optimum": "theta_1* = 1/2, H_1(1/2) = 1/4",
+      "fixed_half_geometric_decay": {
+        "1": "1/4",
+        "2": "1/8",
+        "3": "1/16",
+        "4": "1/32"
+      },
+      "ok": true
+    },
+    {
+      "name": "quenched_fast_saddle_node_and_apical_gain_window",
+      "beta_x": 2,
+      "destabilizable_witness": {
+        "J": "25/18",
+        "m_plus": "4/5",
+        "h_c_exact": "10/9 - 1/2*log(3)",
+        "h_c_numeric": 0.56180497
+      },
+      "trapped_witness": {
+        "J": "289/128",
+        "m_plus": "15/17",
+        "h_c_exact": "255/128 - log(2)",
+        "h_c_numeric": 1.29904032
+      },
+      "apical_ceiling_J_max_at_beta_x_2": 1.91473394,
+      "ok": true
+    },
+    {
+      "name": "eq4_invariant_unit_sphere_and_alignment_ascent",
+      "row_norm_ode": "dW_i/dt = (2 / (N * tau_syn)) * (xi_i - x_i) * u_i * (1 - W_i)",
+      "alignment_rate_on_sphere": "((1 - xi_i * x_i) / N) * (||x_{-i}||^2 - u_i^2) >= 0",
+      "ok": true
+    },
+    {
+      "name": "footnote1_sign_reversal_repulsion_and_euler_exit_audit",
+      "sign_dichotomy": "sgn((xi_i - x_i) * u_i) = sgn(xi_i * u_i); xi_i * u_i < 0 repels W_i away from 1",
+      "witness_N100_tausyn100": {
+        "xi_i": 1,
+        "x_i": 0,
+        "u_i": -1,
+        "W_i": "11/10",
+        "dW_i_dt": "1/50000"
+      },
+      "euler_exit_law": "W_i^+ = 1 + h^2 * sum_{j != i} (dJ_{ij}/dt)^2 >= 1",
+      "text_errata": [
+        "Sec. 3.4 prints tau_syn, tau_y 'sufficiently smaller than tau_x' (reversed; actual tau_y = tau_syn = 100 >> 1 = tau_x)",
+        "Sec. 4 Discussion prints Hebbian 'correlation between xi_j and x_i' (transposed indices vs Eq. 4's xi_i * x_j)"
+      ],
+      "ok": true
+    }
+  ],
+  "sha256": "571658654da442f3dc9192eb0d53fdf9bb25a23900e43eb49ab739171e95a72d"
+}
