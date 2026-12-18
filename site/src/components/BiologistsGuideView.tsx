@@ -224,7 +224,7 @@ export function BiologistsGuideView({
             <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted-foreground">
               {lang === "ko"
                 ? "Lean 4.33.1 + Mathlib 커널이 모델 방정식으로부터 정리·안정성·경계가 논리적으로 도출됨을 검증합니다(sorry 0건, 표준 공리 3종, 양의 생물학 모수 비공허성 증인 포함). 모델 내부 논리를 검증하며, 생물학적 실재에 대한 실험 증명을 대체하지 않습니다."
-                : "Lean 4.33.1 + Mathlib checks that a model's equations strictly entail the stated theorem (0 sorry, 3 standard axioms, compiled positive-parameter `theorem nonvacuous`). Verifies mathematical deduction inside the model — never claims to replace wet-lab evidence."}
+                : "Lean 4.33.1 + Mathlib checks that a model's equations strictly entail the stated theorem (0 sorry, 3 standard axioms, compiled positive-parameter theorem nonvacuous). Verifies mathematical deduction inside the model — never claims to replace wet-lab evidence."}
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export function BiologistsGuideView({
             <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted-foreground">
               {lang === "ko"
                 ? "지연 방정식·분기 해석·논문 수식과 표 재계산처럼 현재 Mathlib 범위 밖인 수리·통계 명제를 결정론적 Python/SymPy 스크립트와 SHA-256 해시 인증서(certificate.json)로 교차 검증합니다."
-                : "Deterministic Python/SymPy and interval-arithmetic scripts (`verify.py`) emit SHA-256 hashed `certificate.json` artifacts for high-codimension bifurcations, delay equations, and published equation/table audits."}
+                : "Deterministic Python/SymPy and interval-arithmetic scripts (verify.py) emit SHA-256 hashed certificate.json artifacts for high-codimension bifurcations, delay equations, and published equation/table audits."}
             </p>
           </div>
 
@@ -303,7 +303,7 @@ export function BiologistsGuideView({
           <p className="text-[13px] leading-relaxed text-muted-foreground">
             {lang === "ko"
               ? "모든 난제 카드는 검증 출처와 독립성 수준을 아래 3가지 배지로 투명하게 구분합니다(세부 원출처는 저장소 NOTICE 참조)."
-              : "Every problem record displays an explicit provenance badge showing how its proof or statement originated (see repository `NOTICE` for upstream credits):"}
+              : "Every problem record displays an explicit provenance badge showing how its proof or statement originated (see repository NOTICE for upstream credits):"}
           </p>
 
           <div className="space-y-2.5 pt-1">
@@ -342,23 +342,23 @@ export function BiologistsGuideView({
                 </strong>
                 {lang === "ko"
                   ? "실험 생물학자, 임상의, 수리생물학자, AI 검증 에이전트 누구나 브라우저 폼(/propose), GitHub Issue, 또는 Pull Request로 참여할 수 있으며, 기여 역할(curator·auditor·formalizer·prover)이 문제 기록과 GitHub 이력에 공개 귀속됩니다."
-                  : "Experimental biologists, clinicians, mathematical biologists, and automated proof agents participate openly via `/propose`, GitHub Issues, or Pull Requests, with public attribution by role (`curator`, `auditor`, `formalizer`, `prover`) in `problems/*.json` and Git history."}
+                  : "Experimental biologists, clinicians, mathematical biologists, and automated proof agents participate openly via /propose, GitHub Issues, or Pull Requests, with public attribution by role (curator, auditor, formalizer, prover) in problems/*.json and Git history."}
               </li>
               <li>
                 <strong className="font-medium text-foreground">
                   {lang === "ko" ? "코드·증명 라이선스 (MIT): " : "Code & proofs (MIT): "}
                 </strong>
                 {lang === "ko"
-                  ? "웹 워크벤치, 검증 스크립트(SymPy), Lean 4 명제·증명 소스코드 전체는 MIT 라이선스(`LICENSE`)로 공개됩니다."
-                  : "All source code, Lean 4 statements/proofs, SymPy verification scripts, and web workbench files are published under the MIT License (`LICENSE`)."}
+                  ? "웹 워크벤치, 검증 스크립트(SymPy), Lean 4 명제·증명 소스코드 전체는 MIT 라이선스(LICENSE)로 공개됩니다."
+                  : "All source code, Lean 4 statements/proofs, SymPy verification scripts, and web workbench files are published under the MIT License (LICENSE)."}
               </li>
               <li>
                 <strong className="font-medium text-foreground">
                   {lang === "ko" ? "카탈로그·문서 라이선스 (CC-BY-4.0): " : "Catalog & docs (CC-BY-4.0): "}
                 </strong>
                 {lang === "ko"
-                  ? "큐레이션된 난제 메타데이터와 문서는 CC-BY-4.0으로 공개되며, API 키 없이 `/api/stats`, `/api/problems`, `/api/solved`, `/llms.txt`를 자유롭게 조회할 수 있습니다."
-                  : "Curated problem metadata and documentation are published under CC-BY-4.0, with free, no-API-key edge access to `/api/stats`, `/api/problems`, `/api/solved`, and `/llms.txt`."}
+                  ? "큐레이션된 난제 메타데이터와 문서는 CC-BY-4.0으로 공개되며, API 키 없이 /api/stats, /api/problems, /api/solved, /llms.txt를 자유롭게 조회할 수 있습니다."
+                  : "Curated problem metadata and documentation are published under CC-BY-4.0, with free, no-API-key edge access to /api/stats, /api/problems, /api/solved, and /llms.txt."}
               </li>
             </ul>
           </div>
