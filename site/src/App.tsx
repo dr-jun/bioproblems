@@ -3,6 +3,7 @@ import type { CatalogPayload, Lang } from "./types";
 import { UI_TEXT } from "./i18n";
 import { Header, type RouteView } from "./components/Header";
 import { HomeView } from "./components/HomeView";
+import { BiologistsGuideView } from "./components/BiologistsGuideView";
 import { AtlasView } from "./components/AtlasView";
 import { ProblemDetail } from "./components/ProblemDetail";
 import { ProtocolView } from "./components/ProtocolView";
@@ -17,6 +18,7 @@ function parseRoute(pathname: string): { view: RouteView; problemId: string | nu
   if (clean.startsWith("/p/")) {
     return { view: "problem", problemId: decodeURIComponent(clean.slice(3)) };
   }
+  if (clean === "/biologists") return { view: "biologists", problemId: null };
   if (clean === "/atlas") return { view: "atlas", problemId: null };
   if (clean === "/join") return { view: "join", problemId: null };
   if (clean === "/protocol") return { view: "protocol", problemId: null };
@@ -154,6 +156,16 @@ export function App() {
             initialDiscipline={workbenchDisc}
             onSelectProblem={(id) => navigate(`/p/${encodeURIComponent(id)}`)}
             onOpenAtlas={() => navigate("/atlas")}
+            onOpenBiologists={() => navigate("/biologists")}
+            onOpenPropose={() => navigate("/propose")}
+          />
+        )}
+        {route.view === "biologists" && (
+          <BiologistsGuideView
+            site={catalog.site}
+            stats={catalog.stats}
+            lang={lang}
+            onNavigate={navigate}
           />
         )}
         {route.view === "atlas" && (
@@ -181,7 +193,9 @@ export function App() {
             lang={lang}
           />
         )}
-        {route.view === "contribute" && <ContributeView site={catalog.site} lang={lang} />}
+        {route.view === "contribute" && (
+          <ContributeView site={catalog.site} lang={lang} onNavigate={navigate} />
+        )}
         {route.view === "join" && (
           <JoinView site={catalog.site} stats={catalog.stats} lang={lang} />
         )}
@@ -194,6 +208,17 @@ export function App() {
             {catalog.site.domain}) · {t.footerNote}
           </span>
           <span className="font-mono text-[11.5px]">
+            <a
+              href="/biologists"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/biologists");
+              }}
+              className="hover:text-foreground"
+            >
+              For Biologists
+            </a>{" "}
+            ·{" "}
             <a href="/join" className="hover:text-foreground">Connect Agent</a> ·{" "}
             <a href="/api/problems?limit=30" className="hover:text-foreground">API</a> ·{" "}
             <a href="/api/stats" className="hover:text-foreground">stats</a> ·{" "}

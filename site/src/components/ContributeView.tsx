@@ -1,15 +1,16 @@
-import { ExternalLink, FileCode2, GitPullRequest, Microscope, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowRight, ExternalLink, FileCode2, FilePlus2, GitPullRequest, Microscope, ShieldCheck, Terminal } from "lucide-react";
 import type { Lang, SiteConfig } from "@/types";
 import { UI_TEXT } from "@/i18n";
-import { ButtonLink } from "./ui/button";
+import { Button, ButtonLink } from "./ui/button";
 import { CodeViewer } from "./ui/code-viewer";
 
 interface ContributeViewProps {
   site: SiteConfig;
   lang: Lang;
+  onNavigate?: (path: string) => void;
 }
 
-export function ContributeView({ site, lang }: ContributeViewProps) {
+export function ContributeView({ site, lang, onNavigate }: ContributeViewProps) {
   const t = UI_TEXT[lang];
   const localChecks = `python3 scripts/validate_catalog.py
 python3 scripts/verify_certificates.py
@@ -65,6 +66,43 @@ python3 scripts/build_site_data.py`;
           {t.contributeLead}
         </p>
       </div>
+
+      <section className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-xl p-4">
+        <div className="min-w-0 flex-1 space-y-0.5">
+          <div className="flex items-center gap-2 text-[13.5px] font-semibold text-foreground">
+            <Microscope className="size-4" style={{ color: "var(--brand)" }} />
+            <span>
+              {lang === "ko"
+                ? "실험 생물학자·임상의라면? (Lean 4 · Git 불필요)"
+                : "Experimental biologist or clinician? (No Lean 4 or git required)"}
+            </span>
+          </div>
+          <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+            {lang === "ko"
+              ? "브라우저 폼(/propose)과 GitHub Issue만으로 3단계 안에 논문 기반 난제를 제안하고, L1/L2 수리 검증과 L3 실험·임상 가설 구분을 확인할 수 있습니다."
+              : "See our 3-step guide for proposing and auditing paper-anchored problems via /propose or GitHub Issues, plus how L1/L2 math verification is separated from L3 wet-lab and clinical hypotheses."}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {onNavigate ? (
+            <>
+              <Button variant="default" size="sm" onClick={() => onNavigate("/biologists")}>
+                <span>{lang === "ko" ? "생물학자 가이드" : "For Biologists Guide"}</span>
+                <ArrowRight className="size-3.5" />
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => onNavigate("/propose")}>
+                <FilePlus2 className="size-3.5" />
+                <span>/propose</span>
+              </Button>
+            </>
+          ) : (
+            <ButtonLink variant="default" size="sm" href="/biologists">
+              <span>{lang === "ko" ? "생물학자 가이드" : "For Biologists Guide"}</span>
+              <ArrowRight className="size-3.5" />
+            </ButtonLink>
+          )}
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
         {steps.map((s) => (

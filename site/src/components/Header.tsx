@@ -4,6 +4,7 @@ import {
   FilePlus2,
   GitPullRequest,
   LayoutGrid,
+  Microscope,
   Moon,
   Search,
   ShieldCheck,
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { StatusGlyph } from "./ui/status-glyph";
 import { VerificationRing } from "./ui/verification-ring";
 
-export type RouteView = "workbench" | "atlas" | "problem" | "protocol" | "contribute" | "propose" | "join";
+export type RouteView = "workbench" | "biologists" | "atlas" | "problem" | "protocol" | "contribute" | "propose" | "join";
 
 interface HeaderProps {
   site: SiteConfig;
@@ -55,6 +56,13 @@ export function Header({
       label: t.navWorkbench,
       active: view === "workbench" || view === "problem",
       icon: <LayoutGrid className="size-3.5" />,
+    },
+    {
+      key: "biologists",
+      path: "/biologists",
+      label: t.navBiologists,
+      active: view === "biologists",
+      icon: <Microscope className="size-3.5" />,
     },
     {
       key: "atlas",

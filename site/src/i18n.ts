@@ -3,6 +3,7 @@ import type { Lang, ProblemStatus, ProvenanceKind, VerificationTier } from "./ty
 export const UI_TEXT = {
   en: {
     navWorkbench: "Workbench",
+    navBiologists: "For Biologists",
     navAtlas: "Atlas",
     navProtocol: "Protocol",
     navPropose: "Propose",
@@ -53,10 +54,14 @@ export const UI_TEXT = {
     atlasTitle: "12-Discipline Biomedical Research Atlas",
     atlasLead:
       "Equal, flat coverage across 12 core biomedical fields — inspect verification maturity, open bottlenecks, and cross-disciplinary links.",
+    biologistsTitle: "For Biologists & Clinicians",
+    biologistsLead:
+      "No Lean 4 required. Propose paper-anchored open problems via browser form or GitHub Issues, audit whether mathematical models reflect real physiology, and keep machine-checked math cleanly separated from wet-lab and clinical hypotheses.",
     footerNote: "Code MIT · Catalog CC-BY-4.0 · Solid Glass Material · Cloudflare Edge",
   },
   ko: {
     navWorkbench: "워크벤치",
+    navBiologists: "생물학자 가이드",
     navAtlas: "분야 아틀라스",
     navProtocol: "검증 프로토콜",
     navPropose: "난제 제안",
@@ -107,6 +112,9 @@ export const UI_TEXT = {
     atlasTitle: "12개 의생명 분과 연구 아틀라스",
     atlasLead:
       "상하 계층 없이 동등한 12개 의생명 분과별 기계 검증 성숙도, 미해결 병목, 학제 간 연결 현황을 한눈에 봅니다.",
+    biologistsTitle: "생물학자·임상의 참여 가이드",
+    biologistsLead:
+      "Lean 4 코드를 쓰지 않아도 참여할 수 있습니다. 브라우저 폼(/propose)이나 GitHub Issue로 논문 기반 난제를 제안·검토하고, 기계검증 가능한 수리 명제(L1/L2)와 실제 실험·임상 검증이 필요한 가설(L3)을 명확히 구분해 다룹니다.",
     footerNote: "코드 MIT · 카탈로그 CC-BY-4.0 · Solid Glass 디자인 · Cloudflare 배포",
   },
 } as const;

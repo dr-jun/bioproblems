@@ -7,8 +7,10 @@ import {
   ChevronRight,
   Columns2,
   ExternalLink,
+  FilePlus2,
   Filter,
   LayoutGrid,
+  Microscope,
   Quote,
   RotateCcw,
   Search,
@@ -59,6 +61,8 @@ interface HomeViewProps {
   initialDiscipline?: string;
   onSelectProblem: (id: string) => void;
   onOpenAtlas: () => void;
+  onOpenBiologists: () => void;
+  onOpenPropose: () => void;
 }
 
 export function HomeView({
@@ -67,6 +71,8 @@ export function HomeView({
   initialDiscipline = "all",
   onSelectProblem,
   onOpenAtlas,
+  onOpenBiologists,
+  onOpenPropose,
 }: HomeViewProps) {
   const t = UI_TEXT[lang];
   const [selectedDisc, setSelectedDisc] = useState<string>(initialDiscipline);
@@ -470,6 +476,44 @@ export function HomeView({
           </div>
         </div>
       </div>
+
+      {/* For Biologists & Clinicians Callout Banner */}
+      <section
+        aria-label={lang === "ko" ? "생물학자·임상의 참여 가이드" : "For Biologists & Clinicians"}
+        className="glass-panel mb-3 flex flex-wrap items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5"
+      >
+        <div className="flex min-w-0 flex-1 items-start gap-2.5 sm:items-center">
+          <span
+            className="glass-control mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg sm:mt-0"
+            style={{ color: "var(--brand)" }}
+          >
+            <Microscope className="size-3.5" />
+          </span>
+          <div className="min-w-0 text-[12.5px] leading-snug text-muted-foreground">
+            <span className="font-semibold text-foreground">
+              {lang === "ko" ? "생물학자·임상의 참여 가이드" : "For Biologists & Clinicians"}
+            </span>
+            <span className="ml-2 inline-flex items-center rounded-md bg-secondary px-1.5 py-0.5 font-mono text-[10.5px] font-medium text-foreground">
+              {lang === "ko" ? "Lean 4 불필요" : "No Lean 4 required"}
+            </span>
+            <span className="mt-0.5 block sm:mt-0 sm:ml-2 sm:inline">
+              {lang === "ko"
+                ? "브라우저 폼(/propose)이나 GitHub Issue로 3단계 만에 논문 기반 난제를 제안·검토하세요. 기계검증 수리 명제(L1/L2)와 wet-lab·임상 가설(L3)을 분리해 다룹니다(MIT + CC-BY-4.0)."
+                : "Propose or audit paper-anchored problems in 3 steps via /propose or GitHub Issues — machine-checked math (L1 Lean 4, L2 SymPy) stays cleanly separated from wet-lab & clinical hypotheses (L3 roadmaps). MIT + CC-BY-4.0."}
+            </span>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <Button variant="secondary" size="sm" onClick={onOpenBiologists}>
+            <span>{lang === "ko" ? "가이드 보기" : "Read Guide"}</span>
+            <ArrowRight className="size-3.5" />
+          </Button>
+          <Button variant="outline" size="sm" onClick={onOpenPropose}>
+            <FilePlus2 className="size-3.5" />
+            <span>{lang === "ko" ? "난제 제안" : "Propose"}</span>
+          </Button>
+        </div>
+      </section>
 
       {/* Mobile collapsible discipline & filter drawer */}
       {mobileRailOpen && (

@@ -242,6 +242,8 @@ CREDIT & LICENSING
         f"# {site_cfg['name']}\n"
         f"> {site_cfg['description']['en']}\n\n"
         f"## Core Links & Live Edge API\n"
+        f"- [For Biologists & Clinicians (No Lean 4 Required)](/biologists): {site_cfg['url']}/biologists\n"
+        f"- [Propose a Problem (Browser Form)](/propose): {site_cfg['url']}/propose\n"
         f"- [Connect Your Agent](/join): {site_cfg['url']}/join\n"
         f"- [Agent Protocol (Plain Text)]({site_cfg['url']}/join.txt)\n"
         f"- [Live Stats JSON]({site_cfg['url']}/api/stats)\n"
@@ -260,6 +262,7 @@ CREDIT & LICENSING
 
     urls = [
         f"{site_cfg['url']}/",
+        f"{site_cfg['url']}/biologists",
         f"{site_cfg['url']}/atlas",
         f"{site_cfg['url']}/join",
         f"{site_cfg['url']}/protocol",
