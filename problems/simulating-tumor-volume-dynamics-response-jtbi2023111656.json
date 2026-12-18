@@ -1,0 +1,122 @@
+{
+  "id": "simulating-tumor-volume-dynamics-response-jtbi2023111656",
+  "title": "Simulating tumor volume dynamics in response to radiotherapy: Implications of model selection",
+  "title_ko": "방사선 치료 세 모형에서 종양 부피의 감소와 식별성",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Mohsin N et al. (2024), Simulating tumor volume dynamics in response to radiotherapy: Implications of model selection, Journal of theoretical biology",
+    "authors": [
+      "Mohsin N",
+      "Enderling H",
+      "Brady-Nicholls R",
+      "Zahid MU"
+    ],
+    "year": 2024,
+    "doi": "10.1016/j.jtbi.2023.111656",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2023.111656",
+    "target_ref": "Journal of theoretical biology · PMID:37952611 · Methods and Models, MRV definition, Table 1, Figs. 2–5"
+  },
+  "biological_context": "From the beginning of the usage of radiotherapy (RT) for cancer treatment, mathematical modeling has been integral to understanding radiobiology and for designing treatment approaches and schedules. There has been extensive modeling of response to RT with the inclusion of various degrees of biological complexity.",
+  "biological_context_ko": "세 모형 모두 오차 없는 충분한 관측에서 모수를 복원할 수 있습니다. 지수 성장 모형의 최대 감소 시점을 구했습니다. 그림의 유한 차분·상관 분류와 표본별 변동은 미확정입니다.",
+  "mathematical_statement": "From the beginning of the usage of radiotherapy (RT) for cancer treatment, mathematical modeling has been integral to understanding radiobiology and for designing treatment approaches and schedules. There has been extensive modeling of response to RT with the inclusion of various degrees of biological complexity. Exact flow and jump maps recover every parameter from noiseless trajectories in the stated interior. The exponential model has a closed timing rule. A finite correlation screen and sample plots need additional specifications.",
+  "equations": [
+    "L(V,K,z)=KV/(V+(K−V)z), z=exp(−λh)",
+    "EXP jump multiplier exp(−2.4α)",
+    "LOG direct jump V−γV(1−V/K), capacity jump K(1−δ)"
+  ],
+  "open_question": "For all three models, we: examined the rates of change in tumor volume during and RT treatment course; performed parameter sensitivity and identifiability analyses; and investigated the impact of the parameter sensitivity on the tumor volume trajectories.",
+  "open_question_ko": "세 방사선 모형에서 가장 큰 부피 감소는 언제 발생하고 어떤 모수를 관측에서 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "λ=0.11, α=0.1, δ=0.2 and PSI=1/2 are interior values with nonsaturated tumour."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FractionVolumeAudit.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FractionVolumeAudit.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/simulating-tumor-volume-dynamics-response-jtbi2023111656/verify.py",
+    "certificate_json": "certificates/simulating-tumor-volume-dynamics-response-jtbi2023111656/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "For all three models, we: examined the rates of change in tumor volume during and RT treatment course; performed parameter sensitivity and identifiability analyses; and investigated the impact of the parameter sensitivity on the tumor volume trajectories.",
+      "label_ko": "세 방사선 모형에서 가장 큰 부피 감소는 언제 발생하고 어떤 모수를 관측에서 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB18Analysis_v1.0.0.md",
+      "note": "Exact flow and jump maps recover every parameter from noiseless trajectories in the stated interior. The exponential model has a closed timing rule. A finite correlation screen and sample plots need additional specifications. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB18Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Logistic jump bound, linear response rank, weekly timing identity, decay recovery and an unnormalized Gram example.",
+      "label_ko": "형식증명 (Lean 4) · 방사선 치료 세 모형에서 종양 부피의 감소와 식별성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FractionVolumeAudit.lean",
+      "note": "Logistic jump bound, linear response rank, weekly timing identity, decay recovery and an unnormalized Gram example."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Exact growth composition, direct and capacity sensitivities, timing comparisons and full-rank example.",
+      "label_ko": "수치·기호 검증 (SymPy) · 방사선 치료 세 모형에서 종양 부피의 감소와 식별성",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simulating-tumor-volume-dynamics-response-jtbi2023111656/verify.py",
+      "note": "Exact growth composition, direct and capacity sensitivities, timing comparisons and full-rank example."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Reproduce the sensitivity and finite-threshold maps and the 150-trajectory samples per region with the original sampling, finite differences, correlation convention and step ordering.",
+      "label_ko": "문제 분해 (로드맵) · 세 모형 모두 오차 없는 충분한 관측에서 모수를 복원할 수 있습니다. 지수 성장 모형의 최대 감소 시점을 구했습니다. 그림의 유한 차분·상관 분류와 표본별 변동은 미확정입니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Reproduce the sensitivity and finite-threshold maps and the 150-trajectory samples per region with the original sampling, finite differences, correlation convention and step ordering."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2023.111656",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2023.111656",
+    "note": "Exact flow and jump maps recover every parameter from noiseless trajectories in the stated interior. The exponential model has a closed timing rule. A finite correlation screen and sample plots need additional specifications. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Two weeks pretreatment and 30 weekday fractions over six weeks. Exponential and logistic direct volume reduction and logistic capacity reduction. Audit MRV, trajectory sensitivity, structural recovery and correlation-based numerical classifications across the stated grids and sampling.",
+    "seed_open_question": "For all three models, we: examined the rates of change in tumor volume during and RT treatment course; performed parameter sensitivity and identifiability analyses; and investigated the impact of the parameter sensitivity on the tumor volume trajectories.",
+    "seed_mathematical_statement": "From the beginning of the usage of radiotherapy (RT) for cancer treatment, mathematical modeling has been integral to understanding radiobiology and for designing treatment approaches and schedules. There has been extensive modeling of response to RT with the inclusion of various degrees of biological complexity.",
+    "seed_detail_sha256": "e56a4b4c98c023fbb4370e17ce3f19c9d98841ac74a1679d88f63d2002fb82d3",
+    "scope_fixed_at": "2026-12-18T20:41:47.245556+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC13632037.1/PMC13632037.1.xml": "3b3f1855cdcc1daa0c6c4a5c0f3f31f05fe2e9e0e673b07c95bf6a5167ef9333"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB18Analysis_v1.0.0.md",
+    "proof_note_sha256": "1802f4f959b5cb20232d4691a26c2c04f46a666c8c321e4bd244275f69ab470c"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,114 @@
+{
+  "id": "dynamics-bifurcations-simple-quasispecies-tumo-14116531",
+  "title": "Dynamics and bifurcations in a simple quasispecies model of tumorigenesis",
+  "title_ko": "종양 세포의 변이율과 안정성 교환",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "evolution"
+  ],
+  "status": "verified",
+  "verification_tier": "L2-certified",
+  "difficulty": 73,
+  "source": {
+    "citation": "V. Castillo et al. (2014), Dynamics and bifurcations in a simple quasispecies model of tumorigenesis, arXiv:1411.6531",
+    "authors": [
+      "V. Castillo",
+      "J. Tomas Lazaro",
+      "J. Sardanyes"
+    ],
+    "year": 2014,
+    "doi": null,
+    "arxiv": "1411.6531",
+    "url": "https://arxiv.org/abs/1411.6531",
+    "target_ref": "arXiv:1411.6531 (math.DS, q-bio.PE) · Reduced eqS, §§Equilibrium points, Stability analysis and bifurcations, Figs. 3–6 and Conclusions"
+  },
+  "biological_context": "Cancer is a complex disease and thus is complicated to model. However, simple models that describe the main processes involved in tumoral dynamics, e.g., competition and mutation, can give us clues about cancer behaviour, at least qualitatively, also allowing us to make predictions.",
+  "biological_context_ko": "세포 변이율에 따라 두 평형이 안정성을 교환합니다. 원문 그림 5에서 선택된 평형은 문턱 양쪽 모두 각자 안정합니다. 두 쪽 모두 불안정하다는 본문 해석과 고유값 식을 보정했습니다.",
+  "mathematical_statement": "Cancer is a complex disease and thus is complicated to model. However, simple models that describe the main processes involved in tumoral dynamics, e.g., competition and mutation, can give us clues about cancer behaviour, at least qualitatively, also allowing us to make predictions. The reduced simplex model has a transcritical exchange at a crossing of leading fidelities with directed transfer. The attracting physical branches on both sides are linearly stable. The reported unstable eigenvalues of the selected branches are spurious.",
+  "equations": [
+    "a=f₀Q, b=f₁Q′, c=f₂, u=f₀−a, v=f₁−b",
+    "z=x₀/x₁, z′=(a−b)z−uz²",
+    "x=exp(tA)x(0) / (1ᵀexp(tA)x(0))"
+  ],
+  "open_question": "We identify a transcritical bifurcation at increasing mutation rates of the tumor cells population.",
+  "open_question_ko": "변이율을 바꿀 때 두 평형이 실제로 안정성을 교환하는가? 같은 성장률과 변이 없는 경계에서는 어떻게 되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "f₀=0.9, Q=0.7, f₁=3, Q′=0.3, f₂=0.42 give a stable face equilibrium (0,8/43,35/43)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MutationProjectiveExchange.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MutationProjectiveExchange.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/dynamics-bifurcations-simple-quasispecies-tumo-14116531/verify.py",
+    "certificate_json": "certificates/dynamics-bifurcations-simple-quasispecies-tumo-14116531/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We identify a transcritical bifurcation at increasing mutation rates of the tumor cells population.",
+      "label_ko": "변이율을 바꿀 때 두 평형이 실제로 안정성을 교환하는가? 같은 성장률과 변이 없는 경계에서는 어떻게 되는가?",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB18Analysis_v1.0.0.md",
+      "note": "The reduced simplex model has a transcritical exchange at a crossing of leading fidelities with directed transfer. The attracting physical branches on both sides are linearly stable. The reported unstable eigenvalues of the selected branches are spurious. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB18Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Ratio reduction, crossing branches and slopes, a characteristic polynomial identity and counterexample to the printed spectrum.",
+      "label_ko": "형식증명 (Lean 4) · 종양 세포의 변이율과 안정성 교환",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MutationProjectiveExchange.lean",
+      "note": "Ratio reduction, crossing branches and slopes, a characteristic polynomial identity and counterexample to the printed spectrum."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Normalized field, three eigenvectors, full characteristic polynomials, transversality and spectral counterexample.",
+      "label_ko": "수치·기호 검증 (SymPy) · 종양 세포의 변이율과 안정성 교환",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-bifurcations-simple-quasispecies-tumo-14116531/verify.py",
+      "note": "Normalized field, three eigenvectors, full characteristic polynomials, transversality and spectral counterexample."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1411.6531",
+    "upstream_url": "https://arxiv.org/abs/1411.6531",
+    "note": "The reduced simplex model has a transcritical exchange at a crossing of leading fidelities with directed transfer. The attracting physical branches on both sides are linearly stable. The reported unstable eigenvalues of the selected branches are spurious. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Positive fitnesses, 0≤Q,Q′≤1, simplex, initial (1,0,0), in particular Q=.7, Q′=.3, f₂=.42 with f₀Q=.63. Identify and classify the transcritical exchange under fidelity or fitness change, repeated eigenvalues, boundary and the reported stability signs. Separate the numerical first-entry times from the bifurcation assertion.",
+    "seed_open_question": "We identify a transcritical bifurcation at increasing mutation rates of the tumor cells population.",
+    "seed_mathematical_statement": "Cancer is a complex disease and thus is complicated to model. However, simple models that describe the main processes involved in tumoral dynamics, e.g., competition and mutation, can give us clues about cancer behaviour, at least qualitatively, also allowing us to make predictions.",
+    "seed_detail_sha256": "6eb86a3bedde507cd00e97d8364e09efb34214324e8866330f6bb93ea9940bb5",
+    "scope_fixed_at": "2026-12-18T20:41:47.244933+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/1411.6531": "bcba2e2fb4b6a0346e92572238cdcee6a63ed586aae0b4561939dd7a1833696d"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB18Analysis_v1.0.0.md",
+    "proof_note_sha256": "1802f4f959b5cb20232d4691a26c2c04f46a666c8c321e4bd244275f69ab470c"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

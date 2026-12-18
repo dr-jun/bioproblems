@@ -1,0 +1,126 @@
+{
+  "id": "bistable-tumour-population-dynamics-design-jjtbi201905005",
+  "title": "Modelling bistable tumour population dynamics to design effective treatment strategies",
+  "title_ko": "가역적 내성과 고정·주기·최적 투여 비교",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Akhmetzhanov AR et al. (2019), Modelling bistable tumour population dynamics to design effective treatment strategies, Journal of theoretical biology",
+    "authors": [
+      "Akhmetzhanov AR",
+      "Kim JW",
+      "Sullivan R",
+      "Beckman RA",
+      "Tamayo P",
+      "Yeang CH"
+    ],
+    "year": 2019,
+    "doi": "10.1016/j.jtbi.2019.05.005",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2019.05.005",
+    "target_ref": "Journal of theoretical biology · PMID:31077681 · Eqs. (1)–(6), Formulation of the optimal control problem, Results, Figs. 4–8"
+  },
+  "biological_context": "Despite recent advances in targeted drugs and immunotherapy, cancer remains \"the emperor of all maladies\" due to almost inevitable emergence of resistance. Drug resistance is thought to be driven by genetic alterations and/or dynamic plasticity that deregulate pathway activities and regulatory programs of a highly heterogeneous tumour.",
+  "biological_context_ko": "세 치료 방식의 최종 종양량을 같은 기준으로 계산하는 방법을 증명하고 세포 이동식의 분모를 바로잡았습니다. 여섯 달 예시의 수치와 특이 최적 경로는 추가 검증이 필요합니다.",
+  "mathematical_statement": "In this study, we propose a modelling framework to simulate population dynamics of heterogeneous tumour cells with reversible drug resistance. Under this framework, we build a simple model to capture drug resistance characteristics of BRAF-mutant melanoma, where two cell states are determined by two mutually inhibitory - main and alternative - pathways. Exact transition products and a convergent common-budget comparison give all three infima, including chattering limits. The printed phenotype transfers require a common denominator. The six-month numerical ranking and singular optimizer remain to be certified.",
+  "equations": [
+    "A(σ)=[[p−u,v],[u,q−v]]",
+    "x′=(q−p)x(1−x)+u(1−x)−vx",
+    "n′/n=p(1−x)+qx"
+  ],
+  "open_question": "Based on these solutions, we compare efficacy of three treatment strategies from simulated data: static treatments with continuous and constant dosages, periodic treatments with regular intermittent active phases and drug holidays, and treatments derived from optimal control theory (OCT).",
+  "open_question_ko": "내성 상태가 되돌아갈 수 있을 때 일정 투여, 간헐 투여, 시간별 최적제어의 여섯 달 뒤 종양량은 어떻게 다른가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive switching rates and n>0 include the all-sensitive and all-resistant initial conditions through the same two-state update."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BistableSwitchValue.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BistableSwitchValue.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/bistable-tumour-population-dynamics-design-jjtbi201905005/verify.py",
+    "certificate_json": "certificates/bistable-tumour-population-dynamics-design-jjtbi201905005/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Based on these solutions, we compare efficacy of three treatment strategies from simulated data: static treatments with continuous and constant dosages, periodic treatments with regular intermittent active phases and drug holidays, and treatments derived from optimal control theory (OCT).",
+      "label_ko": "내성 상태가 되돌아갈 수 있을 때 일정 투여, 간헐 투여, 시간별 최적제어의 여섯 달 뒤 종양량은 어떻게 다른가?",
+      "status": "partial",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB18Analysis_v1.0.0.md",
+      "note": "Exact transition products and a convergent common-budget comparison give all three infima, including chattering limits. The printed phenotype transfers require a common denominator. The six-month numerical ranking and singular optimizer remain to be certified. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB18Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Transfer cancellation and mismatch, fraction identity, spectral gap and truncated half-duty identity.",
+      "label_ko": "형식증명 (Lean 4) · 가역적 내성과 고정·주기·최적 투여 비교",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BistableSwitchValue.lean",
+      "note": "Transfer cancellation and mismatch, fraction identity, spectral gap and truncated half-duty identity."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Two-state reduction, characteristic identity, no-loss condition, short-period expansion and boundary signs.",
+      "label_ko": "수치·기호 검증 (SymPy) · 가역적 내성과 고정·주기·최적 투여 비교",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bistable-tumour-population-dynamics-design-jjtbi201905005/verify.py",
+      "note": "Two-state reduction, characteristic identity, no-loss condition, short-period expansion and boundary signs."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Certify the static, periodic and singular optima for the exact six-month calibration, including the reported fold changes 1.48, 1.30 and 1.24, fixed-budget sweeps and robustness comparisons.",
+      "label_ko": "문제 분해 (로드맵) · 세 치료 방식의 최종 종양량을 같은 기준으로 계산하는 방법을 증명하고 세포 이동식의 분모를 바로잡았습니다. 여섯 달 예시의 수치와 특이 최적 경로는 추가 검증이 필요합니다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Certify the static, periodic and singular optima for the exact six-month calibration, including the reported fold changes 1.48, 1.30 and 1.24, fixed-budget sweeps and robustness comparisons."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2019.05.005",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2019.05.005",
+    "note": "Exact transition products and a convergent common-budget comparison give all three infima, including chattering limits. The printed phenotype transfers require a common denominator. The six-month numerical ranking and singular optimizer remain to be certified. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Two phenotype system, normalized intensity in [0,1], six months, all initial resistant fractions. Compare constant, periodic including truncated phases and duty cycles, and unrestricted controls. Retain fixed-budget comparisons, numerical optima, claimed singular trajectories and sensitivity.",
+    "seed_open_question": "Based on these solutions, we compare efficacy of three treatment strategies from simulated data: static treatments with continuous and constant dosages, periodic treatments with regular intermittent active phases and drug holidays, and treatments derived from optimal control theory (OCT).",
+    "seed_mathematical_statement": "In this study, we propose a modelling framework to simulate population dynamics of heterogeneous tumour cells with reversible drug resistance. Under this framework, we build a simple model to capture drug resistance characteristics of BRAF-mutant melanoma, where two cell states are determined by two mutually inhibitory - main and alternative - pathways.",
+    "seed_detail_sha256": "adeda59841ee4f91cef0612e21533ceb11ce4337fbb757923f9d85ad2a6edaed",
+    "scope_fixed_at": "2026-12-18T20:41:47.245622+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9534689.1/PMC9534689.1.xml": "420542cf82df599f9c67042d6f97e0fbb15129f48f485e5bde97c9d8efe79e21"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB18Analysis_v1.0.0.md",
+    "proof_note_sha256": "1802f4f959b5cb20232d4691a26c2c04f46a666c8c321e4bd244275f69ab470c"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
