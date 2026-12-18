@@ -1,0 +1,122 @@
+{
+  "id": "auditable-algebraic-counting-field-cryptic-261000988",
+  "title": "Auditable Algebraic Counting Field for Cryptic-Pocket Detection from Apo Structures",
+  "title_ko": "[약리] 아포(Apo) 단백질 구조 기반 잠재 결합포켓 탐지를 위한 감사 가능한 대수적 계수장(ACF): 다중척도 이웃연산자·순위양자화 우기대칭·릿지 피셔 LDA 조건수·공간게이트 임계 소멸 및 원논문 5개 수학·경계 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Yu S & Wu X (2026), Auditable Algebraic Counting Field for Cryptic-Pocket Detection from Apo Structures, arXiv:2610.00988 (accepted for publication in Pacific Symposium on Biocomputing (PSB) 2027)",
+    "authors": [
+      "Shan Yu",
+      "Xuening Wu"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2610.00988",
+    "url": "https://arxiv.org/abs/2610.00988",
+    "target_ref": "arXiv:2610.00988 (cs.LG, q-bio.BM; accepted PSB 2027) · Methods Secs. 2.1–2.6, Results Secs. 3.1–3.6, Tables 1–3, Appendix A (Eqs. 1–7), frozen_numbers.tex, generated_case_table.tex"
+  },
+  "biological_context": "Cryptic ligand-binding pockets are absent or closed in experimentally resolved unbound (apo) receptor structures and open only upon ligand binding or conformational fluctuation, making their identification from static apo protein coordinates a central bottleneck in structure-based drug discovery for undruggable targets. Existing predictors such as Fpocket, P2Rank, PocketMiner, and CryptoBench's ESM2-3B protein-language-model head (pLM-NN) trade off explicit structural inspectability against predictive accuracy or rely on large black-box neural representations. Yu & Wu (2026, arXiv:2610.00988, accepted PSB 2027) introduce a supervised Algebraic Counting Field (ACF) that compiles 43 explicit geometric, topological, ultrametric, physicochemical, and training-only propensity descriptors across multiscale intra-chain neighborhoods into 645 rank-discretized scalar wires, pairs them across 16 random permutations into 5,152 width-2 quaternary lookup tables (82,432 cells), assigns bounded integer multiplicities m_k ∈ [-32, 32] via a closed-form ridge-regularized Fisher LDA solve, and applies an 18 Å variance-matched spatial gate F(i). Evaluated on the MMseqs2 10%-identity-disjoint CryptoBench apo split (770 training / 192 test units) and two locked UniRef50-disjoint external cohorts (57 post-CryptoBench apo-holo units in Set A; 45 cryo-EM units in Sets B+C), ACF achieves exact floating-point score auditability (< 5e-16) and a compact 1.79 MiB footprint (vs 22.01 MiB for P2Rank) while surpassing P2Rank on Set A by +0.0443 paired ROC-AUC (Bonferroni-adjusted 95% CI [+0.0102, +0.0792]).",
+  "biological_context_ko": "잠재적(cryptic) 리간드 결합 포켓은 리간드가 결합하지 않은 아포(apo) 단백질 결정구조에서는 닫혀 있거나 보이지 않다가 리간드 결합이나 구조적 요동에 의해 열리므로, 정적 아포 구조 좌표만으로 결합 포켓을 예측하는 것은 난공불락 표적(undruggable target) 신약개발의 핵심 난제입니다. 기존의 Fpocket, P2Rank, PocketMiner 및 ESM2-3B 기반 pLM-NN 모델은 높은 예측력이나 블랙박스 표현력에 의존하는 반면, 개별 잔기 점수의 구조적·통계적 근거를 기계적으로 재구성하기 어렵습니다. Yu & Wu(2026, arXiv:2610.00988, PSB 2027 채택)는 35개 기하·위상·초거리(ultrametric) 기술자, 7개 물리화학 상수, 1개 훈련폴드 라플라스 평활 성향도 등 43개 국소량을 다중척도 이웃통계로 645개 와이어로 확장하고, 사슬 내 순위 4단계 양자화 후 16회 무작위 순열 짝짓기로 5,152개 2-입력 순람표(82,432셀)를 구성하며, 릿지 정칙화 피셔 선형판별분석(LDA) 해를 반올림한 정수 가중치 m_k ∈ [-32, 32]와 18 Å 분산일치 공간게이트 F(i)를 결합한 대수적 계수장(ACF)을 제안했습니다. CryptoBench 공식 분할(훈련 770 / 테스트 192단위) 및 2개 외부 잠금 코호트(Set A 57단위, Sets B+C 45개 cryo-EM 단위) 검증에서 ACF는 1.79 MiB 초경량 모델과 5e-16 이내 완전 수치 감사 가능성을 달성하며 Set A에서 P2Rank 대비 쌍 ROC-AUC +0.0443(본페로니 95% CI [+0.0102, +0.0792]) 우위를 보였습니다.",
+  "mathematical_statement": "For the complete Algebraic Counting Field (ACF) mathematical pipeline, spectral compilation, operating-point evaluation theory, and frozen benchmark constants of Yu & Wu (2026, arXiv:2610.00988, PSB 2027; verified verbatim across all 6 source TeX files): (1) **Laplace-Smoothed Propensity & Audit Finding 1 (Appendix A Eq. 1, lines 101–107)**: prove strict open-interval bounds `0 < 1/(2+c) ≤ π_t ≤ (1+c)/(2+c) < 1`, exact convex shrinkage toward `1/2`, bias bound `|π_t - p/c| ≤ 1/(2+c)`, strict monotonicity, and **Audit Finding 1** proving the exact equivalence `π_t(p, c) < 1/2 ↔ 2p < c`: under CryptoBench class imbalance (`TrainRate = 13,524 / 234,838 = 0.05759 ≪ 1/2`), assigning `π_unseen = 1/2` forces an unseen/non-standard residue type to be the **strict unique rank maximum** (`midRank = n - 1`, top quartile digit `d = 3`) rather than neutral as claimed on lines 101 & 107; prove the repaired empirical-Bayes prior `π_EB(p_0) = (2 p_0 + p)/(2 + c)` evaluates to `p_0` when unseen, lies strictly in `(0, 1)`, and preserves sign relative to `p_0`; (2) **Multiscale Neighborhood Operators, Samuelson Coupling, Contact-Graph Conservation, G5 Tensor Syzygy & Audit Finding 2 (Methods lines 201–227, Appendix A lines 18–138)**: prove exact bias-variance identity `mean(x^2) - (mean x)^2 = mean((x - mean x)^2) ≥ 0` (making `max(·, 0)` in `sd_r` and `var_rho` algebraically redundant over `ℝ`) and zero-dispersion constancy characterization, sharp Samuelson coupling `(D_r[x]_i)^2 ≤ (|N_r(i)| - 1) sd_r[x]_i^2` with exact equality witness, exact degree-weighted conservation `∑_i |N_r(i)| D_r[x]_i = 0` on symmetric contact graphs contrasted with nonzero unweighted sum (`-1/3`), positive affine equivariance, local-rank ceiling `0 ≤ K_r[x]_i ≤ 1 - 1/|N_r(i)| < 1` and tie-aware reversal `K_r[x]_i + K_r[-x]_i = 1 - t_i/|N_r(i)|`, **Audit Finding 2** refuting Appendix A line 138's unqualified 'any monotone rescaling' claim for `K_r` via an explicit constant-function counterexample (`2/3 ≠ 0`; strict monotonicity is necessary), G5 shape-tensor algebraic syzygy `anisotropy = (1 - sphericity)/(1 + planarity + 2 sphericity) ∈ [0, 1]`, and `43 × 15 = 645` wires; (3) **Within-Chain Mid-Rank Discretization, Parity/Mod-4 Audit Finding 3 & Base-4 Pair Bank (Methods lines 229–256, Appendix A Eq. 7)**: prove mid-rank bounds `[0, n - 1]`, digit range `{0, 1, 2, 3}`, strict-monotonicity invariance, order preservation, exact mid-rank negation duality `r(-x, i) = (n - 1) - r(x, i)` (for arbitrary ties), **Audit Finding 3** establishing: (a) the exact even/odd parity dichotomy `(∀ r < n, d(r) + d(n - 1 - r) = 3) ↔ Even n` (for every odd `n = 2m + 1 ≥ 3`, median rank `m` maps to `d(m) = 2` so `d(m) + d(m) = 4 ≠ 3`), (b) exact mod-4 untied bin counts proving equal bin counts hold iff `4 ∣ n` (with bin 1 empty `[1, 0, 1, 1]` at `n = 3` and exact `+1` upper-half bias for every odd `n ≥ 3`), and (c) constant-wire collapse to upward-biased digit `d = 2` for every `n ≥ 2` (vs `d = 0` for `n = 1`), plus base-4 address bijection `(2, 1) ↦ 6` and exact pair-bank handshaking proving at least `629` of `645` wires occur in all `16` rounds (reproducing NumPy `default_rng(20260725)`'s exact `{16: 629, 15: 16}` histogram); (4) **Integer-Weighted Counting Score `S(i)`, Auditability & Exact Training Brier-Skill Identity (Methods lines 250–266)**: prove unseen-cell `0/0` display singularity vs piecewise `p_0` guard (`825` full-fold empty cells = `1.00%`), sharp range `[-M_-, M_+]` with endpoint attainment and fan-out envelope `|S(i)| ≤ L_1(m) ≤ K M = 164,864`, exact half-split family partition of unity `∑_g S_g(i) = S(i)` covering the `4,435` (`86.08%`) cross-family mixed tables, Hamming / single-wire perturbation Lipschitz bound (`|ΔS| ≤ 16 × 32 = 512`), exact training-fold martingale mean `mean_train(v_k) = p_0`, and exact Brier-skill class-separation identity `μ_{1,k} - μ_{0,k} = Var_train(v_k) / (p_0 (1 - p_0)) ∈ [0, 1]`; (5) **Variance-Matched Spatial Gate `F(i)` & Critical `α = 1` Annihilation Audit Finding 4 (Methods lines 267–282)**: prove exact variance matching `Var(α S̄_18 sd(S)/sd(S̄_18)) = α^2 Var(S)` and total variance law `(1 - α)^2 Var(S) ≤ Var(F_α) ≤ (1 + α)^2 Var(S)`, and **Audit Finding 4**: (a) compact-chain (`diam ≤ 18 Å`) singularity where `sd(S) > 0` yet `sd(S̄_18) = 0`, (b) uncentered `O(1/ε)` diverging constant shift and floating-point cancellation (`0.0114` drift at `ε = 10^-6`) plus fixed-amplitude discontinuity as `sd(S̄_18) → 0+`, (c) exact critical `α = 1` annihilation dichotomy proving `Var(F_α) > 0` for all `α ≠ 1` (including logistic baseline `α = 0.5`) versus complete constant-field annihilation `F_1 ≡ (3, 3, 3)` (`Var = 0`, `ρ = -1`, `AUC: 1 → 1/2`) at deployed `α = 1` on a valid 3-residue Euclidean chain `c = (0, 15, 30) Å` with `S = (0, 1, 0)`, and repaired centered gate preserving identical within-chain ranking and variance matching with zero mean shift; (6) **Regularized Fisher LDA Ridge Linear System, Universal Condition Bound, Suppressor Witness & Quantization Cosine Bound (Methods lines 283–298)**: prove symmetry, PSD, and Popoviciu diagonal bound `Σ_kk ≤ N / (4 max(N - 2, 1))`, strict positive-definiteness and unique invertibility of `A_γ = Σ + (λ tr(Σ)/K + 10^-12) I`, universal data-independent spectral condition-number bound `κ_2(A_γ) ≤ (tr(Σ) + γ)/γ < 1 + K/λ` (`< 171,734.33` for `K = 5,152, λ = 0.03`), unique variational and regularized Fisher-Rayleigh optimality with `Δ^T w^* > 0`, explicit `2 × 2` correlated suppressor witness yielding `w_2 < 0` (`m = [32, -21]`) despite strictly positive `Δ = (2, 1)^T > 0`, and integer quantization bounds (`|m_k| ≤ M`, zero-pruning threshold `|w_k| < ‖w‖_∞/(2M) ⇒ m_k = 0`, and angular alignment bound `cos^2(m, w) ≥ 1 - K / (4 ‖ŵ‖_2^2)` matching `GramRound = 0.9992`); (7) **ROC-AUC Phase Transition, Matched-Budget Classification Equivalence & Published Cross-File Audit Finding 5 (Methods Secs. 2.3–2.5, Results Secs. 3.1–3.6, `frozen_numbers.tex`, `generated_case_table.tex`)**: prove Mann-Whitney ROC-AUC bounds, strict-monotonicity invariance, constant-field `1/2` collapse, exact 3-residue Euclidean chain AUC phase transition (`1` for `α < 1`, `1/2` at `α = 1`, `0` for `α > 1`), exact confusion-matrix identity `TP·TN - FP·FN = n·TP - K·P`, exact matched-budget operating-point equivalence theorem (Precision, Recall, F1, MCC are strictly increasing affine functions of `TP` sharing identical paired sign `sgn(TP_1 - TP_2)` vs unmatched-budget sign reversal and `K = 0` abstention singularities explaining `186` vs `192` paired MCC units with implied `0.149` ACF MCC on the 6 abstention chains), and **Audit Finding 5** proving the exact `48`-column expanded-field accounting gap (`645 + 132 + 261 + 135 + 144 = 1,317` vs `1,269`, excluding `FamDispAltCols = 48` without disclosure in Sec. 2.4) alongside all published CryptoBench, Set A, Sets B+C, and case-table constants.",
+  "equations": [
+    "π_t = (1 + p_t) / (2 + c_t) < 1/2 ⇔ 2 p_t < c_t   (Audit 1: unseen π = 1/2 ⇒ d = 3; repair: π_EB = (2 p_0 + p_t) / (2 + c_t))",
+    "(D_r[x]_i)^2 ≤ (|N_r(i)| - 1) sd_r[x]_i^2,   ∑_i |N_r(i)| D_r[x]_i = 0,   A_G5 = (1 - S_G5) / (1 + P_G5 + 2 S_G5)",
+    "d(r) = min(3, ⌊4 r / max(n - 1, 1)⌋):   (∀ r < n, d(r) + d(n - 1 - r) = 3) ⇔ Even n,   equal untied bins ⇔ 4 ∣ n",
+    "S(i) = ∑_{k=1}^{5152} m_k v_k(a_k(i)) ∈ [-M_-, M_+],   μ_{1,k} - μ_{0,k} = Var_train(v_k) / (p_0 (1 - p_0)) ∈ [0, 1]",
+    "F_α(i) = S(i) + α S̄_18(i) sd(S)/sd(S̄_18):   (1 - α)^2 Var(S) ≤ Var(F_α) ≤ (1 + α)^2 Var(S),   κ_2(Σ + (λ tr(Σ)/K + 10^{-12})I) < 1 + K/λ"
+  ],
+  "open_question": "Establishing whether compact, exactly decomposable algebraic counting fields can close the accuracy gap to protein-language-model predictors (pLM-NN) across heterogeneous structural modalities (X-ray vs single-particle cryo-EM where coordinate-reading methods lose usable local geometric signal), extending the single-chain formalism to multi-chain oligomeric interfaces (38 excluded CryptoBench units) with a frozen chain-aware mapping, characterizing coordinate-perturbation robustness and pairing-seed / split stability of individual integer multiplicities m_k, and linking auditable discrete structural score decompositions to causal pocket-opening dynamics, ligand identity, and binding free-energy changes remain open.",
+  "open_question_ko": "간결하고 완전 분해 가능한 대수적 계수장(ACF)이 이질적 구조 양식(X-ray 대 국소 기하 신호가 약화되는 단일입자 cryo-EM) 전반에서 단백질 언어모델(pLM-NN)과의 정확도 격차를 해소할 수 있는지 여부, 단일사슬 제약을 넘어 다중사슬 복합체 계면(CryptoBench 제외 38개 단위)을 포괄하는 사슬-인지 정식화, 원자좌표 섭동 및 순열 시드·분할 변화에 대한 개별 정수 가중치 m_k의 안정성 규명, 그리고 감사 가능한 이산 구조 점수 분해를 포켓 개방 동역학·리간드 특이성·결합 자유에너지 변화와 인과적으로 연결하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete published CryptoBench deployed ACF witness (`witnessDeployedACF`: 35+7+1=43 base quantities, 1+5+3+3+3=15 statistics, 645 wires, 16 rounds x 322 = 5,152 tables, 82,432 cells, 825 empty cells, 4,797 active tables, 4,435 mixed tables, fan-out 25,682 < 164,864, ridge lambda = 3/100, eps = 10^-12, gate R = 18 A, weight alpha = 1, 770 training chains / 234,838 residues / 13,524 positives, base rate p0 = 13524/234838 = 0.057589 < 1/2), valid 3-residue Euclidean chain annihilation witness (`coords3 = (0, 15, 30) A`, `rawScore3 = (0, 1, 0)`, `labels3 = (F, T, F)` yielding `F_1 = (3, 3, 3)` and AUC 1 -> 1/2 -> 0), and 2x2 correlated Fisher LDA suppressor witness (`sigmaSuppressor`, `deltaSuppressor = (2, 1)^T` yielding `w = (4.6234, -3.0690)`, `m = [32, -21]`) in both Lean 4 and SymPy+NumPy+SciPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CrypticPocketCountingField.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CrypticPocketCountingField.lean"
+    ],
+    "certificate_script": "certificates/auditable-algebraic-counting-field-cryptic-261000988/verify.py",
+    "certificate_json": "certificates/auditable-algebraic-counting-field-cryptic-261000988/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Auditable Algebraic Counting Field (ACF) for apo cryptic-pocket detection: propensity smoothing, multiscale operators, rank-quantile discretization, integer-weighted lookup tables, variance-matched spatial gate, ridge Fisher LDA, operating-point metrics & 5 verbatim mathematical audits",
+      "label_ko": "아포 단백질 잠재결합포켓 탐지용 대수적 계수장(ACF): 성향도 평활·다중척도 이웃연산자·순위양자화·정수가중 순람표·분산일치 공간게이트·릿지 피셔 LDA·운용점 평가지표 및 원논문 5개 수학·경계 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (Laplace propensity & unseen-prior extremality, multiscale operators / Samuelson coupling / contact-graph conservation / G5 syzygy, mid-rank discretization / even-odd parity / mod-4 bin counts / base-4 pair bank, integer-weighted counting score / half-split auditability / training Brier-skill identity, spatial gate variance matching / compact-chain singularity / O(1/eps) blow-up / critical alpha=1 annihilation, ridge Fisher LDA strict PD / universal condition bound / variational optimality / correlated suppressor / quantization cosine bound, and ROC-AUC phase transition / matched-budget equivalence / published cross-file audit) plus 5 verbatim-verified audit findings are formally proved in Lean 4 & SymPy+NumPy+SciPy; cross-modality cryo-EM accuracy, multi-chain interfaces, weight-stability under coordinate perturbations, and causal binding free-energy prediction remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 ACF theorem suites and 5 verbatim-verified mathematical/edge-case audit findings (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 ACF 정리군 및 원논문 5개 수학·경계 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CrypticPocketCountingField.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero native_decide, zero custom axioms, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy/SciPy symbolic and numerical verification of all 7 suites, NumPy default_rng(20260725) pair bank, high-dimensional Fisher LDA & 5 published audit findings",
+      "label_ko": "7개 정리군, NumPy default_rng(20260725) 쌍은행 재현, 고차원 피셔 LDA 및 원논문 5개 감사 항목에 대한 SymPy + NumPy/SciPy 기호·수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/auditable-algebraic-counting-field-cryptic-261000988/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix d053cc20fcb4)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Cross-modality cryo-EM generalization, multi-chain oligomeric interface mapping, coordinate/seed weight stability, and causal pocket-opening free-energy modeling",
+      "label_ko": "교차 모달리티(cryo-EM) 일반화, 다중사슬 계면 매핑, 좌표·시드 가중치 안정성 및 인과적 포켓 개방 자유에너지 모델링",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open structural pharmacology and interpretable ML challenges identified in Discussion Sec. 4.2 of Yu & Wu (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2610.00988",
+    "upstream_url": "https://arxiv.org/abs/2610.00988",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Shan Yu & Xuening Wu (2026), Auditable Algebraic Counting Field for Cryptic-Pocket Detection from Apo Structures, arXiv:2610.00988 (accepted PSB 2027), verified across all 6 source TeX files (main.tex, main_revised_psb.tex, frozen_numbers.tex, supplement.tex, supplement_wire_definitions.tex, generated_case_table.tex), authored by @dr-jun. Documents 5 rigorously proved mathematical/edge-case audit findings plus cross-file verbatim editorial errata: (1) Audit Finding 1 (Unseen Prior Rank-Extremality, supplement_wire_definitions.tex Eq. 1, lines 101-107): while line 101 demands non-standard residues be neutral in rank order and line 107 calls pi_unseen = 1/2 a 'neutral prior', we prove pi_t(p, c) < 1/2 <-> 2p < c; thus under CryptoBench imbalance (13,524/234,838 = 0.05759 << 1/2), pi_unseen = 1/2 strictly exceeds every standard amino acid with prevalence < 50%, forcing unseen residues to the strict chain maximum (midRank = n - 1, digit d = 3); repaired by empirical-Bayes prior (2 p_0 + p)/(2 + c); (2) Audit Finding 2 (Overbroad Monotone-Invariance Claim for K_r, supplement_wire_definitions.tex line 138): line 138 claims local rank K_r is unchanged by 'any monotone rescaling', refuted by constant/clamping monotone maps (counterexample K_r = 2/3 -> 0); strict monotonicity is required, alongside exact Samuelson coupling D_r^2 <= (|N_r|-1) sd_r^2 and degree-weighted conservation sum_i |N_r(i)| D_r[x]_i = 0 vs nonzero unweighted sum (-1/3); (3) Audit Finding 3 (Within-Chain Quantization Parity Asymmetry, Mod-4 Untied Bin Imbalance & Constant-Wire Collapse, main.tex lines 229-236, supplement_wire_definitions.tex Eq. 7): despite exact mid-rank negation duality r(-x, i) = (n-1) - r(x, i), the floor digit formula d(r) = min(3, floor(4r / max(n-1, 1))) satisfies sign-reversal symmetry d(r) + d(n-1-r) = 3 on untied chains iff n is even (failing at median rank m for every odd n = 2m+1 >= 3 where d(m) = 2), produces equal untied bins iff 4 | n (with bin 1 empty [1, 0, 1, 1] at n = 3 and exact +1 upper-half bias for all odd n >= 3), and collapses every constant wire on n >= 2 to upward-biased digit 2 (vs 0 at n = 1); (4) Audit Finding 4 (Spatial Gate Compact-Chain Singularity, Uncentered O(1/eps) Blow-Up & Critical alpha = 1 Annihilation, main.tex lines 267-282): the displayed formula F(i) = S(i) + Sbar_18(i) sd(S)/sd(Sbar_18) hits positive/0 singularity on every non-constant chain of diameter <= 18 A; even with the prose skip guard, uncentered scaling causes an O(1/eps) diverging constant shift (inducing 0.0114 float cancellation drift at eps = 10^-6) and fixed-amplitude discontinuity as sd(Sbar_18) -> 0+; and while Var(F_alpha) >= (1 - alpha)^2 Var(S) > 0 prevents annihilation for all alpha != 1 (including logistic alpha = 0.5), deployed alpha = 1 attains Var(F_1) = 0 on a valid 3-residue Euclidean chain c = (0, 15, 30) A with S = (0, 1, 0), collapsing ROC-AUC from 1 to 1/2 (and to 0 for alpha > 1); repaired by centered spatial gating; (5) Audit Finding 5 (Unseen-Cell Display Singularity & Exact 48-Column Expanded-Field Accounting Discrepancy, main.tex lines 258-265, 346-353, 560-573 & frozen_numbers.tex lines 1391-1487): the display equation for S(i) omits the piecewise p_0 fallback triggered on 825 full-fold (1,028 fit-half) unseen cells, and Sec. 2.4's 'expanded 1269-column field' from 'four additional feature families' equals 645 + 132 (Bkb) + 261 (Side) + 135 (Void) + 96 (DispB) = 1,269, silently omitting FamDispAltCols = 48 (all four families in Sec. 3.5 sum to 645 + 528 + 144 = 1,317, exact 48-column gap). Minor verbatim cross-file editorial errata also documented: supplement.tex line 13 retains an unfinished placeholder author '\\author{Shane [SURNAME] and Xuening Wu}' (vs 'Shan Yu' in main.tex); supplement_wire_definitions.tex line 93 cites Zamyatnin (1974) vs main.tex line 194's Zamyatnin (1972) (correct year 1972, vol. 24:107); and main.tex lines 29-30 comment that sensitivity-grid values are not exported as macros in frozen_numbers.tex when all of them are exported on lines 645-697. Analytical discoveries also formalized: exact training-fold Brier-skill identity mu_{1,k} - mu_{0,k} = Var_train(v_k)/(p_0(1-p_0)) in [0, 1], universal data-independent Fisher LDA condition bound kappa_2(A_gamma) < 1 + K/lambda, correlated suppressor sign-flip witness explaining negative m_k despite nonnegative Delta_k, exact integer quantization angular lower bound cos^2(m, w) >= 1 - K/(4 ||what||_2^2), and exact matched-budget classification sign-equivalence theorem."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "learning-dynamical-systems-biochemically-infor-260524170",
+  "title": "Learning dynamical systems with biochemically informed neural ordinary differential equations",
+  "title_ko": "[생화학] 생화학 정보 신경 상미분방정식(BINODE): 화학량론적 보존·게이지 식별성 계층·Softplus 비음수성 붕괴와 Nagumo 보정·Monod 일차적분·약동학/초일주기 모델 5개 원논문 수식·단위 오류감사",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Luis L. Fonseca, Reinhard C. Laubenbacher & Lucas Böttcher (2026), Learning dynamical systems with biochemically informed neural ordinary differential equations, arXiv:2605.24170",
+    "authors": [
+      "Luis L. Fonseca",
+      "Reinhard C. Laubenbacher",
+      "Lucas Böttcher"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2605.24170",
+    "url": "https://arxiv.org/abs/2605.24170",
+    "target_ref": "arXiv:2605.24170 (math.DS, cs.LG) · Eqs. (1)–(27), Tables 1–4, Figs. 1–12, Appendices A–D"
+  },
+  "biological_context": "Mechanistic ordinary differential equation (ODE) models across biochemistry, systems pharmacology, bioprocessing, and endocrine physiology are canonically expressed in stoichiometric form dX/dt = N V(X), separating conserved reaction topology (the stoichiometric matrix N) from individual biochemical rate laws V(X) such as Michaelis–Menten, Haldane substrate inhibition, cooperative Hill, power-law / S-system, convenience, and lin–log kinetics. Because exact enzymatic or physiological process kinetics are rarely known a priori and polynomial symbolic regression (e.g., SINDy) often produces non-integrable or unphysical negative trajectories when approximating rational kinetics, Fonseca, Laubenbacher & Böttcher (2026, arXiv:2605.24170) propose Biochemically Informed Neural Ordinary Differential Equations (BINODEs): dX̂/dt = W V(X̂; Θ), where each process is represented by a masked Neural Network Process (NNP) mapped linearly through an effective stoichiometric layer W without bias terms. They benchmark BINODEs on four core biological systems—Monod bioreactor microbial growth, Lotka–Volterra predator–prey dynamics, three-compartment single-dose drug pharmacokinetics (bloodstream, GI tract, urinary clearance), and the six-dimensional Sturis ultradian glucose–insulin endocrine oscillator—highlighting fundamental questions of stoichiometric mass conservation, positive-orthant invariance under softplus outputs, gauge and single-trajectory identifiability, and exact rate-law consistency.",
+  "biological_context_ko": "생화학, 시스템 약리학, 생물공정 및 내분비 생리학의 기전적 상미분방정식(ODE) 모델은 대개 화학량론적 형태 dX/dt = N V(X)로 기술되어 반응 위상(화학량론 행렬 N)과 개별 생화학 속도법칙 V(X)(미카엘리스-멘텐, 할데인 기질억제, 힐, 거듭제곱/S-시스템, 편의 동역학, 린-로그 등)를 분리합니다. 그러나 실제 효소·생리 과정의 정확한 함수형은 사전에 알려지지 않은 경우가 많고 SINDy 같은 다항식 기호 회귀는 유리함수 동역학 근사 시 비적분성이나 음수 농도 이탈을 유발합니다. Fonseca, Laubenbacher & Böttcher(2026, arXiv:2605.24170)는 개별 과정을 입력 마스크된 신경망 과정(NNP)으로 표현하고 편향 없는 선형 화학량론 출력층 W로 결합하는 생화학 정보 신경 ODE(BINODE: dX̂/dt = W V(X̂; Θ))를 제안하여, Monod 생물반응기, Lotka–Volterra 포식-피식, 단회 투여 3구획 약동학(위장관·혈류·요로 배설), 6차원 초일주기(ultradian) 포도당-인슐린 내분비 진동 모델에 적용했습니다. 본 정식화는 BINODE의 화학량론적 질량보존, softplus 출력의 비음수 불변성 붕괴와 Nagumo 경계 보정, 3단계 식별성 계층, 그리고 원논문의 5개 수식·단위 오류를 엄밀히 증명합니다.",
+  "mathematical_statement": "For the stoichiometric BINODE framework, rate-law catalog, and four biological benchmark models of Fonseca, Laubenbacher & Böttcher (2026, arXiv:2605.24170, Eqs. 1–27, Tables 1–4, Appendices A–D): (1) **Stoichiometric Conservation, Gauge Symmetries & Verbatim Erratum 3 (Softplus Positivity Failure vs. Nagumo Repair) (Eqs. 1–5, 7; Secs. 2.1, 3, 4.1–4.2)**: prove exact equivalence between left-kernel vectors `W^T c = 0` and universal moiety conservation `d(c^T X)/dt = 0` across all nonnegative flux vectors `V >= 0` (independent of NNP weights `Θ`), prove invariance of the ODE vector field and rollout MSE loss `L(Θ, W) >= 0` under diagonal positive scaling `(W D^{-1}, D V)`, process permutations, and general `GL_k` mixing `(W G^{-1}, G V)`, prove **Verbatim Erratum 3** showing that because `softplus(z) = ln(1 + e^z) > 0` strictly everywhere, every species `i_0` with nonpositive weights `W_{i_0, j} <= 0` and at least one `W_{i_0, j_0} < 0` (such as Bioreactor substrate `x_2` in Eq. 12) suffers strictly negative boundary drift `dx̂_{i_0}/dt|_{x̂_{i_0}=0} < 0` for ALL network parameters and escapes into unphysical negative concentrations in finite time, and prove the **Repaired Boundary-Factorized Nagumo BINODE** `V_rep,j(x) = (∏_{i: W_{ij}<0} x_i) V_raw,j(x)` restores exact inward-pointing tangency `dx̂_i/dt|_{x̂_i=0} >= 0` on `R_{>=0}^n`; (2) **S-System Log-Linearization, Rate-Law Calculus & Verbatim Errata 1–2 (Eqs. 3, 6; Fig. 3; Tables 1 & 3)**: embed the n-species S-system into `W = [I_n | -I_n]` with trivial left kernel (`W^T c = 0 => c = 0`), prove exact log-linear steady-state equivalence `(G - H) ln x = ln(β / α)` and unique 2D positive steady state when `det(G - H) != 0`, prove Haldane strict unimodal peak `S* = √(K_m K_i)` (`v(S*) < V_max`, non-monotone), Lin–Log negative-flux breakdown, exact separable factorization `x_1/(3/2 + x_1) · x_2/(9/10 + x_2)` and footnote-1 symmetry of Fig. 3(a), **Verbatim Erratum 1** proving Table 1 (lines 186–190) omits `-1` from the Liebermeister–Klipp convenience kinetics denominator (double-counting free enzyme `E`, doubling apparent `K_m^S` to `2 K_m^S`, and cutting rate at `S = K_m^S` from `V_max/2` to `V_max/3`, exact ratio `2/3`), and **Verbatim Erratum 2** proving Table 3 line 807 omits the thermodynamic factor `(1 - P/(S K_eq))` from Reversible Hill (making it strictly positive/unidirectional for `S > 0`, zero at `S = 0, P > 0`, and product-activated at `h = 2` by `51/25`), line 794 misdefines `K_m^P` since `v(S, K_m^P)/v(S, 0) = (S + K_m)/(S + 2 K_m) > 1/2` (true `IC_50 = K_m^P(1 + S/K_m)`), and line 823 misclassifies symmetric Holling Type I `a T_s X P` as `Symmetric: no`; (3) **Monod Bioreactor Exact First Integral, Peak Biomass & Exact BINODE Identifiability (Sec. 4.1, Eqs. 8–12, Table 2)**: prove yield-weighted mass dissipation `d(x_1 + Y x_2)/dt = -k_d x_1 <= 0`, discover and prove exact conservation of the closed-form analytic first integral `H_bio(x_1, x_2) = x_1 + Y(1 - k_d/μ_max) x_2 - (Y k_d K_{x2}/μ_max) ln x_2`, exact peak biomass threshold `x_2* = k_d K_{x2}/(μ_max - k_d)` (`= 207/415000` on Table 2), strict positive residual substrate lower bound `x_2(t) > exp(-μ_max H_0 / (Y k_d K_{x2})) > 0`, and exact Bioreactor BINODE identifiability (`ker W_Bio = {0}` + `NNP_2(x_1)` mask uniquely identify yield `Y = -w_11/w_21` and all combined process contributions from any two substrate levels); (4) **Lotka–Volterra Hamiltonian & Positive Additive Kernel Gauge (Sec. 4.2, Eqs. 13–16)**: prove unique positive equilibrium `(δ/γ, α/β)`, exact conservation and strict global Lyapunov minimum of `H_LV`, nested orbit ordering `2 < H(0.5, 1.5) < H(1.7, 1.7) < H(1.6, 0.4)`, and prove that `ker W_LV` contains the strictly positive shift vector `u = (-w_13/w_11, -w_23/w_22, 1) > 0` preserving vector field, input masks, and strict softplus positivity for any `c > 0`, with converse classification proving boundary anchoring `NNP_3(0, 0) = 0` uniquely forces `c = 0`; (5) **Compartmental Pharmacokinetics Bateman Solution, AUC & Verbatim Erratum 4a–b (Sec. 4.3, Eqs. 17–22)**: prove exact stoichiometric conservation `x_1 + x_2 + x_3 = D`, complete closed-form Bateman solution (ODEs, ICs, positivity, asymptotic clearance), exact `T_max = ln(k_2/k_1)/(k_2 - k_1)` (`5/2 < T_max < 3`), `C_max = D(k_1/k_2)^{k_1/(k_2 - k_1)} < D`, `AUC = D/k_1 = 2/3`, **Verbatim Erratum 4a** (Eqs. 20–22 PK BINODE violates total drug conservation vs. stoichiometric `N_PK` 2-NNP repair), and **Verbatim Erratum 4b** (infinite-dimensional single-trajectory non-identifiability `F_φ = (k_2 x_2 - k_1 x_1) + φ(x_1 + x_2 + x_3 - D)` achieving zero rollout loss on IC `(0, D, 0)`, including an `x_1`-free rival with `x_3`-slope `0.15`, uniquely repaired by multi-dose observations `D_1 != D_2`); (6) **6D Ultradian Endocrine System, Overdamped Metzler Insulin Spectrum, Absorbing Box & Verbatim Errata 4c and 5 (Sec. 4.4, Eqs. 23–27, Table 4)**: prove exact transport cancellation `f + g = -x_1/t_1 - x_2/t_2`, strictly overdamped negative real insulin eigenvalues (`tr = -863/3300 < 0`, `det = 59/11000 > 0`, `tr^2 - 4 det > 0`, proving oscillations require delayed glucose feedback), quasi-steady ratios `x_2/x_1 = 220/93` and `(x_2/V_2)/(x_1/V_1) = 20/31 < 1`, regularized `f_3` equivalence, inward-pointing positivity on all 6 faces of `R_{>=0}^6`, absorbing ceilings (`x_1 + x_2 <= R_m max(t_1, t_2)`, `x_3 <= 45000 mg`), **Verbatim Erratum 4c** (Eq. 27 breaks insulin transport balance), and **Verbatim Erratum 5** (5a: line 707 mislabels `+f_4(x_6)` as glucose utilization despite positive source sign and strict decrease in `x_6`; 5b: exact `1000x` meal-input unit mismatch `g` vs `mg` in `I_G(t)` shifting SciPy glucose peaks by `8168.8 mg`; 5c: insulin mass `mU` vs printed concentration `μU/mL` volume mismatch); (7) **Published Quantitative Benchmark Witnesses**: exact rational and analytic verification across all four published benchmarks (Tables 2 & 4, Secs. 4.1–4.4).",
+  "equations": [
+    "dX̂/dt = W V(X̂; Θ),   W^T c = 0  ⇔  d(c^T X̂)/dt = 0 (∀ V ≥ 0),   (W D^{-1})(D V) = W V",
+    "V_rep,j(x) = (∏_{i: W_{ij}<0} x_i) V_raw,j(x)  ⇒  dx̂_i/dt|_{x̂_i=0} ≥ 0  vs.  W_{i0,j0} softplus(z_{j0}) < 0",
+    "H_bio(x_1, x_2) = x_1 + Y(1 - k_d/μ_max) x_2 - (Y k_d K_{x2}/μ_max) ln x_2 = const,   x_2* = k_d K_{x2}/(μ_max - k_d)",
+    "x_1(t) = D (k_2/(k_2 - k_1))(e^{-k_1 t} - e^{-k_2 t}),   F_φ(x) = (k_2 x_2 - k_1 x_1) + φ(x_1 + x_2 + x_3 - D)",
+    "f(x_1, x_2) + g(x_1, x_2) = -x_1/t_1 - x_2/t_2,   tr(A_ins)^2 - 4 det(A_ins) > 0,   x_3 ≤ R_g C_3 V_3 / U_0 = 45000 mg"
+  ],
+  "open_question": "Establishing finite-sample global structural identifiability and sample-complexity guarantees for BINODEs when both the stoichiometric weights W and neural network processes V(X; Θ) are learned jointly from sparse, noisy, partially observed trajectories (including characterizing the minimal set of multi-dose or multi-initial-condition perturbations needed to break stoichiometric kernel and conservation-manifold gauges), proving universal approximation bounds within the boundary-factorized Nagumo-compliant monotonic/non-monotonic NNP class for stiff rational kinetics (such as Hill coefficients h >= 6 and Haldane inhibition), and characterizing bifurcation-preserving surrogate accuracy (Hopf threshold and period recovery) for high-dimensional delayed endocrine and metabolic oscillators remain open.",
+  "open_question_ko": "희소하고 잡음이 있는 부분 관측 궤적에서 화학량론 행렬 W와 신경망 과정 V(X; Θ)를 동시에 학습할 때의 유한 표본 전역 구조적 식별성과 표본 복잡도 보장(화학량론 영공간 및 보존 초평면 게이지를 깨는 최소 다중 용량·다중 초기조건 섭동 집합의 규명 포함), 경계 인수분해된 Nagumo 비음수 보존 NNP 계층 내에서의 급격한 유리함수 동역학(힐 계수 h >= 6, 할데인 억제 등)에 대한 보편 근사 오차 한계 증명, 그리고 고차원 지연 내분비·대사 진동계에서 호프 분기 임계값과 진동 주기를 보존하는 대리 모델 정확도 이론은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete published parameter witnesses for all four benchmark systems in Lean 4 (`witnessMonodTable2`, `witnessLVSec42`, `witnessPKSec43`, `witnessUltradianTable4`) and SymPy+SciPy: Table 2 Monod bioreactor (`x_2* = 207/415000 kg/m^3`, exact closed-form peak biomass matching SciPy ODEs to `8.88e-16`), Sec. 4.2 Lotka-Volterra (`H(1,1) = 2 < H(0.5,1.5) < H(1.7,1.7) < H(1.6,0.4)`), Sec. 4.3 Pharmacokinetics (`k_2/k_1 = 24/5`, `AUC = 2/3 ug*h`, `5/2 < T_max = 2.752 h < 3`, zero-loss `x_1`-free rival matching Bateman ODE to `4.16e-17`), and Appendix D Table 4 6D Ultradian endocrine model (`kappa = 31/17600`, `tr = -863/3300`, `det = 59/11000`, `x_2/x_1 = 220/93`, glucose ceiling `45000 mg`, and `498` vs `0.498 mg/min` 1000x meal-unit discrepancy producing `8168.79 mg` glucose divergence)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BiochemicallyInformedNeuralODE.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BiochemicallyInformedNeuralODE.lean"
+    ],
+    "certificate_script": "certificates/learning-dynamical-systems-biochemically-infor-260524170/verify.py",
+    "certificate_json": "certificates/learning-dynamical-systems-biochemically-infor-260524170/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Stoichiometric BINODE theory, three-level identifiability hierarchy, softplus positivity breakdown vs. Nagumo repair, closed-form benchmark invariants & 5 verbatim published errata (arXiv:2605.24170)",
+      "label_ko": "화학량론적 BINODE 이론, 3단계 식별성 계층, Softplus 비음수성 붕괴와 Nagumo 보정, 벤치마크 닫힌형 불변량 및 원논문 5개 수식·단위 오류 감사 (arXiv:2605.24170)",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (stoichiometric conservation/gauge symmetries & softplus vs Nagumo positivity repair, S-system log-linearization & Tables 1/3 rate-law errata, Monod bioreactor analytic first integral H_bio & exact BINODE identifiability, Lotka-Volterra Hamiltonian & positive additive kernel gauge classification, PK Bateman solution/AUC & conservation/single-trajectory non-identifiability, 6D ultradian overdamped Metzler spectrum/absorbing box & physiological/unit errata, and exact published quantitative benchmark witnesses) plus 5 verbatim-verified published errata are formally proved in Lean 4 & SymPy+SciPy; finite-sample joint (W, Theta) identifiability under sparse/noisy partial observations, stiff Nagumo-NNP approximation bounds, and bifurcation-preserving oscillator surrogate guarantees remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 BINODE structural/benchmark theorem suites and 5 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 BINODE 구조·벤치마크 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BiochemicallyInformedNeuralODE.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy ODE verification of all 7 BINODE theorem suites, 4 benchmark models, softplus escape vs Nagumo repair, PK rival, and 5 published-paper errata",
+      "label_ko": "7개 핵심 정리군, 4개 생물 벤치마크 모델, Softplus 음수 이탈 vs Nagumo 보정, 약동학 비식별 대립모델 및 원논문 5개 오류에 대한 SymPy 기호 및 SciPy ODE 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/learning-dynamical-systems-biochemically-infor-260524170/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix f5e8e65e09e0)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample joint (W, Theta) identifiability under noisy partial observations, stiff Nagumo-NNP approximation theory, and Hopf-bifurcation-preserving surrogate guarantees",
+      "label_ko": "잡음·부분관측 조건의 (W, Theta) 동시 유한표본 식별성, 강성 Nagumo-NNP 보편근사 이론 및 호프 분기 보존 대리모델 보장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open data-driven biochemical system identification and scientific machine learning problem from Secs. 2.2, 3, and 5 of Fonseca, Laubenbacher & Böttcher (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2605.24170",
+    "upstream_url": "https://arxiv.org/abs/2605.24170",
+    "note": "Original BioProblems formalization and verbatim mathematical/biophysical audit of L. L. Fonseca, R. C. Laubenbacher & L. Böttcher (2026), arXiv:2605.24170 (main.tex, 23 LaTeX equation environments / Eqs. 1-27, Tables 1-4), authored by @dr-jun. Documents 5 rigorously proved published mathematical/dimensional errata (all verified verbatim against main.tex) plus a minor editorial typo: (1) Erratum 1 (Missing '-1' in Convenience Kinetics Denominator, Table 1, lines 186-190): Table 1 omits the '-1' from Liebermeister & Klipp's (2006) denominator prod_i(sum_{m=0}^{alpha_i} S_i^m) + prod_j(sum_{m=0}^{beta_j} P_j^m) - 1, double-counting the free-enzyme state E (denominator 2 instead of 1 at S=P=0); for alpha_1=beta_1=1, P=0 it fails to reduce to Michaelis-Menten, yielding V_max S/(2 K_m^S + S) instead of V_max S/(K_m^S + S) (apparent K_m doubled, initial catalytic efficiency halved, and rate at S=K_m^S reduced from V_max/2 to V_max/3, exact ratio 2/3); (2) Erratum 2 (Appendix A Table 3 Rate-Law Errors, lines 791-824): (2a) Reversible Hill (line 807) omits Hofmeyr & Cornish-Bowden's (1997) thermodynamic factor (1 - P/(S K_eq)), making the printed law strictly positive for all S>0, P>=0 and 0 at S=0, P>0 (strictly unidirectional, never reverses, and product-activated at h=2 by factor 51/25 at S=K_m^S/4, P=K_m^P/2 vs P=0); (2b) Competitive Product Inhibition (line 794) misdefines K_m^P as the product concentration giving half-maximal forward rate, whereas v(S, K_m^P)/v(S, 0) = (S+K_m)/(S+2 K_m) > 1/2 strictly for all S>0 (true IC_50 = K_m^P(1 + S/K_m)); (2c) Holling Type I (line 823) marks a T_s X P as 'Symmetric: no' despite satisfying footnote 1's exact permutation symmetry identically (inconsistent with Mass-action 'yes' on line 788); (3) Erratum 3 (Softplus BINODE Positive-Orthant Invariance Failure, Sec. 2.1 line 263, Eq. 12 line 491, Eq. 16 line 596): Because softplus(z) = ln(1 + exp z) > 0 strictly for all z in R, Bioreactor Eq. (12) has dxhat_2/dt|_{xhat_2=0} = w_21 softplus(z_1) < 0 strictly for ALL w_21 < 0 and ALL NNP parameters, driving trajectories into unphysical negative substrate concentrations in finite time (confirmed in SciPy: min x_2 = -0.00377), repaired exactly by boundary-factorized Nagumo rates V_rep,j = (prod_{i: W_{ij}<0} x_i) V_raw,j; (4) Erratum 4 (PK & Ultradian BINODE Conservation Violation and Single-Trajectory Non-Identifiability, Eqs. 20-22 lines 643-651 & Eq. 27 lines 721-724): (4a) Decoupling dxhat_1/dt = w NNP from -k_2 xhat_2 and +k_1 xhat_1 breaks total drug conservation x_1+x_2+x_3 = D (a +0.01 residual creates 0.1 ug = 100% spurious dose over 10 h), repaired by stoichiometric N_PK 2-NNP coupling; (4b) Training on a single IC (0, 0.1, 0) confines data to the conservation plane x_1+x_2+x_3 = D, creating infinite-dimensional non-identifiability F_phi = (k_2 x_2 - k_1 x_1) + phi(x_1+x_2+x_3-D) with zero rollout loss (e.g., x_1-free rival F_rival = 0.87 x_2 + 0.15 x_3 - 0.015 matches the Bateman ODE to 4.16e-17 despite spurious x_3-slope 0.15), repaired by multi-dose data D_1 != D_2; (4c) Ultradian Eq. (27) decouples NNP_1, NNP_2, breaking exact insulin transport cancellation f+g = -x_1/t_1 - x_2/t_2; (5) Erratum 5 (Ultradian Endocrine Sign/Physiology Contradiction & Unit Mismatches, Sec. 4.4 lines 665, 677, 701, 705, 707, 712-715 & Table 4): (5a) Line 707 mislabels f_4(x_6) as 'insulin-dependent glucose utilization' despite entering dx_3/dt with a '+' sign and strictly decreasing in x_6 (it is delayed insulin-inhibited hepatic glucose production, contradicting line 705); (5b) Line 715 specifies meal masses q_i = 60, 40, 50 in grams while every term in dx_3/dt and Table 4 is in mg, causing an exact 1000x inflow discrepancy (0.498 vs 498 mg/min, producing 8168.79 mg peak glucose error in 6D SciPy simulation); (5c) Fig. 10 caption (line 665) and line 715 assign concentration units uU/mL to x_1, x_2 whereas dimensional homogeneity with Table 4 (R_m in mU/min, V_1=3 L, V_2=11 L) requires total insulin mass in mU (x_1(0)=36 mU <-> 12 uU/mL, x_2(0)=44 mU <-> 4 uU/mL). Minor verbatim editorial typo also documented: Appendix B line 865 swaps 'horizontal and vertical axes' relative to Fig. 11 and Fig. 12 captions (lines 850, 859). Analytical discoveries also formalized: exact closed-form Monod bioreactor first integral H_bio and residual substrate lower bound, three-level BINODE identifiability hierarchy (Bioreactor unique vs. Lotka-Volterra 1D positive kernel gauge vs. PK infinite-dimensional conservation-plane gauge), and overdamped Metzler real-eigenvalue theorem for the ultradian insulin transport subsystem."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

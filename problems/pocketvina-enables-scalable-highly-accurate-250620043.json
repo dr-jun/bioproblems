@@ -1,0 +1,124 @@
+{
+  "id": "pocketvina-enables-scalable-highly-accurate-250620043",
+  "title": "PocketVina Enables Scalable and Highly Accurate Physically Valid Docking through Multi-Pocket Conditioning",
+  "title_ko": "[약리] 다중 포켓 조건부 분자 도킹(PocketVina) 수학적 정식화 및 오류 감사: P2Rank 커널·쿼터니언 SO(3)·삼선형 격자·일차 일관성 가지치기·Lewis-Overton 선탐색·RILC-BFGS·Metropolis 상세균형 원논문 5대 오류 증명",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Sarigun A, Uyar B, Franke V & Akalin A (2025), PocketVina Enables Scalable and Highly Accurate Physically Valid Docking through Multi-Pocket Conditioning, arXiv:2506.20043",
+    "authors": [
+      "Ahmet Sarigun",
+      "Bora Uyar",
+      "Vedran Franke",
+      "Altuna Akalin"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2506.20043",
+    "url": "https://arxiv.org/abs/2506.20043",
+    "target_ref": "arXiv:2506.20043 (q-bio.QM, cs.LG) · Eqs. (1)–(15), Tables 1–3, Figs. 1–5, Extended Data Figs. E1–E2, Supplementary Materials S1–S6 & Supplementary Algorithms 1–3"
+  },
+  "biological_context": "Structure-based drug discovery and high-throughput virtual screening (HTVS) require predicting three-dimensional protein–ligand binding poses that are both geometrically accurate (r.m.s.d. < 2 Å) and biophysically valid (free of steric clashes, distorted covalent bond lengths/angles, and non-planar aromatic rings as tested by PoseBusters). While deep-learning blind-docking models often achieve competitive raw r.m.s.d. on proteins similar to their training data, they frequently produce physically implausible geometries and degrade sharply on unseen targets (< 30% sequence similarity). Sarigun, Uyar, Franke & Akalin (2025, arXiv:2506.20043) introduce PocketVina, a two-stage hybrid framework combining P2Rank solvent-accessible surface (SAS) pocket detection and ranking with GPU-accelerated multi-pocket docking via QuickVina 2-GPU 2.1 (grid-cached trilinear interpolation, first-order derivative-consistency pruning, RILC-BFGS local refinement with Lewis–Overton line search, and Metropolis–Hastings acceptance). Evaluated across PDBbind2020 (363 complexes; 144 unseen), DockGen-full (189 complexes), PoseBusters (428 complexes), Astex Diverse (85 complexes), and the curated 563,251-pair neuroblastoma TargetDock-AI active/inactive benchmark (237 proteins × 2,584 FDA-approved drugs), PocketVina attains leading physically valid pose sampling rates and discriminates active from inactive drug–target complexes (Wilcoxon p = 1.34 × 10^-82) in ~3 days on 7 GPUs (~6 GB VRAM).",
+  "biological_context_ko": "구조 기반 신약개발(SBDD) 및 대량 가상 스크리닝(HTVS)에서는 결정 구조 대비 기하학적 정확도(r.m.s.d. < 2 Å)뿐만 아니라 입체 충돌, 비정상 결합길이·결합각, 방향족 고리 평면성 붕괴가 없는 물리화학적 타당성(PoseBusters 기준)을 동시에 만족하는 단백질–리간드 결합 포즈 예측이 필수적입니다. 심층학습 기반 맹목적 도킹 모델은 학습 데이터와 유사한 단백질에서는 높은 r.m.s.d. 성능을 보이나 물리적으로 비타당한 구조를 생성하거나 미지의 표적(서열 유사도 < 30%)에서 성능이 급락하는 한계를 보입니다. Sarigun, Uyar, Franke & Akalin(2025, arXiv:2506.20043)은 P2Rank 용매접근표면(SAS) 포켓 예측과 QuickVina 2-GPU 2.1(삼선형 격자 보간, 일차 미분 일관성 가지치기, Lewis–Overton 선탐색 기반 RILC-BFGS 국소 최적화, Metropolis 수용 기준)의 다중 포켓 병렬 도킹을 결합한 PocketVina를 제안하여, PDBbind2020(363개·미지 144개), DockGen(189개), PoseBusters(428개), Astex(85개) 및 신경모세포종 237개 표적–2,584개 FDA 약물 기반 TargetDock-AI(563,251쌍)에서 최고 수준의 물리 타당 도킹 성능과 활성/비활성 판별력(p = 1.34 × 10^-82)을 입증했습니다.",
+  "mathematical_statement": "For all 15 numbered equations (Eqs. 1–15), all 3 Supplementary Algorithms (Supp. Algs. 1–3), and benchmark evaluations (Tables 1–3, Figs. 2–5, Extended Data Fig. 1) of Sarigun, Uyar, Franke & Akalin (2025, arXiv:2506.20043): (1) **P2Rank SAS Feature Kernel & Cluster Pocket Scoring (Eqs. 1–2, Supp. Alg. 1)**: prove that `w_R(d) = max(0, 1 - d/R)` (`R = 6.0 Å`) has exact support `[0, R)`, strict interior monotonicity, `(1/R)`-Lipschitz continuity, exact equivalence between global and `R`-filtered sums (zero `6 Å` boundary jump, contrasted with the exact unit step-discontinuity of the `10 Å` protrusion count), global spatial Lipschitz stability `|f_p^φ - f_{p'}^φ| ≤ (dist(p, p')/6) ∑ |φ(a)|`, and exact `SE(3)` rigid-motion invariance; for cluster score `S_K = ∑_{p∈K} s_p^2`, prove exact variance-amplification decomposition `S_K = |K| s̄^2 + ∑ (s_p - s̄)^2`, sharp bounds `|K| θ^2 ≤ S_K ≤ |K|`, universal size-vs-quality ranking inversion (explaining why rank-1 pockets can miss true active sites), and Huygens–Steiner centroid optimality; (2) **POT Quaternion `SO(3)` Isometry, Trilinear Grid Cache & Verbatim Erratum 5 (Eqs. 3–5, 11)**: prove `R_raw(q)^T R_raw(q) = ‖q‖^4 I_3`, `det R_raw(q) = ‖q‖^6`, antipodal double cover `R(-q) = R(q)`, homomorphism `R(p ⊗ q) = R(p) R(q)`, and Euler's four-square identity `‖p ⊗ q‖^2 = ‖p‖^2 ‖q‖^2` (exact `S^3` closure of Lie-group updates); prove **Verbatim Erratum 5** showing that Eq. (3)'s ambient dimension `7 + N_rot` exceeds the true `ℝ^3 × SO(3) × T^{N_rot}` manifold dimension `6 + N_rot` by `1`, unconstrained additive steps Eq. (11) along any nonzero tangent `d ⊥ q` strictly leave `S^3` (`‖q + λ d‖^2 = 1 + λ^2 ‖d‖^2 > 1`) and stretch every nonzero ligand bond vector (violating rigid-body PoseBusters validity), and single-component mutation Eq. (4) preserves `‖q‖^2 = 1` iff `δ ∈ {0, -2a}`; and prove trilinear grid-cache interpolation (`e_inter`, Eq. 5) satisfies exact partition of unity, convex-hull zero-overshoot bounds on `[0,1]^3`, exact corner/affine reproduction, and coordinate harmonicity (no strict interior local minimum); (3) **First-Order Consistency Check Soundness & Verbatim Erratum 4 (Eqs. 4, 6–7)**: prove exact oddness of `sign` (`sign(0) = 0`) and 1D IVT + MVT soundness showing Eq. (6) or Eq. (7) implies a critical point `f'(c) = 0` in `[x̄, x']`; prove **Verbatim Erratum 4a** (1D false-negative pruning of the unique strict global minimum `x* = 2`, `f(2) = -32` of the smooth coercive double-well `f(x) = 3x^4 - 4x^3 - 12x^2` at bracket `x̄ = -1/2, x' = 3` where both Eqs. 6 and 7 return `+1 > 0`), **Verbatim Erratum 4b** (2D false-positive pass of Eq. 7 at coordinate `p = 2` on the strictly convex quadratic `SF(x, y) = (x^2 + y^2)/2` between `(1, 1)` and `(2, 1/2)` despite strictly positive gradient throughout the segment), and **Verbatim Erratum 4c** (non-strict `≤ 0` degeneracy in Eq. 7 vacuously passing `0 ≤ 0` for all `D - 1` unperturbed coordinates of every single-DOF mutation Eq. 4 and every equal-energy pair); (4) **Lewis–Overton Line Search & Verbatim Erratum 1 (Eqs. 8–12)**: prove **Verbatim Erratum 1** showing that Printed Eq. (9) (`SF(x_{k+1}) > SF(x_k) + λ_k ρ ∇SF(x_k)^T d_k`) and Printed Eq. (10) (`∇SF(x_{k+1})^T d_k < σ ∇SF(x_k)^T d_k`) reverse BOTH Armijo and weak Wolfe inequalities, rendering the joint step-size feasible set identically EMPTY on EVERY differentiable convex objective for all `0 < ρ ≤ σ < 1` (including the published `ρ = 10^-4, σ = 0.1`), separating the 1D quadratic acceptance rays by an exact positive gap `(1 + σ - 2ρ)(-g_0)/h` (`= 5499/5000 · (-g_0)/h`), rejecting the exact minimizer `λ* = -g_0/h`, admitting strictly energy-increasing steps (`λ = 3(-g_0)/h`), and accepting negative-curvature concave steps (`y^T s = -λ^2 < 0`); and prove that flipping to repaired Armijo (`≤`) and weak Wolfe (`≥`) restores a nonempty feasible interval containing `λ*` and guarantees both strict decrease `SF(x_{k+1}) < SF(x_k)` and strict BFGS secant positivity `y_k^T s_k ≥ λ_k (1 - σ)(-g_0) > 0`; (5) **RILC-BFGS Cautious Curvature, SPD Preservation & Complexity Crossover (Eqs. 8, 11–14)**: prove cautious curvature Eq. (13) guarantees `y_k^T s_k > 0`, derives the exact isotropic-quadratic far-field skip threshold `ε ‖x_k‖ < 1` (independent of curvature `μ > 0`), proves in arbitrary finite dimension `Fin n` that the BFGS inverse-Hessian update `H_+` preserves symmetry, exact secant equation `H_+ y = s`, strict positive definiteness, and strict descent `g^T (-H_+ g) < 0` at every `g ≠ 0`, and proves the exact two-loop L-BFGS vs dense BFGS crossover `4 m d < d^2 ⇔ d > 4 m` (showing dense operations `121 < 220` are smaller for rigid ligands `N_rot = 5, d = 11, m = 5`, while L-BFGS wins `420 < 441` for flexible ligands `N_rot = 15, d = 21`); (6) **Metropolis Detailed-Balance Obstruction & Supp. Alg. 2 Greedy Collapse — Verbatim Errata 2 & 3 (Eq. 15, Supp. Alg. 2)**: prove repaired Vina Metropolis `exp((e_i - e_o)/1.2)` satisfies exact Boltzmann detailed balance for `π(e) ∝ exp(-e/1.2)` and Kolmogorov 3-cycle transitivity; prove **Verbatim Erratum 2** showing Printed Eq. (15) `exp(e_i - e_o) / 1.2` creates a jump discontinuity of exact height `1/6` at equal energy (`P_printed(e, e) = 5/6`), violates Kolmogorov's 3-cycle criterion by an exact factor `5/6` on EVERY triple `e_1 < e_2 < e_3` (making detailed balance mathematically IMPOSSIBLE for ANY strictly positive distribution `π > 0` on any `≥ 3`-state energy landscape), and exponentially suppresses uphill acceptance by `(5/6) exp(-(e_o - e_i)/6)` (`< 1/3` at `Δ = 6 kcal/mol`); and prove **Verbatim Erratum 3** by induction showing Supp. Alg. 2's `Metropolis(C_cur, C_best)` (line 1056) forces `C_cur = C_best` identically across all iterations, renders the uphill Metropolis branch unreachable, and collapses simulated annealing into monotone greedy descent, contrasted with an explicit uphill barrier-crossing witness for repaired `Metropolis(C_cur, C_opt)`; (7) **Multi-Pocket Conditioning Duality, Censored-Median Shift & Benchmark Audit (Tables 1–3, Figs. 2–5, Ext. Fig. 1)**: prove oracle best-RMSD monotonicity and disjoint multi-pocket coverage boost versus energy-selected off-target decoy degradation (explaining top-5 pocket truncation), prove the censored-median upward rank shift (`M/2 → N/2`: PDBbind `152 → 182`, unseen `60 → 72`, DockGen `86 → 95`) and exact DockGen order-statistic consistency (`85 < 86 ⇒ Med_171 ≥ 2.0 Å`, matching `2.02 Å`), prove PocketVina achieves strictly higher PB-valid, `< 1 Å`, and `< 2 Å` rates on unseen (`75/144 = 52.08%`) than implied seen (`110/219 = 50.23%`) PDBbind2020 targets while beating all Table 1–2 PB-valid baselines, document exact truncation discrepancies (`215/363 = 59.23%`, `45/189 = 23.81%`, `77/85 = 90.59%`) and Extended Data Fig. 1's overlapping bin boundary at `15` heavy atoms, and verify Table 3 TargetDock-AI compute scaling (`15×` wall-clock, `300/7 ≈ 42.86×` GPU-days, `2.5×` VRAM).",
+  "equations": [
+    "f_p^φ = ∑_{a ∈ N_p} max(0, 1 - dist(a, p) / 6.0) φ(a),   S_K = ∑_{p ∈ K} s_p^2 = |K| s̄^2 + ∑_{p ∈ K} (s_p - s̄)^2",
+    "‖R_raw(q) v‖^2 = ‖q‖^4 ‖v‖^2,   ‖q + λ d‖^2 = 1 + λ^2 ‖d‖^2 > 1  (q ∈ S^3, d ⊥ q, λ ≠ 0),   ‖p ⊗ q‖^2 = ‖p‖^2 ‖q‖^2",
+    "Armijo (repaired): SF(x_{k+1}) ≤ SF(x_k) + λ_k ρ ∇SF(x_k)^T d_k,   Weak Wolfe (repaired): ∇SF(x_{k+1})^T d_k ≥ σ ∇SF(x_k)^T d_k",
+    "y_k^T s_k / ‖s_k‖^2 > ε ‖∇SF(x_k)‖  ⇒  H_+ = (I - ρ_k s_k y_k^T) H (I - ρ_k y_k s_k^T) + ρ_k s_k s_k^T ≻ 0",
+    "P_repaired(e_i, e_o) = min(1, exp((e_i - e_o) / 1.2))   vs.   P_printed(e_i, e_o) = exp(e_i - e_o) / 1.2  (Kolmogorov 3-cycle defect = 5/6)"
+  ],
+  "open_question": "Closing the selection gap between PocketVina's multi-pocket oracle best-RMSD sampling accuracy and blind score-selected accuracy (where QuickVina affinities across many predicted pockets can mis-rank native poses against off-target decoys without crystal-structure knowledge), establishing provable global convergence guarantees for nonsmooth Lewis–Overton RILC-BFGS on piecewise-trilinear grid-cached docking potentials coupled with Lie-group SO(3) retraction, and designing calibrated multi-pocket re-scoring / receptor-flexibility protocols that preserve PoseBusters physical validity for highly flexible ligands (> 10 rotatable bonds) remain open.",
+  "open_question_ko": "결정 구조 정보 없이 다중 포켓에서 생성된 수많은 후보 포즈 가운데 QuickVina 결합에너지 점수만으로 오라클 최고-RMSD 포즈를 정확히 선별하는 점수-선별 격차 해소, 비평활 구간별 삼선형 격자 포텐셜과 리 군 SO(3) 수축(retraction) 위에서 Lewis–Overton RILC-BFGS의 전역 수렴성 증명, 그리고 고도로 유연한 리간드(회전 결합 > 10개) 및 유도적합(induced-fit) 수용체 유연성 조건에서도 PoseBusters 물리적 타당성을 유지하는 교정된 다중 포켓 재채점 기법 확립은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete published PocketVina parameter and benchmark witnesses in Lean 4 (`witnessP2Rank`, `witnessLineSearch`, `witnessPDBbindFull`, `witnessPDBbindUnseen`, `witnessDockGen`, `witnessTargetDockAI`) and SymPy+NumPy: P2Rank 6.0 A kernel (`w_6(3) = 1/2`), 10.0 A protrusion, 3.0 A clustering cutoff; Lewis-Overton `rho = 10^-4 < 0.1 = sigma`; Vina Metropolis `T = 1.2 kcal/mol` (`P_repaired(-8, -8) = 1` vs `P_printed(-8, -8) = 5/6`); PDBbind2020 unseen PB-valid `75/144 (52.08%) > 185/363 (50.96%)` full; DockGen `85/189` `<2 A` (`Med_171 >= 2.0 A`); and TargetDock-AI `1,446 + 15,211 = 16,657 < 563,251 < 237 * 2,584 = 612,408`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PocketVinaMultiPocketDocking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PocketVinaMultiPocketDocking.lean"
+    ],
+    "certificate_script": "certificates/pocketvina-enables-scalable-highly-accurate-250620043/verify.py",
+    "certificate_json": "certificates/pocketvina-enables-scalable-highly-accurate-250620043/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-pocket conditioned physically valid molecular docking (PocketVina): P2Rank kernel/scoring, quaternion SO(3) & trilinear grid, first-order pruning, Lewis-Overton RILC-BFGS, Metropolis detailed balance & 5 verbatim published errata",
+      "label_ko": "다중 포켓 조건부 물리 타당 분자 도킹(PocketVina): P2Rank 커널·점수화, 쿼터니언 SO(3)·삼선형 격자, 일차 가지치기, Lewis-Overton RILC-BFGS, Metropolis 상세균형 및 원논문 5대 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Eqs. (1)–(15), Supp. Algorithms 1–3, Tables 1–3, and 5 verbatim-verified published mathematical errata are formally proved in Lean 4 & SymPy+NumPy; blind multi-pocket re-scoring to close the oracle-vs-scoring gap, nonsmooth SO(3) RILC-BFGS global convergence, and flexible-ligand / induced-fit physical validity remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 PocketVina mathematical suites and 5 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 PocketVina 수학 정리군 및 원논문 5대 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PocketVinaMultiPocketDocking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy Monte Carlo / linear-algebra verification of all 7 theorem suites and 5 published errata",
+      "label_ko": "7개 정리군 및 원논문 5대 오류 감사 항목에 대한 SymPy 기호 및 NumPy 몬테카를로·선형대수 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pocketvina-enables-scalable-highly-accurate-250620043/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 094c3d11c00c)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Closing the multi-pocket oracle-vs-scoring pose-selection gap, nonsmooth piecewise-trilinear SO(3) RILC-BFGS global convergence, and physically valid flexible-ligand (>10 rotatable bonds) docking",
+      "label_ko": "다중 포켓 오라클-대-점수 선별 격차 해소, 비평활 삼선형 SO(3) RILC-BFGS 전역 수렴성, 유연 리간드(>10 회전결합) 물리 타당 도킹",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open structure-based drug discovery and nonsmooth manifold optimization problem highlighted in Results Sec. 2.3–2.4 & Discussion of Sarigun et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2506.20043",
+    "upstream_url": "https://arxiv.org/abs/2506.20043",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Sarigun, Uyar, Franke & Akalin (2025), arXiv:2506.20043 (sn-article.tex), authored by @dr-jun. Documents 5 rigorously proved published mathematical errata (all verified verbatim against sn-article.tex) plus benchmark and editorial audits: (1) Erratum 1 (Reversed Armijo & Weak Wolfe Inequalities, Eqs. 9 & 10, \\label{qvina_eq_7} & \\label{qvina_eq_8}, lines 597–611): Printed Eq. (9) writes SF(x_{k+1}) > SF(x_k) + λ_k ρ ∇SF(x_k)^T d_k (`>` instead of `≤`) and Printed Eq. (10) writes ∇SF(x_{k+1})^T d_k < σ ∇SF(x_k)^T d_k (`<` instead of `≥`), copying the failure/bracket-update branches of Lewis–Overton line search as the acceptance conditions. Proved that for EVERY differentiable convex objective and EVERY 0 < ρ ≤ σ < 1 (including published ρ = 10^-4, σ = 0.1), the joint feasible step-size set is IDENTICALLY EMPTY; on any 1D convex quadratic, the two open acceptance rays are strictly separated by gap (1 + σ - 2ρ)(-g_0)/h = (5499/5000)(-g_0)/h, rejecting the exact minimizer λ* = -g_0/h while Eq. (9) admits energy-increasing steps and Eq. (10) accepts negative-curvature concave steps violating BFGS secant positivity; (2) Erratum 2 (Misplaced Temperature Divisor `/ 1.2` Outside `exp` in Metropolis Acceptance, Eq. 15, \\label{qvina_eq_13}, lines 667–674): Printed Eq. (15) writes exp(e_i - e_o) / 1.2 instead of exp((e_i - e_o) / 1.2) for e_i ≤ e_o. Proved this produces a jump discontinuity of exact height 1/6 at equal energy (P_printed(e, e) = 5/6 < 1), fails Kolmogorov's 3-cycle criterion by an exact factor 5/6 on EVERY triple e_1 < e_2 < e_3—making detailed balance mathematically IMPOSSIBLE for ANY strictly positive stationary distribution π > 0 on any ≥ 3-state landscape—and exponentially suppresses uphill barrier crossing by (5/6) exp(-(e_o - e_i)/6) (< 1/3 at Δ = 6 kcal/mol, dimensional mismatch); (3) Erratum 3 (Dead-Code Metropolis Loop in Supp. Algorithm 2, lines 1052–1058): Line 1056 evaluates Metropolis(C_cur, C_best) and sets C_cur ← C_best (outside the FirstOrderConsistencyCheck guard) instead of Metropolis(C_cur, C_opt). Proved by induction that C_cur = C_best identically across all iterations, the uphill Metropolis branch is 100% unreachable, and Monte Carlo basin-hopping collapses into pure greedy descent (0 uphill moves in 5,000 steps on the double well, trapped at E = -5 vs repaired reaching global minimum E = -32 with 801 uphill moves); (4) Erratum 4 (First-Order Consistency Check Pitfalls, Eqs. 6–7, \\label{qvina_eq_4} & \\label{qvina_eq_5}, lines 560–574): Proved 1D IVT+MVT soundness alongside three exact structural failures: (4a) 1D false-negative pruning of the unique strict global minimum x* = 2 (f(2) = -32) of f(x) = 3x^4 - 4x^3 - 12x^2 at bracket [-1/2, 3] where both Eqs. 6 and 7 return +1 > 0; (4b) 2D false-positive pass of Eq. (7) at p = 2 on strictly convex SF(x, y) = (x^2 + y^2)/2 between (1, 1) and (2, 1/2) despite strictly positive gradient throughout the segment (coupling total ΔSF with single-coordinate ΔC_p); (4c) non-strict `≤ 0` degeneracy with odd sign(0) = 0 vacuously evaluating Eq. (7) to 0 ≤ 0 on all D - 1 unperturbed coordinates of every single-DOF mutation Eq. (4) (and every equal-energy pair), plus omitted coordinate/neighbor quantifiers; (5) Erratum 5 (Unconstrained Additive Quaternion Update Violates S^3 / SO(3) Isometry, Eqs. 3, 4 & 11, lines 524, 535, 620): Eq. (3) parameterizes orientation via 4 quaternion components (ambient dim 7 + N_rot vs manifold dim 6 + N_rot, written in set braces `{...}`), and unconstrained additive update Eq. (11) along any nonzero tangent d ⊥ q strictly leaves S^3 (‖q + λ d‖^2 = 1 + λ^2 ‖d‖^2 > 1), stretching all ligand bond lengths by 1 + λ^2 ‖d‖^2 (breaking PoseBusters validity), while single-component mutation Eq. (4) preserves unit norm iff δ ∈ {0, -2a}; repaired via Lie-group quaternion multiplication (Euler four-square identity). Additional benchmark & editorial audits documented: censored-median rank shifts in Tables 1–2 footnotes (152→182, 60→72, 86→95) with exact DockGen consistency (85 < 86 ⇒ Med_171 ≥ 2.0 Å); truncation vs rounding in Table 1 (`215/363 = 59.23%` printed `59.22%`), Table 2 (`45/189 = 23.81%` printed `23.80%`), and Fig. 2 (`77/85 = 90.59%` printed `90.58%`); overlapping heavy-atom bin boundary at 15 in Extended Data Fig. 1 caption (line 742: `≤ 15` vs `15–25`); threshold strictness mismatch (line 494 `>` vs Alg. 1 line 1016 `≥`); Supp. Alg. 3 commented-out return and undefined `PocketRanks` (lines 1090–1098); and minor typos (`https://https://` line 862, `\\%20` line 353, Eq. 8 `d_k` vs `d_0` index conflation)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
