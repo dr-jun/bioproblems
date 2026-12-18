@@ -1,0 +1,126 @@
+{
+  "id": "immune-modulation-tumor-microenvironment-bif-11538025015743",
+  "title": "Immune Modulation in the Tumor Microenvironment: Bifurcation Analysis of Cancer-CTL-Monocyte Dynamics",
+  "title_ko": "종양·T세포·단핵구 모형에서 고유값 0이 두 번 나오는 조건",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Hernandez-Lopez E et al. (2025), Immune Modulation in the Tumor Microenvironment: Bifurcation Analysis of Cancer-CTL-Monocyte Dynamics, Bulletin of mathematical biology",
+    "authors": [
+      "Hernandez-Lopez E",
+      "Milne R",
+      "Wang X"
+    ],
+    "year": 2025,
+    "doi": "10.1007/s11538-025-01574-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11538-025-01574-3",
+    "target_ref": "PMC12738628.1 · Eqs. (1)–(8), (10) and the proof of Theorem 2.4 following (11)"
+  },
+  "biological_context": "Tumor cells, cytotoxic T lymphocytes and monocytes interact in a three-dimensional model. Two zero eigenvalues are a candidate signal for a bifurcation that needs further nonlinear tests.",
+  "biological_context_ko": "종양세포와 세포독성 T림프구(cytotoxic T lymphocyte, CTL), 단핵구의 상호작용을 다룹니다. 고유값 0이 두 번 나타나는 점을 찾으려면 특성다항식의 상수항과 일차항을 확인해야 합니다. 실제 분기 유형을 정하려면 비선형 조건도 필요합니다.",
+  "mathematical_statement": "Eliminate M and T in (2) for C>0, h=η+ωC>0 and D=δh−βρ>0. The remaining equation is exactly (8), with the converse under the same hypotheses. For (10), a zero of multiplicity at least two is equivalent to a₀=a₁=0. As correctly stated next to (10), a₁ is the sum of order-two principal minors. The proof of Theorem 2.4 later identifies it with the trace, which is a₂. A positive equilibrium with characteristic polynomial ψ²(ψ+1) distinguishes these. This tests the coefficient identification, leaving the published resultant and bifurcation classification open.",
+  "equations": [
+    "C′=rC(1−bC)(C−γ)−αCT, T′=λC+βMT−δT, M′=ρ−ηM−ωCM",
+    "M=ρ/h, T=λhC/D, Q=r(1−bC)(C−γ)D−αλhC=0",
+    "P(ψ)=ψ³−tr(J)ψ²+a₁ψ−det(J)",
+    "ψ² divides P ⇔ det(J)=a₁=0"
+  ],
+  "open_question": "Which zeros of the published parameter constraint satisfy the corrected spectral and nonlinear nondegeneracy tests for a Bogdanov–Takens bifurcation?",
+  "open_question_ko": "논문이 제시한 매개변수 조건의 해 중 보정한 고유값 조건과 보그다노프·타켄스 분기의 비선형 비퇴화 조건을 함께 만족하는 점은 어디일까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Take (r,b,γ,α,λ,β,δ,ρ,η,ω)=(14,1/2,3/7,4,2,1,3,2,1,1) and C=T=M=1. Then D=4, tr J=−1, det J=0, a₁=0 and the kernel has dimension one."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MonocyteDoubleZero.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MonocyteDoubleZero.lean"
+    ],
+    "certificate_script": "certificates/immune-modulation-tumor-microenvironment-bif-11538025015743/verify.py",
+    "certificate_json": "certificates/immune-modulation-tumor-microenvironment-bif-11538025015743/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Immune Modulation in the Tumor Microenvironment: Bifurcation Analysis of Cancer-CTL-Monocyte Dynamics",
+      "label_ko": "종양·T세포·단핵구 모형에서 고유값 0이 두 번 나오는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Reversible elimination and an exact positive counterexample to the trace substitution",
+      "label_ko": "평형점 소거의 양방향 증명과 행렬 대각합 대입의 반례",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MonocyteDoubleZero.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Compute principal minors, characteristic polynomial, kernel and tangency",
+      "label_ko": "주소행렬식과 특성다항식, 영공간 및 중근 조건 계산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/immune-modulation-tumor-microenvironment-bif-11538025015743/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which zeros of the published parameter constraint satisfy the corrected spectral and nonlinear nondegeneracy tests for a Bogdanov–Takens bifurcation?",
+      "label_ko": "논문이 제시한 매개변수 조건의 해 중 보정한 고유값 조건과 보그다노프·타켄스 분기의 비선형 비퇴화 조건을 함께 만족하는 점은 어디일까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12738628.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738628/",
+    "note": "New BioProblems formalization of PMC12738628.1, Eqs. (1)–(8), (10) and the proof of Theorem 2.4 following (11). Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12738628.1/PMC12738628.1.xml": "14202c116e10c4f93d48944b894b4bdf88797f66e748d3b578c1565756ebad60"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

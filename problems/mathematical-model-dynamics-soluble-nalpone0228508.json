@@ -1,0 +1,127 @@
+{
+  "id": "mathematical-model-dynamics-soluble-nalpone0228508",
+  "title": "A mathematical model for dynamics of soluble form of DNAM-1 as a biomarker for graft-versus-host disease",
+  "title_ko": "조혈모세포 이식 후 가용성 DNAM-1의 누적 농도와 분비량",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Yuki Goshima et al. (2020), A mathematical model for dynamics of soluble form of DNAM-1 as a biomarker for graft-versus-host disease, PloS one",
+    "authors": [
+      "Yuki Goshima",
+      "Shinji Nakaoka",
+      "Kazuteru Ohashi",
+      "Hisashi Sakamaki",
+      "Kazuko Shibuya"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pone.0228508",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0228508",
+    "target_ref": "PMC7010286.1 · Eqs. (1)–(2) and the paragraph interpreting the transient AUC after Eq. (2)"
+  },
+  "biological_context": "After transplantation, the model adds transient and persistent donor components to a residual recipient component. The reported percentage uses only the two donor concentration integrals.",
+  "biological_context_ko": "이식 뒤 혈중 가용성 DNAM-1 농도에는 공여자의 일시적·지속적 성분과 수혜자에게 남은 성분이 섞입니다. 원문 식 (2)는 두 공여자 성분의 농도 곡선하면적(area under the curve, AUC)을 비교합니다. 일정 기간의 누적 분비량을 구하려면 제거량과 처음부터 끝까지의 농도 차이를 함께 계산해야 합니다.",
+  "mathematical_statement": "For the first component of (1), integrate the input minus clearance exactly. Cumulative input per volume equals clearance times concentration AUC only when the endpoint concentrations agree. Thus the literal secretion interpretation following (2) needs qualification. The AUC ratio remains well defined. For positive A,B, prove its range, derivative sign and finite increment. The analysis concerns the definition and does not test clinical associations.",
+  "equations": [
+    "x′=u−μx, u=λ t^(k−1) exp(−t/θ)/(Γ(k) θ^k)",
+    "A=∫₀ᵀ x₁(t)dt, B=∫₀ᵀ x₂(t)dt, R=100A/(A+B)",
+    "∫₀ᵀ u(t)dt = x₁(T)−x₁(0)+μA",
+    "R′=100(A′B−B′A)/(A+B)²"
+  ],
+  "open_question": "Can intermittent total concentrations distinguish the two donor components well enough to estimate a secretion-based fraction with uncertainty bounds?",
+  "open_question_ko": "간헐적으로 측정한 총농도만으로 두 공여자 성분을 구분하고 분비량 비율의 불확실성까지 추정할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Set λ=k=θ=μ=T=1 and x₁(0)=0. The solution x₁(t)=t exp(−t) gives input 1−1/e and AUC 1−2/e."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DonorDNAMBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DonorDNAMBalance.lean"
+    ],
+    "certificate_script": "certificates/mathematical-model-dynamics-soluble-nalpone0228508/verify.py",
+    "certificate_json": "certificates/mathematical-model-dynamics-soluble-nalpone0228508/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A mathematical model for dynamics of soluble form of DNAM-1 as a biomarker for graft-versus-host disease",
+      "label_ko": "조혈모세포 이식 후 가용성 DNAM-1의 누적 농도와 분비량",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Integral balance, explicit gap and exact share sensitivity",
+      "label_ko": "농도 수지식, 분비량과의 차이 및 백분율 변화 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DonorDNAMBalance.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Integrate the unit gamma input and its transient response",
+      "label_ko": "단위 감마 입력과 일시적 농도를 각각 적분",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-model-dynamics-soluble-nalpone0228508/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can intermittent total concentrations distinguish the two donor components well enough to estimate a secretion-based fraction with uncertainty bounds?",
+      "label_ko": "간헐적으로 측정한 총농도만으로 두 공여자 성분을 구분하고 분비량 비율의 불확실성까지 추정할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC7010286.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7010286/",
+    "note": "New BioProblems formalization of PMC7010286.1, Eqs. (1)–(2) and the paragraph interpreting the transient AUC after Eq. (2). Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7010286.1/PMC7010286.1.xml": "670cc24e58c6a6a1b9f89addf5292b58ff020f4c1586abf780866c0b952420e8"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

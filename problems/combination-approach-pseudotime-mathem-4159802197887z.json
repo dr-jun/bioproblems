@@ -1,0 +1,128 @@
+{
+  "id": "combination-approach-pseudotime-mathem-4159802197887z",
+  "title": "A combination approach of pseudotime analysis and mathematical modeling for understanding drug-resistant mechanisms",
+  "title_ko": "타목시펜 내성 모형의 오차 한계와 1% 민감도 해석",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Shigeyuki Magi et al. (2021), A combination approach of pseudotime analysis and mathematical modeling for understanding drug-resistant mechanisms, Scientific reports",
+    "authors": [
+      "Shigeyuki Magi",
+      "Sewon Ki",
+      "Masao Ukai",
+      "Elisa Domínguez-Hüttinger",
+      "Atsuhiko T Naito"
+    ],
+    "year": 2021,
+    "doi": "10.1038/s41598-021-97887-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-021-97887-z",
+    "target_ref": "PMC8445918.1 · Methods, Mathematical simulation and Sensitivity analysis, unnumbered formulas"
+  },
+  "biological_context": "The study fits growth and cell-state proportions during tamoxifen exposure. The 0.1 offset changes how near-zero measurements constrain a fitted prediction.",
+  "biological_context_ko": "타목시펜을 처리한 유방암 세포의 성장률과 세포 상태별 비율을 모형에 맞춥니다. 분모에 더한 0.1은 관측값이 0에 가까울 때 오차에 부여하는 가중치를 바꿉니다. 관측값을 재현하는 여러 매개변수 조합이 존재할 수 있습니다.",
+  "mathematical_statement": "For any finite set of nonnegative observations e, the reported loss vanishes exactly for s=e. Bound every linear combination of prediction errors by Cauchy–Schwarz and exhibit attainment for each weight vector. For a positive differentiable target q and positive reaction rate v, freezing the other rates gives the stated logarithmic derivative. Distinguish it from a one-sided relative change estimator. A constructed example gives a discrepancy without assuming which estimator the software uses. No formula error was found in the two definitions.",
+  "equations": [
+    "L = Σᵢ ((sᵢ−eᵢ)/(eᵢ+0.1))²",
+    "(Σᵢ wᵢ(sᵢ−eᵢ))² ≤ L Σᵢ wᵢ²(eᵢ+0.1)²",
+    "Equality for sᵢ=eᵢ+c wᵢ(eᵢ+0.1)²",
+    "q = (1/7) Σₜ₌₄¹⁰ X(t)/X(t−1)",
+    "d log q / d log v = v q′(v)/q(v)"
+  ],
+  "open_question": "Which reaction rates or combinations are identifiable from the measured growth and state fractions under the original model?",
+  "open_question_ko": "원래 모형에서 성장률과 세포 상태별 비율로 유일하게 정할 수 있는 반응 속도나 그 조합은 무엇일까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two errors of 0.01 at zero observations give L=1/50. For weekly ratios v², the relative quotient at +1% is 2.01 and elasticity is 2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ResistanceFitBounds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ResistanceFitBounds.lean"
+    ],
+    "certificate_script": "certificates/combination-approach-pseudotime-mathem-4159802197887z/verify.py",
+    "certificate_json": "certificates/combination-approach-pseudotime-mathem-4159802197887z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A combination approach of pseudotime analysis and mathematical modeling for understanding drug-resistant mechanisms",
+      "label_ko": "타목시펜 내성 모형의 오차 한계와 1% 민감도 해석",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Sharp linear error bound and logarithmic derivative",
+      "label_ko": "관측 오차 상한과 등호 조건 및 로그 미분",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ResistanceFitBounds.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Three-point sum of squares and a seven-week sensitivity example",
+      "label_ko": "세 관측값의 제곱합 항등식과 7주 성장률 예시",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/combination-approach-pseudotime-mathem-4159802197887z/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which reaction rates or combinations are identifiable from the measured growth and state fractions under the original model?",
+      "label_ko": "원래 모형에서 성장률과 세포 상태별 비율로 유일하게 정할 수 있는 반응 속도나 그 조합은 무엇일까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8445918.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8445918/",
+    "note": "New BioProblems formalization of PMC8445918.1, Methods, Mathematical simulation and Sensitivity analysis, unnumbered formulas. Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8445918.1/PMC8445918.1.xml": "7cbcca1747652fbd2a28aa91476d896ac5720b84ff5c43f280e08d6f0dc9048c"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

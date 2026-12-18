@@ -1,0 +1,125 @@
+{
+  "id": "impact-mild-hyperthermia-tumor-immune-41598025287197",
+  "title": "Impact of mild hyperthermia on tumor-immune dynamics explored through mathematical modeling",
+  "title_ko": "온열 종양·면역 모형의 평형 곡선과 야코비 행렬 보정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Barrera-León AS et al. (2025), Impact of mild hyperthermia on tumor-immune dynamics explored through mathematical modeling, Scientific reports",
+    "authors": [
+      "Barrera-León AS",
+      "Rodríguez-Quiñones L",
+      "De Mendoza AM"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41598-025-28719-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-025-28719-7",
+    "target_ref": "PMC12749650.1 · Eqs. (1)–(10), especially the radical in (8) and J₁₁ in (10)"
+  },
+  "biological_context": "In the mild hyperthermia model, the growth laws for immune effectors x and tumor cells y determine the stationary states. A change to the local slope matrix can change the stability test.",
+  "biological_context_ko": "온열 모형에서 면역세포 수 x와 종양세포 수 y의 변화율이 모두 0인 지점이 평형점입니다. 야코비 행렬(Jacobian matrix)은 각 세포 수를 조금 바꿀 때 두 변화율이 얼마나 달라지는지 나타냅니다. 식 (10)의 첫 항을 바로잡아야 이 기울기를 계산할 수 있습니다.",
+  "mathematical_statement": "Start from (1) with g interpreted as η and γ=1. For μ,x,η positive and y nonnegative, complete the square after clearing η+y. The radical in (8) has squared argument L²+4μx(δx−σ), agreeing with the derived discriminant only when δx=σ. In (10) the extra term −ρηxy/(η+y)² in J₁₁ is strictly negative for positive ρ,η,x,y. Differentiate at fixed y. At a positive equilibrium J₁₁=−σ/x. Substituting x=α(1−βy) recovers the cubic coefficients (3)–(7) under the stated notation. The numerical solver and phase diagrams were not audited.",
+  "equations": [
+    "F=σ+ρxy/(η+y)−μxy−δx, G=αy(1−βy)−xy",
+    "L=σ+x(ρ−δ−μη)",
+    "F=0 ⇔ (2μxy−L)² = L²−4μxη(δx−σ)",
+    "∂F/∂x=−δ+ρy/(η+y)−μy"
+  ],
+  "open_question": "Which reported stability boundaries persist after recomputing the spectrum from (1) across the paper’s temperature-dependent parameters?",
+  "open_question_ko": "식 (1)을 기준으로 온도별 매개변수에서 고유값을 다시 구하면 원문에 제시된 안정성 경계 중 어떤 것이 유지될까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At (σ,ρ,η,μ,δ,α,β)=(1,6,2,1,2,2,1/2) and x=y=1, both rates vanish. The printed and corrected discriminants are 13 and 1. J₁₁ changes from −7/3 to −1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThermalImmuneJacobian.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThermalImmuneJacobian.lean"
+    ],
+    "certificate_script": "certificates/impact-mild-hyperthermia-tumor-immune-41598025287197/verify.py",
+    "certificate_json": "certificates/impact-mild-hyperthermia-tumor-immune-41598025287197/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Impact of mild hyperthermia on tumor-immune dynamics explored through mathematical modeling",
+      "label_ko": "온열 종양·면역 모형의 평형 곡선과 야코비 행렬 보정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Discriminant equivalence and corrected derivative at equilibrium",
+      "label_ko": "판별식이 일치하는 조건과 평형점의 편미분 보정",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ThermalImmuneJacobian.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Independent differentiation of all four entries and cubic reconstruction",
+      "label_ko": "행렬 네 항의 미분과 3차식 계수 재계산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/impact-mild-hyperthermia-tumor-immune-41598025287197/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which reported stability boundaries persist after recomputing the spectrum from (1) across the paper’s temperature-dependent parameters?",
+      "label_ko": "식 (1)을 기준으로 온도별 매개변수에서 고유값을 다시 구하면 원문에 제시된 안정성 경계 중 어떤 것이 유지될까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12749650.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12749650/",
+    "note": "New BioProblems formalization of PMC12749650.1, Eqs. (1)–(10), especially the radical in (8) and J₁₁ in (10). Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12749650.1/PMC12749650.1.xml": "f056045fcd6e443702d3cbd6f552e94ca79800eb5bb5ab8ab136b82add73821d"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "optimal-dosage-protocols-mathematical-synerg-mmu20231303814",
+  "title": "Optimal dosage protocols for mathematical models of synergy of chemo- and immunotherapy",
+  "title_ko": "항암·면역 병용 모형에서 두 제어 변수가 최솟값을 만드는 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Ledzewicz U & Schättler H (2023), Optimal dosage protocols for mathematical models of synergy of chemo- and immunotherapy, Frontiers in immunology",
+    "authors": [
+      "Ledzewicz U",
+      "Schättler H"
+    ],
+    "year": 2023,
+    "doi": "10.3389/fimmu.2023.1303814",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fimmu.2023.1303814",
+    "target_ref": "PMC10834764.1 · Eqs. (1)–(4), Results paragraph on convexity after Fig. 3"
+  },
+  "biological_context": "Two control variables affect the tumor, immune cells and signaling component. The instantaneous Hamiltonian combines the running cost and the rates of change at a fixed state and costate.",
+  "biological_context_ko": "종양과 면역세포, 신호 성분을 기술하는 모형입니다. 해밀토니안(Hamiltonian)은 한 시점의 비용과 각 상태 변화율에 가중치를 곱한 항을 합친 함수입니다. 다른 변수를 고정하면 두 제어 변수에 대해 직선의 기울기만으로 최솟값을 찾을 수 있습니다. 전체 치료 일정의 최적성은 별도 문제입니다.",
+  "mathematical_statement": "Use the normal minimization convention H=Au+Bv+C+p x′+q y′+r z′ for (1)–(4). With state and costate fixed, the dependence on (u,v) is affine, hence both convex and concave. The nonconvexity statement in Results does not hold for this pointwise dependence. On the normalized unit square, each strictly positive slope requires the lower endpoint, each negative one the upper endpoint and each zero slope permits every value in the interval. Prove necessity and sufficiency, including simultaneous ties. No claim of joint convexity, admissibility of a full trajectory or clinical optimality is made.",
+  "equations": [
+    "H(u,v)=H(0,0)+sᵤu+sᵥv",
+    "sᵤ=A−pαx−qκy+rψx, sᵥ=B+qνy",
+    "H(tU+(1−t)V)=tH(U)+(1−t)H(V) for control pairs U,V"
+  ],
+  "open_question": "Can simultaneous zero slopes persist over a positive-length interval under the original state and costate equations and terminal conditions?",
+  "open_question_ko": "원래 상태와 보조변수의 방정식 및 종료 조건을 만족하면서 두 기울기가 동시에 0인 상황이 일정 시간 지속될 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Choose all state and model entries and running weights equal to 1 except the carrying capacity 2, with costate (3,−1,1). Both slopes vanish and H=−1/2 throughout the square."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinationControlAffine.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinationControlAffine.lean"
+    ],
+    "certificate_script": "certificates/optimal-dosage-protocols-mathematical-synerg-mmu20231303814/verify.py",
+    "certificate_json": "certificates/optimal-dosage-protocols-mathematical-synerg-mmu20231303814/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Optimal dosage protocols for mathematical models of synergy of chemo- and immunotherapy",
+      "label_ko": "항암·면역 병용 모형에서 두 제어 변수가 최솟값을 만드는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Affine identity, all pointwise minimizers and the flat case",
+      "label_ko": "일차식과 상수항으로 분해해 기울기가 0인 경우까지 모든 최소점 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinationControlAffine.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Rebuild both slopes and the control Hessian from all three rates",
+      "label_ko": "세 변화율에서 두 기울기와 이차 편미분 행렬 재계산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-dosage-protocols-mathematical-synerg-mmu20231303814/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can simultaneous zero slopes persist over a positive-length interval under the original state and costate equations and terminal conditions?",
+      "label_ko": "원래 상태와 보조변수의 방정식 및 종료 조건을 만족하면서 두 기울기가 동시에 0인 상황이 일정 시간 지속될 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC10834764.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834764/",
+    "note": "New BioProblems formalization of PMC10834764.1, Eqs. (1)–(4), Results paragraph on convexity after Fig. 3. Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10834764.1/PMC10834764.1.xml": "e72b849897305e34e88bd84badbca56e1da90686eb5797913b61209054c2d43a"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

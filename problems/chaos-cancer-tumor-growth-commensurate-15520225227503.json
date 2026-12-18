@@ -1,0 +1,130 @@
+{
+  "id": "chaos-cancer-tumor-growth-commensurate-15520225227503",
+  "title": "Chaos in Cancer Tumor Growth Model with Commensurate and Incommensurate Fractional-Order Derivatives",
+  "title_ko": "분수계 종양 모형의 실수 평형점 9개와 양의 공존점 1개",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Debbouche N et al. (2022), Chaos in Cancer Tumor Growth Model with Commensurate and Incommensurate Fractional-Order Derivatives, Computational and mathematical methods in medicine",
+    "authors": [
+      "Debbouche N",
+      "Ouannas A",
+      "Grassi G",
+      "Al-Hussein AA",
+      "Tahir FR",
+      "Saad KM",
+      "Jahanshahi H",
+      "Aly AA"
+    ],
+    "year": 2022,
+    "doi": "10.1155/2022/5227503",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2022/5227503",
+    "target_ref": "PMC9142312.1 · §2, Eqs. (1), (2), (6), E₃ condition and Fig. 2 spectrum"
+  },
+  "biological_context": "Constant tumor, host and immune populations must make all three right sides vanish. A real algebraic solution can contain negative cell counts. Only one root is strictly positive at the reported parameter triple.",
+  "biological_context_ko": "종양·숙주·면역 세포 수가 모두 일정한 평형점에서는 세 식의 변화율이 동시에 0입니다. 그림 2의 매개변수에서 실수 해 9개 중 7개는 음수 성분이 있고 하나는 원점입니다. 세 집단이 모두 양수인 공존점은 1개입니다.",
+  "mathematical_statement": "Read a,b,c as the exact terminating decimals in §2. The five-point list omits four signed equilibria. Lean verifies four explicit points and five lifts in disjoint z intervals via the intermediate value theorem. The SymPy Gröbner basis of the full ideal leaves nine standard monomials. A second elimination on the nonzero factors isolates five real roots and certifies coordinate signs. At E₃ the guard must exclude a=1, since a≠0 permits a zero denominator. At any positive equilibrium the Jacobian trace is strictly negative, incompatible with the three printed positive real parts. At the exact positive root the cubic discriminant is negative and its real root lies in (−1.34978,−1.34977). The conjugate pair has real part rounding to 0.0712. These are ordinary Jacobian eigenvalues. No fractional stability or chaos conclusion follows here.",
+  "equations": [
+    "f(a,x,y,z)=ax(1−y)(1+z)−x²y",
+    "f(a,x,y,z)=f(b,y,z,x)=f(c,z,x,y)=0",
+    "a=0.7455, b=0.7367, c=0.5619",
+    "On x=−1, z=0, equilibrium ⇔ a≠1 and y=a/(a−1)",
+    "tr J = −(xy+yz+zx) at positive equilibrium",
+    "For a=b=c>0, symmetric positive r satisfies r=√(a/(a+1))"
+  ],
+  "open_question": "How do distinct Caputo orders change the stability boundary of the unique positive equilibrium at these parameters?",
+  "open_question_ko": "세 세포 집단의 카푸토 미분 차수가 서로 다를 때 이 양의 공존점이 안정한 범위는 어떻게 달라질까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The five additional z bands are [−1.212,−1.210], [−1.202,−1.201], [−0.68,−0.67], [0.27,0.28], [0.63,0.64]. Only the last yields positive x,y,z, rounding to (0.5961,0.6718,0.6364)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CaputoTumorTrace.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CaputoTumorTrace.lean"
+    ],
+    "certificate_script": "certificates/chaos-cancer-tumor-growth-commensurate-15520225227503/verify.py",
+    "certificate_json": "certificates/chaos-cancer-tumor-growth-commensurate-15520225227503/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Chaos in Cancer Tumor Growth Model with Commensurate and Incommensurate Fractional-Order Derivatives",
+      "label_ko": "분수계 종양 모형의 실수 평형점 9개와 양의 공존점 1개",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Four face equilibria, five polynomial lifts, the E₃ guard and trace obstruction",
+      "label_ko": "경계 평형점 4개와 구간별 5개 해, 분모 조건과 고유값 부호 검증",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CaputoTumorTrace.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Exact root count, coordinate signs and cubic spectrum at the algebraic equilibrium",
+      "label_ko": "대수적 평형점의 개수·좌표 부호와 고유값 구간 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chaos-cancer-tumor-growth-commensurate-15520225227503/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How do distinct Caputo orders change the stability boundary of the unique positive equilibrium at these parameters?",
+      "label_ko": "세 세포 집단의 카푸토 미분 차수가 서로 다를 때 이 양의 공존점이 안정한 범위는 어떻게 달라질까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC9142312.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9142312/",
+    "note": "New BioProblems formalization of PMC9142312.1, §2, Eqs. (1), (2), (6), E₃ condition and Fig. 2 spectrum. Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9142312.1/PMC9142312.1.xml": "ffd2ab0352afb4baf48407ec939556170e4e8011b6bad2175d58b02c09ad5f9b"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

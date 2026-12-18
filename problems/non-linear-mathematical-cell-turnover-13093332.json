@@ -1,0 +1,125 @@
+{
+  "id": "non-linear-mathematical-cell-turnover-13093332",
+  "title": "A non-linear mathematical model of cell turnover, differentiation and tumorigenesis in the intestinal crypt",
+  "title_ko": "장샘 줄기세포 모형에서 두 평형점이 합쳐지는 유입량",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "epidemiology",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Alberto d'Onofrio & Ian P. M. Tomlinson (2013), A non-linear mathematical model of cell turnover, differentiation and tumorigenesis in the intestinal crypt, arXiv:1309.3332",
+    "authors": [
+      "Alberto d'Onofrio",
+      "Ian P. M. Tomlinson"
+    ],
+    "year": 2013,
+    "doi": "10.1016/j.jtbi.2006.08.022",
+    "arxiv": "1309.3332",
+    "url": "https://arxiv.org/abs/1309.3332",
+    "target_ref": "arXiv:1309.3332 · LaTeX ModNonl and bife, subsection Excess self-renewal"
+  },
+  "biological_context": "In the intestinal crypt model, stem cells supply semi-differentiated cells. Their own renewal can make two fixed points merge as input increases.",
+  "biological_context_ko": "장샘의 줄기세포에서 부분 분화 세포가 유입됩니다. 부분 분화 세포의 자기 재생 확률도 현재 세포 수에 따라 변합니다. 유입량을 고정한 뒤 그 값을 바꾸면 두 평형점이 하나로 합쳐질 수 있습니다.",
+  "mathematical_statement": "Write k=2t₀/t₁. The derivative of the equilibrium input y(1−kβ(y)) vanishes when k(β+yβ′)=1. The printed k(β+β′)=0 fails at the explicit merger. The piecewise example repeats y<y₁ for both plateaux, impossible for distinct values. Use y>y₂ for the high branch. With k=2, y₁=0, y₂=3 and the constructed β below, prove the exact count on the entire nonnegative half-line for every U>0. There are two fixed points below 1/4, one at 1/4 and strict one-step growth everywhere above it. This count concerns this specialization.",
+  "equations": [
+    "y₊ = kβ(y)y+U, U=2α₂x held constant",
+    "U′(y) = 1−k(β(y)+yβ′(y))",
+    "β(y)=min(1/4+y/8,5/8), y≥0",
+    "y₊=y ⇔ 0<y<2 and (y−1)²=1−4U for U>0"
+  ],
+  "open_question": "Which shape conditions ensure a unique merger and the same basins of attraction for smooth renewal functions?",
+  "open_question_ko": "매끄러운 자기 재생 함수에서는 어떤 조건이 있어야 평형점이 한 번만 합쳐지고 같은 범위에서 수렴할까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At U=3/16 the roots are 1/2 and 3/2. At U=1/4 the only root is 1, where the printed test gives 1 instead of 0."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CryptRenewalFold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CryptRenewalFold.lean"
+    ],
+    "certificate_script": "certificates/non-linear-mathematical-cell-turnover-13093332/verify.py",
+    "certificate_json": "certificates/non-linear-mathematical-cell-turnover-13093332/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A non-linear mathematical model of cell turnover, differentiation and tumorigenesis in the intestinal crypt",
+      "label_ko": "장샘 줄기세포 모형에서 두 평형점이 합쳐지는 유입량",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Product rule correction and the complete fixed-point count for a capped ramp",
+      "label_ko": "곱의 미분 보정과 구간별 고정점 개수 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CryptRenewalFold.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check the two branch values, critical input and multipliers",
+      "label_ko": "두 구간의 연결값과 임계 유입량 및 기울기 확인",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/non-linear-mathematical-cell-turnover-13093332/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which shape conditions ensure a unique merger and the same basins of attraction for smooth renewal functions?",
+      "label_ko": "매끄러운 자기 재생 함수에서는 어떤 조건이 있어야 평형점이 한 번만 합쳐지고 같은 범위에서 수렴할까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "1309.3332",
+    "upstream_url": "https://arxiv.org/abs/1309.3332",
+    "note": "New BioProblems formalization of arXiv:1309.3332, LaTeX ModNonl and bife, subsection Excess self-renewal. Findings refer to this text. Constructed cases are mathematical tests. No author-issued correction or clinical effect is implied.",
+    "source_sha256": {
+      "https://arxiv.org/src/1309.3332": "bcb495d4faa434d66b4dade1aad8cfa7cc54733d4649c1bf07cc38c74d9d3d5a"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
