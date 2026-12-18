@@ -1,0 +1,120 @@
+{
+  "id": "optimized-brute-force-algorithms-bifurcation-170505647",
+  "title": "Optimized brute-force algorithms for the bifurcation analysis of a spin-glass-like neural network model",
+  "title_ko": "[뇌과학] 스핀글래스형 이진 신경망의 분기 해석을 위한 최적화 전수탐색 알고리즘·전이확률행렬·대칭성 붕괴·Goles-Chacc 주기 상계 및 원논문 4개 수식 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Diego Fasoli & Stefano Panzeri (2017), Optimized brute-force algorithms for the bifurcation analysis of a spin-glass-like neural network model, arXiv:1705.05647 (Physical Review E 99, 012316, doi:10.1103/PhysRevE.99.012316)",
+    "authors": [
+      "Diego Fasoli",
+      "Stefano Panzeri"
+    ],
+    "year": 2017,
+    "doi": "10.1103/PhysRevE.99.012316",
+    "arxiv": "1705.05647",
+    "url": "https://arxiv.org/abs/1705.05647",
+    "target_ref": "arXiv:1705.05647 (q-bio.NC) · Phys. Rev. E 99, 012316 · Eqs. (1)–(9), Figs. 1–5, Table 1, Appx. A"
+  },
+  "biological_context": "Finite-size cortical and artificial neural circuits exhibit rich nonlinear dynamical regimes—including multistability (discrete saddle-node bifurcations), neural oscillations of stimulus-dependent period (discrete Andronov–Hopf and limit-point-of-cycles transitions), and spontaneous intra-population symmetry-breaking (branching-point bifurcations)—governed by external inputs and excitatory–inhibitory (E–I) synaptic connectivity. While classical bifurcation theory and numerical continuation tools (MatCont, XPPAUT) rely on smooth Jacobians or continuous-time differential inclusions, widely used discrete-time binary firing-rate (spin-glass-like) neural networks with discontinuous Heaviside activation functions violate smoothness at the firing threshold V_i = θ_i. Moreover, biological cortical connectivity is strongly sparse (~10^-6–10^-7 cortex-wide and ~0.2–0.4 between linked cortical areas), enabling exact local dependency pruning. Diego Fasoli & Stefano Panzeri (2017, arXiv:1705.05647; Phys. Rev. E 99, 012316) develop a semi-analytical framework for finite-size binary spin-glass neural networks with arbitrary (generally asymmetric) connectivity matrices J: inverting the 2^N × 2^N state-to-state transition probability matrix P yields exact analytical multistability and oscillation bifurcation diagrams in stimulus space, paired with a sparsity-exploiting backtracking algorithm that builds candidate stationary and periodic solutions incrementally along neuron dependency sets Q_j and overlap sets R_j.",
+  "biological_context_ko": "유한 크기 대뇌 피질 및 인공 신경회로는 외부 자극과 흥분성–억제성(E–I) 시냅스 연결 구조에 따라 다중안정성(이산 안장-마디 분기), 자극 의존적 주기를 갖는 신경 진동(이산 안드로노프-호프 및 극한주기 안장-마디 분기), 그리고 자발적 집단 내 대칭성 붕괴(분기점 분기) 등 풍부한 비선형 동역학을 보입니다. 고전적 분기이론과 수치 연속 도구(MatCont, XPPAUT)는 매끄러운 야코비안 또는 연속시간 미분포함식에 의존하므로, 발화 문턱값 V_i = θ_i에서 불연속인 헤비사이드 활성함수를 사용하는 이산시간 이진 발화율(스핀글래스형) 신경망에는 직접 적용할 수 없습니다. 또한 생물학적 피질 시냅스 연결은 극도로 희소(전 피질 평균 10^-6–10^-7, 피질 영역 간 경로 ~0.2–0.4)하므로 뉴런별 국소 의존집합에 기반한 가지치기가 가능합니다. Diego Fasoli와 Stefano Panzeri(2017, arXiv:1705.05647; Phys. Rev. E 99, 012316)는 임의의 비대칭 연결행렬 J를 갖는 유한 크기 이진 스핀글래스 신경망에 대해 2^N × 2^N 상태-전이 확률행렬 P를 역산하여 자극 공간의 다중안정성·진동 분기도를 해석적으로 유도하고, 뉴런 의존집합 Q_j와 중첩집합 R_j를 따라 후보 해를 점진적으로 구축·가지치기하는 희소 최적화 전수탐색 알고리즘을 제안했습니다.",
+  "mathematical_statement": "For the discrete-time binary spin-glass-like neural network model and sparse bifurcation algorithms of Fasoli & Panzeri (2017, arXiv:1705.05647, Eqs. 1–9, Figs. 1–5, Table 1, Appx. A): (1) **Binary Heaviside Dynamics, Markov Transition Kernel `P`, `sgn(0)` Boundary Audit & Verbatim Erratum 4 (Eqs. 1–3; SubSec. 2.1, Fig. 1 caption, SubSec. 2.3.2)**: prove exact algebraic equivalence of Eq. (3)'s `P(ν'|ν) = 2^{-N} ∏_j [1 + (-1)^{ν'_j} sgn(θ_j - V_j)]` with the Kronecker delta `1_{ν' = F(ν)} ∈ {0, 1}`, exact Markov column-stochasticity `∑_{ν' ∈ {0,1}^N} P(ν'|ν) = 1` for every sign convention `sgnFn`, exact necessity and sufficiency of Fasoli & Panzeri's right-continuous `paperSgn(0) = +1` (lines 302–306) on the threshold boundary `V_j = θ_j` whereas standard `stdSgn(0) = 0` breaks determinism (`1/2 ∉ {0, 1}`, `N = 1` witness), plus **Verbatim Erratum 4** proving (4a) division by zero `1/M_i` at `M = 0` (`M ∈ [0, N-1]` in Fig. 1 caption) where even the regularized zero-synapse dynamics admits a unique stationary state (`card = 1 ≠ 2`) for every threshold `θ`, refuting Fig. 1 caption's 'two stationary states, `∀ M, N`' (contrasted with `M ≥ 1` where both `0...0` and `1...1` are stationary), and (4b) line 524's verbatim presynaptic threshold index typo `ν_j(t) = H(V_j(t) - θ_i)` using postsynaptic `θ_i` instead of `θ_j`; (2) **Stationary-State Hypercube Inequalities, Shared-Stimulus Range `(Λ_I, Ξ_I]` & Multistability Coexistence Geometry (Eqs. 4–6; SubSec. 2.2.1)**: prove exact inversion `P(ν|ν) = 1 ↔ ∀ j, (ν_j = 0 → I_j ≤ I*_j) ∧ (ν_j = 1 → I_j > I*_j)`, universal non-emptiness and convexity of every state's stationary box `S(ν) ⊂ ℝ^N`, exact extended-real (`EReal`) shared-stimulus interval `(Λ_I, Ξ_I]` handling empty active/silent index sets with feasibility equivalence `∃ I_val, groupStationary ↔ Λ_I < Ξ_I`, exact pairwise coexistence criterion on disagreeing coordinates, and convexity of every `M`-fold multistability coexistence region; (3) **Periodic Orbits, Oscillation Range `(Φ_I, Ψ_I]`, Goles–Chacc Symmetric Period-`≤ 2` Theorem & Verbatim Erratum 2 (Eq. 7; SubSec. 2.2.2, 2.4.2, 4.2, `[GolesChacc1985]`)**: prove exact Eq. (7) inversion and `EReal` interval `(Φ_I, Ψ_I]`, monotonic feasible-region shrinkage under added orbit constraints (formalizing lines 1427–1434), universal primitive period bound `2 ≤ T ≤ 2^N` and equivalence `Injective orbit ↔ ∀ t ≠ 0, orbit t ≠ orbit 0`, exact Goles–Chacc quadratic Lyapunov proof that every symmetric network (`J = J^T`, `M_i > 0`) admits ONLY periods `T ∈ {1, 2}` even with non-uniform `M_i` and on exact thresholds `V_i = θ_i`, plus **Verbatim Erratum 2** proving that omitting pairwise distinctness / primitivity in Eq. (7) and `SubSec. 2.4.2` falsely admits repeated stationary states (`constOrbit T ν` for all `T ≥ 2`) and doubled sub-period cycles (`doubledPeriod2Orbit a b` for `T = 4`); (4) **Exact Oscillation Combinatorics `n_O(M)`, Exact Asymptotic `n_O(M) ~ e (M - 1)!` & Verbatim Erratum 1 (Appx. A, Sec. 1, SubSec. 2.3.2, 4.2)**: prove exact counts `n_O(2) = 1`, `n_O(4) = 20`, `n_O(8) = 16064`, `n_O(16) = 3809950976992`, Appendix A's algebraic generating-function identity `∑_{k=2}^M C(M,k) x^{k-1} = ((1+x)^M - M x - 1)/x`, exact index-reversal `n_O(M)/(M-1)! = ∑_{j=0}^{M-2} (M/(M-j))/j!`, sharp non-asymptotic sandwich `e < n_O(M)/(M-1)! ≤ e + 1/(M-1) + e/(M-2)` for all `M ≥ 4` (`N ≥ 2`), and exact limit `Tendsto oscRatio atTop (nhds (exp 1))`, proving **Verbatim Erratum 1** refuting Appendix A's claim `n_O(M) ~ (M - 1)!` (missing multiplicative factor `e = exp(1) ≈ 2.7182818285` lost by dropping `(1 + 1/x)^M → e` at the saddle point `x ≈ M`); (5) **Sparse Backtracking/Pruning Algorithm, Exact Union-Size Identity `L_j`, Soundness/Completeness & Verbatim Erratum 3 (SubSec. 2.4.1–2.4.2, Figs. 1–2, Sec. 4)**: prove `Q_j = insert j (inNeighbors J j)` with `|Q_j| ≥ 1` always (refuting line 640's 'when `Q_1` is empty'), exact dichotomy `|Q_j| = M_j` vs `M_j + 1`, exact telescoping length `L_j = |⋃_{n ≤ j} Q_n|` with `L_{N-1} = N`, locality soundness and exact pruning/completion count `2^{N - |U|}`, guaranteed `1 ≤ max_j(|Q_j| - |R_j|) ≤ N` making `Z_exact = N / max_j(|Q_j| - |R_j|) ∈ [1, N]` always finite, plus **Verbatim Erratum 3** proving that the paper's approximated crossover `Z = N / max_j(M_j - |R_j|)` (lines 731, 892, 1297) divides by zero (`max_j(M_j - |R_j|) = 0`) on every topologically ordered feedforward DAG/chain (while `Z_exact = N`), yields negative step exponent `M_{N-1} - |R_{N-1}| = -1 < 0` on the paper's directed ring (lines 658–662), and overestimates the ring crossover by `2×` (`Z = N` vs `Z_exact = N/2`); (6) **Homogeneous Two-Population Fully-Connected E–I Networks (Eq. 8; Sec. 3, SubSec. 4.3)**: prove exact excitatory stationary symmetry protection for `J_EE ≥ 0` and zero self-connections, exact reduced candidate-set cardinality `|S_red| = 2^{1 + N_I}`, and spontaneous inhibitory symmetry-breaking for `J_II < 0` with exact positive strip width `(-J_II)/(N_E + N_I - 1) > 0` and `C(N_I, k_I)` simultaneous coexisting stationary states; (7) **Concrete Small-Network (`N = 2, 3`) & Published-Paper (`N = 4, 6, 8` Figs. 3–4, Table 1) Witnesses**: verify `N = 2` bistability half-open window `(-9, 1]`, `N = 2` asymmetric E–I maximal period-`4` cycle, `N = 3` directed ring dual period-`3` cycles, Fig. 4 `N = 4` tristability (`0000, 1101, 1110`) coexisting with excitatory symmetry-breaking period-`2` cycle (`0100 ↔ 1000`) at `(0, -30)` and discrete Andronov–Hopf period-`3` emergence (`0000 → 1100 → 1111 → 0000`) at `(11, -30)`, plus Table 1's exact all-plane oscillation periods (`N = 4: {2}`, `N = 6: {2, 4}`, `N = 8: {2}`).",
+  "equations": [
+    "V_i(t+1) = (1 / M_i) ∑_{j=0}^{N-1} J_{ij} H(V_j(t) - θ_j) + I_i,   P(ν'|ν) = 2^{-N} ∏_j [1 + (-1)^{ν'_j} sgn(θ_j - V_j)] = 1_{ν' = F(ν)}",
+    "P(ν|ν) = 1  ⇔  (ν_j = 0 ⇒ I_j ≤ I*_j) ∧ (ν_j = 1 ⇒ I_j > I*_j),   I ∈ (Λ_I, Ξ_I]  (EReal)",
+    "E(x, y) = -∑_{i,j} J_{ij} x_i y_j + ∑_i M_i (θ_i - I_i)(x_i + y_i)  ⇒  J = J^T, M_i > 0 ⇒ T ∈ {1, 2}",
+    "n_O(M) = ∑_{k=2}^M C(M, k) (k - 1)!,   e < n_O(M)/(M - 1)! ≤ e + 1/(M - 1) + e/(M - 2)  (M ≥ 4)  ⇒  n_O(M) ~ e (M - 1)!",
+    "L_j = |⋃_{n ≤ j} Q_n|,   Z_exact = N / max_j (|Q_j| - |R_j|) ∈ [1, N],   |S_red| = 2^{1 + N_I},   Ξ_I - Λ_I = |J_II| / (N_E + N_I - 1)"
+  ],
+  "open_question": "Developing polynomial- or sub-exponential-time algorithms for exact bifurcation analysis of general dense asymmetric binary neural networks (beyond homogeneous multi-population symmetries), determining tight topology-dependent a priori upper bounds on the effective maximum oscillation period T_max for arbitrary asymmetric sparse connectivity matrices J, and rigorously quantifying how discretizing smooth graded firing-rate activation functions into binary Heaviside step functions preserves or simplifies bifurcation complexity across large-scale cortical connectomes remain open.",
+  "open_question_ko": "균질 다집단 대칭 구조를 넘어서는 일반 조밀 비대칭 이진 신경망에 대한 효율적(준지수/다항시간) 정확 분기해석 알고리즘의 개발, 임의의 비대칭 희소 연결행렬 J에 대해 유효 최대 진동주기 T_max의 정밀한 사전 상계를 위상 구조로부터 도출하는 문제, 그리고 연속(등급) 발화율 모형을 이산 이진 헤비사이드 활성함수로 이산화할 때 대규모 피질 연결망의 분기 복잡도가 어느 정도 보존되거나 단순화되는지 정량 규명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete spin-glass neural network witnesses in Lean 4 (`witnessBistableNet2`, `witnessOscEINet2`, `witnessRingNet3`, `witnessFig3FCNet4`, `witnessTable1Net4`, `chainMatrix`, `ringMatrix`) and SymPy+NumPy: `N = 2` bistable half-open window `(-9, 1]` with coexisting period-2 cycle, `N = 2` asymmetric E-I maximal period-4 cycle (`00 -> 10 -> 11 -> 01 -> 00`), `N = 3` directed excitatory ring dual period-3 cycles, Fig. 4 `N = 4` tristability (`0000, 1101, 1110`) coexisting with excitatory symmetry-breaking period-2 cycle (`0100 <-> 1000`) at `(0, -30)` and period-3 emergence at `(11, -30)`, Table 1 exact all-plane period spectra (`N = 4: [2]`, `N = 6: [2, 4]`, `N = 8: [2]`), `oscCount 4 = 20`, `oscCount 16 = 3809950976992`, and explicit DAG (`maxDeltaPaper = 0`) / ring (`Z_paper = 2 * Z_exact`) errata witnesses."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpinGlassNeuralBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpinGlassNeuralBifurcation.lean"
+    ],
+    "certificate_script": "certificates/optimized-brute-force-algorithms-bifurcation-170505647/verify.py",
+    "certificate_json": "certificates/optimized-brute-force-algorithms-bifurcation-170505647/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Discrete-time spin-glass neural network bifurcation theory: transition kernel P, hypercube geometry, Goles-Chacc period-2 bound, exact e*(M-1)! orbit asymptotics, sparse pruning complexity, E-I symmetry breaking & 4 verbatim errata",
+      "label_ko": "이산시간 스핀글래스 신경망 분기이론: 전이확률행렬 P·초입방체 기하·Goles-Chacc 주기 2 상계·e*(M-1)! 진동수 점근법칙·희소 가지치기 복잡도·E-I 대칭성 붕괴 및 원논문 4개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (Heaviside dynamics / Markov kernel / sgn(0) boundary audit, stationary hypercube & multistability geometry, periodic orbits & Goles-Chacc symmetric period-<=2 theorem, exact oscillation combinatorics & e*(M-1)! asymptotics, sparse pruning L_j union-size / soundness / crossover complexity, homogeneous two-population E-I symmetry protection & inhibitory symmetry breaking, and concrete N = 2, 3, 4 / Fig. 3-4 / Table 1 witnesses) plus 4 verbatim-verified mathematical errata are formally proved in Lean 4 & SymPy+NumPy; general dense-network fast algorithms, a priori T_max topology bounds, and discrete-vs-graded complexity comparison remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 spin-glass neural bifurcation theorem suites and 4 verbatim-verified errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 스핀글래스 신경망 분기 정리군 및 원논문 4개 수식 오류감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpinGlassNeuralBifurcation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy numerical verification of all 7 theorem suites, Fig. 3-4 & Table 1 exact bifurcation diagrams, and 4 verbatim-verified errata",
+      "label_ko": "7개 정리군, Fig. 3-4·Table 1 정확 분기도 및 원논문 4개 수식 오류감사 항목에 대한 SymPy 기호·NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimized-brute-force-algorithms-bifurcation-170505647/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 38fc384a7f0b)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Fast bifurcation algorithms for general dense asymmetric binary networks, tight a priori T_max bounds, and discrete-vs-graded dynamical complexity comparison",
+      "label_ko": "일반 조밀 비대칭 이진 신경망 고속 분기해석 알고리즘, 정밀 사전 T_max 상계 및 이산-연속 활성함수 복잡도 비교",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open algorithmic and dynamical-systems problems identified in SubSec. 4.3 (Future Directions) of Fasoli & Panzeri (2017)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1705.05647",
+    "upstream_url": "https://arxiv.org/abs/1705.05647",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Diego Fasoli & Stefano Panzeri (2017), Optimized brute-force algorithms for the bifurcation analysis of a spin-glass-like neural network model, arXiv:1705.05647 (Phys. Rev. E 99, 012316, DOI:10.1103/PhysRevE.99.012316; audited directly against Article.tex), authored by @dr-jun. Documents 4 rigorously proved verbatim mathematical errata (with exact Lean 4 & SymPy counterexamples and repaired theorems) plus minor verbatim editorial inconsistencies: (1) Erratum 1 (Missing Factor of e = exp(1) in Appendix A Asymptotic Enumeration of Oscillations; Sec. 1 line 131, SubSec. 2.3.2 line 514, SubSec. 4.2 line 1389, Appx. A lines 1538–1547): Appendix A evaluates n_O(M) = ∑_{k=2}^M C(M,k)(k-1)! = ∫_0^∞ [((1+x)^M - M x - 1)/x] e^{-x} dx and asserts asymptotically '~ ∫_0^∞ x^{M-1} e^{-x} dx = (M-1)!' (ending with QED). Replacing (1+x)^M by x^M inside the integral drops the saddle-point factor (1 + 1/x)^M → e at x ≈ M (equivalently substituting u = 1 + x yields e · Γ(M, 1) ~ e (M-1)!). In fact, n_O(M)/(M-1)! = ∑_{j=0}^{M-2} (M/(M-j))/j! satisfies e < n_O(M)/(M-1)! ≤ e + 1/(M-1) + e/(M-2) for every M ≥ 4 (every N ≥ 2) and converges strictly to e = exp(1) ≈ 2.7182818285 ≠ 1 (already n_O(M) > 2(M-1)! for all M ≥ 3); (2) Erratum 2 (Omitted Pairwise-Distinctness / Primitivity Condition in Eq. 7 & SubSec. 2.4.2; lines 441–464, 851–879): SubSec. 2.2.2 asserts verbatim that any closed sequence ν(0) → … → ν(T) = ν(0) is an actual oscillatory solution of period T ∈ {2, …, 2^N} if every transition satisfies P(ν(t+1)|ν(t)) = 1, and SubSec. 2.4.2's sparse search filters only circular-shift duplicates. Without pairwise distinctness (Function.Injective orbit, equivalently ν(t) ≠ ν(0) for 0 < t < T under determinism), every stationary fixed point repeated T ≥ 2 times (constOrbit T ν) and every doubled sub-period cycle (e.g., A → B → A → B → A for T = 4) falsely satisfies Eq. (7) and is returned as a period-T oscillation; (3) Erratum 3 (Complexity Crossover Z = N / max_j(M_j - |R_j|) Division by Zero on Feedforward DAGs, Negative Step Exponents, 2× Error on Rings & Non-Empty Q_1; lines 640, 687, 731, 892–894, 1297): approximating exact step bit-growth |Q_j| - |R_j| by M_j - |R_j| drops the self-index +1 whenever J_{jj} = 0 (explicitly assumed for biological networks, lines 989–991). Consequently: (a) on every topologically ordered strictly lower-triangular feedforward DAG/chain (J_{jk} ≠ 0 ⇒ k < j), M_j - |R_j| = 0 for every j so max_j(M_j - |R_j|) = 0 and Z = N/0 divides by zero, whereas exact Z_exact = N / max_j(|Q_j| - |R_j|) = N is always finite in [1, N] since 0 ∈ Q_0 and R_0 = ∅ force max_j Δ_j ≥ 1; (b) on the paper's own directed ring example (lines 658–662, N ≥ 3), M_{N-1} - |R_{N-1}| = 1 - 2 = -1 < 0 (negative bit-length approximation!) and Z_paper = N = 2 · Z_exact overestimates the true exponential crossover N/2 by 2×; (c) line 640 states '(when Q_1 is empty, the algorithm checks the condition directly on the states in S)', whereas 1 ∉ P_1 forces 1 ∈ Q_1 and |Q_j| ≥ 1 ALWAYS (the vacuous-extension condition is Q_1 \\ R_1 = ∅); (4) Erratum 4 (Zero In-Degree Normalization Singularity 1/M_i at M = 0 in Eqs. 1, 3–5, 7 & Fig. 1 Caption Contradiction + Line 524 Presynaptic Threshold Index Typo): (4a) Fig. 1 caption (lines 710–716) specifies incoming degree M ∈ [0, N-1] and claims 'the network has two stationary states, ∀ M, N'; at M = 0 (also occurring with positive probability in sparse random networks, Eq. 9), 1/M_i divides by zero, and even under the unique physically regularized zero-synapse dynamics V_i(t+1) = I_i = 0 there is a UNIQUE stationary state ν*_i = H(-θ_i) (card = 1 ≠ 2) for every threshold vector θ; (4b) SubSec. 2.3.2 line 524 writes ν_j(t) = H(V_j(t) - θ_i) using postsynaptic index θ_i instead of presynaptic θ_j (Eq. 1), yielding wrong updates whenever θ_i ≠ θ_j (witness V_0 = 2, θ_0 = 1, θ_1 = 3). Minor verbatim editorial inconsistencies also noted: line 946 cites SubSec. Fully-Connected-Networks twice instead of Sparse-Random-Networks; line 530 writes 'set O' (single oscillation symbol) instead of script-O; Eqs. (6)–(7) half-open intervals (Λ_I, Ξ_I] and (Φ_I, Ψ_I] require extended-real conventions max ∅ = -∞, min ∅ = +∞ (open at +∞) for homogeneous states or single-neuron stimulus groups; lines 725, 955, 1186 print backslash '\\' instead of division slash '/'."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
