@@ -1,0 +1,113 @@
+{
+  "id": "optimal-control-medical-drug-nonlocal-250309208",
+  "title": "Optimal Control of Medical Drug in a Nonlocal Model of Solid Tumor Growth",
+  "title_ko": "비국소 고형암 모형의 최소 투약 비용",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 79,
+  "source": {
+    "citation": "Bouhamidi Abderrahman et al. (2025), Optimal Control of Medical Drug in a Nonlocal Model of Solid Tumor Growth, arXiv:2503.09208",
+    "authors": [
+      "Bouhamidi Abderrahman",
+      "El Harraki Imad",
+      "Melouani Yassine"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2503.09208",
+    "url": "https://arxiv.org/abs/2503.09208",
+    "target_ref": "arXiv:2503.09208 (math.OC) · system0, Jcost, OC_problem, assumptions A1–A9 and thm:optimal_control"
+  },
+  "biological_context": "This paper presents a mathematical framework for optimizing drug delivery in cancer treatment using a nonlocal model of solid tumor growth. We present a coupled system of partial differential equations that incorporate long-range cellular interactions through integral terms and drug-induced cell death.",
+  "biological_context_ko": "투약 여부만 구별하는 허용 반응함수에서는 약물량을 계속 줄여도 효과가 같아 최솟값에 도달하지 못합니다.",
+  "mathematical_statement": "This paper presents a mathematical framework for optimizing drug delivery in cancer treatment using a nonlocal model of solid tumor growth. We present a coupled system of partial differential equations that incorporate long-range cellular interactions through integral terms and drug-induced cell death. Under A1–A9 as printed the full cost need not attain its infimum. A10 is not invoked in the existence theorem.",
+  "equations": [
+    "Γ(I,d)=1_{I>0}d",
+    "G=exp(−x²/(1+4t))/√(1+4t)",
+    "d=G exp(∫₀ᵗ1_{I>0})"
+  ],
+  "open_question": "The optimal control problem is then formulated to minimize tumor size while accounting for drug toxicity constraints.",
+  "open_question_ko": "논문이 명시한 조건만으로 종양량과 투약 비용 합의 최솟값을 달성하는 일정이 존재하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Gaussian initial densities and controls 1/n on the unit interval."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NonlocalDoseInfimum.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NonlocalDoseInfimum.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-control-medical-drug-nonlocal-250309208/verify.py",
+    "certificate_json": "certificates/optimal-control-medical-drug-nonlocal-250309208/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The optimal control problem is then formulated to minimize tumor size while accounting for drug toxicity constraints.",
+      "label_ko": "논문이 명시한 조건만으로 종양량과 투약 비용 합의 최솟값을 달성하는 일정이 존재하는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB14Analysis_v1.0.0.md",
+      "note": "Under A1–A9 as printed the full cost need not attain its infimum. A10 is not invoked in the existence theorem. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB14Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Box scaling, strict energy gain, infimum separation and convex quadratic comparison.",
+      "label_ko": "형식증명 (Lean 4) · 비국소 고형암 모형의 최소 투약 비용",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NonlocalDoseInfimum.lean",
+      "note": "Box scaling, strict energy gain, infimum separation and convex quadratic comparison."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Heat profile, active solution, cost scaling and limiting energy.",
+      "label_ko": "수치·기호 검증 (SymPy) · 비국소 고형암 모형의 최소 투약 비용",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-medical-drug-nonlocal-250309208/verify.py",
+      "note": "Heat profile, active solution, cost scaling and limiting energy."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2503.09208",
+    "upstream_url": "https://arxiv.org/abs/2503.09208",
+    "note": "Under A1–A9 as printed the full cost need not attain its infimum. A10 is not invoked in the existence theorem. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Box-constrained time inputs and positive weights, spatial domain R^N. Test attainment of the full objective with exactly the assumptions cited by the optimal-control theorem.",
+    "seed_open_question": "The optimal control problem is then formulated to minimize tumor size while accounting for drug toxicity constraints.",
+    "seed_mathematical_statement": "This paper presents a mathematical framework for optimizing drug delivery in cancer treatment using a nonlocal model of solid tumor growth. We present a coupled system of partial differential equations that incorporate long-range cellular interactions through integral terms and drug-induced cell death.",
+    "seed_detail_sha256": "57ea61bc6b514f5995ebd8c917b68a893c631c50d9a2e817e6bc2bff83cb5272",
+    "scope_fixed_at": "2026-12-18T19:47:12.734205+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2503.09208": "3abf117b8668ee88f60dd4c212b500f4694fc613698944450cc56f226d4138be"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB14Analysis_v1.0.0.md",
+    "proof_note_sha256": "2a907ded728bc8afbc742173d62cac7ae28f9298e164de5aa3d947448989f806"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
