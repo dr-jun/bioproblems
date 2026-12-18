@@ -1,0 +1,125 @@
+{
+  "id": "proliferation-dynamics-acute-myeloid-41467017023765",
+  "title": "Proliferation dynamics of acute myeloid leukaemia and haematopoietic progenitors competing for bone marrow space",
+  "title_ko": "급성 골수성 백혈병과 조혈세포의 DNA 합성기 진입률",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "O Akinduro et al. (2018), Proliferation dynamics of acute myeloid leukaemia and haematopoietic progenitors competing for bone marrow space, Nature communications",
+    "authors": [
+      "O Akinduro",
+      "T S Weber",
+      "H Ang",
+      "M L R Haltalli",
+      "N Ruivo"
+    ],
+    "year": 2018,
+    "doi": "10.1038/s41467-017-02376-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-017-02376-5",
+    "target_ref": "Nature communications · PMID:29410432 · PMC5802720 · Methods, Measuring the proportion of cells entering S phase per hour, and Equa on days 18–24"
+  },
+  "biological_context": "The single-label count includes cells already in S phase. The dual-label gate measures new entrants under the stated short-interval assumptions.",
+  "biological_context_ko": "단일 표지로 센 세포에는 시작할 때 이미 DNA 합성기(S phase)에 있던 세포가 포함됩니다. 짧은 구간의 선형 모형에서 이 초기값의 영향을 계산했습니다.",
+  "mathematical_statement": "For s,n>0 the uncentered quotient tends to positive infinity as t decreases to zero. Subtracting baseline gives the exact rate and a finite right limit. The negative-first/positive-second gate removes retained positives. The two 72-hour trapezoids give the factor 36 in the displacement calculation.",
+  "equations": [
+    "B(t)=s+rn t",
+    "B(t)/(nt)=r+s/(nt)",
+    "[B(t)−B(0)]/(nt)=r",
+    "36p(x+2y+z)−(z−x)"
+  ],
+  "open_question": "How large is the rate bias when labelled cells can leave and re-enter during the observation window?",
+  "open_question_ko": "관찰 구간 안에 세포가 합성기를 벗어났다가 다시 들어오면 진입률 추정에 얼마나 큰 오차가 생길까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For s=10,n=100,r=1/50 the count at t=1 is 12. Baseline subtraction gives 1/50."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowLabelSlope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowLabelSlope.lean"
+    ],
+    "certificate_script": "certificates/proliferation-dynamics-acute-myeloid-41467017023765/verify.py",
+    "certificate_json": "certificates/proliferation-dynamics-acute-myeloid-41467017023765/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Proliferation dynamics of acute myeloid leukaemia and haematopoietic progenitors competing for bone marrow space",
+      "label_ko": "급성 골수성 백혈병과 조혈세포의 DNA 합성기 진입률",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. The displayed single-label limit lacks baseline subtraction. The prose mentions double positives where the equation uses EdU−BrdU+. The analysis follows the new-entrant gate in the equation. The displacement factor 36 is consistent."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove divergence, the centered limit and gate distinction",
+      "label_ko": "원식 발산 반례와 초기값 보정, 이중 표지 판정 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowLabelSlope.lean",
+      "note": "방법 절의 단일 표지 식은 초기 합성기 세포가 있으면 양의 무한대로 발산합니다. 시작값을 빼면 정확한 진입률이 나옵니다. 이중 표지 설명의 양성·양성 집단과 수식의 음성·양성 집단도 구별했습니다. 별도 이탈 세포 추정식의 계수 36은 두 구간을 적분해 확인했습니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check the right limit and integrate the two linear intervals",
+      "label_ko": "우극한과 두 구간의 선형 보간 적분 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/proliferation-dynamics-acute-myeloid-41467017023765/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How large is the rate bias when labelled cells can leave and re-enter during the observation window?",
+      "label_ko": "관찰 구간 안에 세포가 합성기를 벗어났다가 다시 들어오면 진입률 추정에 얼마나 큰 오차가 생길까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41467-017-02376-5",
+    "upstream_url": "https://doi.org/10.1038/s41467-017-02376-5",
+    "note": "Model audit of PMC5802720, Methods, Measuring the proportion of cells entering S phase per hour, and Equa on days 18–24. The displayed single-label limit lacks baseline subtraction. The prose mentions double positives where the equation uses EdU−BrdU+. The analysis follows the new-entrant gate in the equation. The displacement factor 36 is consistent. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5802720.1/PMC5802720.1.xml": "f0a365812386c123bf85475e1b1aa2816a5f4032661cf47ecac1a5e416922527"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

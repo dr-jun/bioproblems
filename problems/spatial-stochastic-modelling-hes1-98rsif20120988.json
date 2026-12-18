@@ -1,0 +1,128 @@
+{
+  "id": "spatial-stochastic-modelling-hes1-98rsif20120988",
+  "title": "Spatial stochastic modelling of the Hes1 gene regulatory network: intrinsic noise can explain heterogeneity in embryonic stem cell differentiation",
+  "title_ko": "배아줄기세포에서 Hes1 분자가 두 구역 사이를 오갈 때의 평형",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Marc Sturrock et al. (2013), Spatial stochastic modelling of the Hes1 gene regulatory network: intrinsic noise can explain heterogeneity in embryonic stem cell differentiation, Journal of the Royal Society, Interface",
+    "authors": [
+      "Marc Sturrock",
+      "Andreas Hellander",
+      "Anastasios Matzavinos",
+      "Mark A J Chaplain"
+    ],
+    "year": 2013,
+    "doi": "10.1098/rsif.2012.0988",
+    "arxiv": null,
+    "url": "https://doi.org/10.1098/rsif.2012.0988",
+    "target_ref": "Journal of the Royal Society, Interface · PMID:23325756 · PMC3565746 · §2, Eqs. (2.1)–(2.2), Fig. 2"
+  },
+  "biological_context": "Hes1 molecules move between mesh voxels at a rate proportional to local occupancy. Isolate two connected voxels, close the pair to external traffic and switch off other reactions.",
+  "biological_context_ko": "세포 안을 나눈 작은 구역 두 곳에서만 분자가 오간다고 뒀습니다. 다른 구역과의 교환, 생성, 분해는 제외했습니다.",
+  "mathematical_statement": "With n molecules, k in the second voxel and positive rates a,b, the normalized detailed-balance weights on 0…n are uniquely binomial with p=a/(a+b). The proof uses the recurrence on each edge, then fixes its scale by normalization.",
+  "equations": [
+    "k → k+1 at a(n−k), k → k−1 at bk",
+    "πₖ a(n−k) = πₖ₊₁ b(k+1)",
+    "πₖ = binom(n,k) p^k (1−p)^(n−k)"
+  ],
+  "open_question": "Can measured variance be separated into diffusion and promoter-switching contributions on the full mesh?",
+  "open_question_ko": "전체 격자에서 분자 이동과 유전자 발현 전환이 변동성에 기여하는 정도를 구별할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For n=2 and p=1/3 the last two masses are 4/9 and 1/9."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HesVoxelExchange.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HesVoxelExchange.lean"
+    ],
+    "certificate_script": "certificates/spatial-stochastic-modelling-hes1-98rsif20120988/verify.py",
+    "certificate_json": "certificates/spatial-stochastic-modelling-hes1-98rsif20120988/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Spatial stochastic modelling of the Hes1 gene regulatory network: intrinsic noise can explain heterogeneity in embryonic stem cell differentiation",
+      "label_ko": "배아줄기세포에서 Hes1 분자가 두 구역 사이를 오갈 때의 평형",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. No discrepancy found in the selected jump rule. The closed pair is a derived special case."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Normalize and uniquely characterize the balanced law",
+      "label_ko": "두 구역 사이 양방향 이동량이 같은 평형분포의 유일성",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HesVoxelExchange.lean",
+      "note": "식 (2.2)의 이동 규칙에서 출발해 각 방향의 평균 이동량이 같은 분포가 하나임을 증명했습니다. 두 번째 구역에 분자가 있을 확률은 분자당 a/(a+b)입니다. 이 결과만으로 세포의 전체 Hes1 진동을 설명할 수는 없습니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check stationary moments and independent generator matrices",
+      "label_ko": "평균·분산과 분자 수가 다른 네 전이행렬 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/spatial-stochastic-modelling-hes1-98rsif20120988/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can measured variance be separated into diffusion and promoter-switching contributions on the full mesh?",
+      "label_ko": "전체 격자에서 분자 이동과 유전자 발현 전환이 변동성에 기여하는 정도를 구별할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1098/rsif.2012.0988",
+    "upstream_url": "https://doi.org/10.1098/rsif.2012.0988",
+    "note": "Model audit of PMC3565746, §2, Eqs. (2.1)–(2.2), Fig. 2. No discrepancy found in the selected jump rule. The closed pair is a derived special case. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3565746.1/PMC3565746.1.xml": "effc23066d3df31a4fb82b3bc03b72181b3dfb47ed2cb16d9481503b8e5e8ff9",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3565746.1/rsif20120988-e1.jpg": "1fa375728be801e7a345994409f893d382495c729b10596680d1d86ba9b6bbe3",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3565746.1/rsif20120988-e2.jpg": "e78963d6afa57f736c6f55c9a34f419d4a5f4094034e45ccbd6697666b6fdfb6"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

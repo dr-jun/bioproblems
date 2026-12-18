@@ -1,0 +1,124 @@
+{
+  "id": "mathematical-modeling-tumor-tumor-85472can170564",
+  "title": "Mathematical Modeling of Tumor-Tumor Distant Interactions Supports a Systemic Control of Tumor Growth",
+  "title_ko": "종양세포의 증식과 휴지 상태 전환",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Sebastien Benzekry et al. (2017), Mathematical Modeling of Tumor-Tumor Distant Interactions Supports a Systemic Control of Tumor Growth, Cancer research",
+    "authors": [
+      "Sebastien Benzekry",
+      "Clare Lamont",
+      "Dominique Barbolosi",
+      "Lynn Hlatky",
+      "Philip Hahnfeldt"
+    ],
+    "year": 2017,
+    "doi": "10.1158/0008-5472.CAN-17-0564",
+    "arxiv": null,
+    "url": "https://doi.org/10.1158/0008-5472.CAN-17-0564",
+    "target_ref": "Cancer research · PMID:28729417 · PMC5600871 · Single tumor growth subsection, display FD1 near Fig. 5A–B"
+  },
+  "biological_context": "The isolated single-tumour equations couple proliferating and resting cells. Their sum is the observed volume.",
+  "biological_context_ko": "단일 종양의 부피를 증식 중인 세포와 휴지 상태인 세포의 합으로 두고, 일정한 전환율을 가정했습니다.",
+  "mathematical_statement": "Let k=β+γ. The exact solution includes the critical case a=k. Volume has derivatives aP and (a−k)aP. With positive initial volume and a>0 the initial derivatives identify a and k but not the individual β,γ. For k>a the gap to kv/(k−a) equals aP/(k−a).",
+  "equations": [
+    "P′=(a−k)P, Q′=kP, (P₀,Q₀)=(v,0)",
+    "P=v exp((a−k)t)",
+    "Q=k(P−v)/(a−k) if a≠k, Q=kvt otherwise"
+  ],
+  "open_question": "What additional observations identify separate interaction and transfer rates in the coupled two-tumour model?",
+  "open_question_ko": "종양이 두 개일 때 상호작용과 휴지 상태 전환의 효과를 분리하려면 무엇을 더 관찰해야 할까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "v=2, a=k=3 gives volume 2 at zero and 8 at unit time."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RemoteTumourQuiescence.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RemoteTumourQuiescence.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-tumor-tumor-85472can170564/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-tumor-tumor-85472can170564/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mathematical Modeling of Tumor-Tumor Distant Interactions Supports a Systemic Control of Tumor Growth",
+      "label_ko": "종양세포의 증식과 휴지 상태 전환",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. No discrepancy found in FD1. The analysis takes its coefficients as constants and makes no assertion about other forms in the supplement."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Solve both growth regimes and identify aggregate rates",
+      "label_ko": "임계점을 포함한 해와 초기 변화율로 구별 가능한 계수 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RemoteTumourQuiescence.lean",
+      "note": "초기 기울기와 곡률이 정해지면 증식률과 두 전환계수의 합을 알아낼 수 있습니다. 한 계수를 늘리고 다른 계수를 같은 양만큼 줄여도 단일 종양의 부피 곡선은 그대로입니다. 두 종양이 상호작용하는 모형까지 확장한 결과는 아닙니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check the critical limit, plateau and curvature",
+      "label_ko": "임계 극한과 부피 상한, 곡률 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-tumor-tumor-85472can170564/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "What additional observations identify separate interaction and transfer rates in the coupled two-tumour model?",
+      "label_ko": "종양이 두 개일 때 상호작용과 휴지 상태 전환의 효과를 분리하려면 무엇을 더 관찰해야 할까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1158/0008-5472.CAN-17-0564",
+    "upstream_url": "https://doi.org/10.1158/0008-5472.CAN-17-0564",
+    "note": "Model audit of PMC5600871, Single tumor growth subsection, display FD1 near Fig. 5A–B. No discrepancy found in FD1. The analysis takes its coefficients as constants and makes no assertion about other forms in the supplement. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5600871.1/PMC5600871.1.xml": "5b0e3075225f7cd7bf97de5b036eaba394aca0476726fcbc7640c7e3ffa03a3c"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

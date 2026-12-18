@@ -1,0 +1,124 @@
+{
+  "id": "quantitative-flash-effectiveness-model-i101002mp15459",
+  "title": "A quantitative FLASH effectiveness model to reveal potentials and pitfalls of high dose rate proton therapy",
+  "title_ko": "초고속 양성자 방사선의 가중 선량 계산",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Miriam Krieger et al. (2022), A quantitative FLASH effectiveness model to reveal potentials and pitfalls of high dose rate proton therapy, Medical physics",
+    "authors": [
+      "Miriam Krieger",
+      "Steven van de Water",
+      "Michael M Folkerts",
+      "Alejandro Mazal",
+      "Silvia Fabiano"
+    ],
+    "year": 2022,
+    "doi": "10.1002/mp.15459",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/mp.15459",
+    "target_ref": "Medical physics · PMID:35032035 · PMC9305944 · Triggering FLASH, displays 0001–0003, Parameters and Fig. 6a"
+  },
+  "biological_context": "The FLASH effectiveness factor f is the retained dose multiplier in the description. Distinguish the tagged increment sum x from the untagged sum y.",
+  "biological_context_ko": "초고속 조사로 분류된 선량 x와 나머지 선량 y를 구별했습니다. 본문에서 정한 유효계수(FLASH effectiveness factor, FEF)는 가중 후 남는 비율입니다.",
+  "mathematical_statement": "For nonnegative x,y with x+y>0, weighting by f<1 gives reduction (1−f)x/(x+y), at most 1−f with equality iff y=0. The display uses the complementary factor. For a positive reference dose the corrected weighted dose is lower exactly when x+y−ref<(1−f)x.",
+  "equations": [
+    "Δd ≥ max(Dthr, DRthr Δt) for Δt>0",
+    "Display 0003: y+(1−f)x",
+    "Retained-factor convention: y+fx"
+  ],
+  "open_question": "How do overlapping trigger windows and persistence change the tagged fraction in a measured delivery sequence?",
+  "open_question_ko": "실제 조사 기록에서 판정 구간의 중첩과 효과 지속시간이 초고속 조사로 분류되는 비중을 얼마나 바꿀까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A window with increment 5 and duration 1/8 meets the thresholds 5 and 40 at equality."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FlashDoseWeight.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FlashDoseWeight.lean"
+    ],
+    "certificate_script": "certificates/quantitative-flash-effectiveness-model-i101002mp15459/verify.py",
+    "certificate_json": "certificates/quantitative-flash-effectiveness-model-i101002mp15459/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A quantitative FLASH effectiveness model to reveal potentials and pitfalls of high dose rate proton therapy",
+      "label_ko": "초고속 양성자 방사선의 가중 선량 계산",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. Display 0003 multiplies marked increments by 1−FEF. Parameters and Fig. 6a use FEF as the retained fraction. The correction follows that convention only."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove the corrected reduction bound and reference comparison",
+      "label_ko": "가중계수 반례와 감소율 상한 및 기준 계획과의 비교",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FlashDoseWeight.lean",
+      "note": "전량이 초고속으로 분류되고 FEF가 0.67이면 식 0003의 감소율은 67%입니다. 본문과 그림 6a의 최대 감소율 33%를 얻으려면 가중치로 0.67을 써야 합니다. 수식과 설명의 일관성에 관한 결과이며 임상 효과나 계산 프로그램의 오류를 판정하지 않았습니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check endpoint, mixed and reference cases",
+      "label_ko": "전량·혼합 조사와 기준 선량 비교 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-flash-effectiveness-model-i101002mp15459/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How do overlapping trigger windows and persistence change the tagged fraction in a measured delivery sequence?",
+      "label_ko": "실제 조사 기록에서 판정 구간의 중첩과 효과 지속시간이 초고속 조사로 분류되는 비중을 얼마나 바꿀까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/mp.15459",
+    "upstream_url": "https://doi.org/10.1002/mp.15459",
+    "note": "Model audit of PMC9305944, Triggering FLASH, displays 0001–0003, Parameters and Fig. 6a. Display 0003 multiplies marked increments by 1−FEF. Parameters and Fig. 6a use FEF as the retained fraction. The correction follows that convention only. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC9305944.1/PMC9305944.1.xml": "71c0d3352e659163b3e9f7bb1ef0775701a3443600441ed1c0f0c5d0ed5404a6"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

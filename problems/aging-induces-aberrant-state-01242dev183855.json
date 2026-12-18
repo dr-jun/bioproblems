@@ -1,0 +1,128 @@
+{
+  "id": "aging-induces-aberrant-state-01242dev183855",
+  "title": "Aging induces aberrant state transition kinetics in murine muscle stem cells",
+  "title_ko": "노화 근육 줄기세포의 분화 진행 방향 판정",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "biochemistry",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Jacob C. Kimmel et al. (2020), Aging induces aberrant state transition kinetics in murine muscle stem cells, Development",
+    "authors": [
+      "Jacob C. Kimmel",
+      "Ara B. Hwang",
+      "Annarita Scaramozza",
+      "Wallace F. Marshall",
+      "Andrew S. Brack"
+    ],
+    "year": 2020,
+    "doi": "10.1242/dev.183855",
+    "arxiv": null,
+    "url": "https://doi.org/10.1242/dev.183855",
+    "target_ref": "Development · PMID:32198156 · PMC7225128 · Change in pseudotime analysis (DEV183855UM1) and Results on lineage regression, Fig. 7A"
+  },
+  "biological_context": "The study uses the predicted future pseudotime minus the observed coordinate to identify backward movement along the activation trajectory.",
+  "biological_context_ko": "의사시간(pseudotime)은 세포가 활성화 경로상 어디까지 왔는지 나타내는 좌표입니다. 예측한 다음 위치에서 현재 위치를 뺀 값으로 후퇴를 판단합니다.",
+  "mathematical_statement": "Compare the Methods inequality d<σ with the Results rule d<−σ/2. For σ≥0 disagreement occurs exactly on [−σ/2,σ). Under coordinate errors bounded by ε and a deviation error bounded by δ, the latter rule is robust exactly when d+2ε+δ/2<−σ/2.",
+  "equations": [
+    "d = p̂(t+1)−p(t)",
+    "Methods: d < σ",
+    "Results: d < −σ/2"
+  ],
+  "open_question": "How many calls survive joint re-estimation of velocity, pseudotime and dispersion for the observed cells?",
+  "open_question_ko": "실제 세포에서 속도, 의사시간, 표준편차를 함께 다시 추정하면 후퇴 판정은 몇 건이나 유지될까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Changes 1 and −3 have population standard deviation 2. The positive change passes only the Methods cut."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MusclePseudotimeCut.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MusclePseudotimeCut.lean"
+    ],
+    "certificate_script": "certificates/aging-induces-aberrant-state-01242dev183855/verify.py",
+    "certificate_json": "certificates/aging-induces-aberrant-state-01242dev183855/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Aging induces aberrant state transition kinetics in murine muscle stem cells",
+      "label_ko": "노화 근육 줄기세포의 분화 진행 방향 판정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. Results and Methods give incompatible cuts. Use the Results definition for the corrected directional rule. The code and reported frequencies were not audited."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Compare strict cuts and derive the sharp perturbation margin",
+      "label_ko": "두 판정이 갈리는 구간과 오차에도 판정이 유지되는 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MusclePseudotimeCut.lean",
+      "note": "그림 7A를 설명하는 결과 절은 −σ/2 미만, 방법 절은 +σ 미만으로 적었습니다. σ가 2이면 +1만큼 전진해도 방법 절의 기준을 통과합니다. 결과 절에 맞춘 보정 판정과 두 기준의 분류 수 차이를 증명했습니다. 실제 데이터에서 어떤 기준을 썼는지는 미확인입니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check counts and extreme perturbations",
+      "label_ko": "예시의 분류 수와 최악의 오차 조합 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/aging-induces-aberrant-state-01242dev183855/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How many calls survive joint re-estimation of velocity, pseudotime and dispersion for the observed cells?",
+      "label_ko": "실제 세포에서 속도, 의사시간, 표준편차를 함께 다시 추정하면 후퇴 판정은 몇 건이나 유지될까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1242/dev.183855",
+    "upstream_url": "https://doi.org/10.1242/dev.183855",
+    "note": "Model audit of PMC7225128, Change in pseudotime analysis (DEV183855UM1) and Results on lineage regression, Fig. 7A. Results and Methods give incompatible cuts. Use the Results definition for the corrected directional rule. The code and reported frequencies were not audited. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7225128.1/PMC7225128.1.xml": "055cd389ca6b8c5f46d01c39769af9fee518b591cbb719ac810f9f63ab6915ba",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7225128.1/develop-147-183855-e1.jpg": "5f39bc91f401b5b9b73da15f929bb98d9e68100d0d8f6eff19f9fd416042a70b"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

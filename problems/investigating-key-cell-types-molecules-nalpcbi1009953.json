@@ -1,0 +1,129 @@
+{
+  "id": "investigating-key-cell-types-molecules-nalpcbi1009953",
+  "title": "Investigating key cell types and molecules dynamics in PyMT mice model of breast cancer through a mathematical model",
+  "title_ko": "유방암 생쥐 모델의 면역세포 수 환산",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Mohammad Mirzaei N et al. (2022), Investigating key cell types and molecules dynamics in PyMT mice model of breast cancer through a mathematical model, PLoS computational biology",
+    "authors": [
+      "Mohammad Mirzaei N",
+      "Changizi N",
+      "Asadpoure A",
+      "Su S",
+      "Sofia D",
+      "Tatarova Z",
+      "Zervantonakis IK",
+      "Chang YH",
+      "Shahriyari L"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1009953",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1009953",
+    "target_ref": "PLoS computational biology · PMID:35294447 · PMC8959189 · Mouse data analysis, displays e018–e020, Tables 1–2, Eqs. (1)–(4)"
+  },
+  "biological_context": "Four time points are scaled to a common mean total. The immune component is intended to reflect changing relative abundance.",
+  "biological_context_ko": "네 시점의 종양 크기와 면역세포 비중을 세포 수로 환산하는 과정에서 시점별 차이가 보존되는지 살폈습니다.",
+  "mathematical_statement": "For S=Σrᵢ>0 the displayed immune formula reduces to 4α/25 at every time. A proportional rule with mean α/25 uniquely fixes the scale. For α,T=Σvᵢ positive its residual cancer count is nonnegative exactly when T rᵢ ≤ 25 S vᵢ. The immune mean constraint differs from imposing 4% at every time.",
+  "equations": [
+    "TNCᵢ = α vᵢ/(T/4)",
+    "Printed TNICᵢ = (α/25) S/(S/4)",
+    "Indexed alternative Iᵢ = (α/25) rᵢ/(S/4)",
+    "Cᵢ = 191(TNCᵢ−Iᵢ)/192, Nᵢ=Cᵢ/191"
+  ],
+  "open_question": "How do alternative cell scalings affect the sensitivity rankings for the full fitted immune model?",
+  "open_question_ko": "면역세포 수의 환산 방식이 바뀌면 전체 모형에서 영향력이 큰 매개변수의 순위도 달라질까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "With equal inputs and α=45, the printed immune count is 7.2. Mean-preserving calibration gives 1.8."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PyMTCellCalibration.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PyMTCellCalibration.lean"
+    ],
+    "certificate_script": "certificates/investigating-key-cell-types-molecules-nalpcbi1009953/verify.py",
+    "certificate_json": "certificates/investigating-key-cell-types-molecules-nalpcbi1009953/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Investigating key cell types and molecules dynamics in PyMT mice model of breast cancer through a mathematical model",
+      "label_ko": "유방암 생쥐 모델의 면역세포 수 환산",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. The four-term numerator cancels the time variation. Indexing the numerator preserves the stated mean under proportional calibration. The factor 191/192 is the cancer share of the residual, not the cancer-to-necrotic ratio of 191. This conditional repair does not reconstruct Table 2."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove cancellation, conditional normalization and feasible counts",
+      "label_ko": "면역 비중이 소거되는 반례와 평균을 보존하는 보정식",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PyMTCellCalibration.lean",
+      "note": "분자와 분모에 같은 네 시점의 합이 있어 결과가 항상 0.16α입니다. 네 입력이 같고 α가 45라면 원식은 7.2, 평균 4% 조건을 만족하는 값은 1.8입니다. 분자에 해당 시점 값만 쓰는 보정식의 유일성은 비례 환산을 전제합니다. 191/192는 남은 세포 중 암세포의 비율이고 암세포 수를 괴사세포 수로 나눈 값은 191입니다. 표 2의 실제 전처리 과정은 확인되지 않았습니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Recheck Table 2 sums and cell balances",
+      "label_ko": "표 2 일부 합계와 세포 수 분할 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/investigating-key-cell-types-molecules-nalpcbi1009953/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How do alternative cell scalings affect the sensitivity rankings for the full fitted immune model?",
+      "label_ko": "면역세포 수의 환산 방식이 바뀌면 전체 모형에서 영향력이 큰 매개변수의 순위도 달라질까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1009953",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1009953",
+    "note": "Model audit of PMC8959189, Mouse data analysis, displays e018–e020, Tables 1–2, Eqs. (1)–(4). The four-term numerator cancels the time variation. Indexing the numerator preserves the stated mean under proportional calibration. The factor 191/192 is the cancer share of the residual, not the cancer-to-necrotic ratio of 191. This conditional repair does not reconstruct Table 2. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8959189.1/PMC8959189.1.xml": "44646724ccc6ef4edcf15a16e947d0b6f895dc80271014d22334772a7000ccca"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

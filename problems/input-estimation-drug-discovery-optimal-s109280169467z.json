@@ -1,0 +1,128 @@
+{
+  "id": "input-estimation-drug-discovery-optimal-s109280169467z",
+  "title": "Input estimation for drug discovery using optimal control and Markov chain Monte Carlo approaches",
+  "title_ko": "에플로르니틴의 혈장 농도에서 흡수 속도 추정",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Trägårdh M et al. (2016), Input estimation for drug discovery using optimal control and Markov chain Monte Carlo approaches, Journal of pharmacokinetics and pharmacodynamics",
+    "authors": [
+      "Trägårdh M",
+      "Chappell MJ",
+      "Ahnmark A",
+      "Lindén D",
+      "Evans ND",
+      "Gennemark P"
+    ],
+    "year": 2016,
+    "doi": "10.1007/s10928-016-9467-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10928-016-9467-z",
+    "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:26932466 · PMC4791487 · Case Study 1, Fig. 2 and Eqs. (15)–(17)"
+  },
+  "biological_context": "A nonlinear pharmacokinetic model tracks plasma, tissue and bound drug. The hidden tissue concentration enters the inverse problem.",
+  "biological_context_ko": "약동학(pharmacokinetics, PK) 모형에서 혈장·조직·결합 약물의 양을 합산해 흡수 속도를 역산하는 조건을 살폈습니다.",
+  "mathematical_statement": "With known hidden states the plasma derivative determines input. Shifting tissue concentration by d and input by −Qd preserves instantaneous plasma slope. Under locally constant input the curvature contribution changes by −Q²d/(Vc Vt). At equilibrium positive exchange, volumes, clearance and binding rates fix the nonnegative plasma and bound concentrations when input is nonnegative.",
+  "equations": [
+    "J=kon p(Rmax/Vc−b)−koff b",
+    "p′=u/Vc−(CL+Q)p/Vc+Qt/Vc−J",
+    "t′=Q(p−t)/Vt, b′=J",
+    "Vc(p′+b′)+Vt t′=u−CL p"
+  ],
+  "open_question": "What uncertainty remains for time-dependent absorption when only noisy plasma samples are available?",
+  "open_question_ko": "혈장 농도에 측정 오차가 있고 흡수 속도가 시간에 따라 변하면 추정 오차를 어디까지 줄일 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At p=t=1, b=2, capacity 3, rates 2 and 1, input and clearance both 3, all three slopes vanish."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EflornithineInverse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EflornithineInverse.lean"
+    ],
+    "certificate_script": "certificates/input-estimation-drug-discovery-optimal-s109280169467z/verify.py",
+    "certificate_json": "certificates/input-estimation-drug-discovery-optimal-s109280169467z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Input estimation for drug discovery using optimal control and Markov chain Monte Carlo approaches",
+      "label_ko": "에플로르니틴의 혈장 농도에서 흡수 속도 추정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Selected subproblems only. No discrepancy found in Eqs. (15)–(17). The curvature separation concerns a one-parameter hidden-state shift, not general recovery from sparse samples."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Derive inverse, hidden-shift ambiguity and equilibrium",
+      "label_ko": "총량 보존식, 한 시점의 역산 한계와 평형 조건 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EflornithineInverse.lean",
+      "note": "조직 농도와 흡수 속도를 함께 조정하면 한 시점의 혈장 농도와 기울기가 같아집니다. 흡수 속도가 일정하고 결합 상태가 같을 때 이 변화가 곡률에 남기는 차이를 구했습니다. 관측 한 번으로 흡수 이력 전체를 복원할 수 있다는 뜻은 아닙니다."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Differentiate the plasma slope under constant input",
+      "label_ko": "흡수 속도가 일정할 때 혈장 농도 곡률과 결합 포화 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/input-estimation-drug-discovery-optimal-s109280169467z/verify.py",
+      "note": "Exact symbolic checks and examples."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "What uncertainty remains for time-dependent absorption when only noisy plasma samples are available?",
+      "label_ko": "혈장 농도에 측정 오차가 있고 흡수 속도가 시간에 따라 변하면 추정 오차를 어디까지 줄일 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Follow-up question proposed for this catalog."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s10928-016-9467-z",
+    "upstream_url": "https://doi.org/10.1007/s10928-016-9467-z",
+    "note": "Model audit of PMC4791487, Case Study 1, Fig. 2 and Eqs. (15)–(17). No discrepancy found in Eqs. (15)–(17). The curvature separation concerns a one-parameter hidden-state shift, not general recovery from sparse samples. Results concern this source snapshot. No clinical inference, official erratum or priority claim.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4791487.1/PMC4791487.1.xml": "4d12e1dc8e0f9b06bb65f399a0ce25453a147df99ae5bf02134965ae85dbc56a"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
