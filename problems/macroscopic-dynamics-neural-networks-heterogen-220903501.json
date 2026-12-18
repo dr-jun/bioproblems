@@ -1,0 +1,116 @@
+{
+  "id": "macroscopic-dynamics-neural-networks-heterogen-220903501",
+  "title": "Macroscopic Dynamics of Neural Networks with Heterogeneous Spiking Thresholds",
+  "title_ko": "이질적 발화 역치를 갖는 Izhikevich 신경망 평균장 동역학: 로렌츠 안자츠·4차원 폴드 분기 항등식·단일뉴런 리셋 보정(I*) 및 출판 식 오류 3건 완전 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Richard Gast, Sara A. Solla, Ann Kennedy (2022), Macroscopic Dynamics of Neural Networks with Heterogeneous Spiking Thresholds, arXiv:2209.03501 (Phys. Rev. E 107, 024306)",
+    "authors": [
+      "Richard Gast",
+      "Sara A. Solla",
+      "Ann Kennedy"
+    ],
+    "year": 2022,
+    "doi": "10.1103/PhysRevE.107.024306",
+    "arxiv": "2209.03501",
+    "url": "https://arxiv.org/abs/2209.03501",
+    "target_ref": "arXiv:2209.03501 (q-bio.NC, cond-mat.dis-nn)"
+  },
+  "biological_context": "Biophysical mean-field theory connects directly measurable single-neuron electrophysiological properties—membrane capacitance C, resting potential v_r, spiking threshold v_theta, spike-frequency adaptation kappa, and finite spike peak/reset potentials (v_p, v_0)—to emergent mesoscopic brain rhythms such as bistability and synchronized population bursting. Because single-cell spiking thresholds vary markedly across cortical neuron types, deriving exact macroscopic ODEs for all-to-all coupled Izhikevich neurons with heterogeneous v_theta and quantifying where simplifying assumptions (weak adaptation, infinite spike reset, heavy-tailed Lorentzian threshold distributions) break down is fundamental to computational neuroscience.",
+  "biological_context_ko": "생물물리학적 평균장 이론은 막 정전용량 C, 휴지 전위 v_r, 발화 역치 v_θ, 발화빈도 적응 κ, 유한 스파이크 정점·리셋 전위 (v_p, v_0) 같은 단일뉴런 전기생리학 특성과 이중안정성·동기화 버스팅 같은 거시적 뇌집단 동역학을 연결합니다. 피질 뉴런 집단에서 발화 역치 v_θ의 이질성이 매우 크므로, 전결합 Izhikevich 신경망의 정확한 평균장 방정식 도출과 약한 적응·무한 리셋·로렌츠 꼬리 가정의 성립 한계 규명은 계산신경과학의 핵심 과제입니다.",
+  "mathematical_statement": "For the all-to-all coupled heterogeneous-threshold Izhikevich mean-field system of Gast, Solla & Kennedy (2022) (`arXiv:2209.03501`, *Phys. Rev. E* 107, 024306): (1) **Exact Lorentzian Ansatz Closure & Upper-Half-Plane Residue Derivation (`eq:vecfield_v`, `eq:rho_lorentzian`, `eq:rx`, `eq:z`, `eq:r_dot`, `eq:v_dot`)**: prove `k(v - v_r)(v - v_theta) - u + I + g s (E - v) = k v^2 - alpha v + beta`, exact continuity PDE cancellation `drho/dx (C xdot) + drho/dy (C ydot) + d/dv(C G^v rho) = 0`, asymptotic flux law `lim_{v -> +infty} G^v(v) rho(v) = k x / (pi C)`, and exact complex residue recovery of Eqs. (`eq:r_dot`, `eq:v_dot`) at `v_theta = vth_bar + i Dv` with `z = (pi C / k) r + i v` (noting the spurious extra `1/C` in intermediate Eq. `eq:z_dot`); (2) **Exact Steady-State Manifold, Non-Invariance & Homogeneous Rheobase**: parameterize every positive-rate steady state explicitly by firing rate `r >= 0` (`s_eq = tau_s J r`, `v_eq(r) > v_r` for `r > 0`, `u_eq(r)`, `I_eq(r)`), prove zero-rate equilibria exist iff `I = 0` uniquely at `(0, v_r, 0, 0)`, prove `{r >= 0}` is NOT positively invariant when `Dv > 0` and `v < v_r` (`dr/dt|_{r=0} < 0`), and recover the homogeneous (`Dv = 0, b = 0, s = 0`) Izhikevich quadratic f-I law `I = k(vth_bar - v_r)^2 / 4 + (pi^2 C^2 / k) r^2`; (3) **Fast 2x2 Damped-Focus Spectrum, Negative 4D Divergence & Exact 4D Fold Identity**: prove the fast `(r, v)` Jacobian block has exact complex eigenvalues `a ± i omega` with `omega = Dv k / C + 2 pi r > 0` and strictly negative damping `a_eq(r) < 0` on every equilibrium `r >= 0` (so uncoupled populations cannot undergo fold or Hopf bifurcations, and `tr(J_4) < -(1/tau_u + 1/tau_s) < 0`), and prove the exact 4D determinant-slope identity `det(J_4)|_eq = ((2 pi C k r + Dv k^2) / (pi C^3 tau_s tau_u)) * dI_eq/dr`; (4) **Table I (`tab:rs`) Bistability & Two Fold Bifurcations (Fig. 1A--B)**: prove rigorously on Table I (`Dv = 1, kappa = 10`) that `I_eq(0) = 0`, `I_eq(1/500) > 40`, `I_eq(1/100) < 27`, `I_eq(1/20) > 200`, yielding >= 3 coexisting positive equilibria for every `I in [27, 40]` pA, an unstable middle branch (`det J_4 < 0`), and >= 2 distinct fold bifurcations (`det J_4 = 0`, numerically `I_fold1 ≈ 40.67` pA and `I_fold2 ≈ 23.62` pA); (5) **Single-Neuron Adiabatic Rate Matching & Unconditional Monotonicity (`eq:vi_sol`--`eq:I_corr`)**: prove the corrected adiabatic trajectory (fixing `t` to `t - t_0` in `eq:vi_sol`, with counterexample at `t_0 = pi/2`) solves the single-neuron ODE, prove `r_infty(I*) = r_i(I) > r_infty(I)` and `I* - I = (k mu / 4)(pi^2 / gamma^2 - 1) > 0`, and prove unconditional strict monotonicity `dI*/dI = pi^2 (h(x) - h(y)) / gamma^3 > 0` via `h(t) = arctan(t) + t/(1+t^2)`, `h'(t) = 2/(1+t^2)^2 > 0`; (6) **Published Errata Audit (Counterexamples + Corrected Theorems)**: (a) **Eq. `eq:I_corr` & lines 465--467**: refute unconditional continuity as `mu -> 0+` by proving the exact dichotomy `lim_{mu->0+} (I* - I) = 0` iff `v_0 <= v_m <= v_p` (`v_m = alpha / (2k)`), whereas for `v_m < v_0 < v_p` or `v_0 < v_p < v_m` there is a strictly positive jump `pi^2 k ((v_0 - v_m)(v_p - v_m) / (v_p - v_0))^2 > 0` (`7000 pi^2 / 361 ≈ 191.38` pA on Table I with `v_0 = -45, v_p = 50`); (b) **Eq. `eq:v_dot_c` (line 483)**: prove the omitted leakage factor `k` on `+ v_r vth_bar` injects a spurious current `(1 - k) v_r vth_bar = +720` pA on Table I that destroys the resting equilibrium at `I = 0`, whereas restoring `+ k v_r vth_bar` restores exact subthreshold coincidence; (c) **Eq. `eq:lorentzian_truncated` & line 559**: prove printed `phi = v_r < 0` yields an empty support (`(-40 - (-60), -40 + (-60)) = empty` for Table I/II), whereas corrected `phi = vth_bar - v_r > 0` gives exact FTC normalization `g_phi = pi / (2 arctan(phi / Dv)) > 1` and exact tail mass `2 arctan(Dv / phi) / pi` strictly increasing in `Dv` and decreasing in `phi`.",
+  "equations": [
+    "det(J_4)|_eq = ((2 pi C k r + Dv k^2) / (pi C^3 tau_s tau_u)) * dI_eq/dr;   tr(J_4)|_eq < -(1/tau_u + 1/tau_s) < 0",
+    "I* - I = (k mu / 4) (pi^2 / gamma^2 - 1) > 0,   dI*/dI = pi^2 (h(x) - h(y)) / gamma^3 > 0  [h(t) = arctan t + t/(1+t^2)]",
+    "Audit lines 465--467: lim_{mu -> 0+} (I* - I) = 0 iff v_0 <= alpha/(2k) <= v_p; else jump = pi^2 k ((v_0 - v_m)(v_p - v_m)/(v_p - v_0))^2 (191.38 pA on Tab. I, v_0=-45)",
+    "Audit Eq. (eq:v_dot_c) & line 559: missing k on v_r vth_bar gives +720 pA error on Tab. I; phi = v_r < 0 gives empty support (fix phi = vth_bar - v_r > 0, g_phi = pi/(2 arctan(phi/Dv)))"
+  ],
+  "open_question": "Deriving sharp non-asymptotic error bounds between the finite-N heterogeneous Izhikevich spiking network with neuron-specific strong adaptation (large kappa, u ~ O(kappa)) and truncated Lorentzian thresholds versus the 4D corrected mean-field ODE, including exact analytical Hopf-bifurcation boundary shifts, remains open.",
+  "open_question_ko": "강한 발화빈도 적응(큰 κ)과 절단 로렌츠 역치 분포를 갖는 유한 N 개별적응 Izhikevich 스파이킹 신경망과 4차원 보정 평균장 상미분방정식 사이의 비점근적 정량 오차 한계 및 호프 분기 곡선 이동량의 해석적 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified exact Table I (tab:rs) regular-spiking witness (C=100, k=7/10, v_r=-60, vth_bar=-40, Dv=1, b=-2, tau_u=33.33, kappa=10, tau_s=6, J=15, g=1, E=0) with exact resting state at I=0, 3-equilibrium bistability on [27, 40] pA, 2 fold bifurcations (I_fold1=40.67 pA, I_fold2=23.62 pA), and all 3 errata counterexamples (+720 pA, +191.38 pA jump, empty support) in Lean 4.33.1 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HeterogeneousThresholdQIFMeanField.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HeterogeneousThresholdQIFMeanField.lean"
+    ],
+    "certificate_script": "certificates/macroscopic-dynamics-neural-networks-heterogen-220903501/verify.py",
+    "certificate_json": "certificates/macroscopic-dynamics-neural-networks-heterogen-220903501/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Heterogeneous-threshold Izhikevich mean-field ODEs: Lorentzian closure, 4D fold/bistability geometry, spike-reset I* theory & published errata audit",
+      "label_ko": "이질적 발화 역치 Izhikevich 평균장 ODE: 로렌츠 폐합, 4차원 폴드·이중안정성 기하, 리셋 보정 I* 이론 및 출판 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact Lorentzian PDE closure, residue ODE derivation, 4D steady-state manifold, 2x2 damped-focus spectrum, 4D fold determinant identity, Table I bistability/2-folds, adiabatic rate matching & monotonicity, and 3+ published errata counterexamples + fixes proved in Lean 4 & SymPy; strong-adaptation finite-N non-adiabatic Hopf shift bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Lorentzian closure, 4D fold identity, Table I bistability, I* monotonicity & 3 errata counterexamples + fixes",
+      "label_ko": "로렌츠 폐합, 4차원 폴드 항등식, Table I 이중안정성, I* 단조성 및 출판 오류 3건 반례·수정 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HeterogeneousThresholdQIFMeanField.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (8 solution_* theorems + nonvacuous, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic PDE/residue/Jacobian verification, Table I fold root-finding & errata audit",
+      "label_ko": "SymPy 기호 PDE·유수·야코비안 검증, Table I 폴드 근 수치검증 및 출판 오류 감사",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/macroscopic-dynamics-neural-networks-heterogen-220903501/verify.py",
+      "note": "Reproducible 13-check SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-asymptotic strong-adaptation (large kappa) finite-N error bounds and Hopf curve shift prediction for truncated-Lorentzian IK networks",
+      "label_ko": "강한 적응(큰 κ) 및 절단 로렌츠 분포 Izhikevich 신경망의 유한 N 비점근 오차 한계 및 호프 분기 이동 예측",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical neuroscience problem from Gast, Solla & Kennedy (2022)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2209.03501",
+    "upstream_url": "https://arxiv.org/abs/2209.03501",
+    "note": "Original BioProblems formal proof & errata audit of Gast, Solla & Kennedy (2022) (arXiv:2209.03501 / Phys. Rev. E 107, 024306), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

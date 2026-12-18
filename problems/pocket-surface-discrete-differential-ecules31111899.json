@@ -1,0 +1,124 @@
+{
+  "id": "pocket-surface-discrete-differential-ecules31111899",
+  "title": "Pocket-Surface Discrete Differential Geometry as a Leakage-Robust Feature Class for Protein-Ligand Binding Affinity Prediction",
+  "title_ko": "단백질–리간드 결합친화도 예측을 위한 포켓 표면 이산미분기하(DDG) 서술자의 불변성·열핵 트레이스·어텐션/거리 공리 및 면적 잔차화 형식 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Balcı MA, Çetin E, Calibasi-Kocal G, Akgüller Ö (2026), Pocket-Surface Discrete Differential Geometry as a Leakage-Robust Feature Class for Protein–Ligand Binding Affinity Prediction, Molecules 31(11), 1899",
+    "authors": [
+      "Mehmet Ali Balcı",
+      "Erbil Çetin",
+      "Gizem Calibasi-Kocal",
+      "Ömer Akgüller"
+    ],
+    "year": 2026,
+    "doi": "10.3390/molecules31111899",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/molecules31111899",
+    "target_ref": "Molecules 31(11), 1899 · PMC13258241 · PMID:42280202 · Eqs. (1)–(5), Secs. 2.3, 4.2, 4.3, 4.7"
+  },
+  "biological_context": "Structure-based drug discovery relies on ranking protein–ligand binding affinities (pK) across unseen targets and chemotypes without protein-family or ligand memorisation leakage. Balcı et al. (2026) represent each binding pocket as a triangulated ligand-aware solvent-excluded surface (LA-SES) and extract a 59-dimensional discrete differential geometry (DDG) descriptor—combining curvature moments, leading 16 Laplace–Beltrami eigenvalues, a 10-point heat-kernel signature (HKS), and mesh statistics—evaluating it in gradient-boosted trees and four SchNet-style GNN injection mechanisms across cluster-disjoint, CASF-2016, and LP-PDBBind DataSAIL S2 benchmarks.",
+  "biological_context_ko": "구조 기반 신약개발에서는 단백질 패밀리나 리간드 암기(데이터 누수) 없이 미지의 표적과 화합물의 단백질–리간드 결합친화도(pK)를 정확히 서열화하는 것이 핵심입니다. Balcı 등(2026)은 리간드 인지 용매배제 표면(LA-SES) 삼각 메쉬로부터 곡률 모멘트(30), 라플라스–벨트라미 고유값(16), 열핵 시그니처(HKS, 10), 메쉬 통계(3)로 구성된 59차원 이산미분기하(DDG) 서술자를 추출하여, 누수 차단 분할(클러스터 분리, CASF-2016, LP-PDBBind DataSAIL S2)에서의 예측력 향상과 SchNet 계열 GNN 주입 메커니즘 4종의 효용을 평가했습니다.",
+  "mathematical_statement": "For the five printed discrete differential geometry and GNN-injection equations (Eqs. (1)–(5)) and pipeline controls (Secs. 2.3, 4.2, 4.3, 4.7) of Balcı et al. (2026, `doi:10.3390/molecules31111899`, `PMC13258241`): (1) **Cotangent FEM PSD & Eq. (1) Mean Curvature (`H = (1/2)‖Δ_M p‖`)**: prove unconditional per-triangle cotangent Dirichlet energy PSD (even for obtuse triangles with negative cotangent edge weights such as `(π/6, π/6, 2π/3)`), exact `E(3)` rigid-motion invariance, spatial scaling `H(cM) = c⁻¹ H(M)`, and **Audit #1**—unsigned Eq. (1) satisfies `H ≥ 0` everywhere, collapsing concave-cup vs convex-cap curvature vectors `±2h n` to identical `H = h` and `ΔH_ij = 0` in Eq. (5) (in tension with bipolar concave/convex plots in Figs. 1B and A4), whereas oriented `H_signed = (1/2)⟨Δ_M p, n⟩` separates them by `2h`; (2) **Discrete Gauss–Bonnet & Principal Curvatures (Sec. 4.3)**: prove `F = 2V - 2χ` (explaining `n_faces ≈ 2 n_vertices` on closed LA-SES meshes), `∑ A_i K_i = 2πχ`, area-weighted mean `K̄_area = 2πχ/A`, `c⁻²` scaling, and `H_s² - K = ((κ₁ - κ₂)/2)² ≥ 0` with quadratic recovery; (3) **Eq. (2) Koenderink Shape Index (`s = (2/π) arctan((κ₁+κ₂)/(κ₁-κ₂))`)**: prove `c⁰` scale invariance, polar-curvature identity `K = -C² cos(π s)`, exact cup/rut/saddle/ridge/cap classification, and **Audit #2**—Eq. (2) strictly maps into the open interval `(-1, 1)` rather than printed `[-1, 1]`, is singular on all umbilics `κ₁ = κ₂` with an unremovable essential discontinuity at flat points `(0, 0)`, flips sign under principal-curvature swap (`s(κ₂, κ₁) = -s(κ₁, κ₂)`), and admits a regularized extension attaining `[-1, 1]` on `{κ₁ ≥ κ₂} \\ {(0,0)}`; (4) **Eq. (3) Truncated HKS (`HKS_t(v) = ∑_{i=1}^{16} e^{-λ_i t} φ_i(v)²`)**: prove complete monotonicity (`HKS' ≤ 0`, `HKS'' ≥ 0`), exact log-convexity (`HKS·HKS'' - (HKS')² ≥ 0`), the **Spectral Heat Trace Identity** `⟨HKS_t⟩_area = A⁻¹ ∑ e^{-λ_i t}` (giving `16/A` at `t = 0`, explaining Table 2 sub-additivity and `HKS_{t_0}` SHAP dominance), spatial non-scale-invariance `HKS_t^{(cM)} = c⁻² HKS_{t/c²}^{(M)}`, and `O(d)` eigenspace invariance; (5) **Eqs. (4)–(5) Cross-Attention & Pairwise Edge Features (B.3.2/B.3.3)**: prove `|α̃_ij - α_ij| ≤ β`, exact softmax envelope `e^{-2β} p_j ≤ p̃_j ≤ e^{2β} p_j`, uniform-geometry cancellation (`p̃_j = p_j`), tight nonnegative HKS cone range `d^{HKS}_ij ∈ [0, 1]`, **Audit #3**—exact triangle-inequality counterexample on three Eq. (3)-realized 2-mode HKS vectors `u=(15,8), v=(4,3), w=(21,20)` (`1/85 + 1/145 = 46/2465 < 90/2465 = 18/493`), exact repaired chordal pseudometric `√(2 d^{HKS}) = ‖û - v̂‖₂` and 2-relaxed bound, and **Audit #4**—Section 4.7's enumerated per-atom DDG slice sums to `1+1+2+1+10 = 15 ≠ 16`; (6) **OLS Area Residualisation (Sec. 2.3) & Taubin Smoothing (Sec. 4.2)**: prove exact OLS orthogonality, Pythagorean contraction, idempotence, and affine annihilation, **Audit #5**—linear residualisation fails to remove nonlinear `16/A` area dependence (`r(16/A; A) ≠ 0` for any 3 distinct positive areas, bijective `(12/7, -18/7, 6/7)` on `A=(1,2,4)` for nonlinear GBT models), and verify Taubin `(λ=1/2, μ=-53/100)` passband stability (`k_PB = 6/53`, peak `10609/10600`, Nyquist `f(2) = 0`).",
+  "equations": [
+    "H = (1/2) ||Delta_M p||   [Eq. (1)]",
+    "s = (2/pi) arctan((kappa_1 + kappa_2) / (kappa_1 - kappa_2)),   K = -C^2 cos(pi s)   [Eq. (2)]",
+    "HKS_t(v) = sum_{i=1}^{16} exp(-lambda_i t) phi_i(v)^2,   <HKS_t>_area = (1/A) sum_{i=1}^{16} exp(-lambda_i t)   [Eq. (3)]",
+    "alpha_tilde_{ij} = alpha_{ij} + beta cos(DDG_i, DDG_j),   exp(-2 beta) p_j <= p_tilde_j <= exp(2 beta) p_j   [Eq. (4)]",
+    "Delta H_{ij} = |H_i - H_j|,   Delta kappa_{ij} = |kappa_{1,i} - kappa_{1,j}|,   d^{HKS}_{ij} = 1 - cos(HKS_i, HKS_j) in [0, 1]   [Eq. (5)]"
+  ],
+  "open_question": "Does direct hybrid mesh-to-atom cross-attention or E(3)-equivariant geometric message passing operating natively on the triangulated LA-SES pocket surface (with signed mean curvature, regularized shape index, and true chordal/angular HKS metrics) achieve statistically significant additive binding-affinity lift over large-scale 3D atom-level GNNs (IGN/GIGN/EHIGN) under strict leak-proof LP-PDBBind DataSAIL S2 partitions?",
+  "open_question_ko": "부호 있는 평균곡률, 정규화된 형태지수, 실제 현거리/각거리 HKS 계량을 갖춘 삼각화 LA-SES 포켓 표면 위에서 리간드 원자가 메쉬 기하·스펙트럼에 직접 어텐션하는 하이브리드 메쉬–원자 아키텍처나 E(3)-등변 3D 신경망이 엄격한 누수 차단 벤치마크(LP-PDBBind DataSAIL S2)에서 대규모 3D 원자 GNN(IGN/GIGN/EHIGN) 대비 통계적으로 유의한 결합친화도 예측 향상을 달성할 수 있는지는 미해결 과제로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete witnesses in Lean 4 (`theorem nonvacuous`) and SymPy: positive 16-mode HKS (`lam_i = i, phi_i = 1/4, HKS_0 = 1 > 0`), canonical ridge (`k1=1, k2=0 => s=1/2`), obtuse triangle `(pi/6, pi/6, 2pi/3)` with `cot(2pi/3) < 0` yet nonnegative cotangent energy, 2-mode positive HKS triple `u=(15,8), v=(4,3), w=(21,20)` violating triangle inequality (`46/2465 < 90/2465`), 3-pocket area witness `a=(1,2,4)` yielding injective OLS residual `(12/7, -18/7, 6/7)` for `16/a`, Taubin filter `f(6/53)=1, f(2)=0`, and descriptor dimensions `(59, 2107, 80, 15 != 16)`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PocketSurfaceDDGBinding.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PocketSurfaceDDGBinding.lean"
+    ],
+    "certificate_script": "certificates/pocket-surface-discrete-differential-ecules31111899/verify.py",
+    "certificate_json": "certificates/pocket-surface-discrete-differential-ecules31111899/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Pocket-surface DDG formalization, spectral/metric foundations & analytical audit of Balcı et al. (2026)",
+      "label_ko": "포켓 표면 이산미분기하(DDG) 결합친화도 모형의 기하·스펙트럼·계량 형식증명 및 5건의 수식·방법론 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All five printed equations (Eqs. 1–5), cotangent PSD, Gauss–Bonnet, HKS heat trace, OLS residualisation, Taubin stability, and 5 analytical audits proved in Lean 4 & SymPy; hybrid mesh-to-atom 3D GNN lift under DataSAIL S2 remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proofs of cotangent PSD, Eq. (1)–(5) invariances/scaling/bounds, HKS heat trace, OLS residualisation & 5 audits",
+      "label_ko": "코탄젠트 PSD, 식 (1)–(5) 불변성·스케일링·계량 한계, HKS 열핵 트레이스, OLS 면적 잔차화 및 5건 감사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PocketSurfaceDDGBinding.lean",
+      "note": "Machine-verified with Lean 4.33.1 + Mathlib (-DwarningAsError=true -DautoImplicit=false), strictly standard axioms {propext, Classical.choice, Quot.sound}."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Independent SymPy symbolic & exact-rational certificate across all 10 verification groups",
+      "label_ko": "10개 검증군 54개 세부 항목에 대한 독립 SymPy 기호·유리수 검증 인증서",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pocket-surface-discrete-differential-ecules31111899/verify.py",
+      "note": "Reproducible SymPy + Python script generating SHA-256 verified certificate.json."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Additive binding-affinity lift of native mesh-to-atom attention / E(3)-equivariant 3D architectures under LP-PDBBind DataSAIL S2",
+      "label_ko": "LP-PDBBind DataSAIL S2 누수 차단 분할에서 메쉬–원자 직접 어텐션 및 E(3)-등변 3D 신경망의 결합친화도 추가 예측 향상 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open architectural frontier explicitly identified in Sections 3 and 5 of Balcı et al. (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC13258241",
+    "upstream_url": "https://doi.org/10.3390/molecules31111899",
+    "note": "Original BioProblems L1-lean formalization and analytical audit of Balcı et al. (2026), Molecules 31(11), 1899 (PMC13258241), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

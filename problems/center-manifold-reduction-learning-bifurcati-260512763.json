@@ -1,0 +1,120 @@
+{
+  "id": "center-manifold-reduction-learning-bifurcati-260512763",
+  "title": "Center-Manifold Reduction of Learning at Bifurcations: Interference and Rich Learning in Recurrent Neural Networks",
+  "title_ko": "분기점에서의 순환신경망(RNN) 학습 중심다양체 축소(CMRL): 전역 경험 신경접선커널(GeNTK) 저랭크 집중, 다중과제 간섭 및 네이마크-새커 랭크-2 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Hazelden J, Shea-Brown E (2026), Center-Manifold Reduction of Learning at Bifurcations: Interference and Rich Learning in Recurrent Neural Networks, arXiv:2605.12763",
+    "authors": [
+      "James Hazelden",
+      "Eric Shea-Brown"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2605.12763",
+    "url": "https://arxiv.org/abs/2605.12763",
+    "target_ref": "arXiv:2605.12763 (cs.LG, math.DS)"
+  },
+  "biological_context": "Biological and artificial recurrent neural networks (RNNs) solving cognitive and working-memory tasks (such as the 15-task multitask LeakyRNN family including MemoryPro) acquire and reuse low-dimensional dynamical motifs—fixed points, limit cycles, and ring attractors—through sudden rich-learning transitions. Near codimension-one bifurcations, critical slowing down amplifies parameter-to-trajectory sensitivity D_theta h, collapsing the global empirical Neural Tangent Kernel (GeNTK) and Fisher Information Matrix (FIM) onto a narrow low-rank channel that explains abrupt loss drops, multitask interference (bifurcation-induced tunnel vision), latent reorganization, and stabilization via low-rank natural-gradient reconditioning.",
+  "biological_context_ko": "인지·작업기억 과제(MemoryPro를 포함한 15개 다중과제 LeakyRNN 등)를 수행하는 생물학적·인공 순환신경망(RNN)은 고정점·극한주기·고리 끌개 같은 저차원 동역학 모티프를 급격한 풍부 학습(rich learning) 전이를 통해 형성하고 재사용합니다. 여차원-1 분기점 근방에서 임계 감속은 매개변수-궤적 야코비안 D_θ h를 증폭시켜 전역 경험 신경접선커널(GeNTK)과 피셔 정보 행렬(FIM)을 저랭크 채널로 집중시키며, 이는 급격한 손실 하강, 다중과제 간섭(분기 유도 터널 시야), 잠재 표상 재구성 및 저랭크 자연경사 안정화 메커니즘을 설명합니다.",
+  "mathematical_statement": "For Center-Manifold Reduction of Learning (CMRL) in discrete-time RNNs (Hazelden & Shea-Brown 2026, `arXiv:2605.12763`): (1) **Five Discrete Codimension-One Normal Forms (`table:nforms`)**: verify fixed points, flip period-2 orbit `{sqrt(mu), -sqrt(mu)}`, Neimark--Sacker invariant circle `||h||^2 = mu` (`R_omega^T R_omega = I_2`), critical multipliers at `mu = 0`, and supercritical stability intervals for PF (`0 < mu < 1`), TC (`0 < mu < 2`), SN (`0 < mu < 1`), FL (`(1 - 2 mu)^2 < 1`), and NS (`|1 - 2 mu| < 1`); (2) **Finite-Horizon Normal-Form Amplification (`prop:amp`, `app:normal_form_sensitivity`)**: prove the exact iterated sensitivity expansion `(d_mu alpha)_t = sum_{k=0}^{t-1} b_k prod_{r=k+1}^{t-1} a_r`, exact linearized sensitivities `t (1 + mu)^{t-1} alpha_0` (PF/TC), `(-1)^t t (1 + mu)^{t-1} alpha_0` (FL), and `t` (SN, independent of `alpha_0`), exact sum-of-squares identity `6 ||d_mu alpha||_2^2 = alpha_0^2 (T - 1) T (2T - 1)`, two-sided `Theta(|alpha_0| T^{3/2})` scaling, and general unit-multiplier bounded-forcing `O(t)`/`O(T^{3/2})` upper bounds; (3) **CMRL Relative Error Bound (`thm:cmfd`, `app:cmrl_proof`)**: prove `||J_CMRL||_F = ||d_mu alpha||_2 ||D_theta mu||_2` and `||D_theta h - J_CMRL||_F / ||J_CMRL||_F <= eta(rho) + M_mu / ||d_mu alpha||_2 + M_R / (m ||d_mu alpha||_2)` together with the direct Jacobian error corollary `delta / (1 - delta)`; (4) **Operator-Level Signatures (`corr:sig`)**: prove rank-1 `GeNTK = c phi_bif phi_bif^T` and `FIM = ||phi_bif||^2 (nabla_theta mu)(nabla_theta mu)^T`, Schmidt-rank-1 factorization of `phi_bif = d_mu alpha ⊗ v_bif`, `2 delta + delta^2` Frobenius perturbation bounds for `GeNTK` and `FIM`, and participation-ratio effective-rank collapse `1 <= (tr GeNTK)^2 / ||GeNTK||_F^2 <= (1 + delta)^4 / (1 - 2 delta - delta^2)^2`; (5) **Bifurcation-Induced Tunnel Vision (`cor:bif_interference`)**: prove `hdot_CMRL = -c a phi_bif`, `dL_m/ds = -c a_m a`, total loss descent `-c a^2 <= 0`, sign trichotomy, two-subtask interference (`a_1 a_2 < 0, |a_1| > |a_2|`), and exact full-Jacobian sign-preservation threshold `(2 delta + delta^2) ||phi_bif||^2 ||g_m|| ||g|| < |a_m a|`; (6) **Neimark--Sacker Rank-2 Structural Audit & Correction**: prove that the scalar-`mu` rank-1 formula `J_CMRL = phi_bif D_theta mu` in `thm:cmfd` always yields `effRank(GeNTK) = 1` (never `2`) and incurs non-vanishing exact relative error `1` for all `T >= 2` on the linearized Neimark--Sacker map when `omega(theta)` depends on `theta` (since `partial_omega alpha_t = t J_rot R_{t omega} alpha_0` is strictly orthogonal to `partial_mu alpha_t` with identical `Theta(T^{3/2})` norm), and prove the corrected two-channel `(mu, omega)` operator `J_CMRL^NS = phi_mu D_theta mu + phi_omega D_theta omega` restoring genuine rank-2 `GeNTK` and vanishing relative error; (7) **Low-Rank Natural-Gradient Intervention (`app:lowrank_ng`)**: prove `v_1 = J^T u_1 / sqrt(lambda_1)` is a unit Fisher eigenvector (`FIM v_1 = lambda_1 v_1`), `P_LR1 = I + (1/(lambda_1 + gamma) - 1) v_1 v_1^T` is positive definite, `J P_LR1 J^T` compresses `lambda_1` to `lambda_1 / (lambda_1 + gamma) in (0, 1)` while preserving `(GeNTK) w` identically for all `w perp u_1`, and stabilizes rank-1 CMRL velocity uniformly (`||hdot_NG||_2 <= ||g||_2`).",
+  "equations": [
+    "h = h_bar + alpha(mu) ⊗ v_bif + eps(mu, R, alpha),   J_CMRL = (d_mu alpha ⊗ v_bif) D_theta mu",
+    "(d_mu alpha)_{t+1} = partial_alpha g(alpha_t, mu) (d_mu alpha)_t + partial_mu g(alpha_t, mu),   ||d_mu alpha||_2 = |alpha_0| sqrt((T-1)T(2T-1)/6) = Theta(|alpha_0| T^{3/2})",
+    "||D_theta h - J_CMRL||_F / ||J_CMRL||_F <= eta(rho) + M_mu / ||d_mu alpha||_F + M_R / (m ||d_mu alpha||_F)",
+    "hdot ≈ -c a phi_bif,   dL_m/ds ≈ -c a_m a,   GeNTK ≈ c phi_bif ⊗ phi_bif   (c = ||nabla_theta mu||^2, a_m = <nabla_h L_m, phi_bif>)",
+    "J_CMRL^NS = phi_mu D_theta mu + phi_omega D_theta omega,   J P_LR1 J^T = GeNTK + lambda_1 (1/(lambda_1+gamma) - 1) u_1 u_1^T"
+  ],
+  "open_question": "Extending local, finite-horizon single-channel CMRL theory to non-local training regimes with closely spaced or interacting bifurcations, strong center--transverse coupling, and input-driven multitask motif reuse across heterogeneous cognitive RNN tasks remains open.",
+  "open_question_ko": "국소·유한시간 단일 채널 CMRL 이론을 근접·상호작용하는 다중 분기, 강한 중심-횡단 결합, 그리고 이질적 인지 RNN 과제 전반의 입력 구동 다중과제 모티프 재사용을 다루는 전역 학습 이론으로 확장하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified supercritical parameter witness mu = 1/4 across all five normal forms (strictly contracting branches/orbits), explicit CMRL witness (dmuAlpha = (1,2), vBif = (1,0), dThetaMu = (3/5, 4/5) with ||vBif|| = 1, ||dThetaMu|| = 1, ||J_CMRL||_F = sqrt(5) > 0), two-subtask interference witness (a_FP = 3, a_orb = -1, a = 2 giving dL_FP/ds = -6 < 0, dL_orb/ds = +2 > 0, dL/ds = -4 < 0), and linearized Neimark--Sacker rank-2 counterexample & correction in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CenterManifoldRNNLearning.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CenterManifoldRNNLearning.lean"
+    ],
+    "certificate_script": "certificates/center-manifold-reduction-learning-bifurcati-260512763/verify.py",
+    "certificate_json": "certificates/center-manifold-reduction-learning-bifurcati-260512763/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Center-Manifold Reduction of Learning at RNN bifurcations: normal-form amplification, CMRL error bounds, tunnel vision, Neimark--Sacker rank-2 audit & low-rank natural gradient",
+      "label_ko": "RNN 분기점 중심다양체 학습 축소(CMRL): 정규형 증폭, CMRL 오차 한계, 터널 시야 간섭, 네이마크-새커 랭크-2 감사 및 저랭크 자연경사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All five normal forms, Proposition 1 finite-horizon amplification, Theorem 1 CMRL bound, Corollary 1 GeNTK/FIM spectral concentration, Corollary 2 tunnel-vision interference & sign preservation, Neimark--Sacker rank-2 counterexample & 2-channel correction, and Appendix C low-rank natural-gradient spectral compression are formally proved in Lean 4 & SymPy; global interacting-bifurcation & input-driven multitask motif-reuse theory remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of normal forms, Proposition 1, Theorem 1, Corollaries 1–2, Neimark--Sacker rank-2 audit/correction, and Appendix C low-rank NG",
+      "label_ko": "5대 정규형, 명제 1, 정리 1, 따름정리 1–2, 네이마크-새커 랭크-2 감사·보정 및 부록 C 저랭크 자연경사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CenterManifoldRNNLearning.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous witness, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + Python symbolic & numerical certificate for all CMRL identities, interference witness, Neimark--Sacker rank-2 counterexample, and Appendix C/F checks",
+      "label_ko": "모든 CMRL 항등식, 간섭 증인, 네이마크-새커 랭크-2 반례 및 부록 C/F 검증 SymPy + Python 인증서",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/center-manifold-reduction-learning-bifurcati-260512763/verify.py",
+      "note": "Reproducible SymPy + Python verification (17 checks) with exact SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global non-local learning geometry for closely spaced interacting bifurcations, strong center--transverse coupling, and input-driven multitask motif reuse in RNNs",
+      "label_ko": "근접 상호작용 다중 분기, 강한 중심-횡단 결합 및 입력 구동 다중과제 RNN 모티프 재사용의 전역 학습 기하 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience and dynamical-systems learning problem highlighted in Section 6 of Hazelden & Shea-Brown (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2605.12763",
+    "upstream_url": "https://arxiv.org/abs/2605.12763",
+    "note": "Original BioProblems formal proof and structural audit of Hazelden & Shea-Brown (2026) (arXiv:2605.12763), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

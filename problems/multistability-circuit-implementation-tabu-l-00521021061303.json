@@ -1,0 +1,120 @@
+{
+  "id": "multistability-circuit-implementation-tabu-l-00521021061303",
+  "title": "Multistability and circuit implementation of tabu learning two-neuron model: application to secure biomedical images in IoMT",
+  "title_ko": "타부 학습 2-뉴런 모형(TLTN)의 다중안정성·루스-후르비츠 안정성 분류·전역 소산성 및 아날로그 회로 등가성 형식검증(출판 논문 4건 오기 교정 포함)",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Doubla IS, Njitacke ZT, Ekonde S, Tsafack N, Nkapkop JDD, Kengne J (2021), Multistability and circuit implementation of tabu learning two-neuron model: application to secure biomedical images in IoMT, Neural Computing & Applications 33(21):14945–14973",
+    "authors": [
+      "Isaac Sami Doubla",
+      "Zeric Tabekoueng Njitacke",
+      "Sone Ekonde",
+      "Nestor Tsafack",
+      "J. D. D. Nkapkop",
+      "Jacques Kengne"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s00521-021-06130-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00521-021-06130-3",
+    "target_ref": "Neural Computing & Applications 33(21):14945–14973 · PMID:34149189 · PMC8199851"
+  },
+  "biological_context": "Hopfield-type tabu learning neural networks (TLNNs) couple neuronal membrane potentials (x1, x2) to adaptive tabu memory variables (y1, y2) that continuously penalize recently visited firing states, enabling cortical-inspired exploration, multistable firing attractors, and cognitive state switching. Doubla et al. (2021) study a non-autonomous sinusoidal-stimulus two-neuron tabu learning model (TLTN) equipped with a non-monotonic compound activation function f(x) = eta x exp(-(eta x / sigma)^2) and its analog op-amp circuit synthesis for biomedical image security in IoMT.",
+  "biological_context_ko": "홉필드형 타부 학습 신경망(TLNN)은 두 뉴런의 막전위 상태 (x1, x2)를 이미 방문한 발화 상태에 페널티를 부과하는 타부 기억 변수 (y1, y2)와 결합해 다중안정성·혼돈·인지 상태 전환을 모사하는 뇌과학 동역학 모형입니다. Doubla 등(2021)은 비단조 복합 활성화 함수 f(x) = ηx exp(-(ηx/σ)²)를 갖는 비자율 2-뉴런 타부 학습 상미분방정식(TLTN)의 평형점·야코비안 안정성·최대 6개 공존 끌개 및 아날로그 회로 구현(IoMT 의료영상 암호화 응용)을 분석했습니다.",
+  "mathematical_statement": "For the 4D non-autonomous tabu learning two-neuron (TLTN) ODE of Doubla et al. (2021, `PMC8199851`, Eqs. 3–16) with compound activation `f(x) = eta x exp(-(eta x / sigma)^2)`: (1) **Activation Calculus & Eq. (14) Sign Erratum**: prove `f'(x) = [eta - 2 eta (eta x / sigma)^2] exp(-(eta x / sigma)^2)`, odd/even symmetries, sharp global bounds `|f(x)| <= sigma / sqrt(2 e)` and `-2 eta exp(-3/2) <= f'(x) <= eta`, and prove Published Erratum #1: Eq. (14) prints `+ 2 eta (eta x / sigma)^2`, differing by `+4 eta (eta x / sigma)^2 exp(-(eta x / sigma)^2) > 0` for all `x != 0` and falsely remaining strictly positive everywhere (`f'(sigma/eta) = -eta e^{-1} < 0 < 3 eta e^{-1} = g_paper(sigma/eta)`); (2) **4D-to-1D Equilibrium Reduction & Spatio-Temporal Symmetry (Eqs. 4, 7–10)**: prove exact equivalence of the 4D autonomous equilibrium system (7) with Eq. (8) plus `S(x1) = 0` (Eqs. 9–10), antipodal equilibrium pairing `P <-> -P`, and exact half-period spatio-temporal inversion symmetry `(x1, x2, y1, y2)(tau) -> (-x1, -x2, -y1, -y2)(tau + 1 / (2 F1))` of the sinusoidal ODE (4); (3) **Jacobian Schur Factorization, Eq. (13) `alpha_1` Sign Erratum & `S'(x1)` Identity (Eqs. 11–13)**: prove `det(J - lambda I_4) = [(lambda + a1 - b11 g1)(lambda + c1) + d1 g1][(lambda + a2 - b22 g2)(lambda + c2) + d2 g2] - b12 b21 g1 g2 (lambda + c1)(lambda + c2)`, exact decoupling at `g1 = 0`, exact identity `S'(x1) = -det(J) / (a2 c1 c2)`, and Published Erratum #2: Eq. (13) prints `+ b22 d1 g1 g2` instead of `- b22 d1 g1 g2` in `alpha_1` (discrepancy `2 b22 d1 g1 g2 = 784/5 = 156.8` at `P0, d1 = 0.196`); (4) **4th-Degree Complex Routh-Hurwitz & Global Stability Region**: prove the algebraic complex Routh-Hurwitz theorem (`a3, a1, a0, Delta_3 > 0 => Re(lambda) < 0`), exact benchmark Hurwitz stability on `d1 in [9/500, 1], g1 >= -1/1000, g2 <= 0`, exact origin pitchfork threshold `d1_pf = 1711 / 99000` (`alpha_0(P0) = (1711 - 99000 d1)/10000`), and unstable regions for `P_{3,4}` and erroneous Eq. (14) slopes; (5) **IVT Equilibrium Counts & Table 2 Stability Refutation (Erratum #3 & Downstream Impact of Erratum #1)**: refute Section 2.2's claim of only 3 equilibria for `d1 < 0.0283` by proving `>= 5` distinct equilibria at `d1 = 0.01`, and at `d1 = 0.196` (Table 2) prove all 7 distinct equilibria exist with **4 of 7 (`P1, P2, P5, P6`) strictly Hurwitz stable** and only **3 of 7 (`P0, P3, P4`) unstable**, refuting Table 2 and Section 2.2's claim that all equilibria are unstable, while proving erroneous Eq. (14) manufactures spurious positive real eigenvalues at `P1, P2, P5, P6`; (6) **Global Non-Autonomous Dissipativity**: prove an explicit compact forward-invariant absorbing hyperrectangle for the driven 4D TLTN flow; (7) **Analog Circuit Equivalence & Eq. (16) Factor-of-10 Errata (Erratum #4)**: prove exact chain-rule equivalence of Eq. (15) with Eq. (4) under `t = tau R C`, and prove that with `R = 10 kOhm, C = 10 nF, d2 = 0.3, F1 = 0.2`, exact scaling gives `R9 = 100/3 kOhm ~= 33.33 kOhm != 3.33 kOhm` and `f1 = 2 kHz != 20 kHz` (both published values off by 10x).",
+  "equations": [
+    "f(x) = eta x exp(-(eta x / sigma)^2),   f'(x) = [eta - 2 eta (eta x / sigma)^2] exp(-(eta x / sigma)^2)   (Eq. 14 erratum: + instead of -)",
+    "det(J - lambda I_4) = [(lambda + a1 - b11 g1)(lambda + c1) + d1 g1][(lambda + a2 - b22 g2)(lambda + c2) + d2 g2] - b12 b21 g1 g2 (lambda + c1)(lambda + c2)",
+    "alpha_{1,paper} - alpha_{1,true} = 2 b22 d1 g1 g2   (= 784/5 at P0, d1 = 0.196),   S'(x1) = -det(J) / (a2 c1 c2)",
+    "alpha_0(P0) = (1711 - 99000 d1) / 10000  =>  d1_pf = 1711/99000;   at d1 = 0.196: P1, P2, P5, P6 Hurwitz stable (4/7), P0, P3, P4 unstable (3/7)",
+    "t = tau R C,  R = 10 kOhm, C = 10 nF  =>  R9 = R / d2 = 100/3 kOhm (printed 3.33 kOhm),  f1 = F1 / (R C) = 2 kHz (printed 20 kHz)"
+  ],
+  "open_question": "Establishing rigorous analytical proofs (or computer-assisted validated numerics) for the global period-doubling cascade, crisis thresholds, positive Lyapunov exponents, and exact topological structure of the basins of attraction for the up to six coexisting periodic and chaotic attractors reported numerically in the non-autonomous sinusoidally driven 4D TLTN ODE (Eq. 4) remains open.",
+  "open_question_ko": "정현파 외부 자극이 가해지는 비자율 4차원 타부 학습 2-뉴런 상미분방정식(식 4)에서 수치적으로 보고된 주기배가 분기 연쇄, 위기(crisis) 임계값, 양의 랴푸노프 지수 및 최대 6개 공존 주기·혼돈 끌개의 끌림영역(basin of attraction) 위상 구조를 엄밀하게 해석적·컴퓨터보조 증명으로 규명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified benchmark parameter witness `sampleParams` (Eqs. 5–6 with d1 = 196/1000, d2 = 3/10, a1 = a2 = c1 = c2 = 1/10, b11 = b21 = -1/10, b12 = 14/5, b22 = 4, eta = 10, sig = sqrt(1/5)) satisfying sig^2 = 1/5, origin equilibrium P0 = (0,0,0,0), exact f'(0) = 10, charAlpha0(P0) < 0, plus 7 IVT-verified equilibria (4 Hurwitz stable, 3 unstable) and 5 equilibria at d1 = 1/100 in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TabuLearningTwoNeuronMultistability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TabuLearningTwoNeuronMultistability.lean"
+    ],
+    "certificate_script": "certificates/multistability-circuit-implementation-tabu-l-00521021061303/verify.py",
+    "certificate_json": "certificates/multistability-circuit-implementation-tabu-l-00521021061303/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Non-autonomous 2-neuron tabu learning model (TLTN): multistability, Routh-Hurwitz equilibrium audit, dissipativity & circuit scaling",
+      "label_ko": "비자율 타부 학습 2-뉴런 모형(TLTN): 다중안정성, 루스-후르비츠 평형점 안정성 감사, 전역 소산성 및 아날로그 회로 등가성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All analytical ODE/equilibrium/Jacobian/Routh-Hurwitz/dissipativity/symmetry/circuit theorems and 4 published errata (Eq. 14 sign & Table 2 stability catastrophe, Eq. 13 alpha_1 sign, Sec. 2.2 equilibrium count, Eq. 16 factor-of-10 scaling) formally proved in Lean 4 and SymPy; rigorous proof of the six coexisting chaotic/periodic non-autonomous attractors remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of TLTN activation bounds, 4D-to-1D equilibrium reduction, Schur Jacobian, complex Routh-Hurwitz, 7-equilibrium classification, dissipativity, circuit equivalence & 4 errata",
+      "label_ko": "TLTN 활성화 함수 유계성, 4D→1D 평형점 환원, 슈어 야코비안, 복소 루스-후르비츠, 7개 평형점 안정성 완전 분류, 전역 소산성, 회로 등가성 및 4건 출판 오기 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TabuLearningTwoNeuronMultistability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy & numerical verification of all 20 symbolic identities, 45-term Bernstein Hurwitz box, all 4 Table 2 d1 regimes, autonomous ODE attraction & circuit scaling",
+      "label_ko": "20개 기호·수치 검증(45항 번스타인 후르비츠 다항식, Table 2의 4개 d1 전 구간 고유값 감사, 자율 ODE 수렴 검증 및 회로 상수 오차) SymPy 인증서",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multistability-circuit-implementation-tabu-l-00521021061303/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Rigorous global proof of six coexisting periodic/chaotic attractors, crisis bifurcations, and positive Lyapunov exponents in the sinusoidally driven 4D TLTN ODE",
+      "label_ko": "정현파 구동 비자율 4차원 TLTN ODE에서 최대 6개 공존 주기·혼돈 끌개, 위기 분기 및 양의 랴푸노프 지수의 엄밀한 전역 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear dynamical systems problem from Doubla IS et al. (2021)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8199851",
+    "upstream_url": "https://doi.org/10.1007/s00521-021-06130-3",
+    "note": "Original BioProblems formal proof and published-errata audit of Doubla IS et al. (2021) (PMC8199851, DOI 10.1007/s00521-021-06130-3), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

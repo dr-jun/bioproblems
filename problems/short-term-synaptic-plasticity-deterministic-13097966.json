@@ -1,0 +1,107 @@
+{
+  "id": "short-term-synaptic-plasticity-deterministic-13097966",
+  "title": "Short-term synaptic plasticity in the deterministic Tsodyks-Markram model leads to unpredictable network dynamics",
+  "title_ko": "결정론적 Tsodyks-Markram 단기 시냅스 가소성(STSP) 3차원 모형: 불변 영역·전역 소산성, 1차원 평형 환원·흥분-억제 균형, 야코비안 판별식-접힘 항등식 및 실니코프 안장-초점 분기·출판 오류 검증",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Jesus M Cortes et al. (2013), Short-term synaptic plasticity in the deterministic Tsodyks-Markram model leads to unpredictable network dynamics, Proc. Natl. Acad. Sci. USA 110(41):16610-16615 (arXiv:1309.7966)",
+    "authors": [
+      "Jesus M Cortes",
+      "Mathieu Desroches",
+      "Serafim Rodrigues",
+      "Romain Veltz",
+      "Miguel A. Munoz",
+      "Terrence J. Sejnowski"
+    ],
+    "year": 2013,
+    "doi": "10.1073/pnas.1316071110",
+    "arxiv": "1309.7966",
+    "url": "https://arxiv.org/abs/1309.7966",
+    "target_ref": "arXiv:1309.7966 (q-bio.NC, nlin.CD) · PNAS 110(41):16610-16615"
+  },
+  "biological_context": "Short-term synaptic plasticity (STSP) modulates cortical synaptic efficacy over milliseconds to minutes through presynaptic neurotransmitter depletion (depression x(t), recovery time tauD) and residual calcium-driven elevation of release probability (facilitation u(t), decay time tauF, baseline U). In the deterministic mean-field Tsodyks-Markram (TM) cortical network model of Cortes et al. (2013), coupling excitatory population activity E(t) to STSP generates cortical up/down multistability, oscillatory up states, and a Shilnikov homoclinic route to chaotic transient spiking that acts as a stochastic springboard for state transitions in finite cortical networks.",
+  "biological_context_ko": "단기 시냅스 가소성(STSP)은 시냅스전 신경전달물질 고갈(억제 변수 x(t), 회복 시상수 τ_D)과 잔류 칼슘 유입에 의한 방출 확률 상승(촉진 변수 u(t), 감쇠 시상수 τ_F, 기저 확률 U)을 통해 수 밀리초에서 수 분에 걸쳐 대뇌피질 시냅스 효율을 동적으로 조절합니다. Cortes 등(2013)의 결정론적 평균장 Tsodyks-Markram(TM) 3차원 상미분방정식 모형은 흥분성 집단 발화율 E(t)와 단기 가소성의 결합을 통해 피질 up/down 다중안정성, 진동성 up 상태, 그리고 유한 크기 신경망에서 상태 전이의 발판 역할을 하는 실니코프(Shilnikov) 호모클리닉 혼돈 전이 경로를 생성합니다.",
+  "mathematical_statement": "For the deterministic 3D Tsodyks-Markram STSP ODE of Cortes et al. (2013) (`PNAS 110(41):16610-16615`, `arXiv:1309.7966`): `tau E' = -E + g(J u x E + I0)`, `x' = (1 - x)/tauD - u E x`, `u' = U E (1 - u) - (u - U)/tauF` with `g(z) = alpha log(1 + exp(z/alpha))`: (1) **Gain Function Analysis (`solution_gain_properties`)**: prove strict softplus rectifier bounds `max(0, z) < g(z) <= max(0, z) + alpha log 2`, `g'(z) = 1/(1 + exp(-z/alpha)) in (0, 1)`, strict monotonicity, and the exact equilibrium inverse identity `E = g(z) => g'(z) = 1 - exp(-E/alpha)`; (2) **Forward Invariance & Global Dissipativity (`solution_domain_invariance_and_dissipativity`)**: prove inward-pointing Nagumo boundary signs, dynamical forward invariance of `{E > 0, x in (0, 1], u in [U, 1)}`, and global absorbing-ball dissipativity via the linear Lyapunov functional `V(t) = tau E(t) + J x(t)` with decay rate `gamma = min(1/tau, 1/tauD)`, proving synaptic depression prevents blowup even for `J > 1`; (3) **1D Equilibrium Reduction, Excitation-Inhibition Balance & Weak-Coupling Uniqueness (`solution_equilibrium_reduction_and_ei_balance`)**: prove exact equivalence with `u = uEq(E)`, `x = xEq(E)`, `I0 = I0Eq(E) = alpha log(exp(E/alpha) - 1) - J uEq(E) xEq(E) E`, universal bounds `g(I0) < E < g(J/tauD + I0)`, `d(uEq(E) E)/dE = 1 - (1 - U)/(1 + U tauF E)^2 in (0, 1)`, exact E-I balance ratio `R_EI = 1 + alpha log(exp(E/alpha) - 1)/|I0|` (`R_EI > 1 <-> E > alpha log 2`), and unconditional equilibrium uniqueness for `J <= 1`; (4) **Exact 3x3 Jacobian Determinant-Fold Identity (`solution_jacobian_determinant_fold_identity`)**: prove `det(J_TM(E)) = -(g'/tau)(1/tauD + uE)(1/tauF + UE) dI0Eq/dE`, characterizing saddle-node folds (`det = 0 <-> dI0Eq/dE = 0`) and middle-branch instability (`det > 0 <-> dI0Eq/dE < 0`); (5) **Exact Root-Free Cubic Routh-Hurwitz, Hopf & Shilnikov Criterion (`solution_routh_hurwitz_hopf_and_shilnikov_criterion`)**: prove `c2 c1 - c0 = -2 rho (sigma^2 + om^2)`, `-(2 c2^3 + c1 c2 + c0) = 2 sigma ((lam1 + 3 rho)^2 + om^2)`, `Delta = -4 om^2 ((lam1 - rho)^2 + om^2)^2`, divergence-expansion sufficiency (`tr(J) >= 0 => sigma >= |rho| > 0`), classic vs opposite-direction saddle-focus classifications, and 3-real-root Routh-Hurwitz equivalence; (6) **Table S1 Saddle-Focus Certification (`solution_cortes2013_shilnikov_and_tame_foci_certified`)**: certify at exact Table S1 parameters (`tau = 0.013, tauD = 0.2, tauF = 1.5, U = 0.3, J = 3.07, alpha = 1.5`) the classic Shilnikov saddle-focus (`E = 3`, `I0 in (-1.77, -1.76)`, `tr(J) > 15`, `sigma > 15`), tame opposite-direction saddle-focus (`E = 4.5`), and stable damped-oscillatory up-state focus-node (`E = 7.5`); (7) **Multistability & Bifurcation Brackets + H2 Precision Audit (`solution_cortes2013_multistability_and_bifurcation_brackets`)**: prove by IVT three coexisting equilibria at `I0 = -1.76`, both saddle-nodes `SN1, SN2`, and both Hopf points `H1, H2`, proving `I0(H2) < -1.844 < -1.84` (exact `-1.850125` vs `-1.84` printed); (8) **Published Errata Audit (`solution_erratum_positive_I0_182_unique_stable` + SymPy Floquet check)**: formally disprove the Fig. 2 caption sign typo `I0 = +1.82` (proving for all `I0 >= 1.82` a unique equilibrium `E > 12` that is strictly Routh-Hurwitz stable, ruling out any homoclinic orbit), and numerically expose the Fig. 5 caption contradiction at `(J = 3.07, I0 = -1.76)` where a hyperbolic exponentially stable limit cycle (`T = 0.7013 s`, nontrivial Floquet moduli `0.6300, 0.00038`) coexists with the down state and middle Shilnikov saddle-focus.",
+  "equations": [
+    "tau E'(t) = -E(t) + g(J u(t) x(t) E(t) + I0),   x'(t) = (1 - x(t))/tauD - u(t) E(t) x(t),   u'(t) = U E(t)(1 - u(t)) - (u(t) - U)/tauF",
+    "g(z) = alpha log(1 + exp(z / alpha)),   g'(z) = 1 / (1 + exp(-z / alpha)) = 1 - exp(-E* / alpha)",
+    "I0(E) = alpha log(exp(E / alpha) - 1) - J u*(E) x*(E) E,   det(J_TM(E)) = -(g'(E) / tau)(1/tauD + u* E)(1/tauF + U E) I0'(E)",
+    "c2 c1 - c0 = -2 rho (sigma^2 + omega^2),   -(2 c2^3 + c1 c2 + c0) = 2 sigma ((lambda_1 + 3 rho)^2 + omega^2),   sigma = lambda_1 + rho"
+  ],
+  "open_question": "Constructing a computer-assisted rigorous proof (via validated ODE integration / interval Newton-Krawczyk shooting) of the global Shilnikov homoclinic connection Gamma in W^u(eq_mid) intersect W^s(eq_mid) near (J = 3.07, I0 = -1.764032), together with large-deviation escape-rate asymptotics for the finite-N stochastic springboard transition, remains open.",
+  "open_question_ko": "(J = 3.07, I₀ ≈ -1.764032) 근방에서 중간 안장-초점의 1차원 불안정 다양체와 2차원 안정 다양체를 연결하는 전역 실니코프 호모클리닉 궤도 Γ의 구간해석 기반 컴퓨터 보조 엄밀 존재성 증명 및 유한 신경망 크기 N에서의 확률적 도약 탈출률 점근 공식 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified the exact Cortes et al. (2013) Table S1 parameter witness (tau = 13/1000, tauD = 1/5, tauF = 3/2, U = 3/10, J = 307/100, alpha = 3/2) in Lean 4 (`theorem nonvacuous` and Theorems 6-8) and SymPy, certifying interior steady-state plasticity, three coexisting equilibria at I0 = -1.76, classic Shilnikov saddle-focus (sigma > 15), tame opposite-direction saddle-focus, and unique stable high-activity equilibrium at I0 = +1.82."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TsodyksMarkramSTPBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TsodyksMarkramSTPBifurcation.lean"
+    ],
+    "certificate_script": "certificates/short-term-synaptic-plasticity-deterministic-13097966/verify.py",
+    "certificate_json": "certificates/short-term-synaptic-plasticity-deterministic-13097966/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Deterministic 3D Tsodyks-Markram STSP ODE: invariant domain, dissipativity, bifurcation structure, Shilnikov saddle-focus criterion & errata audit",
+      "label_ko": "결정론적 3차원 Tsodyks-Markram STSP 모형: 불변 영역, 전역 소산성, 분기 구조, 실니코프 안장-초점 판정 및 출판 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Gain function, forward invariance, global dissipativity, 1D equilibrium reduction, E-I balance, determinant-fold identity, root-free cubic Routh-Hurwitz/Hopf/Shilnikov theory, Table S1 saddle-focus certification, IVT bifurcation brackets, and published errata audits proved in Lean 4 & SymPy; validated global homoclinic shooting remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proofs of TM invariant domain, dissipativity, 1D reduction, determinant-fold, root-free Shilnikov theory, Table S1 certification & I0=+1.82 erratum disproof",
+      "label_ko": "TM 불변 영역, 소산성, 1차원 평형 환원, 야코비안 판별식-접힘, 실니코프 대수 판정, Table S1 인증 및 I₀=+1.82 오류 반증 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TsodyksMarkramSTPBifurcation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (8 solution_* theorems, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic identities, Kuznetsov first Lyapunov coefficients, HO1 shooting, and variational Floquet audit at I0 = -1.76",
+      "label_ko": "SymPy 기호 항등식, 쿠즈네초프 1차 랴푸노프 계수, HO1 사격 탐색 및 I₀=-1.76 플로케 승수 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/short-term-synaptic-plasticity-deterministic-13097966/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (15 check groups)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Computer-assisted rigorous existence proof of the global Shilnikov homoclinic orbit Gamma and finite-N stochastic springboard escape rate",
+      "label_ko": "전역 실니코프 호모클리닉 궤도 Γ의 컴퓨터 보조 엄밀 존재성 증명 및 유한 크기 N 확률적 도약 탈출률 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open global dynamical systems & stochastic neuroscience problem from Cortes et al. (2013)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1309.7966",
+    "upstream_url": "https://arxiv.org/abs/1309.7966",
+    "note": "Original BioProblems formal proof and errata audit of Cortes et al. (2013) (PNAS 110(41):16610-16615, arXiv:1309.7966), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
