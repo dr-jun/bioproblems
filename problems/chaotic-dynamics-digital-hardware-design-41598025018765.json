@@ -1,0 +1,123 @@
+{
+  "id": "chaotic-dynamics-digital-hardware-design-41598025018765",
+  "title": "Chaotic dynamics analysis and digital hardware design of the Izhikevich neuron model",
+  "title_ko": "[뇌과학] CORDIC 기반 디지털 Izhikevich 뉴런 모형의 안장-마디·아임계 호프(Hopf) 분기, 보편적 제1 랴푸노프 계수, 선형 CORDIC·오일러(Euler) Neimark–Sacker 오차한계 및 출판 오류 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Andabili MN, Nazari S, Moosazadeh T (2025), Chaotic dynamics analysis and digital hardware design of the Izhikevich neuron model, Scientific Reports",
+    "authors": [
+      "M. Nadiri Andabili",
+      "S. Nazari",
+      "T. Moosazadeh"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41598-025-01876-5",
+    "pmcid": "PMC12078685",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-025-01876-5",
+    "target_ref": "Scientific Reports · PMID:40369025 · PMC12078685 · Eqs. (1)–(32), Tables 1–3, Figs. 1–18"
+  },
+  "biological_context": "Spiking Neural Networks (SNNs) on reconfigurable FPGA neuromorphic hardware rely on low-dimensional spiking neuron models that balance biophysical firing fidelity (tonic spiking, tonic bursting, period-doubling, and chaotic spiking linked to cortical learning, memory, and neurological disorders) against multiplier-free digital resource cost. Andabili, Nazari & Moosazadeh (2025) replace the quadratic nonlinearity `0.04 v^2` of the 2D hybrid Izhikevich neuron (`dv/dt = 0.04 v^2 + 5 v + 140 - u + I_app`, `du/dt = a(bv - u)`, reset at `v ≥ 30 mV`) with a 13-iteration (`j ∈ [-6, +6]`) linear-mode CORDIC shift-and-add circuit discretized via Forward Euler (`dt = 2^{-5} = 1/32`), analyzing equilibrium stability, Hopf bifurcation, and chaotic transitions under `(a, b, c, d)` variations.",
+  "biological_context_ko": "재구성 가능한 FPGA 뉴로모픽 하드웨어 위에서 스파이킹 신경망(SNN)을 구현하려면, 대뇌 학습·기억 및 신경질환과 직결된 발화 패턴(지속 발화, 군발 발화, 주기배가 및 혼돈 스파이킹)을 생물학적으로 충실히 재현하면서도 곱셈기 없는 저전력·고속 디지털 회로를 설계해야 합니다. Andabili 등(2025)은 2차원 하이브리드 Izhikevich 뉴런 모형의 이차 비선형항 `0.04 v^2`을 13회 반복(`j ∈ [-6, +6]`) 선형 모드 CORDIC 가산·시프트 회로와 전진 오일러(`dt = 1/32`) 이산화로 대체하고, 평형점 안정성, 호프 분기 및 혼돈 전이를 분석했습니다.",
+  "mathematical_statement": "For the continuous and CORDIC/Euler-discretized 2D Izhikevich neuron model of Andabili, Nazari & Moosazadeh (2025, PMC12078685, Eqs. (1)–(32), Tables 1–3): (1) **Equilibrium Classification, Saddle-Node & Bogdanov–Takens Bifurcation (Eqs. 10–15)**: prove that `(v, u)` is an equilibrium iff `u = b v` and `0.04 v^2 + (5 - b) v + (140 + I_app) = 0`, yielding exact saddle-node current `I_SN(b) = (25/4)(5 - b)^2 - 140` (`I_SN(0.2) = 4` for Tonic Spiking; `I_SN(0.25) = 65/64` for Tonic Bursting), complete non-existence of real equilibria for `I_app > I_SN(b)`, a unique fold/Bogdanov–Takens point (`det J = 0, tr J = b - a`) at `I_app = I_SN(b)`, and two ordered equilibria `v_-* < v_SN < v_+*` for `I_app < I_SN(b)`; (2) **Exact Jacobian, Unconditional Saddle Branch & Eigenvalue Discriminant Factorization (Eqs. 16–18)**: prove `det J(v_+*) = -a √Δ_eq < 0` unconditionally (upper branch is always a saddle), `det J(v_-*) = a √Δ_eq > 0`, exact discriminant factorization `τ^2 - 4Δ = (√Δ_eq - (√b + √a)^2)(√Δ_eq - (√b - √a)^2)` on `v_-*`, and Class I excitability (`b ≤ a ⇒ τ(v_-*) < 0` for all `I_app < I_SN(b)`, precluding any Hopf bifurcation); (3) **Exact Andronov–Hopf Bifurcation & Analytic Transversality (Eqs. 19–23)**: for `0 < a < b`, prove exact Hopf current `I_H(a, b) = I_SN(b) - (25/4)(b - a)^2` (`I_H = 1519/400 = 3.7975` at `a = 0.02, b = 0.2`; `I_H = 137/200 = 0.685` at `a = 0.02, b = 0.25`), equilibrium `v_H = -(25/2)(5 - a)` (`-62.25`), purely imaginary eigenvalues `± i √(a(b - a))` (`± 0.06 i`), and exact positive transversality `d(tr J(v_-*(I)))/dI|_{I_H} = 2 / (25(b - a)) > 0`; (4) **Universal Subcriticality via Exact Quartic Poincaré–Lyapunov Form**: prove that the shifted Izhikevich Hopf normal form admits an explicit quartic polynomial `V(u_1, u_2)` whose Lie derivative satisfies `dV/dt = L_1 (u_1^2 + u_2^2)^2 + R_5(u_1, u_2)` with `L_1(a, b) = 1 / (2500(b - a)) > 0` unconditionally for all `0 < a < b` (`L_1 = 1/450` for Tonic Spiking), rigorously proving that the Hopf bifurcation is always **subcritical** (unstable limit cycle for `I_app < I_H`, contradicting the paper's supercritical narrative); (5) **Linear-Mode CORDIC Loop Invariant & Sharp Error Bound (Eqs. 3–5, Fig. 1)**: prove by induction the exact loop invariant `z_final + x w_final = x y` and uniform bound `|cordicMul m steps x y - x y| ≤ |x| 2^(1 - m - steps)` for `|y| ≤ 2^(1 - m)`, yielding `|cordicIzhQuad(v) - 0.04 v^2| ≤ |v|/1600 ≤ 7/160 = 0.04375` over `[-70, 30]` for the paper's 13-iteration `j ∈ [-6, +6]` circuit (sharp to 7 digits); (6) **CORDIC Equilibrium & Hopf Perturbation Bounds**: for any approximation error `|δ(v)| ≤ ε`, `|δ'(v)| ≤ η`, prove `I_app ≤ I_SN(b) + ε`, lower-branch shift `|v_c - v_-*| ≤ 2 ε / √Δ_eq`, and Hopf voltage shift `|v_H^c - v_H| ≤ (25/2) η`; (7) **Forward Euler Discretization, Jury Stability & Exact Neimark–Sacker Shift (Eqs. 28–29, `dt = 1/32`)**: prove `det(I + h J(v_H)) = 1 + h^2 a(b - a) > 1` for every `h > 0`, exact discrete Neimark–Sacker current `I_NS(a, b, h) = I_SN(b) - (25/4)((b - a)/(1 - h a))^2 < I_H(a, b)` (`1078756/284089 ≈ 3.797247` at `dt = 1/32`), exact shift formula, and strict Jury stability at Table 2's `I = 3`; (8) **Published Paper Errata Audit**: formally prove five mathematical errors in Andabili et al. (2025): Eq. (21) dual sign error (exact quadratic residual `2 I = 6` at `I = 3`), Eq. (22) trace typo (`4.8` vs `4.98`, placing `τ = 0` at the saddle-node `v = -60` where `Δ = 0`), Hopf eigenvalue error (`±0.0663i` from flipping `AD = -a^2` to `+a^2` vs true `±0.06i`), Table 2 sign/digit errata (`I = 1` printed `+0.0286`, `I = 2` printed `-52.9889` and `Δ = -0.0113`), and Table 3 Ref. [31] `CF3` 100-fold discrepancy (`2.70×10^-11` vs printed `2.7×10^-13`).",
+  "equations": [
+    "dv/dt = 0.04 v^2 + 5 v + 140 - u + I_app,  du/dt = a (b v - u);  if v >= 30 then (v, u) <- (c, u + d)",
+    "I_SN(b) = (25/4)(5 - b)^2 - 140,  I_H(a, b) = I_SN(b) - (25/4)(b - a)^2,  omega_H = sqrt(a (b - a))",
+    "dV/dt = L_1 (u_1^2 + u_2^2)^2 + R_5(u_1, u_2),  L_1(a, b) = 1 / (2500 (b - a)) > 0  (universally subcritical)",
+    "|cordicIzhQuad(v) - 0.04 v^2| <= |v| / 1600 <= 7 / 160  (v in [-70, 30], 13 CORDIC iters j in [-6, 6]);  I_NS(a, b, h) = I_SN(b) - (25/4)((b - a)/(1 - h a))^2"
+  ],
+  "open_question": "Deriving an explicit closed-form or computer-assisted rigorous Poincaré return-map characterization of the period-doubling cascade and positive maximum Lyapunov exponent (chaotic spiking regions in `(a, b, c, d)` parameter space, Figs. 7–14) for the hybrid reset Izhikevich system—and proving quantitative shadowing / topological conjugacy bounds between the exact hybrid return map and the 20-bit fixed-point CORDIC-Euler FPGA map—remain open.",
+  "open_question_ko": "하이브리드 리셋(`v ≥ 30`)을 포함한 Izhikevich 뉴런의 푸앵카레 복귀사상(Poincaré return map)에서 매개변수 `(a, b, c, d)` 변화에 따른 주기배가 연쇄와 양의 최대 랴푸노프 지수(혼돈 영역, Figs. 7–14)를 엄밀히 규명하고, 20비트 고정소수점 CORDIC-오일러 FPGA 이산 사상과의 정량적 섀도잉(shadowing)·위상공액 오차한계를 증명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Tonic Spiking parameters (a = 1/50, b = 1/5, c = -65, d = 6) with exact Table 2 equilibria (-65, -13) and (-55, -11) at I = 3, exact I_SN = 4, exact I_H = 1519/400 = 3.7975, exact omega_H = 3/50 = 0.06, universal subcritical Lyapunov coefficient L_1 = 1/450 > 0 (confirmed by RK4 period growth), exact Euler Neimark-Sacker current I_NS = 1078756/284089 at dt = 1/32, and sharp 13-iteration CORDIC error bound 7/160 = 0.04375 on [-70, 30] in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IzhikevichNeuronChaosBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IzhikevichNeuronChaosBifurcation.lean"
+    ],
+    "certificate_script": "certificates/chaotic-dynamics-digital-hardware-design-41598025018765/verify.py",
+    "certificate_json": "certificates/chaotic-dynamics-digital-hardware-design-41598025018765/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "CORDIC/Euler Izhikevich neuron: saddle-node & subcritical Hopf criticality, CORDIC error & perturbation bounds, discrete Neimark–Sacker shift & errata audit",
+      "label_ko": "CORDIC/오일러 Izhikevich 뉴런: 안장-마디·아임계 호프 분기, CORDIC 오차·섭동 한계, 이산 Neimark–Sacker 이동 및 출판 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Equilibrium classification, saddle-node/Bogdanov–Takens, Jacobian discriminant factorization, Andronov–Hopf transversality, universal subcriticality (L_1 > 0), exact 13-iteration CORDIC bounds, equilibrium/Hopf perturbation bounds, Forward Euler Jury/Neimark–Sacker shift, and 5 published paper errata proved in Lean 4 & SymPy; rigorous hybrid reset chaos/MLE and fixed-point shadowing remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Izhikevich equilibria, saddle-node, Hopf transversality, universal subcriticality L_1 > 0, CORDIC & Euler Neimark–Sacker bounds, and errata audit",
+      "label_ko": "Izhikevich 평형·안장-마디·호프 횡단성·보편 아임계성 L_1 > 0·CORDIC/오일러 오차한계 및 출판 오류 감사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/IzhikevichNeuronChaosBifurcation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (8 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic + RK4 numerical verification of Izhikevich bifurcations, Poincaré–Lyapunov quartic form, 13-iter CORDIC sharpness, Euler shift & paper errata",
+      "label_ko": "Izhikevich 분기, 푸앵카레–랴푸노프 4차 형식, 13회 CORDIC 정밀도, 오일러 이동 및 논문 오류 SymPy·RK4 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chaotic-dynamics-digital-hardware-design-41598025018765/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate f4068f6253b2."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Rigorous Poincaré return-map proof of period-doubling cascade, positive MLE chaos in hybrid reset Izhikevich dynamics, and 20-bit fixed-point shadowing",
+      "label_ko": "하이브리드 리셋 Izhikevich 푸앵카레 복귀사상의 주기배가 연쇄·양의 최대 랴푸노프 지수 및 20비트 고정소수점 섀도잉 엄밀증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open hybrid dynamical-systems and neuromorphic hardware reliability problem extending Andabili et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12078685",
+    "upstream_url": "https://doi.org/10.1038/s41598-025-01876-5",
+    "note": "Original BioProblems formalization and forensic mathematical audit of Andabili, Nazari & Moosazadeh (2025), Scientific Reports (PMC12078685, PMID:40369025), Eqs. (1)–(32) and Tables 1–3, authored by @dr-jun. Documents published errata: (1) Eq. (21) dual sign error (-4.8 + sqrt(0.64 + 0.16 I))/0.08 giving exact eqPoly residual 2*I (= 6 at I = 3); (2) Eq. (22) trace typo 0.08 v* + 4.8 instead of 4.98 (vanishing at saddle-node v = -60 where det = 0 instead of v_H = -62.25); (3) Hopf eigenvalues printed as +/-0.0663i (from sqrt(a(b+a)) = sqrt(0.0044)) instead of exact +/-0.06i (sqrt(a(b-a)) = sqrt(0.0036)); (4) Table 2 I=1 stable node prints positive eigenvalue +0.0286 (and +0.0297 for Proposed) instead of -0.0286 (-0.0297), I=2 upper equilibrium prints -52.9889 instead of -52.9289 while u* = -10.5858 uses -52.9289, and I=2 lower equilibrium prints det = -0.0113 instead of +0.0113; (5) Table 3 Ref [31] CF3 prints 2.7e-13 instead of 2.70e-11 (~100x off); (6) Eq. (7) mislabels RMSD as 'NRMSD =', text claims 'four cost functions' while defining three (CF1–CF3), discretization text omits dt = 1/32, and Network activity misstates 0.1 (10%) connection probability as '0.1 percent (0.1%)'."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

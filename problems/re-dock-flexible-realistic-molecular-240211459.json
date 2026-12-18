@@ -1,0 +1,127 @@
+{
+  "id": "re-dock-flexible-realistic-molecular-240211459",
+  "title": "Re-Dock: Towards Flexible and Realistic Molecular Docking with Diffusion Bridge",
+  "title_ko": "[약리] 유연 분자도킹 확산 브리지 모형(Re-Dock)의 브라운 브리지 모멘트·기르사노프 최적성·뉴턴-오일러 SE(3) 등변성·에너지 하강 증명 및 식(6)·식(7)·식(9)·식(11)-(12) 원논문 수식 오류 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Yufei Huang, Odin Zhang, Lirong Wu, Cheng Tan, Haitao Lin, Zhangyang Gao, Siyuan Li & Stan Z. Li (2024), Re-Dock: Towards Flexible and Realistic Molecular Docking with Diffusion Bridge, arXiv:2402.11459 (ICML 2024)",
+    "authors": [
+      "Yufei Huang",
+      "Odin Zhang",
+      "Lirong Wu",
+      "Cheng Tan",
+      "Haitao Lin",
+      "Zhangyang Gao",
+      "Siyuan Li",
+      "Stan. Z. Li"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2402.11459",
+    "url": "https://arxiv.org/abs/2402.11459",
+    "target_ref": "arXiv:2402.11459 (q-bio.BM, cs.AI; ICML 2024) · Sec. 3-4 (Eqs. 1-12), Appendix D"
+  },
+  "biological_context": "Structure-based drug design relies on predicting protein–ligand binding conformations under realistic induced-fit dynamics where binding-pocket amino acid sidechains reorganize upon ligand engagement. Most deep-learning docking methods assume bound holo-protein structures (creating prior leakage) or ignore pocket sidechain flexibility (inducing severe steric clashes). Huang et al. (2024) formulate flexible docking on the (m + 6)-dimensional product manifold T(3) × SO(3) × SO(2)^m (ligand roto-translation plus ligand and autoregressive sidechain χ_1..χ_4 torsion angles) via geometric diffusion bridges steered by an Energy-to-Geometry mapping derived from rigid-body Newton–Euler mechanics and physical interaction energy priors (anti-clash surface, Lennard-Jones, Coulomb).",
+  "biological_context_ko": "구조 기반 신약설계에서는 리간드 결합에 반응해 결합 포켓의 아미노산 곁사슬(sidechain)이 재배열되는 유도적합(induced-fit) 기전 하에서 단백질–리간드 복합체 구조를 예측해야 합니다. 기존 딥러닝 도킹 모형은 이미 결합된 holo 단백질 구조를 입력으로 사용해 사전 누출(prior leakage)이 발생하거나 곁사슬 유연성을 무시해 입체 충돌(steric clash)을 유발했습니다. Huang 등(2024)은 리간드 강체 회전·병진 및 리간드·곁사슬 자기회귀 비틀림각(χ_1..χ_4)으로 이루어진 (m+6)차원 곱다양체 T(3)×SO(3)×SO(2)^m 위에서 기하 확산 브리지를 구축하고, 강체 뉴턴–오일러 방정식에 착안한 에너지-기하 사상(Energy-to-Geometry mapping)으로 항충돌·레너드-존스·쿨롱 상호작용 사전 에너지를 결합한 Re-Dock 모형을 제안했습니다.",
+  "mathematical_statement": "For the geometric diffusion bridge and Newton–Euler Energy-to-Geometry framework of Huang et al. (2024, arXiv:2402.11459, Eqs. (1)–(12) and Appendix D): (1) **Brownian-Bridge Exact Moments, Endpoint Pinning & Doob h-Transform** (Eqs. 2 & 4): prove that `m_t = (1 - β_t/β_1) z_0 + (β_t/β_1) x` and `v_t = β_t(β_1 - β_t)/β_1` satisfy the exact mean ODE `m_t' = σ_t² (x - m_t)/(β_1 - β_t)` and variance ODE `v_t' = -2(σ_t²/(β_1 - β_t)) v_t + σ_t²`, exact boundary pinning `m_0 = z_0, m_1 = x, v_0 = v_1 = 0`, sharp midpoint variance maximum `v_t ≤ β_1/4` (attained iff `β_t = β_1/2`), and exact Gaussian Doob h-transform score `∇_z log q_{T|t}(x | z) = (x - z)/(β_T - β_t)`; (2) **Girsanov Score-Matching Optimality** (Eq. 3): prove the exact orthogonal bias–variance decomposition around the posterior mean drift `b̄ = E[b_t(Z_t | Z_1) | Z_t]`, establishing `b̄` as the unique global minimizer of Eq. (3); (3) **Published Eq. (6) Wrapped-Normal Erratum Audit**: prove that omitting the factor of `2` in the denominator of Eq. (6) (`-‖θ - θ' + 2π d‖² / (β_T - β_t)` instead of `2(β_T - β_t)`, along with the `θ'` vs `θ_t` symbol slip) halves the effective variance and doubles the log-score drift of every wrapped mode by the exact factor `2`; (4) **Published Eq. (7) `IG_{SO(3)}` Heat-Kernel Normalization & Erratum Audit**: prove exact Haar normalization `∫_0^π p_L(ω) dω = 1` for every truncation order `L ∈ ℕ` of the true `SO(3)` heat kernel via `∫_0^π (1 - cos ω)/π · sin((l + 1/2) ω)/sin(ω/2) dω = δ_{l,0}`, contrasted with rigorous proof that published Eq. (7) (where `ω` in `sin((l + 1/2) ω)` was replaced by `σ²`, missing a closing parenthesis, and `σ = β_T - β_t` is squared to `(β_T - β_t)²`) integrates mode-by-mode to `(4/π) sin((l + 1/2) σ²)`, vanishes at `σ = √(2π)`, and is **strictly negative everywhere on `(0, π)`** with integral `≤ -14/(5π) < 0` at `σ = √(3π)` for EVERY truncation order `L ∈ ℕ`; (5) **Pocket Surface Log-Sum-Exp Sandwich & Multi-Term Sign-Convention Audit** (Eqs. 9, 11, Sec. 4.3, Appendix D): prove `d_min - σ ln N_P ≤ S(x) ≤ d_min`, Lennard-Jones global minimum `e_LJ(σ) = -1` and derivative sign `e_LJ'(ℓ) < 0` for `0 < ℓ < σ`, and audit the sign inconsistency across `E_clash ≤ 0` (Eq. 9, which assigns Boltzmann factor `exp(-E_clash) ≥ 1` to clashing poses), `E_LJ/E_Coulomb` (Appendix D, where `E_Coulomb` also omits `i ≠ j`), and `f = +∇E` (Eq. 11, missing minus sign); (6) **Inertia Tensor PSD & Unstated Non-Collinearity Obstruction** (Eqs. 10 & 12): prove `I_cᵀ = I_c`, the Lagrange quadratic-form identity `ωᵀ I_c ω = ∑_i ‖ω × r_i‖² ≥ 0`, exact positive-definiteness ↔ non-collinearity equivalence, and a concrete collinear diatomic obstruction (`det I_c = 0`, undefined `I_c⁻¹` in Eq. 12 without regularization); (7) **Exact `SE(3)` Invariance & Energy-to-Geometry Equivariance** (Eqs. 9–12): prove `SE(3)` invariance of distances, pocket surface `S`, and anti-clash potentials, `SO(3)` cross-product equivariance `(Q a) × (Q b) = Q(a × b)`, and exact `SE(3)` equivariance of CoM, force, torque, inertia tensor `I_c' = Q I_c Qᵀ`, and both Eq. (12) drifts `f_t^r` and `f_t^R`; (8) **Newton–Euler Lyapunov Energy Descent vs Published-Sign Ascent & Autoregressive Sidechain Chain Rule** (Eqs. 8 & 12): prove the exact virtual-work identity `δE = F · v + τ · ω`, proving Eq. (12) with physical force `f = -∇E` is a strict Lyapunov descent direction `δE = -α(‖F‖²/N + ω_0ᵀ I_c ω_0) ≤ 0` whereas the published missing-minus-sign force `f = +∇E` produces strict energy ascent `δE ≥ 0`, plus exact 4-angle autoregressive factorization of Eq. (8).",
+  "equations": [
+    "m_t = (1 - β_t/β_1) z_0 + (β_t/β_1) x,   v_t = β_t(β_1 - β_t)/β_1 ≤ β_1/4,   ∇_z log q_{T|t}(x|z) = (x - z)/(β_T - β_t)",
+    "∫_0^π ((1 - cos ω)/π) (sin((l + 1/2) ω)/sin(ω/2)) dω = δ_{l,0}   vs   published Eq. (7): ∫ p_L^{pub}(ω) dω ≤ -14/(5π) < 0 at σ = √(3π)",
+    "ωᵀ I_c ω = ∑_i ‖ω × r_i‖² ≥ 0;   I_c ≻ 0 ⟺ {r_i} non-collinear;   I_c(Q X + t) = Q I_c(X) Qᵀ",
+    "δE_{phys} = -α (‖F‖² / N + ω_0ᵀ I_c ω_0) ≤ 0   (f = -∇E)   vs   δE_{pub} = +α (‖F‖² / N + ω_0ᵀ I_c ω_0) ≥ 0   (f = +∇E)"
+  ],
+  "open_question": "Establishing non-asymptotic Wasserstein/KL convergence rates and terminal pinning guarantees for nonlinear interaction-prior diffusion bridges on the non-Euclidean product manifold T(3) × SO(3) × SO(2)^m (specifically with singular Lennard-Jones/Coulomb forces and non-trivial torsional torque projection onto SO(2)^m left as future work in Appendix D) remains open.",
+  "open_question_ko": "특이점을 포함하는 레너드-존스·쿨롱 힘과 비틀림 토크(Appendix D에서 향후 과제로 남긴 SO(2)^m 위 비틀림 사전 표류)를 포함한 비선형 상호작용 사전 확산 브리지가 비유클리드 곱다양체 T(3)×SO(3)×SO(2)^m 위에서 종단 고정(pinning) 조건을 만족하고 비점근적 KL/와세르슈타인 수렴률을 달성하기 위한 엄밀한 충분조건 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified non-collinear 4-atom tetrahedral ligand tetraLigand (CoM = 0, I_c = 8 I_3, det I_c = 512, exact SE(3) drift equivariance, physical energy descent δE = -19/10 vs published-sign ascent δE = +19/10), collinear diatomic singularity witness collinearLigand (I_c = diag(0, 2, 2), det I_c = 0), proper rotation rotZ90 ∈ SO(3), and linear variance schedule β(t) = t (midpoint variance 1/4, boundary variance 0) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ReDockDiffusionBridgeDocking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ReDockDiffusionBridgeDocking.lean"
+    ],
+    "certificate_script": "certificates/re-dock-flexible-realistic-molecular-240211459/verify.py",
+    "certificate_json": "certificates/re-dock-flexible-realistic-molecular-240211459/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Re-Dock geometric diffusion bridge & Newton–Euler Energy-to-Geometry docking: bridge moments, Girsanov optimality, SE(3) equivariance, Lyapunov energy descent & published Eq. (6)/(7)/(9)/(11)/(12) errata audit",
+      "label_ko": "Re-Dock 기하 확산 브리지 및 뉴턴–오일러 에너지-기하 도킹: 브리지 모멘트, 기르사노프 최적성, SE(3) 등변성, 랴푸노프 에너지 하강 및 식(6)·(7)·(9)·(11)·(12) 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact Brownian-bridge moments/pinning, Girsanov bias–variance optimality, Eq. (6) factor-of-2 wrapped-normal audit, Eq. (7) IG_{SO(3)} normalization & negativity audit, LSE pocket-surface bounds & energy-sign audit, inertia-tensor PSD/non-collinearity criterion, full SE(3) equivariance, Newton–Euler Lyapunov descent vs ascent, and autoregressive sidechain chain rule proved in Lean 4 & SymPy; singular-force manifold bridge pinning and torsional SO(2)^m drift convergence remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Brownian-bridge moments/pinning, Girsanov optimality, Eq. (6)/(7)/(9)/(11) errata audits, inertia non-collinearity criterion, SE(3) equivariance, Newton–Euler Lyapunov descent & autoregressive chain rule",
+      "label_ko": "브라운 브리지 모멘트·종단고정, 기르사노프 최적성, 식(6)·(7)·(9)·(11) 오류 감사, 관성텐서 비공선성 판별, SE(3) 등변성, 뉴턴-오일러 랴푸노프 하강 및 자기회귀 연쇄법칙 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ReDockDiffusionBridgeDocking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (8 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of bridge ODEs, Girsanov decomposition, SO(3) character integrals, Eq. (6)/(7)/(9)/(11) errata, symbolic SO(3) Euler-rotation equivariance & tetrahedral descent witness",
+      "label_ko": "브리지 ODE, 기르사노프 분해, SO(3) 지표 적분, 식(6)·(7)·(9)·(11) 오류, 기호 SO(3) 오일러 회전 등변성 및 정사면체 에너지 하강 증인 SymPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/re-dock-flexible-realistic-molecular-240211459/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Manifold bridge pinning and KL/Wasserstein convergence bounds under singular Lennard-Jones/Coulomb priors and explicit SO(2)^m torsional torque projection",
+      "label_ko": "특이 레너드-존스·쿨롱 사전 에너지 및 명시적 SO(2)^m 비틀림 토크 사영 하의 다양체 브리지 종단 고정 및 KL/와세르슈타인 수렴 상계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stochastic geometric mechanics and AI flexible molecular docking problem extending Huang et al. (2024)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2402.11459",
+    "upstream_url": "https://arxiv.org/abs/2402.11459",
+    "note": "Original BioProblems formalization and mathematical audit of Yufei Huang et al. (2024), arXiv:2402.11459 (ICML 2024), authored by @dr-jun. Documents four verified published-paper errata / unstated hypotheses: (1) Eq. (6) wrapped-normal transition kernel on SO(2)^m omits the factor of 2 in the exponent denominator (halving variance and doubling the score drift) and writes theta' instead of theta_t; (2) Eq. (7) IG_{SO(3)} heat kernel replaces omega with sigma^2 inside sin((l+1/2)sigma^2 (also missing a closing parenthesis) and squares the already-accumulated variance sigma = beta_T - beta_t into sigma^2 = (beta_T - beta_t)^2, causing normalization failure and strict negativity everywhere on (0, pi) at sigma = sqrt(3*pi) for every truncation order L; (3) Sign inconsistency across Eq. (9) (E_clash <= 0, giving Boltzmann weight exp(-E_clash) >= 1 to clashes), Appendix D (E_LJ -> +inf at clashes; E_Coulomb also omits i != j), and Sec. 4.2 / Eq. (11) (f = +nabla E missing the physical minus sign, causing strict energy ascent on E_LJ + E_Coulomb while canceling the sign flip on E_clash); (4) Eq. (12) f_t^R = alpha I_c^{-1} tau_t omits the explicit definition of I_c (leftover TeX comment '% The definition of intertia matrix') and the required non-collinearity hypothesis (I_c is singular with det = 0 for single-atom or linear ligands)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

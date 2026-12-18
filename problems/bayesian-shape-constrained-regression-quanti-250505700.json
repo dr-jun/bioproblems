@@ -1,0 +1,122 @@
+{
+  "id": "bayesian-shape-constrained-regression-quanti-250505700",
+  "title": "Bayesian shape-constrained regression for quantifying Alzheimer's disease biomarker progression",
+  "title_ko": "[임상] 알츠하이머병 바이오마커 진행 궤적의 베이지안 형태제약 스플라인 회귀: 변곡점 구간·플랑크 테이퍼·사전정밀도·MCMC 및 Beta KDE 형식검증 및 오류감사",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Mingyuan Li, Zheyu Wang & Akihiko Nishimura (2025), Bayesian shape-constrained regression for quantifying Alzheimer's disease biomarker progression, arXiv:2505.05700",
+    "authors": [
+      "Mingyuan Li",
+      "Zheyu Wang",
+      "Akihiko Nishimura"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2505.05700",
+    "url": "https://arxiv.org/abs/2505.05700",
+    "target_ref": "arXiv:2505.05700 (stat.AP, stat.ME) · Sections 2–4, Eqs. (1)–(5), Table 1, Supplements S1–S2"
+  },
+  "biological_context": "Several cerebrospinal fluid (CSF; Aβ42/Aβ40 ratio, p-tau181, total tau), structural MRI (entorhinal cortex thickness/volume, hippocampus volume, MTL, SPARE-AD), and cognitive (DSST, MMSE, Logical Memory) biomarkers indicate early stages of Alzheimer's disease (AD) decades before clinical dementia onset. In accordance with the Jack hypothesis, Li, Wang & Nishimura (2025) model longitudinal AD biomarker trajectories from the BIOCARD cohort (N = 253 cognitively normal enrollees, K = 11 biomarkers, 2,881 visits) using hierarchical Bayesian integrated cubic splines (quadratic B-spline derivatives) subject to monotonicity, unique inflection point, and vanishing boundary derivative constraints, enabling estimation of asymmetric biomarker progression and temporal ordering milestones (50% thresholds and inflection ages).",
+  "biological_context_ko": "알츠하이머병(AD)의 뇌척수액(CSF: Aβ42/Aβ40 비율, p-tau181, total tau), 뇌 MRI(내후각피질 두께·부피, 해마 부피, MTL, SPARE-AD) 및 인지검사(DSST, MMSE, 논리기억) 바이오마커는 임상적 치매 발병 수십 년 전부터 비선형적·S자형으로 변화합니다. Li, Wang & Nishimura(2025)는 Jack 가설을 반영하여 BIOCARD 종단 코호트(N = 253명, K = 11개 바이오마커, 2,881회 방문)를 단조성·유일 변곡점·경계 도함수 소멸 제약을 갖는 베이지안 계층 적분스플라인 모형으로 분석함으로써 바이오마커 간 비대칭 진행과 시간적 선후(50% 임계연령 및 변곡연령)를 정량화했습니다.",
+  "mathematical_statement": "For the Bayesian shape-constrained integrated spline regression model of Li, Wang & Nishimura (2025, arXiv:2505.05700, Sections 2–4 & Supplements S1–S2): (1) **Clamped Quadratic B-Spline / Cubic I-Spline Shape, Inflection Localization & Section 2.3 Erratum Audit**: prove partition of unity and nonnegativity of the three active quadratic B-splines on each knot subinterval `[ζ_k, ζ_{k+1}]`, the exact Cox–de Boor second-derivative identity `f''(t) = d_{k+1} B_{k+1,1}(t) + d_{k+2} B_{k+2,1}(t)`, order-2 vanishing boundary derivatives `f'(L) = f''(L) = f'(U) = f''(U) = 0` under `γ_1 = γ_2 = γ_{M-1} = γ_M = 0`, and under strict unimodality `γ_{m*-1} < γ_{m*} > γ_{m*+1}` the exact closed-form unique inflection point `t* = (d_{m*} ζ_{m*} - d_{m*+1} ζ_{m*-1}) / (d_{m*} - d_{m*+1}) ∈ (ζ_{m*-1}, ζ_{m*})` maximizing `f'` globally; formally audit Section 2.3's off-by-one interval erratum (`[ζ_{m*-2}, ζ_{m*-1}]` is out of bounds at `m* = 2` and misses `t* = 3/2 ∈ (1, 2)` for `M = 5`, uniform knots `(0,1,2,3)`, `m* = 3`, `γ = (0,0,1,0,0)`) plus the non-strict plateau counterexample `γ = (0,1,1,1,0)` with `f'' ≡ 0` on `[1, 2]`; (2) **Planck-Taper Window Discontinuity Audit & McKechan Repair (Section 2.4)**: prove that the published exponent `Z_pub(m') = 0.1 M'/m' - 0.1 M'/(M' - m')` satisfies `Z_pub > 8/9` throughout `(0, 0.1 M')`, forcing `α_pub < 1/3` and a universal jump discontinuity `1 - (1 + e^{8/9})⁻¹ ≈ 0.7087 > 2/3` at `m' = 0.1 M'` (and audit the shift sign error `m' = m + 2` vs. `m' = m - 2`; at `M = 24, M' = 20, m' = 1`, `Z_pub = 36/19` vs. repaired `Z_true = 0, α_true = 1/2`), while proving strict monotonicity, range `(0, 1)`, midpoint `1/2`, and exact boundary limits `0` and `1` for the repaired McKechan window `Z_true = ε M'/m' - ε M'/(ε M' - m')`; (3) **Prior Precision Positive-Definiteness & Supplement S2 Minus-Sign Erratum**: prove positive definiteness of the interior Dirichlet path-Laplacian `Q_Dir` and sharp spectral lower bound `Q_+(γ) ≥ ‖γ‖² / σ_v²` for the corrected quadratic form, while proving the published Supplement S2 minus-sign quadratic form evaluates to `-(c²/σ_v²) ∑ α_i⁻¹ < 0` on every nonzero constant vector `c · 1`; (4) **Unimodal Cone Geometry & Measure-Zero Partition**: prove each `Γ_{m*}` is a convex cone, `Γ = ⋃_{m*} Γ_{m*}` is non-convex for `M ≥ 3` (`![1,0,0]`, `![0,0,1]`, midpoint `![1/2,0,1/2] ∉ Γ`), pairwise overlaps `Γ_{m1*} ∩ Γ_{m2*}` (`m1* < m2*`) lie in the codimension-1 hyperplane `{γ_{m1*} = γ_{m2*}}`, and boundary cones collapse to `{0}` under vanishing boundary conditions; (5) **Conjugate Hierarchical Bayes Updates & Supplement S2 MCMC Errata**: prove exact completing-the-square for `ω_{ik}`, audit Supplement S2 line 783's missing factor `1/2` in the `σ_rnd²` Inverse-Gamma posterior shape (`3 + KN` vs. true `3 + KN/2`, yielding an exact `5570/2787 ≈ 1.9986`-fold downward mean bias at BIOCARD `K = 11, N = 253`), and audit line 759's missing square root on `det(V_γ⁻¹)` (`λ^{-d/2}` spurious factor per biomarker) and line 689's exponential-vs-half-normal prior discrepancy on `σ²`; (6) **Beta KDE Mode, Variance Monotonicity & Supplement S1 Raw-Age Erratum**: prove `u = s` is the unique global mode of `Beta(ν s + 1, ν(1-s) + 1)` on `(0, 1)`, prove its variance is strictly decreasing in `ν > 0` for all `s ∈ [0, 1]`, and audit line 665's unscaled age input (`β(60) = -589 < 0` at `ν = 10`, repaired by `s = t/120`); (7) **Standardization Invariance & Simulation S-Curves (Sections 3.3 & 4.1)**: prove positive affine invariance of `f_std`, strict coincidence of inflection and 50% threshold for `f_logit` (plus `> 98%` mass in `[30, 90]`), and exact `C¹` smoothness, universal peak slope `3h/(U - L) = 1/10`, unique inflection at `c = 75` (75% height), and strict milestone separation `t_50 ∈ (69.3, 69.32) < 75` (`> 5.68` years) for `f_asym`.",
+  "equations": [
+    "f''(t; γ) = d_{k+1} (ζ_{k+1} - t)/(ζ_{k+1} - ζ_k) + d_{k+2} (t - ζ_k)/(ζ_{k+1} - ζ_k),   t* = (d_{m*} ζ_{m*} - d_{m*+1} ζ_{m*-1})/(d_{m*} - d_{m*+1}) ∈ (ζ_{m*-1}, ζ_{m*})",
+    "Z_pub(m', M') = (0.1 M')/m' - (0.1 M')/(M' - m') > 8/9  ==>  α_pub < 1/3 (jump > 2/3);   Z_true(ε, M', m') = (ε M')/m' - (ε M')/(ε M' - m')",
+    "Q_+(γ) = Q_Dir(γ)/σ_s² + (∑ γ_i²/α_i)/σ_v² ≥ ‖γ‖²/σ_v² > 0;   Q_pub(c·1) = -(c²/σ_v²) ∑ α_i⁻¹ < 0",
+    "E_true[σ_rnd² | ω] / E_pub[σ_rnd² | ω] = (2 + K N)/(2 + K N / 2) = 5570/2787 ≈ 1.9986 (K=11, N=253)"
+  ],
+  "open_question": "Establishing frequentist posterior contraction rates and sharp credible-band coverage guarantees for hierarchical S-shaped Bayesian I-splines under shared-category inflection indices and sparse irregular longitudinal visits, as well as extending the shape-constrained model to latent disease-time processes incorporating subject-level onset shifts and progression-rate random slopes (e.g., APOE4 time-shift effects discussed in Section 6), remain open.",
+  "open_question_ko": "범주별 공유 변곡점 지표와 희소·불규칙 종단 관측 하에서 베이지안 계층 S자형 적분스플라인 사후분포의 빈도주의적 수축률 및 신용구간 피복확률 보장을 엄밀히 규명하는 문제와, 섹션 6에서 제안된 개인별 발병 시점 이동 및 진행 속도 랜덤 기울기(예: APOE4 유전자형에 의한 발병시점 이동)를 포함한 잠재 질병진행시간 모형으로의 확장은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete BIOCARD/simulation witness in Lean 4 and SymPy: valid strictly increasing 5-basis knot grid witnessKnotGrid5 on [0, 120], vanishing-boundary unimodal spline vector witnessGamma5 = (0,0,1,0,0) in Γ_2, strictly positive corrected prior quadratic form at σ_s = σ_v = 1/20, valid rescaled Beta KDE parameters α(60/120) = β(60/120) = 6 > 1 at ν = 10, fAsymPaper(75) = 3/2, and fLogit(70) = 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerBiomarkerShapeSpline.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerBiomarkerShapeSpline.lean"
+    ],
+    "certificate_script": "certificates/bayesian-shape-constrained-regression-quanti-250505700/verify.py",
+    "certificate_json": "certificates/bayesian-shape-constrained-regression-quanti-250505700/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bayesian S-shaped spline regression for Alzheimer's biomarkers: spline inflection localization, Planck-taper repair, prior PD/cones, MCMC updates, Beta KDE & benchmark S-curves",
+      "label_ko": "알츠하이머병 바이오마커 베이지안 S자형 스플라인 회귀: 변곡점 구간·플랑크 테이퍼·사전정밀도·단봉원뿔·MCMC·Beta KDE 및 벤치마크 곡선 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact B-spline/I-spline shape and inflection formula, Planck-taper discontinuity repair, prior precision PD spectral lower bound, unimodal cone geometry, conjugate MCMC updates, Beta KDE mode/variance monotonicity, standardization invariance, benchmark S-curves, and 6 published-paper errata proved in Lean 4 & SymPy; posterior contraction rates and latent disease-time extensions remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of B-spline inflection localization, Planck-taper repair, prior precision PD, cone geometry, conjugate updates, Beta KDE & S-curve benchmarks (7 solution_* theorems)",
+      "label_ko": "B-스플라인 변곡점·플랑크 테이퍼·사전정밀도 양정치성·단봉원뿔·공액 MCMC·Beta KDE·S자형 벤치마크 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerBiomarkerShapeSpline.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of all 7 theorem suites and 6 published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 6개 오류 감사 항목에 대한 SymPy 기호·수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bayesian-shape-constrained-regression-quanti-250505700/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Posterior contraction rates, finite-sample credible-band coverage theory, and latent disease-time random-onset/slope hierarchical spline extensions",
+      "label_ko": "베이지안 계층 S자형 스플라인 사후수축률·신용구간 피복이론 및 잠재 질병진행시간 랜덤발병시점/기울기 모형 확장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonparametric Bayesian biostatistics and Alzheimer's biomarker modeling problem extending Li, Wang & Nishimura (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2505.05700",
+    "upstream_url": "https://arxiv.org/abs/2505.05700",
+    "note": "Original BioProblems formalization and analytical audit of Li, Wang & Nishimura (2025), arXiv:2505.05700 (Sections 2–4, Supplements S1–S2), authored by @dr-jun. Documents 6 rigorously verified published errata: (1) Sec. 2.3 off-by-one inflection interval [ζ_{m*-2}, ζ_{m*-1}] instead of [ζ_{m*-1}, ζ_{m*}] (undefined at m*=2, misses t*=3/2 at M=5, m*=3) plus non-strict plateau non-uniqueness and 'monotone' typo for 'unimodal'; (2) Sec. 2.4 Planck-taper shift m'=m+2 instead of m'=m-2 and denominator M'-m' instead of 0.1 M'-m' (causing universal jump discontinuity 1-(1+e^{8/9})^{-1} ≈ 0.7087 at m'=0.1 M'); (3) Supp. S2 minus sign on vanishing-derivative term in γ' V_γ^{-1} γ (non-PSD on constant vectors), lower limit m=1 referencing γ_0, and factor-of-2 discrepancy vs. Sec. 2.5; (4) Supp. S2 line 783 σ_rnd² posterior InvGamma shape printed as 3+KN instead of 3+KN/2 (5570/2787 ≈ 1.9986x bias at BIOCARD K=11, N=253); (5) Supp. S2 line 759 missing square root on det(V_γ^{-1}) in Metropolis conditional plus line 689 exponential kernel exp(-σ²/(2(1/20)²)) omitting the u^{-1/2} Jacobian of HalfNormal(1/20) on σ; (6) Supp. S1 line 665 passing unscaled age t_ij into β(t_ij)=ν(1-t_ij)+1 (yielding β(60)=-589<0 at ν=10) plus Eq. (S1) typo β(t)=ν(1-s)+1."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

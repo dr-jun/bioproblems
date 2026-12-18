@@ -1,0 +1,123 @@
+{
+  "id": "dynamic-examination-digital-circuit-implemen-nalpone0327595",
+  "title": "A dynamic examination of the digital circuit implementing the Fitzhugh-Nagumo neuron model with emphasis on low power consumption and high precision",
+  "title_ko": "[뇌과학] 2단계 CORDIC 기반 디지털 FitzHugh–Nagumo 뉴런 모형의 전역 유일평형·호프(Hopf) 분기창·Bautin 임계성(제1 랴푸노프 계수)·주기구동 에너지 소산·CORDIC/오일러 오차한계 및 Table 3 안정성 오분류 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Nadiri Andabili M, Nazari S, Moosazadeh T (2025), A dynamic examination of the digital circuit implementing the Fitzhugh-Nagumo neuron model with emphasis on low power consumption and high precision, PLoS One",
+    "authors": [
+      "M. Nadiri Andabili",
+      "S. Nazari",
+      "T. Moosazadeh"
+    ],
+    "year": 2025,
+    "doi": "10.1371/journal.pone.0327595",
+    "pmcid": "PMC12367121",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0327595",
+    "target_ref": "PLoS One · PMID:40834045 · PMC12367121 · Eqs. (1)–(26), Tables 1–8, Figs. 1–14"
+  },
+  "biological_context": "The FitzHugh–Nagumo (FHN) neuron model (`dV/dt = V - V^3/3 - W + I_in`, `dW/dt = (1/T)(a - b W + V)`) is a canonical two-dimensional excitable reduction of the Hodgkin–Huxley equations capable of tonic spiking, relaxation oscillations, and—under sinusoidal periodic forcing `I(t) = I_in sin(2π f t)`—period-doubling and deterministic chaos relevant to neural information coding and neurological dynamics. Nadiri Andabili, Nazari & Moosazadeh (2025) replace the cubic term `V^3 = (V × V) × V` with a two-stage 16-iteration-per-stage (`j ∈ [-7, +8]`, 32 total iterations) linear-mode CORDIC multiplierless circuit discretized via Forward Euler (`dt = 1/32`) on a Virtex-4 FPGA, comparing equilibria, Hopf oscillations, and chaotic bifurcation/MLE diagrams against the original FHN ODE.",
+  "biological_context_ko": "FitzHugh–Nagumo(FHN) 뉴런 모형(`dV/dt = V - V^3/3 - W + I_in`, `dW/dt = (1/T)(a - b W + V)`)은 Hodgkin–Huxley 모형에서 축소된 대표적 2차원 흥분성 신경 모형으로, 정전류 입력에서 이완 진동을, 정현파 주기 자극 `I(t) = I_in sin(2π f t)` 하에서 주기배가와 혼돈 발화를 생성합니다. Nadiri Andabili 등(2025)은 삼차 비선형항 `V^3 = (V × V) × V`을 각 단계 16회 반복(`j ∈ [-7, +8]`, 총 32회)의 2단계 선형 CORDIC 가산·시프트 회로와 전진 오일러(`dt = 1/32`) 이산화로 구현하고, 평형 안정성·호프 분기·혼돈 동역학을 원 FHN 모형과 비교했습니다.",
+  "mathematical_statement": "For the autonomous, sinusoidally driven, and 2-stage CORDIC/Euler-discretized FitzHugh–Nagumo model of Nadiri Andabili, Nazari & Moosazadeh (2025, PMC12367121, Eqs. (1)–(26), Tables 1–8): (1) **Global Equilibrium Uniqueness & Absence of Saddle-Node Bifurcations (Eqs. 1, 9–14)**: prove that `(V, W)` is an equilibrium iff `W = (V + a)/b` and `Φ(V) = V^3/3 + (1/b - 1)V + (a/b - I_in) = 0`, prove global existence and uniqueness of `(V*, W*)` for every `I_in ∈ ℝ` whenever `0 < b ≤ 1, T > 0`, prove `det J(V) = (1 - b + b V^2)/T > 0` unconditionally for all `V ∈ ℝ` when `0 < b < 1` (ruling out all static saddle-node bifurcations), and prove bistability/cusp onset (`det J(0) < 0`) for `b > 1`; (2) **Symmetric Andronov–Hopf Window & Bendixson–Dulac No-Oscillation Criterion**: prove that `T ≤ b` implies global nonpositive divergence `tr J(V) ≤ 0` everywhere (no Hopf bifurcation), while `0 < b < min(1, T)` yields an exact symmetric oscillatory instability window `I_in ∈ (I_{H,-}, I_{H,+})` with `I_{H,±} = a/b ± √(1 - b/T)(1/b - 2/3 - b/(3T))` (`[0.3313, 1.4187]` at Table 3's `a = 0.7, b = 0.8, T = 12.5`), Hopf equilibria `V_H = ±√(1 - b/T)`, purely imaginary eigenvalues `± i √(T - b^2)/T`, strict stability outside `[I_{H,-}, I_{H,+}]`, and exact nonzero transversality; (3) **Exact Bautin (Generalized Hopf) Criticality via Quartic Poincaré–Lyapunov Form**: prove at both Hopf equilibria `V_H = ±√(1 - b/T)` an explicit quartic polynomial `V(u_1, u_2)` whose Lie derivative satisfies `dV/dt = L_1(b, T)(u_1^2 + u_2^2)^2 + R_5 + R_6` with exact first Lyapunov coefficient `L_1(b, T) = (2 b T - T - b^2) / (8(T - b^2))`, proving supercritical Hopf for `b ≤ 1/2` or `T < b^2/(2b - 1)`, Bautin degeneracy on `2 b T - T - b^2 = 0`, and **subcritical Hopf** (`L_1 > 0`) for BOTH paper parameter sets (`L_1 = 343/4744` at `b = 0.8, T = 12.5`; `L_1 = 451/9608` at `b = 0.7, T = 12.5`); (4) **Global Energy Dissipativity for Periodically Forced Chaotic FHN (Eqs. 1, 15)**: for `L(V, W) = (1/2) V^2 + (T/2) W^2`, prove exact cross-term cancellation and exponential absorption `L(t) ≤ L(0) e^{-(b/T)t} + R_abs(1 - e^{-(b/T)t})` under sinusoidal forcing `I(t) = I_in sin(2π f t)`, yielding a positively invariant compact absorbing ellipsoid and ruling out finite-time blow-up; (5) **Two-Stage Linear-Mode CORDIC Cube Error Decomposition & Sharp Bound (Eqs. 2–4, Fig. 13, Table 1)**: prove exact 2-stage error decomposition `cordicCube(V) - V^3 = -V^2(r_1 + r_2) + V r_1 r_2` and uniform bound `2 V^2 2^(1 - m - steps) + |V| 2^(2(1 - m - steps))` for `|V| ≤ 2^(1 - m)`, yielding `|cordicCubePaper(V) - V^3| ≤ V^2/128 + |V|/65536 ≤ 1025/32768 ≈ 0.03128` on `[-2, 2]` (sharp to 6 digits and explaining Table 1's `2^(-N/2)` scaling); (6) **Strong-Monotonicity Equilibrium Shift Bound**: prove `|V_c - V*| ≤ (b/(3(1 - b))) ε` and `|W_c - W*| ≤ (1/(3(1 - b))) ε` for any cubic approximation error `|C_hat(V_c) - V_c^3| ≤ ε` (`≤ 1025/24576 ≈ 0.0417` for ideal 16-iter CORDIC at `b = 0.8`, showing Table 3's `I = 2` shift `0.2404` exceeds ideal CORDIC error by >5.7× due to fixed-point/`1/3`-shift quantization); (7) **Forward Euler Discretization, Neimark–Sacker Widening & FPGA Flip Stability (Eqs. 22–23, `dt = 1/32`)**: prove exact discrete Neimark–Sacker widening `V_NS^2 - V_H^2 = h(T - b^2)/(T(T - h b)) > 0` (`1873/1996 > 117/125` at `dt = 1/32`) and strict flip-stability `juryFlipFHN > 0` across all `|V| ≤ 2`; (8) **Published Paper Errata Audit**: formally prove five major errors in Nadiri Andabili et al. (2025): Table 3 `I_in = 0.5` Original is an **Unstable Spiral** (`τ ≈ +0.2882 > 0`, inside `(I_{H,-}, I_{H,+})`), NOT 'Stable Spiral'; Table 3 `I_in = 0.5` Proposed reported Jacobian (`A = 1.3919, D = -0.0640`) has `det = -0.00908 < 0` (**Saddle**), NOT 'Stable Spiral'; Table 3 `I_in = 2` prints `D = +0.064` instead of `-0.064`; Section 'Optimum bit-width' prints swapped `(a = 0.8, b = 0.7)` (which yields `D = -0.056` and a Stable Spiral at `I = 2`) while Table 3 computes with classical `(a = 0.7, b = 0.8)` (`D = -0.064`, Stable Node at `I = 2`); and Eq. (11) prints `V = V^3/3 - W + I` with flipped signs on `W, I` (exact residual `2(W - I_in) < -1` at `I_in = 0.5`).",
+  "equations": [
+    "dV/dt = V - V^3/3 - W + I_in,  dW/dt = (1/T)(a - b W + V);  0 < b < 1 ==> unique equilibrium & det(J) = (1 - b + b V^2)/T > 0",
+    "I_{H,+-} = a/b +- sqrt(1 - b/T) * (1/b - 2/3 - b/(3T)),  L_1(b, T) = (2 b T - T - b^2) / (8 (T - b^2))",
+    "d/dt ((1/2) V^2 + (T/2) W^2) <= -(b/T) L + (b/T) R_abs  under sinusoidal forcing I(t) = I_in sin(2 pi f t)",
+    "|cordicCubePaper(V) - V^3| <= V^2/128 + |V|/65536 <= 1025/32768 (|V| <= 2);  V_NS^2 = (T - b + h(1 - b))/(T - h b) > V_H^2"
+  ],
+  "open_question": "Proving rigorous existence of a chaotic strange attractor (positive topological entropy / Smale horseshoe and positive maximum Lyapunov exponent) for the sinusoidally forced FHN ODE at `f ∈ [0.13, 0.16] Hz, I_in ∈ [1, 1.4] mA` (Figs. 7–9), and establishing quantitative bounds on how 16-bit Q8.8 fixed-point CORDIC and `1/3`-shift truncation alter the canard explosion near the subcritical Hopf thresholds `I_{H,±}` and the chaotic MLE windows, remain open.",
+  "open_question_ko": "정현파 주기 자극(`f ∈ [0.13, 0.16] Hz, I_in ∈ [1, 1.4] mA`, Figs. 7–9)을 받는 FHN 모형에서 혼돈 기묘 끌개(양의 위상 엔트로피·Smale 말굽 사상 및 양의 최대 랴푸노프 지수)의 존재를 엄밀히 증명하고, 16비트 Q8.8 고정소수점 CORDIC 및 `1/3` 시프트 절단 오차가 아임계 호프 분기점 `I_{H,±}` 부근의 카나드 폭발(canard explosion)과 혼돈 MLE 구간에 미치는 정량적 영향을 규명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified classical Table 3 parameters (a = 7/10, b = 4/5, T = 25/2) with exact V_H^2 = 117/125, omega_H^2 = 1186/15625, exact subcritical Bautin Lyapunov coefficient L_1 = 343/4744 > 0 (confirmed by RK4 period growth vs decay at b = 0.2), exact Euler Neimark-Sacker V_NS^2 = 1873/1996 > V_H^2 at dt = 1/32, sharp 2-stage 16-iteration CORDIC cube error bound 1025/32768 on [-2, 2], and certified equilibrium brackets for I = 0.5 and I = 2 in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DigitalCORDICFitzHughNagumo.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DigitalCORDICFitzHughNagumo.lean"
+    ],
+    "certificate_script": "certificates/dynamic-examination-digital-circuit-implemen-nalpone0327595/verify.py",
+    "certificate_json": "certificates/dynamic-examination-digital-circuit-implemen-nalpone0327595/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "CORDIC/Euler FitzHugh–Nagumo neuron: unique equilibrium, Hopf window & Bautin criticality, forced dissipativity, 2-stage CORDIC & Euler bounds, and errata audit",
+      "label_ko": "CORDIC/오일러 FitzHugh–Nagumo 뉴런: 유일평형·호프 창·Bautin 임계성·강제진동 소산·2단계 CORDIC/오일러 한계 및 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Equilibrium uniqueness, absence of saddle-nodes, Hopf window & Bendixson–Dulac regime, exact Bautin first Lyapunov coefficient L_1(b, T), global forced FHN absorbing ellipsoid, 2-stage CORDIC cube & equilibrium shift bounds, Forward Euler Neimark–Sacker widening & flip certification, and 5 published errata proved in Lean 4 & SymPy; chaotic attractor/MLE proof and 16-bit Q8.8 canard analysis remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of FHN equilibrium uniqueness, Hopf window, Bautin L_1(b, T), forced dissipativity, 2-stage CORDIC & Euler bounds, and Table 3 errata audit",
+      "label_ko": "FHN 유일평형·호프 창·Bautin L_1(b, T)·강제진동 에너지소산·2단계 CORDIC/오일러 한계 및 Table 3 오류 감사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DigitalCORDICFitzHughNagumo.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (8 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic + RK4 numerical verification of FHN Hopf/Bautin criticality, forced SOS dissipation, 2-stage CORDIC sharpness, Euler widening & paper errata",
+      "label_ko": "FHN 호프·Bautin 임계성, 제곱합 에너지소산, 2단계 CORDIC 정밀도, 오일러 이동 및 논문 오류 SymPy·RK4 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamic-examination-digital-circuit-implemen-nalpone0327595/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate beddda31144e."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Rigorous proof of Smale-horseshoe chaos / positive MLE in sinusoidally forced FHN and 16-bit fixed-point CORDIC quantization effects on canard explosions",
+      "label_ko": "정현파 구동 FHN의 말굽 혼돈·양의 최대 랴푸노프 지수 엄밀증명 및 16비트 고정소수점 CORDIC 절단 오차의 카나드 폭발 영향 분석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear dynamical-systems and low-power neuromorphic circuit verification problem extending Nadiri Andabili et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12367121",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0327595",
+    "note": "Original BioProblems formalization and forensic mathematical audit of Nadiri Andabili, Nazari & Moosazadeh (2025), PLoS One (PMC12367121, PMID:40834045), Eqs. (1)–(26) and Tables 1–8, authored by @dr-jun. Documents published errata: (1) Table 3 I_in=0.5 Original mislabeled 'Stable Spiral' despite tr = +0.2882 > 0, det = +0.0575 > 0, disc = -0.1468 < 0 (true Unstable Spiral inside (I_{H,-}, I_{H,+}) = (0.3313, 1.4187)); (2) Table 3 I_in=0.5 Proposed mislabeled 'Stable Spiral' despite reported Jacobian entries A=1.3919, B=-1, C=0.08, D=-0.0640 giving tr = +1.3279 > 0 and det = -0.00908 < 0 (Saddle); (3) Table 3 I_in=2 omits minus sign on D (+0.064 instead of -0.064 for both Original and Proposed); (4) Section 'Optimum bit-width' prints swapped (a=0.8, b=0.7) vs Table 3's actual classical FitzHugh (a=0.7, b=0.8), which changes D from -0.064 to -0.056 and turns I=2 from Stable Node into Stable Spiral; (5) Eqs. (11)–(12) flip signs on W and I (V = V^3/3 - W + I, exact residual 2(W - I_in)) and omit the W-nullcline; (6) Eq. (23) omits W[n+1], Eqs. (6)/(7)/(19) sum i=0..n (n+1 terms) while dividing by n, Table 2 vs Table 8 Ref [42] MAE conflicts (0.045 vs 0.03), Table 4/5 captions reference Figs. 6/7 instead of Figs. 7/8, Fig. 9 caption swaps panels (b) and (c) vs text, Eqs. (25)–(26) contain garbled '* 20 c' MathML, and Network activity misstates 0.1 (10%) probability as '0.1 percent (0.1%)'."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

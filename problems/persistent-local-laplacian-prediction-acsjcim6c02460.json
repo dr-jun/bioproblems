@@ -1,0 +1,122 @@
+{
+  "id": "persistent-local-laplacian-prediction-acsjcim6c02460",
+  "title": "Persistent Local Laplacian Prediction of Protein-Ligand Binding Affinities",
+  "title_ko": "[약리] 단백질–리간드 결합친화도 예측을 위한 지속 국소 라플라시안(PLL)의 사슬복합체·호지 분해·슈어 여인수·절제 불변성 증명 및 차수 k=1 링크 라플라시안 랭크-1 증강 오류 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Jian Liu & Hongsong Feng (2026), Persistent Local Laplacian Prediction of Protein-Ligand Binding Affinities, Journal of Chemical Information and Modeling 66(18):11767-11777",
+    "authors": [
+      "Jian Liu",
+      "Hongsong Feng"
+    ],
+    "year": 2026,
+    "doi": "10.1021/acs.jcim.6c02460",
+    "pmcid": "PMC13625961",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.jcim.6c02460",
+    "target_ref": "J. Chem. Inf. Model. 66(18):11767-11777 · PMID:42906032 · PMC13625961 · Sec. 2.1, Sec. 3.2 (Eqs. 1-7), Sec. 3.3, Sec. 4.1 (Fig. 5c-e), Sec. 4.3, Tables 1-4"
+  },
+  "biological_context": "Accurate prediction of protein–ligand binding affinity (K_d, K_i, ΔG) is a central problem in structure-based drug discovery and virtual screening. Global topological descriptors such as persistent homology (PH) and persistent combinatorial Laplacians (PL) scale cubically with global simplex count and can overlook localized pharmacophore microenvironments (hydrogen bonding, electrostatics, van der Waals contacts). Liu & Feng (2026) introduce element-specific Persistent Local Laplacian (PLL) descriptors centered at individual protein and ligand atoms across Vietoris–Rips filtrations (2.0–6.0 Å, step 0.5 Å), computing spectral summaries via the link complex Lk_K(v) and combining them with gradient-boosted decision trees (GBDT) and pretrained protein/SMILES transformers (PLLML) across PDBbind-v2007, v2013, and v2016.",
+  "biological_context_ko": "단백질–리간드 결합친화도(K_d, K_i, ΔG)의 정확한 예측은 구조 기반 신약개발과 대규모 가상탐색의 핵심 과제입니다. 기존의 전역 지속 호몰로지(PH)나 전역 지속 라플라시안(PL)은 전체 단체(simplex) 수에 대해 세제곱 계산 복잡도를 가지며, 결합 포켓 내 국소적인 수소결합·정전기·반데르발스 상호작용에 둔감할 수 있습니다. Liu와 Feng(2026)은 단백질·리간드의 원소쌍별 3차원 점군에 대해 비에토리스–립스 여과(2.0–6.0 Å, 간격 0.5 Å)를 구성하고, 각 원자 v의 국소 라플라시안(PLL)을 링크 복합체 Lk_K(v)를 통해 계산한 고유값 통계량과 시퀀스 트랜스포머 특징을 결합한 GBDT 모형(PLLML)을 PDBbind-v2007/2013/2016 벤치마크에 적용했습니다.",
+  "mathematical_statement": "For the Persistent Local Laplacian (PLL) framework of Liu & Feng (2026, PMC13625961, Section 3.2 Eqs. 1–7, Sections 2.1, 3.3, 4.1, 4.3): (1) **Relative & Link Chain Complexes**: prove `∂_{k+1} ∂_{k+2} = 0` for the simplicial complex `C_*(K)`, the relative chain complex `C_*(K, K \\ {v})`, and the link complex `C_*(Lk_K(v))` for every finite simplicial complex `K` and vertex `v`; (2) **Local Laplacian Symmetry, PSD & Discrete Local Hodge Theorem**: prove `Δ_k^{K,v} = ∂̄_k* ∂̄_k + ∂̄_{k+1} ∂̄_{k+1}*` is symmetric and positive semidefinite, characterize its harmonic kernel `ker Δ_k^{K,v} = ker ∂̄_k ∩ ker ∂̄_{k+1}*`, and prove the exact local Hodge isomorphism `dim ker Δ_k^{K,v} + dim im ∂̄_{k+1} = dim ker ∂̄_k = β_k(K, K \\ {v}) + dim im ∂̄_{k+1}`; (3) **Signed Cone Unitary Equivalence (`k ≥ 2`) & Published Degree-`k = 1` Augmentation Erratum Audit**: via the exact orthogonal signed cone isometry `Φ_{k+1} : C_k(Lk_K(v)) ≃ C_{k+1}(K, K \\ {v})`, prove exact unitary equivalence `Φ_kᵀ Δ_k^{K,v} Φ_k = Δ_{k-1}(Lk_K(v))` for ALL `k ≥ 2`, exact degree-0 identity `tr(Δ_0^{K,v}) = |V(Lk_K(v))| = deg_K(v)`, AND prove that at degree `k = 1` (the exact degree used throughout Sections 3.3 & 4.1) the published claim of unitary equivalence with the unreduced graph Laplacian `Δ_0(Lk_K(v))` fails: instead `Φ_1ᵀ Δ_1^{K,v} Φ_1 = Δ_0(Lk_K(v)) + 1 1ᵀ = Δ̃_0(Lk_K(v))` (the augmented/reduced 0-link Laplacian). Whenever `n = |V(Lk_K(v))| ≥ 1`, the rank-1 defect shifts one zero eigenvalue `0 ↦ n`, shifting `tr` by `+n`, `tr(Δ²)` (sum of squared positive eigenvalues) by `+n²`, and nullity by `-1` (`β_1(K, K \\ {v}) = β̃_0(Lk) = β_0(Lk) - 1`); (4) **Persistent Local Laplacian — Persistent Hodge Isomorphism, Schur Complement, Loewner Monotonicity & Persistent `k = 1` Defect**: for any filtration `K_s ⊆ K_{t_1} ⊆ K_{t_2}`, prove self-adjointness, PSD, the persistent Hodge theorem `dim ker Δ_k^{s,t} = β_k^{s,t}`, the exact Schur-complement formula `Δ_{k,↑}^{s,t} = X Xᵀ - X Yᵀ (Y Yᵀ)⁻¹ Y Xᵀ` when `Y Yᵀ` is invertible, exact Loewner spectral monotonicity `Δ_k^{s,t_1} ⪯ Δ_k^{s,t_2}` and persistent Betti monotonicity `β_k^{s,t_2} ≤ β_k^{s,t_1}`, and prove that `Δ_0^{s,t}(Lk) · 1_s = 0` and `Φ_1* Δ_1^{s,t}(K_•; v) Φ_1 = Δ_0^{s,t}(Lk_{K_•}(v)) + 1_s 1_sᵀ` persist for ALL `s ≤ t`; (5) **Excision Locality Invariance**: prove that if two complexes share `openStar(v)`, then `Lk_{K_1}(v) = Lk_{K_2}(v)` and all local Laplacians are invariant to arbitrarily many distant atoms; (6) **Concrete Binding-Pocket Filtration Witness & Figure 5c Geometric Audit**: prove exact Schur-complement spectra on a 5-atom pocket filtration (`pocketComplexS ⊆ pocketComplexT`, inducing a virtual edge of weight `1/2`, `det Δ_0^{s,t}(Lk) = 0` vs `det Δ_1^{s,t} = 9/2`, strict Loewner gap `(x_1 - x_2)² / 2`), and prove the Figure 5c caption contradiction (a `π/6` rotation places inner points midway between—not on—the outer radial lines, uniquely yielding `(β_0, β_1) = (2, 0)` at `r = 0.6` and `(1, 1)` at `r = 1.0`); (7) **Descriptor Dimension Consistency & Complexity Audit**: verify `4 × 9 × 324 = 11,664 ≠ 12,960` (Sec. 2.1 vs Sec. 3.3 Fluorine omission) vs `4 × 10 × 324 + 13 × 162 = 12,960 + 2,106 = 15,066`, and Section 4.3 complexity bound `n_0 q^3 < n_0^3` whenever `q^3 < n_0^2`.",
+  "equations": [
+    "Δ_k^{K,v} = ∂̄_k* ∂̄_k + ∂̄_{k+1} ∂̄_{k+1}*,   ∂̄_{k+1} ∂̄_{k+2} = 0,   dim ker Δ_k^{K,v} = β_k(K, K \\ {v})",
+    "Φ_kᵀ Δ_k^{K,v} Φ_k = Δ_{k-1}(Lk_K(v))  (k ≥ 2);   Φ_1ᵀ Δ_1^{K,v} Φ_1 = Δ_0(Lk_K(v)) + 1 1ᵀ  (k = 1, tr shift +n, nullity shift -1)",
+    "Δ_{k,↑}^{s,t} = X Xᵀ - X Yᵀ (Y Yᵀ)⁻¹ Y Xᵀ,   Δ_k^{s,t_1} ⪯ Δ_k^{s,t_2},   β_k^{s,t_2} ≤ β_k^{s,t_1}",
+    "Φ_1* Δ_1^{s,t}(K_•; v) Φ_1 = Δ_0^{s,t}(Lk_{K_•}(v)) + 1_s 1_sᵀ   ∀ s ≤ t"
+  ],
+  "open_question": "Establishing quantitative Lipschitz / bottleneck stability bounds for the nonharmonic eigenvalues of the persistent local Laplacian Δ_k^{s,t}(K_•; v) under atomic coordinate perturbations (including across Vietoris–Rips simplex-birth events where |V(Lk_{K_s}(v))| jumps discontinuously) and proving tight generalization bounds linking augmented vs unreduced degree-1 link spectra to thermodynamic binding free energy ΔG remain open.",
+  "open_question_ko": "원자 좌표 섭동(특히 링크 정점 수 |V(Lk_{K_s}(v))|가 불연속적으로 변하는 비에토리스–립스 단체 생성 시점 포함) 하에서 지속 국소 라플라시안 Δ_k^{s,t}(K_•; v)의 비조화(nonharmonic) 고유값에 대한 정량적 립시츠·병목 안정성 부등식을 수립하는 문제와, 증강 대 비축소 차수-1 링크 스펙트럼 특징과 열역학적 결합 자유에너지 ΔG 사이의 일반화 오차 상계를 엄밀히 규명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified 5-atom protein–ligand binding-pocket filtration pocketComplexS ⊆ pocketComplexT around ligand atom v = 0 (|V(Lk_s)| = 3, |V(Lk_t)| = 4) exhibiting exact Schur-complement virtual edge weight 1/2, det(Δ_0^{s,t}(Lk)) = 0 vs det(Δ_1^{s,t}) = 9/2, trace gap +3, sum-of-squares gap +9, strict Loewner gap (x_1 - x_2)^2/2, plus full 3D simplicial complex with tetrahedra and Fig. 5c 12-point dual-circle witness in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PersistentLocalLaplacianBinding.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PersistentLocalLaplacianBinding.lean"
+    ],
+    "certificate_script": "certificates/persistent-local-laplacian-prediction-acsjcim6c02460/verify.py",
+    "certificate_json": "certificates/persistent-local-laplacian-prediction-acsjcim6c02460/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Persistent Local Laplacian (PLL) theory for protein–ligand binding affinity: relative Hodge decomposition, cone isometry & degree-1 augmentation audit, persistent Schur complement & monotonicity, excision invariance",
+      "label_ko": "단백질–리간드 결합친화도 지속 국소 라플라시안(PLL): 상대 호지 분해, 원뿔 등거리사상 및 차수-1 증강 오류 감사, 지속 슈어 여인수·단조성 및 절제 불변성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Chain complex identities, local & persistent Hodge isomorphisms, exact k >= 2 unitary equivalence, degree k = 1 rank-1 augmentation defect (both static and persistent), Schur complement, Loewner & Betti monotonicity, excision invariance, pocket filtration witness, Fig. 5c geometric audit, and descriptor counts proved in Lean 4 and SymPy; nonharmonic stability across simplex births and ΔG generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of relative/link chain complexes, Hodge decomposition, k>=2 cone unitary equivalence, k=1 rank-1 augmentation erratum, persistent Schur complement & monotonicity, excision invariance, and pocket/Fig. 5c witnesses",
+      "label_ko": "상대·링크 사슬복합체, 호지 분해, k>=2 원뿔 유니타리 동치, k=1 랭크-1 증강 오류, 지속 슈어 여인수·단조성, 절제 불변성 및 결합포켓·Fig. 5c 증인 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PersistentLocalLaplacianBinding.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and exact-rational verification of 3D simplicial complexes, degree-1 augmentation shifts, pocket Schur-complement spectra, Fig. 5c 12-point dual-circle Betti numbers, and descriptor/Table 1 arithmetic",
+      "label_ko": "3차원 단체복합체, 차수-1 증강 이동량, 결합포켓 슈어 여인수 스펙트럼, Fig. 5c 12점 이중원 베티 수 및 기술자·표 1 산술 SymPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/persistent-local-laplacian-prediction-acsjcim6c02460/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonharmonic spectral stability bounds of Δ_k^{s,t}(K_•; v) across Vietoris–Rips simplex births and thermodynamic ΔG generalization guarantees",
+      "label_ko": "비에토리스–립스 단체 생성을 가로지르는 Δ_k^{s,t}(K_•; v) 비조화 스펙트럼 안정성 상계 및 결합 자유에너지 ΔG 일반화 보장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open topological data analysis and structure-based drug discovery question extending Liu & Feng (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC13625961",
+    "upstream_url": "https://doi.org/10.1021/acs.jcim.6c02460",
+    "note": "Original BioProblems formalization and mathematical audit of Jian Liu & Hongsong Feng (2026), J. Chem. Inf. Model. 66(18):11767-11777 (PMC13625961, PMID:42906032), authored by @dr-jun. Documents three verified mathematical/combinatorial findings in the published article: (1) Section 3.2/3.3 degree k = 1 unitary-equivalence defect — Δ_1^{s,t}(K_•; v) is unitarily equivalent to the augmented/reduced 0-link Laplacian Δ_0^{s,t}(Lk) + 1_s 1_s^T rather than the unreduced graph Laplacian Δ_0^{s,t}(Lk) used in Section 4.1 (Fig. 5d), shifting trace by +n_s, sum of squared eigenvalues by +n_s^2, and nullity by -1 for n_s >= 1; (2) Section 2.1 vs Section 3.3 element-pair count discrepancy — Section 3.3 omits Fluorine F from the 9-element ligand list {C,N,O,S,P,Cl,Br,I,H} (4*9=36) while reporting 40 pairs and 40*324=12,960 features (F appears in the 10-element ligand list later in Section 3.3); (3) Figure 5c caption geometric contradiction — rotating the inner 6-gon by pi/6 places inner vertices midway between outer radial lines rather than on them, and this staggered pi/6 geometry uniquely reproduces Fig. 5d-e's (beta_0, beta_1)=(2,0) at r=0.6 and (1,1) at r=1.0 (while radially aligned points yield (3,0) and (1,0)). Also notes Fig. 6(b) caption copy-paste typo ('without' vs 'with' ligand features) and Table 4 'dubsample size'."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

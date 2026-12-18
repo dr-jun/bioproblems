@@ -1,0 +1,122 @@
+{
+  "id": "penalized-fci-causal-structure-learning-250700173",
+  "title": "Penalized FCI for Causal Structure Learning in a Sparse DAG for Biomarker Discovery in Parkinson's Disease",
+  "title_ko": "[임상] 파킨슨병 바이오마커 발굴을 위한 희소 DAG 벌점 FCI(PFCI) 인과구조학습: 가우시안 정밀도·충돌자 도덕그래프·잠재교란·Lasso KKT·점근일치성 지수 및 평가지표 형식검증",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Samhita Pal, Dhrubajyoti Ghosh & Shu Yang (2025), Penalized FCI for Causal Structure Learning in a Sparse DAG for Biomarker Discovery in Parkinson's Disease, arXiv:2507.00173",
+    "authors": [
+      "Samhita Pal",
+      "Dhrubajyoti Ghosh",
+      "Shu Yang"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2507.00173",
+    "url": "https://arxiv.org/abs/2507.00173",
+    "target_ref": "arXiv:2507.00173 (stat.ME, stat.AP) · Sections 2–5, Assumptions 1–8, Theorem 1, Supplement A (Lemma 1)"
+  },
+  "biological_context": "Parkinson's disease (PD) lacks minimally invasive early-stage molecular biomarkers for pre-motor diagnosis, prognosis, and therapeutic monitoring; CSF α-synuclein seed amplification assays (αSyn-SAA) require invasive lumbar puncture and have incomplete specificity in LRRK2 or non-Lewy-body PD. Pal, Ghosh & Yang (2025) analyze high-dimensional Olink Explore 1536 proteomics from Parkinson's Progression Markers Initiative (PPMI) Project 9000 (n = 199 subjects, p = 2,924 biomarkers: 1,462 CSF + 1,462 plasma) using a two-stage Penalized Fast Causal Inference (PFCI) algorithm—Lasso neighborhood selection followed by FCI partial ancestral graph (PAG) orientation under latent confounding—to separate primary causal biomarkers from downstream effects, identifying plasma Myocilin alongside CSF Caspase-1, CCL5, Glucagon, and ECE1 in the first Markov blanket layer.",
+  "biological_context_ko": "파킨슨병(PD)은 전구기 조기진단·예후예측 및 치료반응 모니터링을 위한 비침습적 분자 바이오마커가 부족하며, 뇌척수액(CSF) α-시누클레인 시드 증폭 분석(αSyn-SAA)은 침습적 요추천자와 LRRK2 변이 등에서의 불완전한 특이도 한계를 가집니다. Pal, Ghosh & Yang(2025)은 PPMI Project 9000의 고차원 Olink 단백체 데이터(n = 199명, p = 2,924개 바이오마커: CSF 1,462 + 혈장 1,462)에 Lasso 이웃선택(1단계)과 잠재교란을 허용하는 FCI 부분조상그래프(PAG) 방향추론(2단계)을 결합한 PFCI를 적용하여 1차 마르코프 블랭킷의 혈장 Myocilin 및 CSF Caspase-1·CCL5·Glucagon·ECE1 등 인과 바이오마커를 발굴했습니다.",
+  "mathematical_statement": "For the two-stage Penalized Fast Causal Inference (PFCI) causal discovery framework of Pal, Ghosh & Yang (2025, arXiv:2507.00173, Sections 2–5 & Supplement A): (1) **Gaussian Precision Matrix, Partial Correlation & Assumption 2 Nonsingularity**: for any SPD precision matrix `Θ = Σ⁻¹`, prove `Θ_{jj} > 0`, `|π_{ij}| < 1`, exact identity `π_{ij}² = β_j^i β_i^j`, exact support equivalence `Θ_{ij} = 0 ↔ π_{ij} = 0 ↔ β_j^i = 0`, and under Assumption 2 (`Σ_{jj} = 1, Var(X_j | X_{-j}) ≥ c_2² > 0`) prove `1 ≤ Θ_{jj} ≤ c_2⁻²`, necessarily `c_2 ≤ 1`, and sharp regression-to-partial-correlation bounds `c_2 |π_{jk}| ≤ |β_k^j| ≤ c_2⁻¹ |π_{jk}|`; (2) **Collider Moralization, Lemma 1 Structural Obstruction & Stage 1 Supergraph Validity (Erratum B1)**: for the 3-node Gaussian collider DAG `X_1 → X_3 ← X_2` (`X_1, X_2 ~ N(0,1)` independent, `X_3 = a X_1 + b X_2 + ε`, `Var(ε) = σ²`), prove `Σ Θ = I_3`, `Θ ≻ 0`, and `Σ_{12} = 0` (no edge `{1, 2}` in the true DAG skeleton `U_0`), YET `Θ_{12} = a b / σ² ≠ 0` and `π_{12|3} = -a b / √((σ²+a²)(σ²+b²)) ≠ 0` whenever `a, b ≠ 0` (standardized rational witness `a = b = 1/2, σ² = 1/2` satisfying Assumption 2 with `c_2 = √(1/2)` and `π_{12|3} = -1/3`), rigorously disproving Supplement A Lemma 1's claim `P(Û^NS = U_0) → 1` whenever `D_0` contains an unshielded collider; simultaneously prove `InSkeleton G ⊆ InMoralGraph G` for every finite DAG, confirming Stage 1 NS is a valid supergraph pruner whose moral edges Stage 2 FCI deletes; (3) **Latent-Confounder Schur Complement & Markov Equivalence Non-Identifiability (Erratum B2)**: prove that eliminating a hidden confounder `L` in `X_1 ← L → X_2` via Schur complement turns `Θ_{12}^{full} = 0` into `Θ_{12}^{obs} = -a b / (a² s_2² + b² s_1² + s_1² s_2²) ≠ 0` (preserving the MAG bi-directed edge `X_1 ↔ X_2`), and prove that distinct DAGs `X_1 → X_2` and `X_2 → X_1` generate identical covariance `!![1, ρ; ρ, 1]` and identical skeletons, establishing that observational PFCI can recover only the Markov equivalence class / FCI-PAG `C_0`, not the unique DAG `D_0`; (4) **Stage 1 Lasso KKT Optimality & Assumption 6 Repair (Erratum A)**: prove exact necessary and sufficient KKT conditions for global minimization of the Stage 1 Lasso objective, prove exact zero-residual-covariance and Meinshausen–Bühlmann irrepresentable condition `|S_1(3)| = |r_2| < 1` on a 3-node Markov chain `X_1 → X_2 → X_3`, and audit Assumption 6 (line 302) as printed where allowing `k = j` in `∑_{k ∈ V} b_k X_k` collapses the risk trivially to `0` at `b = e_j`; (5) **Theorem 1 / Supplement A Exponent Erratum & Single-Graph Consistency Bound (Erratum C)**: prove that under Theorem 1's printed scaling `p = C exp(m_4 n^{c_7} - log n)`, Supplement A's union bound `n² p² exp(-m_4 n^{c_7})` equals `C² exp(+m_4 n^{c_7}) → +∞` (factor-of-2 error), stays constant `C²` at the half-exponent boundary `m_4 / 2`, vanishes exponentially for `m_4 / 2 - δ` (`δ > 0`), and prove a tighter single-graph conditioning bound `1 - C_1 exp(-m_1 n^{m_2}) - C_2 exp(-m_4 n^{c_7}) → 1` that avoids the invalid LARS `O(n² p²)` graph-count claim; (6) **FCI-PAG Soundness, Moral-Graph = Markov-Blanket Identity & PPMI Speedup**: prove ancestor antisymmetry in finite DAGs, impossibility of tail–tail edges under Section 4 Conditions 3–4 (noting Condition 4 line 275 omits selection variables `∪ S`), strict ancestral ordering of directed FCI-PAG edges, the exact identity `InMoralGraph G y v ↔ InMarkovBlanket G y v` linking Stage 1 NS directly to Section 5.3's Parkinson's cohort Markov blanket, and the sparse pruning speedup `(p - 1) / d_max` (PPMI `p = 2,924` has `4,273,426` pairs); (7) **F1, MCC Cauchy–Schwarz Identity & Section 3.1 Simulation 1 Errata (Erratum D)**: prove `F_1 = 2 TP / (2 TP + FP + FN) ∈ (0, 1]` and the exact polynomial identity yielding `|MCC| ≤ 1`, audit line 177's missing-division MCC typo (`133,681,640,625` vs. `1` at `TP = 75, TN = 4875, FP = FN = 0`), and audit line 173's printed `p² π` vs. true `p π²` common-neighbor scaling (`p/π ∈ [20000/3, 200000/3]` discrepancy; `p π²` matches all 10 reported `c_4` values `0.0225, ..., 0.225` identically).",
+  "equations": [
+    "Θ_{ij} = 0 ↔ π_{ij} = 0 ↔ β_j^i = 0;   1 ≤ Θ_{jj} ≤ c_2⁻²;   c_2 |π_{jk}| ≤ |β_k^j| ≤ c_2⁻¹ |π_{jk}|",
+    "Collider X_1 → X_3 ← X_2:  Σ_{12} = 0  ∧  Θ_{12} = a b / σ² ≠ 0  ∧  π_{12|3} = -a b / √((σ²+a²)(σ²+b²)) ≠ 0  ==>  U_0 ⊊ M(D_0)",
+    "n² (C exp(m_4 n^{c_7} - log n))² exp(-m_4 n^{c_7}) = C² exp(+m_4 n^{c_7}) → +∞;   repaired p = C exp((m_4/2 - δ) n^{c_7} - log n) ==> C² exp(-2 δ n^{c_7}) → 0",
+    "InMoralGraph G y v ↔ InMarkovBlanket G y v;   (TP+FP)(TP+FN)(TN+FP)(TN+FN) - (TN·TP - FN·FP)² = (TP+FP+TN+FN)(TP·FP·TN + TP·FP·FN + TP·TN·FN + FP·TN·FN) ≥ 0"
+  ],
+  "open_question": "Establishing finite-sample high-dimensional FCI-PAG recovery bounds for PFCI when Stage 1 neighborhood selection converges to the moral/latent-marginalized precision graph M(D_0) under non-Gaussian (heavy-tailed/log2-NPX) proteomic distributions and unobserved selection variables S, and validating causal vs. downstream roles of plasma Myocilin and second-layer effectors (LTBP2, IL-10, TLR3, Pleiotrophin) via interventional or Mendelian randomization designs in larger Parkinson's cohorts, remain open.",
+  "open_question_ko": "1단계 이웃선택이 잠재교란 및 선택변수 S가 공존하는 비정규(중꼬리·log2-NPX) 단백체 분포 하에서 도덕·주변화 정밀도 그래프 M(D_0)로 수렴할 때 PFCI의 유한표본 고차원 FCI-PAG 복원 오차한계를 엄밀히 정립하는 문제와, 대규모 파킨슨병 코호트에서 멘델 무작위배정 또는 개입 설계를 통해 혈장 Myocilin 및 2차 마르코프 블랭킷 인자(LTBP2, IL-10, TLR3, Pleiotrophin)의 일차 인과 대 하류 결과 역할을 검증하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified standardized rational 3-node Parkinson's collider witness (a = b = 1/2, σ² = 1/2) in Lean 4 and SymPy: exact inverse stdColliderCov * stdColliderPrec = I_3, unit diagonal variances Σ_{jj} = 1, conditional variances {2/3, 2/3, 1/2} ≥ 1/2 (SatisfiesAssumption2 with c_2 = √(1/2)), IsDAG colliderDAG3, marginal independence Σ_{12} = 0 with moral-graph partial correlation π_{12|3} = -1/3, and PPMI Project 9000 candidate pair count 2924 * 2923 / 2 = 4,273,426."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ParkinsonPenalizedFCICausalDAG.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ParkinsonPenalizedFCICausalDAG.lean"
+    ],
+    "certificate_script": "certificates/penalized-fci-causal-structure-learning-250700173/verify.py",
+    "certificate_json": "certificates/penalized-fci-causal-structure-learning-250700173/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Penalized FCI causal structure learning for Parkinson's biomarkers: Gaussian precision/partial-corr, collider moralization, latent Schur complement, Lasso KKT, consistency exponent & FCI-PAG/Markov-blanket soundness",
+      "label_ko": "파킨슨병 바이오마커 PFCI 인과구조학습: 가우시안 정밀도·충돌자 도덕그래프·잠재교란 Schur 보완·Lasso KKT·점근일치성 지수 및 FCI-PAG/마르코프 블랭킷 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Gaussian precision/Assumption 2 bounds, collider moralization obstruction vs. supergraph soundness, latent-confounder Schur complement, Markov equivalence non-identifiability, exact Lasso KKT & Assumption 6 repair, Theorem 1 exponent audit & single-graph consistency bound, FCI-PAG & moral-graph=Markov-blanket identity, F1/MCC bounds, and 4 major published-paper errata proved in Lean 4 & SymPy; finite-sample non-Gaussian PAG rates and clinical causal validation remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Gaussian precision bounds, collider moralization, latent Schur complement, Lasso KKT, consistency exponent audit, FCI-PAG/Markov-blanket & F1/MCC metrics (7 solution_* theorems)",
+      "label_ko": "가우시안 정밀도·충돌자 도덕그래프·잠재교란·Lasso KKT·점근일치성 지수·FCI-PAG/마르코프 블랭킷·F1/MCC Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ParkinsonPenalizedFCICausalDAG.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of all 7 theorem suites and published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 오류 감사 항목에 대한 SymPy 기호·수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/penalized-fci-causal-structure-learning-250700173/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample high-dimensional FCI-PAG recovery rates under latent confounding, selection bias & heavy-tailed proteomics, plus biological validation of plasma Myocilin in PD",
+      "label_ko": "잠재교란·선택편향·비정규 단백체 하의 고차원 PFCI 유한표본 PAG 복원률 이론 및 파킨슨병 혈장 Myocilin 인과성 임상검증",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open high-dimensional causal discovery and Parkinson's biomarker discovery problem extending Pal, Ghosh & Yang (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2507.00173",
+    "upstream_url": "https://arxiv.org/abs/2507.00173",
+    "note": "Original BioProblems formalization and analytical audit of Pal, Ghosh & Yang (2025), arXiv:2507.00173 (Sections 2–5 & Supplement A), authored by @dr-jun. Documents 4 major rigorously verified published errata plus minor text notes: (A) Sec. 4 Assumption 6 line 302 defines β^{j,A} with constraint b_k ≠ 0 for k ∈ A (inverted from b_k = 0 for k ∉ A) and sums over all k ∈ V including k = j (collapsing prediction risk to 0 at b = e_j); (B) Supplement A Lemma 1 & Theorem 1 conflate the Meinshausen–Bühlmann precision/moral graph M(D_0) with the DAG skeleton U_0 (disproved by the standardized 3-node collider witness Σ_{12}=0, Θ_{12}=1/2, π_{12|3}=-1/3) and claim recovery of the unique DAG D_0 rather than its Markov equivalence class / FCI-PAG C_0 (disproved by 2-node Markov equivalence X_1→X_2 vs. X_2→X_1); (C) Theorem 1 & Supplement A line 609–611 state p = O(exp(m_4 n^{c_7} - log n)), under which n² p² exp(-m_4 n^{c_7}) = C² exp(+m_4 n^{c_7}) → +∞ (missing factor 1/2 in exponent; requires o(exp((m_4/2) n^{c_7} - log n)), and single-graph conditioning avoids the invalid LARS O(n² p²) graph-count claim); also Supplement A line 594 cites 'assumptions 6-10' while the paper has Assumptions 1–8, and Sec. 4 Condition 4 line 275 omits selection variables ∪ S; (D) Sec. 3.1 line 177 prints MCC as a product instead of quotient (133,681,640,625 vs. 1 on perfect p=100 recovery) and line 173 prints p² π instead of p π² for c_4 (ratio p/π ∈ [20000/3, 200000/3]; p π² reproduces all 10 listed c_4 values exactly, while c_3 at p=700, 900 has minor 0.01 rounding)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
