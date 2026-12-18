@@ -1,0 +1,128 @@
+{
+  "id": "approach-identifiability-population-pharmaco-01038psp201325",
+  "title": "An approach for identifiability of population pharmacokinetic-pharmacodynamic models",
+  "title_ko": "약동학·약력학 모형에서 채혈 시간이 매개변수 식별에 미치는 영향",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Shivva V et al. (2013), An approach for identifiability of population pharmacokinetic-pharmacodynamic models, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Shivva V",
+      "Korell J",
+      "Tucker IG",
+      "Duffull SB"
+    ],
+    "year": 2013,
+    "doi": "10.1038/psp.2013.25",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/psp.2013.25",
+    "target_ref": "PMC3697038.1 · Theory, Eqs. (2)–(5), fixed effects"
+  },
+  "biological_context": "In a fixed-effects model, different parameter values may be distinguishable from a complete response curve but indistinguishable at particular sampling times. The sensitivity matrix records the change in each sampled response per change in a parameter.",
+  "biological_context_ko": "약동학·약력학(PK/PD) 모형에서 매개변수 식별 가능성(identifiability)은 관측값으로 모형의 매개변수를 구분할 수 있는지를 뜻합니다. 전체 곡선이 달라도 두 곡선이 겹치는 시점에서만 채혈하면 차이를 놓칩니다. 아래 다항식은 이 문제를 보이기 위해 구성한 수학적 예입니다.",
+  "mathematical_statement": "In Eqs. (2)–(3), set the observation covariance to vI, v=σ²>0. For every real n by p sensitivity matrix J with p>0, prove that the Fisher determinant diverges as v decreases to zero exactly when det(JᵀJ)>0. Distinct times and n>p alone in Eq. (5) cannot guarantee that property for a structurally identifiable response. The constructed family f(t)=a+b g(t) is injective in (a,b) given the positive-time curve. At three distinct times the determinant can vanish identically or diverge depending on the design. This tests the unrestricted quantifier, without disputing the paper’s particular PK fits.",
+  "equations": [
+    "M = v⁻¹JᵀJ, det M = v⁻ᵖ det(JᵀJ)",
+    "g(t)=(t−1)(t−2)(t−3), Jᵢ=(1,g(tᵢ))",
+    "n=3, p=2: v² det M = Σᵢ<ⱼ (g(tᵢ)−g(tⱼ))²",
+    "det M(1,2,3)=0, det M(1,2,4)=72/v²"
+  ],
+  "open_question": "Which restricted PK response families guarantee full column rank at every sufficiently large distinct-time design?",
+  "open_question_ko": "어떤 약동학 모형에서 서로 다른 시점을 충분히 많이 택하면 언제나 모든 매개변수의 민감도를 구분할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Times 1 and 4 recover a and b. All sensitivities to b vanish at 1, 2 and 3."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PKFixedDesignFisher.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PKFixedDesignFisher.lean"
+    ],
+    "certificate_script": "certificates/approach-identifiability-population-pharmaco-01038psp201325/verify.py",
+    "certificate_json": "certificates/approach-identifiability-population-pharmaco-01038psp201325/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "An approach for identifiability of population pharmacokinetic-pharmacodynamic models",
+      "label_ko": "약동학·약력학 모형에서 채혈 시간이 매개변수 식별에 미치는 영향",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Variance limit, sensitivity derivatives, curve injectivity and design-dependent rank",
+      "label_ko": "관측 분산을 줄였을 때의 극한과 채혈 시점에 따른 식별 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PKFixedDesignFisher.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Jacobian, Gram determinant and the two right limits",
+      "label_ko": "민감도 행렬과 두 채혈 일정의 행렬식·극한 대조",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/approach-identifiability-population-pharmaco-01038psp201325/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which restricted PK response families guarantee full column rank at every sufficiently large distinct-time design?",
+      "label_ko": "어떤 약동학 모형에서 서로 다른 시점을 충분히 많이 택하면 언제나 모든 매개변수의 민감도를 구분할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC3697038.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3697038/",
+    "note": "New BioProblems formalization of PMC3697038.1, Theory, Eqs. (2)–(5), fixed effects. Audit findings apply to the cited text only. The constructed examples are mathematical tests, not observations or author-issued errata.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3697038.1/PMC3697038.1.xml": "119d2c18af810196634f7826bc188161d00a61227fbfdfbeb3990abebb2c32ba",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3697038.1/psp201325e2.jpg": "cbd08b09a31d09b6f4299d038d32e437512ffcf1c027bed7e29d0a671108059a",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3697038.1/psp201325e3.jpg": "2d662296dd6357eb911d68fc84efe81fb0d3bacbc0c8aa86118e766a3291a695",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3697038.1/psp201325e5.jpg": "80ee5fba4b1e21fe28842c775b53324d7a5326694d703a2cad2affc07e7e00e4",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3697038.1/psp201325e6.jpg": "b53817ec761801398cf70a15fc8edcd5fb40673217fa9bf67833b119e067020c"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "stability-limit-cycles-pluripotent-stem-09042494",
+  "title": "Stability of limit cycles in a pluripotent stem cell dynamics model",
+  "title_ko": "다능성 줄기세포의 진동 모형에서 허수근의 단순성과 미분식 보정",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Mostafa Adimy et al. (2009), Stability of limit cycles in a pluripotent stem cell dynamics model, arXiv:0904.2494",
+    "authors": [
+      "Mostafa Adimy",
+      "Fabien Crauste",
+      "Andrei Halanay",
+      "Mihaela Neamtu",
+      "Dumitru Opris"
+    ],
+    "year": 2009,
+    "doi": "10.1016/j.chaos.2005.04.083",
+    "arxiv": "0904.2494",
+    "url": "https://arxiv.org/abs/0904.2494",
+    "target_ref": "arXiv:0904.2494v1 · Local Stability, TeX system1–2, eq0–1 and proof of lemma2"
+  },
+  "biological_context": "In a distributed-delay stem cell model, an imaginary root of the characteristic equation can signal the onset of oscillations. A nonzero characteristic derivative excludes a repeated root at that frequency.",
+  "biological_context_ko": "여러 길이의 지연을 반영한 줄기세포 모형에서 특성방정식의 허수근은 진동이 시작될 가능성을 나타냅니다. 그 근에서 특성함수의 미분값이 0이 아니면 중복되지 않는 단순근(simple root)입니다. 이것만으로 발생한 주기 궤도의 안정성은 결정되지 않습니다.",
+  "mathematical_statement": "Set x=ωτ and b=β₀β₁. From the imaginary-root balance 2bτ(cos x−1)=x², simplify the derivative components in eq0–1 on 0<x<π. The final equality Re Δλ=1−cos x in the proof of lemma2 is strictly too large throughout this interval. Prove the corrected real and imaginary parts positive using the half-angle tangent inequality and sin x<x. Thus the simplicity conclusion survives. An explicit crossing uses τ=1, x=5π/6, b=x²/[2(cos x−1)] and δ=b(1/x−1)>0.",
+  "equations": [
+    "Δ(λ,τ)=λ+δ+b−(2b/τ)∫₋τ⁰ exp(λs) ds",
+    "0 < Re Δλ = 2−x sin x/(1−cos x) < 1−cos x",
+    "Im Δλ=(sin x−x cos x)/(1−cos x)>0",
+    "(Re Δλ−1+cos x)(1−cos x)=sin x(sin x−x)"
+  ],
+  "open_question": "Can one certify the sign of the first Lyapunov coefficient over a parameter interval for this distributed-delay model?",
+  "open_question_ko": "이 분포지연 모형에서 매개변수의 일정 구간 전체에 걸쳐 첫 번째 리아푸노프 계수의 부호를 검증할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At 5π/6 the sinc value 3/(5π) lies between 1/(2π) and 1/2. The supplied parameters satisfy both real and imaginary balances."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemDelayHopfSimplicity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemDelayHopfSimplicity.lean"
+    ],
+    "certificate_script": "certificates/stability-limit-cycles-pluripotent-stem-09042494/verify.py",
+    "certificate_json": "certificates/stability-limit-cycles-pluripotent-stem-09042494/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Stability of limit cycles in a pluripotent stem cell dynamics model",
+      "label_ko": "다능성 줄기세포의 진동 모형에서 허수근의 단순성과 미분식 보정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Positive derivative components with a strict bound contradicting the printed equality",
+      "label_ko": "미분값의 실수부와 허수부 양수 증명 및 원문 등식 반례",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemDelayHopfSimplicity.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Integrate the differentiated kernel and evaluate the crossing conditions",
+      "label_ko": "지연 적분핵을 미분한 뒤 적분해 두 조건 대조",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stability-limit-cycles-pluripotent-stem-09042494/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can one certify the sign of the first Lyapunov coefficient over a parameter interval for this distributed-delay model?",
+      "label_ko": "이 분포지연 모형에서 매개변수의 일정 구간 전체에 걸쳐 첫 번째 리아푸노프 계수의 부호를 검증할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:0904.2494v1",
+    "upstream_url": "https://arxiv.org/abs/0904.2494v1",
+    "note": "New BioProblems formalization of arXiv:0904.2494v1, Local Stability, TeX system1–2, eq0–1 and proof of lemma2. Audit findings apply to the cited text only. The constructed examples are mathematical tests, not observations or author-issued errata.",
+    "source_sha256": {
+      "https://arxiv.org/src/0904.2494": "afd54e786ca32ba1c09ece5196033123ce0737377e1770040bcff8a4b26fd06a"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

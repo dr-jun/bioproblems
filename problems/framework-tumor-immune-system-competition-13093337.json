@@ -1,0 +1,123 @@
+{
+  "id": "framework-tumor-immune-system-competition-13093337",
+  "title": "A general framework for modeling tumor-immune system competition and immunotherapy: mathematical analysis and biomedical inferences",
+  "title_ko": "종양과 면역세포의 평형 조건 및 둘락 발산식의 중복 계수 보정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Alberto d'Onofrio (2013), A general framework for modeling tumor-immune system competition and immunotherapy: mathematical analysis and biomedical inferences, arXiv:1309.3337",
+    "authors": [
+      "Alberto d'Onofrio"
+    ],
+    "year": 2013,
+    "doi": "10.1016/j.physd.2005.06.032",
+    "arxiv": "1309.3337",
+    "url": "https://arxiv.org/abs/1309.3337",
+    "target_ref": "arXiv:1309.3337v1 · Autonomous model, TeX ncC, ncI, charpol, lascond, dulacth"
+  },
+  "biological_context": "In the autonomous tumor–immune system the nullclines are curves on which one population has zero instantaneous growth. Their slopes at a positive intersection determine the signs of the characteristic coefficients.",
+  "biological_context_ko": "종양과 면역세포 중 한 집단의 변화율이 0인 점을 이은 곡선을 영등선(nullcline)이라고 합니다. 두 곡선이 만나는 곳의 기울기는 평형점 주변의 거동을, 가중한 벡터장의 발산(divergence)은 닫힌 궤도가 가능한지 검토하는 데 쓰입니다.",
+  "mathematical_statement": "Let C=αf/φ and I=σq/Ψ. At a positive intersection put a=xφ>0, p=Ψ>0, c=C′ and i=I′. Prove the quadratic coefficient sign test for this Jacobian. With θ=0 and Dulac multiplier B=1/(xyφ), differentiate the two weighted components in x and y. The arXiv dulacth display counts α twice because C already contains it. For y,σ>0, c≤0 and q≥0 the corrected divergence is strictly negative iff c<0 or q>0. This is pointwise. A zero at one point does not prove a periodic orbit exists.",
+  "equations": [
+    "J=[[ac,−a],[p·i,−p]], det(λI−J)=λ²+(p−ac)λ+pa(i−c)",
+    "Both lower coefficients positive iff c<p/a and c<i",
+    "B(x′,y′)=(C/y−1, −Ψ/a+σq/(ay))",
+    "div(BF)=c/y−σq/(ay²). Printed minus corrected = (α−1)c/y"
+  ],
+  "open_question": "Under what global assumptions on flat growth and zero-influx regions can a periodic orbit be ruled out by a nonpositive divergence?",
+  "open_question_ko": "성장률이 일정하고 면역세포 유입이 없는 구간이 있을 때 발산이 0 이하라는 조건으로 주기 궤도를 배제하려면 어떤 전역 조건이 필요할까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At x=y=φ=σ=q=1, α=2, f=1−x/2, the corrected divergence is −2 versus −3. With zero slope and zero influx both terms vanish."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorNullclineDulac.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorNullclineDulac.lean"
+    ],
+    "certificate_script": "certificates/framework-tumor-immune-system-competition-13093337/verify.py",
+    "certificate_json": "certificates/framework-tumor-immune-system-competition-13093337/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A general framework for modeling tumor-immune system competition and immunotherapy: mathematical analysis and biomedical inferences",
+      "label_ko": "종양과 면역세포의 평형 조건 및 둘락 발산식의 중복 계수 보정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Nullcline slope criterion and exact pointwise divergence with equality cases",
+      "label_ko": "영등선 기울기 조건과 가중 발산이 0이 되는 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorNullclineDulac.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Differentiate the unreduced autonomous vector field after weighting and reconstruct the Jacobian",
+      "label_ko": "원래 벡터장에 가중치를 적용한 뒤 미분하고 야코비 행렬 재구성",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/framework-tumor-immune-system-competition-13093337/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Under what global assumptions on flat growth and zero-influx regions can a periodic orbit be ruled out by a nonpositive divergence?",
+      "label_ko": "성장률이 일정하고 면역세포 유입이 없는 구간이 있을 때 발산이 0 이하라는 조건으로 주기 궤도를 배제하려면 어떤 전역 조건이 필요할까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1309.3337v1",
+    "upstream_url": "https://arxiv.org/abs/1309.3337v1",
+    "note": "New BioProblems formalization of arXiv:1309.3337v1, Autonomous model, TeX ncC, ncI, charpol, lascond, dulacth. Audit findings apply to the cited text only. The constructed examples are mathematical tests, not observations or author-issued errata.",
+    "source_sha256": {
+      "https://arxiv.org/src/1309.3337": "4b88554b621803551b21c29d7254e8bcd51ba068222aaaac7a40f9e9e2bb82e2"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

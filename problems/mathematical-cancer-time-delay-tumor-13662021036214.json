@@ -1,0 +1,127 @@
+{
+  "id": "mathematical-cancer-time-delay-tumor-13662021036214",
+  "title": "Mathematical analysis of a cancer model with time-delay in tumor-immune interaction and stimulation processes",
+  "title_ko": "종양 면역 시간지연 모형의 양수 보존 반례와 특성방정식 보정",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Dehingia K et al. (2021), Mathematical analysis of a cancer model with time-delay in tumor-immune interaction and stimulation processes, Advances in difference equations",
+    "authors": [
+      "Dehingia K",
+      "Sarmah HK",
+      "Alharbi Y",
+      "Hosseini K"
+    ],
+    "year": 2021,
+    "doi": "10.1186/s13662-021-03621-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13662-021-03621-4",
+    "target_ref": "PMC8546790.1 · Eqs. (2.2)–(2.3), Thm 3.1, Eqs. (3.3)–(3.5), (4.1)"
+  },
+  "biological_context": "The model uses past mature lymphocyte and tumor levels to calculate current tumor removal. A past loss term can remain large as current tumor burden falls to zero. This tests mathematical consistency of the model.",
+  "biological_context_ko": "종양 제거율이 과거의 성숙 림프구와 종양 크기에 의존합니다. 이미 비어 있는 탱크에서 이전 수위에 맞춰 계속 물을 빼는 것처럼, 현재 종양량이 0에 도달해도 제거 항이 남습니다. 음수 해는 이 방정식의 한계를 보여 줍니다.",
+  "mathematical_statement": "Write a,b,c,d for positive a₁,…,a₄ and Y,Z for delayed y,z. Theorem 3.1 fails for continuous, strictly positive histories. At delay one, take a=b=2, c=d=1, x=1/2, y=1 and z(s)=min(1,1/4−3s/2) for −1≤s≤0. On [0,1/2] delayed Y=Z=1 and all three equations hold with z(t)=1−3exp(t)/4, which becomes negative. Derive the sharp threshold at time t for a constant delayed product P. The origin has y′=c. For coexistence the lower inequality must use (b−a)d, as in the later case split for b>a. Expand det(λI−J) from (3.3), retaining both delay factors. The tumor-free factor contains the delay too. Even the undelayed cubic part of (3.4) has a derivative differing from its counterpart in (4.1) by b−d. Subsequent Hopf conclusions are not certified.",
+  "equations": [
+    "x′=−x+YZ/(1+Z), y′=ax−by+c, z′=dz−YZ",
+    "P=YZ constant: z(t)≥0 iff z(0)≥(P/d)(1−exp(−dt))",
+    "Tumor-free (0,c/b,0). Positive coexistence iff (b−a)d<c<bd",
+    "E=exp(−λΔ), det(λI−J) = Eq. (3.4) left side − ayz²E²/(1+z)²",
+    "Tumor-free determinant = (λ+1)(λ+b)(λ−d+(c/b)E)"
+  ],
+  "open_question": "Which histories remain nonnegative for all time, and where does the corrected characteristic equation actually admit a Hopf crossing?",
+  "open_question_ko": "모든 시간에 음수가 아닌 해를 보장하는 초기 이력은 무엇이며, 보정한 특성방정식에서 호프 분기는 어디에서 일어날까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At (a,b,c,d)=(2,2,1,1), z(0)=1/4, z(1/2)<−1/8. At the coexistence point (1/2,1,1) the zero-frequency determinant is 1/2 versus 1 in (3.4)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorDelayPositiveCone.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorDelayPositiveCone.lean"
+    ],
+    "certificate_script": "certificates/mathematical-cancer-time-delay-tumor-13662021036214/verify.py",
+    "certificate_json": "certificates/mathematical-cancer-time-delay-tumor-13662021036214/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mathematical analysis of a cancer model with time-delay in tumor-immune interaction and stimulation processes",
+      "label_ko": "종양 면역 시간지연 모형의 양수 보존 반례와 특성방정식 보정",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "First-step escape, threshold, coexistence iff and complex determinant correction",
+      "label_ko": "음수 해가 생기는 첫 시간 구간과 공존 조건·특성방정식 검증",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorDelayPositiveCone.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Differentiate the current and delayed fields separately and compare residuals",
+      "label_ko": "현재 항과 지연 항을 따로 미분해 잔차 계산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-cancer-time-delay-tumor-13662021036214/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which histories remain nonnegative for all time, and where does the corrected characteristic equation actually admit a Hopf crossing?",
+      "label_ko": "모든 시간에 음수가 아닌 해를 보장하는 초기 이력은 무엇이며, 보정한 특성방정식에서 호프 분기는 어디에서 일어날까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8546790.1",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8546790/",
+    "note": "New BioProblems formalization of PMC8546790.1, Eqs. (2.2)–(2.3), Thm 3.1, Eqs. (3.3)–(3.5), (4.1). Audit findings apply to the cited text only. The constructed examples are mathematical tests, not observations or author-issued errata.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8546790.1/PMC8546790.1.xml": "7004ae937d59e95502a4143cc1f737db7d2868735f1b02910b8192571065565a"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

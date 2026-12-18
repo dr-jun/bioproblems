@@ -1,0 +1,123 @@
+{
+  "id": "numerical-mechanotransduction-dynamical-reveal-190201481",
+  "title": "Numerical analysis of a mechanotransduction dynamical model reveals homoclinic bifurcations of extracellular matrix mediated oscillations of the mesenchymal stem cell fate",
+  "title_ko": "간엽줄기세포 분화 모형에서 MYOD1·RUNX2 평형식의 분자 불일치",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Katiana Kontolati & Constantinos Siettos (2019), Numerical analysis of a mechanotransduction dynamical model reveals homoclinic bifurcations of extracellular matrix mediated oscillations of the mesenchymal stem cell fate, arXiv:1902.01481",
+    "authors": [
+      "Katiana Kontolati",
+      "Constantinos Siettos"
+    ],
+    "year": 2019,
+    "doi": "10.1016/j.ijnonlinmec.2019.04.001",
+    "arxiv": "1902.01481",
+    "url": "https://arxiv.org/abs/1902.01481",
+    "target_ref": "arXiv:1902.01481v1 · TeX eqn:eq2.2, eq2.5–6, eq3.13–14 and Table 1"
+  },
+  "biological_context": "Mechanical signaling couples SAA to YAPTAZ and downstream lineage markers. Eliminating a marker at steady state must yield zero when substituted back into its original differential equation.",
+  "biological_context_ko": "간엽줄기세포 모형은 기계적 신호에 따라 SAA와 YAPTAZ가 변하고 분화 표지자가 반응하는 과정을 나타냅니다. 평형식으로 구한 표지자 값을 원래 미분방정식에 넣으면 변화율이 0이어야 합니다.",
+  "mathematical_statement": "In the arXiv source, MYOD1 and RUNX2 rates have SAA in their numerators, but their algebraic reductions use YAPTAZ. Hold the displayed rates fixed. Write A=SAA, Y=YAPTAZ, p=(A/K)ⁿ, q=(Y/K)ⁿ and u for the other denominator power. For k,d>0 and u,q≥0 compute the unique marker balance and exact substitution error. If A,K,k₅,d₂>0, n is a positive integer and d₂Y=k₅A, then the numerators agree iff k₅=d₂. This detects an inconsistency without choosing the biologically intended equation or asserting which equations were simulated.",
+  "equations": [
+    "m′=kp/(1+u+q)−dm, m*=kp/[d(1+u+q)]",
+    "m′ evaluated at kq/[d(1+u+q)] = k(p−q)/(1+u+q)",
+    "q=(k₅/d₂)ⁿp. Table 1 gives k₅/d₂=4, n₁₃=20 and n₁₅=45."
+  ],
+  "open_question": "How do the isolated branches and homoclinic connections change under the two internally consistent numerator choices?",
+  "open_question_ko": "두 가지 분자 선택을 각각 일관되게 적용하면 고립된 평형점 가지와 같은 평형점으로 돌아오는 궤도가 어떻게 달라질까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Marker-only tests at (A,Y)=(3,12) and (4,16) satisfy the YAPTAZ balance. The printed reductions exceed the rate-based values by factors 4²⁰ and 4⁴⁵ respectively. Neither test assumes a full-system equilibrium."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MSCMarkerReduction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MSCMarkerReduction.lean"
+    ],
+    "certificate_script": "certificates/numerical-mechanotransduction-dynamical-reveal-190201481/verify.py",
+    "certificate_json": "certificates/numerical-mechanotransduction-dynamical-reveal-190201481/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Numerical analysis of a mechanotransduction dynamical model reveals homoclinic bifurcations of extracellular matrix mediated oscillations of the mesenchymal stem cell fate",
+      "label_ko": "간엽줄기세포 분화 모형에서 MYOD1·RUNX2 평형식의 분자 불일치",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Model audit with a separate follow-up question. Only the explicitly stated subproblems are verified."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exact marker balance, residual sign and coupling equality criterion",
+      "label_ko": "표지자 평형값·잔차의 부호와 두 식이 일치할 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MSCMarkerReduction.lean",
+      "note": "Lean 4 and Mathlib. See the hypotheses and exact targets in the statement file."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Table 1 exponents and exact rational substitution at two marker inputs",
+      "label_ko": "표 1의 지수와 두 입력값을 이용한 유리수 대입 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/numerical-mechanotransduction-dynamical-reveal-190201481/verify.py",
+      "note": "Exact SymPy checks with a reproducible SHA-256 payload."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How do the isolated branches and homoclinic connections change under the two internally consistent numerator choices?",
+      "label_ko": "두 가지 분자 선택을 각각 일관되게 적용하면 고립된 평형점 가지와 같은 평형점으로 돌아오는 궤도가 어떻게 달라질까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed follow-up for this catalog. No claim of literature-wide novelty."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1902.01481v1",
+    "upstream_url": "https://arxiv.org/abs/1902.01481v1",
+    "note": "New BioProblems formalization of arXiv:1902.01481v1, TeX eqn:eq2.2, eq2.5–6, eq3.13–14 and Table 1. Audit findings apply to the cited text only. The constructed examples are mathematical tests, not observations or author-issued errata.",
+    "source_sha256": {
+      "https://arxiv.org/src/1902.01481": "9fa96e3aa1aa69976468e4b91ce731b344d325b1ed2d84e0664ed45c571ee2ef"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
