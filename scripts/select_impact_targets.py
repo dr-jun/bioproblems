@@ -38,6 +38,10 @@ DOMAIN_QUERIES = [
     ("drug_pharma", "chemotherapy optimal control bifurcation"),
     ("drug_pharma", "antibiotic resistance differential equation"),
     ("drug_pharma", "receptor ligand kinetics bifurcation"),
+    ("drug_pharma", "tumor immune mathematical model bifurcation"),
+    ("drug_pharma", "cancer therapy optimal control ODE"),
+    ("drug_pharma", "pharmacodynamic Hill equation stability"),
+    ("drug_pharma", "immunotherapy mathematical model equilibrium"),
     ("ai_drug", "protein ligand binding affinity"),
     ("ai_drug", "binding affinity neural"),
     ("ai_drug", "molecular docking diffusion graph neural"),
@@ -138,6 +142,18 @@ def load_already_promoted() -> set[str]:
                 done.add(d["id"])
         except Exception:
             pass
+    claims_fp = Path("/Users/kang/OpenBot/Shared/bioproblems_coord/claims.json")
+    if claims_fp.exists():
+        try:
+            cdata = json.loads(claims_fp.read_text(encoding="utf-8"))
+            now = time.time()
+            for pid in (cdata.get("done") or {}):
+                done.add(pid)
+            for pid, rec in (cdata.get("active") or {}).items():
+                if rec.get("expires_at", 0) >= now:
+                    done.add(pid)
+        except Exception:
+            pass
     return done
 
 
@@ -146,13 +162,17 @@ def main() -> int:
     ap.add_argument("--top", type=int, default=20)
     ap.add_argument("--per-domain", type=int, default=3)
     ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--buckets", type=str, default="", help="Comma-separated domain buckets to restrict to (e.g. dementia_alz,neuroscience,ai_drug)")
     ap.add_argument("--json-out", type=str, default="")
     args = ap.parse_args()
+    allowed_buckets = {b.strip() for b in args.buckets.split(",") if b.strip()} if args.buckets else set()
 
     promoted = load_already_promoted()
     seen: dict[str, dict] = {}
 
     for hint, q in DOMAIN_QUERIES:
+        if allowed_buckets and hint not in allowed_buckets:
+            continue
         url = f"{BASE_API}?q={urllib.parse.quote(q)}&status=open&limit={args.limit}&offset=0"
         try:
             req = urllib.request.Request(url, headers=HDR)
@@ -228,6 +248,8 @@ def main() -> int:
 
     ranked = []
     for r in seen.values():
+        if allowed_buckets and r["bucket"] not in allowed_buckets:
+            continue
         ic = icite.get(r["pmid"], {})
         cites = int(ic.get("citation_count") or 0)
         rcr = float(ic.get("relative_citation_ratio") or 0.0)
