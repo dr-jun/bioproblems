@@ -1,0 +1,124 @@
+{
+  "id": "stochastic-modeling-phenotypic-switchi-4159801946926x",
+  "title": "Stochastic modeling of phenotypic switching and chemoresistance in cancer cell populations",
+  "title_ko": "항암제 내성세포 비율의 변동성 복원",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Niraj Kumar et al. (2019), Stochastic modeling of phenotypic switching and chemoresistance in cancer cell populations, Scientific reports",
+    "authors": [
+      "Niraj Kumar",
+      "Gwendolyn M Cramer",
+      "Seyed Alireza Zamani Dahaj",
+      "Bala Sundaram",
+      "Jonathan P Celli"
+    ],
+    "year": 2019,
+    "doi": "10.1038/s41598-019-46926-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-019-46926-x",
+    "target_ref": "Scientific reports · PMID:31350465 · PMC6659620 · Results, Analytical results for parameter estimation, Eqs. (7)–(9)"
+  },
+  "biological_context": "The Fano factor is the cell-count variance divided by the mean. The paper isolates fluctuations in the initial tolerant-cell fraction using two survival modes.",
+  "biological_context_ko": "파노 인자(Fano factor)는 세포 수의 분산을 평균으로 나눈 값입니다. 이 값에서 초기 내성세포 비율의 표준편차에 비례하는 양을 복원했습니다.",
+  "mathematical_statement": "For initial n>1 and mean m>0 the nonnegative root recovered from (7) equals |c(x−y)|. Formula (9) with log requires nonzero amplitude. Printed (8) instead equals −c(x−y)/(xy) for positive x,y. Distinct modes identify |c| from F, n and m.",
+  "equations": [
+    "x=exp(−t(γ₀−α₀)/2), y=exp(−t(γ₀+α₀)/2), c=σ(μE−μM)/α₀",
+    "F=1−m/n+n(n−1)[c(x−y)]²/m",
+    "Eq. (8) printed c(1/x−1/y), corrected |c(x−y)|"
+  ],
+  "open_question": "How stable is the inverse as the survival factors approach each other under measurement noise?",
+  "open_question_ko": "두 생존 인자가 가까워질 때 측정 오차가 초기 비율의 추정에 얼마나 증폭될까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For n=4, m=3/2, c=1/2, x=1/2, y=1/4, F=3/4. Formula (8) yields −1 while the root in (9) is 1/8."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SwitchingFanoScale.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SwitchingFanoScale.lean"
+    ],
+    "certificate_script": "certificates/stochastic-modeling-phenotypic-switchi-4159801946926x/verify.py",
+    "certificate_json": "certificates/stochastic-modeling-phenotypic-switchi-4159801946926x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Stochastic modeling of phenotypic switching and chemoresistance in cancer cell populations",
+      "label_ko": "항암제 내성세포 비율의 변동성 복원",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Exhibit the exponent error and recover the unique nonnegative amplitude",
+      "label_ko": "지수 부호 반례와 식 (7)에 맞는 음이 아닌 복원식 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SwitchingFanoScale.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Cross-check with a binomial mixture and strictly positive switching rates",
+      "label_ko": "두 이항분포의 혼합과 양방향 전환율이 양수인 예에서 독립 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-modeling-phenotypic-switchi-4159801946926x/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How stable is the inverse as the survival factors approach each other under measurement noise?",
+      "label_ko": "두 생존 인자가 가까워질 때 측정 오차가 초기 비율의 추정에 얼마나 증폭될까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-019-46926-x",
+    "upstream_url": "https://doi.org/10.1038/s41598-019-46926-x",
+    "note": "Mathematical audit of PMC6659620, Results, Analytical results for parameter estimation, Eqs. (7)–(9). Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6659620.1/PMC6659620.1.xml": "236c627b8aa1a2da73b462298d47c833e96ece57a61629af37b97c2285a4e872"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

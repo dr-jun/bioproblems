@@ -1,0 +1,127 @@
+{
+  "id": "longitudinal-liquid-biopsy-mathematica-598290cd170891",
+  "title": "Longitudinal Liquid Biopsy and Mathematical Modeling of Clonal Evolution Forecast Time to Treatment Failure in the PROSPECT-C Phase II Colorectal Cancer Clinical Trial",
+  "title_ko": "대장암 치료 중 종양 크기가 최소가 되는 시점",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Khurum H Khan et al. (2018), Longitudinal Liquid Biopsy and Mathematical Modeling of Clonal Evolution Forecast Time to Treatment Failure in the PROSPECT-C Phase II Colorectal Cancer Clinical Trial, Cancer discovery",
+    "authors": [
+      "Khurum H Khan",
+      "David Cunningham",
+      "Benjamin Werner",
+      "Georgios Vlachogiannis",
+      "Inmaculada Spiteri"
+    ],
+    "year": 2018,
+    "doi": "10.1158/2159-8290.CD-17-0891",
+    "arxiv": null,
+    "url": "https://doi.org/10.1158/2159-8290.CD-17-0891",
+    "target_ref": "Cancer discovery · PMID:30166348 · PMC6380469 · Results, Eqs. (1)–(2), Fig. 5A–B"
+  },
+  "biological_context": "Sensitive and resistant populations have opposite exponential rates. Their sum need not exhibit an interior minimum after observation starts.",
+  "biological_context_ko": "약물에 민감한 세포가 줄고 내성세포가 늘어나는 두 효과를 더했습니다. 종양 크기가 감소하다 다시 커지는 조건을 구했습니다.",
+  "mathematical_statement": "With s,r,a,b positive, N has a unique global minimizer t* on the real line. On the observed half-line it is max(0,t*). A strict supporting-line inequality gives both cases. The fraction R/N at the stationary point is a/(a+b).",
+  "equations": [
+    "N(t)=s exp(−at)+r exp(bt), R(t)=r exp(bt)",
+    "t*=log(as/(br))/(a+b)",
+    "t*>0 ⇔ as>br"
+  ],
+  "open_question": "How does a detection threshold change the uncertainty in nadir time inferred from sparse samples?",
+  "open_question_ko": "혈액에서 내성 신호를 검출할 수 있는 하한이 최저점 추정 오차에 미치는 영향은 얼마일까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For (s,r,a,b)=(3,1,1,1) the initial burden is 4 and its derivative is −2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LiquidBiopsyNadir.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LiquidBiopsyNadir.lean"
+    ],
+    "certificate_script": "certificates/longitudinal-liquid-biopsy-mathematica-598290cd170891/verify.py",
+    "certificate_json": "certificates/longitudinal-liquid-biopsy-mathematica-598290cd170891/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Longitudinal Liquid Biopsy and Mathematical Modeling of Clonal Evolution Forecast Time to Treatment Failure in the PROSPECT-C Phase II Colorectal Cancer Clinical Trial",
+      "label_ko": "대장암 치료 중 종양 크기가 최소가 되는 시점",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Characterize the unique nadir and the boundary case",
+      "label_ko": "유일한 최솟값과 관찰 시작점에서 이미 최소인 조건 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LiquidBiopsyNadir.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check component recovery, curvature and sensitivity",
+      "label_ko": "내성세포 비율과 최솟값 근처의 곡률·민감도 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/longitudinal-liquid-biopsy-mathematica-598290cd170891/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How does a detection threshold change the uncertainty in nadir time inferred from sparse samples?",
+      "label_ko": "혈액에서 내성 신호를 검출할 수 있는 하한이 최저점 추정 오차에 미치는 영향은 얼마일까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1158/2159-8290.CD-17-0891",
+    "upstream_url": "https://doi.org/10.1158/2159-8290.CD-17-0891",
+    "note": "Mathematical audit of PMC6380469, Results, Eqs. (1)–(2), Fig. 5A–B. Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6380469.1/PMC6380469.1.xml": "5eb82047d9b2600f112568fa174cf94b056dd48db28050e1f96f55538ed869d4"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

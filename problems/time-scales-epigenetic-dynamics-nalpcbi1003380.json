@@ -1,0 +1,129 @@
+{
+  "id": "time-scales-epigenetic-dynamics-nalpcbi1003380",
+  "title": "Time scales in epigenetic dynamics and phenotypic heterogeneity of embryonic stem cells",
+  "title_ko": "배아 줄기세포의 단백질 생성량과 변동성",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics",
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Masaki Sasai et al. (2013), Time scales in epigenetic dynamics and phenotypic heterogeneity of embryonic stem cells, PLoS computational biology",
+    "authors": [
+      "Masaki Sasai",
+      "Yudai Kawabata",
+      "Koh Makishi",
+      "Kazuhito Itoh",
+      "Tomoki P Terada"
+    ],
+    "year": 2013,
+    "doi": "10.1371/journal.pcbi.1003380",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1003380",
+    "target_ref": "PLoS computational biology · PMID:24348228 · PMC3861442 · Model, Eqs. (1)–(2), XML e326 and e333"
+  },
+  "biological_context": "For a monomer with two independently active alleles at equal fixed burst rates, synthesis occurs in batches and degradation removes a molecule at a time.",
+  "biological_context_ko": "두 대립유전자가 같은 고정 속도로 단백질을 한꺼번에 만들고 단백질은 하나씩 분해되는 경우입니다. 평균과 분산으로 어떤 속도를 구별할 수 있는지 살폈습니다.",
+  "mathematical_statement": "Assume finite stationary first and second moment balances for the fixed-state two-allele birth and death process. For Poisson burst sizes and positive k and mean, the two moments identify m and g/k. A common positive rescaling of g and k preserves both balances. No stationarity or independence claim is made for the full switching network.",
+  "equations": [
+    "X→X+n at rate g per allele, X→X−1 at rate kX",
+    "m=E[n], q=E[n²], E[X]=2gm/k, Var(X)=g(q+m)/k",
+    "Poisson bursts ⇒ Var(X)/E[X]=1+m/2"
+  ],
+  "open_question": "Can lagged covariance separate transcription-state changes from burst noise in the full network?",
+  "open_question_ko": "시간 간격을 두고 측정한 공분산으로 유전자 상태 변화와 생성량 변동을 구분할 수 있을까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At g=1, k=2 and Poisson mean 2, the first two raw moments are 2 and 8, so variance is 4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PluripotentBurstMoments.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PluripotentBurstMoments.lean"
+    ],
+    "certificate_script": "certificates/time-scales-epigenetic-dynamics-nalpcbi1003380/verify.py",
+    "certificate_json": "certificates/time-scales-epigenetic-dynamics-nalpcbi1003380/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Time scales in epigenetic dynamics and phenotypic heterogeneity of embryonic stem cells",
+      "label_ko": "배아 줄기세포의 단백질 생성량과 변동성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove the moment inversion and the common time-scale ambiguity",
+      "label_ko": "단백질 수의 평균과 분산에서 묶음 크기와 속도비를 구하는 조건 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PluripotentBurstMoments.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check Poisson moments and compare fixed burst sizes",
+      "label_ko": "포아송분포와 고정 생성량에서 분산 차이 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/time-scales-epigenetic-dynamics-nalpcbi1003380/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Can lagged covariance separate transcription-state changes from burst noise in the full network?",
+      "label_ko": "시간 간격을 두고 측정한 공분산으로 유전자 상태 변화와 생성량 변동을 구분할 수 있을까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1003380",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1003380",
+    "note": "Mathematical audit of PMC3861442, Model, Eqs. (1)–(2), XML e326 and e333. Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3861442.1/PMC3861442.1.xml": "5be457ec0110a2a97dd4347039e949e93d94e0832e2a3e5026423ea23dc14820",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3861442.1/pcbi.1003380.e326.jpg": "c8a21ae456adc239772b8a8870cae06095725a7ff14079dfe12ad617a184f0e8",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3861442.1/pcbi.1003380.e333.jpg": "d5a48cac74f3f7e468773c205004be1ea801468e1a153350a7a2385b4be8dad9"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

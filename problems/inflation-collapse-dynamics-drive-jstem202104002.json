@@ -1,0 +1,127 @@
+{
+  "id": "inflation-collapse-dynamics-drive-jstem202104002",
+  "title": "Inflation-collapse dynamics drive patterning and morphogenesis in intestinal organoids",
+  "title_ko": "장 오가노이드 줄기세포 구역이 둘로 갈라질 때의 총크기 보존",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 67,
+  "source": {
+    "citation": "Naren P Tallapragada et al. (2021), Inflation-collapse dynamics drive patterning and morphogenesis in intestinal organoids, Cell stem cell",
+    "authors": [
+      "Naren P Tallapragada",
+      "Hailey M Cambra",
+      "Tomas Wald",
+      "Samantha Keough Jalbert",
+      "Diana M Abraham"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.stem.2021.04.002",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.stem.2021.04.002",
+    "target_ref": "Cell stem cell · PMID:33915079 · PMC8419000 · STAR Methods, Calculating SCZ size distribution with PBE, XML FD4–FD5 and Fig. 2I"
+  },
+  "biological_context": "Binary splitting replaces a stem cell zone by two complementary daughters. Isolating fission from growth and diffusion tests whether the size distribution preserves total size.",
+  "biological_context_ko": "장 오가노이드에서 줄기세포 구역 하나가 둘로 갈라지면 구역 수는 하나 늘고 두 구역의 크기 합은 원래 크기와 같습니다. 성장과 확산을 제외하고 분할만 검사했습니다.",
+  "mathematical_statement": "Reading FD5 as the full fission term added in FD4 violates first-moment conservation for the indicated uniform binary test. Each parent of size y contributes two daughters with marginal density 1/y on (0,y) and must be removed once. For this test the repaired operator adds 1/3 in count and zero in total size. The per-event affine test identity holds for any split fraction.",
+  "equations": [
+    "w(y)=γ(y)N(y)=y² on [0,1], zero elsewhere, P=1",
+    "FD5: ∫ₛ¹ dx ∫ₓ¹ dq (x/q)² = 1/6−s²/2+s³/3",
+    "B(s)=2∫ₛ¹ w(y)/y dy−w(s)=1−2s² on [0,1]",
+    "∫₀¹ s FD5(s) ds=1/40, ∫₀¹ s B(s) ds=0"
+  ],
+  "open_question": "How does allowing more than two daughters alter the inferred size distribution?",
+  "open_question_ko": "한 번에 세 구역 이상으로 갈라지는 경우까지 포함하면 크기 분포가 어떻게 바뀔까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At s=1/2 the printed contribution is 1/12 and the net binary contribution is 1/2. At s=1 they give 0 and −1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OrganoidFissionBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OrganoidFissionBalance.lean"
+    ],
+    "certificate_script": "certificates/inflation-collapse-dynamics-drive-jstem202104002/verify.py",
+    "certificate_json": "certificates/inflation-collapse-dynamics-drive-jstem202104002/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Inflation-collapse dynamics drive patterning and morphogenesis in intestinal organoids",
+      "label_ko": "장 오가노이드 줄기세포 구역이 둘로 갈라질 때의 총크기 보존",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Integrate the displayed counterexample and prove the repaired count and size balances",
+      "label_ko": "원문 항의 총크기 오차를 적분하고 두 자식 구역의 생성과 부모 구역의 소멸을 반영한 보정식 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OrganoidFissionBalance.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Independently compare four moments with the binary splitting rule",
+      "label_ko": "분할 전후의 0차부터 3차까지 모멘트 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/inflation-collapse-dynamics-drive-jstem202104002/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How does allowing more than two daughters alter the inferred size distribution?",
+      "label_ko": "한 번에 세 구역 이상으로 갈라지는 경우까지 포함하면 크기 분포가 어떻게 바뀔까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.stem.2021.04.002",
+    "upstream_url": "https://doi.org/10.1016/j.stem.2021.04.002",
+    "note": "Mathematical audit of PMC8419000, STAR Methods, Calculating SCZ size distribution with PBE, XML FD4–FD5 and Fig. 2I. Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC8419000.1/PMC8419000.1.xml": "1cc018c8991b95bad86e0e770d8a00f9e1a4ed49bdb73020ad6f9053a3ece4a8"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

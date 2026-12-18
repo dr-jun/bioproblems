@@ -1,0 +1,128 @@
+{
+  "id": "classical-mathematical-description-predictio-nalpcbi1003800",
+  "title": "Classical mathematical models for description and prediction of experimental tumor growth",
+  "title_ko": "종양이 지수 성장에서 선형 성장으로 넘어가는 시점",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Benzekry S et al. (2014), Classical mathematical models for description and prediction of experimental tumor growth, PLoS computational biology",
+    "authors": [
+      "Benzekry S",
+      "Lamont C",
+      "Beheshti A",
+      "Tracz A",
+      "Ebos JM",
+      "Hlatky L",
+      "Hahnfeldt P"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pcbi.1003800",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1003800",
+    "target_ref": "PLoS computational biology · PMID:25167199 · PMC4148196 · Tumor growth models, Eq. (1) and following inline e004"
+  },
+  "biological_context": "The early growth law and the late linear law should agree in volume and slope at their junction.",
+  "biological_context_ko": "종양 부피가 처음에는 일정 비율로 늘고 나중에는 같은 시간에 일정량씩 늘어난다고 가정합니다. 두 구간의 경계에서 부피와 순간 성장률을 함께 맞췄습니다.",
+  "mathematical_statement": "For positive coefficients the slopes match at exactly one real time, nonnegative iff a₁≥a₀V₀. The tangent continuation lies strictly below continued exponential growth. The interpretation of a₀ following (1) needs care: for all cells proliferating, independent exponential binary division times of mean T and no deaths, the count generator gives x/T, whereas the fixed doubling-time coefficient gives x log(2)/T.",
+  "equations": [
+    "V₋(t)=V₀ exp(a₀t), V₊(t)=V₋(τ)+a₁(t−τ)",
+    "τ=log(a₁/(a₀V₀))/a₀",
+    "τ≥0 ⇔ a₁≥a₀V₀"
+  ],
+  "open_question": "Which observation times distinguish the two phases with uncertain initial volume?",
+  "open_question_ko": "초기 부피가 불확실할 때 두 성장 구간을 구별하려면 언제 측정해야 할까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For a₀=2, a₁=6, V₀=3 the slopes match at zero. At T=1 the two rate choices predict e versus 2 at unit time."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorSmoothSwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorSmoothSwitch.lean"
+    ],
+    "certificate_script": "certificates/classical-mathematical-description-predictio-nalpcbi1003800/verify.py",
+    "certificate_json": "certificates/classical-mathematical-description-predictio-nalpcbi1003800/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Classical mathematical models for description and prediction of experimental tumor growth",
+      "label_ko": "종양이 지수 성장에서 선형 성장으로 넘어가는 시점",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Prove uniqueness, feasible time, tangent gap and the exponential-lifetime correction",
+      "label_ko": "두 성장률이 일치하는 유일한 시점과 가능한 조건, 세포주기 해석 보정",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorSmoothSwitch.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Check both branches and the binary renewal transform",
+      "label_ko": "두 구간의 미분과 세포 분열 대기시간의 적분 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/classical-mathematical-description-predictio-nalpcbi1003800/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Which observation times distinguish the two phases with uncertain initial volume?",
+      "label_ko": "초기 부피가 불확실할 때 두 성장 구간을 구별하려면 언제 측정해야 할까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1003800",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1003800",
+    "note": "Mathematical audit of PMC4148196, Tumor growth models, Eq. (1) and following inline e004. Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4148196.1/PMC4148196.1.xml": "097fcf834ac67cd62b1729bd8126301a329b875181df9ebec2cb349a1979546c",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4148196.1/pcbi.1003800.e003.jpg": "676ed8630a0f493557cdc1d0f93328c5f3f06c1716a8d6c2a0df3d795b9ee26f",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC4148196.1/pcbi.1003800.e004.jpg": "c7bdb7e1d683cf39f131df79ff950520c8a20b81df643ebe79190024de5125db"
+    }
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

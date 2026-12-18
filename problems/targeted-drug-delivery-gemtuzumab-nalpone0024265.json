@@ -1,0 +1,130 @@
+{
+  "id": "targeted-drug-delivery-gemtuzumab-nalpone0024265",
+  "title": "Targeted Drug Delivery by Gemtuzumab Ozogamicin: Mechanism-Based Mathematical Model for Treatment Strategy Improvement and Therapy Individualization",
+  "title_ko": "백혈병 표적 항체의 수용체 포화 근사 오차",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Eva Maria Jäger et al. (2011), Targeted Drug Delivery by Gemtuzumab Ozogamicin: Mechanism-Based Mathematical Model for Treatment Strategy Improvement and Therapy Individualization, PLoS ONE",
+    "authors": [
+      "Eva Maria Jäger",
+      "Vincent H. J. van der Velden",
+      "Jeroen G. te Marvelde",
+      "Roland B. Walter",
+      "Zvia Agur"
+    ],
+    "year": 2011,
+    "doi": "10.1371/journal.pone.0024265",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0024265",
+    "target_ref": "PLoS ONE · PMID:21915304 · PMC3168467 · Mathematical model, Eqs. (1)–(3)"
+  },
+  "biological_context": "Free and drug-bound CD33 receptors are internalized at different rates. Replacing all surface receptors by bound receptors introduces a calculable bias.",
+  "biological_context_ko": "백혈병 세포 표면의 CD33 중 항체가 붙은 수용체와 비어 있는 수용체는 세포 안으로 들어가는 속도가 다릅니다. 모두 결합했다고 가정했을 때의 오차를 구했습니다.",
+  "mathematical_statement": "For i>e the instantaneous error is nonnegative and bounded above by (i−e)(1−f)T exactly when B≥fT. Exact T and T′ recover the bound amount if i≠e. At fixed free drug, the two steady receptor equations determine both amounts uniquely for positive internalization rates and nonnegative binding rates.",
+  "equations": [
+    "R′=−j+p−eR, B′=j−iB, j=k_b A R−k_u B",
+    "T=R+B, T′=p−eR−iB",
+    "T′−(p−iT)=(i−e)R"
+  ],
+  "open_question": "How can one bound cumulative error when free antibody concentration varies over time?",
+  "open_question_ko": "혈중 항체 농도가 변할 때 포화 근사로 누적되는 오차의 상한은 얼마일까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At e=1, i=2, R=1, B=9 the error in the total surface rate is 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GemtuzumabOccupancy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GemtuzumabOccupancy.lean"
+    ],
+    "certificate_script": "certificates/targeted-drug-delivery-gemtuzumab-nalpone0024265/verify.py",
+    "certificate_json": "certificates/targeted-drug-delivery-gemtuzumab-nalpone0024265/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Targeted Drug Delivery by Gemtuzumab Ozogamicin: Mechanism-Based Mathematical Model for Treatment Strategy Improvement and Therapy Individualization",
+      "label_ko": "백혈병 표적 항체의 수용체 포화 근사 오차",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Derive a sharp occupancy bound and the inverse from the surface slope",
+      "label_ko": "점유율에 따른 정확한 오차 상한과 결합량을 역산할 조건 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GemtuzumabOccupancy.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Solve the steady equations and differentiate the occupancy",
+      "label_ko": "평형 수용체 수와 결합 비율의 민감도 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/targeted-drug-delivery-gemtuzumab-nalpone0024265/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "How can one bound cumulative error when free antibody concentration varies over time?",
+      "label_ko": "혈중 항체 농도가 변할 때 포화 근사로 누적되는 오차의 상한은 얼마일까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pone.0024265",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0024265",
+    "note": "Mathematical audit of PMC3168467, Mathematical model, Eqs. (1)–(3). Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3168467.1/PMC3168467.1.xml": "3029aebf3c6e10b3e876b570896f4baf73da9a2b18a0a7ae099e51cc25096c8a",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3168467.1/pone.0024265.e001.jpg": "df8f16b58c5de7e8bc97b725efb29eae5fe4963c8baf5790a20ce78474fbb4f4",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3168467.1/pone.0024265.e002.jpg": "4a79cec9accff847fdb8789cc3698e930b97a93636e2aaf515f32e0d3a221e51",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC3168467.1/pone.0024265.e003.jpg": "1c02edf4ce8945cc36ac25f73ccc7e28541051cf75cb865dc7615f7cce7cc1cd"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

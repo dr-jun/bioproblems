@@ -1,0 +1,127 @@
+{
+  "id": "nonlinear-response-cancer-nanotherapy-0026202002504z",
+  "title": "Nonlinear response to cancer nanotherapy due to macrophage interactions revealed by mathematical modeling and evaluated in a murine model via CRISPR-modulated macrophage polarization",
+  "title_ko": "종양 안에서 대식세포에 작용하는 물질의 농도 분포",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Fransisca Leonard et al. (2020), Nonlinear response to cancer nanotherapy due to macrophage interactions revealed by mathematical modeling and evaluated in a murine model via CRISPR-modulated macrophage polarization, Cancer immunology, immu",
+    "authors": [
+      "Fransisca Leonard",
+      "Louis T Curtis",
+      "Ahmed R Hamed",
+      "Carolyn Zhang",
+      "Eric Chau"
+    ],
+    "year": 2020,
+    "doi": "10.1007/s00262-020-02504-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00262-020-02504-z",
+    "target_ref": "Cancer immunology, immunotherapy : CII · PMID:32036448 · PMC7186159 · Methods, Simulation of Agent Inducing Polarization to M1 Phenotype, XML FD1"
+  },
+  "biological_context": "The hypothetical polarization agent in the source is released at vessels and diffuses and decays. We study a closed equal-volume spatial discretization.",
+  "biological_context_ko": "혈관에서 방출된 가상 물질이 주변으로 퍼지면서 분해되는 식입니다. 같은 부피의 작은 구역으로 나누고 바깥 경계를 통한 유출입은 없다고 가정했습니다.",
+  "mathematical_statement": "On any finite graph with symmetric conductances internal transport cancels. With nonnegative conductances and positive uniform decay, ordered sources give ordered steady concentrations and any steady state is unique. This comparison also holds for directed conductances. Existence and the continuum limit are outside this claim.",
+  "equations": [
+    "∂ₜN=∇·(D∇N)+Q−kN",
+    "Fᵢ=Σⱼ wᵢⱼ(uⱼ−uᵢ)+Qᵢ−kuᵢ",
+    "Σᵢuᵢ=ΣᵢQᵢ/k at equilibrium for symmetric w and k>0"
+  ],
+  "open_question": "Under which boundary and mesh conditions do the discrete estimates converge to the continuum result?",
+  "open_question_ko": "구역을 더 작게 나눌 때 어떤 경계 조건에서 연속 모형과 일치할까요?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two sites with unit exchange and decay and sources (3,0) have concentrations (2,1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PolarizationFlux.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PolarizationFlux.lean"
+    ],
+    "certificate_script": "certificates/nonlinear-response-cancer-nanotherapy-0026202002504z/verify.py",
+    "certificate_json": "certificates/nonlinear-response-cancer-nanotherapy-0026202002504z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Nonlinear response to cancer nanotherapy due to macrophage interactions revealed by mathematical modeling and evaluated in a murine model via CRISPR-modulated macrophage polarization",
+      "label_ko": "종양 안에서 대식세포에 작용하는 물질의 농도 분포",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Only the indicated model subproblems are covered."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Derive balance, maximum principle, comparison and uniqueness",
+      "label_ko": "평형 총량과 최대 농도의 상한, 공급량에 따른 순서와 평형의 유일성 증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PolarizationFlux.lean",
+      "note": "See the hypotheses in the individual Lean declarations."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Independently solve a three-site system and compute dissipation",
+      "label_ko": "세 구역 모형의 평형과 농도 차이에 따른 소실 항 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/nonlinear-response-cancer-nanotherapy-0026202002504z/verify.py",
+      "note": "Exact SymPy calculations, offline and reproducible."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Under which boundary and mesh conditions do the discrete estimates converge to the continuum result?",
+      "label_ko": "구역을 더 작게 나눌 때 어떤 경계 조건에서 연속 모형과 일치할까요?",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Proposed research direction for this catalog. No priority claim."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s00262-020-02504-z",
+    "upstream_url": "https://doi.org/10.1007/s00262-020-02504-z",
+    "note": "Mathematical audit of PMC7186159, Methods, Simulation of Agent Inducing Polarization to M1 Phenotype, XML FD1. Numerical witnesses are illustrative. Comparisons refer to this source snapshot only and do not establish a software error, a clinical outcome or an official erratum.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7186159.1/PMC7186159.1.xml": "77cce08c9781857ac770f21c129eab2a0d11d45c2f615178826c1e1a45f63793"
+    }
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}
