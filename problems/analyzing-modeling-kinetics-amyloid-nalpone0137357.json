@@ -1,0 +1,124 @@
+{
+  "id": "analyzing-modeling-kinetics-amyloid-nalpone0137357",
+  "title": "Analyzing and Modeling the Kinetics of Amyloid Beta Pores Associated with Alzheimer's Disease Pathology",
+  "title_ko": "[생화학] 알츠하이머병 아밀로이드 베타(Aβ) 공극의 마르코프 개폐 동역학·IP3R/Hill 칼슘 조절·베이지안 MAP 기저선 해밀토니안 형식검증 및 오류감사",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "neuroscience",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Ghanim Ullah, Angelo Demuro, Ian Parker & John E. Pearson (2015), Analyzing and Modeling the Kinetics of Amyloid Beta Pores Associated with Alzheimer's Disease Pathology, PLoS ONE 10(9): e0137357",
+    "authors": [
+      "Ghanim Ullah",
+      "Angelo Demuro",
+      "Ian Parker",
+      "John E. Pearson"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0137357",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0137357",
+    "target_ref": "PLoS ONE 10(9): e0137357 · PMC4562663 · PMID:26348728 · Methods, Results, Eqs. (1)–(5), Table 1 & Discussion"
+  },
+  "biological_context": "Soluble amyloid beta (Aβ42) oligomers associated with Alzheimer's disease (AD) form Ca2+-permeable plasma membrane pores with multiple sub-permeability levels (SPL 1–5), disrupting intracellular Ca2+ homeostasis, synaptic plasticity, and neuronal survival. Using optical patch-clamping (TIRF fluorescence imaging at 500 Hz) across hundreds of individual Aβ42 pores in Xenopus laevis oocytes, Ullah et al. (2015) idealize drifting fluorescence traces via a Bayesian MAP random-walk Hamiltonian, fit reversible continuous-time Markov chain (CTMC) gating models by BIC selection across five pore types (SPL_M = 1..5), and quantify local Ca2+ toxicity by evaluating the open probability and current up-regulation of neighboring ER IP3 receptors (IP3R), Ca2+-activated Cl- channels, and large-conductance Ca2+-activated K+ (BK) channels.",
+  "biological_context_ko": "알츠하이머병(AD) 병리와 연관된 가용성 아밀로이드 베타(Aβ42) 올리고머는 세포막에 다중 부분투과도(SPL 1–5)를 갖는 Ca2+ 투과성 공극을 형성하여 세포 내 칼슘 항상성·시냅스 가소성·신경세포 생존을 교란합니다. Ullah 등(2015)은 Xenopus 난모세포에서 500 Hz TIRF 광학 패치클램프로 수백 개 개별 Aβ42 공극의 Ca2+ 유입을 측정하고, 베이지안 MAP 랜덤워크 기저선 해밀토니안으로 형광 시계열을 이상화한 뒤 BIC 기반 가역 연속시간 마르코프 연쇄(CTMC) 개폐 모형을 구축하여 인접 IP3 수용체(IP3R)·Ca2+ 활성화 Cl- 통로·BK 통로의 이상 활성화를 정량화했습니다.",
+  "mathematical_statement": "For the Aβ42 pore Markov gating, Ca2+-channel toxicity, and Bayesian trace-idealization framework of Ullah, Demuro, Parker & Pearson (2015, PLoS ONE 10(9): e0137357, PMC4562663, PMID:26348728): (1) **CTMC Block Generator `Q`, Equilibrium Flux Balance & Dimension Errata 1–2 (Methods)**: for any `N_O`-open / `N_C`-closed generator `Q = ((Q_OO, Q_OC), (Q_CO, Q_CC))` with nonnegative off-diagonals and zero row sums, prove `Q_ii = -∑_{j≠i} Q_ij ≤ 0`, exact equilibrium flux balance `J_OC = w_O^T Q_OC u_C = w_C^T Q_CO u_O = J_CO`, repaired entry distributions `π_C = (w_O^T Q_OC)/J = -(w_C^T Q_CC)/J`, and exact mean dwell-time open-probability law `P_O = τ_O / (τ_O + τ_C)`; formally audit **Erratum 1** (published text swaps `Q_CO` as `N_O × N_C` and `Q_OC` as `N_C × N_O`, breaking block-matrix and likelihood conformability whenever `N_O ≠ N_C`, plus `i × j` typo for `i ≠ j`) and **Erratum 2** (defining `W_O` as an `N_O × N_O` diagonal matrix makes `W_O Q_OC` an `N_O × N_C` matrix and `J = W_O Q_OC u_C` an `N_O × 1` column vector for `N_O ≥ 2`, repaired by row vector `w_O^T = u_O^T W_O`); (2) **Dwell-Time Likelihood Erratum 3, 3-State Linear Pore, Detailed Balance & BIC (Methods & Figs. 3–4)**: prove **Erratum 3** (the dwell-time likelihood LHS ends at closed dwell `t_{Cn}` whereas the RHS ends at `exp(Q_OO t_{On}) u_O`, omitting exit-rate factor `Q_OC u_C`; for any 2-state channel `C ↔ O`, the published RHS integrates over `(0,∞)^2` to `1/k_c` rather than `1`, equaling `25/887 < 1/35` at `k_c = 35.48 s^{-1}`), prove exact stationary occupancy and dwell times `τ_C = 1/k_01, τ_O = (k_21 + k_12)/(k_10 k_21)` for the simplest 3-state linear Type 2 pore, prove Kolmogorov's cycle criterion `k_01 k_12 k_20 = k_10 k_21 k_02` for 3-state detailed balance (and that the published unconstrained cyclic Type 2 fit violates it with ratio `≈ 0.3309`), and prove multi-experiment log-likelihood additivity and strict BIC penalty monotonicity; (3) **7-State IP3R Biphasic `[Ca2+]` Bell-Curve Global Maximum (Eq. (1))**: prove exact derivative `∂P_o/∂c = K_O24 p^4 c (2 A(p) - 3 C(p) c^5) / Z^2`, strict activation on `(0, c*(p)]`, strict high-`Ca2+` inhibition on `[c*(p), ∞)`, unique global maximum at `c*(p) = ((2/3)(K_R00 + K_R04 p^4)/(K_I50 + K_I54 p^4))^{1/5}` with exact peak `K_O24 p^4 / (B(p) + 5 (A(p)/3)^{3/5} (C(p)/2)^{2/5}) < K_O24/(K_A24 + K_O24) = 912/1139`, and `c*(0.1 μM) ∈ (2.89, 2.90) μM`, `P_o(c*(0.1), 0.1) > 0.79`; (4) **IP3R `[IP3]` Monotonicity, Peak-Shift Criterion & Erratum 4 (Eq. (1))**: prove strict monotonicity and saturating limit `P_o^∞(c)` in `[IP3] > 0`, prove `c*(p)` shifts strictly rightward with `[IP3]` iff `K_R00 K_I54 < K_R04 K_I50` (satisfied by 8 orders of magnitude for the published parameters, with universal bound `c*(p) < 6.19 μM`), and prove **Erratum 4** (published unit `μM^{-4}` for `K_I50` leaves residual dimension `μM^{+1}` in `Z`; dimensional homogeneity uniquely requires `μM^{-5}`); (5) **Hill Equations for Cl- and BK Channels (Eqs. (2)–(3))**: prove exact equivalence, half-maximal uniqueness `c = K_D`, strict monotonicity, sharp cooperativity dichotomy (`0 < n ≤ 1` strictly concave vs. `n > 1` unique inflection `c_inf = K_D ((n-1)/(n+1))^{1/n} ∈ (0, K_D)` at height `M(n-1)/(2n)`), BK `P_O(35 μM; -60 mV) = 0.135 > 0.13`, physiological depolarization up-regulation `P_O(+40 mV) > P_O(-60 mV)` for all `[Ca2+] ≥ 10^{-5} μM`, and ultra-low-`Ca2+` crossover at `c = 10^{-11} μM`; (6) **Bayesian MAP Baseline-Drift Hamiltonian Precision Matrix & Maximum Principle (Eqs. (4)–(5))**: for the repaired full-sum Hamiltonian `H_corr` over all `T` points, prove exact symmetric 1D Neumann path-Laplacian precision operator `A_T = σ_ξ^{-2} I + σ_b^{-2} L_T`, sharp spectral bounds `σ_ξ^{-2} ‖h‖^2 ≤ Q(h) ≤ (σ_ξ^{-2} + 4 σ_b^{-2}) ‖h‖^2` with exact lower-eigenvalue attainment on constant vectors, exact Gaussian completing-the-square around unique global MAP baseline `b*`, exact mean conservation `∑ b*_t = ∑ (d_t - f n_t)`, and discrete maximum/minimum principle `min y ≤ b*_t ≤ max y`; (7) **Eq. (5) Index-Truncation Erratum 5, Noise Collision Erratum 6 & Toxicity Flux (Results & Discussion)**: prove **Erratum 5** (published Eq. (5) omits `t = T` in the data-fidelity sum plus stray `=` typo `H = (d,b,n;θ) =`, yielding `H_pub ≡ 0` at `T = 1`, complete invariance to `(d_T, n_T)` for all `T ≥ 2`, and exact `T = 2` endpoint bias `b*_1 - bPub_1 = (1 + λ)/(1 + 2λ) (y_1 - y_0)` with `λ = σ_ξ^2 / σ_b^2`), prove **Erratum 6** (reusing observation noise symbol `ξ_t` in the baseline random walk yields rank-1 singular covariance determinant `0` vs. `σ_ξ^2 σ_b^2 > 0` for independent noise `η_t`), and verify Type 5 SPL1 flux dominance (`> 71%` of total Ca2+ flux, `> 19×` SPL5 flux) and Table 1 pore maturation (`484` pores with strictly rising mean `SPL_M`).",
+  "equations": [
+    "Q = ((Q_OO, Q_OC), (Q_CO, Q_CC)),   J = w_O^T Q_OC u_C = w_C^T Q_CO u_O,   P_O = tau_O / (tau_O + tau_C)",
+    "P_o(c, p) = K_{O24} c^2 p^4 / (A(p) + B(p) c^2 + C(p) c^5),   c*(p) = ((2/3)(K_{R00} + K_{R04} p^4)/(K_{I50} + K_{I54} p^4))^{1/5}",
+    "H(c) = M / ((K_D / c)^n + 1),   c_inf = K_D ((n - 1)/(n + 1))^{1/n},   H(c_inf) = M (n - 1) / (2 n)  (n > 1)",
+    "H_corr(d, b, n; theta) = (1 / (2 sigma_b^2)) sum_{t=1}^{T-1} (b_{t+1} - b_t)^2 + (1 / (2 sigma_xi^2)) sum_{t=1}^{T} (d_t - b_t - f n_t)^2"
+  ],
+  "open_question": "Constructing a unified two-timescale Markov model coupling the millisecond intra-pore gating chains C_1, ..., C_5 with the minute-scale oligomerization/maturation transitions C_1 <-> C_2 <-> C_3 <-> C_4 <-> C_5 directly from long-duration single-pore optical patch-clamp trajectories, and rigorously characterizing the resulting stochastic reaction-diffusion Ca2+ microdomain signaling and downstream IP3R/RyR/BK dysregulation under physiological buffering, remain open.",
+  "open_question_ko": "밀리초 단위의 공극 내부 개폐 마르코프 연쇄(C_1, ..., C_5)와 분 단위의 올리고머화·성숙 전이(C_1 <-> C_2 <-> C_3 <-> C_4 <-> C_5)를 단일 공극 장시간 광학 패치클램프 시계열로부터 직접 결합한 이중 시간척도 통합 마르코프 모형을 구축하고, 생리적 완충 조건 하에서 유도되는 확률적 반응-확산 Ca2+ 미세영역 신호 및 하위 IP3R/RyR/BK 통로 교란을 엄밀히 규명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete biological witness from Ullah et al. (2015) in Lean 4 and SymPy: exact stationary Type 2 simplest 3-state Aβ42 pore generator (k01=1.068, k10=35.48, k12=5.442, k21=50.95 s^-1), published Xenopus IP3R parameters yielding 0.79 < P_o(2.9 μM, 0.1 μM) < 1, exact Cl- (1/2) and BK (27/200, 19/40) Hill half-maximal values, strictly positive T=2 baseline precision form at σ_b=0.1, σ_ξ=0.5, and exact Type 5 total open probability P_O = 0.15082."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AmyloidBetaPoreMarkovKinetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AmyloidBetaPoreMarkovKinetics.lean"
+    ],
+    "certificate_script": "certificates/analyzing-modeling-kinetics-amyloid-nalpone0137357/verify.py",
+    "certificate_json": "certificates/analyzing-modeling-kinetics-amyloid-nalpone0137357/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Aβ42 pore CTMC gating kinetics, IP3R/Hill Ca2+ channel dysregulation, Bayesian MAP baseline Hamiltonian & 6-errata mathematical audit",
+      "label_ko": "Aβ42 공극 CTMC 개폐 동역학·IP3R/Hill Ca2+ 통로 교란·베이지안 MAP 기저선 해밀토니안 및 원논문 6개 오류 형식감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Complete Lean 4 + SymPy formalization and mathematical audit of all core gating, calcium-response, and trace-idealization equations in Ullah et al. (2015, PLoS ONE, PMC4562663), including 6 verified published errata; unified two-timescale single-pore maturation modeling and coupled stochastic Ca2+ reaction-diffusion dynamics remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of CTMC block-generator flux/dwell laws, IP3R bell-curve maximum & [IP3] peak shift, Hill cooperativity dichotomy, MAP precision matrix/maximum principle & 6 errata (7 solution_* theorems)",
+      "label_ko": "CTMC 블록생성기 플럭스/체류시간 법칙·IP3R 종형 최대값 및 [IP3] 이동·Hill 협동성 이분법·MAP 정밀도 행렬/최대원리 및 6개 오류 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AmyloidBetaPoreMarkovKinetics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of all 7 theorem suites and 6 published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 6개 오류 감사 항목에 대한 SymPy 기호·수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/analyzing-modeling-kinetics-amyloid-nalpone0137357/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Unified two-timescale Markov chain coupling fast intra-pore gating with slow pore maturation (C1 <-> ... <-> C5) and coupled stochastic Ca2+ reaction-diffusion signaling",
+      "label_ko": "빠른 공극 개폐와 느린 공극 성숙(C1 <-> ... <-> C5)을 결합한 이중 시간척도 통합 마르코프 모형 및 확률적 Ca2+ 반응-확산 신호전달 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open biophysical kinetics and Alzheimer's calcium-dysregulation modeling problem from Ullah et al. (2015, Discussion)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0137357",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0137357",
+    "note": "Original BioProblems formalization and analytical audit of Ullah, Demuro, Parker & Pearson (2015), PLoS ONE 10(9): e0137357 (PMC4562663, PMID:26348728), authored by @dr-jun. Documents 6 rigorously verified published errata: (1) Methods Q-block text swaps matrix dimensions of Q_CO (printed N_O x N_C, true N_C x N_O) and Q_OC (printed N_C x N_O, true N_O x N_C), breaking both block-matrix and likelihood product conformability whenever N_O != N_C, alongside the off-diagonal typo 'i x j' for 'i != j'; (2) Methods equilibrium entry distribution pi_C = W_O Q_OC / J with J = W_O Q_OC u_C defines W_O as an N_O x N_O diagonal matrix instead of the 1 x N_O row vector w_O^T = u_O^T W_O, making W_O Q_OC an N_O x N_C matrix and J an N_O x 1 vector for all N_O >= 2; (3) Methods dwell-time log-likelihood LHS ends at closed dwell t_{Cn} while RHS ends at open dwell exp(Q_OO t_{On}) u_O without final exit-rate factor Q_OC u_C, yielding unnormalized integral 1/k_c != 1 (25/887 at k_c = 35.48 s^-1); (4) Methods IP3R Eq. (1) prints K_{I50} = 1.0e4 uM^-4 instead of uM^-5 for the 5-Ca2+-bound state I_{50}, violating dimensional homogeneity of Z by +1 power of uM; (5) Results Eq. (5) stops the data-fidelity sum at t = T - 1 (omitting t = T) plus stray '=' syntax typo 'H = (d, b, n; theta) =', causing H_pub = 0 identically at T = 1, complete unidentifiability of (d_T, n_T) for all T >= 2, and exact T = 2 MAP endpoint bias (1+lam)/(1+2lam) * (y_1 - y_0); (6) Results baseline random walk b_t = b_{t-1} + sigma_b xi_t reuses the observation white-noise symbol xi_t instead of an independent noise process eta_t, creating a rank-1 singular covariance matrix (det = 0) incompatible with Eqs. (4)–(5)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

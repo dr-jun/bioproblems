@@ -1,0 +1,123 @@
+{
+  "id": "biophysically-grounded-mean-field-neural-nalpcbi1007822",
+  "title": "Biophysically grounded mean-field models of neural populations under electrical stimulation",
+  "title_ko": "[뇌과학] 전기자극 하 신경집단의 생물물리 기반 평균장 모형: AdEx 레오베이스·시냅스 포화·이토 분산·E-I/적응 분기·쿠라모토 위상잠김·케이블 전달함수 형식검증 및 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Caglar Cakan & Klaus Obermayer (2020), Biophysically grounded mean-field models of neural populations under electrical stimulation, PLoS Computational Biology 16(4): e1007822",
+    "authors": [
+      "Caglar Cakan",
+      "Klaus Obermayer"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pcbi.1007822",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1007822",
+    "target_ref": "PLoS Computational Biology 16(4): e1007822 · PMC7200022 · PMID:32324734 · Eqs. (1)–(30), Tables 1–2"
+  },
+  "biological_context": "Non-invasive transcranial electrical stimulation (tDCS/tACS) and endogenous ephaptic electric fields on the order of 0.5–3.5 V/m modulate ongoing cortical oscillations, switch neural populations between asynchronous down- and up-states, and underlie clinical interventions for epilepsy and sleep-dependent memory consolidation. Cakan & Obermayer (2020) formulate a biophysically grounded linear-nonlinear (LN) cascade mean-field model of delay-coupled excitatory (E) and inhibitory (I) adaptive exponential integrate-and-fire (AdEx) cortical neurons (with slow potassium-mediated somatic adaptation on pyramidal E cells), benchmarked against large spiking networks (up to N = 100,000) and coupled to extracellular electric fields via a spatially extended passive ball-and-stick dendritic cable model.",
+  "biological_context_ko": "0.5–3.5 V/m 수준의 약한 비침습 경두개 전기자극(tDCS/tACS) 및 내인성 전기장은 대뇌피질의 자발적 진동을 위상잠김·주파수동조시키고 비동기 활성/비활성 상태 전이를 유발하며 뇌전증 치료 및 수면 기억공고화 임상 중재의 핵심 기전입니다. Cakan & Obermayer(2020)는 느린 칼륨 매개 체세포 적응을 갖는 흥분성(E) 및 억제성(I) 적응형 지수 적분발화(AdEx) 피질 뉴런 집단(최대 N = 100,000)의 선형-비선형(LN) 캐스케이드 평균장 모형을 정식화하고, 수동 구-막대(ball-and-stick) 수상돌기 케이블 모형을 통해 세포외 전기장 세기를 등가 점뉴런 입력전류로 변환하여 상태 의존적 자극 반응을 분석했습니다.",
+  "mathematical_statement": "For the AdEx spiking network, LN-cascade mean-field neural mass, and ball-and-stick electric-field coupling model of Cakan & Obermayer (2020, PLoS Comput. Biol. 16(4):e1007822, Eqs. 1–30 & Tables 1–2): (1) **Single AdEx Membrane Convexity, Rheobase & Subthreshold Adaptation (Eqs. 1, 2, 5, 10)**: prove strict convexity (`I_ion''(V) > 0`) and unique global minimum of `I_ion(V)` at `V = V_T`, exact saddle-node rheobase `I_rheo = g_L (V_T - E_L - Δ_T)` (`135 pA` at Table 1), exact dichotomy between runaway spike initiation (`I_net > I_rheo`), tangent saddle-node (`I_net = I_rheo`), and unique pair of equilibria `V_- < V_T < V_+` (linearly stable resting point and unstable threshold separatrix for `I_net < I_rheo`), effective adapted minimum `V_T* = V_T + Δ_T log(1 + a/g_L)`, exact 2D AdEx subthreshold Hopf criterion `a/g_L > τ_m/τ_A` (`3/2 > 1/10` at Table 1), and monotonicity of mean adaptation `I_A*`; (2) **Synaptic Saturation, `[0, 1]` Invariance & Errata 1–2 (Eqs. 3, 4, 8, 11, 13, 14, 16)**: prove `[0, 1]` invariance of single-spike jump `s ↦ s + q(1-s)` (`0 ≤ q ≤ 1`) and Eq. (11) drift, unique globally attracting concave saturation `s̄* = τ_s r/(1 + τ_s r) ∈ [0, 1)`, and Eq. (8) physiological box `J_{αI} < μ_α^{syn,*} < J_{αE}`; formally audit **Erratum 1** (Eqs. 4, 13, 14, 16 print `c_{αβ}/J_{αβ}` instead of `c_{αβ}/|J_{αβ}|` despite Table 1 `J_{EI} = -3.3, J_{II} = -1.6 < 0 < c_{EI} = c_{II} = 0.5`, yielding `c_{EI}/J_{EI} = -5/33`, `c_{II}/J_{II} = -5/16`, driving `s_{i,αI} < 0`, flipping GABAergic PSCs excitatory in Eq. 3, and creating finite-rate poles & exponential instability in Eq. 11 at `r_I = 6.6 Hz` for `E ← I` and `3.2 Hz` for `I ← I`) and **Erratum 2** (Eq. 16 omits `τ_{s,β}` on the RHS, disagreeing with Eq. 11 by `(1 - τ_s)/τ_s`, and substitutes postsynaptic `K_α` for presynaptic `K_β`); (3) **Exact Itô Variance ODE, Popoviciu-Tight Bound & Errata 3–4 (Eqs. 9, 12, 19, 20, 21)**: derive exact Itô synaptic variance damping `ρ - 2/τ_s - 2r ≤ -2/τ_s < 0` for `0 < q ≤ 2`, prove the sharp bound `0 ≤ σ_s^{2*,true} ≤ (q/2) s̄*(1 - s̄*) ≤ q/8`, prove exact Itô covariance matching recovering both the unsaturated OU filtered-noise limit `ΔV^2 K r_β τ_m/(τ_m + τ_s)` (`J → ∞`) and Campbell's white-noise shot-noise limit `ΔV^2 K r_β` (`τ_s → 0`), and audit **Erratum 3** (Eq. 12's `τ_s^{-2}(ρ - 2τ_s(ρ + 1))` explodes exponentially for any `0 < τ_s < 1/2`, with growth rate `+124,499,000 s⁻¹` in SI seconds at `40 Hz`, and overestimates `σ_{s,EE}^{2*}` by `68/11` in ms) and **Erratum 4** (Eq. 9 omits `τ_{s,β}` in `(1 + r) τ_m + τ_s`, giving `91/51` error in ms, `364/33 > 11` compounded with Eq. 12, `40011/91 > 439` in SI seconds, and negative variance above `41.25 Hz` / `20 Hz` under Erratum 1; Eq. 20 multiplies by `σ_s^2` instead of `σ^2`, and Eq. 21 replaces `τ_{s,α}` with `τ_α`); (4) **Population Firing Rate Audit (Erratum 5) & Fokker-Planck Flux/Refractory Bound (Eqs. 6, 15)**: prove Eq. (6)'s `∑_{i=0}^{N_α}` sums `N_α + 1` terms instead of `N_α` (exact `(N_α + 1)/N_α` overcount, plus missing `∑_k` and `dt`/`dt'` clash), and prove Fokker-Planck absorbing-threshold slope `p'(V_s^-) = -2r/σ^2` and refractory ceiling `r ≤ 1/T_ref` (`2000/3 Hz` at Table 1); (5) **E-I & Excitatory-Adaptation Bifurcations (Eqs. 7, 8, 10, 11, 15; Figs. 2–3)**: prove ISN necessity (`w_EE > 1`) for both bistability and fast E-I limit cycle `LC_EI`, exact Bogdanov-Takens Hopf-vs-saddle-node separation `w_EI w_IE > (τ_E/τ_I)(1 + w_II)^2`, and exact 2D E-adaptation determinant cancellation `det(J_Ea) = (1 + g_A - w_E)/(τ_E τ_A)` opening the slow oscillatory band `LC_aE` for `g_A > τ_E/(τ_A - τ_E)`; (6) **Kuramoto Order Parameter & Instantaneous Phase Erratum 6 (Eqs. 22–23)**: prove `R = |cos((Φ_1 - Φ_2)/2)| ∈ [0, 1]` with zero-lag, anti-phase, and constant-lag invariance, and audit Eq. (23)'s backward-period formula `2π(t - t_n)/(t_n - t_{n-1}) > 2π` when `t_{n+1} - t_n > t_n - t_{n-1}` (repaired by forward-enclosing `t_{n+1} - t_n`); (7) **Ball-and-Stick Electric Field Cable Transfer & EIF Impedance (Eqs. 24–30)**: prove exact complex cable dispersion `z^2 = (g_m + i w c_m)/g_a`, exact hyperbolic equivalence and cable BVP verification of `U_BS(f)`, DC Rall electrotonic bound `0 < |U_BS(0)| < λ tanh(l_d/(2λ)) < λ`, strict low-pass monotonicity and rheobase divergence of `z_EIF(f)`, and Eq. (26)'s `V_r = -70 mV` vs. `E_L = -65 mV` notation clash.",
+  "equations": [
+    "I_ion(V) = g_L (E_L - V) + g_L Δ_T exp((V - V_T)/Δ_T) - I_A,   I_rheo = g_L (V_T - E_L - Δ_T) = 135 pA",
+    "r_{αβ}^{true} = (c_{αβ}/|J_{αβ}|) K_β r_β  vs.  r_{αI}^{pub} = (c_{αI}/J_{αI}) K_I r_I < 0  (poles at r_I = 6.6 Hz, 3.2 Hz)",
+    "dσ_s^2/dt = (1 - s̄)^2 ρ + (ρ - 2/τ_s - 2 r) σ_s^2  ==>  σ_s^{2*,true} = q τ_s r / ((1 + τ_s r)^2 (2 + (2 - q) τ_s r)) ≤ (q/2) s̄*(1 - s̄*) ≤ q/8",
+    "σ_α^{2,true} = ∑_β 2 J_{αβ}^2 σ_{s,αβ}^2 τ_{s,β} τ_m / ((1 + τ_{s,β} r_{αβ}) τ_m + τ_{s,β}) + σ_{ext,α}^2",
+    "det(J_EI) = ((1 - w_EE)(1 + w_II) + w_EI w_IE)/(τ_E τ_I),   det(J_Ea) = (1 + g_A - w_E^{eff})/(τ_E τ_A)",
+    "U_BS(f) = -g_a (cosh(z l_d) - 1) / ((g_s + i w c_s) cosh(z l_d) + z g_a sinh(z l_d)),   0 < |U_BS(0)| < λ tanh(l_d/(2λ)) < λ"
+  ],
+  "open_question": "Establishing rigorous delay-differential global bifurcation and limit-cycle existence proofs (with finite-size convergence rates O(N^{-1/2}) from N-neuron spiking AdEx networks to the full delay-coupled LN-cascade mean-field system including adaptive timescale τ_α(μ, σ) and precomputed Fokker-Planck transfer maps), characterizing the breakdown of the mean-field approximation under heavy-tailed log-normal synaptic weight distributions, and deriving exact frequency-dependent electric-field-to-current transfer functions in the presence of somatic adaptation currents (a, b > 0) remain open.",
+  "open_question_ko": "적응형 시간상수 τ_α(μ, σ) 및 사전계산된 포커-플랑크 전달함수를 포함한 전체 지연결합 LN-캐스케이드 평균장 계에서의 엄밀한 지연미분 대역분기·극한주기 존재성 증명 및 유한 크기 스파이킹 AdEx 신경망으로부터의 수렴률 규명, 두꺼운 꼬리의 로그정규 시냅스 가중치 분포 하에서 평균장 근사가 붕괴하는 임계 경계 규명, 그리고 체세포 적응전류(a, b > 0)가 활성화된 저주파 영역에서의 정밀한 전기장-입력전류 전달함수 도출은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Cakan & Obermayer (2020) Table 1 cortical AdEx witness in Lean 4 and SymPy: I_rheo = 135 pA, I_ion''(-50) > 0, subthreshold Hopf ratio a/g_L = 3/2 > 1/10 = τ_m/τ_A, r_{EE} = 4 ms⁻¹ at r_E = 40 Hz, s̄_{EE}* = 8/9, σ_{s,EE}^{2*,true} = 1/1377, strictly positive corrected synaptic current variance, strictly Hurwitz sub-ISN E-I Jacobian, Kuramoto R(0, 0) = 1, and ball-and-stick DC sensitivity 0.5024 mV/(V/m) (5.024 pA/(V/m), 19.90 V/m per 100 pA)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdExElectricalStimMeanField.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdExElectricalStimMeanField.lean"
+    ],
+    "certificate_script": "certificates/biophysically-grounded-mean-field-neural-nalpcbi1007822/verify.py",
+    "certificate_json": "certificates/biophysically-grounded-mean-field-neural-nalpcbi1007822/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "AdEx electrical stimulation cortical mean-field model: membrane rheobase, synaptic saturation & Itô variance, Fokker-Planck bound, E-I/adaptation bifurcations, Kuramoto locking, cable transfer & 6-errata audit",
+      "label_ko": "전기자극 하 AdEx 피질 평균장 모형: 막 레오베이스·시냅스 포화/이토 분산·포커-플랑크 상한·E-I/적응 분기·쿠라모토 위상잠김·케이블 전달함수 및 6대 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Single-neuron AdEx rheobase/adaptation Hopf, corrected synaptic saturation and Itô variance (with Campbell shot-noise limit), Fokker-Planck refractory ceiling, 2D E-I/adaptation bifurcation criteria, Kuramoto 2-oscillator identity, ball-and-stick cable BVP equivalence/Rall bound, and 6 published errata proved in Lean 4 & SymPy; full delay-coupled global limit cycles, finite-size convergence, and adaptation-coupled field transfer remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of AdEx rheobase, synaptic saturation, Itô variance, Fokker-Planck bound, E-I/E-a bifurcations, Kuramoto locking, ball-and-stick cable transfer & 6 published errata (7 solution_* theorems)",
+      "label_ko": "AdEx 레오베이스·시냅스 포화·이토 분산·포커-플랑크 상한·E-I/적응 분기·쿠라모토·케이블 전달함수 및 원논문 6개 오류 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdExElectricalStimMeanField.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of all 7 theorem suites, Table 1/Fig. 4–8 field conversions, and 6 published errata",
+      "label_ko": "7개 핵심 정리군, Table 1 및 Fig. 4–8 전기장 변환 수치, 원논문 6개 오류 감사 항목에 대한 SymPy 기호·수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/biophysically-grounded-mean-field-neural-nalpcbi1007822/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global delay-coupled LN-cascade limit-cycle existence, finite-size O(N^{-1/2}) spiking-to-mean-field convergence, strong log-normal synapse breakdown, and adaptation-coupled field transfer",
+      "label_ko": "전체 지연결합 LN-캐스케이드 대역 극한주기 존재성, 유한 크기 스파이킹 신경망 수렴률, 로그정규 강결합 시냅스 붕괴 경계 및 적응결합 전기장 전달함수",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical neuroscience problem extending Cakan & Obermayer (2020)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1007822",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1007822",
+    "note": "Original BioProblems formalization and analytical audit of Cakan & Obermayer (2020), PLoS Comput. Biol. 16(4):e1007822 (PMC7200022, PMID:32324734, Eqs. 1–30 & Tables 1–2), authored by @dr-jun. Documents 6 rigorously verified published errata: (1) Eqs. (4), (13), (14), (16) print c_{αβ}/J_{αβ} without absolute value while Table 1 sets c_{EI}=c_{II}=+0.5 mV/ms > 0 and J_{EI}=-3.3, J_{II}=-1.6 mV/ms < 0 (c_{EI}/J_{EI}=-5/33, c_{II}/J_{II}=-5/16 < 0), driving s_{i,αI} < 0, flipping GABAergic PSCs excitatory in Eq. (3), making r_{αI} < 0, and creating finite-rate poles & exponential blow-up in Eq. (11) at r_I = 6.6 Hz (E<-I) and 3.2 Hz (I<-I); (2) Eq. (16) omits factor τ_{s,β} on the RHS (adding dimensionless -s_i to [T^{-1}] and disagreeing with Eq. 11 by (1-τ_s)/τ_s) and writes postsynaptic K_α instead of presynaptic K_β (also in prose below Eq. 4); (3) Eq. (12) prints damping τ_{s,β}^{-2}(ρ - 2τ_{s,β}(ρ+1)) instead of exact Itô ρ - 2/τ_{s,β} - 2r_{αβ}, breaking dimensions, exploding exponentially whenever 0 < τ_{s,β} < 1/2 (+124,499,000 s^{-1} in SI seconds at 40 Hz), and overestimating σ_{s,EE}^{2*} by 68/11 in ms; (4) Eq. (9) omits τ_{s,β} in (1 + r_{αβ})τ_m + τ_{s,β} (91/51 ms overestimate at 40 Hz, compounded 364/33 > 11 with Eq. 12, 40011/91 > 439 in SI seconds, and negative variance above 41.25 Hz / 20 Hz under Erratum 1), while Eq. (20) prints σ_{s,αα}^2 instead of σ_α^2 on the RHS and Eq. (21) prints τ_α instead of τ_{s,α} and double-counts c K; (5) Eq. (6) sums i = 0..N_α (N_α+1 terms despite i ∈ [1, N_α], exact (N_α+1)/N_α bias), omits ∑_k over spikes t_i^k, and clashes dt as both bin width and integration differential; (6) Eq. (23) backward-period phase 2π(t-t_n)/(t_n-t_{n-1}) overshoots 2π whenever t_{n+1}-t_n > t_n-t_{n-1} (violating stated Φ_j ∈ [0, 2π), repaired by t_{n+1}-t_n), and Eq. (26) writes reset voltage V_r = -70 mV instead of resting/leak reversal potential E_L = -65 mV (g_eff(E_L) < g_eff(V_r))."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

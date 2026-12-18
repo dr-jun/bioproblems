@@ -1,0 +1,124 @@
+{
+  "id": "diffbindfr-se-equivariant-network-flexible-231115201",
+  "title": "DiffBindFR: An SE(3) Equivariant Network for Flexible Protein-Ligand Docking",
+  "title_ko": "[약리] DiffBindFR 유연 단백질-리간드 도킹을 위한 SE(3) 등변 확산 신경망: 곱다양체 VE-SDE·IGSO(3)·토러스 래핑정규·카이랄 이면각·대칭 L-RMSD·MDN 형식검증 및 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jintao Zhu et al. (2023), DiffBindFR: An SE(3) Equivariant Network for Flexible Protein-Ligand Docking, arXiv:2311.15201",
+    "authors": [
+      "Jintao Zhu",
+      "Zhonghui Gu",
+      "Jianfeng Pei",
+      "Luhua Lai"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2311.15201",
+    "url": "https://arxiv.org/abs/2311.15201",
+    "target_ref": "arXiv:2311.15201 (q-bio.BM) · Sections 2–4, Eqs. (1)–(14), Table 1"
+  },
+  "biological_context": "Structure-based drug design relies on molecular docking to predict three-dimensional protein-ligand binding poses and key atomic interactions. While rigid-receptor docking performs well when redocking into known Holo pockets, unbound (Apo) and AlphaFold2-predicted target structures undergo substantial pocket side-chain conformational rearrangements upon ligand binding, causing severe steric clashes and poor virtual screening hit rates under rigid-pocket assumptions. Zhu, Gu, Pei & Lai (2023) introduce DiffBindFR, a full-atom SE(3)-equivariant diffusion model operating jointly on the product manifold T(3) × SO(3) × SO(2)^k × SO(2)^m of ligand translation, ligand rotation, k ligand rotatable bond torsions, and m protein pocket side-chain χ angles, paired with Smina and Mixture Density Network (MDN) confidence ranking across PDBbind v2020 time-split, PoseBusters (428 complexes), and a 14,194-pair cross-docking benchmark (CDK2, EGFR, FXA, ApoRef, CASF2016, GPCR-AF2).",
+  "biological_context_ko": "구조 기반 신약 설계(SBDD)에서 분자 도킹은 단백질-리간드 결합 구조와 핵심 원자 상호작용을 예측하는 필수 기법입니다. 이미 알려진 Holo 결합 포켓에 대한 재도킹(redocking)에서는 강체 수용체 도킹도 높은 성능을 보이지만, 실제 신약 발굴의 비결합(Apo) 구조나 AlphaFold2 예측 구조에서는 리간드 결합 시 포켓 곁사슬(side chain) 구조가 크게 재배열되어 강체 도킹의 입체 충돌과 성능 저하가 심각합니다. Zhu, Gu, Pei & Lai(2023)는 리간드 병진 T(3), 회전 SO(3), k개 리간드 회전결합 비틀림각 SO(2)^k 및 m개 포켓 곁사슬 χ각 SO(2)^m의 곱다양체 위에서 전-원자 SE(3) 등변 확산 모형을 학습하고 Smina 및 혼합밀도신경망(MDN) 신뢰도 모형으로 순위를 매기는 DiffBindFR을 제안하여 PDBbind, PoseBusters(428개) 및 14,194쌍의 교차도킹(CD) 벤치마크에서 물리적 타당성과 정확도를 크게 향상시켰습니다.",
+  "mathematical_statement": "For the full-atom SE(3)-equivariant product-manifold flexible docking diffusion framework of Zhu, Gu, Pei & Lai (2023, arXiv:2311.15201, Sections 2–4, Eqs. (1)–(14), Table 1): (1) **VE-SDE Exponential Noise Schedule, Score Matching & Eq. (5) Audit (Sec. 2.1–2.2, Eqs. (1)–(5), Sec. 4.1)**: prove exact endpoints, positivity, and strict monotonicity of `σ(t) = σ_min^(1-t) σ_max^t`, the exact diffusion-coefficient derivative `d(σ^2)/dt = g(t)^2 = 2 ln(σ_max/σ_min) σ(t)^2 > 0`, exact integrated transition variance `σ(t)^2 - σ_min^2 < σ(t)^2` with relative offset `(σ_min/σ_max)^(2t)`, Fokker–Planck consistency of the reverse VE-SDE Eq. (2), exact Denoising Score Matching (Eq. (3)) quadratic optimality and Gaussian weight `λ(t) = σ^2 / d`, and formally audit Sec. 2.1 line 206's dimensional errors (`f ∈ R^(D×D)` instead of `R^D`; `g ∈ R^(R×R)` called a scalar) plus Eq. (5) / line 225's variance-vs-stddev omission (`variance σ_T` instead of `σ_T^2`, cross-proven by Sec. 4.1 line 477's length-scale cutoff `0.2 σ_T + 5 Å`, scaling the score by `σ_T`) and lines 225 & 242's missing `log` in `∇ P_{t|0}` (attenuating the score by `< 1/2` for all `σ ≥ 1`); (2) **SO(3) Geometry, IGSO(3) Heat Kernel Eigenfunctions & Eqs. (6)–(8) Audit (Sec. 2.2, Eqs. (6)–(8))**: prove every spin-`l` character `χ_l(ω) = sin((l+1/2)ω)/sin(ω/2)` satisfies the exact radial SO(3) Laplace–Beltrami eigenfunction equation `Δ_{SO(3)} χ_l = -l(l+1) χ_l` and Haar orthogonality, prove each Eq. (8) mode solves `∂_s u = (1/2) Δ_{SO(3)} u` in diffusion variance `s = ε^2` (auditing line 241's claim that `ε` is a scalar variance), prove evenness, `χ_l(π) = (-1)^l`, smooth cut-locus derivative vanishing `χ_l'(π) = 0` for all `l` and every finite truncation `f_N`, strict negativity `-6 exp(-ε^2) sin ω < 0` for `f_1'` on `(0, π)`, Rodrigues `R(u, ω) ∈ SO(3)`, antipodal cut-locus identification `R(u, π) = R(-u, π)`, and `‖[u]_×‖_F^2 = 2` (auditing Eq. (6)'s matrix-vs-density type error and line 229); (3) **Hypertorus `T^m` Wrapped Normal Factorization, Periodicity & Score Symmetry (Sec. 2.2, Eqs. (9)–(10))**: prove exact `m`-torus coordinate factorization of Eq. (9) justifying Eq. (10)'s additive torsion loss, summability, strict positivity, exact `2π`-periodicity and evenness of the infinite `tsum` kernel, exact log-density score derivative, oddness and origin vanishing `s(0) = 0`, antipodal cut-point vanishing at `θ = π` in both the shifted-symmetric `[-(N+1), N]` truncation and the Jacobi-theta Fourier dual (while quantifying the boundary asymmetry of symmetric `[-N, N]` truncation at `θ = π`), and uniform convergence to `1/(2π)` as `σ → ∞`; (4) **SE(3) vs O(3) Parity, Chiral Dihedral Geometry & Eq. (14) Torsion Readout Audit (Sec. 4.2, Eqs. (12)–(14))**: prove `O(3) ⋉ R^3` distance invariance, exact cross-product parity `(Q u) × (Q v) = (det Q) Q (u × v)`, Rodrigues conjugation `Q R(u, ω) Q^T = R((det Q) Q u, ω)` justifying `1o` polar translation vs `1e` axial rotation outputs in Eq. (13), exact `O(3)` invariance (`0e`) of `dihedralCosNum`, `SE(3)` invariance and chiral reflection sign flip (`0o`) of `dihedralSinNum`, and exact bond-reversal invariance `(p_1, p_2, p_3, p_4) ↔ (p_4, p_3, p_2, p_1)`. Audit all Eq. (14) / line 508 errata: unbound index `b` in `Y^2(r̂_{ab})` (should be bond axis `r̂_{ij}`), missing cardinality `1/|N_c|`, non-invariant full Irreps `(h_a, h_i + h_j)` in `ψ_{ca} = MLP(...)` breaking `SO(3)` via an explicit `180°` rotation (`w · (R w) = -‖w‖^2 ≠ ‖w‖^2`), `l = 2` even vs `l = 1` odd bond-reversal parity, and the `0e` chiral vanishing obstruction; (5) **Symmetry-Corrected L-RMSD Quotient Metric & Eq. (11) `argmin` Audit (Sec. 3.2.1, Eq. (11), Sec. 3.2.4)**: prove the repaired `min` symmetry-corrected L-RMSD over any automorphism subgroup `G ≤ Sym(N)` is a genuine `O(3) ⋉ R^3`-invariant quotient metric (`≤ rmsd`, orbit-equality zero characterization, symmetry, triangle inequality), auditing Eq. (11)'s `argmin` type error (plus line 311's `TYP` typo for `TYR`) via a `C_2`-symmetric phenyl/carboxylate `180°`-flip witness (`rmsd = 2.4 > 2 Å` vs `symRMSD = 0 < 2 Å`); (6) **Torsion–Translation Entanglement & Kabsch Centroid Optimality (Sec. 2.2, line 257)**: prove the exact Pythagorean RMSD decomposition `rmsdSq(X + t, Y) = ‖t - (Ȳ - X̄)‖^2 + rmsdSq(X - X̄, Y - Ȳ)`, unique optimality of `t* = Ȳ - X̄`, exact intra-fragment and bond-axis distance preservation under rotatable-bond torsions, and a 4-atom cis-to-trans ligand witness preserving all covalent bonds while shifting the centroid by `ΔX̄ = (0, -1/2, 0)` (`‖ΔX̄‖^2 = 1/4 > 0`); (7) **MDN Confidence Model: Simplex, Log-Sum-Exp, Nearest-Atom Invariance & Continuous NLL Singularity (Sec. 2.3, line 260)**: prove softmax simplex and shift invariance, exact log-sum-exp sandwich bounds, `O(3) ⋉ R^3` invariance of nearest-atom pocket-residue distances, continuous Gaussian MDN NLL lower-unboundedness (`→ -∞` as `σ_{c0} → 0+`), and the universal lower bound `mdnNLL ≥ log(√(2π) σ_min)` under variance clamping `σ_c ≥ σ_min > 0` (plus Table 1 `0.212` vs Sec. 3.3 prose `21.7%` GPCR-AF2 discrepancy check).",
+  "equations": [
+    "g(t)^2 = d[σ(t)^2]/dt = 2 ln(σ_max/σ_min) σ(t)^2,   ∫_0^t g(s)^2 ds = σ(t)^2 - σ_min^2   (σ(t) = σ_min^(1-t) σ_max^t)",
+    "Δ_{SO(3)} χ_l(ω) = (1/sin^2(ω/2)) d/dω (sin^2(ω/2) χ_l'(ω)) = -l(l+1) χ_l(ω),   χ_l'(π) = 0,   ∂_s u_l = (1/2) Δ_{SO(3)} u_l  (s = ε^2)",
+    "P_WN(χ | χ_0; σ) = ∏_{j=1}^m ∑_{d ∈ Z} exp(-(χ_{0,j} - χ_j + 2πd)^2 / (2σ^2)) = ∏_{j=1}^m (√(2π)σ/(2π)) ∑_{n ∈ Z} exp(-n^2 σ^2/2) cos(n(χ_{0,j} - χ_j))",
+    "(Q u) × (Q v) = (det Q) Q (u × v),   Q R(u, ω) Q^T = R((det Q) Q u, ω),   sin φ(Q p + b) = (det Q) sin φ(p),   φ(p_4, p_3, p_2, p_1) = φ(p_1, p_2, p_3, p_4)",
+    "rmsdSq(X + t, Y) = ‖t - (Ȳ - X̄)‖^2 + rmsdSq(X - X̄, Y - Ȳ);   -log(∑_c π_c N(d; μ_c, σ_c^2)) ≥ log(√(2π) σ_min)  (σ_c ≥ σ_min > 0)"
+  ],
+  "open_question": "Establishing non-asymptotic convergence, discretization-error, and clash-free physical-validity guarantees for coupled reverse VE-SDE sampling on the non-Euclidean flexible-docking product manifold T(3) × SO(3) × SO(2)^k × SO(2)^m under torsion-translation entanglement (without post-hoc Smina local energy relaxation), and extending full-atom SE(3)-equivariant flexible docking to accommodate significant pocket backbone plasticity (such as cryptic allosteric binding sites noted in Section 3.4), remain open.",
+  "open_question_ko": "비틀림-병진 얽힘이 존재하는 비유클리드 곱다양체 T(3) × SO(3) × SO(2)^k × SO(2)^m 위의 결합 역방향 VE-SDE 샘플링에서 사후 Smina 국소 에너지 완화 없이도 입체 충돌 없는 물리적 타당성과 비점근적 수렴·이산화 오차 보장을 확립하는 문제와, 섹션 3.4에서 지적된 잠재적(cryptic) 결합 부위처럼 단백질 주사슬(backbone) 자체의 큰 구조 변형이 수반되는 전-원자 SE(3) 등변 유연 도킹으로의 확장은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete pharmacology/docking witness in Lean 4 and SymPy: positive exponential noise schedule σ_min = 1/10 < σ_max = 10 with σ(1/2) = 1 and dynamic cutoff radius 0.2 σ(1) + 5 = 7 Å, unit axis u = (1, 0, 0) with Rodrigues rotation R(u, π/2) ∈ SO(3), 4-atom rotatable ligand chain with unit central bond length, normalized 2-component softmax MDN weights summing to 1, and strictly positive MDN distance density at d = 3 Å."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DiffBindFRFlexibleDocking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DiffBindFRFlexibleDocking.lean"
+    ],
+    "certificate_script": "certificates/diffbindfr-se-equivariant-network-flexible-231115201/verify.py",
+    "certificate_json": "certificates/diffbindfr-se-equivariant-network-flexible-231115201/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "DiffBindFR SE(3)-equivariant product-manifold flexible docking: VE-SDE schedule, IGSO(3) heat kernel, hypertorus wrapped normal, O(3) dihedral chirality, symmetry-corrected L-RMSD, torsion-translation entanglement & MDN scoring",
+      "label_ko": "DiffBindFR SE(3) 등변 곱다양체 유연 도킹: VE-SDE 잡음 스케줄·IGSO(3) 열핵·토러스 래핑정규·O(3) 이면각 카이랄성·대칭 L-RMSD·비틀림-병진 얽힘 및 MDN 신뢰도 모형 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 core geometric, stochastic, metric, and MDN theorem suites plus 5 mathematical/notational published-paper errata (and 1 Table 1 vs prose discrepancy) proved in Lean 4 & SymPy; coupled product-manifold reverse-SDE clash-free convergence bounds and cryptic-site backbone flexibility remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of VE-SDE schedule, IGSO(3) Laplace-Beltrami/cut-locus smoothness, T^m wrapped normal factorization, O(3) dihedral chirality & Eq. (14) audit, sym-RMSD quotient metric, Kabsch torsion entanglement & MDN bounds (7 solution_* theorems)",
+      "label_ko": "VE-SDE 스케줄·IGSO(3) 라플라스-벨트라미/절단궤적 평활성·T^m 래핑정규 분해·O(3) 이면각 카이랄성 및 Eq. (14) 감사·대칭 L-RMSD 몫거리·Kabsch 비틀림 얽힘·MDN 한계 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DiffBindFRFlexibleDocking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of all 7 theorem suites and published-equation errata audits (14 checks)",
+      "label_ko": "7개 핵심 정리군 및 원논문 수식 오류 감사 항목에 대한 SymPy 기호·수치 검증 (14개 점검)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/diffbindfr-se-equivariant-network-flexible-231115201/verify.py",
+      "note": "Reproducible SymPy + Python verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-asymptotic reverse-SDE convergence and clash-free validity guarantees under torsion-translation entanglement and flexible pocket backbones",
+      "label_ko": "비틀림-병진 얽힘과 유연 포켓 주사슬 환경에서의 역방향 SDE 비점근 수렴률 및 입체 충돌 무결성 보장 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open geometric deep learning and computational pharmacology problem extending Zhu et al. (2023)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2311.15201",
+    "upstream_url": "https://arxiv.org/abs/2311.15201",
+    "note": "Original BioProblems formalization and rigorous mathematical audit of Zhu, Gu, Pei & Lai (2023), arXiv:2311.15201 (Sections 2–4, Eqs. (1)–(14), Table 1), authored by @dr-jun. Documents 5 verified published mathematical/notational errata plus 1 Table/prose discrepancy: (1) Sec. 2.1 line 206 writes drift f(x,t) ∈ R^{D×D} (must be R^D) and scalar diffusion g(t) ∈ R^{R×R} (must be R or R^{D×D}); (2) Sec. 2.2 Eq. (5) / line 225 defines the translation kernel as N(X_l(0), σ_T(t)) with 'variance σ_T' instead of σ_T^2(t) (cross-proven by Eq. (4), Eq. (9)'s 2σ_χ^2, and Sec. 4.1 line 477's length-scale cutoff 0.2 σ_T + 5 Å, rescaling the score by σ_T), omits log in ∇P_{t|0} on both lines 225 and 242 (attenuating the score by Gaussian density < 1/2 for σ ≥ 1), and applies isotropic covariance to X_l ∈ R^{3×n} instead of rank-3 rigid translation; (3) Sec. 2.2 Eq. (6) / lines 229 & 241 equates scalar density P_{t|0}(R(t)|R(0)) to SO(3) matrix R(ω̂, ω) R(0), claims σ_R can be replaced by (ω̂, ω), conflates unit axis ω̂ ∈ S^2 with [ω̂]_× ∈ so(3) (‖[ω̂]_×‖_F^2 = 2), and line 241 calls ε in Eq. (8) a 'scalar variance' although the heat-kernel diffusion variance is s = ε^2; (4) Sec. 4.2 Eq. (14) / line 508 contains unbound index b in Y^2(r̂_{ab}) (should be rotatable bond axis r̂_{ij}), omits cardinality bars in 1/N_c, feeds non-invariant full Irreps (h_a, h_i + h_j) instead of scalar features (h_a^0, h_i^0 + h_j^0) into ψ_{ca} = MLP(...) (breaking SO(3) equivariance via explicit 180° rotation counterexample), and misstates bond/chiral parity ('Y^2 up to l=2' includes bond-reversal-odd l=1; 'scalar features' 0e cannot produce nonzero reflection-odd dihedral scores without 0o pseudoscalars); (5) Sec. 3.2.1 Eq. (11) defines scalar metric L-RMSD with argmin instead of min (returning a coordinate matrix rather than a nonnegative distance in Å; plus Sec. 3.2.4 line 311 typo 'TYP' for 'TYR'); and (6) Table 1 line 374 reports DiffBindFR-MDN GPCR-AF2 PB-success rate as 0.212 (21.2%) vs 21.7% in Sec. 3.3 prose line 449."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

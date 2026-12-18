@@ -1,0 +1,122 @@
+{
+  "id": "geometric-graph-based-deep-12859025063472",
+  "title": "A geometric graph-based deep learning model for drug-target affinity prediction",
+  "title_ko": "[약리] 약물-표적 결합친화도 예측을 위한 기하 그래프 기반 딥러닝(DeepGGL): 이분 방사기저 커널·E(3) 불변성과 키랄성 맹점·잔차/어텐션·Pearson-RMSE 복합손실 형식검증 및 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 64,
+  "source": {
+    "citation": "Md Masud Rana, Farjana Tasnim Mukta & Duc D. Nguyen (2025), A geometric graph-based deep learning model for drug-target affinity prediction, BMC Bioinformatics 27:19",
+    "authors": [
+      "Md Masud Rana",
+      "Farjana Tasnim Mukta",
+      "Duc D. Nguyen"
+    ],
+    "year": 2025,
+    "doi": "10.1186/s12859-025-06347-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12859-025-06347-2",
+    "target_ref": "BMC Bioinformatics 27:19 · PMC12831358 · PMID:41413775 · Materials and methods, Eqs. (1)–(13), Tables 1–6"
+  },
+  "biological_context": "In structure-based drug discovery, predicting protein–ligand binding affinity (pKd/pKi/pIC50) from 3D complex coordinates is central to prioritizing candidate therapeutics before resource-intensive ITC or SPR assays. Rana, Mukta & Nguyen (2025) introduce DeepGGL, representing each protein–ligand interface as a dual-colored bipartite geometric graph across 37 residue-level protein atom types and 28 SYBYL ligand atom types weighted by exponential or Lorentz radial basis kernels at three distance cutoffs (5, 10, and 15 Å), summarized by 8 centrality statistics (37 × 28 × 8 = 8,288 reshaped to 74 × 112 × 3) and processed by a residual 2D CNN with self-attention trained under a hybrid Pearson–RMSE composite loss on PDBbind v2016 and benchmarked on CASF-2016, CASF-2013, CSAR-NRC-HiQ, PDBbind v2019 holdout, and HIV-1 (PDB: 4JMU) virtual screening.",
+  "biological_context_ko": "구조 기반 신약개발에서 3차원 단백질-리간드 복합체 좌표로부터 결합친화도(pKd/pKi/pIC50)를 정밀하게 예측하는 것은 고비용 실험(ITC, SPR) 이전 후보물질 선별의 핵심 과제입니다. Rana, Mukta & Nguyen(2025)의 DeepGGL은 37개 단백질 잔기별 원자 유형과 28개 SYBYL 리간드 원자 유형으로 구성된 이중 색칠 이분 기하 그래프를 3개 거리 컷오프(5, 10, 15 Å)에서 지수·로렌츠 방사기저 커널로 가중하고, 8개 통계량(37 × 28 × 8 = 8,288 → 74 × 112 × 3)으로 집계한 뒤 잔차 2D CNN과 어텐션, 그리고 Pearson-RMSE 복합손실로 학습하여 PDBbind/CASF 및 HIV-1(4JMU) 가상선별에 적용했습니다.",
+  "mathematical_statement": "For the DeepGGL geometric graph affinity model of Rana, Mukta & Nguyen (2025, BMC Bioinformatics 27:19, PMC12831358, PMID:41413775, Eqs. 1–13): (1) **Radial Basis Interaction Kernels & Universal Dominance (Eqs. 3–5)**: for all `η > 0` and `κ > 0`, prove exact boundary values `Φ_E(0; η) = Φ_L(0; η) = 1`, `Φ_E(η; η) = e⁻¹`, `Φ_L(η; η) = 1/2`, range `(0, 1]`, strict antitonicity in `d ≥ 0`, strict monotonicity in `η > 0`, universal dominance `Φ_E(d; η) ≤ Φ_L(d; η)` (strict for all `d > 0`, with tail ratio `Φ_E / Φ_L → 0`), and exact limits `1` as `d → 0⁺` and `0` as `d → ∞`; (2) **Exact Kernel Inflection Geometry & Eq. (2) Hard-Cutoff Discontinuity Audit**: prove exact first and second derivatives on `(0, ∞)`, strict convexity throughout `(0, ∞)` when `0 < κ ≤ 1`, and unique inflection points `0 < d_L* = η((κ-1)/(κ+1))^{1/κ} < d_E* = η((κ-1)/κ)^{1/κ} < η` when `κ > 1`; formally audit **Published Erratum 2** that the unsmoothed hard cutoff `d ≤ c` in Eq. (2) creates a strictly positive jump discontinuity `Φ(c; η) > 0` at every `c > 0` (at C–C scale `η = 17/5 = 3.4 Å`, `κ = 2`, short-range `c = 5 Å`, the Lorentz weight drops discontinuously by `289/914 ≈ 0.3162 > 3/10`, breaking Lipschitz stability under docking perturbations); (3) **Exact E(3) Rigid-Motion Invariance & Pharmacological Chirality Blindness (Eqs. 1, 2, 6)**: prove full `O(3) ⋉ ℝ³` invariance of pairwise Euclidean distances and bipartite centralities, while proving improper mirror reflection `M_z` (`det = -1`) negates 3D orientation `det3` and constructing an explicit chiral tetrahedral `(R)/(S)` ligand enantiomer pair (`det3 = +1` vs. `-1`) in a mirror-symmetric protein binding pocket with identically equal ligand centralities and identical protein-centrality multisets (all 8 DeepGGL statistics indistinguishable); (4) **Bipartite Handshaking, Harmonic-Mean Pooling & Eq. (6) Missing-Cutoff Erratum (Eqs. 6–7)**: prove exact equality `∑_{i ∈ V_{p,k}} C_{kk'}^{(p)}(r_i) = ∑_{j ∈ V_{l,k'}} C_{kk'}^{(l)}(r_j) = W_tot`, proving pooled sum `= 2 W_tot` and pooled mean `2 W_tot / (n_p + n_l)` equals the exact harmonic mean of the protein-side and ligand-side means; formally audit **Published Erratum 1** that Eq. (6) omits the cutoff constraint `‖r_i - r_j‖ ≤ c` (and shadows dummy index `t_{k'}` with unbound `t_j`), collapsing the 5, 10, and 15 Å multi-range channels identically (explicit `d = 8 Å` witness); (5) **Residual Block Bi-Lipschitz Stability & Scaled Dot-Product Attention (Eqs. 8–9)**: prove `y = F(x) + x` is injective whenever `F` is `L`-Lipschitz (`L < 1`), audit **Published Erratum 3** (Eq. 8 omits projection shortcuts despite channel changes `32 → 64 → 128`), and prove softmax positivity, row-stochasticity, shift invariance, convex-hull / `L_∞` non-expansiveness, constant-key uniform collapse, weighted-variance PSD Jacobian (`L_1` row bound `2 w_j(1 - w_j) ≤ 1/2`), and **Published Erratum 4** (1-token flattening collapses `Attention(Q, K, V) = V` identically, alongside Luong vs. Vaswani misattribution); (6) **Pearson–RMSE–MAE Exact Bounds, Invariance & Unique Minimizer (Eqs. 10–13)**: prove `-1 ≤ R_p ≤ 1`, `L ≥ 0`, positive affine invariance and negative sign flip of `R_p`, unique global minimizer `ŷ = y` iff `α < 1` (vs. zero-loss arbitrary-RMSE shift degeneracy at `α = 1`), and sharp `MAE ≤ RMSE ≤ √n MAE` with equality witnesses; (7) **Composite Loss Non-Convexity, Zero-Variance Singularity & Unit-Scaling Drift (Eqs. 10–11, Published Erratum 5)**: prove `0/0` undefined singularity on constant predictions `ŷ = c · 1`, prove `L(y, ·; α)` is **strictly non-convex in `ŷ` for EVERY `α ∈ (0, 1]`** via a uniform 4-point Pythagorean witness (gap `≈ 0.1982` at DeepGGL's `α = 0.7`), and prove exact unit-scaling drift `α' = α / (α + (1 - α)λ)` (`pKd → kcal/mol` with `λ = 1.3633` shifts `α = 0.7` to `70000/110899 ≈ 0.6312 < 0.64`).",
+  "equations": [
+    "Φ_E(d; η) = exp(-(d/η)^κ) < (1 + (d/η)^κ)⁻¹ = Φ_L(d; η)  (d > 0);   0 < d_L* = η((κ-1)/(κ+1))^{1/κ} < d_E* = η((κ-1)/κ)^{1/κ} < η  (κ > 1)",
+    "C_{kk'}^{(cut)}(r_i) = ∑_{(r_j, t_j) ∈ V_l} Φ(‖r_i - r_j‖; η_{kk'}) · 1_{t_j = t_{k'}} · 1_{‖r_i - r_j‖ ≤ c},   (2 W_tot)/(n_p + n_l) = 2 / ((W_tot/n_p)⁻¹ + (W_tot/n_l)⁻¹)",
+    "MAE(y, ŷ) ≤ RMSE(y, ŷ) ≤ √n · MAE(y, ŷ);   L(λy, λŷ; α) = (α + (1-α)λ) · L(y, ŷ; α / (α + (1-α)λ))",
+    "∀ α ∈ (0, 1],  ∃ y, ŷ₁, ŷ₂ ∈ ℝ⁴:  L(y, (ŷ₁ + ŷ₂)/2; α) > (L(y, ŷ₁; α) + L(y, ŷ₂; α))/2   (strict non-convexity)"
+  ],
+  "open_question": "Designing docking-pose-free, SE(3)-equivariant (chirality-sensitive) and C¹-smooth cutoff-tapered bipartite geometric graph representations—together with permutation-equivariant atom-type aggregation (avoiding arbitrary 74 × 112 2D grid reshaping), dimensionally consistent convex surrogate losses free of Pearson zero-variance singularities, and finite-sample generalization bounds under novel scaffold and temporal PDBbind distribution shift—remains open.",
+  "open_question_ko": "사전 도킹 포즈에 의존하지 않으면서 키랄성(거울상이성질체)을 구분하는 SE(3)-동변·C¹ 매끄러운 컷오프 테이퍼 이분 기하 그래프 표현, 임의의 74 × 112 2D 격자 재배열을 대체하는 원자유형 치환-동변 집계, 피어슨 영분산 특이점과 단위 의존성이 없는 차원 일관 볼록 대리손실, 그리고 신규 화학골격 및 시계열 분포 이동(PDBbind holdout)에서의 유한표본 일반화 오차 보장을 확립하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete biophysical witness in Lean 4 and SymPy: C–C van der Waals characteristic scale charDist 1 (17/10) (17/10) = 17/5 Å, strictly positive exponential and Lorentz kernel weights at short-range cutoff c = 5 Å (phiLorentz 5 (17/5) 2 = 289/914), exact tensor reshape 37 * 28 * 8 = 74 * 112 = 8,288, and 4-sample affinity vector witnessY = (1, 1, -1, -1) with centeredSumSq = 4, pearsonR = 1, rmse = 0, and compositeLoss (7/10) = 0."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GeometricGraphBipartiteAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GeometricGraphBipartiteAffinity.lean"
+    ],
+    "certificate_script": "certificates/geometric-graph-based-deep-12859025063472/verify.py",
+    "certificate_json": "certificates/geometric-graph-based-deep-12859025063472/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "DeepGGL bipartite geometric graph drug-target affinity model: radial kernels, E(3)/chirality analysis, handshaking, residual/attention & Pearson-RMSE composite loss",
+      "label_ko": "DeepGGL 이분 기하 그래프 약물-표적 친화도 모형: 방사기저 커널·E(3)/키랄성·이분 합동·잔차/어텐션 및 Pearson-RMSE 손실 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Eqs. (1)–(13) and 6 published-paper errata/audits proved in Lean 4 & SymPy; chirality-sensitive SE(3)-equivariant docking-free representations and out-of-distribution generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of radial kernel dominance/inflection, cutoff discontinuity, E(3) invariance & chirality blindness, handshaking & Eq. (6) erratum, residual/attention, MAE-RMSE & composite loss non-convexity (7 solution_* theorems)",
+      "label_ko": "방사기저 커널 지배·변곡점·컷오프 불연속·E(3) 불변성과 키랄성 맹점·이분 합동 및 Eq. (6) 오류·잔차/어텐션·MAE-RMSE 및 복합손실 비볼록성 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GeometricGraphBipartiteAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and numerical verification of all 7 theorem suites, 6 published errata, and benchmark Tables 1–5 consistency",
+      "label_ko": "7개 핵심 정리군·원논문 6개 오류 감사 및 벤치마크 표 1–5 정합성에 대한 SymPy 기호·수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/geometric-graph-based-deep-12859025063472/verify.py",
+      "note": "Reproducible SymPy + Python verification (8 check groups) with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Docking-free SE(3)-equivariant (chirality-aware) smooth-cutoff geometric graphs and finite-sample OOD generalization bounds for binding affinity",
+      "label_ko": "도킹 비의존 SE(3)-동변(키랄성 인지) 매끄러운 컷오프 기하 그래프 및 분포 외 결합친화도 일반화 오차 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open geometric deep learning and computational pharmacology problem extending Rana, Mukta & Nguyen (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12859-025-06347-2",
+    "upstream_url": "https://doi.org/10.1186/s12859-025-06347-2",
+    "note": "Original BioProblems formalization and analytical audit of Rana, Mukta & Nguyen (2025), BMC Bioinformatics 27:19 (PMC12831358, PMID:41413775, DOI:10.1186/s12859-025-06347-2), authored by @dr-jun. Documents 6 rigorously verified published errata/structural limitations: (1) Eq. (6) completely omits the cutoff constraint ||r_i - r_j|| <= c stated in prose (collapsing the 5, 10, and 15 Å multi-range channels identically) and shadows dummy index t_{k'} while leaving t_j unbound in delta(t_j = t_{k'}); (2) Eq. (2) hard distance truncation without a smooth envelope creates a strictly positive jump discontinuity Phi(c; eta) > 0 at every c > 0 (losing 289/914 ~ 31.6% of max C–C Lorentz weight at c = 5 Å), defines E_{pl} as a set of scalar weights (collapsing equidistant edges, with prose '<' vs. Eq. '<='), and Eq. (7) defines C_{kk'} as a set rather than multiset (and lists 7 statistics vs. 8 with 'count' in Par 12); (3) Eq. (8) writes an unprojected identity skip y = F(x) + x despite channel dimensions changing 32 -> 64 -> 128 across the two residual blocks; (4) Eq. (9) misattributes Vaswani scaled dot-product attention softmax(Q K^T / sqrt(d_k)) V to Luong [37] (and Keras Attention defaults to unscaled Q K^T), and single-token flattening collapses attention identically to V; (5) Eqs. (10)–(11) lack denominator regularization (0/0 singularity on constant predictions), are strictly non-convex in yhat for every alpha in (0, 1] (uniform 4-point Pythagorean witness), and add dimensionless 1 - R_p to unit-bearing RMSE so converting pKd to kcal/mol (factor 1.3633) shifts alpha = 0.7 to 70000/110899 ~ 0.6312; (6) Tables 2–3 vs. Par 27–30 prose claim DeepGGL achieves best error metrics over EIGN on CASF-2016/2013 despite EIGN attaining lower RMSE in both tables (1.131 < 1.150 and 1.249 < 1.288), Par 42 says DeepGGL_l trails DeepGGL_s on CASF-2013 despite higher R_p (0.8201 > 0.8146), and Par 48 removing both residual+attention yields higher CASF-2016 R_p (0.861) than removing residual alone (0.857)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

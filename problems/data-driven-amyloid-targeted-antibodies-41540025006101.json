@@ -1,0 +1,126 @@
+{
+  "id": "data-driven-amyloid-targeted-antibodies-41540025006101",
+  "title": "Data-driven modeling of amyloid-β targeted antibodies for Alzheimer's disease",
+  "title_ko": "[생화학] 알츠하이머병 아밀로이드-β 표적 항체 데이터기반 동역학 모형: 화학양론·전역안정성·조립양성성·항체효능·폰트랴긴 최적제어 및 식별가능성 형식검증과 오류감사",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "neuroscience",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Rabiei K, Petrella JR, Lenhart S, Liu C & Hao W (2025), Data-driven modeling of amyloid-β targeted antibodies for Alzheimer's disease, npj Systems Biology and Applications, doi:10.1038/s41540-025-00610-1",
+    "authors": [
+      "Rabiei K",
+      "Petrella JR",
+      "Lenhart S",
+      "Liu C",
+      "Hao W"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41540-025-00610-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-025-00610-1",
+    "target_ref": "npj Systems Biology and Applications · PMC12638957 · PMID:41271757 · Eqs. (1)–(17), Tables 1–9, Algorithm 1"
+  },
+  "biological_context": "Alzheimer's disease (AD) is driven by the multi-stage aggregation of amyloid-β (Aβ) peptides from soluble monomers (M) through dimers (D), trimers (T), fibrillar oligomers/protofibrils (P), and toxic non-fibrillar/high-molecular-weight oligomers (N) to insoluble amyloid plaques/fibrils (F). Rabiei et al. (2025, npj Systems Biology and Applications, PMC12638957) formulate a 6-compartment ODE model combining mass-action kinetics for (M, D, T) with coarse-grained dynamics for (P, N, F), calibrate it to Thioflavin-T (ThT) Aβ42 aggregation curves across 10 initial monomer concentrations (1.1–5 μM) via Sobol sensitivity and spectral practical identifiability, and embed clinical plaque-clearance and ARIA-E incidence data for three anti-Aβ monoclonal antibodies (Donanemab, Lecanemab, and Aducanumab) into a Pontryagin optimal control framework balancing amyloid clearance against dose-dependent ARIA-E safety risks.",
+  "biological_context_ko": "알츠하이머병(AD)은 가용성 아밀로이드-β(Aβ) 단량체(M)가 이합체(D)·삼합체(T)·원섬유전구체(P)·독성 비섬유성/고분자 올리고머(N)를 거쳐 불용성 아밀로이드 섬유/플라크(F)로 응집하는 다단계 과정을 중심으로 진행됩니다. Rabiei 등(2025, npj Systems Biology and Applications, PMC12638957)은 (M, D, T)의 질량작용 동역학과 (P, N, F)의 조립화(coarse-grained) ODE를 결합한 6-구획 모형을 제시하고, 10가지 초기 단량체 농도(1.1–5 μM)의 ThT Aβ42 실험데이터에 대한 Sobol 민감도·스펙트럼 실용식별가능성 보정과 도나네맙·레카네맙·아두카누맙 3종 항-Aβ 단일클론항체의 임상 플라크 제거율 및 ARIA-E 부작용 데이터를 결합한 폰트랴긴 최적제어 모형을 구축했습니다.",
+  "mathematical_statement": "For the 6-compartment Aβ aggregation, identifiability, and anti-Aβ antibody optimal control model of Rabiei et al. (2025, PMC12638957, Eqs. 1–17, Tables 1–9, Algorithm 1): (1) **Mass-Action Stoichiometry & Conservation Audit (Eqs. 1–4)**: audit published Eq. (2)'s omission of stoichiometric coefficients 2 on `2M ⇌ D` and 3 on `3M ⇌ T` (Erratum 1), proving that the published closed network satisfies `d(M + 2D + 3T)/dt = (k₁₂ M² - k₂₁ D) + 2(k₁₃ M³ - ε₁ T) > 0` on pure monomers and has `det(S_pub) = -1 ≠ 0` (zero nontrivial linear conservation laws; total mass rises to `2.522× M(0)` at Table 1 parameters), while proving exact closed-system mass conservation `d(M + 2D + 3T)/dt = 0`, exact open-system linear dissipation `≤ μ̂₁ - min(μ₁, μ₂, μ₃)(M + 2D + 3T)`, and Wegscheider detailed balance `k₁₂ k₂₃ ε₁ = k₂₁ ε₂ k₁₃` for the stoichiometrically repaired system; (2) **Global Equilibrium Uniqueness vs. Spurious Multistability & Calibration Audit (Eqs. 2–4)**: prove that for EVERY positive parameter vector `p ∈ ℝ_{>0}^{10}` the repaired system admits a UNIQUE positive equilibrium `(M*, D*, T*)` with `0 < M* < μ̂₁ / μ₁`, whereas the published Eqs. (2)–(4) admit **3 strictly distinct positive equilibria** (spurious multistability, proved via IVT on an explicit integer witness with roots in `(0,1), (1,2), (2,100)`); and audit the Eq. (2)/(4) steady-state parameter-estimation inconsistency (Erratum 2), proving `k₂₁ = k₁₂ (M^∞)²/D^∞` and `μ₃ = k₂₃ M^∞ D^∞ / T^∞` force `f_D(M^∞, D^∞, T^∞) = -((μ₃ - ε₂) T^∞ + μ₂ D^∞) < 0` across Tables 1 and 5; (3) **Coarse-Grained Positivity, Eq. (7) Quadratic Bound & Eq. (8) Factor-of-2 Errata (Eqs. 6–8)**: prove boundary positivity failure (`f_P(P=0) < 0` for `D > K₁`, `f_N(N=0) < 0` for `T > K₂`), negative steady states, and exact singularity `1 + N*/K₃ = 0` when `λ₂ T(T - K₂) = (μ₅ + u_A) K₃` (Erratum 3; drives `P, N, F < 0` at Table 1 values); prove via `T(K₂ - T) ≤ K₂²/4` that `K₂ ≤ 4×10⁻⁶` forces `T(K₂ - T) ≤ 4×10⁻¹² < 10⁻¹¹` and `K₂ < 2×10⁻⁶` forces `T(K₂ - T) < 10⁻¹²`, refuting Methods Eq. (7)'s claimed interval `[10⁻¹², 10⁻¹¹]` and estimate `≈ 10⁻¹¹` (Erratum 4, plus `M` vs `M²` unit error); prove Eq. (8) at `N = K₃` yields `λ₃ = 2 μ₆ F^∞ / P^∞ ∈ [1, 2] s⁻¹` at the paper's `P^∞ = 10⁻⁴, F^∞ = 1, μ₆ ∈ [5×10⁻⁵, 10⁻⁴]`, refuting the claimed `[0, 1]` range (Erratum 5, factor-of-2 omission plus Table 1 `M⁻¹ s⁻¹` unit mismatch); and prove nonnegative invariance and sharp upper bounds for the repaired cascade; (4) **Full 6×6 Jacobian Cascade Factorization & Unconditional Routh–Hurwitz Stability**: prove exact block factorization of `det(z I - J_full)` and prove unconditionally that `c₁ > 0, c₂ > 0, c₃ > 0, c₁ c₂ > c₃` for ALL `p ∈ ℝ_{>0}^{10}` via an exact positive monomial decomposition `(X, A₁, A₂, A₃, R)`, establishing `Re(z) < 0` for every complex eigenvalue of the 6×6 repaired Jacobian across all positive parameters and nonnegative constant doses `(u_D, u_L, u_A)`; (5) **Anti-Aβ Efficacy, Aducanumab Paradox & Eq. (17) SUVR Calibration (Eqs. 8, 15, 17)**: prove exact steady-state reduction `u_D/(μ₆ + u_D)` (`43/50 = 86%` at `U_max^D = (43/7) μ₆`), Lecanemab dual-target gain, and `D + L` combination dominance; prove that Eq. (8)'s inhibitory denominator `1 + N/K₃` (contradicting `P + N → F` in Eq. 5) induces paradoxical low-dose fibril elevation `F*(0,0,u_A) > F*(0,0,0)` iff `μ₅(1 + r_N)(μ₄ + μ₆) < μ₄ μ₆ r_N` (witness ratio `128/125 > 1`, impossible whenever `μ₅ ≥ μ₄ μ₆/(μ₄ + μ₆)`); and prove exact Eq. (17) calibration (`55/9` vs rounded `43/7` for Donanemab) plus the affine-offset attenuation identity `(Y_F - c₀)/Y_F` proving raw PET SUVR (`c₀ = 1`) underestimates Lecanemab 10 mg/kg biweekly `U_max^L` by an exact factor `133/8 = 16.625×`; (6) **Pontryagin Optimal Control & Algorithm 1 Erratum (Eqs. 15–16, Algorithm 1)**: prove global strong-convexity unique minimization of the combined Hamiltonian over `[0, U_max^D] × [0, U_max^L] × [0, U_max^A]`, exact Donanemab activation/saturation thresholds, and Algorithm 1 Step 5's exponent sign error `exp(+β_D t)` vs `exp(-β t)` (Erratum 6, distorting unconstrained control by `exp(2 β t) > 1` and violating `∂H/∂u_D = 0`); (7) **Spectral Identifiability Regularization & Eq. (14) UQ Subspace-Leakage Erratum (Eqs. 11–14)**: prove strict positive definiteness (`≥ min(λ_min, λ) ‖v‖²`) and identifiable-subspace invariance of Eq. (13), audit the missing factor `2` and left factor `U₁` in the gradient after Eq. (12), and prove that Eq. (14)'s multiplicative UQ perturbation `θ̃ ⊙ (1 + (U₂ᵀ)⁺ Ξ)` leaks `((θ₁ - θ₂)/2) ξ ≠ 0` into the identifiable subspace whenever `θ₁ ≠ θ₂` (Erratum 7).",
+  "equations": [
+    "d(M + 2D + 3T)/dt|_{pub,closed} = (k₁₂ M² - k₂₁ D) + 2(k₁₃ M³ - ε₁ T),   det(S_pub) = -1 ≠ 0;   d(M + 2D + 3T)/dt|_{rep} = μ̂₁ - μ₁ M - 2 μ₂ D - 3 μ₃ T",
+    "T(K₂ - T) ≤ K₂²/4 ≤ 4×10⁻¹² < 10⁻¹¹ (K₂ ≤ 4×10⁻⁶);   λ₃ = 2 μ₆ F^∞ / P^∞ ∈ [1, 2] s⁻¹ (N^∞ = K₃, P^∞ = 10⁻⁴, F^∞ = 1, μ₆ ∈ [5×10⁻⁵, 10⁻⁴])",
+    "det(z I - J_full) = (z³ + c₁ z² + c₂ z + c₃)(z + μ₄ + u_L + u_A)(z + μ₅ + u_A)(z + μ₆ + u_D + u_L + u_A),   c₁, c₂, c₃, c₁ c₂ - c₃ > 0  ⇒  Re(z) < 0",
+    "F*(0,0,u_A) < F*(0,0,0) ∀ u_A > 0  ⇔  μ₅(1 + r_N)(μ₄ + μ₆) ≥ μ₄ μ₆ r_N;   U_max^raw / U_max^{Y-c₀} = (Y_F - c₀)/Y_F (= 8/133 for Lecanemab 10 mg/kg biweekly)",
+    "u_D^{unc}(t) / u_D^{Alg1,unc}(t) = exp(2 β t) > 1;   U₁ᵀ (θ̃ ⊙ (1 + U₂ ξ) - θ̃) = ((θ₁ - θ₂)/2) ξ ≠ 0"
+  ],
+  "open_question": "Establishing global asymptotic stability (ruling out large-amplitude periodic orbits via a global Lyapunov function) and secondary-nucleation feedback coupling (fibril-catalyzed oligomer generation returning flux from F to M/D/T, noted in Discussion as causing lag-phase underestimation at low M(0)), as well as proving existence/uniqueness and global optimality of time-varying multi-antibody dosing schedules when patient-specific PK/PD compartments, Centiloid-harmonized clearance calibration, and nonlinear ARIA-E/ARIA-H immune-inflammation risk models are coupled together, remain open.",
+  "open_question_ko": "전역 리아푸노프 함수를 통한 대규모 주기해 부재 및 전역 점근안정성 규명, 저농도 M(0) 구간에서 지연기(lag phase) 과소추정의 원인으로 논의된 이차 핵형성(secondary nucleation: 섬유 F가 M/D/T 올리고머 생성을 촉매하는 역피드백) 결합 모형의 안정성·식별가능성 분석, 그리고 센틸로이드(Centiloid) 기준으로 정합된 항체 제거율·환자별 PK/PD 구획·비선형 ARIA-E/ARIA-H 면역염증 부작용 모형을 결합한 시변 병용투여 최적제어의 전역 최적성 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Table 1 / Methods biological and clinical witness in Lean 4 (`witnessMDT`, `witnessCoarse`, `witnessControl`) and SymPy: positive equilibrium denominator `eqDenom witnessMDT 1e-9 > 0`, strictly positive `eqD` and `eqT`, exact `43/50 = 86%` Donanemab steady-state fibril reduction at `U_max^D = (43/7) mu6`, and box-admissible Pontryagin optimal control `0 <= uDOpt <= U_max^D`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AmyloidAntibodyDataDrivenKinetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AmyloidAntibodyDataDrivenKinetics.lean"
+    ],
+    "certificate_script": "certificates/data-driven-amyloid-targeted-antibodies-41540025006101/verify.py",
+    "certificate_json": "certificates/data-driven-amyloid-targeted-antibodies-41540025006101/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Data-driven 6-compartment Aβ aggregation & anti-Aβ antibody optimal control model: stoichiometry, equilibrium uniqueness, positivity repair, 6×6 Routh–Hurwitz stability, efficacy/SUVR calibration, Pontryagin optimality & identifiability",
+      "label_ko": "알츠하이머병 6-구획 Aβ 응집·항-Aβ 항체 최적제어 모형: 화학양론·평형유일성·양성성 보정·6×6 Routh–Hurwitz 안정성·효능/SUVR 보정·폰트랴긴 최적성 및 식별가능성 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (stoichiometric conservation, global equilibrium uniqueness, unconditional 6×6 Routh–Hurwitz stability, positivity-repaired bounds, steady-state antibody efficacy & Aducanumab paradox threshold, Pontryagin strong-convexity optimality, and Eq. 13 spectral regularization) plus 7 rigorously audited published errata are formally proved in Lean 4 & SymPy; global Lyapunov stability, secondary-nucleation feedback, and Centiloid-harmonized PK/PD optimal control remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of stoichiometry conservation, uniqueness vs. spurious multistability, coarse-grained positivity & Eq. 7–8 errata, unconditional 6×6 Hurwitz stability, antibody efficacy/paradox/SUVR attenuation, Pontryagin optimality/Alg. 1 audit & identifiability/UQ leakage (7 solution_* theorems)",
+      "label_ko": "화학양론·평형유일성 대 가짜 다중안정성·조립양성성 및 식(7)–(8) 오류·무조건 6×6 Hurwitz 안정성·항체효능/역설/SUVR 감쇠·폰트랴긴 최적성/알고리즘1 오류·식별가능성/UQ 누출 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AmyloidAntibodyDataDrivenKinetics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy ODE verification of all 7 theorem suites and 7 published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 7개 오류 감사 항목에 대한 SymPy 기호 및 SciPy ODE 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/data-driven-amyloid-targeted-antibodies-41540025006101/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global Lyapunov asymptotic stability, secondary-nucleation feedback from F to M/D/T, and Centiloid-harmonized multi-antibody PK/PD optimal control with ARIA-E/ARIA-H risk",
+      "label_ko": "전역 리아푸노프 안정성, F→M/D/T 이차 핵형성 피드백 결합 모형 및 센틸로이드 정합 병용항체 PK/PD·ARIA-E/H 최적제어",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open systems pharmacology and Alzheimer's amyloid aggregation modeling problem extending Rabiei et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41540-025-00610-1",
+    "upstream_url": "https://doi.org/10.1038/s41540-025-00610-1",
+    "note": "Original BioProblems formalization and analytical audit of Rabiei et al. (2025), npj Systems Biology and Applications, PMC12638957, PMID:41271757, DOI:10.1038/s41540-025-00610-1 (Eqs. 1–17, Tables 1–9, Algorithm 1), authored by @dr-jun. Documents 7 rigorously verified published errata plus 2 structural modeling findings: (1) Eq. (2) omits stoichiometric factors 2 (2M ⇌ D) and 3 (3M ⇌ T), destroying closed-system monomer-mass conservation (det S_pub = -1, zero linear invariants, mass rises to 2.522x M(0) at Table 1 values) and inducing spurious 3-equilibrium multistability (vs. global uniqueness and unconditional 6x6 Routh-Hurwitz stability in the repaired system); (2) Methods Eq. (2)/(4) steady-state parameter formulas (k21 = k12 (M^inf)^2 / D^inf and mu3 = k23 M^inf D^inf / T^inf) force f_D = -((mu3 - eps2) T^inf + mu2 D^inf) < 0 in Eq. (3) across Tables 1 and 5; (3) Coarse-grained Eqs. (6)–(7) break nonnegativity whenever D > K1 or T > K2 (driving P, N, F strictly negative at Table 1 parameters and hitting a 1 + N/K3 = 0 singularity in Eq. 8 when N* = -K3); (4) Methods Eq. (7) claims K2 in (1e-6, 4e-6) maintains 1e-12 <= [T^inf](K2 - [T^inf]) <= 1e-11 and approximates it as 1e-11 (with wrong unit M instead of M^2), whereas T(K2 - T) <= K2^2/4 <= 4e-12 < 1e-11 for all K2 <= 4e-6 and < 1e-12 for all K2 < 2e-6; (5) Methods Eq. (8) sets K3 = N^inf to get (1/2) lam3 P^inf - mu6 F^inf = 0 and claims lam3 in [0, 1] at P^inf = 1e-4, F^inf = 1, mu6 in [5e-5, 1e-4], omitting the factor of 2 (true range is [1, 2] s^-1; Table 1 also prints wrong unit M^-1 s^-1); (6) Algorithm 1 Step 5 prints exp(+beta_D t) instead of exp(-beta t) in the denominator of u_D(t), shrinking unconstrained control by exp(2 beta t) (> 1e13 at beta = 2e-4 s^-1, T = 21.147 h) and violating dH/du_D = 0; (7) Eq. (14) multiplicative UQ perturbation theta_tilde * (1 + (U_2^T)^+ Xi) leaks ((theta_1 - theta_2)/2) xi != 0 into the identifiable subspace whenever theta_tilde has unequal entries, and the unnumbered gradient equation after Eq. (12) omits the factor 2 and left embedding U_1. Structural findings also formalized: Eq. (8)'s inhibitory denominator 1 + N/K3 (contradicting P + N -> F in Eq. 5) creates an exact Aducanumab paradoxical fibril-elevation regime (witness 128/125 > 1), and applying Eq. (17) to unshifted PET SUVR (floor c0 = 1) vs. zero-referenced Centiloids attenuates U_max^L by 133/8 = 16.625x for Lecanemab 10 mg/kg biweekly."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
