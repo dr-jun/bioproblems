@@ -1,0 +1,125 @@
+{
+  "id": "design-ligand-binding-proteins-atomic-240912080",
+  "title": "Design of Ligand-Binding Proteins with Atomic Flow Matching",
+  "title_ko": "[약리] 유연 리간드 결합 단백질 드노보 설계를 위한 원자 플로우 매칭(AtomFlow): SE(3) 몫공간 Kabsch 계량·키랄 컷로커스·조건부 벡터장 측지선·CFM-FM 기울기 동치성·FAPE 치환·단백질 프레임 그람-슈미트 및 원논문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Liu J, Li S, Shi C, Yang Z & Tang J (2024), Design of Ligand-Binding Proteins with Atomic Flow Matching, arXiv:2409.12080",
+    "authors": [
+      "Junqi Liu",
+      "Shaoning Li",
+      "Chence Shi",
+      "Zhi Yang",
+      "Jian Tang"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2409.12080",
+    "url": "https://arxiv.org/abs/2409.12080",
+    "target_ref": "arXiv:2409.12080 (q-bio.BM) · Sections 3–5, Eqs. (1)–(11), Propositions 1–2, Algorithms 1–2, Table 1, Appendices A.1–A.5"
+  },
+  "biological_context": "De novo design of small-molecule-binding proteins is central to drug carrier engineering, biocatalysis, and biosensor development, yet existing all-atom generative frameworks such as RFDiffusionAA assume the bound 3D conformer of the target ligand is already known and rigid—ignoring induced-fit ligand deformation upon pocket binding (e.g., coagulation factor XIa ligand OQO and flexible 33-heavy-atom Hsp90 inhibitor luminespib, PDB 2GJ). Liu, Li, Shi, Yang & Tang (2024, arXiv:2409.12080) introduce AtomFlow, representing protein residues (Cα atoms + local SE(3) backbone frames from N–Cα–C) and ligand heavy atoms (atomic coordinates + canonical-rank triplet frames) as N = N_p + N_m unified biotokens. AtomFlow co-generates flexible ligand conformers and full protein binder backbones from the 2D chemical graph alone via an SE(3)-equivariant Evoformer/IPA structure-prediction network trained with rectified atomic flow matching on the quotient space R^{N×3}/SE(3) and a multi-scale FAPE objective (protein–protein, protein–ligand, ligand–ligand) over SCOPe (v2.08) and PDBBind (2020), matching RFDiffusionAA in silico on SAM, FAD, IAI, and OQO (Table 1) and outperforming it when the bound ligand structure is unknown (2GJ).",
+  "biological_context_ko": "저분자 리간드에 결합하는 단백질을 처음부터(de novo) 설계하는 문제는 약물 전달체, 생촉매, 바이오센서 개발의 핵심 난제이지만, 기존 RFDiffusionAA 등은 리간드의 결합 상태 3차원 구조가 이미 알려져 있고 강체(rigid)라고 가정하여 결합 시 일어나는 리간드 유도 적합 변형(예: 혈액응고인자 XIa 결합 리간드 OQO, 33개 중원자를 가진 유연 Hsp90 저해제 luminespib PDB 2GJ)을 반영하지 못합니다. Liu, Li, Shi, Yang & Tang(2024, arXiv:2409.12080)은 단백질 잔기(Cα 좌표 및 N–Cα–C 국소 SE(3) 프레임)와 리간드 원자(원자 좌표 및 정규 순위 삼중원자 프레임)를 N = N_p + N_m개의 통합 바이오토큰(biotoken)으로 표현하는 AtomFlow를 제안했습니다. AtomFlow는 2차원 분자 그래프만으로 SE(3) 등변 구조예측망과 R^{N×3}/SE(3) 몫공간 위 원자 플로우 매칭 및 다중스케일 FAPE 손실(단백질-단백질, 단백질-리간드, 리간드-리간드)을 이용해 유연 리간드 입체구조와 전체 결합 단백질 골격을 공동 생성하며, SAM·FAD·IAI·OQO 벤치마크(Table 1)와 미지 결합구조(2GJ) 실험에서 경쟁력을 입증했습니다.",
+  "mathematical_statement": "For the atomic flow-matching protein–ligand co-generation framework of Liu et al. (2024, arXiv:2409.12080, Sections 3–5, Eqs. 1–11, Propositions 1–2, Algorithms 1–2, Table 1, Appendices A.1–A.5): (1) **SE(3) Rigid-Motion Group, Distance-Map Invariance & Optimal Kabsch Translation (Secs. 3.1, 4.1, 4.3 Eq. 6)**: prove exact SE(3) group action laws, exact SE(3)-invariance of the pairwise binned distance map `||x_i - x_j||^2`, squared Euclidean distance, and RMSD, the exact Pythagorean centroid–translation decomposition `||R y + t - x||^2 = ||R ỹ - x̃||^2 + N ||t - (x̄ - R ȳ)||^2` proving `t*(R) = x̄ - R ȳ` is the unique optimal Kabsch translation, and the exact Kabsch trace-maximization identity `||R ỹ - x̃||^2 = ||x̃||^2 + ||ỹ||^2 - 2 tr(R H)`; (2) **Quotient Metric on `R^{3N}/SE(3)`, Chiral Enantiomer Separation & Published Erratum 3 (Sec. 4.1 Eq. 3, Prop. 1, App. A.3 Eq. `nabla_d`)**: prove compactness of `SO(3)` and exact Kabsch minimizer attainment for all `N`, strengthen Proposition 1 Conditions 1–2 to full metric axioms on `R^{3N}/SE(3)` (non-negativity, `d(x, y) = 0 ⇔ ∃ g ∈ SE(3), g · y = x`, symmetry, triangle inequality, double-sided SE(3)-invariance) plus the exact `1/√N` RMSD-vs-Euclidean scaling discrepancy (`se3RMSD = se3Dist / √N`), prove the polynomial `SO(3)` trace identity `(1 + tr R)(3 - tr R) = ||R - R^T||_F^2 / 2 ≥ 0` implying `-1 ≤ tr R ≤ 3` and strict chiral enantiomer separation (`d_E(3)(tetraL, tetraD) = 0` vs `d_SE(3)(tetraL, tetraD) = 4`, `RMSD = 2`), and prove **Published Erratum 3** (App. A.3 Eq. `nabla_d` drops the minus sign in `∇_x ||y' - x|| = (x - y')/||y' - x||` and prints an ill-typed vector `≥ 0`, while on full-rank chiral enantiomers `(tetraL, tetraD)` distinct rotations `rotX180 ≠ rotY180` attain the same global minimum `16` and `ε ↦ d_SE(3)(tetraL + ε v, tetraD)` is strictly non-differentiable at `ε = 0`, falsifying Proposition 1 Condition 3 on the cut locus); (3) **Conditional Vector Field, Linear Kabsch Geodesics, Cut-Locus Escape & Exact Euler Sampler (Sec. 4.1 Eq. 4, Sec. 4.4 Alg. 1 & Eq. 11, App. A.3 Eq. `cvf-apx`)**: prove `d/dt log(1 - t) = -1/(1 - t)` and the double-sign-cancellation audit (repaired `gradDistTrue` recovers `u_t = (y' - x)/(1 - t)`, whereas printed `gradDistPrinted` yields repulsive `-u_t`), prove Kabsch optimality preservation along `x(t) = (1 - t) x_0' + t x_1` giving exact linear premetric decay `d_SE(3)(x(t), x_1) = (1 - t) d_SE(3)(x_0', x_1)` AND immediate cut-locus escape (`SE3.id` is the unique Kabsch minimizer for all `t ∈ (0, 1]` on any non-collinear complex `x_1`), prove exact ODE satisfaction `dx/dt = u_t(x(t) | x_1)`, zero-truncation-error exactness of the Euler update Eq. (11), and exact SE(3)-equivariance of both `u_t` and `eulerStep`; (4) **CFM–FM Gradient Equivalence & Published Errata 1–2 (Sec. 3.2 Eqs. 1–2, Sec. 4.1 Eq. 5)**: prove the exact squared-`L^2` bias–variance decomposition `L_CFM^sq = L_FM^sq + Var(u_t)` and identical `θ`-gradients under `p_t(x)`, prove **Published Erratum 2a** (Sec. 3.2 Eq. 2 & Sec. 4.1 Eq. 5 omit the square `^2` on `||v̂_t - u_t||`, falsifying gradient equivalence: for `w = (2/3, 1/3), u = (0, 3)` at `θ = 1/2`, `d L_CFM / dθ = +1/3` vs `d L_FM / dθ = -1` with median `0` vs mean `1`; for symmetric `u = (-1, 1)`, `d L_CFM / dθ = 0` vs `d L_FM / dθ = +1`), prove **Published Erratum 2b** (Sec. 3.2 line 36 evaluates `L_FM` under `p_data(x)` rather than `p_t(x)`, breaking gradient equivalence even for squared losses), and prove **Published Erratum 1** (Eq. 1 omits `|...|` around `det(∂φ_t^{-1}/∂x)`, yielding strictly negative density `-p_0(-x) < 0` on chiral reflections `-I_3 ∈ O(3) \\ SO(3)`); (5) **CFM-to-FAPE Substitution, Proposition 2 & Published Erratum 4 (Sec. 4.4 Eq. 9, App. A.4)**: prove the Jensen bound `fapePrinted ≤ fapeTrue`, exact SE(3)-invariance and zero-loss characterization for repaired FAPE (norm inside the frame average) with consistent frames, prove **Published Erratum 4** (App. A.4 line-82 places the norm outside the frame average, so on the 2-atom witness `[-3, 3]` vs `[-5, 5]` with opposing Pythagorean `(3/5, ±4/5)` frame rotations, `fapePrinted = 0` identically while `d_SE(3) = 2√2 > 0` and `fapeTrue = 4√2 > 0`, directly falsifying Proposition 2 as printed), and prove repaired FAPE and `d_SE(3)` disagree away from zero loss when frames are perturbed (`d_SE(3) = 0` vs `fapeTrue > 0`); (6) **Protein/Ligand Local Frames, Gram–Schmidt Equivariance & Published Erratum 5 (App. A.1–A.2)**: prove **Published Erratum 5** (App. A.1's unorthogonalized normalized `Cα → N` and `Cα → C` axes plus cross product satisfy `(M^T M)_{0,1} = cos θ` and `det M = sin^2 θ`, failing orthogonality and `SO(3)` membership iff `θ ≠ 90°`, verified on the `sp^3` tetrahedral witness `cos θ = -1/3, det = 8/9`), and prove repaired Gram–Schmidt `rigidFrom3Points` yields exact `R^T R = I_3`, `det R = 1`, and global SE(3)-equivariance (with reflection handedness inversion); (7) **Gaussian Continuity Equation, Multi-Scale Biotoken FAPE & Table 1 Audit (Secs. 3.2, 4.4 Eq. 10, 5.2)**: prove the exact continuity PDE `∂_t p_t + ∂_x(p_t u_t) = 0` for the atomic Gaussian path (`σ_data = 10`), exact multi-scale pair decomposition `N^2 = N_p^2 + 2 N_p N_m + N_m^2` (`200^2 > 36 × 33^2` on luminespib `2GJ`) and `Z_pp / Z_ll` sensitivity boost, two-stage loss monotonicity, and exact Table 1 scRMSD macro-averages (`AtomFlow-H 57/100`, `AtomFlow-N 50/100`, `RFDiffusionAA 52/100`, `RFDiffusion 13/40 = 0.325 → 0.33`) and unseen-ligand averages (`IAI, OQO`: `66/100 > 56/100 > 45/100 > 38/100`).",
+  "equations": [
+    "||R y + t - x||^2 = ||R ỹ - x̃||^2 + N ||t - (x̄ - R ȳ)||^2 = ||x̃||^2 + ||ỹ||^2 - 2 tr(R H) + N ||t - t*(R)||^2",
+    "(1 + tr R)(3 - tr R) = (R_{21} - R_{12})^2 + (R_{02} - R_{20})^2 + (R_{10} - R_{01})^2 ≥ 0   ⇒   -1 ≤ tr R ≤ 3",
+    "d_SE(3)(x(t), x_1) = (1 - t) d_SE(3)(x_0', x_1),   dx/dt = (x_1 - x)/(1 - t),   x_{t_{i+1}} = x_{t_i} + ((t_{i+1}-t_i)/(1-t_i))(x_1 - x_{t_i})",
+    "∑ w_k ||v - u_k||^2 = ||v - ū||^2 + ∑ w_k ||u_k - ū||^2   (fails for unsquared ||v - u_k||: +1/3 ≠ -1)",
+    "∂_t p_t(x|x_1) + ∂_x [p_t(x|x_1) (x_1 - x)/(1 - t)] = 0,   det(M_raw) = 1 - cos^2 θ = sin^2 θ = 8/9 < 1 (sp^3)"
+  ],
+  "open_question": "Establishing non-asymptotic Wasserstein/KL convergence guarantees for quotient-space R^{N×3}/SE(3) atomic flow matching trained with the surrogate multi-scale FAPE objective (quantifying approximation bias between FAPE gradients and true squared-L2 CFM vector-field gradients near the SE(3) cut locus), certifying chemical validity (steric clash avoidance, bond-length/chirality conservation, PoseBusters pass guarantees) along finite-step Euler trajectories, and proving theoretical generalization bounds for co-designing high-affinity protein binders for novel flexible drug-like ligands from 2D molecular graphs alone remain open.",
+  "open_question_ko": "SE(3) 컷로커스(cut locus) 근방에서 대리 다중스케일 FAPE 손실의 기울기와 참 제곱-L2 조건부 플로우 매칭 벡터장 기울기 사이의 근사 편향을 정량화한 몫공간 R^{N×3}/SE(3) 원자 플로우 매칭의 비점근적 Wasserstein/KL 수렴 보장, 유한 스텝 오일러 적분 궤적에서의 화학적 타당성(입체충돌 회피, 결합길이·키랄성 보존, PoseBusters 통과) 형식 보장, 그리고 2차원 분자 그래프만으로 미지 유연 약물 리간드에 고친화도 결합 단백질을 공동 설계할 때의 일반화 오차 한계 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete 3D biomolecular and errata witnesses in Lean 4 (`tetraL`, `tetraD`, `rotX180`, `rotY180`, `tetraCutDir`, `rotPythPlus`, `rotPythMinus`, `fapeCounterX1`, `fapeCounterXHat`, `fapeCounterT`, `fapeCounterTHat`, `peptideN`, `peptideCa`, `peptideC`, `atomFlowSigmaData = 10`) and SymPy+SciPy: exact chiral tetrahedral separation `d_E(3) = 0` vs `d_SE(3) = 4` (`RMSD = 2`), cut-locus opposing slopes `≤ -3` vs `≥ +3` (`±4.0` numerically), FAPE line-82 cancellation `fapePrinted = 0` vs `d_SE(3) = 2√2` and `fapeTrue = 4√2`, exact sp^3 peptide backbone angle `cos θ = -1/3` (`109.47°`, `det M_raw = 8/9`), luminespib `2GJ` pair ratio `40000/1089 ≈ 36.73`, and exact Table 1 macro-averages (`0.57`, `0.50`, `0.52`, `0.325`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AtomicFlowLigandBinderDesign.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AtomicFlowLigandBinderDesign.lean"
+    ],
+    "certificate_script": "certificates/design-ligand-binding-proteins-atomic-240912080/verify.py",
+    "certificate_json": "certificates/design-ligand-binding-proteins-atomic-240912080/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Atomic Flow Matching (AtomFlow) for de novo flexible ligand-binding protein design: SE(3) quotient Kabsch metric, chiral cut-locus geometry, linear geodesic Euler exactness, CFM–FM gradient equivalence, FAPE substitution, Gram–Schmidt frames & verbatim errata audit",
+      "label_ko": "유연 리간드 결합 단백질 드노보 설계 원자 플로우 매칭(AtomFlow): SE(3) 몫공간 Kabsch 계량·키랄 컷로커스·선형 측지선 오일러 정확성·CFM-FM 기울기 동치성·FAPE 치환·그람-슈미트 프레임 및 원논문 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (SE(3) isometry & Pythagorean optimal Kabsch translation, quotient metric axioms & chiral tetrahedral cut-locus non-differentiability, conditional vector field double-sign-cancellation & Kabsch geodesic optimality / cut-locus escape / exact Euler sampler, squared-L2 CFM–FM gradient equivalence vs unsquared & p_data counterexamples & pushforward |det| erratum, repaired FAPE Proposition 2 vs line-82 norm-outside-sum cancellation counterexample, Gram–Schmidt SO(3) local frame equivariance vs Appendix A.1 unorthogonalized sp^3 failure, and Gaussian continuity PDE / multi-scale biotoken FAPE / Table 1 benchmark audit) plus 5 verbatim-verified published mathematical errata are formally proved in Lean 4 & SymPy+SciPy; surrogate FAPE-vs-CFM distributional convergence bounds and finite-step chemical validity guarantees remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 AtomFlow geometric/variational theorem suites and 5 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 AtomFlow 기하·변분 정리군 및 원논문 5개 수학적 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AtomicFlowLigandBinderDesign.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy/NumPy SVD Kabsch & ODE verification of all 7 theorem suites and 5 published-paper errata",
+      "label_ko": "7개 핵심 정리군, Kabsch SVD 정렬, ODE 적분 및 원논문 5개 오류 감사 항목에 대한 SymPy 기호 및 SciPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/design-ligand-binding-proteins-atomic-240912080/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 96390ac6202d)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Distributional convergence bounds for FAPE-surrogate atomic flow matching on R^{N×3}/SE(3) near cut loci and finite-step chemical validity / affinity guarantees for unseen flexible ligands",
+      "label_ko": "컷로커스 근방 FAPE 대리손실 원자 플로우 매칭의 분포 수렴 한계 및 미지 유연 리간드 대상 유한 스텝 화학 타당성·결합친화도 보장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational pharmacology and geometric generative modeling problem extending Liu et al. (2024, arXiv:2409.12080)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2409.12080",
+    "upstream_url": "https://arxiv.org/abs/2409.12080",
+    "note": "Original BioProblems formalization and verbatim LaTeX audit of Liu, Li, Shi, Yang & Tang (2024), Design of Ligand-Binding Proteins with Atomic Flow Matching (AtomFlow), arXiv:2409.12080 (q-bio.BM; Sections 3–5, Eqs. 1–11, Propositions 1–2, Algorithms 1–2, Table 1, Appendices A.1–A.5), authored by @dr-jun. Documents 5 rigorously proved verbatim mathematical published errata (verified directly against 3-preliminaries.tex, 4-method.tex, 5-experiment.tex, and 7-appendix.tex) plus minor verbatim editorial errata: (1) Erratum 1 (Sec. 3.2 Eq. 1, 3-preliminaries.tex line 25): pushforward density prints det[∂φ_t^{-1}/∂x] without absolute value bars |...|; on orientation-reversing maps such as chiral reflection -I_3 ∈ O(3)\\SO(3), the printed expression produces strictly negative density -p_0(-x) < 0; (2) Erratum 2 (Sec. 3.2 Eq. 2 & inline L_FM, 3-preliminaries.tex lines 33–36; propagated to Sec. 4.1 Eq. 5 & App. A.3–A.4): two compounding errors falsify the claimed CFM–FM gradient equivalence ∇_θ L_CFM = ∇_θ L_FM—(2a) omitting the exponent ^2 on the norm ||v̂_t - u_t|| makes L_CFM optimize the geometric median rather than the conditional mean (explicitly yielding opposite-sign derivatives +1/3 vs -1 at θ=1/2 for w=(2/3,1/3), u=(0,3), and 0 vs +1 for symmetric u=(-1,1)), and (2b) line 36 writes L_FM = E_{t, p_data(x)} instead of E_{t, p_t(x)}, breaking gradient equivalence even with squared norms; (3) Erratum 3 (Sec. 4.1 Eq. 3, Prop. 1 & App. A.3 Eqs. nabla_d, cvf-apx, 4-method.tex lines 25–35, 7-appendix.tex lines 39–56): conflates RMSD with Euclidean norm (missing 1/√N and writing single-argument RMSD(align_x(y)-x)), drops the minus sign in ∇_x ||y'-x|| = (x-y')/||y'-x|| while printing an ill-typed vector inequality ≥ 0, then drops a second minus sign in d/dt log(1-t) = -1/(1-t) so the two sign errors accidentally cancel in Eq. (cvf-apx), and ignores the SE(3) cut locus—even for full-rank 3D chiral enantiomers (tetraL, tetraD = -tetraL), align_x(y) is multi-valued (rotX180 ≠ rotY180 both give d^2 = 16) and ε ↦ d_SE(3)(tetraL + ε v, tetraD) is strictly non-differentiable at 0, falsifying Prop. 1 Condition 3 globally; (4) Erratum 4 (App. A.4 lines 79–84 & Prop. 2 lines 87–111; Sec. 4.4 line 90): the printed L_CFM-FAPE derivation places the norm outside the frame average ||(1/(1-t))(1/N)∑_i(align_{x_1,i}(x̂_1)-x_1)||, allowing opposing frame rotations (Pythagorean (3/5, ±4/5) on a stretched bond 10 vs 6) to cancel to fapePrinted = 0 while d_SE(3) = 2√2 > 0 and repaired fapeTrue = 4√2 > 0, directly contradicting Prop. 2; moreover the proof writes ⇔ in Eqs. (12)–(14) when only ⇒ was proved, and Sec. 4.4 overstates equal zero-loss sets as 'does not change the training objective'; (5) Erratum 5 (App. A.1 line 4): defines the protein frame from normalized Ca→N, normalized Ca→C, and their cross product as an 'orthogonal, right-handed coordinate system' without Gram–Schmidt orthogonalization; for any non-right bond angle θ ≠ 90° (including tetrahedral sp^3 peptide geometry cos θ = -1/3, θ ≈ 109.47°), (M^T M)_{0,1} = cos θ = -1/3 ≠ 0 and det M = sin^2 θ = 8/9 < 1, whereas repaired Gram–Schmidt guarantees R ∈ SO(3) and global SE(3)-equivariance. Minor verbatim editorial errata also noted in the arXiv source: Algorithm 1 line 110 writes align_x(x_0) with undefined x instead of align_{x_1}(x_0); Algorithm 2 line 129 writes x_{t_i+1} instead of x_{t_{i+1}}; Sec. 3.2 line 36 writes 'from p_0 to p_t' instead of 'from p_0 to p_1'; Sec. 4.1 line 41 calls the scalar loss L_CFM 'SE(3)-equivariant' instead of 'SE(3)-invariant'; Sec. 4.4 line 96 writes N(0, σ_data) for isotropic covariance σ_data^2 I; and Fig. 4 caption (5-experiment.tex line 86) writes 'high pdbTM, demonstrating high novelty' instead of 'low pdbTM'. Structural positive discoveries also proved in Lean 4: exact SO(3) polynomial trace identity (1 + tr R)(3 - tr R) = ||R - R^T||_F^2 / 2 ≥ 0, compactness-based Kabsch attainment strengthening Prop. 1 to a full quotient metric on R^{3N}/SE(3), exact Kabsch optimality preservation and immediate cut-locus escape for all t ∈ (0, 1] along x(t) = (1-t)x_0' + t x_1, and exact zero-truncation-error Euler flow sampling."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

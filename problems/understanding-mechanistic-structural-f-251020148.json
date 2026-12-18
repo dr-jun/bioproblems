@@ -1,0 +1,126 @@
+{
+  "id": "understanding-mechanistic-structural-f-251020148",
+  "title": "Understanding Mechanistic Role of Structural and Functional Connectivity in Tau Propagation Through Multi-Layer Modeling",
+  "title_ko": "[뇌과학] 알츠하이머병 타우 전파의 구조·기능 커넥톰 다층 연성 수송 및 LQR 최적제어 모형: 그래프 미적분·쌍층 에너지·초라플라시안 동기화 격차·폰트랴긴-리카티 vs 리아푸노프 불능성·단계별 전환 및 7대 원논문 오류 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Dan T, Huang X, Ding J, Zheng Y & Wu G (2025), Understanding Mechanistic Role of Structural and Functional Connectivity in Tau Propagation Through Multi-Layer Modeling, arXiv:2510.20148 (cs.LG, math.DS)",
+    "authors": [
+      "Tingting Dan",
+      "Xinwei Huang",
+      "Jiaqi Ding",
+      "Yinggang Zheng",
+      "Guorong Wu"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2510.20148",
+    "url": "https://arxiv.org/abs/2510.20148",
+    "target_ref": "arXiv:2510.20148 (cs.LG, math.DS) · Methods Eqs. (1)–(10), Sections 2.1–2.5, Section 3.1 (Table 1), Appendix B Eqs. (11)–(13)"
+  },
+  "biological_context": "Pathological tau aggregates propagate across large-scale Alzheimer's disease (AD) brain networks, yet how structural connectivity (SC, from diffusion MRI tractography) and functional connectivity (FC, from resting-state fMRI) jointly interact to drive regional tau accumulation remains poorly understood. Dan, Huang, Ding, Zheng & Wu (2025, arXiv:2510.20148) formulate a physics-informed bi-layer graph transport and closed-loop LQR optimal control model coupling SC-specific (`u_s`) and FC-specific (`u_f`) latent tau potentials across `N = 160` Destrieux cortical (`148`) and subcortical (`12`) parcels in longitudinal ADNI (839 tau-PET scans from 539 participants; 163 complete multi-modal DWI+fMRI+tau-PET subjects) and OASIS3 (81 multi-modal longitudinal subjects). The study reports regionally asymmetric dominance (FC-dominant in subcortical, insular, frontal, and temporal regions; SC-dominant in occipital, parietal, and limbic cortices), an age- and stage-dependent shift from early FC dominance to late SC dominance, pathway reconfiguration by APOE4 genotype and frontal amyloid-β burden, spatial alignment with an 18-gene Allen Human Brain Atlas (AHBA) salmon WGCNA module (CHUK, TMEM106B, MCL1, NOTCH1, TH), and structural equation mediation linking `u_s` and `u_f` to MMSE cognitive decline.",
+  "biological_context_ko": "병리적 타우 단백질 응집체는 알츠하이머병(AD)의 대규모 뇌 네트워크를 따라 전파되지만, 확산 MRI 기반 구조 연결성(SC)과 휴지기 fMRI 기반 기능 연결성(FC)이 어떻게 상호작용하여 영역별 타우 축적을 구동하는지는 충분히 규명되지 않았습니다. Dan, Huang, Ding, Zheng & Wu(2025, arXiv:2510.20148)는 종단 ADNI(539명 839회 타우 PET, 다중모달 완비 163명) 및 OASIS3(다중모달 81명) 코호트의 160개 뇌영역(Destrieux 피질 148 + 피질하 12) 위에서 SC 특이적(`u_s`) 및 FC 특이적(`u_f`) 잠재 타우 퍼텐셜을 결합한 물리정보 기반 쌍층 그래프 수송 및 폐루프 LQR 최적제어 모형을 제시했습니다. 연구는 영역별 비대칭 지배성(피질하·섬·전두·측두엽은 FC 우세, 후두·두정·변연엽은 SC 우세), 연령·병기 진행에 따른 초기 FC 우세에서 후기 SC 우세로의 전환, APOE4 유전자형 및 아밀로이드-β 부하에 의한 경로 재편, AHBA 18개 유전자 salmon 모듈(CHUK, TMEM106B, MCL1, NOTCH1, TH)과의 공간적 정합성, 그리고 `u_s`·`u_f`와 MMSE 인지저하 간의 매개 구조방정식을 보고했습니다.",
+  "mathematical_statement": "For the multi-layer structural-functional (SC–FC) tau transport and closed-loop LQR control framework of Dan, Huang, Ding, Zheng & Wu (2025, arXiv:2510.20148, Methods Eqs. 1–10, Sections 2.1–2.5, Section 3.1 Table 1, Appendix B Eqs. 11–13): (1) **Weighted SC/FC Graph Calculus, Dirichlet Energy & Published Erratum 1 (Eqs. 1–4)**: prove Laplacian symmetry (`Δ^T = Δ`), zero row/column sums, constant kernel `Δ(k · 1) = 0`, Dirichlet quadratic form `u^T Δ u = (1/2) Σ_{i,j} w_{ij} (u_i - u_j)^2 ≥ 0`, exact zero-energy characterization, trace identity `tr(Δ) = Σ_{i,j} w_{ij}`, Gershgorin max-degree bound `u^T Δ u ≤ 2 d_max ||u||^2`, and **Published Erratum 1**: verbatim substitution of Eq. (2) (`q = -c ∇u`, `(∇u)_{ij} = w_{ij}(u_i - u_j)`) into Eq. (1) (`∂u/∂t + div(q) = 0`) yields `+div(c ∇u) = +c Δ u` (the unstable backward heat equation with positive `L^2` energy growth `+c u^T Δ u > 0`), contradicting Eq. (3)'s printed `-div(c ∇u) = -c Δ u`; replacing `∇` by the forward edge gradient `(∇_fwd u)_{ij} = w_{ij}(u_j - u_i)` restores exact forward heat diffusion `-c Δ u`, mass conservation, and `L^2` dissipation; (2) **Coupled Bi-Layer Operator `A`, Mass-Balance Obstruction & Dissipativity Thresholds (Eqs. 5–6)**: prove exact `2N × 2N` block action `A = [[-Δ_s, λ_s M_s], [λ_f M_f, -Δ_f]]`, exact combined mass derivative `λ_s 1^T M_s u_f + λ_f 1^T M_f u_s` and iff conservation theorem (combined mass is conserved for all states iff every column of `λ_s M_s` and `λ_f M_f` sums to `0`), exact coupled `L^2` quadratic form, unconditional dissipativity under skew-symmetric coupling `λ_s M_s + λ_f M_f^T = 0`, sharp diagonal Cauchy–Schwarz / Young dissipativity threshold `(λ_s m_{s,i} + λ_f m_{f,i})^2 ≤ 4 μ_s μ_f`, and consensus-mode exponential instability `A(1, 1) = +λ(1, 1)` (`u^T A u = 2 n λ > 0`) under excitatory coupling `M_s = M_f = I, λ > 0`; (3) **Conservative Multiplex Supra-Laplacian Repair & SC–FC Synchronization Gap (Sec. 4.3, Sec. 2.4)**: for symmetric diffusive inter-layer exchange `L_supra = [[Δ_s + ω I, -ω I], [-ω I, Δ_f + ω I]]`, prove symmetry, global constant kernel, exact Dirichlet energy `u_s^T Δ_s u_s + u_f^T Δ_f u_f + ω ||u_s - u_f||^2 ≥ 0`, exact combined mass conservation with reciprocal layer transfer `dM_s/dt = -dM_f/dt = ω Σ_i(u_{f,i} - u_{s,i})`, exact SC–FC disagreement (`δ = u_s - u_f`) dissipation identity `δ^T (dδ/dt) = -δ^T ((Δ_s + Δ_f)/2) δ - 2 ω ||δ||^2 - (1/2) δ^T (Δ_s - Δ_f)(u_s + u_f)` proving persistent regional SC–FC dominance asymmetry requires topological mismatch `Δ_s ≠ Δ_f`, and effective parallel mean-connectome diffusion `(Δ_s + Δ_f)/2` on synchronized states; (4) **Published Errata 2 & 3 — Closed-Loop Control Eq. (7), Optimal Gain `K = -R^{-1} M P` & Pontryagin Optimality (Eqs. 7–9)**: prove **Erratum 2a** (Eq. 7 prints `+Δ u` instead of `-Δ u`, creating anti-diffusive instability `+u^T Δ u > 0`), **Errata 2b & 3a** (dimensional impossibility `2 N ≠ N` for every `N ≥ 1`, including `320 ≠ 160` on the Destrieux atlas, making `M = [M_s, M_f]` in Eq. 7 and `K = -R^{-1} M P` jointly non-conformable without transposing `B^T`), LQR stage-cost positivity and block value decomposition, and **Erratum 3b** (exact Pontryagin complete-the-square theorem `H(u, v, P u) = (1/2) u^T (CARE) u + (1/2) (v - v*)^T R_0 (v - v*)` proving the unique optimal feedback is `v* = -K* u` with `K* = +R_0^{-1} B^T P`, whereas the printed negative-sign gain `K_paper = -R_0^{-1} B^T P` yields destabilizing positive feedback `v_flip = -v*` strictly increasing both `H` and closed-loop `dV/dt` by `2 v*^T R_0 v*`); (5) **Published Erratum 4 — Eq. (10) Lyapunov vs. Algebraic Riccati Obstruction & CARE Resolution (Eq. 10)**: prove the exact 3-block matrix decomposition of Eq. (10) for `(P_{ss}, P_{ff}, P_{sf})`, autonomous cost-to-go identity `u^T P (A u) = -L(u_s, u_f)` showing Eq. (10) is a linear Lyapunov equation omitting `-P B R^{-1} B^T P`, **Published Erratum 4** (general zero-mode non-existence theorem proving NO matrix `P` solves Eq. 10 for any `Q, R > 0` whenever `A` has a zero eigenvector—including uncoupled Laplacians `λ_s = 0` or `λ_f = 0` and conservative supra-Laplacians—and NO `P ⪰ 0` solves Eq. 10 under excitatory `M_s = M_f = I, λ > 0`), plus exact closed-form resolution via both true nonlinear CARE `p(μ) = r (-μ + √(μ^2 + q/r)) > 0` (`p(0) = √(q r) > 0` stabilizing the singular zero mode to `-√(q/r) < 0`) and biological clearance-damped Lyapunov `p = q / (2(μ + γ)) > 0`; (6) **Stage-Dependent SC↔FC Dominance Crossover & Table 1 ADNI/OASIS3 Benchmarks (Sec. 2.4, Sec. 3.1)**: prove the exact early-FC to late-SC crossover time `t* = ln(a_f / a_s) / (r_f - r_s) > 0` (FC-dominant for `t < t*`, SC-dominant for `t > t*`), exact two-mode exponential ODE derivative and Hurwitz contrast-mode stability (`trace = -4`, `det = 47/16 > 0`) vs unstable consensus mode (`+1/4`) on `witnessCoupled2`, and exact Table 1 rational rankings, ablation gains (`1/3` vs SC-only and `36/67 > 53.7%` vs FC-only on ADNI; `9/98` and `59/415` on OASIS3), and `178/31 ≈ 5.74×` cross-cohort MAE ratio; (7) **Published Errata 5, 6 & 7 + Appendix B Normalization & AHBA Differential Stability (Secs. 2.1–2.4, App. B)**: prove **Erratum 5** (Sec. 2.2 unnormalized neighbor sum introduces degree bias `(|N(i)| - 1) c` on constant fields), **Erratum 6** (Sec. 2.1 ADNI diagnostic participant sum `54 + 157 + 117 + 60 + 145 + 14 = 547 ≠ 539` despite matching `839` scans, and Sec. 2.3 `r^2 < r` variance-explained gap: `0.855^2 = 73.1025%`, `0.835^2 = 69.7225%`), **Erratum 7** (Sec. 2.4 non-negative LASSO prints conflicting `18 × N` vs `N × G` dimensions and omits `β ≥ 0`, strictly altering the unique 1D minimizer from `β_unc < 0` to `β_+* = 0` whenever `s_{xy} < -n λ < 0`), plus Appendix B robust-sigmoid `(0, 1)` strict monotonicity, min-max `[0, 1]` bounds, and AHBA `C(6, 2) = 15`-pair differential stability `[-1, 1]` bounds.",
+  "equations": [
+    "u^T Δ u = (1/2) Σ_{i,j} w_{ij}(u_i - u_j)^2 ≥ 0,   -div(-c ∇_paper u) = +c Δ u ≠ -c Δ u",
+    "u^T A u = -u_s^T Δ_s u_s - u_f^T Δ_f u_f + u_s^T (λ_s M_s + λ_f M_f^T) u_f,   (λ_s m_{s,i} + λ_f m_{f,i})^2 ≤ 4 μ_s μ_f",
+    "δ^T (dδ/dt) = -δ^T ((Δ_s + Δ_f)/2) δ - 2 ω ||δ||^2 - (1/2) δ^T (Δ_s - Δ_f)(u_s + u_f)   (δ = u_s - u_f)",
+    "H(u, v, P u) = (1/2) u^T (P A + A^T P - P B R^{-1} B^T P + Q_0) u + (1/2) (v - v*)^T R_0 (v - v*),   K* = +R_0^{-1} B^T P",
+    "A v = 0 ∧ (v_s^T Q v_s + v_f^T R v_f ≠ 0) ⇒ ¬∃ P, P A + A^T P + diag(Q, R) = 0;   p_CARE(μ) = r(-μ + √(μ^2 + q/r))"
+  ],
+  "open_question": "Establishing identifiability, invertibility, and stability guarantees for the learned nonlinear latent encoder–decoder φ(x) = u_s + u_f coupling heterogeneous 160-ROI human SC and FC connectomes under noisy longitudinal tau PET and short 1–2 year follow-up intervals, formulating a well-posed sparse-actuation Continuous-Time Algebraic Riccati Equation (CARE) that integrates biophysical tau clearance, amyloid-β forcing, and APOE4-dependent coupling shifts while guaranteeing global non-negativity of tau SUVR trajectories, and proving causal identifiability of bidirectional u_s ↔ u_f → MMSE mediation under unobserved neurodegeneration confounders remain open.",
+  "open_question_ko": "잡음이 있는 종단 타우 PET 및 짧은 1~2년 추적 간격 하에서 이질적인 160개 인간 뇌영역 SC·FC 커넥톰을 결합하는 학습형 비선형 잠재 사상 φ(x) = u_s + u_f의 식별성·가역성·안정성 규명, 타우 SUVR의 전역 비음성을 보장하면서 생물물리적 제거율·아밀로이드-β 외력·APOE4 의존 연성 변화를 통합한 희소 제어 기반 정합 연속시간 대수 리카티 방정식(CARE) 설계, 그리고 미관측 신경퇴행 교란변수 하에서의 양방향 u_s ↔ u_f → MMSE 인과 매개 식별성 증명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete 2-ROI and 3-ROI asymmetric structural/functional connectome witnesses (`witnessSC2`, `witnessFC2`, `witnessSC3`, `witnessFC3`), coupled bi-layer witness (`witnessCoupled2`), and Table 1 ADNI/OASIS3 benchmark witnesses (`witnessADNI_Ours`, `witnessOASIS3_Ours`) in Lean 4 (`theorem nonvacuous`) and SymPy+SciPy: Laplacian traces `1, 3, 4, 6`, exact zero-mode CARE solution `scalarCareP 0 4 1 = 2`, exact Table 1 ADNI SC-only reduction `(0.093 - 0.062)/0.093 = 1/3` with strict ordering `SC+FC < SC < FC` on both cohorts, exact robust-sigmoid midpoint `1/2`, AHBA donor-pair count `15`, and exact ADNI diagnostic participant discrepancy `547 ≠ 539`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TauStructuralFunctionalCoupling.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TauStructuralFunctionalCoupling.lean"
+    ],
+    "certificate_script": "certificates/understanding-mechanistic-structural-f-251020148/verify.py",
+    "certificate_json": "certificates/understanding-mechanistic-structural-f-251020148/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-layer SC–FC connectome tau propagation and closed-loop LQR control model: graph calculus, bi-layer energy & stability thresholds, multiplex supra-Laplacian sync gap, Pontryagin-CARE vs. Lyapunov obstruction, stage crossover & 7-item verbatim errata audit",
+      "label_ko": "알츠하이머 타우 전파의 구조·기능 커넥톰 다층 연성 수송 및 LQR 최적제어 모형: 그래프 미적분·쌍층 에너지 안정성·초라플라시안 동기화 격차·폰트랴긴-CARE vs 리아푸노프 불능성·단계별 전환 및 7대 원논문 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (SC/FC graph calculus & Dirichlet energy, coupled bi-layer mass-balance & Cauchy-Schwarz/Young dissipativity thresholds, conservative multiplex supra-Laplacian & SC-FC synchronization gap, Pontryagin complete-the-square LQR optimality, Eq. 10 Lyapunov non-existence obstruction vs. true CARE/clearance resolution, stage-dependent FC-to-SC crossover time & Table 1 benchmarks, and LASSO/neighbor-mean/AHBA normalization audits) plus 7 verbatim-verified published mathematical/control/statistical errata are formally proved in Lean 4 and verified via SymPy+SciPy; nonlinear latent encoder φ identifiability, sparse-actuation biophysical CARE with amyloid-β coupling, and causal SEM identifiability under unobserved confounders remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 multi-layer SC–FC tau transport & LQR control theorem suites and 7 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 다층 SC–FC 타우 수송·LQR 제어 정리군 및 원논문 7대 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TauStructuralFunctionalCoupling.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy ODE / CARE / Lyapunov verification of all 7 theorem suites, supra-Laplacian synchronization trajectories, closed-loop eigenvalues, and 7 published-paper errata",
+      "label_ko": "7개 핵심 정리군, 초라플라시안 동기화 궤적, 폐루프 고유값 및 원논문 7대 오류 감사 항목에 대한 SymPy 기호 및 SciPy ODE·CARE 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/understanding-mechanistic-structural-f-251020148/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix fb7266f7f681)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonlinear latent encoder φ identifiability on 160-ROI connectomes, biophysical clearance/amyloid-β coupled sparse CARE synthesis, and causal u_s ↔ u_f → MMSE mediation identifiability",
+      "label_ko": "160개 뇌영역 커넥톰 위 비선형 잠재 사상 φ 식별성, 생물물리적 제거·아밀로이드-β 연성 희소 CARE 제어 설계 및 u_s ↔ u_f → MMSE 인과 매개 식별성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical neuroscience and optimal-control modeling problem extending Dan, Huang, Ding, Zheng & Wu (2025, arXiv:2510.20148)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2510.20148",
+    "upstream_url": "https://arxiv.org/abs/2510.20148",
+    "note": "Original BioProblems formalization and verbatim mathematical/control/statistical audit of T. Dan, X. Huang, J. Ding, Y. Zheng & G. Wu (2025), Understanding Mechanistic Role of Structural and Functional Connectivity in Tau Propagation Through Multi-Layer Modeling, arXiv:2510.20148 (cs.LG, math.DS), audited verbatim against the arXiv LaTeX manuscript (Methods Eqs. 1–10, Sections 2.1–2.5, Section 3.1 Table 1, Appendix B Eqs. 11–13), authored by @dr-jun. Documents 7 rigorously proved verbatim-verified published errata with exact repairs: (1) Erratum 1 (Methods Eqs. 1–3, lines 694–702): substituting Eq. (2) q = -c ∇u with (∇u)_ij = w_ij(u_i - u_j) into Eq. (1) ∂u/∂t + div(q) = 0 yields +div(c ∇u) = +c Δ u (unstable backward heat equation amplifying L^2 energy at +c u^T Δ u > 0), contradicting Eq. (3)'s printed -div(c ∇u) = -c Δ u; repaired via forward edge gradient (∇_fwd u)_ij = w_ij(u_j - u_i); (2) Erratum 2 (Methods Eq. 7, line 738): ∂u/∂t = +Δ u - M K u reverses the dissipative -Δ sign of Eqs. (3)–(6) into anti-diffusive instability (+u^T Δ u > 0) and sets M = [M_s, M_f] ∈ R^{N × 2N} whose product M K u has dimension N ≠ 2N (160 ≠ 320 on the Destrieux atlas); (3) Erratum 3 (Methods Eq. 9–10 text, line 749): optimal gain K = -R^{-1} M P simultaneously omits the transpose B^T (making M K and R^{-1} M P jointly non-conformable for every N ≥ 1) and flips the sign relative to Pontryagin minimization (with ∂u/∂t = A u - B K u, optimal gain is K* = +R^{-1} B^T P, whereas K_paper = -R^{-1} B^T P injects destabilizing positive feedback +B R^{-1} B^T P u increasing both the Hamiltonian and closed-loop dV/dt by 2 v*^T R_0 v*); (4) Erratum 4 (Methods Eq. 10, lines 749–752): P A + A^T P + diag(Q, R) = 0 is the uncontrolled linear Lyapunov equation rather than the nonlinear Continuous-Time Algebraic Riccati Equation (omitting -P B R^{-1} B^T P), and admits ZERO solutions P for any Q, R > 0 whenever A has a zero eigenvector (including uncoupled Laplacians λ_s = 0 or λ_f = 0 and conservative supra-Laplacians) and ZERO positive-semidefinite solutions under excitatory coupling M_s = M_f = I, λ > 0; completely resolved via the true nonlinear CARE p(μ) = r(-μ + √(μ^2 + q/r)) > 0 (p(0) = √(q r) > 0) or biological clearance damping -γ I; (5) Erratum 5 (Sec. 2.2, line 283): describes neighbor-mean tau extent but prints the unnormalized sum Σ_{j ∈ N(i)} T_j missing 1/|N(i)|, creating degree bias (|N(i)| - 1) c on constant fields; (6) Erratum 6 (Sec. 2.1 line 227 & Sec. 2.3 lines 343–351): ADNI diagnostic group counts sum to 54 + 157 + 117 + 60 + 145 + 14 = 547 ≠ 539 reported participants (off by 8 despite matching 839 scans), and Sec. 2.3 equates Pearson correlations r = 0.855, 0.835 with 85.5%, 83.5% variance explained whereas r^2 = 73.1025%, 69.7225%; (7) Erratum 7 (Sec. 2.4 lines 423–425): non-negative LASSO states conflicting G = 18 × N vs. N × G dimensions (18 ≠ 160) and omits β ≥ 0 in the printed objective, strictly shifting the unique 1D minimizer from β_unc < 0 to β_+* = 0 whenever s_xy < -n λ < 0. Additional structural discoveries proved in Lean 4: exact bi-layer mass-balance iff characterization, skew-symmetric zero-work dissipativity, sharp diagonal Young/Cauchy-Schwarz stability threshold, conservative multiplex supra-Laplacian SC–FC disagreement dissipation proving topological mismatch Δ_s ≠ Δ_f is necessary for persistent regional SC–FC asymmetry, and exact early-FC to late-SC crossover time t* = ln(a_f / a_s)/(r_f - r_s)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "protein-protein-docking-generalized-fourier-160906743",
+  "title": "Protein-protein docking by generalized Fourier transforms on 5D rotational manifolds",
+  "title_ko": "[약리] 5차원 회전 다양체 일반화 푸리에 변환(FMFT) 기반 단백질-단백질 도킹: 3D FFT 상관·SE(3) 축약·위그너 D-행렬 분해·O(N^5) 복잡도·볼츠만 군집 안정성·원논문 오류 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Padhorny D, Kazennov A, Zerbe BS, Porter K, Xia B, Mottarella SE, Kholodov Y, Ritchie DW, Vajda S & Kozakov D (2016), Protein-protein docking by generalized Fourier transforms on 5D rotational manifolds, Proceedings of the National Academy of Sciences (PNAS) 2016, doi:10.1073/pnas.1603929113 (arXiv:1609.06743)",
+    "authors": [
+      "Dzmitry Padhorny",
+      "Andrey Kazennov",
+      "Brandon S. Zerbe",
+      "Kathryn Porter",
+      "Bing Xia",
+      "Scott E. Mottarella",
+      "Yaroslav Kholodov",
+      "David W. Ritchie",
+      "Sandor Vajda",
+      "Dima Kozakov"
+    ],
+    "year": 2016,
+    "doi": "10.1073/pnas.1603929113",
+    "arxiv": "1609.06743",
+    "url": "https://doi.org/10.1073/pnas.1603929113",
+    "target_ref": "PNAS 2016 · PMC4968711 · PMID:27412858 · arXiv:1609.06743 · Eqs. (1)–(8), Results, Applications 1–6 & Methods"
+  },
+  "biological_context": "Predicting three-dimensional atomic structures of protein–protein and peptide–protein complexes from separately determined unbound components is central to structure-based drug discovery, interactome mapping, and therapeutic target binding-site identification. Padhorny et al. (2016, PNAS, DOI:10.1073/pnas.1603929113, PMC4968711, PMID:27412858, arXiv:1609.06743; 47 citations, RCR 1.61) introduce the Fast Manifold Fourier Transform (FMFT) rigid-body docking algorithm, accelerating five of the six rigid-body degrees of freedom simultaneously via generalized Fourier transforms (Wigner D-matrices) on the 5D rotational product manifold S^2 × SO(3) (sampled as (S^1 \\ SO(3)) × SO(3)) plus 1D center-to-center translation z. Combining rotational Fourier factorization with Boltzmann cluster-population model selection achieves an ~15-fold single-core speedup (15.39 vs. 232.15 min on 51 unbound enzyme–inhibitor pairs from Benchmark 4.0) and ~7.5-fold 16-core speedup (2.67 vs. 20.19 min) over Cartesian FFT docking (PIPER) while rendering runtime nearly independent of the number P of scoring correlation terms—enabling NMR pairwise distance restraints on E2A–HPR (P = 8 → 28; PIPER 96.15 → 373.80 min vs. FMFT 12.32 → 15.30 min), 80-run NMR ensemble docking (E9 DNase–IM9, 2.94 Å IRMSD), 20-run homology-model binding-site mapping (Nef–Fyn(R96I)SH3), and 25-template flexible peptide docking (TRAF2–ace-PQQATDD, 3.3 Å backbone RMSD).",
+  "biological_context_ko": "단독으로 결정된 비결합 수용체와 리간드 구조로부터 단백질–단백질 및 펩타이드–단백질 복합체의 3차원 원자 구조를 예측하는 것은 구조 기반 신약개발, 단백체 상호작용 규명 및 결합부위 발굴의 핵심 과제입니다. Padhorny 등(2016, PNAS, DOI:10.1073/pnas.1603929113, PMC4968711, PMID:27412858, arXiv:1609.06743; 피인용 47회, RCR 1.61)은 6자유도 강체 도킹 중 5개 회전 자유도를 5차원 회전 다양체 S^2 × SO(3) 위의 일반화 푸리에 변환(위그너 D-행렬)으로 가속하고 중심 간 1차원 평행이동 z만 탐색하는 FMFT 알고리즘을 제시했습니다. 볼츠만 군집 크기 기반 모델 선택을 결합하여 Benchmark 4.0의 51개 효소–억제제 쌍에서 기존 직교좌표 3D FFT 도킹(PIPER) 대비 단일 코어 약 15배(15.39분 vs 232.15분), 16코어 약 7.5배(2.67분 vs 20.19분) 가속을 달성했습니다. 특히 연산량이 상관 에너지 항의 개수 P에 거의 무관하므로 E2A–HPR의 20개 NMR 거리 제약 추가 시(P = 8 → 28) PIPER가 96.15분에서 373.80분으로 급증한 반면 FMFT는 12.32분에서 15.30분으로 억제되었으며, E9 DNase–IM9 80회 NMR 앙상블 도킹(IRMSD 2.94 Å), Nef–Fyn(R96I)SH3 상동모델 결합부위 예측(20회), TRAF2–ace-PQQATDD 유연 펩타이드 도킹(25개 주형, 3.3 Å RMSD)까지 실용화했습니다.",
+  "mathematical_statement": "For the 3D Cartesian FFT and 5D rotational-manifold generalized Fourier transform (FMFT) rigid protein–protein docking framework of Padhorny et al. (2016, PNAS, arXiv:1609.06743, Eqs. 1–8, Results & Methods): (1) **3D Discrete Cartesian FFT Docking Correlation, Parseval/Cauchy–Schwarz & Published Erratum 1 (Eqs. 1–3, Lines 130–155, 232)**: prove the exact 3D discrete Fourier shift theorem `dft3D(shift3D τ L)(k) = exp(-2πi (k·τ)/N) dft3D(L)(k)`, exact multi-term cross-correlation convolution identity `E_cart(τ) = ∑_p ∑_k conj(udft3D(R_p)(k)) udft3D(L_p)(k) exp(-2πi (k·τ)/N)` (Eq. 1 = Eq. 3 in orthonormal Fourier basis), unitary Parseval energy conservation, uniform Cauchy–Schwarz docking-energy envelope `|E(τ)| ≤ ∑_p ‖R_p‖₂ ‖L_p‖₂`, Katchalski–Katzir shape-complementarity score `|L ∩ C| - |L ∩ S| ≥ -|S|` (global minimum iff `S ⊆ L` and `L ∩ C = ∅`), and **Published Erratum 1**: Eq. (2) (`eq:CartTransIntro`, line 144) swaps frequency indices `m ↔ l` (`nλ + lμ + mν` against `(n, m, l)`, shifting along transposed axis `(λ, ν, μ)` and giving `+1 ≠ -1` at `N = 2, τ = k = (0,1,0)`) and writes real-space `l_p(x, y, z)` instead of Fourier `l_p(n, m, l)` (giving `0 ≠ -1` at `x = (1,0,0)`), compounded by `r_p(n, m, l)` vs. `l_p(α, β, γ, n, l, m)` on lines 154 and 232; (2) **6-DOF Rigid-Body Reduction `SE(3) → ℝ≥0 × (S^1 \\ SO(3)) × SO(3)` & Published Erratum 4a (Eq. 5, Fig. 1, Lines 121, 175, 200–210, 313)**: prove `SO(3)` closure of ZYZ Euler rotations `eulerZYZ(α,β,γ) = R_z(α) R_y(β) R_z(γ)` and inverse `(eulerZYZ α β γ)^T = eulerZYZ(-γ,-β,-α)`, `S^1 = {R_z(α)}` z-axis stabilization, exact `α`-independence of `v = R_R^T (0,0,z) = (-z sin β cos γ, z sin β sin γ, z cos β)`, simultaneous `S^1` axial gauge invariance `(α, α') ↦ (α+φ, α'+φ)` collapsing `α = 0` and proving exact isometric equivalence of Eq. (1) and Eq. (5), surjectivity onto all `v ∈ ℝ^3`, and **Published Erratum 4a** (quotient `S^1 \\ SO(3) ≅ S^2` has dimension `2` giving 5D `S^2 × SO(3)`, whereas literal set difference `SO(3) \\setminus S^1` — twice printed `SO(3) \\setminus S` — leaves dimension `3` and product `6 ≠ 5`); (3) **Wigner `d`/`D`-Matrices, `SO(3)` Unitary Irrep, Exact Eq. (8) Derivation & Published Erratum 3 (Eqs. 5–8, Lines 205–233, 310)**: prove general Wigner `D`-matrix unitarity `D^H D = I` for arbitrary degree whenever `d(β)^T d(β) = I`, explicit `l = 1` orthogonality, `det = 1`, group homomorphism `d^1(β₁) d^1(β₂) = d^1(β₁ + β₂)`, exact unitary intertwining `U^H eulerZYZ(α,β,γ) U = D^1(α,β,γ)`, exact derivation of Eq. (8) (`eq:ManiFFT`) from conjugated Eq. (5) evaluated at `(z, β, -γ, α', β', γ')` together with exact `P`-precontraction and 2-stage polar Wigner-`d` + 3D azimuthal FFT separation, and **Published Erratum 3** (omitting complex conjugation on the receptor in Eq. 5 line 208 flips the `γ` azimuthal phase `+i ≠ -i` at `γ = π/2`, and omitting conjugation on `r_p` in Methods line 310 breaks Hermitian self-overlap positivity `i·i = -1 ≠ 1 = conj(i)·i`); (4) **Spherical Polar Basis Counts, Legendre vs. Laguerre Orthogonality & Published Erratum 2 (Eq. 4, Lines 189–194, 306)**: prove exact shell count `∑_{l=0}^{n-1} (2l+1) = n^2` and total basis cardinality `6 · basisCount(N) = N(N+1)(2N+1)` (`2870` for `N = 20`, `9455` for `N = 30`, strictly exceeding `N` for all `N ≥ 2`), Legendre `P_0..P_3` strict orthogonality (`diag(2, 2/3, 2/5, 2/7)`) and Sturm–Liouville ODE on `[-1, 1]`, Laguerre `L_0..L_2` radial ODE and exponential orthogonality on `[0, ∞)`, and **Published Erratum 2** (line 194 erroneously identifies polar `d_{lm}(cos θ)` as Laguerre polynomials — which fail orthogonality on `[-1, 1]` with inner products `2, 7/3, 11/3 ≠ 0` — and conflates truncation order `N` with basis count, while Methods line 306 writes unbounded `-l ≤ m ≤ +m` instead of `-l ≤ m ≤ +l`); (5) **Exact `O(N^5)` Translation-Matrix Cardinality, Complexity Dominance & `P`-Independence (Eqs. 3 & 8, Lines 154–173, 232–237, 271–272)**: prove exact identity `transMatCount(N) = ∑_{k=1}^N (k(k+1)/2)^2 = N(N+1)(N+2)(3N^2+6N+1)/60` (`203,434` at `N = 20`, `1,428,976` at `N = 30`, sharp `Θ(N^5)` bounds `3 N^5 < 60 · transMatCount(N) ≤ 60 N^5`), separated 5D cost dominance `2N^6 + 3N^6 < N^10` (`N ≥ 2`) and 3D FFT dominance `3N^3 K < N^6` (`3K < N^3`), affine `P`-scaling speedup monotonicity (`c_coeff < c_5d`) and crossover threshold, and exact rational audit of the 51-pair (`15.08×` 1-core, `7.56×` 16-core) and E2A–HPR (`P = 8 → 28`: `7.80× → 24.43×`, `93.17×` slope advantage) benchmarks; (6) **Boltzmann Partition Function & Cluster-Population Ranking Stability (Lines 176–178, 272)**: prove simplex bounds, exact equal-energy proportionality `P_k = e^{-β_T E_0} (|C_k|/Z)`, sharp truncation-error ratio sandwich `[(|C_A|/|C_B|) e^{-2β_T ε}, (|C_A|/|C_B|) e^{2β_T ε}]`, cluster-rank preservation threshold `|C_A| > |C_B| e^{2β_T ε}`, and the E2A–HPR restraint margin (`201 → 410`); (7) **5D Euler Grid Sampling, Azimuthal Nyquist Aliasing, Haar Non-Uniformity & Published Erratum 4b (Methods Lines 306–316)**: prove exact grid counts (`184,841,100` vs. `6,912,000`, `26.74×` ratio), exact azimuthal DFT Nyquist non-aliasing (`K ≥ 2N - 1`) vs. wrap-around aliasing (`0 < K < 2N - 1`) proving **Published Erratum 4b** (`N = 30, K = 59` is Nyquist-exact while stated `N = 20` on `K = 30 < 39` aliases modes `16..19` identically onto `-14..-11`, matching `N = 16`), normalized Haar polar density `∫_0^π (1/2) sin β dβ = 1` vanishing at the poles `0, π`, and exclusion cutoff `6.0° < 360°/59 ∈ (6.10°, 6.11°)`. ",
+  "equations": [
+    "E_cart(τ) = ∑_p ∑_k conj(udft3D(R_p)(k)) udft3D(L_p)(k) exp(-2πi (k·τ)/N),   |E_cart(τ)| ≤ ∑_p ‖R_p‖₂ ‖L_p‖₂",
+    "v = (eulerZYZ α β γ)^T (0,0,z) = (-z sin β cos γ, z sin β sin γ, z cos β),   U^H eulerZYZ(α,β,γ) U = D^1(α,β,γ)",
+    "E_conj(z, β, -γ, α', β', γ') = ∑_{l,l₁,m,m₁,m₂} (∑_{n,n₁,p} conj(r_p) l_p T_{nl,n₁l₁}^{|m|}(z)) d^{l₁}_{m m₁}(β) d^l_{m m₂}(β') e^{-i(mα'+m₁γ+m₂γ')}",
+    "basisCount(N) = N(N+1)(2N+1)/6,   transMatCount(N) = ∑_{k=1}^N (k(k+1)/2)^2 = N(N+1)(N+2)(3N^2+6N+1)/60",
+    "(|C_A|/|C_B|) e^{-2 β_T ε} ≤ P_A / P_B ≤ (|C_A|/|C_B|) e^{2 β_T ε},   K ≥ 2N - 1 ⇔ no azimuthal aliasing"
+  ],
+  "open_question": "Designing memory-optimal O(N^5 log^2 N) fast Wigner-d transforms with exact Haar-weighted quadrature on S^2 × SO(3) (eliminating polar oversampling without heuristic angular exclusion), proving quantitative L^2 and cluster-ranking approximation bounds for finite spherical-harmonic truncation order N on discontinuous steric/electrostatic protein–protein interfaces, and extending 5D manifold FFT global docking to coupled backbone/side-chain conformational flexibility and explicit-solvent binding free-energy scoring remain open.",
+  "open_question_ko": "경험적 각도 배제 절차 없이 S^2 × SO(3) 위의 극점 과표집을 해소하는 정확한 하르(Haar) 측도 가중 구적법과 메모리 최적 O(N^5 log^2 N) 고속 위그너-d 변환 설계, 불연속 입체반발·정전기 단백질 계면에서의 유한 구면조화 절단 차수 N에 대한 정량적 L^2 및 군집 순위 오차 한계 증명, 그리고 5차원 다양체 FFT 전역 도킹을 단백질 주사슬·곁사슬 유연성 및 용매화 결합 자유에너지 계산과 결합하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete FMFT scan-stage, combinatorial, and empirical benchmark witnesses in Lean 4 (`witnessHighOrder`, `witnessLowOrder`, `witnessBenchmark51`, `witnessE2AHPR`) and SymPy+NumPy+SciPy: exact basis counts `2870` (`N=20`) and `9455` (`N=30`), exact `O(N^5)` translation-matrix counts `203,434` (`N=20`) and `1,428,976` (`N=30`), exact 5D Euler grid sizes `184,841,100` (`30×59×59×30×59`, Nyquist-exact `59 = 2·30 - 1`) and `6,912,000` (`16×30×30×16×30`), and verified speedups (`> 15×` 51-pair single-core, `> 24×` restrained E2A–HPR)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RotationalManifoldProteinDocking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RotationalManifoldProteinDocking.lean"
+    ],
+    "certificate_script": "certificates/protein-protein-docking-generalized-fourier-160906743/verify.py",
+    "certificate_json": "certificates/protein-protein-docking-generalized-fourier-160906743/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Fast Manifold Fourier Transform (FMFT) protein-protein docking on 5D rotational manifolds: 3D Cartesian FFT convolution, SE(3) reduction, Wigner D-matrix representation & Eq. (8) separation, O(N^5) complexity & P-independence, Boltzmann cluster stability, 5D sampling Nyquist/Haar audit & published errata",
+      "label_ko": "5차원 회전 다양체 일반화 푸리에 변환(FMFT) 단백질-단백질 도킹: 3D FFT 합성곱·SE(3) 축약·위그너 D-행렬 표현 및 식(8) 분리·O(N^5) 복잡도 및 P-독립성·볼츠만 군집 안정성·5D 표집 나이퀴스트/하르 측도 및 원논문 오류 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (3D Cartesian FFT shift/convolution/Parseval/Cauchy-Schwarz, 6-DOF SE(3) -> R>=0 x (S^1 \\ SO(3)) x SO(3) reduction & S^1 gauge symmetry, Wigner d/D unitarity & l=1 SO(3) intertwining & exact Eq. (8) derivation/5D separation, spherical basis cardinality & Legendre-vs-Laguerre orthogonality, exact O(N^5) translation-matrix count & affine P-scaling dominance, Boltzmann cluster-population truncation-error stability, and 5D grid Nyquist/Haar measure audit) plus 4 verbatim-verified published mathematical/typographical errata are formally proved in Lean 4 & SymPy+NumPy+SciPy; memory-optimal Haar-weighted O(N^5 log^2 N) transforms, sharp interface truncation error bounds, and flexible-backbone/solvent extensions remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 FMFT protein-docking theorem suites and 4 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 FMFT 단백질 도킹 정리군 및 원논문 4개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RotationalManifoldProteinDocking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy, NumPy, and SciPy verification of all 7 theorem suites, 3D/5D Fourier transforms, Wigner D-matrices, Monte Carlo cluster-rank stability, and 4 published-paper errata",
+      "label_ko": "7개 핵심 정리군, 3D/5D 푸리에 변환, 위그너 D-행렬, 몬테카를로 군집 순위 안정성 및 원논문 4개 오류 감사 항목에 대한 SymPy+NumPy+SciPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/protein-protein-docking-generalized-fourier-160906743/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix f445bb516ae2)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Memory-optimal Haar-weighted O(N^5 log^2 N) rotational transforms, sharp spherical-truncation error bounds on discontinuous protein interfaces, and flexible-backbone 5D manifold docking",
+      "label_ko": "메모리 최적 하르 가중 O(N^5 log^2 N) 회전 변환, 불연속 단백질 계면 구면 절단 오차 한계 증명 및 유연 주사슬 5D 다양체 도킹 확장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational structural biology and harmonic analysis problem extending Padhorny et al. (2016)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pnas+arxiv",
+    "upstream_id": "DOI:10.1073/pnas.1603929113",
+    "upstream_url": "https://doi.org/10.1073/pnas.1603929113",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Padhorny et al. (2016), PNAS, DOI:10.1073/pnas.1603929113, PMC4968711, PMID:27412858, arXiv:1609.06743 (Eqs. 1–8, Results, Applications 1–6 & Methods), authored by @dr-jun. Also corrects the upstream arXiv metadata author typo ('Scott E. Mortadella') back to verbatim manifold.tex / PNAS 'Scott E. Mottarella' and 'Dzmitry Padhorny'. Documents 4 rigorously proved verbatim published errata verified directly against manifold.tex (arXiv:1609.06743): (1) Erratum 1 (Eq. 2 eq:CartTransIntro line 144 & prose lines 154, 232): writes T(lambda,mu,nu) l_p(n,m,l) = exp(-2pi i/N (n*lambda + l*mu + m*nu)) l_p(x,y,z), simultaneously swapping frequency indices m <-> l (translating along (lambda,nu,mu) instead of (lambda,mu,nu); counterexample +1 != -1 on N=2) and placing real-space l_p(x,y,z) instead of Fourier l_p(n,m,l) on the RHS (0 != -1 at x=(1,0,0)), compounded by mismatched r_p(n,m,l) vs l_p(alpha,beta,gamma,n,l,m) in prose on lines 154 and 232; (2) Erratum 2 (Eq. 4 prose line 194 & Methods line 306): misidentifies polar angular functions d_{lm}(cos theta) as Laguerre polynomials (proved non-orthogonal on [-1, 1] with inner products 2, 7/3, 11/3 != 0, whereas associated Legendre polynomials P_l^m(cos theta) are orthogonal on [-1, 1] and Laguerre polynomials belong in the radial basis R_{nl}(r) on [0, infty)), conflates truncation order N with basis cardinality N(N+1)(2N+1)/6 (2870 for N=20, 9455 for N=30), and prints unbounded azimuthal range -l <= m <= +m on line 306 instead of -l <= m <= +l; (3) Erratum 3 (Eq. 5 eq:ManiMaster line 208 & Methods line 310): omits complex conjugation on the receptor factor and on r_p(n_1,l_1,m_1), whereas receptor conjugation is mathematically required to derive both conj(r_p) and the -gamma phase sign in Eq. (8) (omitting conjugation flips the gamma phase +i != -i at gamma = pi/2 and breaks Hermitian self-overlap positivity i*i = -1 != 1); (4) Erratum 4 (Abstract/Intro/Fig.1/Methods lines 121, 175, 200, 204, 306–313): writes set-difference notation SO(3) \\setminus S^1 (and twice SO(3) \\setminus S omitting exponent 1) instead of the homogeneous quotient S^1 \\ SO(3) = S^2 (dimension 2 vs set-difference dimension 3), and Methods lines 306–310 pair stated low-order N = 20 with Euler grid 16 x 30 x 30 x 16 x 30 whose K = 30 azimuthal samples violate the Nyquist bound K >= 2N - 1 = 39 (aliasing modes 16..19 identically onto -14..-11, corresponding to N = 16, whereas high-order N = 30 on 30 x 59 x 59 x 30 x 59 satisfies 59 = 2*30 - 1 exactly)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
