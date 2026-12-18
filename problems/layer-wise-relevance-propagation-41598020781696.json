@@ -1,0 +1,123 @@
+{
+  "id": "layer-wise-relevance-propagation-41598020781696",
+  "title": "Layer-wise relevance propagation of InteractionNet explains protein–ligand interactions at the atom level",
+  "title_ko": "[약리] InteractionNet 단백질-리간드 결합 그래프신경망의 계층별 관련성 전파(LRP-0/ε/γ) 형식검증 및 오류감사: 이분 비공유 인접행렬 대칭붕괴·순열등변성·잔차 GNN 보존법칙·그래디언트×입력 등가성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Cho H, Lee EK & Choi IS (2020), Layer-wise relevance propagation of InteractionNet explains protein–ligand interactions at the atom level, Scientific Reports 10:21155, doi:10.1038/s41598-020-78169-6",
+    "authors": [
+      "Hyeoncheol Cho",
+      "Eok Kyun Lee",
+      "Insung S. Choi"
+    ],
+    "year": 2020,
+    "doi": "10.1038/s41598-020-78169-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-020-78169-6",
+    "target_ref": "Scientific Reports 10:21155 · PMC7713352 · PMID:33273642 · 37 cites · Eqs. (1)–(9), Table 1, Methods"
+  },
+  "biological_context": "Structure-based drug design relies on predicting protein–ligand dissociation constants (Kd) from three-dimensional complex conformations and identifying the specific ligand and binding-pocket atoms driving intermolecular recognition (hydrogen bonds and hydrophobic contacts) without falling into 'Clever Hans' shortcuts. Cho et al. (2020, Scientific Reports, PMC7713352) propose InteractionNet, a graph neural network trained on 4,186 curated PDBbind v2018 complexes (5-Å spatial pocket cropping) that separates intramolecular covalent bonds (A_[C]) from intermolecular noncovalent interactions (A_[NC]) across residual graph convolutions, global sum pooling, and fully-connected readout layers (20-fold CV test RMSE 1.321 vs. 1.379 covalent-only and 1.343 PotentialNet), and apply composite Layer-wise Relevance Propagation (LRP-0, LRP-ε with ε = 0.25, LRP-γ with γ = 100) to attribute atom-level binding contributions on test complexes including PDB 1KAV, 3F7H, and 4IVB.",
+  "biological_context_ko": "구조기반 신약설계에서는 3차원 단백질-리간드 복합체 구조로부터 해리상수(Kd)를 예측하고, 모델이 허위 상관('Clever Hans' 지름길)에 의존하지 않고 실제 수소결합·소수성 접촉에 기여하는 원자들을 정확히 식별하는지가 핵심입니다. Cho 등(2020, Scientific Reports, PMC7713352)은 정제된 PDBbind v2018 4,186개 복합체(5 Å 결합포켓 절단)를 대상으로 분자 내 공유결합(A_[C])과 분자 간 비공유 상호작용(A_[NC])을 별도의 잔차 그래프 합성곱·전역 합산 풀링·완전연결층으로 분리 학습하는 InteractionNet(20-fold 교차검증 테스트 RMSE 1.321 대 공유결합 단독 1.379, PotentialNet 1.343)을 제안하고, 출력층 LRP-0·완전연결층 LRP-ε(ε = 0.25)·그래프 합성곱층 LRP-γ(γ = 100)을 적용해 PDB 1KAV·3F7H·4IVB 복합체의 원자 수준 결합 기여도를 해석했습니다.",
+  "mathematical_statement": "For the InteractionNet protein–ligand binding GNN and composite LRP-0/LRP-ε/LRP-γ attribution framework of Cho et al. (2020, PMC7713352, Eqs. 1–9, Table 1, Methods): (1) **Bipartite Adjacency Algebra & PDB 1KAV Symmetry-Collapse Audit (Eq. 1, Par. 7 & 18, Methods Par. 24)**: prove symmetry, zero-diagonal, and entrywise Hadamard disjointness `A_[C] ⊙ A_[NC] = 0` of block-diagonal covalent `A_[C] = diag(A_{L:L}, A_{P:P})` and symmetric bipartite `A_[NC]`; prove that the published Eq. (1)/Par. 7 all-ones specification `A_{L:P} = 1, A_{P:L} = 1` satisfies the exact cubic minimal identity `A_[NC]^3 = (n_L n_P) A_[NC]` (rank 2) and collapses `A_[NC] X` to a constant vector across all ligand atoms and a constant vector across all protein atoms, proving **Automorphism Indistinguishability**: any ligand covalent-graph automorphism preserving chemical features (modeling the symmetric phosphate groups of ChEMBL1161222 in PDB 1KAV) yields strictly identical post-NC embeddings and pooled LRP attributions—impossible to break without the spatial distance weighting referenced in Methods Par. 24 (repaired via distance-weighted `adjNC_weighted`, yielding `1/10 < 2/5` attribution for solvent-exposed vs. buried ligand atoms); (2) **Equivariance, Invariance, Covalent Pose Blindness & Eq. (6) Erratum (Eqs. 2–6, Table 1)**: prove layer-wise nonnegativity and residual monotonicity `0 ≤ X_NE ≤ X_C ≤ X_NC`, universal permutation equivariance of Eqs. (2)–(4) and exact permutation invariance of Eq. (5) and full readout for every `π ∈ S_N`, exact additive ligand+protein separability (3D pose blindness) of covalent-only InteractionNet_[C] explaining Table 1's RMSE gap, and refute **Published Erratum 1** (Eq. 6's LHS variable collision reusing `X_NC`—already Eq. 4's `N × d` atom matrix—as the scalar molecular readout: dimensional contradiction `n_L + n_P ≥ 2 ≠ 1` and scalar self-consistency failure `eq6ScalarRHS(1) = 2 ≠ 1`); (3) **LRP-0 Conservation, Bias Absorption & Methods Par. 26 Omission Audit (Eq. 7, Eq. 2, Methods Par. 26)**: prove exact augmented conservation `R_0 + ∑_j R_j = ∑_k R_k`, exact neuron-only bias deficit, activation-rescaling invariance for `b = 0`, sufficiency of Methods Par. 26's node-embedding omission when `b = 0`, and refute **Published Erratum 2** (Methods Par. 26's blanket claim that omitting Eq. 2's node-embedding layers yields identical atomic contributions: with nonzero `b_NE = 1`, equal post-embedding attributions `(1, 1)` map to strictly unequal `(1/2, 3/4)`, distorting both total relevance and relative atom rankings); (4) **LRP-ε Leakage, Un-signed `+ε` Pole Erratum & Sign-Stabilized Repair (Eq. 8, `ε = 0.25`)**: prove exact active-neuron conservation leakage `∑_k (ε/(ε + z_k^aff)) R_k` (`50%` single-layer loss at `z = ε = 1/4`, `L`-layer decay `(z/(ε + z))^L`), prove **Published Erratum 3** exposing all three pathologies of published Eq. (8)'s un-signed denominator `ε + z` at `ε = 1/4` (exact zero-denominator pole at `z = -1/4`, sign flip `-2/3` at `z = -1/10`, and unbounded blowup `> M` as `z → (-1/4)⁻`, e.g., `+6` at `z = -3/10`), prove the sign-stabilized repair `z + ε · sgn_+(z)` satisfies `|d_rep| = |z| + ε ≥ ε > 0` and `z/d_rep = |z|/(|z| + ε) ∈ [0, 1)` globally on `ℝ`, and prove scale-equivariance breakdown for `ε > 0`; (5) **LRP-γ Positivity Floor, Mixed-Sign Pole Audit & Quantitative LRP-z⁺ Convergence (Eq. 9, `γ = 100`)**: prove `D_k(γ) = (1 + γ) P_k - N_k = z_k + γ P_k ≥ (1 + γ) z_k > 0` (pole-free and strictly conservative on every active bias-free ReLU neuron in CV_[C]/CV_[NC], floor `101 z_k` at `γ = 100`), nonnegative-weight collapse to LRP-0, exact `γ = 100` zero-denominator poles outside that regime (including a strictly active `z = +100 > 0` neuron with signed inputs `a = (-1, -101), w = (1, -1)`), and exact `ℓ¹` distance `2 N_k / ((1 + γ) P_k - N_k) < 2/γ` (`< 2%` at `γ = 100`) to positive-only LRP-z⁺ with negative share `< 1/γ` (`< 1%`) monotonically decreasing in `γ`; (6) **Residual Graph-Convolution & Sum-Pool LRP Conservation and Intermolecular Transfer (Eqs. 3–5)**: prove `γ`-invariance and conservation of sum-pool LRP, unconditional total-relevance conservation across residual graph convolutions, separate ligand and protein conservation under covalent `A_[C]`, exact 100% cross-interface message swap under bipartite `A_[NC]` (`R_L^in = R_L^skip + R_P^conv`, `R_P^in = R_P^skip + R_L^conv`), and end-to-end zero-leakage conservation through Eqs. (3)–(5); (7) **Homogeneous ReLU Positive Homogeneity, Exact `HasDerivAt` Gradient × Input Equivalence & Euler Completeness (Eqs. 2–9)**: prove positive 1-homogeneity of bias-free InteractionNet, rigorous Mathlib `HasDerivAt` partial derivatives away from ReLU kinks, exact equality `R_j^{LRP-0} = x_j · ∂f/∂x_j` initialized at `R_out = f(x)`, the exact Euler + bias completeness identity `∑_j R_j = f(x) - (b_2 + ∑_{k active} v_k b_{1,k})`, and exact multiplicative contraction `f/(ε + f)` under LRP-ε.",
+  "equations": [
+    "A_[C] = diag(A_{L:L}, A_{P:P}),   A_[NC] = [[0, A_{L:P}], [A_{L:P}ᵀ, 0]],   A_[C] ⊙ A_[NC] = 0;   A_[NC,1]³ = (n_L n_P) A_[NC,1]",
+    "X_C = X_NE + ReLU(A_[C] X_NE W_C),   X_NC = X_C + ReLU(A_[NC] X_C W_NC),   X_GP = 1ᵀ X_NC,   X_FC = ReLU(ReLU(X_GP W_{FC,1} + b_{FC,1}) W_{FC,2} + b_{FC,2})",
+    "R_0 + ∑_j R_j^{LRP-ε,pub} = ∑_k (z_k^aff / (ε + z_k^aff)) R_k;   |z + ε sgn_+(z)| = |z| + ε ≥ ε > 0,   z / (z + ε sgn_+(z)) = |z| / (|z| + ε) ∈ [0, 1)",
+    "D_k(γ) = (1 + γ) P_k - N_k = z_k + γ P_k ≥ (1 + γ) z_k;   ∑_j |s_j^{LRP-γ} - s_j^{LRP-z⁺}| = 2 N_k / ((1 + γ) P_k - N_k) < 2/γ (< 2% at γ = 100)",
+    "∑_{l∈L} R_l^{C} = ∑_{l∈L} R_l^{skip} + ∑_{p∈P} R_p^{conv}  (CV_[NC]);   R_j^{LRP-0} = x_j ∂f/∂x_j,   ∑_j R_j^{LRP-0} = f(x) - (b_2 + ∑_{k active} v_k b_{1,k})"
+  ],
+  "open_question": "Constructing optimal SE(3)-equivariant 3D protein–ligand graph representations that jointly capture directional hydrogen bonding, hydrophobic/entropic desolvation, and induced-fit conformational flexibility (noted in Cho et al. 2020 as still open and reflected in weak hydrophobic-contact LRP attribution on PDB 1KAV), together with proving quantitative faithfulness guarantees and finite-sample generalization bounds that separate true biophysical interaction learning from 'Clever Hans' dataset biases in deep binding-affinity GNNs, remain open.",
+  "open_question_ko": "방향성 수소결합·소수성/엔트로피 탈용매화·유도적합(induced-fit) 구조 유연성을 동시에 포착하는 최적의 SE(3)-등변 3차원 단백질-리간드 그래프 표현 설계(Cho 등 2020에서 미해결로 지적되었으며 PDB 1KAV의 소수성 접촉 LRP 미검출로도 드러남)와, 결합친화도 심층 GNN에서 실제 생물물리 상호작용 학습과 'Clever Hans' 데이터셋 편향을 구별하는 정량적 설명충실도(faithfulness) 및 유한표본 일반화 경계 증명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete PDB 1KAV-inspired 2-ligand/2-protein complex witness in Lean 4 (`witnessA_LL`, `witnessA_PP`, `witnessA_LP`, `witnessX`, `witnessW1`, `witnessAct2`, `witnessWeight2`) and SymPy at Cho et al. (2020)'s published parameters (`choEps = 1/4`, `choGamma = 100`): exact covalent/NC symmetry and Hadamard disjointness, all-ones `A_[NC]` symmetry collapse vs. distance-weighted symmetry breaking (`1/10 < 2/5`), exact published Eq. (8) pole at `z = -1/4` vs. sign-stabilized `-1/2`, and active `γ = 100` denominator `201` with negative share `-1/201`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InteractionNetLRPBindingAttribution.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InteractionNetLRPBindingAttribution.lean"
+    ],
+    "certificate_script": "certificates/layer-wise-relevance-propagation-41598020781696/verify.py",
+    "certificate_json": "certificates/layer-wise-relevance-propagation-41598020781696/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "InteractionNet protein–ligand binding GNN and composite LRP-0/LRP-ε/LRP-γ attribution: bipartite adjacency algebra, permutation equivariance, conservation/transfer laws, Gradient×Input equivalence & published errata audit",
+      "label_ko": "InteractionNet 단백질-리간드 결합 GNN 및 복합 LRP-0/ε/γ 해석: 이분 인접행렬 대수·순열등변성·보존/전이법칙·그래디언트×입력 등가성 및 원논문 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (bipartite adjacency algebra & 1KAV symmetry collapse, equivariance/invariance & pose blindness, LRP-0 bias conservation, LRP-ε leakage/pole/repair, LRP-γ positivity floor/poles/LRP-z⁺ convergence, residual GNN & pooling conservation/cross-interface transfer, and HasDerivAt Gradient×Input + Euler completeness) plus 3 confirmed published errata and 2 structural specification audits are formally proved in Lean 4 & SymPy; optimal 3D SE(3) graph representation, hydrophobic/entropic attribution faithfulness, and generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of bipartite adjacency algebra & 1KAV symmetry collapse, InteractionNet equivariance/invariance & Eq. 6 erratum, LRP-0 bias & Methods Par. 26 omission audit, LRP-ε leakage/pole erratum & sign-stabilized repair, LRP-γ positivity/poles/z⁺ convergence, residual GNN conservation/transfer & HasDerivAt Gradient×Input (7 solution_* theorems)",
+      "label_ko": "이분 인접행렬 대수·1KAV 대칭붕괴, InteractionNet 등변/불변성 및 식(6) 오류, LRP-0 편향·임베딩 생략 오류, LRP-ε 누출/극점 오류 및 부호안정 보정, LRP-γ 양성하한/극점/z⁺ 수렴, 잔차 GNN 보존/전이 및 HasDerivAt 그래디언트×입력 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InteractionNetLRPBindingAttribution.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy numerical verification of all 7 theorem suites, published errata, and end-to-end InteractionNet LRP conservation/transfer",
+      "label_ko": "7개 핵심 정리군·원논문 오류감사 항목 및 InteractionNet 종단간 LRP 보존/전이에 대한 SymPy 기호 및 NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/layer-wise-relevance-propagation-41598020781696/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Optimal SE(3)-equivariant 3D protein–ligand interaction graph encoding, hydrophobic/entropic attribution faithfulness guarantees, and Clever-Hans-free generalization bounds",
+      "label_ko": "최적 SE(3)-등변 3차원 단백질-리간드 그래프 인코딩, 소수성·엔트로피 기여도 충실도 보장 및 Clever-Hans 배제 일반화 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery and explainable geometric deep learning problem extending Cho et al. (2020)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-020-78169-6",
+    "upstream_url": "https://doi.org/10.1038/s41598-020-78169-6",
+    "note": "Original BioProblems formalization and raw-XML mathematical audit of Cho, Lee & Choi (2020), Scientific Reports 10:21155, PMC7713352, PMID:33273642, DOI:10.1038/s41598-020-78169-6 (Eqs. 1–9, Table 1, Methods), authored by @dr-jun. Documents 3 confirmed published errata plus 2 structural specification audits verified against raw <tex-math> in PMC7713352.xml: (1) Erratum 1 (Eq. 6 LHS variable collision): raw XML prints X_NC = ReLU(ReLU(X_GP W_{FC,1} + b_{FC,1}) W_{FC,2} + b_{FC,2}), reusing Eq. (4)'s N x d atom-level matrix X_NC as the 1 x d_out molecular readout variable (dimensional contradiction n_L + n_P >= 2 != 1 and 1D fixed-point failure eq6ScalarRHS(1) = 2 != 1); (2) Erratum 2 (Methods Par. 26 node-embedding omission claim): Methods states omitting Eq. (2)'s node-embedding layers yields 'the same atomic contribution before and after redistribution', which we prove holds iff biases vanish (b_NE = 0, eps = 0) and fails under Eq. (2)'s explicit nonzero biases (concrete witness mapping equal post-embedding attributions (1, 1) to unequal (1/2, 3/4), distorting relative atom rankings); (3) Erratum 3 (Eq. 8 un-signed +eps denominator): raw XML prints eps + sum_{0,j} a_j w_{jk} without sign(z_k), inducing exact conservation leakage eps/(eps + z) on positive neurons (50% loss at Cho et al.'s eps = z = 1/4), an exact zero-denominator pole at z = -1/4, total-relevance sign inversion (-2/3 at z = -1/10), and unbounded amplification (> M as z -> (-1/4)^-, +6 at z = -3/10), all eliminated globally on R by the sign-stabilized repair z + eps * sgn_+(z); (4) Structural Audit 1 (Eq. 1/Par. 7 all-ones A_[NC] vs. Methods Par. 24 distance-dependent A_[NC] & PDB 1KAV): published all-ones bipartite A_[NC] satisfies A_[NC]^3 = (n_L n_P) A_[NC] (rank 2) and provably assigns identical embeddings and pooled LRP attributions to ligand-automorphic atoms (making PDB 1KAV's buried vs. solvent-exposed symmetric phosphate discrimination mathematically impossible without distance weighting, repaired via adjNC_weighted giving 1/10 < 2/5); (5) Structural Audit 2 (Eq. 9 LRP-gamma mixed-sign pole vs. safe active ReLU regime): on nonnegative-input bias-free active ReLU layers (CV_[C]/CV_[NC]), D_k(gamma) >= (1 + gamma) z_k > 0 is strictly pole-free and within < 2/gamma (< 2% at gamma = 100) in L1 of LRP-z+, whereas signed inputs or negative pre-activations hit exact zero poles at gamma = 100 (even for strictly active z = +100 > 0)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

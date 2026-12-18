@@ -1,0 +1,122 @@
+{
+  "id": "functional-hybrid-factor-regression-3biometasac007",
+  "title": "Functional hybrid factor regression model for handling heterogeneity in imaging studies",
+  "title_ko": "[뇌과학] 다기관 알츠하이머병(ADNI) 해마 표면 영상 이질성 보정을 위한 함수형 혼합 요인 회귀 모형: 직교투영·국소선형평활·SVD 식별가능성·FWL/BLUE 최적성·전역 Wald 검정 형식증명 및 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "C Huang & H Zhu (2022), Functional hybrid factor regression model for handling heterogeneity in imaging studies, Biometrika 109(4):1133-1148, doi:10.1093/biomet/asac007",
+    "authors": [
+      "C Huang",
+      "H Zhu"
+    ],
+    "year": 2022,
+    "doi": "10.1093/biomet/asac007",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/biomet/asac007",
+    "target_ref": "Biometrika · PMC9754099 · PMID:36531154 · Eqs. (1)–(8), unnumbered Eqs. FD6–FD17, Theorems 1–2, Tables 1–5"
+  },
+  "biological_context": "Large-scale multi-phase neuroimaging cohorts such as the Alzheimer's Disease Neuroimaging Initiative (ADNI-1, ADNI-GO, ADNI-2) exhibit substantial site-, scanner-, protocol-, and unmeasured-confounder heterogeneity that biases statistical inference on early hippocampal atrophy in Alzheimer's disease (AD). Huang & Zhu (2022, Biometrika 109(4):1133–1148, PMC9754099) introduce the functional hybrid factor regression model (FHFRM) y_{.j}(s) = X β_j(s) + Z γ_j(s) + η_{.j}(s) + ε_{.j}(s) (j = 1, …, J) to estimate functional primary covariate effects B(s) while recovering unmeasured latent confounders Z that may be arbitrarily correlated with observed clinical and demographic predictors X. Applied to n = 936 ADNI MRI scans across J = 4 hippocampal surface morphometry features (logged radial distance and three tensor-based morphometry statistics over 7500 surface vertices), FHFRM detects three hidden factors correlated with phase, age, education, diagnosis, ethnicity, marital status, and retirement, and reveals significant AD, age, and education effects localized to the hippocampal CA1 subfield.",
+  "biological_context_ko": "알츠하이머병 신경영상 이니셔티브(ADNI-1, ADNI-GO, ADNI-2)와 같은 대규모 다기관·다단계 뇌영상 코호트에는 촬영 프로토콜·기관·미측정 교란요인에 의한 이질성이 존재하여, 알츠하이머병(AD) 초기 해마 위축에 대한 통계적 추론을 왜곡합니다. Huang & Zhu(2022, Biometrika 109(4):1133–1148, PMC9754099)는 관측 공변량 X와 임의로 상관될 수 있는 미관측 잠재 교란요인 Z를 보정하면서 함수형 주효과 B(s)를 추정하는 함수형 혼합 요인 회귀 모형(FHFRM: y_{.j}(s) = X β_j(s) + Z γ_j(s) + η_{.j}(s) + ε_{.j}(s))을 제안하고, ADNI 936명 해마 표면 MRI 데이터(7500개 정점, J=4 형태계측 특징)에 적용해 3개 잠재 교란요인을 복원하고 CA1 아영역의 알츠하이머병·연령·교육기간 효과를 규명했습니다.",
+  "mathematical_statement": "For the functional hybrid factor regression model (FHFRM) of Huang & Zhu (2022, Biometrika 109(4):1133–1148, PMC9754099, Eqs. 1–8, unnumbered Eqs. FD6–FD17, Theorems 1–2, Tables 1–5), all verified against raw PMC9754099 MathML: (1) **Orthogonal Confounder Projection & Naive MVCM Confounding Bias (Eqs. 1–3)**: for arbitrary finite dimensions `(n, p, q, J)` and full-column-rank `X` with `G_X = (Xᵀ X)⁻¹`, prove symmetry, idempotence, and mutual orthogonality of `P_X = X G_X Xᵀ` and `I_n - P_X`, exact Eq. (1)–Eq. (3) reparameterization `X B*(s) + Z* Γ(s) = X B(s) + Z Γ(s)`, orthogonality `Xᵀ Z* = 0`, Pythagorean Frobenius energy decomposition `‖X B* + Z* Γ‖_F² = ‖X B*‖_F² + ‖Z* Γ‖_F²`, exact naive MVCM (Zhu et al. 2012) confounding bias `G_X Xᵀ Z Γ(s)` (vanishing iff `Xᵀ Z Γ(s) = 0`), and collinearity rank drop of `Z*` whenever `col(Z) ∩ col(X) ≠ {0}`; (2) **Local Linear Kernel Smoother (Eq. 4) & Published Erratum 3 (FD10 / M10)**: prove exact zero- and first-order moment reproduction (`∑ ρ_k = 1`, `∑ ρ_k (s_k - s) = 0`), exact affine preservation, exact quadratic bias remainder, and exact annihilation of `Z* Γ(s_k)` in Eq. (4); audit published FD10 (`M10`), whose omitted grid index `k` (`y(s) - X B̂(s) - Ĝ Â(s)` instead of `s_k`) causes partition of unity to collapse `η̂_pub(s)` identically to the **unsmoothed** residual (retaining 100% of measurement error `Ω_ε(s)` and biasing `Σ̂_η(s,s)` upward), while proving strict variance reduction `1/n_v ≤ ∑ ρ_k² < 1` for repaired `η̂_rep(s)` supported on ≥ 2 grid points; (3) **SVD Subspace Recovery & Published Errata 1a–1b (Step 2 & Section 2.3 M58)**: prove Eq. (5) residual orthogonality; refute Step 2's claim of an **orthonormal** `Q` with `U_{1:q} = Z* Q` and `α_j = Qᵀ γ_j` (Erratum 1a: `Uᵀ U = I_q` and `Q ∈ O(q)` force `(Z*)ᵀ Z* = I_q`; counterexample `Z* = [1, 1, -1, -1]ᵀ` has `(Z*)ᵀ Z* = 4`, true whitening `Q = [1/2]` gives `U Qᵀ γ = (1/4) Z* γ ≠ Z* γ`, whereas repaired general `Q ∈ GL_q(ℝ)` with `α_j = Q⁻¹ γ_j` satisfies FD7 exactly); refute Section 2.3's claim that the scalar Frobenius norm `(nq)⁻¹ ‖G‖_F² = 1` (`M58`) pins `(G, A)` up to an orthonormal transformation for `q ≥ 2` (Erratum 1b: explicit rational witness `L = diag(7/5, 1/5) ∉ O(2)` preserves `G A`, M58, and Assumption A6; repaired by the matrix constraint `n⁻¹ Gᵀ G = I_q`); (4) **Step 3 Identification, Assumption A6 Violation Bias Invariance & Published Erratum 2 (`J = 1`)**: prove centering-matrix algebra (`C_J = I_J - P_J`), `Ω_A ⪰ 0`, catastrophic univariate breakdown `C_1 = 0 ⇒ Ω_A = 0` at `J = 1` (omitted condition `J ≥ 2`, Erratum 2), and the exact general population equations `Ĝ_pop = (Z + X Δ_{BΓ} Ω_Γ⁻¹) Q` and `B̂_pop(s) = B(s) - Δ_{BΓ} Ω_Γ⁻¹ Γ(s)` for arbitrary `Q ∈ GL_q(ℝ)` and arbitrary A6 violation `Δ_{BΓ}`, proving both exact identification under Assumption A6 (`Δ_{BΓ} = 0`) and exact invariance of FHFRM bias to `X`–`Z` confounding slope `Φ` even when A6 fails (rigorously explaining Fig. 2 & Section 6 Discussion); (5) **De-Confounded Block OLS `M_cor`, FWL Equivalence, BLUE Optimality & Published Erratum 4 (`M65`)**: prove the exact `2 × 2` Schur-complement block inverse of `Wᵀ W` (`W = (X, G)`), exact Frisch–Waugh–Lovell identity `(I_p, 0_{p×q})(Wᵀ W)⁻¹ Wᵀ = M_cor` matching Step 3 FD9 when `G* = U`, exact de-confounding (`M_cor X = I_p`, `M_cor G = 0`), exact collinearity variance inflation `M_cor M_corᵀ = G_X + K S_G⁻¹ Kᵀ ⪰ G_X` (equality when `Xᵀ G = 0`), Gauss–Markov BLUE optimality `L Lᵀ = M_cor M_corᵀ + (L - M_cor)(L - M_cor)ᵀ ⪰ M_cor M_corᵀ`, and audit `M65`'s dimension mismatch `(I_p, 0_{q×q})` vs. `(I_p, 0_{p×q})` whenever `p ≠ q` (Sec. 4 `p = 4, q = 1`; ADNI Sec. 5 `p = 9, q = 3`); (6) **Published Erratum 6 (Theorem 1(ii) / M88) & Published Erratum 5 (SCB Step 1 / M81)**: prove that `M88`'s spurious leading `n^{1/2}` on top of `(M Mᵀ)^{-1/2}` scales the covariance identically to `n (Σ_η(s,s) ⊗ I_p) → ∞` (violating tight weak convergence for all `n ≥ 2`), whereas removing the redundant `n^{1/2}` (or normalizing by `(n M Mᵀ)^{-1/2}`) recovers the exact two-point covariance kernel `Σ_η(s, s') ⊗ I_p`; prove that `M81`'s sign error `+ Ĝ α̂(s)` (plus missing feature subscript `j`) doubles the confounder to `2 G α_j(s)` and strictly inflates the multiplier-bootstrap variance by `+4 n ∑_i M_{ti}² g_{ij}² > 0` even though `M G = 0` (concrete witness with exact inflation `+36 > 0`); (7) **Global Wald Test `T_n` (Eqs. 6–8, Theorem 2), Section 4 Integrals & ADNI Table 3 Audit**: prove nonnegativity, exact null characterization, affine constraint invariance, exact local-alternative noncentrality rate `λ_n = n^{1-τ} λ_0` (diverging for `τ ∈ [0, 1)`, constant at Pitman boundary `τ = 1`), strict Wald-power attenuation under FD10's `+Ω_ε` bias, exact `HasDerivAt` antiderivatives for Section 4 Karhunen–Loève eigenfunction orthogonality and `Ω_Γ = 1 - 4/(3π) > 0`, and ADNI Table 3 demographic totals plus the ADNI-2 handedness transposition (`9/103` vs. `103/9`).",
+  "equations": [
+    "X B*(s) + Z* Γ(s) = X B(s) + Z Γ(s),   Xᵀ Z* = 0,   ‖X B* + Z* Γ‖_F² = ‖X B*‖_F² + ‖Z* Γ‖_F²",
+    "∑ ρ_k = 1,   ∑ ρ_k (s_k - s) = 0;   η̂_pub(s) = ∑ ρ_k r(s) = r(s)  vs.  1/n_v ≤ ∑ ρ_k² < 1",
+    "Ĝ_pop = (Z + X Δ_{BΓ} Ω_Γ⁻¹) Q,   B̂_pop(s) = B(s) - Δ_{BΓ} Ω_Γ⁻¹ Γ(s)   (J = 1 ⇒ C_1 = 0 ⇒ Ω = 0)",
+    "M_cor = (I_p, 0_{p×q})(Wᵀ W)⁻¹ Wᵀ = G_X Xᵀ - K S_G⁻¹ (G*)ᵀ,   M_cor M_corᵀ = G_X + K S_G⁻¹ Kᵀ ⪯ L Lᵀ",
+    "Cov(n^{1/2}(I_J ⊗ R_M) vec(M η)) = n(Σ_η ⊗ I_p) → ∞;   ΔVar_SCB = 4 n ∑_i M_{ti}² g_i² > 0;   λ_n = n^{1-τ} λ_0"
+  ],
+  "open_question": "Extending the functional hybrid factor regression model to random/stochastic latent factors Z (e.g., hierarchical models Z = X αᵀ + W with W random, as proposed in Section 6 Discussion), establishing finite-sample non-asymptotic concentration bounds for unknown factor-rank estimation q̂ under non-Gaussian spatial processes η(s) and Assumption A6 misspecification, and integrating simultaneous unsupervised/semi-supervised Alzheimer's disease atrophy subgroup discovery under correlated batch/protocol confounders remain open.",
+  "open_question_ko": "원논문 6절(Discussion)에서 제시된 확률적 잠재 교란요인 Z(예: Z = X αᵀ + W 계층 모형)로의 확장, 비가우시안 공간 과정 η(s) 및 가정 A6 위배 하에서 미지 요인 수 q̂ 추정의 유한표본 비점근 집중 부등식 규명, 그리고 교란요인이 관측 공변량 및 아형 정보와 상관된 상황에서 알츠하이머병 뇌위축 잠재 아형 군집화와 혼합 요인 회귀를 동시에 수행하는 비지도·준지도 추론 이론은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete finite-dimensional witness in Lean 4 (`witnessX`, `witnessGX`, `witnessZ`, `witnessSGInv`, `witnessB`, `witnessGamma`, `witnessRho`) and SymPy: exact Gram inverse `witnessGX * (witnessXᵀ * witnessX) = I_2`, exact orthogonalization `witnessXᵀ * Z* = 0`, nonzero confounding bias `GX Xᵀ Z Γ ≠ 0`, exact de-confounding `M_cor X = I_2` and `M_cor Z = 0`, symmetric local linear weights summing to `1` with strict variance reduction `∑ ρ_k² = 3/8 < 1`, exact Assumption A6 satisfaction `Δ_{BΓ} = 0` with positive `Ω_Γ = 2`, plus explicit rational counterexample witnesses for Errata 1a (`Z* = [1,1,-1,-1]ᵀ`), 1b (`L = diag(7/5, 1/5)`), and 5 (`M G = 0` yet SCB variance inflation `36 > 0`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FunctionalHybridFactorImaging.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FunctionalHybridFactorImaging.lean"
+    ],
+    "certificate_script": "certificates/functional-hybrid-factor-regression-3biometasac007/verify.py",
+    "certificate_json": "certificates/functional-hybrid-factor-regression-3biometasac007/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Functional hybrid factor regression model (FHFRM) for multi-phase ADNI hippocampal imaging heterogeneity: orthogonal confounder projection, local linear smoothing, SVD/A6 identification, FWL/BLUE optimality, Wald inference & MathML errata audit",
+      "label_ko": "다기관 ADNI 해마 영상 이질성 보정 함수형 혼합 요인 회귀 모형(FHFRM): 직교 교란투영·국소선형평활·SVD/A6 식별·FWL/BLUE 최적성·Wald 추론 및 MathML 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (orthogonal confounder projection & naive bias, local linear smoother reproduction & FD10 audit, SVD subspace recovery & Errata 1a–1b, Step 3 exact population identification & A6 bias invariance & J=1 breakdown, block OLS/FWL/BLUE optimality & M65 dimension audit, Theorem 1(ii) M88 scaling & SCB M81 sign errata, and global Wald test invariance/power rate/Sec. 4 integrals/ADNI Table 3 audit) are formally proved in Lean 4 & SymPy; random latent factor extensions, non-asymptotic q̂ recovery bounds, and joint AD subgroup clustering under correlated confounders remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 FHFRM theorem suites and 6 MathML-confirmed published errata plus ADNI Table 3 audit (7 solution_* theorems + nonvacuous)",
+      "label_ko": "FHFRM 7대 핵심 정리군 및 MathML 검증 원논문 6개 수학적 오류·ADNI 표3 감사에 대한 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FunctionalHybridFactorImaging.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic, numerical quadrature, and noiseless Monte Carlo verification of all 7 theorem suites and 6 published errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 6개 오류·시뮬레이션 적분·ADNI 표3 감사에 대한 SymPy 기호 및 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/functional-hybrid-factor-regression-3biometasac007/verify.py",
+      "note": "Reproducible SymPy + SciPy + NumPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Stochastic/random latent factor extension Z = X αᵀ + W, non-asymptotic rank estimation q̂ concentration bounds, and joint AD brain-atrophy subgroup clustering under correlated hidden confounders",
+      "label_ko": "확률적 잠재 교란요인 Z = X αᵀ + W 확장, 미지 요인 수 q̂ 비점근 집중 부등식 및 상관 교란요인 하 알츠하이머병 뇌위축 아형 동시 군집화 추론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open functional neuroimaging statistics problem explicitly highlighted in Section 6 Discussion of Huang & Zhu (2022)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1093/biomet/asac007",
+    "upstream_url": "https://doi.org/10.1093/biomet/asac007",
+    "note": "Original BioProblems formalization and MathML-verified audit of C. Huang & H. Zhu (2022), Biometrika 109(4):1133-1148, PMC9754099, PMID:36531154, DOI:10.1093/biomet/asac007 (Eqs. 1–8, unnumbered Eqs. FD6–FD17, Theorems 1–2, Tables 1–5), authored by @dr-jun. Documents 6 rigorously proved MathML-verified mathematical errata plus ADNI Table 3 and Section 6 Discussion audits: (1a) Section 2.2 Step 2 claims an orthonormal matrix Q satisfies U_{1:q} = Z* Q + o_p(1) and alpha_j(s) = Q^T gamma_j(s), which is impossible whenever (Z*)^T Z* != I_q (since U_{1:q}^T U_{1:q} = I_q; repaired with general invertible Q in GL_q(R) and alpha_j(s) = Q^{-1} gamma_j(s)); (1b) Section 2.3 (M58) claims the scalar Frobenius norm constraint (nq)^{-1}||G||_F^2 = 1 makes (G, alpha) identifiable up to an orthonormal transformation, whereas for every q >= 2 non-orthonormal matrices in GL_q(R) (explicit rational witness L = diag(7/5, 1/5)) preserve G A, M58, and Assumption A6 (repaired by matrix constraint n^{-1} G^T G = I_q); (2) Section 2.2 Step 3 (FD8, M55) requires Omega^{-1} where Omega = int A(s)(I_J - P_J)A(s)^T p(s) ds, which vanishes identically at J = 1 (C_1 = I_1 - P_1 = 0), so J >= 2 is a strictly required omitted condition; (3) Section 2.3 (FD10 / M10) omits the grid index k inside the sum eta_hat(s) = sum_k rho_k(H_eta, s){y(s) - X B_hat(s) - G_hat A_hat(s)}, which by sum_k rho_k = 1 collapses identically to the unsmoothed residual (100% measurement-error variance retention, biasing Sigma_hat_eta upward by +Omega_eps and attenuating Wald power; repaired by evaluating the residual at s_k); (4) Section 2.4 (M65) defines M_hat = (I_p, 0_{q x q})(W_hat^T W_hat)^{-1} W_hat^T with 0_{q x q} instead of 0_{p x q}, dimensionally ill-formed whenever p != q (including Sec. 4 p = 4, q = 1 and ADNI Sec. 5 p = 9, q = 3); (5) Section 2.4 SCB Step 1 (M81) prints v_{.j}(s) = y(s) - X beta_hat(s) + G_hat alpha_hat(s) with a sign inversion '+' instead of '-' (and missing index j), doubling the latent confounder to 2 G alpha_j(s) and strictly inflating multiplier-bootstrap variance by +4 n sum_i M_{ti}^2 g_{ij}^2 > 0 even though M G = 0; (6) Section 3 Theorem 1(ii) (M88) includes a spurious leading factor n^{1/2} on top of (M_hat M_hat^T)^{-1/2} = O(n^{1/2}), inflating covariance to n (Sigma_eta(s,s) (x) I_p) -> infty (repaired by dropping the redundant n^{1/2} or normalizing by (n M_hat M_hat^T)^{-1/2}, recovering the exact two-point covariance kernel Sigma_eta(s, s') (x) I_p). Additional audits: ADNI Table 3 transposes ADNI-2 Handedness (R/L) as 9/103 instead of 103/9 (published totals 767/169 != 861/75 vs. transposed exact 861/75), and direct integration of Sec. 4 curves gives ||Delta_{B Gamma}||_1 = 0.3542 (for 6 sqrt(s)(1-s)) or 0.6619 (for 6 sqrt(s(1-s))) vs. printed 3.544 in Sec. 6 Discussion."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

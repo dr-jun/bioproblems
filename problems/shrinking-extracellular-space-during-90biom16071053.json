@@ -1,0 +1,126 @@
+{
+  "id": "shrinking-extracellular-space-during-90biom16071053",
+  "title": "Shrinking of Extracellular Space During Metabolic Stress Accelerates Amyloid-β Aggregation",
+  "title_ko": "[생화학] 대사 스트레스·확산탈분극 시 세포외공간(ECS) 수축에 따른 아밀로이드-β 응집 가속화: 화학양론·부피스케일링 증폭·호지킨-헉슬리 특이점·네른스트/NKCC1/삼투부피 오류감사 및 저산소 펌프 형식검증",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "neuroscience",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "De Oliveira LF, Karunarathne K, Zona D, Muschol M & Ullah G (2026), Shrinking of Extracellular Space During Metabolic Stress Accelerates Amyloid-β Aggregation, Biomolecules 16(7):1053, doi:10.3390/biom16071053",
+    "authors": [
+      "Laura F De Oliveira",
+      "Kanchana Karunarathne",
+      "Dalton Zona",
+      "Martin Muschol",
+      "Ghanim Ullah"
+    ],
+    "year": 2026,
+    "doi": "10.3390/biom16071053",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/biom16071053",
+    "target_ref": "Biomolecules 16(7):1053 · PMC13406372 · PMID:42509845 · Eqs. (1)–(22), Tables 1–2"
+  },
+  "biological_context": "Spreading depolarization (SD)—a massive depolarization wave underlying traumatic brain injury (TBI), ischemic stroke, hypoxia, and migraine aura—triggers acute Na+/K+-ATPase overload, intracellular Na+ and Cl- accumulation, neuronal swelling, and up to ~75% shrinkage of the brain extracellular space (ECS). De Oliveira et al. (2026, Biomolecules, PMC13406372) combine Thioflavin-T (ThT) Aβ42 aggregation assays across 2–30 μM with a multiscale ODE framework coupling dynamic-volume two-pathway Aβ42 aggregation kinetics (on-pathway primary/secondary nucleation and rigid fibrils vs. off-pathway dimers and globular oligomers) to a single-compartment Hodgkin-Huxley neuron, glial K+ buffering, hypoxia-dependent Na+/K+-ATPase pumps, KCC2/NKCC1 chloride cotransporters, and osmotic volume regulation, explaining how acute metabolic stress accelerates amyloidogenesis and shifts early Alzheimer's disease (AD) pathology toward neurotoxic off-pathway oligomers.",
+  "biological_context_ko": "외상성 뇌손상(TBI), 허혈성 뇌졸중, 저산소증, 편두통 조짐의 핵심 전기생리 현상인 확산탈분극(SD)은 Na+/K+-ATPase 과부하와 세포 내 Na+·Cl- 축적을 일으켜 뉴런 부종과 최대 ~75%에 달하는 세포외공간(ECS) 수축을 유발합니다. De Oliveira 등(2026, Biomolecules, PMC13406372)은 2–30 μM 범위의 ThT Aβ42 응집 실험과 동적 부피 기반 2-경로 Aβ42 응집 동역학(경로 내 원섬유 핵형성·신장 대 경로 외 이합체·구형 올리고머), 호지킨-헉슬리 뉴런 막전위, 교세포 K+ 완충, 저산소 의존 Na+/K+-ATPase 펌프, KCC2/NKCC1 공동수송체, 삼투 부피 조절을 결합한 다중스케일 ODE 모형을 구축하여 대사 스트레스가 초기 알츠하이머병(AD) 아밀로이드 병리를 가속하는 기전을 정량화했습니다.",
+  "mathematical_statement": "For the multiscale coupled Aβ42 aggregation, Hodgkin–Huxley electrophysiology, ion homeostasis, and osmotic ECS volume-regulation system of De Oliveira et al. (2026, PMC13406372, Eqs. 1–22, Tables 1–2): (1) **Aβ42 Stoichiometry Conservation & Published Errata 1–2 (Eq. 1, Table 1, Fig. 1A)**: audit published Eq. (1)'s `d(N X₁)/dt` (raw XML `FD1`), proving its exact monomer-mass defect `d(N_{X₁} + n N_{Y_n} + k N_{Z_k} + m N_{Z_m} + N_{F^(1)})/dt = (a[X₁][Y_n] - k(β₁ - β)[Z_k]) Vol_o` caused by omitting `-a[X₁][Y_n]` (creating 1 phantom monomer per fibril seed) and printing `+k β [Z_k]` instead of `+k β₁ [Z_k]` (100-fold smaller gO dissociation rate at Table 1, leaking `99/100` of dissociating dimer mass, alongside hardcoded `[Y₅]`), while proving exact dynamic-volume mass conservation `dM_tot/dt = 0` for the repaired Eq. (1); and audit `-b[F^(0)]` in `d(N F^(1))/dt` (Erratum 2), proving boundary nonnegativity breakdown `d(N F^(1))/dt < 0` at `N_{F^(1)} = 0` whenever `[X₁] < b/a` (Table 1 gives `b/a = 10⁻⁴ M = 100 μM`, exceeding all experimental/simulated concentrations `0.5–50 μM` and contradicting Fig. 1A's `c = 0`), while proving nonnegativity, minimum fibril length invariance `N_{F^(1)} ≥ (n+1) N_{F^(0)}`, and post-saturation stasis under irreversible fibrils (`b = 0`); (2) **Volume-Shrinkage Molecularity Scaling, Off-Pathway Switch & Eq. (2) Biphasic Secondary Nucleation (Eqs. 1–2)**: prove that shrinking `Vol_o = Vol_{o0} / λ` leaves all unimolecular dissociations invariant (`λ⁰`), amplifies bimolecular steps by `λ`, primary nucleation by `λ^{n-1} = λ⁴` (`256×` at `λ = 4`), off-pathway gO formation by `λ^{m-k} = λ⁸` (`65,536×` at `λ = 4`), and two-step gO quasi-equilibrium ratio `m N_{Z_m}^*/N_{X₁}` by `λ^{m-1} = λ⁹` (`262,144×` at `λ = 4`), with strict selectivity hierarchy `1 < λ < λ⁴ < λ⁸ < λ⁹`; prove Table 1's exact `K_{gO} = α₁α/(β₁β) = 5×10⁵³ M⁻⁹` (`[X₁]_{crit} ≈ 0.836 μM`) drives `0.5 μM` baseline from subcritical (`10 K_{gO} x₀⁹ < 0.01`) to supercritical (`> 700` at `λ = 3.5`); and prove Eq. (2)'s `k₂(x) > 0` is strictly decreasing while `g(x) = x⁵ k₂(x)` is strictly increasing on `(0, 500/73)` (`< 6.85 μM`, shrinkage acceleration) and strictly decreasing on `(400/21, ∞)` (`> 19.05 μM`, oligomer surface-blocking self-inhibition); (3) **Hodgkin–Huxley Gating Removable Singularities & Membrane Contraction (Eqs. 3–6)**: prove exact `Filter.Tendsto` limits `α_m(-54) = 32/25 = 1.28`, `β_m(-27) = 7/5 = 1.4`, `α_n(-52) = 4/25 = 0.16`, global continuity, strict positivity, activation/inactivation monotonicity (`m_∞, n_∞` strictly increasing, `h_∞` strictly decreasing), `[0, 1]` positive invariance of Eq. (5), and instantaneous membrane equilibrium contraction `C dV/dt = -g_tot(V - V_eq)` with electrogenic pump hyperpolarization; (4) **Chloride Nernst Erratum 3 & Resting Potential Reversal (Eqs. 3, 4, 7, Table 2)**: audit raw XML Eq. (7) (`E_Cl = 26.64 ln([Cl⁺]_o/[Cl⁺]_i)`), proving exact sign flip `E_Cl^{pub} = -E_Cl^{rep}` and resting potential shift `(G_{Cl,L}/g_tot)·53.28 ln([Cl⁻]_o/[Cl⁻]_i) > 0` where `G_{Cl,L}/g_rest = 1000/1747 > 1/2` (`57.24%`), flipping physiological rest (`Na_o=145, Na_i=15, K_o=3.5, K_i=140, Cl_o=130, Cl_i=6 mM`) from `V_eq^{rep} < -60 mV` (`-66.48 mV`) to `V_eq^{pub} > +20 mV` (`+27.32 mV`, `+93.80 mV` error); (5) **Ion/Charge Conservation & NKCC1 Erratum 4 (Eqs. 3, 8, 14–16, Table 2)**: prove exact total `Na⁺` and `Cl⁻` conservation, open `K⁺` balance, and exact electro-diffusive charge-voltage invariant `d(N_{K_i} + N_{Na_i} - N_{Cl_i})/dt = (S/(τF)) C dV/dt` in Eq. (8) (independent of `Vol_i`, `I_{kcc2}`, `I_{nkcc1}`), plus conservation failure under static `β₀ ≠ Vol_i/Vol_o`; and audit Eq. (15)'s missing outer parentheses (raw XML `FD37`), proving knockout failure (`U_{nkcc1} = 0`), thermodynamic equilibrium violation at `Na_i K_i Cl_i² = Na_o K_o Cl_o²` for all `0 < U_{nkcc1} ≤ 1`, and a `> 500,000×` (`3.03×10⁶×`) resting gate-bypass flux error (`|I_{nkcc1}^{rep}| < 10⁻⁵` vs `I_{nkcc1}^{pub} < -5`) vs. exact `1:1:2` electroneutral balance in the repaired formula; (6) **Osmotic Volume Erratum 5, Swelling Invariance & Eq. (22) K⁺ Diffusion Collapse (Eqs. 17–22, Table 2)**: audit raw XML Eq. (21) (`Vol₀ = (1 + 1/β) Vol_{i0} - Vol_i` with dynamic `β = Vol_i/Vol_o`), proving exact factorization `Vol_o - RHS = (Vol_i - Vol_{i0})(Vol_o + Vol_i)/Vol_i`, which forces `Vol_i = Vol_{i0}` (zero swelling!) and admits no positive `Vol_o` whenever `Vol_i > Vol_{i0}`; prove repaired Eq. (21) with `β₀ = 7` and Eqs. (17),(20) yield swelling invariance on `[Vol_{i0}, 1.1029 Vol_{i0}]`, strict ECS floor `Vol_o > 0.2797 Vol_{o0}` (`≤ 72.03%` shrinkage, `λ_max = 10000/2797 ≈ 3.575`, `β_max = 77203/2797 ≈ 27.602`), exact Eq. (17) hyperosmolarity negativity threshold `π_o - π_i < 20 ln(11029/1029) ≈ 47.44 mM`, and Eq. (22)'s `> 30×` (`34.06×` at `β = 27`, `45.68×` at `β_max`) swelling-induced K⁺ diffusion collapse across `β = 20` (`Vol_o/Vol_{o0} = 8/21`); (7) **Hypoxia-Dependent Pump & Unique Oxygen Equilibrium (Eqs. 9–13, Table 2)**: prove sigmoidal bounds and strict monotonicity of `ρ, I_{pump}, I_{gliapump}, I_{glia}`, global unique oxygen equilibrium `O₂* ∈ (O₂_{bath} - (4/3) α ρ_{max}/ε_o, O₂_{bath})` via IVT and `ε_o`-contraction, unconditional Table 2 normoxic positivity floor `18 < O₂* < 32 mg/L`, and SD/hypoxia comparative statics.",
+  "equations": [
+    "d(N_{X₁} + n N_{Y_n} + k N_{Z_k} + m N_{Z_m} + N_{F^(1)})/dt|_{pub} = (a [X₁][Y_n] - k(β₁ - β)[Z_k]) Vol_o;   dM_tot/dt|_{rep} = 0",
+    "R_r(Vol_{o0}/λ) = λ^{r-1} R_r(Vol_{o0});   1 < λ < λ⁴ < λ⁸ < λ⁹;   K_{gO} = 5×10⁵³ M⁻⁹;   d(x⁵ k₂(x))/dx > 0 on (0, 500/73), < 0 on (400/21, ∞)",
+    "E_{Cl}^{pub} = -E_{Cl}^{rep};   V_{eq}^{pub} - V_{eq}^{rep} = (G_{Cl,L}/g_tot)·53.28 ln([Cl⁻]_o/[Cl⁻]_i)  (= +93.80 mV at rest)",
+    "d(N_{K_i} + N_{Na_i} - N_{Cl_i})/dt = (S/(τF)) C dV/dt;   I_{nkcc1}^{pub}|_{eq} = (1 - U_{nkcc1} f([K⁺]_o)) ln(([Na⁺]_i[Cl⁻]_i)/([Na⁺]_o[Cl⁻]_o)) ≠ 0",
+    "Vol_o - ((1 + Vol_o/Vol_i) Vol_{i0} - Vol_i) = (Vol_i - Vol_{i0})(Vol_o + Vol_i)/Vol_i;   Vol_o^{rep}/Vol_{o0} > 2797/10000;   ε_k(27)/ε_k(7) < 1/30"
+  ],
+  "open_question": "Coupling extracellular acidosis (SD-induced pH drop from 7.4 to ~6.1 modulating off-pathway oligomerization rates), ionic-strength electrostatic modulation of nucleation lag times, spatial Aβ42 reaction-diffusion in swelling-tortuous ECS geometry, hypoxia-upregulated BACE1 monomer production and impaired astrocytic LRP1/glymphatic clearance, and stochastic kinetic Monte Carlo nucleation thresholds under recurrent multi-hour SD clusters remain open.",
+  "open_question_ko": "확산탈분극 시 세포외 산성화(pH 7.4→6.1)에 의한 경로 외 올리고머화 가속, 이온강도 변화의 정전기적 핵형성 지연시간 조절, 부종으로 굴곡도(tortuosity)가 증가한 ECS에서의 공간 Aβ42 반응-확산 편미분방정식, 저산소 유도 BACE1 단량체 생성 증가 및 성상교세포 LRP1·글림파틱 제거 저하 결합, 그리고 수 시간 지속되는 반복 SD 군집 하에서의 확률적 운동 몬테카를로(kMC) 핵형성 임계치 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Table 1 and Table 2 biological witnesses in Lean 4 (`witnessAbeta`, `witnessAbetaIrrev`, `witnessNeuron`) and SymPy/SciPy: exact `K_gO = 5e53 M^-9`, exact `b/a = 1e-4 M`, positive resting conductance `1747/10000 mS/cm^2`, positive baseline and maximally compressed ECS volumes `VoloRep 7 1 1 = 1/7` and `VoloRep 7 1 (11029/10000) = 2797/70000`, and strictly positive extended HH limits `32/25, 7/5, 4/25`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ExtracellularShrinkageAbetaKinetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExtracellularShrinkageAbetaKinetics.lean"
+    ],
+    "certificate_script": "certificates/shrinking-extracellular-space-during-90biom16071053/verify.py",
+    "certificate_json": "certificates/shrinking-extracellular-space-during-90biom16071053/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multiscale dynamic-ECS Aβ42 aggregation & neuronal swelling/ion-homeostasis model: stoichiometry, volume-scaling amplification, HH gating singularities, Nernst/NKCC1/osmotic-volume errata & hypoxia-pump oxygen equilibrium",
+      "label_ko": "동적 세포외공간 Aβ42 응집·뉴런 부종·이온항상성 다중스케일 모형: 화학양론·부피스케일링 증폭·HH 특이점·네른스트/NKCC1/삼투부피 오류감사 및 저산소 펌프 산소평형 형식검증",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (Eqs. 1–22, Tables 1–2) plus 5 rigorously XML-audited published errata are formally proved in Lean 4 and SymPy/SciPy; coupled pH/acidosis, spatial ECS reaction-diffusion, BACE1/glymphatic turnover, and stochastic kMC nucleation remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Aβ42 stoichiometry & Errata 1–2, ECS volume-scaling & Eq. 2 competition, HH removable singularities, Eq. 7 chloride Nernst Erratum 3, Eq. 8 charge conservation & Eq. 15 NKCC1 Erratum 4, Eq. 21 volume Erratum 5 & Eq. 22 diffusion collapse, and Eqs. 9–13 hypoxia-pump unique oxygen equilibrium (7 solution_* theorems)",
+      "label_ko": "Aβ42 화학양론 및 오류 1–2, ECS 부피증폭·식(2) 경쟁, HH 제거가능 특이점, 식(7) Cl- 네른스트 오류 3, 식(8) 전하보존·식(15) NKCC1 오류 4, 식(21) 부피순환 오류 5·식(22) 확산붕괴, 식(9)–(13) 저산소 펌프 유일산소평형 Lean 4 형식증명 (solution_* 정리 7개)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExtracellularShrinkageAbetaKinetics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and SciPy ODE/root-finding verification of all 7 theorem suites and 5 published-paper errata",
+      "label_ko": "7개 핵심 정리군 및 원논문 5개 오류 감사 항목에 대한 SymPy 기호 및 SciPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/shrinking-extracellular-space-during-90biom16071053/verify.py",
+      "note": "Reproducible SymPy + SciPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Spatial reaction-diffusion PDE with swelling-dependent ECS tortuosity, pH 7.4→6.1 acidosis kinetics, BACE1 production/glymphatic clearance, and stochastic kMC nucleation under recurrent SD clusters",
+      "label_ko": "부종 의존 ECS 굴곡도 공간 반응-확산 PDE, pH 7.4→6.1 산성화 동역학, BACE1 생성·글림파틱 제거 결합 및 반복 SD 군집 하 확률적 kMC 핵형성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open multiscale neurodegeneration modeling problem extending De Oliveira et al. (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/biom16071053",
+    "upstream_url": "https://doi.org/10.3390/biom16071053",
+    "note": "Original BioProblems formalization and analytical audit of De Oliveira et al. (2026), Biomolecules 16(7):1053, PMC13406372, PMID:42509845, DOI:10.3390/biom16071053 (Eqs. 1–22, Tables 1–2), authored by @dr-jun. Documents 5 rigorously XML-verified published errata: (1) Eq. (1) raw XML FD1 d(N X1)/dt omits -a[X1][Yn] (creating 1 phantom monomer per fibril seed) and prints +k*beta*[Zk] instead of +k*beta1*[Zk] (using gO dissociation beta = 3.6e-3 hr^-1 instead of dimer dissociation beta1 = 3.6e-1 hr^-1, a 100x discrepancy losing 99% of dissociating dimer mass, alongside hardcoded [Y5]), giving dM_tot/dt = (a[X1][Yn] - k(beta1 - beta)[Zk])*Vol_o != 0 vs. exact conservation dM_tot/dt = 0 after repair; (2) Eq. (1) retains -b[F^(0)] in d(N F^(1))/dt without fibril-number dissolution in d(N F^(0))/dt, driving N_{F^(1)} negative whenever [X1] < b/a, while Table 1 prints a = 1.98e11 M^-1 hr^-1 and b = 1.98e7 hr^-1 (b/a = 100 uM, strictly exceeding all experimental/simulated concentrations 0.5–50 uM and contradicting Fig. 1A c = 0 and Section 4 irreversible fibrils); (3) Eq. (7) raw XML FD19 prints E_Cl = 26.64 ln([Cl^+]_o/[Cl^+]_i), mislabeling chloride as a cation Cl^+ and inverting the anion valence sign z = -1 (E_Cl_pub = -E_Cl_rep, +163.89 mV error at Cl_o=130, Cl_i=6 mM), which shifts Table 2 resting potential by +93.80 mV (-66.48 mV to +27.32 mV) since G_ClL/g_rest = 1000/1747 = 57.24%; (4) Eq. (15) raw XML FD37 omits outer parentheses around the two logarithms in I_nkcc1 = U_nkcc1 f([K+]_o) ln((Ki Cli)/(Ko Clo)) + ln((Nai Cli)/(Nao Clo)), breaking dimensional homogeneity, producing nonzero flux at knockout U_nkcc1 = 0, violating 1:1:2 thermodynamic equilibrium Nai*Ki*Cli^2 = Nao*Ko*Clo^2 for all 0 < U_nkcc1 <= 1, and generating a 3.03e6-fold resting gate-bypass flux error (-5.344 vs -1.763e-6 mM/s); (5) Eq. (21) raw XML FD43 prints Vol_0 = (1 + 1/beta) Vol_{i0} - Vol_i with dynamic beta = Vol_i/Vol_o instead of initial beta_0 = 7, yielding Vol_o - RHS = (Vol_i - Vol_{i0})(Vol_o + Vol_i)/Vol_i, which forces Vol_i = Vol_{i0} (zero swelling) and admits no positive Vol_o whenever Vol_i > Vol_{i0} (repaired Eq. 21 with beta_0 = 7 gives strict ECS floor Vol_o > 0.2797 Vol_{o0} and max compression lam_max = 10000/2797 = 3.5753x)."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
