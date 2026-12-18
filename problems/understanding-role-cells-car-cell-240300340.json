@@ -1,0 +1,117 @@
+{
+  "id": "understanding-role-cells-car-cell-240300340",
+  "title": "Understanding the role of B-cells in CAR T-cell therapy in leukemia through a mathematical model",
+  "title_ko": "CAR-T 모형에서 백혈병 세포가 사라지는 B세포 유입 임계값",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "verified",
+  "verification_tier": "L2-certified",
+  "difficulty": 73,
+  "source": {
+    "citation": "Sergio Serrano et al. (2024), Understanding the role of B-cells in CAR T-cell therapy in leukemia through a mathematical model, arXiv:2403.00340",
+    "authors": [
+      "Sergio Serrano",
+      "Roberto Barrio",
+      "Álvaro Martínez-Rubio",
+      "Juan Belmonte-Beitia",
+      "Víctor M. Pérez-García"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2403.00340",
+    "url": "https://arxiv.org/abs/2403.00340",
+    "target_ref": "arXiv:2403.00340 (math.DS, q-bio.QM) · Model equations, bifurcation propositions at zero input and at critical input"
+  },
+  "biological_context": "Chimeric Antigen Receptor T (CAR-T) cell therapy has been proven to be successful against different leukaemias and lymphomas. This paper makes an analytical and numerical study of a mathematical model describing the competition of CAR-T, leukaemias tumor and B cells.",
+  "biological_context_ko": "CAR-T 세포와 백혈병 세포가 처음에 양수인 경쟁 모형을 분석했습니다. 유입이 없는 경우의 진동은 별도로 검증했습니다.",
+  "mathematical_statement": "The positive and leukaemia-free branches exchange stability at I*=Kt(g+d)/(1+t(g+d)). With positive CAR and leukaemia counts, leukaemia tends to zero for I≥I* and persists below it. At I=0 the invariant plane is a center, contradicting the reported nonzero Hopf coefficient.",
+  "equations": [
+    "x′=rx(y+z−k), y′=y(g−ax), z′=j−z(ax+d)",
+    "k=K−I, j=I/t, K=1/(ρ_C τ_C), t=τ_I, g=ρ_L, d=1/τ_B",
+    "I*=Kt(g+d)/(1+t(g+d))"
+  ],
+  "open_question": "Through stability and bifurcation analyses, we reveal the potential for tumor eradication contingent on the continuous influx of B-cells, uncovering a transcritical bifurcation at a critical B-cell input.",
+  "open_question_ko": "B세포의 지속적인 유입으로 백혈병 세포가 사라지는 임계값에서 두 평형의 안정성이 교환되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The manuscript table gives I*=40000000000/17 in source units. At r=a=g=d=1, k=j=2 the positive equilibrium is (1,1,1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BCellSourceExchange.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BCellSourceExchange.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/understanding-role-cells-car-cell-240300340/verify.py",
+    "certificate_json": "certificates/understanding-role-cells-car-cell-240300340/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Through stability and bifurcation analyses, we reveal the potential for tumor eradication contingent on the continuous influx of B-cells, uncovering a transcritical bifurcation at a critical B-cell input.",
+      "label_ko": "B세포의 지속적인 유입으로 백혈병 세포가 사라지는 임계값에서 두 평형의 안정성이 교환되는가?",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBEight_v1.0.0.md",
+      "note": "§2 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBEight_v1.0.0.md . The global convergence argument uses compact sublevels and LaSalle. The nonzero Hopf claim at zero input is a separate correction."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Equilibria, invasion slope identity, Hurwitz gap and three Lyapunov cancellations.",
+      "label_ko": "형식증명 (Lean 4) · CAR-T 모형에서 백혈병 세포가 사라지는 B세포 유입 임계값",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BCellSourceExchange.lean",
+      "note": "Equilibria, invasion slope identity, Hurwitz gap and three Lyapunov cancellations."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Two Jacobians and characteristic polynomials, crossing speed and source-free invariant.",
+      "label_ko": "수치·기호 검증 (SymPy) · CAR-T 모형에서 백혈병 세포가 사라지는 B세포 유입 임계값",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/understanding-role-cells-car-cell-240300340/verify.py",
+      "note": "Two Jacobians and characteristic polynomials, crossing speed and source-free invariant."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2403.00340",
+    "upstream_url": "https://arxiv.org/abs/2403.00340",
+    "note": "Original English catalogue question preserved. The global convergence argument uses compact sublevels and LaSalle. The nonzero Hopf claim at zero input is a separate correction. No claim of external review or priority.",
+    "source_sha256": {
+      "https://arxiv.org/src/2403.00340": "7348267076e3a269954d6ad985ced9b1771f9597254abb51cddc0bc6a4b77b72"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBEight_v1.0.0.md",
+    "seed_detail_sha256": "dfc51361ff797df6f8df4c4fa22eb8ab8eca03657fe45d1d55c483d53b79ca41",
+    "scope": "The global convergence argument uses compact sublevels and LaSalle. The nonzero Hopf claim at zero input is a separate correction.",
+    "seed_open_question": "Through stability and bifurcation analyses, we reveal the potential for tumor eradication contingent on the continuous influx of B-cells, uncovering a transcritical bifurcation at a critical B-cell input.",
+    "proof_note_sha256": "4812dec037eeacf46307d7cca32717ec0e96057fe98d851f21b63033d3a22027"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
