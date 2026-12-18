@@ -1,0 +1,38 @@
+{
+  "problem_id": "stability-state-dependent-delay-differential-00285019013570",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "transcritical_threshold_and_lemma45e_scaling",
+      "threshold": "p > mu_w / (2a - 1)",
+      "log_deriv_identity": "-(dw'(v*)/dw(v*))*v* = 1 - mu_w / ((2a - 1)*p)",
+      "ok": true
+    },
+    {
+      "name": "imaginary_axis_hopf_curve_and_lemma53_determinant",
+      "pythagorean": "f_eta^2 + g_eta^2 = eta^2 + w^2",
+      "det": "-w * m * (w*sin(w) + eta*cos(w))",
+      "ok": true
+    },
+    {
+      "name": "lemma54_monotonicity_exact_positivity_decomposition",
+      "m_prime": "(w*(w^2 + eta^2 - eta) + f_eta*g_eta) / g_eta^2 > 0",
+      "ok": true
+    },
+    {
+      "name": "lemma55_thresholds_and_sec52_right_limit_sign_audit",
+      "midpoint_r_prime": "(eta - pi^2/4) / eta^2",
+      "taylor_w3_coeff": "eta/3 - 1 (sign flip at eta = 3)",
+      "right_of_omega2_at_eta_half_w3": {
+        "f": 3.04054,
+        "g": -0.07164,
+        "m": -127.3324
+      },
+      "audit_finding": "m(omega_2^+) = -infinity (not +infinity as printed in Sec. 5.2)",
+      "ok": true
+    }
+  ],
+  "sha256": "3af28dc52393b2832f58abd7f90e53e09a9752c3742364fc1bce588137c313ba"
+}

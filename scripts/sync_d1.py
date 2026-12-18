@@ -29,6 +29,15 @@ def find_wrangler() -> str:
     for c in WRANGLER_CANDIDATES:
         if c and Path(c).exists():
             return c
+    npx_dir = Path.home() / ".npm" / "_npx"
+    if npx_dir.is_dir():
+        matches = sorted(
+            npx_dir.glob("*/node_modules/.bin/wrangler"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        if matches:
+            return str(matches[0])
     raise RuntimeError("wrangler CLI not found")
 
 

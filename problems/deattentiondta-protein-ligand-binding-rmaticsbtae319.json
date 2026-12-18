@@ -1,0 +1,109 @@
+{
+  "id": "deattentiondta-protein-ligand-binding-rmaticsbtae319",
+  "title": "DEAttentionDTA: protein-ligand binding affinity prediction based on dynamic embedding and self-attention",
+  "title_ko": "동적 임베딩·자기주의 기반 결합친화도 모형 DEAttentionDTA: 교차어텐션-평균풀링 랭크-1 붕괴 정리, 식(11)/(16) AdamW 이중 가중치감쇠·ε 오식 및 식(22) SD 제곱 누락 오식 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Xiying Chen et al. (2024), DEAttentionDTA: protein-ligand binding affinity prediction based on dynamic embedding and self-attention, Bioinformatics (Oxford, England)",
+    "authors": [
+      "Xiying Chen",
+      "Jinsha Huang",
+      "Tianqiao Shen",
+      "Houjin Zhang",
+      "Li Xu"
+    ],
+    "year": 2024,
+    "doi": "10.1093/bioinformatics/btae319",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btae319",
+    "target_ref": "Bioinformatics (Oxford, England) · PMID:38897656"
+  },
+  "biological_context": "Sequence-based deep learning models for drug–target binding affinity (DTA) prediction eliminate the bottleneck of requiring resolved 3D protein crystal structures, enabling large-scale virtual screening across uncharacterized targets such as the p38 MAPK kinase family. DEAttentionDTA (Chen et al. 2024, Bioinformatics) encodes 1D amino-acid, binding-pocket, and ligand SMILES sequences via multi-scale 1D-CNN dynamic word embeddings with a highway gate, multi-head self-attention, a bilinear protein–ligand interaction block with 1D adaptive average pooling, and PReLU fully connected regression layers trained with AdamW on PDBbind/CASF benchmarks.",
+  "biological_context_ko": "1차원 서열 기반 약물-표적 결합친화도(DTA) 예측 딥러닝 모형은 3차원 단백질 결정 구조 확보의 병목을 해소해 p38 MAPK 키나아제 계열 등 미해명 표적의 대규모 가상스크리닝을 가능하게 합니다. DEAttentionDTA(Chen 등, 2024, Bioinformatics)는 다중 스케일 1D-CNN과 하이웨이 게이트 기반 동적 워드 임베딩, 다중헤드 자기주의, 교차내적-평균풀링 상호작용 블록 및 PReLU 회귀층을 결합하고 AdamW 최적화로 PDBbind/CASF 결합친화도를 예측합니다.",
+  "mathematical_statement": "For DEAttentionDTA (Chen et al. 2024, `Bioinformatics` 40(6), btae319, Section 2.3–2.5, Eqs. 1–22): (1) **Highway Gate, PReLU & Softmax Attention Operators (Eqs. 1–2, 6, 10)**: prove `σ(z) ∈ (0, 1)`, `σ'(z) = σ(z)(1 - σ(z)) ≤ 1/4` (max at `0`), convex-envelope preservation of the highway layer `x_t = σ(z) f_t + (1 - σ(z)) ReLU(u)`; prove PReLU `f_α(x) = ((1+α)/2)x + ((1-α)/2)|x|` is positively homogeneous, `max(1, |α|)`-Lipschitz, strictly monotone with exact inverse `f_{1/α}` for `α > 0`, and convex **iff** `α ≤ 1`; prove row-stochasticity, shift-invariance, and `ℓ_∞` contraction of softmax attention; (2) **Exact Rank-1 Collapse of Cross-Attention + AdaptiveAvgPool1d (Eqs. 8–9)**: because Eq. (8) `α = P Sᵀ ∈ ℝ^{L_P × L_S}` precedes Eq. (9) `β = AdaptiveAvgPool1d(α)` with no intervening nonlinearity, prove `β_i = ∑_e P_{i,e} s̄_e` identically (`s̄_e = (1/L_S) ∑_j S_{j,e}`), establishing exact ligand token-order permutation invariance, non-identifiability of distinct ligand embeddings sharing `s̄` (explicit `2 × 2` witness with `P S₁ᵀ ≠ P S₂ᵀ` yet `β(P, S₁) = β(P, S₂)` for all `P`), and an exact `1024/5 = 204.8×` operation reduction at `(L_P = 1024, L_S = 256, E = 128)`; (3) **Published Erratum #1 — AdamW Double Weight Decay & Misplaced `ε` (Eqs. 11–16)**: prove EMA bias-correction unbiasedness (Eqs. 12–15), then refute printed Eqs. (11)+(16) (`g_t = ∇f_t(x_{t-1}) + w x_{t-1}` combined simultaneously with `+ λ x_{t-1}` and `√(ŝ_t + ε)`): at zero data gradient (`g₀ = 0, x₀ > 0`), true decoupled AdamW (`w = 0`) contracts linearly as `(1 - η₁ λ) x₀`, whereas printed Eqs. (11)+(16) incur strictly negative distortion `-η₁ α w x₀ / √(w² x₀² + ε)` whose relative rate strictly decreases in `x₀ > 0` (witness `9/10` vs `179/200`), and prove the exact denominator crossover `√(s + ε) > √s + ε ↔ √s < (1 - ε)/2` (`10,000×` inflation at `s = 0, ε = 10⁻⁸`); (4) **Published Erratum #2 — Missing Square in Eq. (22) `SD` & Corrected OLS Law (Eqs. 17–22)**: prove `0 ≤ MAE ≤ RMSE ≤ √N · MAE`, exact Consistency Index (CI) bounds/invariance/complement laws (`CI(y, c) = 1/2`, `CI(y, -ŷ) = 1 - CI(y, ŷ)`), **refute printed Eq. (22)** `SD(y, ŷ) = √((1/(N-1)) ∑ [y_i - (a ŷ_i + b)])` by proving its radicand is **identically `0`** under EVERY OLS intercept `b = ȳ - a ŷ̄` and strictly negative (`-2 < 0`) on non-OLS witnesses, and prove for the **corrected** squared `SD` and global-mean Pearson `R` that `|R| ≤ 1`, `SD_corr² = s_y² (1 - R²)`, and `SD_corr ≤ √(N/(N-1)) · RMSE`.",
+  "equations": [
+    "β = AdaptiveAvgPool1d(P Sᵀ) = P s̄   (s̄ = (1/L_S) ∑_j S_{j,·};  invariant to S ∘ σ;  204.8× exact FLOPs collapse)",
+    "f_α(x) = max(0,x) + α min(0,x) = ((1+α)/2)x + ((1-α)/2)|x|:  convex ⟺ α ≤ 1,  f_{1/α} ∘ f_α = id (α > 0)",
+    "Audit Eqs. (11)+(16):  x₁^{printed} = (1 - η₁λ)x₀ - η₁αw x₀/√(w²x₀² + ε) < x₁^{AdamW};  √(s+ε) > √s + ε ⟺ √s < (1-ε)/2",
+    "Audit Eq. (22):  (1/(N-1)) ∑ [y_i - (a ŷ_i + b_{OLS})] ≡ 0;   Corrected:  SD_corr² = s_y² (1 - R²)  ≤  (N/(N-1)) RMSE²"
+  ],
+  "open_question": "Designing nonlinear residue–atom cross-attention pooling architectures that avoid rank-1 ligand-mean collapse while providing provable finite-sample generalization bounds for 1D-sequence affinity regression under severe sequence truncation (length > 1024) and out-of-distribution target protein families remains open.",
+  "open_question_ko": "교차어텐션-평균풀링의 랭크-1 리간드 평균 붕괴를 피하는 비선형 잔기-원자 상호작용 풀링 구조를 설계하고, 서열 절단(길이 > 1024) 및 미학습 단백질 계열(out-of-distribution)에서의 1D 서열 기반 결합친화도 회귀 일반화 오차 상계를 증명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified DEAttentionDTA exact hyperparameters (L_P = 1024, L_S = 256, E = 128, 8 heads x d_k = 16, beta1 = 0.9, beta2 = 0.999, lr = 1e-4), 2x2 rank-1 collapse witness, AdamW double-decay witness (9/10 vs 179/200), and Eq. (22) negative-radicand witness (-2 < 0) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DEAttentionDTAAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DEAttentionDTAAffinity.lean"
+    ],
+    "certificate_script": "certificates/deattentiondta-protein-ligand-binding-rmaticsbtae319/verify.py",
+    "certificate_json": "certificates/deattentiondta-protein-ligand-binding-rmaticsbtae319/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "DEAttentionDTA architectural analysis (rank-1 pooling collapse, highway/PReLU/softmax) and published errata audit (Eqs. 11/16 AdamW & Eq. 22 SD)",
+      "label_ko": "DEAttentionDTA 구조 해석(랭크-1 풀링 붕괴·하이웨이·PReLU·소프트맥스) 및 출판 오식 감사(식 11/16 AdamW·식 22 SD)",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact rank-1 collapse of Eqs. (8)-(9), highway/PReLU/softmax laws, AdamW double-decay & sqrt(s+eps) crossover refutation, Eq. (22) missing-square refutation, and corrected OLS SD = s_y sqrt(1-R^2) proved in Lean 4 & SymPy; nonlinear pooling and OOD sequence-truncation generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of highway/PReLU/softmax operators, Eqs. (8)-(9) rank-1 collapse, AdamW Eqs. (11)-(16) audit, and Eq. (22) SD audit",
+      "label_ko": "하이웨이·PReLU·소프트맥스, 식(8)-(9) 랭크-1 붕괴, AdamW 식(11)-(16) 및 SD 식(22) 오식 감사 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DEAttentionDTAAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic rank-1 matrix collapse, AdamW double-decay & eps crossover, and OLS SD^2 = s_y^2 (1 - R^2) verification",
+      "label_ko": "SymPy 기호 랭크-1 행렬 붕괴, AdamW 이중 감쇠·ε 교차점 및 OLS SD^2 = s_y^2 (1 - R^2) 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/deattentiondta-protein-ligand-binding-rmaticsbtae319/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonlinear residue-atom cross-attention pooling without rank-1 collapse and OOD sequence-truncation generalization bounds",
+      "label_ko": "랭크-1 붕괴를 회피하는 비선형 잔기-원자 교차어텐션 풀링 및 OOD 서열 절단 일반화 오차 상계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery architecture & generalization problem from Chen et al. (2024)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"},
+    {"handle": "dr-jun", "role": "auditor"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1093/bioinformatics/btae319",
+    "upstream_url": "https://doi.org/10.1093/bioinformatics/btae319",
+    "note": "Original BioProblems Lean 4 + SymPy formalization and published-formula audit (Eqs. 11/16 AdamW double weight decay & Eq. 22 missing-square SD) of Chen et al. (2024) Bioinformatics 40(6), btae319 (PMID:38897656), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

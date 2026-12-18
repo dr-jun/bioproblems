@@ -1,0 +1,111 @@
+{
+  "id": "spatially-constrained-kinetic-modeling-0025902005134w",
+  "title": "Spatially constrained kinetic modeling with dual reference tissues improves 18F-flortaucipir PET in studies of Alzheimer disease",
+  "title_ko": "알츠하이머병 ¹⁸F-Flortaucipir 타우 PET 이중 기준조직(소뇌·반난원중심) SRTM2·Logan 동역학 등가성, SUVR 편향 삼분법·볼록성, 식(7) 비대칭 분모 오차 및 Table 1 Cohen's d 오식 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Yun Zhou et al. (2021), Spatially constrained kinetic modeling with dual reference tissues improves 18F-flortaucipir PET in studies of Alzheimer disease, European journal of nuclear medicine and molecular imaging",
+    "authors": [
+      "Yun Zhou",
+      "Shaney Flores",
+      "Syahir Mansor",
+      "Russ C Hornbeck",
+      "Zhude Tu"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s00259-020-05134-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00259-020-05134-w",
+    "target_ref": "European journal of nuclear medicine and molecular imaging · PMID:33599811"
+  },
+  "biological_context": "Dynamic ¹⁸F-flortaucipir (Tauvid) positron emission tomography (PET) quantifies in vivo hyperphosphorylated tau deposition (distribution volume ratio DVR, binding potential BP_ND = DVR − 1) and relative cerebral perfusion (relative transport rate constant R_1 = K_1 / K_{1R}) in Alzheimer disease without arterial blood sampling. Yun Zhou et al. (2021) demonstrated in 120 Knight ADRC participants (104 cognitively normal, 16 cognitively impaired) that no single reference tissue is optimal for both parameters: cerebellum gray matter excels for R_1 and early-phase SUVR_EP (0.7–2.9 min), whereas centrum semiovale (CS) white matter yields superior effect sizes for DVR and late-phase SUVR_LP (80–105 min) and eliminates inconsistent overestimation when coupled with linear regression with spatial constraint (LRSC).",
+  "biological_context_ko": "동적 ¹⁸F-Flortaucipir(Tauvid) 양전자방출단층촬영(PET)은 동맥혈 채혈 없이 알츠하이머병 환자의 뇌 내 타우 병리 축적(분포용적비 DVR, 결합능 BP_ND = DVR − 1)과 상대적 뇌혈류 관류(상대 수송속도상수 R_1 = K_1 / K_{1R})를 동시에 정량화합니다. Yun Zhou et al. (2021)은 120명의 코호트(정상 인지 104명, 인지장애 16명) 분석을 통해 단일 기준조직으로는 두 지표를 모두 최적화할 수 없으며, 상대 혈류(R_1·초기 SUVR_EP)에는 소뇌 회백질이, 타우 결합(DVR·후기 SUVR_LP)에는 반난원중심(CS) 백질이 최적이라는 이중 기준조직 공간제약(LRSC) 동역학 모형을 제시했습니다.",
+  "mathematical_statement": "For Yun Zhou et al. (2021), *EJNMMI* (`DOI:10.1007/s00259-020-05134-w`, Eqs. 2–7 & Table 1): (1) **Exact 1TCM-SRTM2 → Operational Eqs. (2), (3), (5), (6) Equivalence**: from the continuous-time 1-tissue compartment ODEs `C_REF' = K_{1R} C_P - k_{2R} C_REF`, `C_T' = K_1 C_P - k_2' C_T` with zero initial conditions and nonspecific equilibrium `K_1 / k_2 = K_{1R} / k_{2R}` (`R_1 = K_1 / K_{1R}`, `DVR = R_1 k_{2R} / k_2'`, `δ = 1 / k_2'`), prove via the Fundamental Theorem of Calculus that operational Eq. (2) and Eq. (3) hold identically on `[0, T]`, dividing by `C_T(t) > 0` yields Logan plot Eq. (5) identically with intercept `τ = -δ < 0`, and constant ratio `C_REF(t)/C_T(t) = c` collapses Eq. (5) to simplified Logan Eq. (6) with intercept `β = (R_1 c - 1)/k_2'`; (2) **Dual-Reference SUVR Bias Laws (`SUVR_LP` vs `DVR` & `SUVR_EP` vs `R_1`)**: (a) under monoexponential late washout `λ ∈ (0, min(k_{2R}, k_2'))`, prove `SUVR_LP = DVR · R_1(k_{2R} - λ) / (R_1 k_{2R} - λ·DVR)`, establishing the exact trichotomy `SUVR_LP ≷ DVR ⟺ DVR ≷ R_1` (explaining cerebellum overestimation `DVR > R_1` vs CS underestimation `DVR < R_1` in Fig. 2a–2b) and strict convexity `∂²(SUVR_LP - DVR)/∂DVR² > 0` with `∂(SUVR_LP - DVR)/∂DVR > 0` for `DVR ≥ R_1`; (b) for ANY continuous positive plasma input `C_P > 0`, prove the 1TCM convolution `oneTCM` satisfies the ODE and forces `SUVR_{[t_1,t_2]} < R_1` whenever `DVR < R_1` (CS regime, Fig. 2d) and `> R_1` whenever `DVR > R_1`, while constant bolus `C_P ≡ C_0` gives `C_T(t)/C_REF(t) = DVR · (1 - e^{-k_2' t})/(1 - e^{-k_{2R} t})` bridging `R_1` (`t → 0⁺`) to `DVR` (`t → +∞`); (3) **OLS Attenuation & Published Eq. (7) Asymmetric-Denominator Audit**: prove orthogonal regressor noise attenuates OLS slope by `S_{XX}/(S_{XX} + S_{εε}) < 1`, and prove printed Eq. (7) (unsmoothed `C_T(t)` on LHS denominator vs smoothed `S(C_T(t))` on RHS denominator) distorts noiseless slope under spatial attenuation `S(C_T) = α C_T` to `α·DVR ≠ DVR` (whereas symmetric Eq. (4)/S preserves `DVR`) and retains strict Jensen upward bias `1/(1 - (σ/C̄_T)²) > 1` under symmetric voxel noise; (4) **Published Table 1 Cohen's `d` Errata Audit**: under both standard pooled SD and total-population SD, prove centrum semiovale `k_{2R}` (`CN: 1.17±0.24, CI: 1.22±0.22`) has strictly positive `d ∈ (0.20, 0.22)` refuting printed `d = -0.34 < 0` (copied verbatim with `p = 0.90` from cerebellum `SUV_EP`), and cerebellum `SUV_EP` (`CN: 3.21±0.59, CI: 3.19±0.82`) has `d ∈ (-0.04, -0.03)` refuting printed `d = -0.34` by more than 10×.",
+  "equations": [
+    "C_T(t) = R_1 (C_{REF}(t) + k_{2R} ∫_0^t C_{REF}(s) ds) - k_2' ∫_0^t C_T(s) ds   ⟺   ∫_0^t C_T(s) ds = DVR (∫_0^t C_{REF}(s) ds + C_{REF}(t)/k_{2R}) - δ C_T(t)   (Eqs. 2–3, 5: τ = -δ = -1/k_2')",
+    "SUVR_{LP} = DVR · R_1(k_{2R} - λ) / (R_1 k_{2R} - λ·DVR)   ⟹   SUVR_{LP} ≷ DVR ⟺ DVR ≷ R_1,   ∂²(SUVR_{LP} - DVR)/∂DVR² = 2λ R_1² k_{2R}(k_{2R}-λ)/(R_1 k_{2R}-λ·DVR)³ > 0",
+    "∀ C_P > 0:  DVR < R_1 (CS) ⟹ SUVR_{[t_1,t_2]} < R_1;   C_P ≡ C_0 ⟹ C_T(t)/C_{REF}(t) = DVR (1 - e^{-k_2' t})/(1 - e^{-k_{2R} t}) → R_1 (t→0⁺), DVR (t→∞)",
+    "Audit Eq. (7):  S(C_T) = α C_T ⟹ slope_{Eq.7} = α·DVR ≠ DVR (vs symmetric Eq.(4)/S: slope = DVR);  ½(1/(C̄+σ) + 1/(C̄-σ)) = (1/C̄)/(1 - (σ/C̄)²) > 1/C̄",
+    "Audit Table 1 (n_CN=104, n_CI=16):  CS k_{2R} true d ∈ (0.20, 0.22) > 0 (printed -0.34);  Cerebellum SUV_{EP} true d ∈ (-0.04, -0.03) (printed -0.34, >10× error)"
+  ],
+  "open_question": "Establishing a rigorous 2-tissue compartmental (2TCM) + voxelwise partial-volume-corrected (PVC) optimality criterion determining when dual-reference SRTM2/LRSC maximizes longitudinal statistical power for detecting tau progression and therapeutic target engagement in Alzheimer disease trials remains open.",
+  "open_question_ko": "양성 타우 결합 영역의 2-구획 모형(2TCM) 동역학 및 복셀 단위 부분용적효과 보정(PVC)을 결합하여 알츠하이머병 종단 임상시험에서 타우 진행과 치료 반응을 검출하는 최적 이중 기준조직 선택 조건을 정립하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified clinical Inferior Temporal CI AD parameters from Tables 1–3 (cerebellum k_2R = 0.0344/min, R_1 = 0.86, DVR = 1.31 > R_1 giving positive SUVR_LP bias +0.128; centrum semiovale k_2R = 0.0122/min, R_1 = 2.35, DVR = 1.52 < R_1 giving negative bias -0.299 at λ = 0.005/min) plus Table 1 Cohen's d bounds in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerTauPETDualReferenceKinetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerTauPETDualReferenceKinetics.lean"
+    ],
+    "certificate_script": "certificates/spatially-constrained-kinetic-modeling-0025902005134w/verify.py",
+    "certificate_json": "certificates/spatially-constrained-kinetic-modeling-0025902005134w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dual-reference ¹⁸F-flortaucipir PET kinetic modeling: SRTM2/Logan equivalence, SUVR bias laws, LRSC Eq. (7) audit & Table 1 verification",
+      "label_ko": "이중 기준조직 ¹⁸F-Flortaucipir 타우 PET 동역학: SRTM2·Logan 등가성, SUVR 편향 법칙, LRSC 식(7) 및 Table 1 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact continuous-time 1TCM-SRTM2 operational equivalence, dual-reference SUVR_LP/SUVR_EP bias laws, OLS attenuation, and published Eq. (7) + Table 1 errata proved in Lean 4 & SymPy; 2TCM + voxelwise PVC longitudinal optimality remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of SRTM2/Logan FTC equivalence, dual-reference SUVR trichotomy & convolution bounds, Eq. (7) bias audit, and Table 1 Cohen's d errata",
+      "label_ko": "SRTM2·Logan 미적분 등가성, 이중 기준조직 SUVR 삼분법·합성곱 부등식, 식(7) 편향 및 Table 1 Cohen's d 오식 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerTauPETDualReferenceKinetics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof using only standard axioms {propext, Classical.choice, Quot.sound}."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic integration, SUVR_LP derivatives/convexity, Eq. (7) distortion & Table 1 Cohen's d audit certificate",
+      "label_ko": "SymPy 기호 적분, SUVR_LP 도함수·볼록성, 식(7) 기울기 왜곡 및 Table 1 Cohen's d 검증 인증서",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/spatially-constrained-kinetic-modeling-0025902005134w/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "2-tissue compartmental (2TCM) + voxelwise PVC optimality criterion for longitudinal Alzheimer tau PET reference-tissue selection",
+      "label_ko": "알츠하이머병 종단 타우 PET 기준조직 선택을 위한 2-구획 모형(2TCM) + 복셀 부분용적보정(PVC) 최적성 기준",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open Alzheimer neuroimaging kinetic modeling problem from Yun Zhou et al. (2021)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"},
+    {"handle": "dr-jun", "role": "auditor"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s00259-020-05134-w",
+    "upstream_url": "https://doi.org/10.1007/s00259-020-05134-w",
+    "note": "Original BioProblems L1-lean formal proof & published Eq. (7)/Table 1 audit of Yun Zhou et al. (2021) (DOI:10.1007/s00259-020-05134-w, PMID:33599811; also notes minor text typos '18F-Florbetapir' in Methods and '0.9-27 min' in Table 1 footnote), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

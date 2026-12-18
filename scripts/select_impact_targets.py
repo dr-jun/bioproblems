@@ -23,42 +23,86 @@ HDR = {"User-Agent": "BioProblemsImpactSelector/1.0 (mailto:admin@bioproblems.or
 
 DOMAIN_QUERIES = [
     ("dementia_alz", "Alzheimer mathematical model"),
+    ("dementia_alz", "Alzheimer differential equation"),
     ("dementia_alz", "Alzheimer tau amyloid bifurcation"),
+    ("dementia_alz", "Alzheimer compartmental kinetic model"),
     ("dementia_alz", "dementia neurodegeneration mathematical"),
-    ("dementia_alz", "Parkinson alpha-synuclein model"),
+    ("dementia_alz", "Parkinson alpha-synuclein mathematical"),
+    ("dementia_alz", "amyloid aggregation kinetic differential"),
     ("drug_pharma", "pharmacokinetic pharmacodynamic stability"),
+    ("drug_pharma", "pharmacokinetic mathematical"),
     ("drug_pharma", "drug resistance mathematical model"),
+    ("drug_pharma", "drug resistance bifurcation"),
     ("drug_pharma", "drug combination synergy optimal control"),
     ("drug_pharma", "CAR-T pharmacokinetic mathematical model"),
+    ("drug_pharma", "chemotherapy optimal control bifurcation"),
+    ("drug_pharma", "antibiotic resistance differential equation"),
+    ("drug_pharma", "receptor ligand kinetics bifurcation"),
     ("ai_drug", "protein ligand binding affinity"),
+    ("ai_drug", "binding affinity neural"),
     ("ai_drug", "molecular docking diffusion graph neural"),
     ("ai_drug", "drug target interaction physics-informed"),
     ("ai_drug", "drug synergy graph neural network"),
+    ("ai_drug", "drug discovery graph neural equation"),
+    ("ai_drug", "molecular generation diffusion score"),
     ("neuroscience", "neural dynamics bifurcation"),
     ("neuroscience", "brain criticality phase transition"),
     ("neuroscience", "epilepsy seizure bifurcation"),
     ("neuroscience", "synaptic plasticity Wilson Cowan Hodgkin"),
+    ("neuroscience", "FitzHugh Nagumo bifurcation"),
+    ("neuroscience", "neural field differential equation"),
+    ("neuroscience", "Kuramoto neural synchronization stability"),
     ("stem_cell", "stem cell niche mathematical model"),
     ("stem_cell", "stem cell differentiation bifurcation"),
+    ("stem_cell", "stem cell differential equation"),
     ("stem_cell", "hematopoietic stem cell kinetics"),
+    ("stem_cell", "hematopoietic stem cell mathematical"),
     ("stem_cell", "organoid morphogenesis mathematical"),
+    ("stem_cell", "crypt stem cell mathematical model"),
+    ("hair_follicle", "hair follicle mathematical"),
     ("hair_follicle", "hair follicle stem cell model"),
     ("hair_follicle", "hair follicle cycle oscillator"),
-    ("hair_follicle", "hair follicle"),
+    ("hair_follicle", "hair follicle reaction diffusion"),
+    ("hair_follicle", "hair follicle Turing pattern"),
     ("skin_derm", "atopic dermatitis mathematical model"),
-    ("skin_derm", "psoriasis mathematical model optimal control"),
+    ("skin_derm", "atopic dermatitis model"),
+    ("skin_derm", "psoriasis mathematical"),
+    ("skin_derm", "psoriasis optimal control"),
     ("skin_derm", "epidermal homeostasis stemness keratinocyte"),
+    ("skin_derm", "keratinocyte mathematical model"),
     ("skin_derm", "psoriasis cytokine model"),
-    ("skin_derm", "atopic dermatitis barrier"),
+    ("skin_derm", "skin barrier mathematical model"),
 ]
 
-MATH_KWS = (
-    "mathematical", "model", "bifurcation", "stability", "optimal", "optimality",
-    "multistability", "stochastic", "kinetic", "kinetics", "dynamics", "oscillator",
-    "critical", "transition", "feedback", "laplacian", "hamiltonian", "equation",
-    "mean-field", "propagation", "control", "synergy", "pharmacokinetic",
-    "pharmacodynamic", "physics-informed", "diffusion", "euler", "markov", "quantifying",
-    "differential", "equilibrium", "threshold", "network", "scaling",
+STRONG_MATH_KWS = (
+    "mathematical", "bifurcation", "differential", "equation", "stability",
+    "optimal control", "stochastic", "compartmental", "pharmacokinetic",
+    "pharmacodynamic", "laplacian", "hamiltonian", "markov", "reaction-diffusion",
+    "reaction diffusion", "oscillator", "mean-field", "graph neural", "turing",
+    "lyapunov", "hopf", "multistability", "equilibrium", "dynamical", "kinetics",
+    "fokker-planck", "ode", "pde", "dde", "wilson-cowan", "fitzhugh", "hodgkin",
+    "tsodyks", "kuramoto", "delay", "asymptotic", "phase transition", "criticality",
+)
+MATH_KWS = STRONG_MATH_KWS + (
+    "model", "optimal", "optimality", "kinetic", "dynamics", "critical",
+    "transition", "feedback", "propagation", "control", "synergy",
+    "physics-informed", "diffusion", "euler", "quantifying", "threshold",
+    "network", "scaling", "scoring", "affinity", "binding", "entropy",
+)
+QUANT_JOURNALS = (
+    "bull math biol", "j math biol", "j theor biol", "math biosci",
+    "plos comput biol", "siam", "biol cybern", "front comput neurosci",
+    "math med biol", "biophys j", "chaos", "phys rev", "j pharmacokinet",
+    "cpt pharmacometrics", "npj syst biol", "arxiv", "j r soc interface",
+    "interface focus", "entropy", "nonlinear dyn", "neural comput",
+    "ieee control", "ieee trans", "j chem theory", "j phys chem",
+    "comput struct biotechnol", "comput biol med", "math comput",
+    "j biol dyn", "discrete contin dyn", "proc natl acad sci",
+)
+WETLAB_TITLE_KWS = (
+    "mouse model", "mice", "rat model", "organotypic", "transgenic",
+    "brain-chip", "clinical trial", "patients", "cohort", "western blot",
+    "c57bl/6", "knockout", "sh-sy5y", "tendon repair", "in vivo",
 )
 EXCLUDE_KWS = (
     "systematic review", "meta-analysis", "case report", "managing patients",
@@ -101,6 +145,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--top", type=int, default=20)
     ap.add_argument("--per-domain", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--json-out", type=str, default="")
     args = ap.parse_args()
 
@@ -108,7 +153,7 @@ def main() -> int:
     seen: dict[str, dict] = {}
 
     for hint, q in DOMAIN_QUERIES:
-        url = f"{BASE_API}?q={urllib.parse.quote(q)}&status=open&limit=25&offset=0"
+        url = f"{BASE_API}?q={urllib.parse.quote(q)}&status=open&limit={args.limit}&offset=0"
         try:
             req = urllib.request.Request(url, headers=HDR)
             with urllib.request.urlopen(req, timeout=15) as r:
@@ -124,6 +169,7 @@ def main() -> int:
                 if any(ex in tl for ex in EXCLUDE_KWS):
                     continue
                 math_hits = sum(1 for kw in MATH_KWS if kw in tl)
+                strong_math_hits = sum(1 for kw in STRONG_MATH_KWS if kw in tl)
                 if math_hits == 0:
                     continue
                 src = it.get("source") or {}
@@ -142,6 +188,7 @@ def main() -> int:
                     "pmcid": m_pmc.group(1) if m_pmc else "",
                     "citation": src.get("citation", ""),
                     "math_hits": math_hits,
+                    "strong_math_hits": strong_math_hits,
                 }
         except Exception:
             pass
@@ -168,7 +215,7 @@ def main() -> int:
         reverse=True,
     )
     pmid2pmc: dict[str, str] = {}
-    for i in range(0, min(len(pmid_ranked), 200), 100):
+    for i in range(0, min(len(pmid_ranked), 400), 100):
         batch = pmid_ranked[i : i + 100]
         url = f"https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/?ids={','.join(batch)}&format=json&tool=bioproblems&email=admin@bioproblems.org"
         try:
@@ -190,12 +237,21 @@ def main() -> int:
         oa_ok = bool(pmcid or r["arxiv"])
         if not oa_ok:
             continue
-        # Composite impact score: NIH citations + RCR + clinical impact + math specificity
+        journal = str(ic.get("journal") or r["citation"][:28])
+        jl = f"{journal} {r['citation']}".lower()
+        tl = r["title"].lower()
+        quant_bonus = 14.0 if (r["arxiv"] or any(qj in jl for qj in QUANT_JOURNALS)) else 0.0
+        strong_bonus = min(r["strong_math_hits"], 3) * 6.0
+        wetlab_penalty = -22.0 if (any(w in tl for w in WETLAB_TITLE_KWS) and r["strong_math_hits"] == 0) else 0.0
+        # Composite impact score: NIH citations + RCR + clinical impact + math/journal specificity
         score = round(
-            math.log10(1 + cites) * 28.0
-            + min(rcr, 25.0) * 2.5
-            + clin * 3.0
-            + min(r["math_hits"], 4) * 4.0
+            math.log10(1 + cites) * 26.0
+            + min(rcr, 25.0) * 2.2
+            + clin * 2.5
+            + min(r["math_hits"], 4) * 3.0
+            + strong_bonus
+            + quant_bonus
+            + wetlab_penalty
             + (8.0 if r["arxiv"] and cites == 0 else 0.0),
             1,
         )
@@ -206,7 +262,7 @@ def main() -> int:
             "rcr": round(rcr, 2),
             "nih_pct": round(pct, 1),
             "clin_cites": clin,
-            "journal": str(ic.get("journal") or r["citation"][:28]),
+            "journal": journal,
             "impact_score": score,
         })
 
@@ -230,7 +286,7 @@ def main() -> int:
             print(f"  score={x['impact_score']:5.1f} | cites={x['cites']:4d} | RCR={x['rcr']:5.1f} | {src:14s} | {x['title'][:80]}  [{x['id']}]")
 
     if args.json_out:
-        Path(args.json_out).write_text(json.dumps(ranked[:50], indent=2), encoding="utf-8")
+        Path(args.json_out).write_text(json.dumps(ranked[:120], indent=2), encoding="utf-8")
     return 0
 
 

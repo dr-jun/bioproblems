@@ -1,0 +1,38 @@
+{
+  "problem_id": "regulation-protein-ligand-binding-6sciadv1501240",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "hbond_pairing_thermodynamics_cycle_and_saddle_hessian",
+      "eq4_exchange": "-k * (D2 - D1) * (A2 - A1)",
+      "unique_k_calibration_from_fig2": "k = 1 / H_W",
+      "hessian_det_at_Hw_Hw": "-k^2 < 0 (strict hyperbolic saddle point)",
+      "boundary_laws": "dG_HB(0, Hl) = Hl - Hw, dG_HB(Hp, 0) = Hp - Hw, dG_HB(0, 0) = -Hw",
+      "ok": true
+    },
+    {
+      "name": "multi_site_assortative_rearrangement_optimality",
+      "n_sites_exhaustive_perm_check": 4,
+      "permutations_verified": 24,
+      "unique_global_minimizer": "assortative s-s/w-w pairing",
+      "ok": true
+    },
+    {
+      "name": "two_solvent_partition_inversion_and_hammett_shift",
+      "eq_M9_verified": "E_OH - E_OH^oct / f_O = E_H * (1 - f_H / f_O)",
+      "identifiability_criterion": "det = f_H - f_O != 0",
+      "hammett_affinity_slope_wrt_sigma": "k * rho * (H_W - H_P) (reverses sign across H_P = H_W)",
+      "ok": true
+    },
+    {
+      "name": "experimental_benchmarks_and_table2_36_row_audit",
+      "scytalone_dehydratase_eq6_kJ_mol": "-432/13 ~= -33.2308 (total with rotor cost -3358/130 ~= -25.83 vs exp -25.6)",
+      "ksi_fig9e_aqueous_bound_kcal_mol": "-215163/55000 ~= -3.91205 < -3.91",
+      "table2_halide_exchanges_verified": "36/36 exact matches, all dH < 0",
+      "ok": true
+    }
+  ],
+  "sha256": "d60120b9c239dede40e6120ac5c1abecff8c3cd6a9ac931a9a1dfc107055d7b8"
+}

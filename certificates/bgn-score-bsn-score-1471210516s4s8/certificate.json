@@ -1,0 +1,34 @@
+{
+  "problem_id": "bgn-score-bsn-score-1471210516s4s8",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "sigmoid_saturation_and_weight_decay_bound",
+      "sigmoid_max_slope_at_0": "1/4",
+      "sigmoid_identity": "S'(u) = 1 / (2 + e^u + e^-u) <= e^-|u|",
+      "ok": true
+    },
+    {
+      "name": "bagging_ambiguity_and_oob_fraction_audit",
+      "oob_at_N8": "0.343609 > 0.34",
+      "oob_at_N1105_Pr": "0.367713 (vs paper claim 'about 34%'; limit 1/e ~= 0.367879)",
+      "ok": true
+    },
+    {
+      "name": "boosting_telescoping_and_algorithm2_step11_erratum",
+      "decay_at_nu0p001_L3000": "0.049712 < e^-3 < 0.05",
+      "witness_true_res_L3": "91/10",
+      "witness_printed_slot1_and_slot3": "slot1 = -4/10, slot3 = 0 (subscript 1 vs l breaks telescoping)",
+      "ok": true
+    },
+    {
+      "name": "ols_pearson_sd_rmse_coupling_and_table3_hiv_audit",
+      "universal_law": "(N - 2) * SD^2 <= N * RMSE^2",
+      "hiv_xscore_hpscore_reported": "N=112, SD=1.54, RMSE=1.509 -> 110*SD^2 = 260.876 > 255.033 = 112*RMSE^2 (impossible even with rounding)",
+      "ok": true
+    }
+  ],
+  "sha256": "1139dfcec34c689ee60bc83b920ca44ab453dac5b8e29ec02eec95d7513158c4"
+}

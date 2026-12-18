@@ -1,0 +1,106 @@
+{
+  "id": "bgn-score-bsn-score-1471210516s4s8",
+  "title": "BgN-Score and BsN-Score: bagging and boosting based ensemble neural networks scoring functions for accurate binding affinity prediction of protein-ligand complexes",
+  "title_ko": "앙상블 신경망 단백질-리간드 결합력 예측 모형 BgN-Score·BsN-Score: 가중치 감쇠 포화방지 보장, 배깅 다양성 분해·OOB 비율 감사, 부스팅 잔차 망원합·알고리즘 2 첨자 오식 및 표 3 HIV 프로테아제 SD–RMSE 불능 반증",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Hossam M Ashtawy & Nihar R Mahapatra (2015), BgN-Score and BsN-Score: bagging and boosting based ensemble neural networks scoring functions for accurate binding affinity prediction of protein-ligand complexes, BMC bioinformatics",
+    "authors": [
+      "Hossam M Ashtawy",
+      "Nihar R Mahapatra"
+    ],
+    "year": 2015,
+    "doi": "10.1186/1471-2105-16-S4-S8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1471-2105-16-S4-S8",
+    "target_ref": "BMC bioinformatics · PMID:25734685"
+  },
+  "biological_context": "Structure-based virtual screening relies on scoring functions (SFs) to predict experimental protein–ligand binding affinities (`-log K_i` or `-log K_d`) across diverse therapeutic targets. Because single multi-layer perceptron (MLP) neural networks suffer from high variance and hidden-unit saturation on high-dimensional physicochemical/geometrical descriptors (`X ∪ A ∪ R ∪ G`), Ashtawy & Mahapatra (2015) introduce regularized bagging (`BgN-Score`) and stage-wise residual boosting (`BsN-Score`) neural network ensembles evaluated on PDBbind 2007 (`N = 1105` training `Pr`, `N = 195` core test `Cr`, and four family-disjoint target sets).",
+  "biological_context_ko": "구조기반 가상스크리닝은 단백질-리간드 복합체의 실험적 결합친화도(`-log K_i`, `-log K_d`)를 정밀 예측하는 스코어링 함수에 의존합니다. 단일 다층 퍼셉트론(MLP)은 고차원 물리화학·기하 특징(`X ∪ A ∪ R ∪ G`)에서 분산이 크고 은닉층 포화 및 과적합에 취약하므로, Ashtawy와 Mahapatra(2015)는 가중치 감쇠 정규화 배깅(`BgN-Score`)과 단계적 잔차 부스팅(`BsN-Score`) 앙상블 신경망을 제안하고 PDBbind 2007(`Pr` 1,105개, `Cr` 195개 및 4개 표적 단백질군)에서 성능을 검증했습니다.",
+  "mathematical_statement": "For Ashtawy & Mahapatra (2015), `DOI:10.1186/1471-2105-16-S4-S8`, Eqs. (1)–(3), Algorithms 1–2, and Scoring Evaluation Metrics, we prove four theorem groups in Lean 4 + Mathlib and SymPy, including **three formal published-paper audits**: (1) **Sigmoid Saturation & Weight-Decay Anti-Saturation Guarantee (Eqs. 1–2)**: for `S(u) = e^u/(1 + e^u)`, prove `0 < S(u) < 1` (confirming `S(u) ≠ 1` everywhere, so `h = 0` in Eq. 1 is a constant-1 bias override), `S'(u) = S(u)(1 - S(u)) ∈ (0, 1/4]` with exponential decay `S'(u) ≤ e^{-|u|}`, and prove for any weight configuration with `E(wOut, wIn) ≤ E(0, 0)` (including any global minimizer of Eq. 2 with `λ > 0` and `[0, 1]`-scaled inputs) that `‖wOut‖₂² + ‖wIn‖₂² ≤ (∑ y_m²)/λ`, uniformly bounding every hidden pre-activation `|z_{n,h}| ≤ M := √((P + 1)(∑ y_m²)/λ)` and guaranteeing `S'(z_{n,h}) ≥ S'(M) > 0`, together with exact output-weight gradients and `2λ`-strong convexity in `wOut`; (2) **BgN-Score Ambiguity Decomposition & Out-of-Bag Fraction Audit (Eq. 3, Algorithm 1)**: prove the Krogh–Vedelsby identity `(ŷ_bag - y)² = (1/L)∑(ŷ_l - y)² - (1/L)∑(ŷ_l - ŷ_bag)²` (strict improvement iff learners are diverse), strict variance decay of `σ²(ρ + (1 - ρ)/L)`, and **audit the Methods claim \"about 34%\" OOB**: prove `p_OOB(N) = (1 - 1/N)^N` is strictly increasing for `N ≥ 1`, satisfies `(1 - 1/N) e⁻¹ < p_OOB(N) < e⁻¹` for `N ≥ 2`, exceeds `34%` for all `N ≥ 8`, and equals `36.77% ∈ (36.7%, 36.8%)` at the paper's `N = 1105` (`Pr`); (3) **BsN-Score Telescoping, SSE Descent & Algorithm 2 Subscript Erratum Audit**: under the corrected recurrence `Y_l^{res} = Y_{l-1}^{res} - ν Ŷ_l`, prove exact telescoping `Y_L^{res} = Y - ∑_{l=1}^L ν Ŷ_l` (matching Step 13), strict stage-wise SSE decrease for `0 < ν ≤ 1`, and geometric contraction `(1 - 0.001)^{3000} < e^{-3} < 1/20` at the paper's `(ν = 0.001, L = 3000)`; meanwhile **audit Algorithm 2 Steps 10–11**, which literally print subscript `1` (`Ŷ₁`, `Y_1^{res} = Y_{l-1}^{res} - ν Ŷ_l`) instead of `l`, proving by explicit `L = 3` witness that overwriting slot `1` breaks residual telescoping (`slot3 = 0, slot1 = -4/10 ≠ 91/10`); (4) **Exact OLS–Pearson–SD–RMSE Coupling & Refutation of Table 3 HIV Protease Entry**: prove `-1 ≤ R_p ≤ 1`, `(N - 2) SD² = (1 - R_p²) ∑(Y_i - Ȳ)²`, and the exact calibration-gap identity `N·RMSE² - (N - 2)·SD² = N(Ȳ - Ȳ̂)² + (1 - β₁)² ∑(Ŷ_i - Ȳ̂)² ≥ 0` yielding `SD ≤ √(N/(N - 2))·RMSE`, and **refute Table 3's HIV protease (`N = 112`) `X-Score::HPScore` row (`SD = 1.54, RMSE = 1.509`)**: even under worst-case rounding (`SD ≥ 1.535, RMSE ≤ 1.5095`), `110 × 1.535² = 259.18475 > 255.202108 = 112 × 1.5095²`, so NO pair of vectors `(Ŷ, Y) ∈ ℝ^{112}` can produce those reported metrics.",
+  "equations": [
+    "E(w) ≤ E(0) ⟹ ‖w‖₂² ≤ (∑ y_n²)/λ,   |z_{n,h}| ≤ M := √((P+1)(∑ y_n²)/λ),   S'(z_{n,h}) ≥ S'(M) > 0",
+    "(ŷ_bag - y)² = (1/L)∑(ŷ_l - y)² - (1/L)∑(ŷ_l - ŷ_bag)²;   OOB audit: (1 - 1/1105)^{1105} ∈ (0.367, 0.368) > 0.34",
+    "Y_L^{res} = Y - ∑_{l=1}^L ν Ŷ_l  (Algorithm 2 Step 11 printed Y_1^{res} breaks invariant at L = 3);   (1 - 0.001)^{3000} < e^{-3} < 0.05",
+    "(N - 2) SD² = (1 - R_p²) SS_Y,   N·RMSE² - (N - 2)·SD² = N(Ȳ - Ȳ̂)² + (1 - β₁)² SS_Ŷ ≥ 0  (refutes Table 3 HIV X-Score::HPScore: N=112, SD=1.54, RMSE=1.509)"
+  ],
+  "open_question": "Establishing tight distribution-shift generalization bounds for ensemble neural network scoring functions predicting binding affinities on completely unseen, conformationally flexible protein families (such as HIV protease, where every evaluated scoring function achieved `R_p < 0.35`) under explicit enthalpic–entropic physical descriptors remains open.",
+  "open_question_ko": "훈련 집합에 전혀 포함되지 않고 구조적 유연성이 큰 표적 단백질군(모든 스코어링 함수가 `R_p < 0.35`에 머문 HIV 프로테아제 등)에서 명시적 엔탈피·엔트로피 물리 기술자를 결합한 앙상블 신경망 스코어링 함수의 정밀한 분포이동 일반화 오차 상계 도출은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Ashtawy & Mahapatra's exact hyperparameters (N=1105 training complexes Pr, L=3000 NNs, H+1=20 hidden units, lambda=0.005, nu=0.001), OOB fraction 36.77% at N=1105, Algorithm 2 Step 11 counterexample at L=3 (91/10 vs 0 and -4/10), and Table 3 HIV protease N=112 impossibility (259.18475 > 255.202108) in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EnsembleNNScoringAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EnsembleNNScoringAffinity.lean"
+    ],
+    "certificate_script": "certificates/bgn-score-bsn-score-1471210516s4s8/verify.py",
+    "certificate_json": "certificates/bgn-score-bsn-score-1471210516s4s8/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "BgN-Score & BsN-Score ensemble NN scoring functions: weight-decay anti-saturation, bagging/boosting theory & three-part published audit",
+      "label_ko": "BgN-Score·BsN-Score 앙상블 신경망 스코어링 함수: 가중치 감쇠 포화방지, 배깅·부스팅 이론 및 3중 원논문 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Sigmoid anti-saturation bound, output strong convexity, Krogh-Vedelsby ambiguity decomposition, OOB 36.77% vs 34% audit, Algorithm 2 Step 11 subscript erratum audit, and OLS-Pearson-SD-RMSE refutation of Table 3 HIV protease X-Score::HPScore proved in Lean 4 & SymPy; out-of-distribution generalization bounds on novel flexible protein families remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of weight-decay anti-saturation, ambiguity/OOB audit, Algorithm 2 audit & Table 3 SD-RMSE refutation",
+      "label_ko": "가중치 감쇠 포화방지, 배깅·OOB 감사, 알고리즘 2 오식 및 표 3 SD-RMSE 반증 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EnsembleNNScoringAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic verification of sigmoid identities, bagging ambiguity, OOB at N=1105, Algorithm 2 witness & Table 3 HIV inequality",
+      "label_ko": "SymPy 기호 검증: 시그모이드 항등식, 배깅 다양성 분해, N=1105 OOB 비율, 알고리즘 2 반례 및 표 3 HIV 부등식",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bgn-score-bsn-score-1471210516s4s8/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Out-of-distribution generalization bounds for ensemble NN scoring functions on novel conformationally flexible targets",
+      "label_ko": "미지·구조유연 표적 단백질군에 대한 앙상블 신경망 스코어링 함수의 분포이동 일반화 오차 상계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery statistical learning problem from Ashtawy & Mahapatra (2015)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"},
+    {"handle": "dr-jun", "role": "auditor"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/1471-2105-16-S4-S8",
+    "upstream_url": "https://doi.org/10.1186/1471-2105-16-S4-S8",
+    "note": "Original BioProblems L1/L2 formalization & three-part published-paper audit of Ashtawy & Mahapatra (2015) BMC Bioinformatics (DOI: 10.1186/1471-2105-16-S4-S8, PMID: 25734685), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

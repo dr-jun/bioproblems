@@ -1,0 +1,105 @@
+{
+  "id": "incorporating-slow-nmda-type-receptors-10827024008742",
+  "title": "Incorporating slow NMDA-type receptors with nonlinear voltage-dependent magnesium block in a next generation neural mass model: derivation and dynamics",
+  "title_ko": "비선형 전압의존 Mg²⁺ 차단 NMDA 수용체 차세대 신경집단 모형: 로렌츠 연속방정식 축약, 쿠라모토 등각사상 및 출판 4대 오식 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Sheheitli H & Jirsa V (2024), Incorporating slow NMDA-type receptors with nonlinear voltage-dependent magnesium block in a next generation neural mass model: derivation and dynamics, Journal of Computational Neuroscience 52(3), 207-222",
+    "authors": [
+      "Hiba Sheheitli",
+      "Viktor Jirsa"
+    ],
+    "year": 2024,
+    "doi": "10.1007/s10827-024-00874-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10827-024-00874-2",
+    "target_ref": "Journal of Computational Neuroscience · PMID:38967732 · PMC11327200"
+  },
+  "biological_context": "NMDA receptors act as synaptic coincidence detectors via their voltage-dependent extracellular Mg²⁺ block, critically mediating dopamine neuromodulation in Parkinson's disease basal ganglia circuits as well as excitatory cortical rhythms and excitotoxicity in neurodegenerative disorders. Sheheitli & Jirsa (2024) incorporate this nonlinear Mg²⁺ block into an exact Lorentzian-ansatz next-generation neural mass model of coupled Izhikevich/QIF neurons via a piecewise-quadratic polynomial approximation.",
+  "biological_context_ko": "NMDA 수용체는 세포외 Mg²⁺ 이온의 전압의존적 차단 기전으로 시냅스 동시성 감지기 역할을 하며, 파킨슨병 기저핵 도파민 신경조절과 알츠하이머·퇴행성 뇌질환의 흥분독성·피질 리듬 형성에 핵심적입니다. Sheheitli와 Jirsa(2024)는 이 비선형 Mg²⁺ 차단 전류를 구간 이차다항식 근사를 통해 로렌츠 안자츠 기반 차세대 신경집단 모형(next-generation neural mass model)으로 정식화했습니다.",
+  "mathematical_statement": "For the Sheheitli & Jirsa (2024) nonlinear NMDAR neural mass model (`PMC11327200`, Sections 2–3): (1) **Jahr–Stevens `Mg²⁺` Block & NMDA Current Calculus**: prove `0 < B(V) < 1`, exact `HasDerivAt`, and strict monotonicity `B'(V) > 0` for `V₀ < 0`, plus exact reversal sign flip (`f_N(e_N) = 0`, `f_N > 0 ↔ v < e_N`) and negative reversal slope `f_N'(e_N) < 0`; (2) **Lorentzian Continuity-Equation Reduction & Sign-Errata Audit**: prove that Section 2's printed density `ρ_pub(v) = x / (π ((v - y)² - x²))` is strictly negative on `|v - y| < x` (`ρ_pub(y) = -1/(πx) < 0`), failing probability-density positivity, and leaves an exact nonzero algebraic continuity residual `4 x³ (y - v)(1 + g_N p₂)` under the paper's `(ẋ, ẏ)` flow, whereas restoring `+x²` (`ρ_true`) and correcting Sec. 2's printed `-g_N ∂f_N/∂v` to `+g_N ∂f_N/∂v` annihilates the continuity residual identically; (3) **Kuramoto Conformal Order-Parameter Map**: prove `1 - |Z|² = 4 π r / ((1 + π r)² + v²)` for `Z = (1 - W̄)/(1 + W̄)`, `W = π r + i v`, yielding `r > 0 → |Z| < 1`, `r = 0 → |Z| = 1`, and `Z = 0 ↔ (r = 1/π, v = 0)`; (4) **Cortical Piecewise-Fit Sign Erratum & Timescale Audit**: prove Section 3.1's printed `b₂ = +1.158` (missing minus sign vs `-1.158`) creates massive discontinuities (`|b_pub(1)| = 2.321` vs `0.005`, knot jumps `> 0.78` at `v₀ = 0.582` and `> 2.86` at `v₁ = 1.112` vs `< 0.0003` when restored), and Eqs. (4d)/(5d)'s printed `τ_A` in the NMDAR ODE distorts decay time by `τ_N / τ_A = 160/6 = 80/3 > 26`.",
+  "equations": [
+    "B(V) = (1 + ([Mg²⁺]₀/k₀) e^{V/V₀})⁻¹ ∈ (0, 1),   B'(V) > 0  (V₀ < 0),   f_N(v) = (e_N - v) B_scaled(v)",
+    "Audit Sec. 2: ρ_true(v) = x / (π((v-y)² + x²)) satisfies ∂_t ρ + ∂_v(ρ v̇) ≡ 0, whereas printed (v-y)² - x² gives ρ_pub(y) = -1/(πx) < 0 and residual 4 x³ (y - v)(1 + g_N p₂)",
+    "1 - |Z|² = 4 π r / ((1 + π r)² + v²)   for   Z = (1 - W̄)/(1 + W̄),  W = π r + i v",
+    "Audit Sec. 3.1: cortical b₂ = +1.158 → -1.158 reduces |b(1)| from 2.321 to 0.005 and knot jumps from >0.78, >2.86 to <0.0003; Eqs. (4d)/(5d) τ_N / τ_A = 80/3"
+  ],
+  "open_question": "Establishing rigorous global Hopf/fold-Hopf bifurcation boundaries and exact synchronization-dip bounds for the full 5D/6D adaptive AMPA+GABA+nonlinear-NMDA mean-field ODEs (Eqs. 4a–4d and 5a–5d) with smooth `p₂(v)` switching across cortical and striatal parameter regimes remains open.",
+  "open_question_ko": "평활 `p₂(v)` 전환을 포함한 완전 5~6차원 적응형 AMPA·GABA·비선형 NMDA 평균장 상미분방정식(식 4a–4d, 5a–5d)의 전역 호프·폴드-호프 분기 경계와 동기화 저하 진폭의 해석적 상계 도출은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified Jahr–Stevens Mg²⁺ block parameters (mg₀=1, k₀=3.57, V₀=-1/0.062), cortical knot parameters (v₀=0.582, v₁=1.112), and Lorentzian density counterexample witness in Lean 4 and SymPy."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NMDAReceptorNeuralMassModel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NMDAReceptorNeuralMassModel.lean"
+    ],
+    "certificate_script": "certificates/incorporating-slow-nmda-type-receptors-10827024008742/verify.py",
+    "certificate_json": "certificates/incorporating-slow-nmda-type-receptors-10827024008742/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Sheheitli & Jirsa (2024) nonlinear NMDAR neural mass model: Mg²⁺ block, Lorentzian reduction, Kuramoto map & 4-errata audit",
+      "label_ko": "비선형 NMDA 신경집단 모형: Mg²⁺ 차단, 로렌츠 축약, 쿠라모토 사상 및 출판 4대 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "Exact Mg²⁺ block calculus, Lorentzian continuity reduction & sign-errata refutations, Kuramoto conformal map identity, and cortical b₂/τ_N audits proved in Lean 4 & SymPy; global 5D/6D Hopf bifurcation boundaries remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Mg²⁺ block, Lorentzian reduction, Kuramoto map & published-equation audits",
+      "label_ko": "Mg²⁺ 차단, 로렌츠 연속방정식 축약, 쿠라모토 사상 및 출판 오식 Lean 4 형식증명",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NMDAReceptorNeuralMassModel.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic verification of continuity residuals, derivatives, conformal map & cortical fit audit",
+      "label_ko": "연속방정식 잔차, 미분, 등각사상 및 피질 근사 오식 SymPy 기호 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/incorporating-slow-nmda-type-receptors-10827024008742/verify.py",
+      "note": "Reproducible SymPy verification with SHA-256 certificate."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global Hopf/fold-Hopf bifurcation characterization for full adaptive AMPA+GABA+nonlinear-NMDA system",
+      "label_ko": "완전 적응형 AMPA+GABA+비선형 NMDA 모형의 전역 호프·폴드-호프 분기 경계 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open dynamical systems problem from Sheheitli & Jirsa (2024)."
+    }
+  ],
+  "contributors": [
+    {"handle": "dr-jun", "role": "curator"},
+    {"handle": "dr-jun", "role": "statement-author"},
+    {"handle": "dr-jun", "role": "prover"},
+    {"handle": "dr-jun", "role": "certifier"}
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s10827-024-00874-2",
+    "upstream_url": "https://doi.org/10.1007/s10827-024-00874-2",
+    "note": "Original BioProblems formal proof & 4-errata audit of Sheheitli & Jirsa (2024) (PMC11327200), authored by @dr-jun."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}

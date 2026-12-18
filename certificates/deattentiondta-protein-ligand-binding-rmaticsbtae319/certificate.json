@@ -1,0 +1,37 @@
+{
+  "problem_id": "deattentiondta-protein-ligand-binding-rmaticsbtae319",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "highway_sigmoid_and_prelu_structure",
+      "sigmoid_max_deriv": "1/4 at z = 0",
+      "prelu_exact_inverse_pos_alpha": "prelu(1/a, prelu(a, x)) = x",
+      "prelu_linear_abs_form": "((1+a)/2)*x + ((1-a)/2)*|x|",
+      "ok": true
+    },
+    {
+      "name": "eq8_eq9_cross_attention_rank1_collapse",
+      "exact_factorization": "AdaptiveAvgPool1d(P * S^T) = P * mean_rows(S)",
+      "non_identifiability_witness": "S1=[[1,0],[-1,2]] != S2=[[0,1],[0,1]] give identical beta for all P",
+      "deattentiondta_flops_speedup": "1024/5 = 204.8x at (LP=1024, LS=256, E=128)",
+      "ok": true
+    },
+    {
+      "name": "published_eq11_eq16_adamw_double_decay_and_eps_audit",
+      "ema_bias_correction_t1_to_5": "exact unbiasedness (1 - beta^t) factor",
+      "double_decay_witness": "x1_true = 9/10 vs x1_printed = 179/200 < 9/10 at g0 = 0",
+      "eps_inside_sqrt_crossover": "sqrt(s + eps) > sqrt(s) + eps iff sqrt(s) < (1 - eps)/2 (10000x inflation at s=0, eps=1e-8)",
+      "ok": true
+    },
+    {
+      "name": "published_eq22_sd_missing_square_audit_and_ols_identity",
+      "printed_eq22_under_ols": "radicand identically 0 for ALL datasets and OLS intercepts",
+      "printed_eq22_negative_witness": "radicand = -2 < 0 at N=2, y=(0,0), yhat=(1,1), a=1, b=0",
+      "corrected_eq22_ols_law": "SD_corr^2 = s_y^2 * (1 - R^2) (exact algebraic identity)",
+      "ok": true
+    }
+  ],
+  "sha256": "040d6434820f53ef6e3e6014998c561af78dcce6f22c37f8e9f1ae84273cf475"
+}

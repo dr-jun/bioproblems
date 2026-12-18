@@ -1,0 +1,42 @@
+{
+  "problem_id": "incorporating-slow-nmda-type-receptors-10827024008742",
+  "tier": "L2-certified",
+  "tool": "sympy-1.14.0",
+  "verified": true,
+  "checks": [
+    {
+      "name": "jahr_stevens_mg_block_and_nmda_current_derivatives",
+      "mg_block_bounds": "0 < B(V) < 1, B'(V) > 0 for V_0 < 0",
+      "nmda_reversal_root": "f_N(e_N) = 0, f_N'(e_N) < 0",
+      "ok": true
+    },
+    {
+      "name": "lorentzian_continuity_audit_and_dvdot_sign",
+      "true_lorentzian_residual": "0",
+      "published_minus_sign_residual": "4*x^3*(y - v)*(1 + g_N*p_2) != 0",
+      "dvdot_dv_audit": "true +g_N*df_N/dv vs printed -g_N*df_N/dv",
+      "ok": true
+    },
+    {
+      "name": "kuramoto_conformal_map_unit_disk_identity",
+      "identity": "1 - |Z|^2 = 4*pi*r / ((1 + pi*r)^2 + v^2)",
+      "ok": true
+    },
+    {
+      "name": "cortical_piecewise_b2_sign_erratum_and_tau_ratio",
+      "b_pub_at_1": "2.321 vs exact 0",
+      "b_fix_at_1": "0.005",
+      "v0_jump_pub_vs_fix": [
+        0.784742,
+        0.000257
+      ],
+      "v1_jump_pub_vs_fix": [
+        2.863542,
+        0.000294
+      ],
+      "eq4d_eq5d_tau_ratio": "tau_N / tau_A = 160/6 = 80/3",
+      "ok": true
+    }
+  ],
+  "sha256": "d5571b93a2c0d795f1fffda9b9d3f08ba592b56cd967be5e34a884c07bf47b3c"
+}
