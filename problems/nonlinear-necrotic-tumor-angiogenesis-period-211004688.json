@@ -1,0 +1,113 @@
+{
+  "id": "nonlinear-necrotic-tumor-angiogenesis-period-211004688",
+  "title": "Analysis of a nonlinear necrotic tumor model with angiogenesis and a periodic supply of external nutrients",
+  "title_ko": "괴사 종양의 주기적 영양 공급",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "genomics"
+  ],
+  "status": "verified",
+  "verification_tier": "L2-certified",
+  "difficulty": 79,
+  "source": {
+    "citation": "Huijuan Song et al. (2021), Analysis of a nonlinear necrotic tumor model with angiogenesis and a periodic supply of external nutrients, arXiv:2110.04688",
+    "authors": [
+      "Huijuan Song",
+      "Qian Huang",
+      "Zejia Wang"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2110.04688",
+    "url": "https://arxiv.org/abs/2110.04688",
+    "target_ref": "arXiv:2110.04688 (math.AP) · Eqs. (1.1)–(1.5), (1.7), A1–A3, thm-1.1"
+  },
+  "biological_context": "In this paper, we consider a free boundary problem modeling the growth of spherically symmetric necrotic tumors with angiogenesis and a $ω$-periodic supply $φ(t)$ of external nutrients. In the model, the consumption rate of the nutrient and the proliferation rate of tumor cells $S(σ)$ are both general nonlinear functions.",
+  "biological_context_ko": "괴사 문턱과 같은 구간도 사멸 쪽으로 계산합니다. 한 주기 평균 순증식률이 0 이하면 소멸하고 양수이면 하나의 양의 주기해로 수렴합니다.",
+  "mathematical_statement": "In this paper, we consider a free boundary problem modeling the growth of spherically symmetric necrotic tumors with angiogenesis and a $ω$-periodic supply $φ(t)$ of external nutrients. In the model, the consumption rate of the nutrient and the proliferation rate of tumor cells $S(σ)$ are both general nonlinear functions. The periodic necrosis criterion is exact including equality, intervals below threshold and contact at the death level.",
+  "equations": [
+    "(r²U′)′=r²f(U)1_{U>D}, U′(R)=β(φ−U(R))",
+    "R′=R G(φ,R), G=∫₀¹S(U(Rx))x²dx"
+  ],
+  "open_question": "The well-posedness and asymptotic behavior of solutions are studied.",
+  "open_question_ko": "영양 농도가 괴사 문턱을 넘나들 때 해의 유일성과 소멸·지속 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At exactly the death threshold the rate is −ν, even if the live-side trace differs."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NecroticPeriodicInput.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NecroticPeriodicInput.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/nonlinear-necrotic-tumor-angiogenesis-period-211004688/verify.py",
+    "certificate_json": "certificates/nonlinear-necrotic-tumor-angiogenesis-period-211004688/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The well-posedness and asymptotic behavior of solutions are studied.",
+      "label_ko": "영양 농도가 괴사 문턱을 넘나들 때 해의 유일성과 소멸·지속 조건은 무엇인가?",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB11Analysis_v1.0.0.md",
+      "note": "The periodic necrosis criterion is exact including equality, intervals below threshold and contact at the death level. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Correct jump ordering, radial comparison sign, thin-shell bound, logarithmic contraction and absence of a bounded descending critical orbit.",
+      "label_ko": "형식증명 (Lean 4) · 괴사 종양의 주기적 영양 공급",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NecroticPeriodicInput.lean",
+      "note": "Correct jump ordering, radial comparison sign, thin-shell bound, logarithmic contraction and absence of a bounded descending critical orbit."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Normalized live volume, radial divergence, limiting regimes and interface algebra.",
+      "label_ko": "수치·기호 검증 (SymPy) · 괴사 종양의 주기적 영양 공급",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/nonlinear-necrotic-tumor-angiogenesis-period-211004688/verify.py",
+      "note": "Normalized live volume, radial divergence, limiting regimes and interface algebra."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2110.04688",
+    "upstream_url": "https://arxiv.org/abs/2110.04688",
+    "note": "The periodic necrosis criterion is exact including equality, intervals below threshold and contact at the death level. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Continuous positive periodic boundary data including crossings or plateaus at σD. Nonlinear consumption and net production under A1–A3. Well-posedness for all R0>0, extinction iff mean S≤0 and unique periodic attraction otherwise.",
+    "seed_open_question": "The well-posedness and asymptotic behavior of solutions are studied.",
+    "seed_mathematical_statement": "In this paper, we consider a free boundary problem modeling the growth of spherically symmetric necrotic tumors with angiogenesis and a $ω$-periodic supply $φ(t)$ of external nutrients. In the model, the consumption rate of the nutrient and the proliferation rate of tumor cells $S(σ)$ are both general nonlinear functions.",
+    "seed_detail_sha256": "6dc19c896158d19b26a428211dbaa4da01a57b45eb6ff2ad94cf27baef9b804a",
+    "scope_fixed_at": "2026-12-18T19:18:57.341910+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2110.04688": "7af221e295dda3cba9b748b968fefce91a3b89ccb30a37048cfa18b7edfd8389"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md",
+    "proof_note_sha256": "f608829b43d431113fe431ec1eecf892f236a1d73a30659c53742bc9951f5918"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

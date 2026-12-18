@@ -1,0 +1,114 @@
+{
+  "id": "silico-tumor-control-induced-alternating-150706614",
+  "title": "In silico tumor control induced via alternating immunostimulating and immunosuppressive phases",
+  "title_ko": "혈관화 종양과 면역세포의 평형 수",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics",
+    "immunology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 73,
+  "source": {
+    "citation": "A. I. Reppas et al. (2015), In silico tumor control induced via alternating immunostimulating and immunosuppressive phases, arXiv:1507.06614",
+    "authors": [
+      "A. I. Reppas",
+      "J. C. L. Alfonso",
+      "H. Hatzikirou"
+    ],
+    "year": 2015,
+    "doi": null,
+    "arxiv": "1507.06614",
+    "url": "https://arxiv.org/abs/1507.06614",
+    "target_ref": "arXiv:1507.06614 (q-bio.TO, q-bio.CB) · eq:TE_1, eq:TE_2, tab:params, Figs. 1–2 and perturbation example"
+  },
+  "biological_context": "Despite recent advances in the field of Oncoimmunology, the success potential of immunomodulatory therapies against cancer remains to be elucidated. One of the reasons is the lack of understanding on the complex interplay between tumor growth dynamics and the associated immune system responses.",
+  "biological_context_ko": "원문 표의 세포 수 단위를 그대로 적용하면 제시한 조건에서 양의 평형은 하나이며 안장점입니다. 낮은 종양량의 나선형 평형은 존재하지 않습니다.",
+  "mathematical_statement": "Towards this goal, we consider a mathematical model of vascularized tumor growth and the corresponding effector cell recruitment dynamics. Bifurcation analysis allows for the exploration of model's dynamic behavior and the determination of these parameter regimes that result in immune-mediated tumor control. With the tabulated cell units the two positive fixed points cannot coexist in the reported recruitment range. There is exactly one positive fixed point, a saddle, at B=0.8 and r=0.6.",
+  "equations": [
+    "H=1+R^(1−B), L=R³/(K+R³), X=R/L_D",
+    "G=(λ_M B−λ_A)/3+λ_M(1−B)(coth X−1/X)/X",
+    "R′=R(G−cE/H), E′=σ−(d₀−rL+d₁R³/H)E"
+  ],
+  "open_question": "Bifurcation analysis allows for the exploration of model's dynamic behavior and the determination of these parameter regimes that result in immune-mediated tumor control.",
+  "open_question_ko": "원문 단위와 계수에서 낮은 종양량과 높은 종양량의 두 평형이 실제로 존재하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Use exactly the perturbation example r=0.6, B=0.8 and cell units in tab:params, with any positive tabulated diffusion length."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EffectorRadiusScale.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EffectorRadiusScale.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/silico-tumor-control-induced-alternating-150706614/verify.py",
+    "certificate_json": "certificates/silico-tumor-control-induced-alternating-150706614/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bifurcation analysis allows for the exploration of model's dynamic behavior and the determination of these parameter regimes that result in immune-mediated tumor control.",
+      "label_ko": "원문 단위와 계수에서 낮은 종양량과 높은 종양량의 두 평형이 실제로 존재하는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB11Analysis_v1.0.0.md",
+      "note": "With the tabulated cell units the two positive fixed points cannot coexist in the reported recruitment range. There is exactly one positive fixed point, a saddle, at B=0.8 and r=0.6. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Elimination, exclusion of radii up to ten, derivative margin, uniqueness of an increasing product and the determinant sign.",
+      "label_ko": "형식증명 (Lean 4) · 혈관화 종양과 면역세포의 평형 수",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EffectorRadiusScale.lean",
+      "note": "Elimination, exclusion of radii up to ten, derivative margin, uniqueness of an increasing product and the determinant sign."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Response derivative, elasticity, equilibrium substitution, large-radius bounds and source scale.",
+      "label_ko": "수치·기호 검증 (SymPy) · 혈관화 종양과 면역세포의 평형 수",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/silico-tumor-control-induced-alternating-150706614/verify.py",
+      "note": "Response derivative, elasticity, equilibrium substitution, large-radius bounds and source scale."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1507.06614",
+    "upstream_url": "https://arxiv.org/abs/1507.06614",
+    "note": "With the tabulated cell units the two positive fixed points cannot coexist in the reported recruitment range. There is exactly one positive fixed point, a saddle, at B=0.8 and r=0.6. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Original unforced model, cells as printed in the table. Recruitment r and vascularization B. Test the claimed pair of positive fixed points and associated spiral and saddle classification at stated parameter values, including possible scale ambiguity.",
+    "seed_open_question": "Bifurcation analysis allows for the exploration of model's dynamic behavior and the determination of these parameter regimes that result in immune-mediated tumor control.",
+    "seed_mathematical_statement": "Towards this goal, we consider a mathematical model of vascularized tumor growth and the corresponding effector cell recruitment dynamics. Bifurcation analysis allows for the exploration of model's dynamic behavior and the determination of these parameter regimes that result in immune-mediated tumor control.",
+    "seed_detail_sha256": "afa7ee19a85216f5b17a0b125facd84ad2106a99575060d0021330d744873560",
+    "scope_fixed_at": "2026-12-18T19:18:57.342109+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/1507.06614": "3f9b7af1a8889c7c90f744cadcb8fe1e0ec99a7f94e2ef7eb1f66b1941e4c8de"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md",
+    "proof_note_sha256": "f608829b43d431113fe431ec1eecf892f236a1d73a30659c53742bc9951f5918"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

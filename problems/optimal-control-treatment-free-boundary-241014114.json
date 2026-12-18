@@ -1,0 +1,113 @@
+{
+  "id": "optimal-control-treatment-free-boundary-241014114",
+  "title": "Optimal control of treatment in a free boundary problem modeling multilayered tumor growth",
+  "title_ko": "다층 종양의 성장 억제 최적제어",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L2-certified",
+  "difficulty": 79,
+  "source": {
+    "citation": "Xinyue Evelyn Zhao et al. (2024), Optimal control of treatment in a free boundary problem modeling multilayered tumor growth, arXiv:2410.14114",
+    "authors": [
+      "Xinyue Evelyn Zhao",
+      "Yixiang Wu",
+      "Rachel Leander",
+      "Wandi Ding",
+      "Suzanne Lenhart"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2410.14114",
+    "url": "https://arxiv.org/abs/2410.14114",
+    "target_ref": "arXiv:2410.14114 (math.AP) · ce1–ce5, set, obj, exi, exi-oc, adj, os, thm:os"
+  },
+  "biological_context": "We study the optimal control problem of a free boundary PDE model describing the growth of multilayered tumor tissue in vitro. We seek the optimal amount of tumor growth inhibitor that simultaneously minimizes the thickness of the tumor tissue and mitigates side effects.",
+  "biological_context_ko": "임의의 유한 기간에 최적제어가 존재하며, 기간이 충분히 짧으면 유일합니다. 비용 계수가 0일 때는 원문에서 이 계수로 나누는 식을 따로 보정했습니다.",
+  "mathematical_statement": "We study the optimal control problem of a free boundary PDE model describing the growth of multilayered tumor tissue in vitro. We seek the optimal amount of tumor growth inhibitor that simultaneously minimizes the thickness of the tumor tissue and mitigates side effects. A global minimizer exists for every finite horizon. A nested grid limit characterizes the whole optimal set. The adjoint rule has a separate zero-penalty branch and the optimizer is unique for sufficiently short horizons.",
+  "equations": [
+    "u_t=ρ⁻²u_xx+Hx u_x−(1+m)u, H=μ∫(u−s), ρ′=ρH",
+    "J=∫(ρ+Bm²)dt, 0≤m≤M",
+    "m=clip_[0,M](∫wu/(2B)) for B>0"
+  ],
+  "open_question": "We study the optimal control problem of a free boundary PDE model describing the growth of multilayered tumor tissue in vitro.",
+  "open_question_ko": "조직 두께와 억제제 비용을 합친 목적함수를 최소화하는 제어는 어떻게 구하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The clipping formula attains both endpoints and interior controls. Constant initial nutrient one is admissible."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SlabInhibitor.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SlabInhibitor.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/optimal-control-treatment-free-boundary-241014114/verify.py",
+    "certificate_json": "certificates/optimal-control-treatment-free-boundary-241014114/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We study the optimal control problem of a free boundary PDE model describing the growth of multilayered tumor tissue in vitro.",
+      "label_ko": "조직 두께와 억제제 비용을 합친 목적함수를 최소화하는 제어는 어떻게 구하는가?",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB11Analysis_v1.0.0.md",
+      "note": "A global minimizer exists for every finite horizon. A nested grid limit characterizes the whole optimal set. The adjoint rule has a separate zero-penalty branch and the optimizer is unique for sufficiently short horizons. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Projection inequality, sharp quadratic gap, zero-penalty minimizer for positive switching function, initial endpoint and contraction algebra.",
+      "label_ko": "형식증명 (Lean 4) · 다층 종양의 성장 억제 최적제어",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SlabInhibitor.lean",
+      "note": "Projection inequality, sharp quadratic gap, zero-penalty minimizer for positive switching function, initial endpoint and contraction algebra."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Linearization, divergence term, projection and averaging identities.",
+      "label_ko": "수치·기호 검증 (SymPy) · 다층 종양의 성장 억제 최적제어",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-treatment-free-boundary-241014114/verify.py",
+      "note": "Linearization, divergence term, projection and averaging identities."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2410.14114",
+    "upstream_url": "https://arxiv.org/abs/2410.14114",
+    "note": "A global minimizer exists for every finite horizon. A nested grid limit characterizes the whole optimal set. The adjoint rule has a separate zero-penalty branch and the optimizer is unique for sufficiently short horizons. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "Nonnegative penalty B including zero, positive physical rates, compatible bounded initial data, finite time, measurable box controls. Existence and characterization of global minimizers of integrated thickness plus quadratic cost, adjoint, small-time uniqueness and endpoints.",
+    "seed_open_question": "We study the optimal control problem of a free boundary PDE model describing the growth of multilayered tumor tissue in vitro.",
+    "seed_mathematical_statement": "We study the optimal control problem of a free boundary PDE model describing the growth of multilayered tumor tissue in vitro. We seek the optimal amount of tumor growth inhibitor that simultaneously minimizes the thickness of the tumor tissue and mitigates side effects.",
+    "seed_detail_sha256": "88286ba0e3970ccfbe764defc1d463880881aa5f6f9131661bf1950affd7e899",
+    "scope_fixed_at": "2026-12-18T19:18:57.341234+00:00",
+    "source_sha256": {
+      "https://arxiv.org/src/2410.14114": "7135ab77b8994dc9cfb9e68863521380e7ef35f1a1297c30c92b95425a4c833b"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md",
+    "proof_note_sha256": "f608829b43d431113fe431ec1eecf892f236a1d73a30659c53742bc9951f5918"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

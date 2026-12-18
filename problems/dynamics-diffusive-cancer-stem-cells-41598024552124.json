@@ -1,0 +1,113 @@
+{
+  "id": "dynamics-diffusive-cancer-stem-cells-41598024552124",
+  "title": "Dynamics of a diffusive model for cancer stem cells with time delay in microRNA-differentiated cancer cell interactions and radiotherapy effects",
+  "title_ko": "암 줄기세포의 분화 지연과 평형",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "stem-cells",
+    "genomics"
+  ],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 79,
+  "source": {
+    "citation": "Essongo FE et al. (2024), Dynamics of a diffusive model for cancer stem cells with time delay in microRNA-differentiated cancer cell interactions and radiotherapy effects, Scientific reports",
+    "authors": [
+      "Essongo FE",
+      "Mvogo A",
+      "Ben-Bolie GH"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41598-024-55212-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-024-55212-4",
+    "target_ref": "Scientific reports · PMID:38438408 · Eqs. (1)–(3), Table 1, linear stability through Eq. (11)"
+  },
+  "biological_context": "Understand the dynamics of cancer stem cells (CSCs), prevent the non-recurrence of cancers and develop therapeutic strategies to destroy both cancer cells and CSCs remain a challenge topic. In this paper, we study both analytically and numerically the dynamics of CSCs under radiotherapy effects.",
+  "biological_context_ko": "분화세포가 줄기세포로 되돌아가는 속도가 사멸 속도와 같아야 합니다. 원문이 허용한 값 중에는 평형이 아닌 경우가 있어 해당 안정성 주장이 성립하지 않습니다.",
+  "mathematical_statement": "The dynamical model takes into account the diffusion of cells, the de-differentiation (or plasticity) mechanism of differentiated cancer cells (DCs) and the time delay on the interaction between microRNAs molecules (microRNAs) with DCs. The stability of the model system is studied by using a Hopf bifurcation analysis. The asserted family E(2) contains non-equilibria even with the strict stability assumptions. The dedifferentiation balance fixes the microRNA concentration uniquely when a positive point exists.",
+  "equations": [
+    "S′=−S+q(m(t−τ))D(t−τ), D′=2S−(d+q(m))D at a=0, ε=1",
+    "m′=γ exp(−S/S₀)−αm, q(m)=q₀(1+tanh((m−m₀)/σ))/2"
+  ],
+  "open_question": "The stability of the model system is studied by using a Hopf bifurcation analysis.",
+  "open_question_ko": "원문에서 안정하다고 둔 두 번째 평형에서 지연에 의한 진동 분기를 시작할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Use d=36.5, q₀=73, m=1, m₀=σ=0.05, α=0.3, γ=ε=1 as allowed by Table 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemDelayBalance.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemDelayBalance.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/dynamics-diffusive-cancer-stem-cells-41598024552124/verify.py",
+    "certificate_json": "certificates/dynamics-diffusive-cancer-stem-cells-41598024552124/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The stability of the model system is studied by using a Hopf bifurcation analysis.",
+      "label_ko": "원문에서 안정하다고 둔 두 번째 평형에서 지연에 의한 진동 분기를 시작할 수 있는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackB11Analysis_v1.0.0.md",
+      "note": "The asserted family E(2) contains non-equilibria even with the strict stability assumptions. The dedifferentiation balance fixes the microRNA concentration uniquely when a positive point exists. https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Necessary and sufficient cell balance, sign of residuals, a corrected pair and empty-state constraint.",
+      "label_ko": "형식증명 (Lean 4) · 암 줄기세포의 분화 지연과 평형",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemDelayBalance.lean",
+      "note": "Necessary and sufficient cell balance, sign of residuals, a corrected pair and empty-state constraint."
+    },
+    {
+      "id": "check",
+      "parent": "root",
+      "label": "Switch value, positive residual and characteristic polynomial including homogeneous zero delay.",
+      "label_ko": "수치·기호 검증 (SymPy) · 암 줄기세포의 분화 지연과 평형",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-diffusive-cancer-stem-cells-41598024552124/verify.py",
+      "note": "Switch value, positive residual and characteristic polynomial including homogeneous zero delay."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-024-55212-4",
+    "upstream_url": "https://doi.org/10.1038/s41598-024-55212-4",
+    "note": "The asserted family E(2) contains non-equilibria even with the strict stability assumptions. The dedifferentiation balance fixes the microRNA concentration uniquely when a positive point exists. Only the named parts are mechanized. See proof note for analytic arguments.",
+    "scope": "No-flux square, homogeneous equilibria underlying the published stability and Hopf assertion, Table 1 ranges, nonnegative populations and delayed histories. Test the universal E(2) stability premise and correct force balance.",
+    "seed_open_question": "The stability of the model system is studied by using a Hopf bifurcation analysis.",
+    "seed_mathematical_statement": "The dynamical model takes into account the diffusion of cells, the de-differentiation (or plasticity) mechanism of differentiated cancer cells (DCs) and the time delay on the interaction between microRNAs molecules (microRNAs) with DCs. The stability of the model system is studied by using a Hopf bifurcation analysis.",
+    "seed_detail_sha256": "28a6ebda9ace76dda9109d95da4ecfb4f268cd7030c73201a01274ce89566d6e",
+    "scope_fixed_at": "2026-12-18T19:18:57.342039+00:00",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10912232.1/PMC10912232.1.xml": "11087b773a7a0a489db0af85cfc21c68b661484e37c4aba2710544e268e0f402"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackB11Analysis_v1.0.0.md",
+    "proof_note_sha256": "f608829b43d431113fe431ec1eecf892f236a1d73a30659c53742bc9951f5918"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
