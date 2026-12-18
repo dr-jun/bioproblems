@@ -13,6 +13,35 @@ from pathlib import Path
 import sympy as sp
 
 
+import sympy as s
+
+R = s.Rational
+checks = {}
+
+
+def check(key, value):
+    if key in checks or not bool(value):
+        raise AssertionError(key)
+    checks[key] = True
+
+
+def zero(key, value):
+    check(key, s.simplify(value) == 0)
+
+
+p,r,z,m,d,e,w,q=s.symbols("p r z m d e w q",positive=True)
+nu,gamma,beta,theta=s.symbols("nu gamma beta theta",positive=True)
+F=(1+s.tanh(5*(m-theta)))/2
+for i,alpha in enumerate([0,0,1,1,0],1):
+    supply=((1-(1 if i==2 else nu)*w)*(p+r)+(2 if i==2 else 1)*z)**R(2,3)
+    vascular=gamma*(1-F)*supply-beta*(F if i>=4 else 1)*m*(p+r+z)
+    total=q-(alpha+m)*((1-w)*p*d+w*e*(p+r))
+    zero("pre-switch independence "+str(i),s.diff(total.subs(w,0),e)**2+s.diff(vascular,e)**2)
+    gain=total.subs(w,0)-total.subs(w,1)
+    zero("negative horizon derivative "+str(i),gain.subs(e,d*p/(2*(p+r)))+(alpha+m)*d*p/2)
+    zero("positive horizon derivative "+str(i),gain.subs(e,d)-(alpha+m)*d*r)
+
+
 def main() -> None:
     # 1. Tanh hypoxia switch complement identity, derivatives & exact switching threshold M_eq
     muMax, deltaMax, R, Mhyp, M = sp.symbols("muMax deltaMax R Mhyp M", positive=True)
@@ -118,6 +147,8 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend({"name": name, "ok": result} for name, result in checks.items())
+    payload["decision_source_sha256"] = "e294cb76c385204f2b53d04781f22e55fb82b3575b26bb1233b5076c0af7d2cb"
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

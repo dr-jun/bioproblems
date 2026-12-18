@@ -1,0 +1,130 @@
+{
+  "id": "optimal-control-multiple-myeloma-assuming-nalpcbi1012225",
+  "title": "Optimal control of multiple myeloma assuming drug resistance and off-target effects",
+  "title_ko": "골수종 내성과 정상 세포 손상의 영향",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Lefevre JG et al. (2025), Optimal control of multiple myeloma assuming drug resistance and off-target effects, PLoS computational biology",
+    "authors": [
+      "Lefevre JG",
+      "Lawson BAJ",
+      "Burrage PM",
+      "Donovan DM",
+      "Burrage K"
+    ],
+    "year": 2025,
+    "doi": "10.1371/journal.pcbi.1012225",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1012225",
+    "target_ref": "PLoS computational biology · PMID:40788967 · Eqs. 4–8, Table 1 and Figs. 2–4"
+  },
+  "biological_context": "Multiple myeloma (MM) is a plasma cell cancer that occurs in the bone marrow. A leading treatment for MM is the monoclonal antibody Daratumumab, targeting the CD38 receptor, which is highly overexpressed in myeloma cells.",
+  "biological_context_ko": "내성 전환은 전체 세포수 변화율에서 직접 상쇄되지만 집단 구성과 이후 최적 제어에는 영향을 줍니다. 두 비용 기준에서의 종료 직전 행동을 도출했습니다.",
+  "mathematical_statement": "In this work we model drug resistance via loss of CD38 expression, which is a proposed mechanism of resistance to Daratumumab treatment. We develop an ODE model that includes drug resistance via two mechanisms: a direct effect in which CD38 expression is lost without cell death in response to Daratumumab, and an indirect effect in which CD38 expression switches on and off in the cancer cells; myeloma cells that do not express CD38 have lower fitness but are shielded from the drug action. Both finite-horizon problems admit optimizers. Sensitivities and terminal behavior derived. Global schedule ordering in the paper remains unverified.",
+  "equations": [
+    "C=P+N, G=1−A−C",
+    "C′=(ρₚP+ρₙN)G−μₚP−μₙN−kuP−αC/(γ+C)",
+    "B=mAp_A+kPp_P+lP(p_P−p_N)"
+  ],
+  "open_question": "Using optimal control theory, we study the effect of the drug resistance mechanisms and the off-target drug effect on the optimal treatment regime.",
+  "open_question_ko": "CD38 발현 변화와 정상 세포 손상이 두 비용 기준에서 최적 투여에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The linear switching coefficient is −1 for unit state and mortality terms, l=2 and adjoints (0,1,2)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MyelomaSwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MyelomaSwitch.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-multiple-myeloma-assuming-nalpcbi1012225/verify.py",
+    "certificate_json": "certificates/optimal-control-multiple-myeloma-assuming-nalpcbi1012225/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using optimal control theory, we study the effect of the drug resistance mechanisms and the off-target drug effect on the optimal treatment regime.",
+      "label_ko": "CD38 발현 변화와 정상 세포 손상이 두 비용 기준에서 최적 투여에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackBNine_v1.0.0.md",
+      "note": "§6 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBNine_v1.0.0.md . Both finite-horizon problems admit optimizers. Sensitivities and terminal behavior derived. Global schedule ordering in the paper remains unverified. See written proof for the analytical arguments."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Resolve the reported ordering of treatment durations and verify candidate singular or cyclic arcs against global optima for the specified parameters.",
+      "label_ko": "원문 조건별 지속 시간 순서와 반복 투여의 전역 최적성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Resolve the reported ordering of treatment durations and verify candidate singular or cyclic arcs against global optima for the specified parameters."
+    },
+    {
+      "id": "formal9",
+      "parent": "root",
+      "label": "Resistance flux cancellation, pointwise optimization, comparison and caption arithmetic.",
+      "label_ko": "형식증명 (Lean 4) · 골수종 내성과 정상 세포 손상의 영향",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MyelomaSwitch.lean",
+      "note": "Resistance flux cancellation, pointwise optimization, comparison and caption arithmetic."
+    },
+    {
+      "id": "cert9",
+      "parent": "root",
+      "label": "Hamiltonian derivatives, invariant null model and terminal coefficient.",
+      "label_ko": "수치·기호 검증 (SymPy) · 골수종 내성과 정상 세포 손상의 영향",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-multiple-myeloma-assuming-nalpcbi1012225/verify.py",
+      "note": "Hamiltonian derivatives, invariant null model and terminal coefficient."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1012225",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1012225",
+    "note": "Both finite-horizon problems admit optimizers. Sensitivities and terminal behavior derived. Global schedule ordering in the paper remains unverified. The proof note separates Lean, SymPy and analytic scope. No claim of priority.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC12364355.1/PMC12364355.1.xml": "73930c9351d2c773706dddb9e65db0d606b57f6a1a778d25003b001cc53cc057"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBNine_v1.0.0.md",
+    "proof_note_sha256": "c72580fe558ee82af39e427e9ccd88caae7366734ca239e1fa836fe9620f5353",
+    "scope": "All three states, two resistance fluxes and off-target killing. Both costs, box only in linear case. Characterize effects on global optima and check reported comparison including control duration.",
+    "seed_open_question": "Using optimal control theory, we study the effect of the drug resistance mechanisms and the off-target drug effect on the optimal treatment regime.",
+    "seed_mathematical_statement": "In this work we model drug resistance via loss of CD38 expression, which is a proposed mechanism of resistance to Daratumumab treatment. We develop an ODE model that includes drug resistance via two mechanisms: a direct effect in which CD38 expression is lost without cell death in response to Daratumumab, and an indirect effect in which CD38 expression switches on and off in the cancer cells; myeloma cells that do not express CD38 have lower fitness but are shielded from the drug action.",
+    "seed_detail_sha256": "01067e50e4c0d19f11d3be5722fa27afa168fe04dbf14bbd02d89dc82443dc1d",
+    "scope_fixed_at": "2026-12-18T18:20:50.793286+00:00"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}

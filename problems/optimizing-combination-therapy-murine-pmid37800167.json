@@ -1,0 +1,128 @@
+{
+  "id": "optimizing-combination-therapy-murine-pmid37800167",
+  "title": "Optimizing combination therapy in a murine model of HER2+ breast cancer",
+  "title_ko": "HER2 양성 유방암 동물 모형의 두 병용 목표",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Ernesto A B F Lima et al. (2022), Optimizing combination therapy in a murine model of HER2+ breast cancer, Computer methods in applied mechanics and engineering",
+    "authors": [
+      "Ernesto A B F Lima",
+      "Reid A F Wyde",
+      "Anna G Sorace",
+      "Thomas E Yankeelov"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37800167/",
+    "target_ref": "Computer methods in applied mechanics and engineering · PMID:37800167 · 3CLM0, Eqs. 1–5, 10–17, Fig. 5"
+  },
+  "biological_context": "Human epidermal growth factor receptor 2 positive (HER2+) breast cancer is frequently treated with drugs that target the HER2 receptor, such as trastuzumab, in combination with chemotherapy, such as doxorubicin. However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+  "biological_context_ko": "실험 총량과 종양 부담 등식이 서로 다른 두 최적화 문제의 수렴 절차를 구했습니다. 유한 시간에 종양이 정확히 0이 된다는 해석은 양의 해와 양립하지 않습니다.",
+  "mathematical_statement": "Using a Bayesian framework, each of these models are calibrated to the dataset and the model with the highest Bayesian information criterion weight is selected to represent the biological system. Global limiting construction for specified bounded rates and daily amounts. The study-specific schedules and target still require a separate check.",
+  "equations": [
+    "D′=−dD+u, H′=−hH+v exp(−lD)",
+    "E′=r−aH−bDH, V=K z₀ exp(E)/(1+z₀ exp(E))",
+    "Minimize ∫V² at fixed totals, or ∫u² with fixed ∫v and ∫V."
+  ],
+  "open_question": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+  "open_question_ko": "실험 총량을 고정하거나 실험상의 종양 부담을 유지할 때 두 약물을 어떻게 배분해야 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two daily amounts (1,0) have less mass but greater squared effort than (0.6,0.6)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MurineExposure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MurineExposure.lean"
+    ],
+    "certificate_script": "certificates/optimizing-combination-therapy-murine-pmid37800167/verify.py",
+    "certificate_json": "certificates/optimizing-combination-therapy-murine-pmid37800167/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+      "label_ko": "실험 총량을 고정하거나 실험상의 종양 부담을 유지할 때 두 약물을 어떻게 배분해야 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackBNine_v1.0.0.md",
+      "note": "§5 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBNine_v1.0.0.md . Global limiting construction for specified bounded rates and daily amounts. The study-specific schedules and target still require a separate check. See written proof for the analytical arguments."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Certify both fitted optima, including attainment of the experimental burden equality under the implemented injection convention.",
+      "label_ko": "실험 자료의 투여 시점과 두 목적값 검증",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Certify both fitted optima, including attainment of the experimental burden equality under the implemented injection convention."
+    },
+    {
+      "id": "formal9",
+      "parent": "root",
+      "label": "Logistic reduction, finite-time positivity, effort reversal and inhibition ordering.",
+      "label_ko": "형식증명 (Lean 4) · HER2 양성 유방암 동물 모형의 두 병용 목표",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MurineExposure.lean",
+      "note": "Logistic reduction, finite-time positivity, effort reversal and inhibition ordering."
+    },
+    {
+      "id": "cert9",
+      "parent": "root",
+      "label": "Exponential integral, zero decay, slope, BIC and dose comparisons.",
+      "label_ko": "수치·기호 검증 (SymPy) · HER2 양성 유방암 동물 모형의 두 병용 목표",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimizing-combination-therapy-murine-pmid37800167/verify.py",
+      "note": "Exponential integral, zero decay, slope, BIC and dose comparisons."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "PMID:37800167",
+    "upstream_url": "https://pubmed.ncbi.nlm.nih.gov/37800167/",
+    "note": "Global limiting construction for specified bounded rates and daily amounts. The study-specific schedules and target still require a separate check. The proof note separates Lean, SymPy and analytic scope. No claim of priority.",
+    "source_sha256": {
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10552906.1/PMC10552906.1.xml": "57d6d7a726d6d77b09de793825b50dbf7db01a629a1a6301d5e3898c6cdf899d"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBNine_v1.0.0.md",
+    "proof_note_sha256": "c72580fe558ee82af39e427e9ccd88caae7366734ca239e1fa836fe9620f5353",
+    "scope": "Selected logistic model with inhibition and interaction, both squared objectives, daily caps and both equalities, fixed experimental totals or target. Distinguish rates from injection conventions.",
+    "seed_open_question": "However, an open problem in treatment design is to determine the therapeutic regimen that optimally combines these two treatments to yield optimal tumor control.",
+    "seed_mathematical_statement": "Using a Bayesian framework, each of these models are calibrated to the dataset and the model with the highest Bayesian information criterion weight is selected to represent the biological system.",
+    "seed_detail_sha256": "ff4ecc1eb9a2e158d701e58638cbea508bbd67c4da207f55e936bca0e8c04b5c",
+    "scope_fixed_at": "2026-12-18T18:20:50.793286+00:00"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18"
+}

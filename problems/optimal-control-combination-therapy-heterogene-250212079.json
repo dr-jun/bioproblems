@@ -1,0 +1,118 @@
+{
+  "id": "optimal-control-combination-therapy-heterogene-250212079",
+  "title": "Optimal control in combination therapy for heterogeneous cell populations with drug synergies",
+  "title_ko": "약물 상호작용이 있을 때 최적해의 존재",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L2-certified",
+  "difficulty": 65,
+  "source": {
+    "citation": "Simon F. Martina-Perez et al. (2025), Optimal control in combination therapy for heterogeneous cell populations with drug synergies, arXiv:2502.12079",
+    "authors": [
+      "Simon F. Martina-Perez",
+      "Samuel W. S. Johnson",
+      "Rebecca M. Crossley",
+      "Jennifer C. Kasemeier",
+      "Paul M. Kulesa",
+      "Ruth E. Baker"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2502.12079",
+    "url": "https://arxiv.org/abs/2502.12079",
+    "target_ref": "arXiv:2502.12079 (q-bio.QM, math.OC) · General formulation, BasicEquation, costFunction, Optimality and OptimalClosedForm"
+  },
+  "biological_context": "Cell heterogeneity plays an important role in patient responses to drug treatments. In many cancers, it is associated with poor treatment outcomes.",
+  "biological_context_ko": "역행렬이 존재해도 닫힌식이 실제 최적해와 다릅니다. 다른 허용 사례에서는 비용의 하한 2에 임의로 가까워져도 그 값을 달성하는 일반 제어가 없습니다.",
+  "mathematical_statement": "Many modern drug combination therapies aim to exploit cell heterogeneity, but determining how to optimise responses from heterogeneous cell populations while accounting for multi-drug synergies remains a challenge. In this work, we introduce and analyse a general optimal control framework that can be used to model the treatment response of multiple cell populations that are treated with multiple drugs that mutually interact. The general prescription fails at a unique interior optimum. A separate positive three-state model has infimum 2 and no ordinary minimizer. Box face minimization and convergent infimum approximation repair the general claim.",
+  "equations": [
+    "x′=−x[(u+v)/4+uv/2]",
+    "H=(u²+v²)/2−(u+v)/4−uv/2",
+    "Second example: x₁′=−ux₁, x₂′=−vx₂, x₃′=2uvx₃"
+  ],
+  "open_question": "Many modern drug combination therapies aim to exploit cell heterogeneity, but determining how to optimise responses from heterogeneous cell populations while accounting for multi-drug synergies remains a challenge.",
+  "open_question_ko": "약물 간 상호작용을 포함한 원문의 일반 제어식이 허용 범위에서 최적 투여를 보장하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "T=1, x(0)=1, R=I, Q=0, M=exp(3/4), D₂₁=−1/2, u=v=1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SynergyBox.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SynergyBox.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-combination-therapy-heterogene-250212079/verify.py",
+    "certificate_json": "certificates/optimal-control-combination-therapy-heterogene-250212079/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Many modern drug combination therapies aim to exploit cell heterogeneity, but determining how to optimise responses from heterogeneous cell populations while accounting for multi-d",
+      "label_ko": "약물 간 상호작용을 포함한 원문의 일반 제어식이 허용 범위에서 최적 투여를 보장하는가?",
+      "status": "disproved",
+      "tier": "L2-certified",
+      "artifact": "docs/TrackBNine_v1.0.0.md",
+      "note": "§2 of https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBNine_v1.0.0.md . The general prescription fails at a unique interior optimum. A separate positive three-state model has infimum 2 and no ordinary minimizer. Box face minimization and convergent infimum approximation repair the general claim. See written proof for the analytical arguments."
+    },
+    {
+      "id": "formal9",
+      "parent": "root",
+      "label": "Mixed derivative, global cost gap components, zero set and diagonal incompatibility.",
+      "label_ko": "형식증명 (Lean 4) · 약물 상호작용이 있을 때 최적해의 존재",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SynergyBox.lean",
+      "note": "Mixed derivative, global cost gap components, zero set and diagonal incompatibility."
+    },
+    {
+      "id": "cert9",
+      "parent": "root",
+      "label": "Triangular versus symmetric solves, terminal multiplier and alternation costs.",
+      "label_ko": "수치·기호 검증 (SymPy) · 약물 상호작용이 있을 때 최적해의 존재",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-combination-therapy-heterogene-250212079/verify.py",
+      "note": "Triangular versus symmetric solves, terminal multiplier and alternation costs."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2502.12079",
+    "upstream_url": "https://arxiv.org/abs/2502.12079",
+    "note": "The general prescription fails at a unique interior optimum. A separate positive three-state model has infimum 2 and no ordinary minimizer. Box face minimization and convergent infimum approximation repair the general claim. The proof note separates Lean, SymPy and analytic scope. No claim of priority.",
+    "source_sha256": {
+      "https://arxiv.org/src/2502.12079": "d49dc0e2b1f4168597728210d7dafc370973bea9b0f6c1a46327adcce541b86e"
+    },
+    "proof_url": "https://github.com/dr-jun/bioproblems/blob/main/docs/TrackBNine_v1.0.0.md",
+    "proof_note_sha256": "c72580fe558ee82af39e427e9ccd88caae7366734ca239e1fa836fe9620f5353",
+    "scope": "Arbitrary cell and drug dimensions, admissible sign structure, box, lower triangular cross terms, semidefinite state costs and positive definite effort. Test optimal synthesis including singular matrices, boundaries, general horizons and global minimum.",
+    "seed_open_question": "Many modern drug combination therapies aim to exploit cell heterogeneity, but determining how to optimise responses from heterogeneous cell populations while accounting for multi-drug synergies remains a challenge.",
+    "seed_mathematical_statement": "Many modern drug combination therapies aim to exploit cell heterogeneity, but determining how to optimise responses from heterogeneous cell populations while accounting for multi-drug synergies remains a challenge. In this work, we introduce and analyse a general optimal control framework that can be used to model the treatment response of multiple cell populations that are treated with multiple drugs that mutually interact.",
+    "seed_detail_sha256": "94a1cf39db743a577b0f74e7b9953de724a8d4b4808dcdde139b0c5467d3c7ae",
+    "scope_fixed_at": "2026-12-18T18:20:50.793286+00:00"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18"
+}
