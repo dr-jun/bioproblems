@@ -1,0 +1,118 @@
+{
+  "id": "regulatory-feedback-effects-tissue-growth-210900123",
+  "title": "Regulatory Feedback Effects on Tissue Growth Dynamics in a Two-Stage Cell Lineage Model",
+  "title_ko": "줄기세포 성장에서 두 안정 상태가 함께 생기는 조건",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development",
+    "epidemiology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 85,
+  "source": {
+    "citation": "Mao-Xiang Wang et al. (2021), Regulatory Feedback Effects on Tissue Growth Dynamics in a Two-Stage Cell Lineage Model, arXiv:2109.00123",
+    "authors": [
+      "Mao-Xiang Wang",
+      "Arthur Lander",
+      "Pik-Yin Lai"
+    ],
+    "year": 2021,
+    "doi": "10.1103/PhysRevE.104.034405",
+    "arxiv": "2109.00123",
+    "url": "https://arxiv.org/abs/2109.00123",
+    "target_ref": "arXiv:2109.00123 (q-bio.TO, physics.bio-ph)"
+  },
+  "biological_context": "Identifying the mechanism of intercellular feedback regulation is critical for the basic understanding of tissue growth control in organisms. In this paper, we analyze a tissue growth model consisting of a single lineage of two cell types regulated by negative feedback signalling molecules that undergo spatial diffusion.",
+  "biological_context_ko": "같은 조건에서 양의 줄기세포 비율을 가진 안정 평형 두 개가 존재해 원문의 최대 한 개라는 상한이 깨진다.",
+  "mathematical_statement": "In this paper, we analyze a tissue growth model consisting of a single lineage of two cell types regulated by negative feedback signalling molecules that undergo spatial diffusion. By deriving the fixed points for the uniform steady states and carrying out linear stability analysis, phase diagrams are obtained analytically for arbitrary parameters of the model.",
+  "equations": [
+    "c′=vc(2p/(1+Xᵐ)−1−c)",
+    "X′=u(1−c)−(1+vc)X",
+    "m=3/2, p=999/1000, u=99/100, v=1/10"
+  ],
+  "open_question": "Two different generic growth modes are found: blow-up growth and final-state controlled growth which are governed by the non-trivial fixed point and the trivial fixed point respectively, and can be sensitively switched by varying the negative feedback regulation on the proliferation of the stem cells.",
+  "open_question_ko": "모든 실수 힐 지수에서 음성 되먹임의 세기별로 줄기세포 조직의 성장 상태가 원문의 위상도대로 결정되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Four exact sign tests at the two isolating intervals."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LineageDoubleGrowth.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LineageDoubleGrowth.lean"
+    ],
+    "certificate_script": "certificates/regulatory-feedback-effects-tissue-growth-210900123/verify.py",
+    "certificate_json": "certificates/regulatory-feedback-effects-tissue-growth-210900123/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Two different generic growth modes are found: blow-up growth and final-state controlled growth which are governed by the non-trivial fixed point and the trivial fixed point respectively, and can be sensitively switched by varying the negative feedback regulation on the proliferation of the stem cells.",
+      "label_ko": "모든 실수 힐 지수에서 음성 되먹임의 세기별로 줄기세포 조직의 성장 상태가 원문의 위상도대로 결정되는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB25Analysis_v1.0.0.md",
+      "note": "같은 조건에서 양의 줄기세포 비율을 가진 안정 평형 두 개가 존재해 원문의 최대 한 개라는 상한이 깨진다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "LineageDoubleGrowth",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LineageDoubleGrowth.lean",
+      "note": "서로 다른 두 물리적 근의 존재와 행렬식 부호, 접힘 판별식의 오류와 보정"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/regulatory-feedback-effects-tissue-growth-210900123/verify.py",
+      "note": "세 근의 정확한 분리, 안정성 행렬식과 접힘 조건"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2109.00123",
+    "upstream_id": "arXiv:2109.00123 (q-bio.TO, physics.bio-ph)",
+    "note": "같은 조건에서 양의 줄기세포 비율을 가진 안정 평형 두 개가 존재해 원문의 최대 한 개라는 상한이 깨진다. docs/TrackB25Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Two different generic growth modes are found: blow-up growth and final-state controlled growth which are governed by the non-trivial fixed point and the trivial fixed point respectively, and can be sensitively switched by varying the negative feedback regulation on the proliferation of the stem cells.",
+    "original_statement": "In this paper, we analyze a tissue growth model consisting of a single lineage of two cell types regulated by negative feedback signalling molecules that undergo spatial diffusion. By deriving the fixed points for the uniform steady states and carrying out linear stability analysis, phase diagrams are obtained analytically for arbitrary parameters of the model.",
+    "location": "PA, c0ODE, ODEA, FX, slow proliferation preceding pstarnu and muless, J, detq, Y2, Ypm2 and detX.",
+    "scope": "All positive dimensionless rates and real Hill m>0, 0<p≤1, physical uniform steady states, stability in the paper’s dispersion test including boundaries and two-mode growth interpretation. Check the claimed upper bound of one stable nontrivial physical state.",
+    "original_api_sha256": "a72d1571bbb7d816635a9517e90998661a0cfee2c0b31a7b20fb685bbc4e2650",
+    "full_text": "https://arxiv.org/src/2109.00123",
+    "source_sha256": "f06a5a2bcbffb4066f368cf37344d4c40addd77031a38c7f24cd65995b13c084",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W3198408907",
+      "doi": "https://doi.org/10.1103/physreve.104.034405",
+      "citations": 3,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-19T23:03:51.119328+00:00",
+    "analysis": "docs/TrackB25Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "서로 다른 두 물리적 근의 존재와 행렬식 부호, 접힘 판별식의 오류와 보정",
+    "certificate_scope": "세 근의 정확한 분리, 안정성 행렬식과 접힘 조건"
+  }
+}

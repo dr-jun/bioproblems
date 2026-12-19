@@ -1,0 +1,114 @@
+{
+  "id": "long-time-dynamics-phase-field-201011108",
+  "title": "Long time dynamics of a phase-field model of prostate cancer growth with chemotherapy and antiangiogenic therapy effects",
+  "title_ko": "전립선 종양 모형의 평형 수렴과 속도 상한",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 93,
+  "source": {
+    "citation": "Tania Biswas & Elisabetta Rocca (2020), Long time dynamics of a phase-field model of prostate cancer growth with chemotherapy and antiangiogenic therapy effects, arXiv:2010.11108",
+    "authors": [
+      "Tania Biswas",
+      "Elisabetta Rocca"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": "2010.11108",
+    "url": "https://arxiv.org/abs/2010.11108",
+    "target_ref": "arXiv:2010.11108 (math.AP)"
+  },
+  "biological_context": "We consider a phase-field model of prostate cancer growth with chemotherapy and antiangiogenic therapy effects which is introduced in [2]. It is comprised of phase-field equation to describe tumor growth, which is coupled to a reaction-diffusion type equation for generic nutrient for the tumor.",
+  "biological_context_ko": "영이 아닌 정상해와 영양분의 일시 증가가 각각 무조건 수렴과 명시된 지수 상한을 반박한다.",
+  "mathematical_statement": "We consider a phase-field model of prostate cancer growth with chemotherapy and antiangiogenic therapy effects which is introduced in [2]. It is comprised of phase-field equation to describe tumor growth, which is coupled to a reaction-diffusion type equation for generic nutrient for the tumor.",
+  "equations": [
+    "φₜ−λΔφ+2φ(1−φ)f=0",
+    "yₜ−yₓₓ+y=8 exp(−t)sin²x",
+    "∫y(1,x)dx=4π/e"
+  ],
+  "open_question": "Moreover, we also discuss the convergence of a solution to a single stationary state and obtain a convergence rate estimate under some conditions on the coefficients.",
+  "open_question_ko": "전립선 종양 모형이 지정된 정상상태에 수렴하며 제시된 계수와 속도의 지수 상한을 만족하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit diffusion on (0,π), physical nonnegative initial data."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NutrientTransient.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NutrientTransient.lean"
+    ],
+    "certificate_script": "certificates/long-time-dynamics-phase-field-201011108/verify.py",
+    "certificate_json": "certificates/long-time-dynamics-phase-field-201011108/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Moreover, we also discuss the convergence of a solution to a single stationary state and obtain a convergence rate estimate under some conditions on the coefficients.",
+      "label_ko": "전립선 종양 모형이 지정된 정상상태에 수렴하며 제시된 계수와 속도의 지수 상한을 만족하는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB25Analysis_v1.0.0.md",
+      "note": "영이 아닌 정상해와 영양분의 일시 증가가 각각 무조건 수렴과 명시된 지수 상한을 반박한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "NutrientTransient",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NutrientTransient.lean",
+      "note": "정상 반응항과 영양분 모드, 지수 상한 위반, 약형 시험함수 누락, 가중 감쇠 부등식"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/long-time-dynamics-phase-field-201011108/verify.py",
+      "note": "시간·공간 미분 잔차, 혼합 경계, 초기값과 평균 모드 적분"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2010.11108",
+    "upstream_id": "arXiv:2010.11108 (math.AP)",
+    "note": "영이 아닌 정상해와 영양분의 일시 증가가 각각 무조건 수렴과 명시된 지수 상한을 반박한다. docs/TrackB25Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Moreover, we also discuss the convergence of a solution to a single stationary state and obtain a convergence rate estimate under some conditions on the coefficients.",
+    "original_statement": "We consider a phase-field model of prostate cancer growth with chemotherapy and antiangiogenic therapy effects which is introduced in [2]. It is comprised of phase-field equation to describe tumor growth, which is coupled to a reaction-diffusion type equation for generic nutrient for the tumor.",
+    "location": "phi–initial, ass 1, weak form phi1–initial1, e10b, main/e49, w–z, e40.",
+    "scope": "Every L² datum claimed, including physical initial data, mixed boundary conditions, both convergence to the specified steady state and exact prefactor, rate and non-strict coefficient threshold. Test weak and strong formulations separately.",
+    "original_api_sha256": "70ad4a47f0789491ee7398505c58183ff703987d334ee6d753c1c082856d7be2",
+    "full_text": "https://arxiv.org/src/2010.11108",
+    "source_sha256": "afc791e7a07f682c085bb3954abeef6471be0b69847c18c335250bd77f66cbdd",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W3093490524",
+      "doi": "https://doi.org/10.3934/dcdsb.2021140",
+      "citations": 2,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T23:03:51.119330+00:00",
+    "analysis": "docs/TrackB25Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "정상 반응항과 영양분 모드, 지수 상한 위반, 약형 시험함수 누락, 가중 감쇠 부등식",
+    "certificate_scope": "시간·공간 미분 잔차, 혼합 경계, 초기값과 평균 모드 적분"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "optimal-control-problem-mixed-control-260621765",
+  "title": "Optimal Control Problem with Mixed Control and State Constraints for Cancer Chemotherapy and Treatment Optimization",
+  "title_ko": "종양량과 투약량을 동시에 제한할 때 최적해 존재",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "David Lassounon et al. (2026), Optimal Control Problem with Mixed Control and State Constraints for Cancer Chemotherapy and Treatment Optimization, arXiv:2606.21765",
+    "authors": [
+      "David Lassounon",
+      "Aziz Belmiloudi",
+      "Mounir Haddou"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2606.21765",
+    "url": "https://arxiv.org/abs/2606.21765",
+    "target_ref": "arXiv:2606.21765 (math.OC)"
+  },
+  "biological_context": "The success of chemotherapy depends on the effectiveness of the drug delivery strategy and its ability to destroy cancer cells while minimizing damage to healthy tissues. The main objective of this work is to minimize the density of invasive tumour cells by controlling the chemotherapeutic agents.",
+  "biological_context_ko": "투약 범위가 허용돼도 초기 종양량이 상한을 넘으면 해가 없다. 논문의 존재 정리에 실현 가능 조건이 빠졌다.",
+  "mathematical_statement": "For this, we address an optimal control problem with mixed control and state constraints. We use a nonlinear reaction-diffusion equation to describe the effect of drugs on the progression of invasive tumours.",
+  "equations": [
+    "uₜ−∇·(D∇u)=K₂u−K₁h₁(u)−α₀φu",
+    "−D∂ₙu=K₃h₂(u)",
+    "‖u(t)‖₂²≤ζ(t)"
+  ],
+  "open_question": "For this, we address an optimal control problem with mixed control and state constraints.",
+  "open_question_ko": "종양량과 약물 농도를 동시에 제한한 원문 문제에서 최적해가 언제나 존재하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Smooth positive state on the unit interval."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InvasionFeasibility.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InvasionFeasibility.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-problem-mixed-control-260621765/verify.py",
+    "certificate_json": "certificates/optimal-control-problem-mixed-control-260621765/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "For this, we address an optimal control problem with mixed control and state constraints.",
+      "label_ko": "종양량과 약물 농도를 동시에 제한한 원문 문제에서 최적해가 언제나 존재하는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB25Analysis_v1.0.0.md",
+      "note": "투약 범위가 허용돼도 초기 종양량이 상한을 넘으면 해가 없다. 논문의 존재 정리에 실현 가능 조건이 빠졌다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "InvasionFeasibility",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InvasionFeasibility.lean",
+      "note": "상태 잔차와 초기 연속성에 의한 불가능성, 콤팩트한 실현 집합에서의 존재"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-problem-mixed-control-260621765/verify.py",
+      "note": "외향 법선 부호, 농도 제약과 공간 적분, 등호 사례"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2606.21765",
+    "upstream_id": "arXiv:2606.21765 (math.OC)",
+    "note": "투약 범위가 허용돼도 초기 종양량이 상한을 넘으면 해가 없다. 논문의 존재 정리에 실현 가능 조건이 빠졌다. docs/TrackB25Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "For this, we address an optimal control problem with mixed control and state constraints.",
+    "original_statement": "For this, we address an optimal control problem with mixed control and state constraints. We use a nonlinear reaction-diffusion equation to describe the effect of drugs on the progression of invasive tumours.",
+    "location": "Eqstate, PC, H1–H2, state constraint, cost, problem P and existence solution of P.",
+    "scope": "All data satisfying the paper’s assumptions incl. admissible boxes, nonnegative state cap a.e. and positive cost weights. Does P always admit a minimizer? Check state feasibility, initial trace and feasible-case attainment.",
+    "original_api_sha256": "b571f0c79e1ca1b7f2664eabad9b603b45d2c7e8f10d6e8ab36a297fb7c5fee2",
+    "full_text": "https://arxiv.org/src/2606.21765",
+    "source_sha256": "697ef6f698fb6ab43fe5f37c7578b13b027d9424a4a99ce045036076c744ce3e",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W7165611667",
+      "doi": "https://doi.org/10.48550/arxiv.2606.21765",
+      "citations": 3,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T23:03:51.119329+00:00",
+    "analysis": "docs/TrackB25Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "상태 잔차와 초기 연속성에 의한 불가능성, 콤팩트한 실현 집합에서의 존재",
+    "certificate_scope": "외향 법선 부호, 농도 제약과 공간 적분, 등호 사례"
+  }
+}

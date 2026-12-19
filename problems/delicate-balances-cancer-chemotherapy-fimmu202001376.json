@@ -1,0 +1,132 @@
+{
+  "id": "delicate-balances-cancer-chemotherapy-fimmu202001376",
+  "title": "Delicate Balances in Cancer Chemotherapy: Modeling Immune Recruitment and Emergence of Systemic Drug Resistance",
+  "title_ko": "항암제에 따른 면역 활성과 억제의 균형",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Anh Phong Tran et al. (2020), Delicate Balances in Cancer Chemotherapy: Modeling Immune Recruitment and Emergence of Systemic Drug Resistance, Frontiers in immunology",
+    "authors": [
+      "Anh Phong Tran",
+      "M Ali Al-Radhawi",
+      "Irina Kareva",
+      "Junjie Wu",
+      "David J Waxman"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fimmu.2020.01376",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fimmu.2020.01376",
+    "target_ref": "Frontiers in immunology · PMID:32695118"
+  },
+  "biological_context": "Metronomic chemotherapy can drastically enhance immunogenic tumor cell death. However, the mechanisms responsible are still incompletely understood.",
+  "biological_context_ko": "지속 주입에서 양의 종양 평형이 존재하는 조건과 불안정성을 도출했다.",
+  "mathematical_statement": "Here, we develop a mathematical model to elucidate the underlying complex interactions between tumor growth, immune system activation, and therapy-mediated immunogenic cell death.",
+  "equations": [
+    "C′=u−k₁C/(k₂+C)",
+    "T′=T(k_a−k_b C/(k_c+T)−k_d I)",
+    "I′=X−(k_e T+k_f C+k_g Y+k_h)I",
+    "X′=C/(1+C/k_i)−(k_j+k_k Y)X",
+    "Y′=I/(1+C/k_l)−k_m YC"
+  ],
+  "open_question": "However, the mechanisms responsible are still incompletely understood.",
+  "open_question_ko": "항암제의 직접 효과와 면역세포 활성·억제가 어떻게 함께 종양 성장과 내성을 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive immune balance and zero invasion rate at the boundary."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ImmuneBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ImmuneBalance.lean"
+    ],
+    "certificate_script": "certificates/delicate-balances-cancer-chemotherapy-fimmu202001376/verify.py",
+    "certificate_json": "certificates/delicate-balances-cancer-chemotherapy-fimmu202001376/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanisms responsible are still incompletely understood.",
+      "label_ko": "항암제의 직접 효과와 면역세포 활성·억제가 어떻게 함께 종양 성장과 내성을 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB25Analysis_v1.0.0.md",
+      "note": "지속 주입에서 양의 종양 평형이 존재하는 조건과 불안정성을 도출했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ImmuneBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ImmuneBalance.lean",
+      "note": "청소율의 한계, 면역 균형의 단조성, 종양 성장률 순서와 3차 안정 부등식"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/delicate-balances-cancer-chemotherapy-fimmu202001376/verify.py",
+      "note": "면역 부분 특성다항식, 양의 종양 평형의 행렬식과 청소율 역산"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "투여 시점에 따라 면역 반응이 변하고 전신 내성이 생기는 기전의 식별이 남았다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "투여 시점에 따라 면역 반응이 변하고 전신 내성이 생기는 기전의 식별이 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.3389/fimmu.2020.01376",
+    "upstream_id": "Frontiers in immunology · PMID:32695118",
+    "note": "지속 주입에서 양의 종양 평형이 존재하는 조건과 불안정성을 도출했다. docs/TrackB25Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "However, the mechanisms responsible are still incompletely understood.",
+    "original_statement": "Here, we develop a mathematical model to elucidate the underlying complex interactions between tumor growth, immune system activation, and therapy-mediated immunogenic cell death.",
+    "location": "Model (1)–(5), (6)–(10), Results on scheduling and drug resistance.",
+    "scope": "Nonnegative states with positive rate constants, net immune exhaustion positive in the fitted model. All constant inputs including zero and saturation, steady solutions, variable schedules, immune recruitment and causes of resistance.",
+    "original_api_sha256": "e71b98581cf3b9b3cd8fab036bff22cf9e45dbf7bc7b8225639cb68140ac033b",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7338613.1/PMC7338613.1.xml",
+    "source_sha256": "c97d75970b79c47b32e23f41130736ec07573838db6af3037314a36555c95dd4",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32695118",
+      "citations": 23,
+      "relative_citation_ratio": 0.9710820135035908,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T23:03:51.119324+00:00",
+    "analysis": "docs/TrackB25Analysis_v1.0.0.md",
+    "remaining": "투여 시점에 따라 면역 반응이 변하고 전신 내성이 생기는 기전의 식별이 남았다.",
+    "formal_scope": "청소율의 한계, 면역 균형의 단조성, 종양 성장률 순서와 3차 안정 부등식",
+    "certificate_scope": "면역 부분 특성다항식, 양의 종양 평형의 행렬식과 청소율 역산"
+  }
+}
