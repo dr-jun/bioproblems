@@ -1,0 +1,118 @@
+{
+  "id": "concentration-optimization-combinatori-12859021043645",
+  "title": "Concentration optimization of combinatorial drugs using Markov chain-based models",
+  "title_ko": "병용약 농도 탐색에서 최적점을 놓치는 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Shuang Ma et al. (2021), Concentration optimization of combinatorial drugs using Markov chain-based models, BMC bioinformatics",
+    "authors": [
+      "Shuang Ma",
+      "Dan Dang",
+      "Wenxue Wang",
+      "Yuechao Wang",
+      "Lianqing Liu"
+    ],
+    "year": 2021,
+    "doi": "10.1186/s12859-021-04364-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12859-021-04364-5",
+    "target_ref": "BMC bioinformatics · PMID:34548014"
+  },
+  "biological_context": "Combinatorial drug therapy for complex diseases, such as HSV infection and cancers, has a more significant efficacy than single-drug treatment. However, one key challenge is how to effectively and efficiently determine the optimal concentrations of combinatorial drugs because the number of drug combinations increases exponentially with the types of drugs.",
+  "biological_context_ko": "9×9 격자의 서로 다른 최고점이 같은 관측을 만든다. 모든 반응표를 허용하면 두 칸 이상에서 최악의 경우 전체 평가가 필요하다. 부록의 전이확률 갱신도 보정했다.",
+  "mathematical_statement": "In this study, a searching method based on Markov chain is presented to optimize the combinatorial drug concentrations.",
+  "equations": [
+    "πP=π, Σπᵢ=1",
+    "argmax f ≠ argmax π in general",
+    "Pᵢⱼ=qᵢⱼ wⱼ/(wᵢ+wⱼ) for symmetric proposals on edges (repair)"
+  ],
+  "open_question": "However, one key challenge is how to effectively and efficiently determine the optimal concentrations of combinatorial drugs because the number of drug combinations increases exponentially with the types of drugs.",
+  "open_question_ko": "이웃 농도의 반응을 비교해 얻은 정상분포의 최빈점은 항상 전체 조합에서 최적인가? 정확한 탐색에 필요한 최악의 평가 수는 얼마인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two different hidden peaks and a strict three-state reversal."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinationGrid.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinationGrid.lean"
+    ],
+    "certificate_script": "certificates/concentration-optimization-combinatori-12859021043645/verify.py",
+    "certificate_json": "certificates/concentration-optimization-combinatori-12859021043645/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, one key challenge is how to effectively and efficiently determine the optimal concentrations of combinatorial drugs because the number of drug combinations increases exponentially with the types of drugs.",
+      "label_ko": "이웃 농도의 반응을 비교해 얻은 정상분포의 최빈점은 항상 전체 조합에서 최적인가? 정확한 탐색에 필요한 최악의 평가 수는 얼마인가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB24Analysis_v1.0.0.md",
+      "note": "9×9 격자의 서로 다른 최고점이 같은 관측을 만든다. 모든 반응표를 허용하면 두 칸 이상에서 최악의 경우 전체 평가가 필요하다. 부록의 전이확률 갱신도 보정했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CombinationGrid",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinationGrid.lean",
+      "note": "미관측 최고점의 구별 불능, 세 상태 순위 역전, 잘못된 갱신과 보정, 상세균형 및 최빈점 일치, 식 (6)의 비유계성"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/concentration-optimization-combinatori-12859021043645/verify.py",
+      "note": "실제 간격의 누락 좌표, 반사 경계, 세 상태 정상분포와 음수 전이"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1186/s12859-021-04364-5",
+    "upstream_id": "BMC bioinformatics · PMID:34548014",
+    "note": "9×9 격자의 서로 다른 최고점이 같은 관측을 만든다. 모든 반응표를 허용하면 두 칸 이상에서 최악의 경우 전체 평가가 필요하다. 부록의 전이확률 갱신도 보정했다. docs/TrackB24Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "However, one key challenge is how to effectively and efficiently determine the optimal concentrations of combinatorial drugs because the number of drug combinations increases exponentially with the types of drugs.",
+    "original_statement": "In this study, a searching method based on Markov chain is presented to optimize the combinatorial drug concentrations.",
+    "location": "Methods Eqs. (1)–(3), Steps 1–5 and Additional file 1 Markov chain based algorithm, num_smpPer and interior branches.",
+    "scope": "Arbitrary finite m-level n-drug response tables under exact queries. Assess global argmax from adjacent preference and stationary mode, actual 9×9 sampling, ties and worst-case cost. Distinguish model guarantee from reported experiments.",
+    "original_api_sha256": "c441a61c1c4e5dc9e1cfd86b4786a1bcfddaea13922e243398fe1756678004b0",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8456646.1/PMC8456646.1.xml",
+    "source_sha256": "91909c05bc840ec4336c4d59bdc1c6907ecea06b00bd07ee4f888af5b689fcdb",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34548014",
+      "citations": 7,
+      "relative_citation_ratio": 0.3760989747994581,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "supplement_sha256": "91c4ea9bbcb1ec0cb671d3840801c753b6b436494da867fe72dafed6f5ad6fe0",
+    "frozen_utc": "2026-12-19T21:05:13.555822+00:00",
+    "analysis": "docs/TrackB24Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "미관측 최고점의 구별 불능, 세 상태 순위 역전, 잘못된 갱신과 보정, 상세균형 및 최빈점 일치, 식 (6)의 비유계성",
+    "certificate_scope": "실제 간격의 누락 좌표, 반사 경계, 세 상태 정상분포와 음수 전이"
+  }
+}

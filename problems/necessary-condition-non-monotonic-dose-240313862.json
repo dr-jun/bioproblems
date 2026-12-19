@@ -1,0 +1,114 @@
+{
+  "id": "necessary-condition-non-monotonic-dose-240313862",
+  "title": "A necessary condition for non-monotonic dose response, with an application to a kinetic proofreading model -- Extended version",
+  "title_ko": "약물 반응이 증가하다 감소하는 신호망의 조건",
+  "discipline": "immunology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Polly Y. Yu & Eduardo D. Sontag (2024), A necessary condition for non-monotonic dose response, with an application to a kinetic proofreading model -- Extended version, arXiv:2403.13862",
+    "authors": [
+      "Polly Y. Yu",
+      "Eduardo D. Sontag"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2403.13862",
+    "url": "https://arxiv.org/abs/2403.13862",
+    "target_ref": "arXiv:2403.13862 (q-bio.MN, math.OC)"
+  },
+  "biological_context": "Steady state nonmonotonic (\"biphasic\") dose responses are often observed in experimental biology, which raises the control-theoretic question of identifying which possible mechanisms might underlie such behaviors. It is well known that the presence of an incoherent feedforward loop (IFFL) in a network may give rise to a nonmonotonic response.",
+  "biological_context_ko": "원논문의 반증과 대체 정리를 재검증했다. 부호가 다른 두 경로 없이도 반응이 뒤집히며 안정 조건에서 이때 양·음의 되먹임이 모두 필요하다.",
+  "mathematical_statement": "It is well known that the presence of an incoherent feedforward loop (IFFL) in a network may give rise to a nonmonotonic response. It has been conjectured that this condition is also necessary, i.e. that a nonmonotonic response implies the existence of an IFFL.",
+  "equations": [
+    "ẋ=f(x)+e₁g(u)",
+    "d xⱼ*/du=g′(u)(−J)⁻¹[j,1]",
+    "Example B(y)=y²/[40(1+y²)]"
+  ],
+  "open_question": "In this paper, we show that this conjecture is false, and in the process prove a weaker version: that either an IFFL must exist or both a positive feedback loop and a negative feedback loop must exist.",
+  "open_question_ko": "안정된 평형에서 반응 방향이 바뀔 때 부호가 반대인 두 경로가 필수인가? 없다면 두 종류의 되먹임이 모두 필요한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two opposite slopes at y = −1 and 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BiphasicLoop.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BiphasicLoop.lean"
+    ],
+    "certificate_script": "certificates/necessary-condition-non-monotonic-dose-240313862/verify.py",
+    "certificate_json": "certificates/necessary-condition-non-monotonic-dose-240313862/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this paper, we show that this conjecture is false, and in the process prove a weaker version: that either an IFFL must exist or both a positive feedback loop and a negative feedback loop must exist.",
+      "label_ko": "안정된 평형에서 반응 방향이 바뀔 때 부호가 반대인 두 경로가 필수인가? 없다면 두 종류의 되먹임이 모두 필요한가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB24Analysis_v1.0.0.md",
+      "note": "원논문의 반증과 대체 정리를 재검증했다. 부호가 다른 두 경로 없이도 반응이 뒤집히며 안정 조건에서 이때 양·음의 되먹임이 모두 필요하다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BiphasicLoop",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BiphasicLoop.lean",
+      "note": "매끄러운 반례의 평형, 미분과 기울기 상한, 이차함수 감소, 반대 부호 합의 항 및 귀환 부호"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/necessary-condition-non-monotonic-dose-240313862/verify.py",
+      "note": "야코비안과 두 반응 기울기, 양의 정부호 소행렬식, 출력 추가 후 이득"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2403.13862",
+    "upstream_id": "arXiv:2403.13862 (q-bio.MN, math.OC)",
+    "note": "원논문의 반증과 대체 정리를 재검증했다. 부호가 다른 두 경로 없이도 반응이 뒤집히며 안정 조건에서 이때 양·음의 되먹임이 모두 필요하다. docs/TrackB24Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "In this paper, we show that this conjecture is false, and in the process prove a weaker version: that either an IFFL must exist or both a positive feedback loop and a negative feedback loop must exist.",
+    "original_statement": "It is well known that the presence of an incoherent feedforward loop (IFFL) in a network may give rise to a nonmonotonic response. It has been conjectured that this condition is also necessary, i.e. that a nonmonotonic response implies the existence of an IFFL.",
+    "location": "J-graph definitions, syst_main, (A0), (A1), biphasic-stable, cor:summary, ex:biorxiv2.",
+    "scope": "Constant-sign C¹ Jacobian with negative diagonal, single scalar additive input of fixed nonzero derivative, connected regular steady branch. Both same and distinct output, arbitrary finite dimension. Test necessity of incoherent paths and prove the replacement signed-loop disjunction under A1, distinguishing A0.",
+    "original_api_sha256": "0b7cad03cf86ae875cf08ccdc7d5d7d1cd1bafb5bff62b9b08481cc3d5928939",
+    "full_text": "https://arxiv.org/src/2403.13862",
+    "source_sha256": "8aaab44243433064db02d6f0c06d3145fe9e274ea6948aca743c49aad448c401",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4393111389",
+      "doi": "https://doi.org/10.48550/arxiv.2403.13862",
+      "citations": 3,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T21:05:13.555818+00:00",
+    "analysis": "docs/TrackB24Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "매끄러운 반례의 평형, 미분과 기울기 상한, 이차함수 감소, 반대 부호 합의 항 및 귀환 부호",
+    "certificate_scope": "야코비안과 두 반응 기울기, 양의 정부호 소행렬식, 출력 추가 후 이득"
+  }
+}

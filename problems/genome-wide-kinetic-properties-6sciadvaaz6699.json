@@ -1,0 +1,129 @@
+{
+  "id": "genome-wide-kinetic-properties-6sciadvaaz6699",
+  "title": "Genome-wide kinetic properties of transcriptional bursting in mouse embryonic stem cells",
+  "title_ko": "배아줄기세포에서 유전자 발현의 크기와 빈도",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "stem-cells",
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Hiroshi Ochiai et al. (2020), Genome-wide kinetic properties of transcriptional bursting in mouse embryonic stem cells, Science Advances",
+    "authors": [
+      "Hiroshi Ochiai",
+      "Tetsutaro Hayashi",
+      "Mana Umeda",
+      "Mika Yoshimura",
+      "Akihito Harada"
+    ],
+    "year": 2020,
+    "doi": "10.1126/sciadv.aaz6699",
+    "arxiv": null,
+    "url": "https://doi.org/10.1126/sciadv.aaz6699",
+    "target_ref": "Science Advances · PMID:32596448"
+  },
+  "biological_context": "Transcriptional bursting is the stochastic activation and inactivation of promoters, contributing to cell-to-cell heterogeneity in gene expression. However, the mechanism underlying the regulation of transcriptional bursting kinetics (burst size and frequency) in mammalian cells remains elusive.",
+  "biological_context_ko": "전사량과 잡음에서 두 값을 역산할 수 있는 정확한 영역을 구했다. 기준 유전자가 하나일 때 보정계수가 구분되지 않는 예도 확인했다.",
+  "mathematical_statement": "Transcriptional bursting is the stochastic activation and inactivation of promoters, contributing to cell-to-cell heterogeneity in gene expression.",
+  "equations": [
+    "b=hμ−1, f=μγ/b",
+    "z=1/[i(1+rj)]"
+  ],
+  "open_question": "However, the mechanism underlying the regulation of transcriptional bursting kinetics (burst size and frequency) in mammalian cells remains elusive.",
+  "open_question_ko": "포유류 줄기세포에서 유전자 발현이 한 번에 일어나는 양과 빈도는 어떻게 조절되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two distinct calibrations agree on both measured ratios."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AllelicBurst.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AllelicBurst.lean"
+    ],
+    "certificate_script": "certificates/genome-wide-kinetic-properties-6sciadvaaz6699/verify.py",
+    "certificate_json": "certificates/genome-wide-kinetic-properties-6sciadvaaz6699/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanism underlying the regulation of transcriptional bursting kinetics (burst size and frequency) in mammalian cells remains elusive.",
+      "label_ko": "포유류 줄기세포에서 유전자 발현이 한 번에 일어나는 양과 빈도는 어떻게 조절되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB24Analysis_v1.0.0.md",
+      "note": "전사량과 잡음에서 두 값을 역산할 수 있는 정확한 영역을 구했다. 기준 유전자가 하나일 때 보정계수가 구분되지 않는 예도 확인했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "AllelicBurst",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AllelicBurst.lean",
+      "note": "유한 양수 해의 필요충분조건, 빈도 대소 비교, 표준화와 역산, 보정의 비유일성"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/genome-wide-kinetic-properties-6sciadvaaz6699/verify.py",
+      "note": "발현량과 빈도의 곱, 경계 민감도, 반감기 변환과 Nanog 반올림"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved causal mechanism",
+      "label_ko": "여러 세포에서 전사 크기와 빈도를 독립적으로 바꾸는 인자의 인과 작용은 미확정이다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "여러 세포에서 전사 크기와 빈도를 독립적으로 바꾸는 인자의 인과 작용은 미확정이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1126/sciadv.aaz6699",
+    "upstream_id": "Science Advances · PMID:32596448",
+    "note": "전사량과 잡음에서 두 값을 역산할 수 있는 정확한 영역을 구했다. 기준 유전자가 하나일 때 보정계수가 구분되지 않는 예도 확인했다. docs/TrackB24Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "However, the mechanism underlying the regulation of transcriptional bursting kinetics (burst size and frequency) in mammalian cells remains elusive.",
+    "original_statement": "Transcriptional bursting is the stochastic activation and inactivation of promoters, contributing to cell-to-cell heterogeneity in gene expression.",
+    "location": "Methods, intrinsic noise and b,f displays, turnover Eqs. (1)–(2), Nanog calibration.",
+    "scope": "Paired normalized alleles, positive means, degradation, Poisson boundary, inverse calibration and regulation of size and frequency. Keep causal question across mammalian cells.",
+    "original_api_sha256": "da8d5b9d555f01c210f9236c4274210fcaaf10cd960ce3ff9fb911be8c8c3945",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7299619.1/PMC7299619.1.xml",
+    "source_sha256": "19d93399fa8b53cd404d58186642c668390148777bcabfae061430a7029a0118",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32596448",
+      "citations": 75,
+      "relative_citation_ratio": 2.351811642801506,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-19T21:05:13.555824+00:00",
+    "analysis": "docs/TrackB24Analysis_v1.0.0.md",
+    "remaining": "여러 세포에서 전사 크기와 빈도를 독립적으로 바꾸는 인자의 인과 작용은 미확정이다.",
+    "formal_scope": "유한 양수 해의 필요충분조건, 빈도 대소 비교, 표준화와 역산, 보정의 비유일성",
+    "certificate_scope": "발현량과 빈도의 곱, 경계 민감도, 반감기 변환과 Nanog 반올림"
+  }
+}

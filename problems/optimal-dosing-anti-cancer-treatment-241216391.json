@@ -1,0 +1,118 @@
+{
+  "id": "optimal-dosing-anti-cancer-treatment-241216391",
+  "title": "Optimal dosing of anti-cancer treatment under drug-induced plasticity",
+  "title_ko": "항암제 내성 전환과 장기 투여 최적화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "neuroscience"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Einar Bjarki Gunnarsson et al. (2024), Optimal dosing of anti-cancer treatment under drug-induced plasticity, arXiv:2412.16391",
+    "authors": [
+      "Einar Bjarki Gunnarsson",
+      "Benedikt Vilji Magnússon",
+      "Jasmine Foo"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2412.16391",
+    "url": "https://arxiv.org/abs/2412.16391",
+    "target_ref": "arXiv:2412.16391 (q-bio.PE)"
+  },
+  "biological_context": "While cancer has traditionally been considered a genetic disease, mounting evidence indicates an important role for non-genetic (epigenetic) mechanisms. Common anti-cancer drugs have recently been observed to induce the adoption of non-genetic drug-tolerant cell states, thereby accelerating the evolution of drug resistance.",
+  "biological_context_ko": "선형 유도는 일정한 농도, 균일 유도는 투여와 휴지의 비율로 장기 최솟값을 달성한다. 유한 기간 목적함수의 하한은 오차가 0으로 가는 별도 재귀식으로 구했다.",
+  "mathematical_statement": "In this work, we study optimal dosing of anti-cancer treatment under drug-induced cell plasticity. We show that the optimal dosing strategy steers the tumor to a fixed equilibrium composition between sensitive and tolerant cells, while precisely balancing the trade-off between cell kill and tolerance induction.",
+  "equations": [
+    "x′=(a−b)x(1−x)−mx+n(1−x)",
+    "g=b+(a−b)x",
+    "(σ−a+m)(σ−b+n)=mn"
+  ],
+  "open_question": "In this work, we study optimal dosing of anti-cancer treatment under drug-induced cell plasticity.",
+  "open_question_ko": "약물로 유도되는 내성 전환을 고려할 때 유한 기간 종료 시점의 세포 수와 장기 평균 성장률을 각각 어떻게 최소화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A half-sensitive population with positive switching and a simple growth root."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PlasticityControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PlasticityControl.lean"
+    ],
+    "certificate_script": "certificates/optimal-dosing-anti-cancer-treatment-241216391/verify.py",
+    "certificate_json": "certificates/optimal-dosing-anti-cancer-treatment-241216391/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this work, we study optimal dosing of anti-cancer treatment under drug-induced cell plasticity.",
+      "label_ko": "약물로 유도되는 내성 전환을 고려할 때 유한 기간 종료 시점의 세포 수와 장기 평균 성장률을 각각 어떻게 최소화하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB24Analysis_v1.0.0.md",
+      "note": "선형 유도는 일정한 농도, 균일 유도는 투여와 휴지의 비율로 장기 최솟값을 달성한다. 유한 기간 목적함수의 하한은 오차가 0으로 가는 별도 재귀식으로 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PlasticityControl",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PlasticityControl.lean",
+      "note": "세포 수 보존식과 순증식률의 오기, 평형 특성식, 성장률 비교와 접선 부등식, 과도기 잔차"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-dosing-anti-cancer-treatment-241216391/verify.py",
+      "note": "행렬 고유값 간격과 분율, 접선 오차, 빠른 교대의 일차항"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2412.16391",
+    "upstream_id": "arXiv:2412.16391 (q-bio.PE)",
+    "note": "선형 유도는 일정한 농도, 균일 유도는 투여와 휴지의 비율로 장기 최솟값을 달성한다. 유한 기간 목적함수의 하한은 오차가 0으로 가는 별도 재귀식으로 구했다. docs/TrackB24Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "In this work, we study optimal dosing of anti-cancer treatment under drug-induced cell plasticity.",
+    "original_statement": "In this work, we study optimal dosing of anti-cancer treatment under drug-induced cell plasticity. We show that the optimal dosing strategy steers the tumor to a fixed equilibrium composition between sensitive and tolerant cells, while precisely balancing the trade-off between cell kill and tolerance induction.",
+    "location": "Models and methods, Supplement df0ftsuppl, avgratessuppl, (A), thm:linearcase and thm:uniformcase.",
+    "scope": "Positive bounded switching incl. positive minimum return, nonzero initial total, both pure endpoints, bounded measurable controls, linear and uniform induction I–III, finite terminal counts and infinite limsup, treatment transients, ties and limiting vs attained optima.",
+    "original_api_sha256": "270794e1329fe0962dc711373a7adf8fd3422d0c80c5bfa4206f34a2d235296f",
+    "full_text": "https://arxiv.org/src/2412.16391",
+    "source_sha256": "a626b91357b8a0523c0e0acd13541ab089e48af80eb67934e2887d3371efb51b",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4413484444",
+      "doi": "https://doi.org/10.1038/s41540-025-00571-5",
+      "citations": 14,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T21:05:13.555821+00:00",
+    "analysis": "docs/TrackB24Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "세포 수 보존식과 순증식률의 오기, 평형 특성식, 성장률 비교와 접선 부등식, 과도기 잔차",
+    "certificate_scope": "행렬 고유값 간격과 분율, 접선 오차, 빠른 교대의 일차항"
+  }
+}
