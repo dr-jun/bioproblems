@@ -1,0 +1,130 @@
+{
+  "id": "optimal-control-framework-automated-design-fbioe202000523",
+  "title": "An Optimal Control Framework for the Automated Design of Personalized Cancer Treatments",
+  "title_ko": "백혈병에서 개인별 약물 농도 조절",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Angaroni F et al. (2020), An Optimal Control Framework for the Automated Design of Personalized Cancer Treatments, Frontiers in bioengineering and biotechnology",
+    "authors": [
+      "Angaroni F",
+      "Graudenzi A",
+      "Rossignolo M",
+      "Maspero D",
+      "Calarco T",
+      "Piazza R",
+      "Montangero S",
+      "Antoniotti M"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fbioe.2020.00523",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fbioe.2020.00523",
+    "target_ref": "Frontiers in bioengineering and biotechnology · PMID:32548108"
+  },
+  "biological_context": "One of the key challenges in current cancer research is the development of computational strategies to support clinicians in the identification of successful personalized treatments. Control theory might be an effective approach to this end, as proven by the long-established application to therapy design and testing.",
+  "biological_context_ko": "진단 직후와 약물 농도가 이미 유지되는 시기를 구분했다. 고정된 투여 시각의 종양 부담 목적함수에 대해 전역 최적성 조건을 얻었다.",
+  "mathematical_statement": "One of the key challenges in current cancer research is the development of computational strategies to support clinicians in the identification of successful personalized treatments. Control theory might be an effective approach to this end, as proven by the long-established application to therapy design and testing.",
+  "equations": [
+    "C(0)=0, C′=k_a χ_g/V−(CL/V)C",
+    "l₂′=γl₁+τl₂",
+    "φ(C)=W C−A C/(k₅₀+C)"
+  ],
+  "open_question": "In this respect, we here introduce the Control Theory for Therapy Design (CT4TD) framework, which employs optimal control theory on patient-specific pharmacokinetics (PK) and pharmacodynamics (PD) models, to deliver optimized therapeutic strategies.",
+  "open_question_ko": "개인별 약물 모형에서 목표 농도 유지와 종양 부담 감소를 어떻게 최적화하며 하한 농도는 실제 보장되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive target with C(0)=0 and distinct or repeated positive rates."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukemiaDoseFunctional.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukemiaDoseFunctional.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-framework-automated-design-fbioe202000523/verify.py",
+    "certificate_json": "certificates/optimal-control-framework-automated-design-fbioe202000523/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this respect, we here introduce the Control Theory for Therapy Design (CT4TD) framework, which employs optimal control theory on patient-specific pharmacokinetics (PK) and pharmacodynamics (PD) models, to deliver optimized therapeutic strategies.",
+      "label_ko": "개인별 약물 모형에서 목표 농도 유지와 종양 부담 감소를 어떻게 최적화하며 하한 농도는 실제 보장되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB19Analysis_v1.0.0.md",
+      "note": "경구 투여 직후 양의 농도 하한은 불가능하며, 투여 시각을 정규화하는 부호도 반대다. 진단 직후와 약물 농도가 이미 유지되는 시기를 구분했다. 고정된 투여 시각의 종양 부담 목적함수에 대해 전역 최적성 조건을 얻었다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "LeukemiaDoseFunctional identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukemiaDoseFunctional.lean",
+      "note": "농도가 하한을 밑도는 양의 시간 구간, 식 (8)의 반례와 두 지수 경우의 보정, 시간 정규화, 약효 비용의 접선 부등식."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-framework-automated-design-fbioe202000523/verify.py",
+      "note": "흡수율과 제거율이 같을 때와 다를 때의 해, 인쇄된 해의 초기 도함수 결함, 노출 비용과 시간 정규화의 기호 검산."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "22명의 자료별 비교, 실제 정수 변환 규칙과 최적화 프로그램의 구현 결과는 재현하지 못했다. 초기 구간 반례는 정상상태의 농도까지 배제하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fbioe.2020.00523",
+    "upstream_url": "https://doi.org/10.3389/fbioe.2020.00523",
+    "note": "경구 투여 직후 양의 농도 하한은 불가능하며, 투여 시각을 정규화하는 부호도 반대다. Eqs. (1)–(21), §§3.3–4, CT4TD scenarios (i) and (ii). docs/TrackB19Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "In this respect, we here introduce the Control Theory for Therapy Design (CT4TD) framework, which employs optimal control theory on patient-specific pharmacokinetics (PK) and pharmacodynamics (PD) models, to deliver optimized therapeutic strategies.",
+    "original_statement": "One of the key challenges in current cancer research is the development of computational strategies to support clinicians in the identification of successful personalized treatments. Control theory might be an effective approach to this end, as proven by the long-established application to therapy design and testing.",
+    "location": "Eqs. (1)–(21), §§3.3–4, CT4TD scenarios (i) and (ii)",
+    "scope": "Oral positive PK rates, nonnegative finite doses, zero initial concentration. Test both target objectives including the asserted lower bound and leukemia log-rate versus exposure trade-off. Account for repeated rates, equality, step loss, fixed and variable schedules, the control-to-dose mapping and the personalized clinical-data comparison.",
+    "frozen_utc": "2026-12-19T03:03:09.233330+00:00",
+    "original_api_sha256": "9c612f3dd24e0b4888a3a0ea590e1ca5c64ab85adcdb9512f8de8f14b84b7e28",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7270334.1/PMC7270334.1.xml",
+    "source_sha256": "bca3de27201b0db45732a6357bdf428ba07642b2963926a2cfaec7914f9c87f6",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32548108",
+      "citations": 14,
+      "relative_citation_ratio": 0.7550029820306939,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB19Analysis_v1.0.0.md",
+    "remaining": "22명의 자료별 비교, 실제 정수 변환 규칙과 최적화 프로그램의 구현 결과는 재현하지 못했다. 초기 구간 반례는 정상상태의 농도까지 배제하지 않는다.",
+    "comments": ""
+  }
+}

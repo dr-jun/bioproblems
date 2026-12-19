@@ -1,0 +1,129 @@
+{
+  "id": "mouse-experiments-suggests-that-optimal-230110553",
+  "title": "Modeling of mouse experiments suggests that optimal anti-hormonal treatment for breast cancer is diet-dependent",
+  "title_ko": "식이에 따른 유방암 내분비 치료와 내성",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Tuğba Akman et al. (2023), Modeling of mouse experiments suggests that optimal anti-hormonal treatment for breast cancer is diet-dependent, arXiv:2301.10553",
+    "authors": [
+      "Tuğba Akman",
+      "Lisa M. Arendt",
+      "Jürgen Geisler",
+      "Vessela N. Kristensen",
+      "Arnoldo Frigessi",
+      "Alvaro Köhn-Luque"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2301.10553",
+    "url": "https://arxiv.org/abs/2301.10553",
+    "target_ref": "arXiv:2301.10553 (math.OC)"
+  },
+  "biological_context": "Estrogen receptor positive breast cancer is frequently treated with anti-hormonal treatment such as aromatase inhibitors (AI). Interestingly, a high body mass index has been shown to have a negative impact on AI efficacy, most likely due to disturbances in steroid metabolism and adipokine production.",
+  "biological_context_ko": "식이군에 따라 정해지는 양수 매개변수를 그대로 허용했다. 인쇄된 수반방정식은 상태식에서 유도되는 식과 일치하지 않는다.",
+  "mathematical_statement": "Here, we propose a mathematical model based on a system of ordinary differential equations to investigate the effect of high-fat diet on tumor growth. We inform the model with data from mouse experiments, where the animals are fed with high-fat or control (normal) diet.",
+  "equations": [
+    "S′=gS(1−m₁(S+ηR))−(b+d)S",
+    "R′=k₃R(1−m₁(S+ηR))+dS",
+    "E′=(1−u)rF−μE",
+    "F′=k₂F(1−m₂F)−α(S+R)F"
+  ],
+  "open_question": "By incorporating AI treatment with drug resistance into the model and by solving optimal control problems we found differential responses for control and high-fat diet.",
+  "open_question_ko": "식이군별 약물 내성과 치료 반응 차이를 최적제어식으로 검증할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive d and p₂ with R=0, and admissible controls from 0 to .99."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DietResistanceCostate.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DietResistanceCostate.lean"
+    ],
+    "certificate_script": "certificates/mouse-experiments-suggests-that-optimal-230110553/verify.py",
+    "certificate_json": "certificates/mouse-experiments-suggests-that-optimal-230110553/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "By incorporating AI treatment with drug resistance into the model and by solving optimal control problems we found differential responses for control and high-fat diet.",
+      "label_ko": "식이군별 약물 내성과 치료 반응 차이를 최적제어식으로 검증할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB19Analysis_v1.0.0.md",
+      "note": "내성 세포로 전환되는 항의 부호를 고치고 최적제어의 존재를 증명했다. 식이군에 따라 정해지는 양수 매개변수를 그대로 허용했다. 인쇄된 수반방정식은 상태식에서 유도되는 식과 일치하지 않는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DietResistanceCostate identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DietResistanceCostate.lean",
+      "note": "민감 세포 변화에 대한 내성 방정식의 정확한 변분, 부호 반례, 총량 항등식, 제어 투영 부등식과 검출 시점 비교."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mouse-experiments-suggests-that-optimal-230110553/verify.py",
+      "note": "전환항의 편미분, 질량 보존, 말기 전개에 필요한 적분, 검출 문턱을 확인했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "교정식을 사용했을 때 두 식이군의 치료 종료 순서와 시나리오별 수치 비교가 유지되는지 확인이 필요하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2301.10553",
+    "upstream_url": "https://arxiv.org/abs/2301.10553",
+    "note": "내성 세포로 전환되는 항의 부호를 고치고 최적제어의 존재를 증명했다. Model3, ocp, thm6, thm7 (adjoint1–2, optimalitycond), Simulation results. docs/TrackB19Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "By incorporating AI treatment with drug resistance into the model and by solving optimal control problems we found differential responses for control and high-fat diet.",
+    "original_statement": "Here, we propose a mathematical model based on a system of ordinary differential equations to investigate the effect of high-fat diet on tumor growth. We inform the model with data from mouse experiments, where the animals are fed with high-fat or control (normal) diet.",
+    "location": "Model3, ocp, thm6, thm7 (adjoint1–2, optimalitycond), Simulation results",
+    "scope": "Positive calibrated parameters for both mouse diet groups, nonnegative initial states, integer Hill exponent and bounded measurable aromatase inhibition as in the source. Verify optimal existence, necessary conditions, the implemented diet comparisons and timing conclusions separately.",
+    "frozen_utc": "2026-12-19T03:03:09.234788+00:00",
+    "original_api_sha256": "eaba84c9bf9404402563b3e376b7fdc279a826bdcc24544565b6640dc58c6cd4",
+    "full_text": "https://arxiv.org/src/2301.10553",
+    "source_sha256": "538871037a450a5b74fb3e71414f63eb6e87bdce01d431edc496252d8e55f6d3",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4392916239",
+      "citations": 8,
+      "version_doi": "https://doi.org/10.1007/s11538-023-01253-1",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB19Analysis_v1.0.0.md",
+    "remaining": "교정식을 사용했을 때 두 식이군의 치료 종료 순서와 시나리오별 수치 비교가 유지되는지 확인이 필요하다.",
+    "comments": ""
+  }
+}

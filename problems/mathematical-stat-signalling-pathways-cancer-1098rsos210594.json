@@ -1,0 +1,117 @@
+{
+  "id": "mathematical-stat-signalling-pathways-cancer-1098rsos210594",
+  "title": "Mathematical model of STAT signalling pathways in cancer development and optimal control approaches",
+  "title_ko": "암세포의 신호 전달과 사멸",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Lee J et al. (2021), Mathematical model of STAT signalling pathways in cancer development and optimal control approaches, Royal Society open science",
+    "authors": [
+      "Lee J",
+      "Lee D",
+      "Kim Y"
+    ],
+    "year": 2021,
+    "doi": "10.1098/rsos.210594",
+    "arxiv": null,
+    "url": "https://doi.org/10.1098/rsos.210594",
+    "target_ref": "Royal Society open science · PMID:34631119"
+  },
+  "biological_context": "In various diseases, the STAT family display various cellular controls over various challenges faced by the immune system and cell death programs. In this study, we investigate how an intracellular signalling network (STAT1, STAT3, Bcl-2 and BAX) regulates important cellular states, either anti-apoptosis or apoptosis of cancer cells.",
+  "biological_context_ko": "논문이 제시한 수치적 쌍안정성을 해석적으로 재검증했다. 신호가 조금만 있어도 항상 한 상태뿐이라는 그림 설명은 틀리며, 실제 그림의 J=1 조건에서는 결론이 성립한다.",
+  "mathematical_statement": "In this study, we investigate how an intracellular signalling network (STAT1, STAT3, Bcl-2 and BAX) regulates important cellular states, either anti-apoptosis or apoptosis of cancer cells. We adapt a mathematical framework to illustrate how the signalling network can generate a bi-stability condition so that it will induce either apoptosis or anti-apoptosis status of tumour cells.",
+  "equations": [
+    "x′=a+8/(2+3y²)−x",
+    "y′=b+4/(1+x²)−y",
+    "B′=1/5+1/(1+x²)+6y/5−6B/5",
+    "X′=1/5+4/(1+B²)−5X",
+    "T′=gT(1−T/100)−I T/10"
+  ],
+  "open_question": "The roles of JAK-STATs signalling in regulation of the cell death program in cancer cells and tumour growth are poorly understood.",
+  "open_question_ko": "같은 신호에서 암세포 사멸과 생존 상태가 모두 안정할 수 있는가? 각 상태는 종양 성장에 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "S=.4 and J=0 yield three simple roots with two attracting states."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StatSurvivalSwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StatSurvivalSwitch.lean"
+    ],
+    "certificate_script": "certificates/mathematical-stat-signalling-pathways-cancer-1098rsos210594/verify.py",
+    "certificate_json": "certificates/mathematical-stat-signalling-pathways-cancer-1098rsos210594/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The roles of JAK-STATs signalling in regulation of the cell death program in cancer cells and tumour growth are poorly understood.",
+      "label_ko": "같은 신호에서 암세포 사멸과 생존 상태가 모두 안정할 수 있는가? 각 상태는 종양 성장에 어떻게 연결되는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB19Analysis_v1.0.0.md",
+      "note": "고정된 신호에서 두 안정 상태와 그 경계를 분류하고 종양 크기의 해를 구했다. 논문이 제시한 수치적 쌍안정성을 해석적으로 재검증했다. 신호가 조금만 있어도 항상 한 상태뿐이라는 그림 설명은 틀리며, 실제 그림의 J=1 조건에서는 결론이 성립한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "StatSurvivalSwitch identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StatSurvivalSwitch.lean",
+      "note": "평형 다항식의 양방향 환원, 에너지 감소 부호, 사멸 문턱, 낮은 양의 J 반례의 부호, 중간 평형 및 단위 보정, 종양 해의 몫 미분 항등식."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-stat-signalling-pathways-cancer-1098rsos210594/verify.py",
+      "note": "스튀름 근 개수와 판별식, 두 분기점의 유리 구간, 세 대표 자극과 J=1 및 J=0.01, 에너지 미분, 안장점 수치와 성장률을 검사했다. 수렴과 매개변수 전 구간 논증은 아래에 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1098/rsos.210594",
+    "upstream_url": "https://doi.org/10.1098/rsos.210594",
+    "note": "고정된 신호에서 두 안정 상태와 그 경계를 분류하고 종양 크기의 해를 구했다. Eqs. (2.9)–(2.16), Table 1 and Figs. 3–5. docs/TrackB19Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "The roles of JAK-STATs signalling in regulation of the cell death program in cancer cells and tumour growth are poorly understood.",
+    "original_statement": "In this study, we investigate how an intracellular signalling network (STAT1, STAT3, Bcl-2 and BAX) regulates important cellular states, either anti-apoptosis or apoptosis of cancer cells. We adapt a mathematical framework to illustrate how the signalling network can generate a bi-stability condition so that it will induce either apoptosis or anti-apoptosis status of tumour cells.",
+    "location": "Eqs. (2.9)–(2.16), Table 1 and Figs. 3–5",
+    "scope": "Classify the intracellular bistability mechanism for nonnegative fixed signals including folds, any nonnegative intracellular start, strict B and X thresholds and induced tumor growth in (2.13). Keep both STAT source coefficients as in (2.9)–(2.10). Include the tumor response formula for varying inputs. Distinguish the mechanistic question from optimization of therapy in later sections.",
+    "frozen_utc": "2026-12-19T03:03:09.233606+00:00",
+    "original_api_sha256": "31a37b74000c762932d496304b7d1260e211a9ffd5366b1e43382b02b52f1f77",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8479343.1/PMC8479343.1.xml",
+    "source_sha256": "5e0daf32fb096bdcae119c2cb72adb79b5d6cb223fc0b08bea2819794efcc474",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34631119",
+      "citations": 11,
+      "relative_citation_ratio": 0.6510741296276498,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB19Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}

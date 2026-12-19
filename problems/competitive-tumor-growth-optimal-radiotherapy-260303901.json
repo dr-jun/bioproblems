@@ -1,0 +1,115 @@
+{
+  "id": "competitive-tumor-growth-optimal-radiotherapy-260303901",
+  "title": "Competitive tumor growth modeling and optimal radiotherapy control via logistic equations",
+  "title_ko": "암세포와 정상세포 경쟁에서 방사선 치료",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Javier López-Pedrares et al. (2026), Competitive tumor growth modeling and optimal radiotherapy control via logistic equations, arXiv:2603.03901",
+    "authors": [
+      "Javier López-Pedrares",
+      "Alba López-Rivas",
+      "Raquel Romero-Lorenzo",
+      "Jacobo Guiu-Souto",
+      "Alberto P. Muñuzuri"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2603.03901",
+    "url": "https://arxiv.org/abs/2603.03901",
+    "target_ref": "arXiv:2603.03901 (math.DS)"
+  },
+  "biological_context": "The uncontrolled proliferation of cancer cells and their interaction with healthy tissue poses a major challenge in oncology. This manuscript develops and analyzes mathematical models that describe tumor response to radiotherapy by incorporating the Linear Quadratic model for cell survival.",
+  "biological_context_ko": "유한 시간의 정확한 소멸은 불가능하다. 논문 수치에서 모든 유한 구간에 걸쳐 최적이 아닌 하나의 제어도 장기적으로 완전 회복에 이른다.",
+  "mathematical_statement": "This manuscript develops and analyzes mathematical models that describe tumor response to radiotherapy by incorporating the Linear Quadratic model for cell survival. To improve therapeutic efficiency, the theory of optimal control is introduced on a system of coupled differential equations, allowing for the comparison of constant versus optimized radiation strategies.",
+  "equations": [
+    "h′=h[r(1−h−c)−gc−λu]",
+    "c′=c[kr(1−h−c)−μu]",
+    "J=∫[K²(h−1)²+K²c²+u²]dt"
+  ],
+  "open_question": "The uncontrolled proliferation of cancer cells and their interaction with healthy tissue poses a major challenge in oncology.",
+  "open_question_ko": "방사선 모형에서 일정한 제어와 시간별 최적제어 중 정상세포를 회복시키면서 종양을 없앨 수 있는 것은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive table values, h₀=.9, c₀=.1 and a comparison at cap .7."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RadiationRecoveryRatio.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RadiationRecoveryRatio.lean"
+    ],
+    "certificate_script": "certificates/competitive-tumor-growth-optimal-radiotherapy-260303901/verify.py",
+    "certificate_json": "certificates/competitive-tumor-growth-optimal-radiotherapy-260303901/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The uncontrolled proliferation of cancer cells and their interaction with healthy tissue poses a major challenge in oncology.",
+      "label_ko": "방사선 모형에서 일정한 제어와 시간별 최적제어 중 정상세포를 회복시키면서 종양을 없앨 수 있는 것은 무엇인가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB19Analysis_v1.0.0.md",
+      "note": "최적제어만 정상세포를 완전히 회복시킨다는 주장은 성립하지 않는다. 유한 시간의 정확한 소멸은 불가능하다. 논문 수치에서 모든 유한 구간에 걸쳐 최적이 아닌 하나의 제어도 장기적으로 완전 회복에 이른다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RadiationRecoveryRatio identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RadiationRecoveryRatio.lean",
+      "note": "양수 보존식, 비율 미분의 대수 환원, 감쇠 제어의 허용 범위와 하한, 말기 비용 절감, 독성이 없는 경계와 침입률 식을 확인했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/competitive-tumor-growth-optimal-radiotherapy-260303901/verify.py",
+      "note": "평형식·행렬식·침입률과 원문 계수의 정확한 분수를 검산했다. 시간 적분, 극한과 최적화 논증은 별도다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2603.03901",
+    "upstream_url": "https://arxiv.org/abs/2603.03901",
+    "note": "최적제어만 정상세포를 완전히 회복시킨다는 주장은 성립하지 않는다. controlled_system, cost_functional, cond_control, OCP, fig:model_control and Conclusions. docs/TrackB19Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "The uncontrolled proliferation of cancer cells and their interaction with healthy tissue poses a major challenge in oncology.",
+    "original_statement": "This manuscript develops and analyzes mathematical models that describe tumor response to radiotherapy by incorporating the Linear Quadratic model for cell survival. To improve therapeutic efficiency, the theory of optimal control is introduced on a system of coupled differential equations, allowing for the comparison of constant versus optimized radiation strategies.",
+    "location": "controlled_system, cost_functional, cond_control, OCP, fig:model_control and Conclusions",
+    "scope": "Positive H,C,r_H,r_C,K,gamma. Compare all measurable 0≤u≤umax≤1 with constant controls for 0≤lambda<mu≤1. Test the reported finite-time complete elimination, near-recovery, asymptotic exclusivity of optimized control, finite-horizon cost and the numerical parameter regime. Distinguish exact and approximate extinction.",
+    "frozen_utc": "2026-12-19T03:03:09.235323+00:00",
+    "original_api_sha256": "a88e9c3887f8965d74978d5900b033104ceae1f3958ccb25dfdf916826aea072",
+    "full_text": "https://arxiv.org/src/2603.03901",
+    "source_sha256": "12a5e80f51cf567cb34fb030d71c17a6db7feaf29acbcbf396fe136bfff986a2",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W7133923364",
+      "citations": 0,
+      "version_doi": "https://doi.org/10.2139/ssrn.6544705",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB19Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": "논문 결론의 배타적 주장을 반증했다. 수치 그림에서 정한 허용 오차 내의 회복이나 임상 효과를 반박한 결과는 아니다."
+  }
+}

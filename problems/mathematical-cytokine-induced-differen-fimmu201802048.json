@@ -1,0 +1,125 @@
+{
+  "id": "mathematical-cytokine-induced-differen-fimmu201802048",
+  "title": "Mathematical Analysis of Cytokine-Induced Differentiation of Granulocyte-Monocyte Progenitor Cells",
+  "title_ko": "골수 전구세포의 분화를 조절하는 신호",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Bronson R Weston et al. (2018), Mathematical Analysis of Cytokine-Induced Differentiation of Granulocyte-Monocyte Progenitor Cells, Frontiers in immunology",
+    "authors": [
+      "Bronson R Weston",
+      "Liwu Li",
+      "John J Tyson"
+    ],
+    "year": 2018,
+    "doi": "10.3389/fimmu.2018.02048",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fimmu.2018.02048",
+    "target_ref": "Frontiers in immunology · PMID:30279691"
+  },
+  "biological_context": "Granulocyte-monocyte progenitor (GMP) cells play a vital role in the immune system by maturing into a variety of white blood cells, including neutrophils and macrophages, depending on exposure to cytokines such as various types of colony stimulating factors (CSF). Granulocyte-CSF (G-CSF) induces granulopoiesis and macrophage-CSF (M-CSF) induces monopoiesis, while granulocyte/macrophage-CSF (GM-CSF) favors monocytic and granulocytic differentiation at low…",
+  "biological_context_ko": "결합 단백질의 양이 같아도 수용체 신호에 따라 분화 상태가 달라진다. 각 자극에서 한 안정 상태의 존재와 그 주변의 수렴을 확인했다.",
+  "mathematical_statement": "In this paper, we propose a mechanism of interacting CSF-receptors and transcription factors that control GMP differentiation, convert the mechanism into a set of differential equations, and explore the properties of this mathematical model using dynamical systems theory.",
+  "equations": [
+    "T=x+k I x/(1+k x)",
+    "F_i=1/(1+exp(-3.2 W_i))",
+    "R:L=L R_total/(L+Kd)"
+  ],
+  "open_question": "Although these differentiation pathways are well documented, the mechanisms behind the diverse behavioral responses of GMP cells to CSFs are not well understood.",
+  "open_question_ko": "세 자극이 전구세포의 서로 다른 분화 반응을 만드는 과정에서 결합과 되먹임은 어떤 역할을 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "SM2 weights and k=7.5, five strict interior equilibrium boxes."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProgenitorBindingSwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProgenitorBindingSwitch.lean"
+    ],
+    "certificate_script": "certificates/mathematical-cytokine-induced-differen-fimmu201802048/verify.py",
+    "certificate_json": "certificates/mathematical-cytokine-induced-differen-fimmu201802048/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although these differentiation pathways are well documented, the mechanisms behind the diverse behavioral responses of GMP cells to CSFs are not well understood.",
+      "label_ko": "세 자극이 전구세포의 서로 다른 분화 반응을 만드는 과정에서 결합과 되먹임은 어떤 역할을 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB19Analysis_v1.0.0.md",
+      "note": "세 자극에서 다섯 가지 안정 평형을 엄밀하게 가뒀다. 결합 단백질의 양이 같아도 수용체 신호에 따라 분화 상태가 달라진다. 각 자극에서 한 안정 상태의 존재와 그 주변의 수렴을 확인했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ProgenitorBindingSwitch identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProgenitorBindingSwitch.lean",
+      "note": "자유 단백질 양의 유일성, 질량 방정식, 수용체 보존, 시그모이드와 기저값 표기 차이, 수축 부등식."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-cytokine-induced-differen-fimmu201802048/verify.py",
+      "note": "8개 방정식에 대해 5개 상자의 모든 면에서 안쪽을 향하는 부호와 가중 도함수 상계를 유리수로 확인했다. 상자 안의 유일성과 안정성은 아래 논증을 사용한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "초기값 표에서 각 상자로 들어가는 경로와 경계, 자극 전 범위의 분기 수 및 두 자극을 섞었을 때의 계통 비율은 미확정이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fimmu.2018.02048",
+    "upstream_url": "https://doi.org/10.3389/fimmu.2018.02048",
+    "note": "세 자극에서 다섯 가지 안정 평형을 엄밀하게 가뒀다. Eqs. (1)–(11), CSF stimulation and Figs. 5–8. docs/TrackB19Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "Although these differentiation pathways are well documented, the mechanisms behind the diverse behavioral responses of GMP cells to CSFs are not well understood.",
+    "original_statement": "In this paper, we propose a mechanism of interacting CSF-receptors and transcription factors that control GMP differentiation, convert the mechanism into a set of differential equations, and explore the properties of this mathematical model using dynamical systems theory.",
+    "location": "Eqs. (1)–(11), CSF stimulation and Figs. 5–8",
+    "scope": "Nonnegative ligand, free and total concentrations, positive time scales, slopes and binding coefficients. Resolve free-protein and ligand balances, zero endpoints, nonlinear gain and feedback. Retain full multivariable receptor and lineage responses to G-, M- and GM-CSF, not just the binding subsystem.",
+    "frozen_utc": "2026-12-19T03:03:09.232888+00:00",
+    "original_api_sha256": "b80c4434a5432b99699ae9f3c416174cb19a6acf42600e48d8d9906887412f45",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6153365.1/PMC6153365.1.xml",
+    "source_sha256": "6aba6b440c6fb5199caaf11bb33fb1606ad557af3ecda0cb75d778f01685d694",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30279691",
+      "citations": 14,
+      "relative_citation_ratio": 0.4690697483598341,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB19Analysis_v1.0.0.md",
+    "remaining": "초기값 표에서 각 상자로 들어가는 경로와 경계, 자극 전 범위의 분기 수 및 두 자극을 섞었을 때의 계통 비율은 미확정이다.",
+    "comments": ""
+  }
+}
