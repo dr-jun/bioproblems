@@ -1,0 +1,115 @@
+{
+  "id": "treatment-induced-shrinking-tumour-aggregate-200712454",
+  "title": "Treatment-induced shrinking of tumour aggregates: A nonlinear volume-filling chemotactic approach",
+  "title_ko": "항암 처리 전후 오가노이드의 공간 무늬 형성",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Luis Almeida et al. (2020), Treatment-induced shrinking of tumour aggregates: A nonlinear volume-filling chemotactic approach, arXiv:2007.12454",
+    "authors": [
+      "Luis Almeida",
+      "Gissell Estrada-Rodriguez",
+      "Lisa Oliver",
+      "Diane Peurichard",
+      "Alexandre Poulain",
+      "Francois Vallette"
+    ],
+    "year": 2020,
+    "doi": "10.1007/s00285-021-01642-x",
+    "arxiv": "2007.12454",
+    "url": "https://arxiv.org/abs/2007.12454",
+    "target_ref": "arXiv:2007.12454 (nlin.PS, q-bio.CB)"
+  },
+  "biological_context": "Motivated by experimental observations in 3D/organoid cultures derived from glioblastoma, we develop a mathematical model where tumour aggregate formation is obtained as the result of nutrient-limited cell proliferation coupled with chemotaxis-based cell movement. The introduction of a chemotherapeutic treatment induces mechanical changes at the cell level, with cells undergoing a transition from rigid bodies to semi-elastic entities.",
+  "biological_context_ko": "소모가 0인 처리 단계와 처리 전 단계에서는 실제 공간에서 허용되는 파수까지 고려한 필요충분조건을 구했다.",
+  "mathematical_statement": "Motivated by experimental observations in 3D/organoid cultures derived from glioblastoma, we develop a mathematical model where tumour aggregate formation is obtained as the result of nutrient-limited cell proliferation coupled with chemotaxis-based cell movement. We analyse the influence of these individual mechanical changes on the properties of the aggregates obtained at the population level by introducing a nonlinear volume-filling chemotactic system of partial differential equations.",
+  "equations": [
+    "m Mₜ=ΔM−δ₀w",
+    "P(q)=(Dq+r)(q+1)−s q"
+  ],
+  "open_question": "A linear stability analysis enables us to study the ability of the system to create patterns.",
+  "open_question_ko": "약물을 소모하는 종양 오가노이드의 균일 평형에서 공간 무늬가 생기는 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A positive uniform density at positive consumption, and intervals of lengths π and π/2 at the same coefficients."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OrganoidPatternSpectrum.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OrganoidPatternSpectrum.lean"
+    ],
+    "certificate_script": "certificates/treatment-induced-shrinking-tumour-aggregate-200712454/verify.py",
+    "certificate_json": "certificates/treatment-induced-shrinking-tumour-aggregate-200712454/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A linear stability analysis enables us to study the ability of the system to create patterns.",
+      "label_ko": "약물을 소모하는 종양 오가노이드의 균일 평형에서 공간 무늬가 생기는 조건은 무엇인가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB22Analysis_v1.0.0.md",
+      "note": "소모가 양수일 때 논문이 가정한 양의 균일 평형은 존재하지 않는다. 소모가 0인 처리 단계와 처리 전 단계에서는 실제 공간에서 허용되는 파수까지 고려한 필요충분조건을 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "OrganoidPatternSpectrum identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OrganoidPatternSpectrum.lean",
+      "note": "약물 잔차의 부호, 연속 및 이산 모드의 임계조건과 부호 오류, 유한 영역 반례를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/treatment-induced-shrinking-tumour-aggregate-200712454/verify.py",
+      "note": "세 모드 특성식, 완전제곱 분해, 중립 모드와 증식률 0의 식을 검증했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2007.12454",
+    "upstream_url": "https://arxiv.org/abs/2007.12454",
+    "note": "소모가 양수일 때 논문이 가정한 양의 균일 평형은 존재하지 않는다. P1 and P2, nondimensional second phase, both pattern theorems and stability appendix. docs/TrackB22Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "A linear stability analysis enables us to study the ability of the system to create patterns.",
+    "original_statement": "Motivated by experimental observations in 3D/organoid cultures derived from glioblastoma, we develop a mathematical model where tumour aggregate formation is obtained as the result of nutrient-limited cell proliferation coupled with chemotaxis-based cell movement. We analyse the influence of these individual mechanical changes on the properties of the aggregates obtained at the population level by introducing a nonlinear volume-filling chemotactic system of partial differential equations.",
+    "location": "P1 and P2, nondimensional second phase, both pattern theorems and stability appendix",
+    "scope": "Fixed smooth no-flux domain, both phases, all nonnegative consumption rates, discrete eigenvalues, homogeneous equilibrium, neutral modes, critical sensitivity, positive and zero proliferation. Distinguish nonlinear simulation from linear instability.",
+    "frozen_utc": "2026-12-19T09:12:54.513723+00:00",
+    "original_api_sha256": "4157c6c40021ce66bc37df35629839898bc1074aeee1d24d5cd303062cc465cb",
+    "full_text": "https://arxiv.org/src/2007.12454",
+    "source_sha256": "1eef54f10b12ce92b061e5cd64ff573493d9109c06fb9b5cb51f50444621fb19",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 5,
+      "url": "https://openalex.org/W3044297966",
+      "doi": "https://doi.org/10.1007/s00285-021-01642-x",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB22Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}

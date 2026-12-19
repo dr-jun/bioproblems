@@ -1,0 +1,124 @@
+{
+  "id": "feedback-regulation-stem-cell-acute-s1291801805612",
+  "title": "Feedback regulation in a stem cell model with acute myeloid leukaemia",
+  "title_ko": "백혈병 줄기세포와 정상 조혈세포의 경쟁",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Jiao J et al. (2018), Feedback regulation in a stem cell model with acute myeloid leukaemia, BMC systems biology",
+    "authors": [
+      "Jiao J",
+      "Luo M",
+      "Wang R"
+    ],
+    "year": 2018,
+    "doi": "10.1186/s12918-018-0561-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-018-0561-2",
+    "target_ref": "BMC systems biology · PMID:29745850"
+  },
+  "biological_context": "Background The haematopoietic lineages with leukaemia lineages are considered in this paper. In particular, we mainly consider that haematopoietic lineages are tightly controlled by negative feedback inhibition of end-product.",
+  "biological_context_ko": "성숙 세포가 전구세포 분열을 늦추면 같은 생산량에 필요한 전구세포 수가 달라진다.",
+  "mathematical_statement": "Here, we propose a new mathematical model which include some negative feedback inhibition from the terminally differentiated cells of haematopoietic lineages to the haematopoietic stem cells and haematopoietic progenitor cells in order to describe the regulatory mechanisms mentioned above by a set of ordinary differential equations. Afterwards, we carried out detailed dynamical bifurcation analysis of the model, and obtained some meaningful results.",
+  "equations": [
+    "A=d₁D/[2(1−p₂(D))v₂(D)]",
+    "λinv=v₃₀[p₃₀(2−A)−1]"
+  ],
+  "open_question": "Up to now, the exact mechanism is still unknown, and many factors are thought to be associated with the pathogenesis of leukemia.",
+  "open_question_ko": "정상 세포의 되먹임이 백혈병 세포와의 경쟁 및 안정성을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "p₁₀=2/3, p₂₀=1/2, h₂=2, D=1/2, A=1, L=T=0."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowFeedbackCompetition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowFeedbackCompetition.lean"
+    ],
+    "certificate_script": "certificates/feedback-regulation-stem-cell-acute-s1291801805612/verify.py",
+    "certificate_json": "certificates/feedback-regulation-stem-cell-acute-s1291801805612/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Up to now, the exact mechanism is still unknown, and many factors are thought to be associated with the pathogenesis of leukemia.",
+      "label_ko": "정상 세포의 되먹임이 백혈병 세포와의 경쟁 및 안정성을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB22Analysis_v1.0.0.md",
+      "note": "일반 평형을 한 변수의 방정식으로 줄이고 정상 조혈 평형에 빠진 분열률 보정 인자를 찾았다. 성숙 세포가 전구세포 분열을 늦추면 같은 생산량에 필요한 전구세포 수가 달라진다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MarrowFeedbackCompetition identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowFeedbackCompetition.lean",
+      "note": "양의 줄기세포와 전구세포의 평형식, 누락 인자 반례와 경쟁 부호를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/feedback-regulation-stem-cell-acute-s1291801805612/verify.py",
+      "note": "다섯 식을 모두 만족하는 반례, 순수 백혈병 평형의 고유값, 정상 상태의 침입 고유값, 공존식을 대조했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "나머지 고유값과 중립점의 비선형 거동, 모든 매개변수 그림에서 실제 사용한 고정값과 안정성 교환의 검증이 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12918-018-0561-2",
+    "upstream_url": "https://doi.org/10.1186/s12918-018-0561-2",
+    "note": "일반 평형을 한 변수의 방정식으로 줄이고 정상 조혈 평형에 빠진 분열률 보정 인자를 찾았다. Eqs. (1)–(6), Table 1, P1/P2 and Fig. 10. docs/TrackB22Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Up to now, the exact mechanism is still unknown, and many factors are thought to be associated with the pathogenesis of leukemia.",
+    "original_statement": "Here, we propose a new mathematical model which include some negative feedback inhibition from the terminally differentiated cells of haematopoietic lineages to the haematopoietic stem cells and haematopoietic progenitor cells in order to describe the regulatory mechanisms mentioned above by a set of ordinary differential equations. Afterwards, we carried out detailed dynamical bifurcation analysis of the model, and obtained some meaningful results.",
+    "location": "Eqs. (1)–(6), Table 1, P1/P2 and Fig. 10",
+    "scope": "All five populations, K1=K2=1, Z1=S and Z2=A+L, nonnegative feedback and positive rates. Include boundary, coexistence, equilibrium stability, parameter sweeps and the scope of the mechanism.",
+    "frozen_utc": "2026-12-19T09:12:54.507081+00:00",
+    "original_api_sha256": "7c73f2a48b639bcf64ebaddce570547cce80db9cf508922a55b2b6cc1fd049c0",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5998901.1/PMC5998901.1.xml",
+    "source_sha256": "fe994104b1ae648925e3c75f94a3a683a6e6312ec973408d6e3e6aaa2d61a108",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 6,
+      "rcr": 0.2055407526962184,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29745850",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB22Analysis_v1.0.0.md",
+    "remaining": "나머지 고유값과 중립점의 비선형 거동, 모든 매개변수 그림에서 실제 사용한 고정값과 안정성 교환의 검증이 남았다.",
+    "comments": ""
+  }
+}

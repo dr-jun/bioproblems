@@ -1,0 +1,125 @@
+{
+  "id": "inheritable-states-shape-drug-nalpcbi1013446",
+  "title": "Inheritable cell-states shape drug-persister correlations and population dynamics in cancer cells",
+  "title_ko": "약물 노출 전후 암세포의 운명과 계통 다양성",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Anton Iyer et al. (2025), Inheritable cell-states shape drug-persister correlations and population dynamics in cancer cells, PLoS computational biology",
+    "authors": [
+      "Anton Iyer",
+      "Adrian Alva",
+      "Adrián E Granada",
+      "Shaon Chakrabarti"
+    ],
+    "year": 2025,
+    "doi": "10.1371/journal.pcbi.1013446",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1013446",
+    "target_ref": "PLoS computational biology · PMID:40971961"
+  },
+  "biological_context": "Drug tolerant persisters (DTPs) drive cancer therapy resistance by temporarily evading drug action, allowing multiple routes to eventual permanent resistance. Despite clear evidence for DTPs, the timing of their emergence, proliferative nature, and how their population dynamics arise from measured single-cell kinetics remain poorly understood.",
+  "biological_context_ko": "두 계통의 상관은 공유 상태를 구별할 수 있으나 다양성 지표만으로 운명 결정 시점을 정할 수 없다.",
+  "mathematical_statement": "Despite clear evidence for DTPs, the timing of their emergence, proliferative nature, and how their population dynamics arise from measured single-cell kinetics remain poorly understood.",
+  "equations": [
+    "E=c+2hE",
+    "Cov=p(1−p)(A−B)²"
+  ],
+  "open_question": "Despite clear evidence for DTPs, the timing of their emergence, proliferative nature, and how their population dynamics arise from measured single-cell kinetics remain poorly understood.",
+  "open_question_ko": "측정한 분열·사멸 시간과 계통 다양성으로 생존 운명의 결정 시점을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two measured three-way event vectors have 2h<1 and unequal conditional probabilities."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PersisterLineageTiming.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PersisterLineageTiming.lean"
+    ],
+    "certificate_script": "certificates/inheritable-states-shape-drug-nalpcbi1013446/verify.py",
+    "certificate_json": "certificates/inheritable-states-shape-drug-nalpcbi1013446/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite clear evidence for DTPs, the timing of their emergence, proliferative nature, and how their population dynamics arise from measured single-cell kinetics remain poorly understood.",
+      "label_ko": "측정한 분열·사멸 시간과 계통 다양성으로 생존 운명의 결정 시점을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB22Analysis_v1.0.0.md",
+      "note": "분열 때 한 딸만 추적하면 전체 계통과 다른 잔존 세포 기댓값을 얻는다. 두 계통의 상관은 공유 상태를 구별할 수 있으나 다양성 지표만으로 운명 결정 시점을 정할 수 없다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PersisterLineageTiming identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PersisterLineageTiming.lean",
+      "note": "분지·단일 계보 갱신식, 공유 상태 공분산의 양성과 대칭성, 일정 위험률의 성장식을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/inheritable-states-shape-drug-nalpcbi1013446/verify.py",
+      "note": "관측 방식별 정확한 확률과 모멘트를 대조했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 세포주의 유한 관찰 시간, 경쟁 위험률과 계통 자료에 대한 M0부터 M3까지의 정량 판별이 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1013446",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1013446",
+    "note": "분열 때 한 딸만 추적하면 전체 계통과 다른 잔존 세포 기댓값을 얻는다. Euler–Lotka Eq. (1), M0–M3, barcode Eqs. (2) and (3), lineage experiments. docs/TrackB22Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Despite clear evidence for DTPs, the timing of their emergence, proliferative nature, and how their population dynamics arise from measured single-cell kinetics remain poorly understood.",
+    "original_statement": "Despite clear evidence for DTPs, the timing of their emergence, proliferative nature, and how their population dynamics arise from measured single-cell kinetics remain poorly understood.",
+    "location": "Euler–Lotka Eq. (1), M0–M3, barcode Eqs. (2) and (3), lineage experiments",
+    "scope": "Age-dependent competing events, untreated and treated kinetics, state inheritance, switching, survival/division/death and barcode readout. Include lineage correlations and quantitative comparisons.",
+    "frozen_utc": "2026-12-19T09:12:54.514299+00:00",
+    "original_api_sha256": "b1739a8c13dde55154d9c8f7a9bd4201621b0462ae420c77bfae096ac5c5bf1f",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12469175.1/PMC12469175.1.xml",
+    "source_sha256": "57ca447c95cbde76ce260846904f98bf6d5e185f8f3d7e0e5991b8b5066af995",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 2,
+      "rcr": 0.32919678127135693,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40971961",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB22Analysis_v1.0.0.md",
+    "remaining": "두 세포주의 유한 관찰 시간, 경쟁 위험률과 계통 자료에 대한 M0부터 M3까지의 정량 판별이 남아 있다.",
+    "comments": ""
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "chemoimmunotherapy-administration-protocol-d-eutics14071396",
+  "title": "Chemoimmunotherapy Administration Protocol Design for the Treatment of Leukemia through Mathematical Modeling and In Silico Experimentation",
+  "title_ko": "백혈병 세포 제거와 면역세포 잔존 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Valle PA et al. (2022), Chemoimmunotherapy Administration Protocol Design for the Treatment of Leukemia through Mathematical Modeling and In Silico Experimentation, Pharmaceutics",
+    "authors": [
+      "Valle PA",
+      "Garrido R",
+      "Salazar Y",
+      "Coria LN",
+      "Plata C"
+    ],
+    "year": 2022,
+    "doi": "10.3390/pharmaceutics14071396",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics14071396",
+    "target_ref": "Pharmaceutics · PMID:35890295"
+  },
+  "biological_context": "Cancer with all its more than 200 variants continues to be a major health problem around the world with nearly 10 million deaths recorded in 2020, and leukemia accounted for more than 300,000 cases according to the Global Cancer Observatory. Although new treatment strategies are currently being developed in several ongoing clinical trials, the high complexity of cancer evolution and its survival mechanisms remain as an open problem that needs to be addressed to further enhanced the application of therapies.",
+  "biological_context_ko": "면역세포 수가 처음 증가하는지만 살피지 않고 두 세포 수의 로그 비율을 추적했다.",
+  "mathematical_statement": "Although new treatment strategies are currently being developed in several ongoing clinical trials, the high complexity of cancer evolution and its survival mechanisms remain as an open problem that needs to be addressed to further enhanced the application of therapies. In this work, we aim to explore cancer growth, particularly chronic lymphocytic leukemia, under the combined application of CAR-T cells and chlorambucil as a nonlinear dynamical system in the form of first-order Ordinary Differential Equations.",
+  "equations": [
+    "T′≥φT−(μT+μTC)T−(αT−ρT)T²",
+    "λ=ρT μd/μA−μT"
+  ],
+  "open_question": "Although new treatment strategies are currently being developed in several ongoing clinical trials, the high complexity of cancer evolution and its survival mechanisms remain as an open problem that needs to be addressed to further enhanced the application of therapies.",
+  "open_question_ko": "지속 주입에서 암세포 제거와 치료 중단 후 면역세포 잔존을 보장하는 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive rates with αT>ρT, bm>c and positive initial tumour and immune counts."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukaemiaPersistenceBounds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukaemiaPersistenceBounds.lean"
+    ],
+    "certificate_script": "certificates/chemoimmunotherapy-administration-protocol-d-eutics14071396/verify.py",
+    "certificate_json": "certificates/chemoimmunotherapy-administration-protocol-d-eutics14071396/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although new treatment strategies are currently being developed in several ongoing clinical trials, the high complexity of cancer evolution and its survival mechanisms remain as an open problem that needs to be addressed to further enhanced the application of therapies.",
+      "label_ko": "지속 주입에서 암세포 제거와 치료 중단 후 면역세포 잔존을 보장하는 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB22Analysis_v1.0.0.md",
+      "note": "상수 주입의 제거 조건을 등호까지 확장하고 중단 뒤 면역세포의 소멸과 잔존을 구분했다. 면역세포 수가 처음 증가하는지만 살피지 않고 두 세포 수의 로그 비율을 추적했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "LeukaemiaPersistenceBounds identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukaemiaPersistenceBounds.lean",
+      "note": "주입 문턱의 단조성, 종양 감소 부등식, 농도 하한의 부호 반례와 보정, 철회 후 로그 미분 부등식을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chemoimmunotherapy-administration-protocol-d-eutics14071396/verify.py",
+      "note": "거주 평형과 스펙트럼, 로그 비율, 전체 세포량 항등식과 문턱의 등호를 확인했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "한 세포 미만 절단을 포함한 불연속 규칙, 개별 펄스 일정의 성패, 임계 미만에서의 양의 극한 존재가 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/pharmaceutics14071396",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics14071396",
+    "note": "상수 주입의 제거 조건을 등호까지 확장하고 중단 뒤 면역세포의 소멸과 잔존을 구분했다. Eqs. (1)–(7), (13)–(14), (23)–(25), treatment withdrawal. docs/TrackB22Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Although new treatment strategies are currently being developed in several ongoing clinical trials, the high complexity of cancer evolution and its survival mechanisms remain as an open problem that needs to be addressed to further enhanced the application of therapies.",
+    "original_statement": "Although new treatment strategies are currently being developed in several ongoing clinical trials, the high complexity of cancer evolution and its survival mechanisms remain as an open problem that needs to be addressed to further enhanced the application of therapies. In this work, we aim to explore cancer growth, particularly chronic lymphocytic leukemia, under the combined application of CAR-T cells and chlorambucil as a nonlinear dynamical system in the form of first-order Ordinary Differential Equations.",
+    "location": "Eqs. (1)–(7), (13)–(14), (23)–(25), treatment withdrawal",
+    "scope": "Live, dead, chemo and CAR-T equations, constant infusion and withdrawal, depletion and persistence including equality, biological cut-off, localizing bounds and schedule claims.",
+    "frozen_utc": "2026-12-19T09:12:54.514055+00:00",
+    "original_api_sha256": "894f2257fb73d02773cf9e38a14c34111fac560053c23e2ef9fe9e7b6d7bec94",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9316854.1/PMC9316854.1.xml",
+    "source_sha256": "60ac5465012fa7e372517bf9ad27143756a11a640c8ae333e79b4487aea60821",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 2,
+      "rcr": 0.13797747687084372,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35890295",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB22Analysis_v1.0.0.md",
+    "remaining": "한 세포 미만 절단을 포함한 불연속 규칙, 개별 펄스 일정의 성패, 임계 미만에서의 양의 극한 존재가 남아 있다.",
+    "comments": ""
+  }
+}

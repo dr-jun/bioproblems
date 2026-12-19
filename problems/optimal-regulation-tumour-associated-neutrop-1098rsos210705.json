@@ -1,0 +1,114 @@
+{
+  "id": "optimal-regulation-tumour-associated-neutrop-1098rsos210705",
+  "title": "Optimal regulation of tumour-associated neutrophils in cancer progression",
+  "title_ko": "호중구와 종양의 상호작용을 고려한 두 주입 방식",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "de Los Reyes AA & Kim Y (2022), Optimal regulation of tumour-associated neutrophils in cancer progression, Royal Society open science",
+    "authors": [
+      "de Los Reyes AA",
+      "Kim Y"
+    ],
+    "year": 2022,
+    "doi": "10.1098/rsos.210705",
+    "arxiv": null,
+    "url": "https://doi.org/10.1098/rsos.210705",
+    "target_ref": "Royal Society open science · PMID:35127110"
+  },
+  "biological_context": "In a tumour microenvironment, tumour-associated neutrophils could display two opposing differential phenotypes: anti-tumour (N1) and pro-tumour (N2) effector cells. Converting N2 to N1 neutrophils provides innovative therapies for cancer treatment.",
+  "biological_context_ko": "정해진 투여 총량과 순간 상한을 함께 유지한다. 시간 구간을 세분했을 때 놓칠 수 있는 개선 폭까지 계산할 수 있다.",
+  "mathematical_statement": "In this study, a mathematical model for N1-N2 dynamics describing the cancer survival and immune inhibition in response to TGF- β and IFN- β is considered. Our approach employs optimal control theory to determine drug infusion protocols that could minimize tumour volume with least administration cost possible.",
+  "equations": [
+    "∫uᵢ=Aᵢ, 0≤uᵢ≤Mᵢ",
+    "−p′=Jᵀp+W e_T",
+    "0≤Vh−V≤‖W‖∞ H M h exp(L₀H)"
+  ],
+  "open_question": "Our approach employs optimal control theory to determine drug infusion protocols that could minimize tumour volume with least administration cost possible.",
+  "open_question_ko": "총 투여량이 정해진 두 약물로 종양 부피와 주입 비용의 합을 어떻게 최소화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Any of the four stated initial points and constant feasible inputs on each finite window."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NeutrophilFixedInfusion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NeutrophilFixedInfusion.lean"
+    ],
+    "certificate_script": "certificates/optimal-regulation-tumour-associated-neutrop-1098rsos210705/verify.py",
+    "certificate_json": "certificates/optimal-regulation-tumour-associated-neutrop-1098rsos210705/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Our approach employs optimal control theory to determine drug infusion protocols that could minimize tumour volume with least administration cost possible.",
+      "label_ko": "총 투여량이 정해진 두 약물로 종양 부피와 주입 비용의 합을 어떻게 최소화하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB22Analysis_v1.0.0.md",
+      "note": "네 가지 고정 주입 구간 문제 모두에서 전역 최적해의 존재와 최적값을 오차 한계 안에서 구하는 방법을 보였다. 정해진 투여 총량과 순간 상한을 함께 유지한다. 시간 구간을 세분했을 때 놓칠 수 있는 개선 폭까지 계산할 수 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "NeutrophilFixedInfusion identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NeutrophilFixedInfusion.lean",
+      "note": "총량의 필요충분조건, 볼록 이차 비용의 최소화와 유일성, 격자 오차와 극한 판정을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-regulation-tumour-associated-neutrop-1098rsos210705/verify.py",
+      "note": "여섯 상태의 수반식, 두 제어의 기울기, 종양의 상한과 평균화의 비용 감소를 검증했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1098/rsos.210705",
+    "upstream_url": "https://doi.org/10.1098/rsos.210705",
+    "note": "네 가지 고정 주입 구간 문제 모두에서 전역 최적해의 존재와 최적값을 오차 한계 안에서 구하는 방법을 보였다. Equations (2.2)–(2.9), treatments I–IV and timing windows. docs/TrackB22Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Our approach employs optimal control theory to determine drug infusion protocols that could minimize tumour volume with least administration cost possible.",
+    "original_statement": "In this study, a mathematical model for N1-N2 dynamics describing the cancer survival and immune inhibition in response to TGF- β and IFN- β is considered. Our approach employs optimal control theory to determine drug infusion protocols that could minimize tumour volume with least administration cost possible.",
+    "location": "Equations (2.2)–(2.9), treatments I–IV and timing windows",
+    "scope": "Fixed finite windows, box bounds and exact integral constraints per channel, one, both or alternating controls. Include zero and saturated budgets, all four initial phenotypes, existence, global optimality and characterization beyond stationary points.",
+    "frozen_utc": "2026-12-19T09:12:54.506681+00:00",
+    "original_api_sha256": "3ac60b0b96f9181828630cd8fa7119f1ce2095a71306dbb633d9ba996075e3a6",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8808100.1/PMC8808100.1.xml",
+    "source_sha256": "0024fc6fe1f8e85fea45376fa7026a0b5dca7dc68c96d2ed96e7803ed31da26a",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 19,
+      "rcr": 1.2777056143263843,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35127110",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB22Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": "고정 창 (2.2)–(2.9)에 대한 독립적인 전역 근사 정리다. 원문이 그림으로 제시한 개별 반복 실행의 최적성 수치를 인증한 것은 아니다."
+  }
+}

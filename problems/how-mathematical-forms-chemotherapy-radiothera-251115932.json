@@ -1,0 +1,123 @@
+{
+  "id": "how-mathematical-forms-chemotherapy-radiothera-251115932",
+  "title": "How Mathematical Forms of Chemotherapy and Radiotherapy Bias Model-Optimized Predictions: Implications for Model Selection",
+  "title_ko": "치료 반응식에 따른 항암제와 방사선 분할의 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Changin Oh & Kathleen P. Wilkie (2025), How Mathematical Forms of Chemotherapy and Radiotherapy Bias Model-Optimized Predictions: Implications for Model Selection, arXiv:2511.15932",
+    "authors": [
+      "Changin Oh",
+      "Kathleen P. Wilkie"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2511.15932",
+    "url": "https://arxiv.org/abs/2511.15932",
+    "target_ref": "arXiv:2511.15932 (q-bio.QM)"
+  },
+  "biological_context": "The move towards personalized treatment and digital twins for cancer therapy requires a complete understanding of the mathematical models upon which these optimized simulation-based strategies are formulated. This study investigates the influence of mathematical model selection on the optimization of chemotherapy and radiotherapy protocols.",
+  "biological_context_ko": "Norton–Simon 식은 앞선 투여에, 선형·이차 방사선 식은 뒤의 조사에 극한 최적값이 있다.",
+  "mathematical_statement": "The move towards personalized treatment and digital twins for cancer therapy requires a complete understanding of the mathematical models upon which these optimized simulation-based strategies are formulated. This study investigates the influence of mathematical model selection on the optimization of chemotherapy and radiotherapy protocols.",
+  "equations": [
+    "H(t)=(1−exp(−k(30−t)))/k",
+    "E(6)−E(6λ)−E(6(1−λ))=72βλ(1−λ)"
+  ],
+  "open_question": "This study highlights the importance of basing model selection on a full analysis of bias, sensitivity, practical parameter identifiability and/or inferred parameter posteriors, as a part of the uncertainty quantification process, rather than solely relying on information criterion.",
+  "open_question_ko": "치료 효과를 나타내는 식에 따라 30일째 종양을 최소화하는 분할이 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Strictly ordered days 5,10,25 and split 1/2 in the stated domain."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TreatmentSplitBias.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TreatmentSplitBias.lean"
+    ],
+    "certificate_script": "certificates/how-mathematical-forms-chemotherapy-radiothera-251115932/verify.py",
+    "certificate_json": "certificates/how-mathematical-forms-chemotherapy-radiothera-251115932/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This study highlights the importance of basing model selection on a full analysis of bias, sensitivity, practical parameter identifiability and/or inferred parameter posteriors, as a part of the uncertainty quantification process, rather than solely relying on information criterion.",
+      "label_ko": "치료 효과를 나타내는 식에 따라 30일째 종양을 최소화하는 분할이 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB22Analysis_v1.0.0.md",
+      "note": "두 분할식에서 열린 구간의 최적점이 존재하지 않는다. Norton–Simon 식은 앞선 투여에, 선형·이차 방사선 식은 뒤의 조사에 극한 최적값이 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TreatmentSplitBias identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TreatmentSplitBias.lean",
+      "note": "노출 가중치의 순서, 열린 구간의 개선점과 방사선 분할 손실, 역수 비교를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/how-mathematical-forms-chemotherapy-radiothera-251115932/verify.py",
+      "note": "로짓과 역수 변환, 분할 차이 및 반응식의 대수 관계를 확인했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "로그킬·Emax·PSI·CDR의 전 일정 최적화와 모수 불확실성·식별성 비교가 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2511.15932",
+    "upstream_url": "https://arxiv.org/abs/2511.15932",
+    "note": "두 분할식에서 열린 구간의 최적점이 존재하지 않는다. eq:growth through eq:log, eq:chemo-lambda, eq:rad-lambda and schedules. docs/TrackB22Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "This study highlights the importance of basing model selection on a full analysis of bias, sensitivity, practical parameter identifiability and/or inferred parameter posteriors, as a part of the uncertainty quantification process, rather than solely relying on information criterion.",
+    "original_statement": "The move towards personalized treatment and digital twins for cancer therapy requires a complete understanding of the mathematical models upon which these optimized simulation-based strategies are formulated. This study investigates the influence of mathematical model selection on the optimization of chemotherapy and radiotherapy protocols.",
+    "location": "eq:growth through eq:log, eq:chemo-lambda, eq:rad-lambda and schedules",
+    "scope": "Three chemotherapy and three radiation laws, fixed total dose, all schedules, open lambda interval and endpoint limits, logistic regrowth, parameter uncertainty and sensitivity.",
+    "frozen_utc": "2026-12-19T09:12:54.516062+00:00",
+    "original_api_sha256": "8aa83ac8fe5e4b3e00a8362813db20925d3fc4d8c8b25253d26949bef0641949",
+    "full_text": "https://arxiv.org/src/2511.15932",
+    "source_sha256": "cdd6a51b9207859bf88991f248d405dc8e3251482d0cf3c3e12f812b2afbb2b3",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 1,
+      "url": "https://openalex.org/W7142047948",
+      "doi": "https://doi.org/10.1016/j.mbs.2026.109685",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB22Analysis_v1.0.0.md",
+    "remaining": "로그킬·Emax·PSI·CDR의 전 일정 최적화와 모수 불확실성·식별성 비교가 남아 있다.",
+    "comments": ""
+  }
+}
