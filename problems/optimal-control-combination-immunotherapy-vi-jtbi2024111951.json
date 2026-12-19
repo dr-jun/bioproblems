@@ -1,0 +1,127 @@
+{
+  "id": "optimal-control-combination-immunotherapy-vi-jtbi2024111951",
+  "title": "Optimal control of combination immunotherapy for a virtual murine cohort in a glioblastoma-immune dynamics model",
+  "title_ko": "면역치료 두 종류의 병용 일정 최적화",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Anderson HG et al. (2024), Optimal control of combination immunotherapy for a virtual murine cohort in a glioblastoma-immune dynamics model, Journal of theoretical biology",
+    "authors": [
+      "Anderson HG",
+      "Takacs GP",
+      "Harrison JK",
+      "Rong L",
+      "Stepien TL"
+    ],
+    "year": 2024,
+    "doi": "10.1016/j.jtbi.2024.111951",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2024.111951",
+    "target_ref": "Journal of theoretical biology · PMID:39307417"
+  },
+  "biological_context": "The immune checkpoint inhibitor anti-PD-1, commonly used in cancer immunotherapy, has not been successful as a monotherapy for the highly aggressive brain cancer glioblastoma. However, when used in conjunction with a CC-chemokine receptor-2 (CCR2) antagonist, anti-PD-1 has shown efficacy in preclinical studies.",
+  "biological_context_ko": "평균화가 안전한 영역을 구하고 종양이 마지막에 더 커지지 않기 위한 면역세포 누적량의 하한을 제시했다.",
+  "mathematical_statement": "In this paper, we aim to optimize treatment regimens for this combination immunotherapy using optimal control theory. We extend a treatment-free glioblastoma-immune dynamics ODE model to include interventions with anti-PD-1 and the CCR2 antagonist.",
+  "equations": [
+    "v=1/(1+a(1−u₁))",
+    "λ_C(43K−∫C)≤ηK∫T"
+  ],
+  "open_question": "In this paper, we aim to optimize treatment regimens for this combination immunotherapy using optimal control theory.",
+  "open_question_ko": "종양량과 두 면역치료의 비용을 함께 줄이는 허용 일정을 어떻게 찾는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The two allowed levels 1/2 and 4/5 at a=4 have mean gate 4/9."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CheckpointRelaxation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CheckpointRelaxation.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-combination-immunotherapy-vi-jtbi2024111951/verify.py",
+    "certificate_json": "certificates/optimal-control-combination-immunotherapy-vi-jtbi2024111951/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this paper, we aim to optimize treatment regimens for this combination immunotherapy using optimal control theory.",
+      "label_ko": "종양량과 두 면역치료의 비용을 함께 줄이는 허용 일정을 어떻게 찾는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB23Analysis_v1.0.0.md",
+      "note": "일정의 평균 면역 효과를 단일 투여 수준으로 바꾸면 비용과 누적량이 모두 늘 수 있다. 평균화가 안전한 영역을 구하고 종양이 마지막에 더 커지지 않기 위한 면역세포 누적량의 하한을 제시했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CheckpointRelaxation identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CheckpointRelaxation.lean",
+      "note": "효과의 역변환, 곡률의 부호 경계, 혼합 반례와 말기 제약의 적분 부등식을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-combination-immunotherapy-vi-jtbi2024111951/verify.py",
+      "note": "역변환의 이차도함수, 정상점 식, 종양 로그와 두 번째 제어의 선형성을 검산했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "누적량·끝점 등호에서 일반 제어 최적해의 존재, 개별 모수와 가상 집단 전체에서의 전역 비교가 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2024.111951",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2024.111951",
+    "note": "일정의 평균 면역 효과를 단일 투여 수준으로 바꾸면 비용과 누적량이 모두 늘 수 있다. Eqs. (1)–(7) and paragraph following (7), objective, bounds, days 7–50 and virtual cohort. docs/TrackB23Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "In this paper, we aim to optimize treatment regimens for this combination immunotherapy using optimal control theory.",
+    "original_statement": "In this paper, we aim to optimize treatment regimens for this combination immunotherapy using optimal control theory. We extend a treatment-free glioblastoma-immune dynamics ODE model to include interventions with anti-PD-1 and the CCR2 antagonist.",
+    "location": "Eqs. (1)–(7) and paragraph following (7), objective, bounds, days 7–50 and virtual cohort",
+    "scope": "Nonnegative states and positive model rates, measurable box controls, both nonlinear and affine effects, free terminal state, existence and global optimization including switching, specific weights, bounds, virtual cohort and schedule comparison. Include Eq. (7) integral limits 15 and 30 and C(50) ≤ C(7) in the constrained example.",
+    "frozen_utc": "2026-12-19T09:27:18.772307+00:00",
+    "original_api_sha256": "50db5a7c5fa49f494e47f80b5fcdbb7815cf1653dc8d57a634e53784109c8107",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12571031.1/PMC12571031.1.xml",
+    "source_sha256": "ce9abba38fd03f3e0835f8bb2c6210f41f0c18e79c54b1e4f300044a8a4daecd",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 2,
+      "rcr": 0.33567500545995643,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39307417",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB23Analysis_v1.0.0.md",
+    "remaining": "누적량·끝점 등호에서 일반 제어 최적해의 존재, 개별 모수와 가상 집단 전체에서의 전역 비교가 남아 있다.",
+    "comments": ""
+  }
+}

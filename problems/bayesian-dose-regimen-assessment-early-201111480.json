@@ -1,0 +1,118 @@
+{
+  "id": "bayesian-dose-regimen-assessment-early-201111480",
+  "title": "Bayesian dose-regimen assessment in early phase oncology incorporating pharmacokinetics and pharmacodynamics",
+  "title_ko": "여러 투여 일정의 독성 순위와 목표값 선택",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "biochemistry"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Emma Gerard et al. (2020), Bayesian dose-regimen assessment in early phase oncology incorporating pharmacokinetics and pharmacodynamics, arXiv:2011.11480",
+    "authors": [
+      "Emma Gerard",
+      "Sarah Zohar",
+      "Hoai-Thu Thai",
+      "Christelle Lorenzato",
+      "Marie-Karelle Riviere",
+      "Moreno Ursino"
+    ],
+    "year": 2020,
+    "doi": "10.1111/biom.13433",
+    "arxiv": "2011.11480",
+    "url": "https://arxiv.org/abs/2011.11480",
+    "target_ref": "arXiv:2011.11480 (stat.ME, q-bio.QM)"
+  },
+  "biological_context": "Phase I dose-finding trials in oncology seek to find the maximum tolerated dose (MTD) of a drug under a specific schedule. Evaluating drug-schedules aims at improving treatment safety while maintaining efficacy.",
+  "biological_context_ko": "약효 최댓값의 분포가 교차하면 투여량이나 평균 반응만으로는 일정을 순서대로 세울 수 없다.",
+  "mathematical_statement": "We modeled the binary toxicity via a PD endpoint and estimated the dose-regimen toxicity relationship through the integration of a dose-regimen PD model and a PD toxicity model. For the dose-regimen PD model, we considered nonlinear mixed-effects models, and for the PD toxicity model, we proposed the following two Bayesian approaches: a logistic model and a hierarchical model.",
+  "equations": [
+    "pₖ=Eθ EX hθ(log Mₖ)",
+    "i optimal ⇔ ∀j, (pᵢ−pⱼ)(pᵢ+pⱼ−2δ)≤0"
+  ],
+  "open_question": "However, while we can reasonably assume that toxicity increases with the dose for cytotoxic drugs, the relationship between toxicity and multiple schedules remains elusive.",
+  "open_question_ko": "개인별 약효 경로의 분포로 투여 일정별 독성 위험과 목표 확률에 가장 가까운 일정을 어떻게 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two ordered peaks, a two-point crossing distribution, and a symmetric pair of risks at equal target distance."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RegimenPeakOrdering.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RegimenPeakOrdering.lean"
+    ],
+    "certificate_script": "certificates/bayesian-dose-regimen-assessment-early-201111480/verify.py",
+    "certificate_json": "certificates/bayesian-dose-regimen-assessment-early-201111480/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, while we can reasonably assume that toxicity increases with the dose for cytotoxic drugs, the relationship between toxicity and multiple schedules remains elusive.",
+      "label_ko": "개인별 약효 경로의 분포로 투여 일정별 독성 위험과 목표 확률에 가장 가까운 일정을 어떻게 결정하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB23Analysis_v1.0.0.md",
+      "note": "두 독성 모형에서 모든 모수에 걸친 일정별 위험 순위의 필요충분조건과 목표에 가장 가까운 일정 전체를 구했다. 약효 최댓값의 분포가 교차하면 투여량이나 평균 반응만으로는 일정을 순서대로 세울 수 없다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RegimenPeakOrdering identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RegimenPeakOrdering.lean",
+      "note": "공유 임계값에서 최초 사건의 분해, 로지스틱 순서 역전, 유한 후보군 최적점과 동점, 근사 오차의 충분 간격을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bayesian-dose-regimen-assessment-early-201111480/verify.py",
+      "note": "목표값 차이, 누적확률, 순위 역전 유리수 예와 교차 표본 분산의 산술을 대조했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2011.11480",
+    "upstream_url": "https://arxiv.org/abs/2011.11480",
+    "note": "두 독성 모형에서 모든 모수에 걸친 일정별 위험 순위의 필요충분조건과 목표에 가장 가까운 일정 전체를 구했다. Sections 2–3, logitmodel, bayesian_hierarchical, dose-regimen toxicity model and final selection. docs/TrackB23Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "However, while we can reasonably assume that toxicity increases with the dose for cytotoxic drugs, the relationship between toxicity and multiple schedules remains elusive.",
+    "original_statement": "We modeled the binary toxicity via a PD endpoint and estimated the dose-regimen toxicity relationship through the integration of a dose-regimen PD model and a PD toxicity model. For the dose-regimen PD model, we considered nonlinear mixed-effects models, and for the PD toxicity model, we proposed the following two Bayesian approaches: a logistic model and a hierarchical model.",
+    "location": "Sections 2–3, logitmodel, bayesian_hierarchical, dose-regimen toxicity model and final selection",
+    "scope": "All K finite schedules, positive reference and endpoint peaks, PK/PD random effects as fitted, both shared-threshold and logistic DRtox, stopped observations, integration, dose ordering, ties, uncertainty in fitted probabilities. Distinguish trial estimation from true population identification.",
+    "frozen_utc": "2026-12-19T09:25:50.611273+00:00",
+    "original_api_sha256": "11ca4af56687f8f2323998aa4826630c36f6253f8558dbfdd824458b8a09b4f0",
+    "full_text": "https://arxiv.org/src/2011.11480",
+    "source_sha256": "bbe5059c31aac8374aabfe863d5149b2c2b7df20e38369b2681eb1043b6fa794",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 26,
+      "url": "https://openalex.org/W3110351514",
+      "doi": "https://doi.org/10.1111/biom.13433",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB23Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}

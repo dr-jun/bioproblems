@@ -1,0 +1,126 @@
+{
+  "id": "combination-chemotherapy-optimization-discrete-211102000",
+  "title": "Combination Chemotherapy Optimization with Discrete Dosing",
+  "title_ko": "알약 수와 휴약일을 반영한 항암 병용 최적화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Temitayo Ajayi et al. (2021), Combination Chemotherapy Optimization with Discrete Dosing, arXiv:2111.02000",
+    "authors": [
+      "Temitayo Ajayi",
+      "Seyedmohammadhossein Hosseinian",
+      "Andrew J. Schaefer",
+      "Clifton D. Fuller"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2111.02000",
+    "url": "https://arxiv.org/abs/2111.02000",
+    "target_ref": "arXiv:2111.02000 (math.OC)"
+  },
+  "biological_context": "Chemotherapy is one of the primary modalities of cancer treatment. Chemotherapy drug administration is a complex problem that often requires expensive clinical trials to evaluate potential regimens.",
+  "biological_context_ko": "보정한 제약과 실제 총량 제약의 차이를 구분하고 두 이산 모형의 전역 해법과 오차 경계를 제시했다.",
+  "mathematical_statement": "One way to alleviate this burden and better inform future trials is to build reliable models for drug administration. Previous chemotherapy optimization models have mainly relied on optimal control, which does not lend itself to capturing complex and vital operational constraints in chemotherapy planning involving discrete decisions, such as doses via pills and rest periods.",
+  "equations": [
+    "Pᵢ≤log S+log pᵢ ⇒ Σ exp(Pᵢ)≤S",
+    "|1−hΛ|<1 ⇔ 0<hΛ<2"
+  ],
+  "open_question": "Previous chemotherapy optimization models have mainly relied on optimal control, which does not lend itself to capturing complex and vital operational constraints in chemotherapy planning involving discrete decisions, such as doses via pills and rest periods.",
+  "open_question_ko": "알약 수와 휴약일 제약이 있는 결정론·확률 모형을 어떻게 최적화하며 이산 근사 오차는 언제 보장되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two equally weighted types with 60 cells each and a total limit of 100."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DiscreteChemoSchedule.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DiscreteChemoSchedule.lean"
+    ],
+    "certificate_script": "certificates/combination-chemotherapy-optimization-discrete-211102000/verify.py",
+    "certificate_json": "certificates/combination-chemotherapy-optimization-discrete-211102000/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Previous chemotherapy optimization models have mainly relied on optimal control, which does not lend itself to capturing complex and vital operational constraints in chemotherapy planning involving discrete decisions, such as doses via pills and rest periods.",
+      "label_ko": "알약 수와 휴약일 제약이 있는 결정론·확률 모형을 어떻게 최적화하며 이산 근사 오차는 언제 보장되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB23Analysis_v1.0.0.md",
+      "note": "확률 제약 두 곳의 부호가 달라 한 버전은 수술 가능 크기를 보장하지 못한다. 보정한 제약과 실제 총량 제약의 차이를 구분하고 두 이산 모형의 전역 해법과 오차 경계를 제시했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DiscreteChemoSchedule identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DiscreteChemoSchedule.lean",
+      "note": "모든 유한 세포형에서 합산 상한, 부호 반례와 역의 반례, 안정 영역과 모든 단계의 농도 우위 비교를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/combination-chemotherapy-optimization-discrete-211102000/verify.py",
+      "note": "동역학 차분식, 누적 오차, 로그 상한 변환과 쌍선형 완화의 차이를 검산했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 연속 제약과 지연 백혈구 식에 대해 이산 최적해의 실행 가능성과 전역 최적값 수렴은 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2111.02000",
+    "upstream_url": "https://arxiv.org/abs/2111.02000",
+    "note": "확률 제약 두 곳의 부호가 달라 한 버전은 수술 가능 크기를 보장하지 못한다. exactForwardSingleStage, MILP, stoMILP, moreEffectiveConc and nestedEulerApprox. docs/TrackB23Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Previous chemotherapy optimization models have mainly relied on optimal control, which does not lend itself to capturing complex and vital operational constraints in chemotherapy planning involving discrete decisions, such as doses via pills and rest periods.",
+    "original_statement": "One way to alleviate this burden and better inform future trials is to build reliable models for drug administration. Previous chemotherapy optimization models have mainly relied on optimal control, which does not lend itself to capturing complex and vital operational constraints in chemotherapy planning involving discrete decisions, such as doses via pills and rest periods.",
+    "location": "exactForwardSingleStage, MILP, stoMILP, moreEffectiveConc and nestedEulerApprox",
+    "scope": "All finite drugs, cell types and scenarios, dose quantization, breaks, white-cell and chance constraints, feasibility and global optimality, concentration and population stability, equality cases, Euler error and relation to the continuous model.",
+    "frozen_utc": "2026-12-19T09:25:50.613313+00:00",
+    "original_api_sha256": "071282ce3d7ae09a8cce3b45786bac1322117af9e815c320aff83174790327cb",
+    "full_text": "https://arxiv.org/src/2111.02000",
+    "source_sha256": "d7db0efa6e90980be7610497b6e19268d69b9a1de19ef4fa4fb8f6334ed88137",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 6,
+      "url": "https://openalex.org/W3210568124",
+      "doi": "https://doi.org/10.1287/ijoc.2022.0207",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB23Analysis_v1.0.0.md",
+    "remaining": "원래 연속 제약과 지연 백혈구 식에 대해 이산 최적해의 실행 가능성과 전역 최적값 수렴은 남아 있다.",
+    "comments": ""
+  }
+}

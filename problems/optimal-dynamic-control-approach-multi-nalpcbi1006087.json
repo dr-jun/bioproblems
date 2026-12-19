@@ -1,0 +1,126 @@
+{
+  "id": "optimal-dynamic-control-approach-multi-nalpcbi1006087",
+  "title": "Optimal dynamic control approach in a multi-objective therapeutic scenario: Application to drug delivery in the treatment of prostate cancer",
+  "title_ko": "전립선암 모형에서 약물 방출 시점과 억제 유지",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Irurzun-Arana I et al. (2018), Optimal dynamic control approach in a multi-objective therapeutic scenario: Application to drug delivery in the treatment of prostate cancer, PLoS computational biology",
+    "authors": [
+      "Irurzun-Arana I",
+      "Janda A",
+      "Ardanza-Trevijano S",
+      "Trocóniz IF"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pcbi.1006087",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006087",
+    "target_ref": "PLoS computational biology · PMID:29672523"
+  },
+  "biological_context": "Numerous problems encountered in computational biology can be formulated as optimization problems. In this context, optimization of drug release characteristics or dosing schedules for anticancer agents has become a prominent area not only for the development of new drugs, but also for established drugs.",
+  "biological_context_ko": "체내 총량, 억제 목표에 도달할 최소 시간, 두 단계의 경계 조건을 구분했다.",
+  "mathematical_statement": "Finding a solution to those problems is a challenging task which requires more advanced strategies like optimal control theory. In this work, we perform an optimal control analysis on a previously developed computational model for the testosterone effects of triptorelin in prostate cancer patients with the goal of finding optimal drug-release characteristics.",
+  "equations": [
+    "D′=−u",
+    "J₂=∫ TST² dt",
+    "H(u)=H(0)+(λcentral−λdepot)u"
+  ],
+  "open_question": "Finding a solution to those problems is a challenging task which requires more advanced strategies like optimal control theory.",
+  "open_question_ko": "초기 상승 상한과 투여량을 지키면서 억제 도달 시간을 줄이고 이후 280일간 억제를 유지할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two distinct nonnegative inputs with equal costates and the same instantaneous cost."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DepotTwoStageControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DepotTwoStageControl.lean"
+    ],
+    "certificate_script": "certificates/optimal-dynamic-control-approach-multi-nalpcbi1006087/verify.py",
+    "certificate_json": "certificates/optimal-dynamic-control-approach-multi-nalpcbi1006087/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Finding a solution to those problems is a challenging task which requires more advanced strategies like optimal control theory.",
+      "label_ko": "초기 상승 상한과 투여량을 지키면서 억제 도달 시간을 줄이고 이후 280일간 억제를 유지할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB23Analysis_v1.0.0.md",
+      "note": "호르몬 농도를 제곱해도 방출률의 순간 최적점은 유일하지 않을 수 있다. 체내 총량, 억제 목표에 도달할 최소 시간, 두 단계의 경계 조건을 구분했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DepotTwoStageControl identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DepotTwoStageControl.lean",
+      "note": "방출률에 대한 아핀 비교와 동점, 두 단계의 경계 모순, 수용체 자극 차이, 도달 불가능 조건과 총량 상쇄를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-dynamic-control-approach-multi-nalpcbi1006087/verify.py",
+      "note": "피드백, 약물 수지, 제어 이차도함수, 비교해와 유지 비용 범위를 검산했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "상승 제한을 포함한 최초 도달의 충분조건과 그 상태에서 280일 유지 비용을 최소화하는 전체 경로는 미해결이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1006087",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1006087",
+    "note": "호르몬 농도를 제곱해도 방출률의 순간 최적점은 유일하지 않을 수 있다. Eqs. (1)–(7), Table 1, free switching time and 280-day maintenance. docs/TrackB23Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Finding a solution to those problems is a challenging task which requires more advanced strategies like optimal control theory.",
+    "original_statement": "Finding a solution to those problems is a challenging task which requires more advanced strategies like optimal control theory. In this work, we perform an optimal control analysis on a previously developed computational model for the testosterone effects of triptorelin in prostate cancer patients with the goal of finding optimal drug-release characteristics.",
+    "location": "Eqs. (1)–(7), Table 1, free switching time and 280-day maintenance",
+    "scope": "Full depot/central/peripheral/receptor/hormone equations, phase linkage, positivity, initial flare and continuous maintenance, strict versus closed constraints, first hitting time and quadratic objective, existence and uniqueness.",
+    "frozen_utc": "2026-12-19T09:25:50.611965+00:00",
+    "original_api_sha256": "4b51bf0ded25cc58c58ee14f70d36a7552ec14a5759e51954d5427c7944d047b",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5929575.1/PMC5929575.1.xml",
+    "source_sha256": "f6ae16efa7a28ae97c183fabbb516077cdc74a2d6f1c9b83c1bff7554cb2d4ba",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 9,
+      "rcr": 0.2983635096376467,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29672523",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB23Analysis_v1.0.0.md",
+    "remaining": "상승 제한을 포함한 최초 도달의 충분조건과 그 상태에서 280일 유지 비용을 최소화하는 전체 경로는 미해결이다.",
+    "comments": ""
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "physiologically-based-pharmacokinetic-s110950151787y",
+  "title": "Physiologically-Based Pharmacokinetic and Pharmacodynamic Modeling for the Inhibition of Acetylcholinesterase by Acotiamide, A Novel Gastroprokinetic Agent for the Treatment of Functional Dyspepsia, in Rat Stomach",
+  "title_ko": "위 조직의 두 약물 저장 구획과 약효 지연",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Kazuyoshi Yoshii et al. (2015), Physiologically-Based Pharmacokinetic and Pharmacodynamic Modeling for the Inhibition of Acetylcholinesterase by Acotiamide, A Novel Gastroprokinetic Agent for the Treatment of Functional Dyspepsia, in Rat St",
+    "authors": [
+      "Kazuyoshi Yoshii",
+      "Minami Iikura",
+      "Masamichi Hirayama",
+      "Ryoko Toda",
+      "Yoshihiro Kawabata"
+    ],
+    "year": 2015,
+    "doi": "10.1007/s11095-015-1787-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11095-015-1787-y",
+    "target_ref": "Pharmaceutical Research · PMID:26350104"
+  },
+  "biological_context": "PURPOSE: Acotiamide, a gastroprokinetic agent used to treat functional dyspepsia, is transported to at least two compartments in rat stomach. However, the role of these stomach compartments in pharmacokinetics and pharmacodynamics of acotiamide remains unclear.",
+  "biological_context_ko": "보정 모형은 위 전체 농도와 약효를 결정하는 농도의 시간차를 설명한다. 이상적인 연속 자료에서 두 구획을 구별할 조건도 구했다.",
+  "mathematical_statement": "However, the role of these stomach compartments in pharmacokinetics and pharmacodynamics of acotiamide remains unclear.",
+  "equations": [
+    "Y′=kX−dY",
+    "(VCₑ+X+Y)′=Qₜ(C₁−Cₑ)+(l−d)Y",
+    "R′=kin−kout I R/(I+C_T)"
+  ],
+  "open_question": "However, the role of these stomach compartments in pharmacokinetics and pharmacodynamics of acotiamide remains unclear.",
+  "open_question_ko": "위 조직의 두 저장 구획이 관측 농도와 약효 지연에 각각 어떤 역할을 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Table I rates with one unit in the deep pool yield a nonzero balance residual."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GastricExchangeDelay.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GastricExchangeDelay.lean"
+    ],
+    "certificate_script": "certificates/physiologically-based-pharmacokinetic-s110950151787y/verify.py",
+    "certificate_json": "certificates/physiologically-based-pharmacokinetic-s110950151787y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the role of these stomach compartments in pharmacokinetics and pharmacodynamics of acotiamide remains unclear.",
+      "label_ko": "위 조직의 두 저장 구획이 관측 농도와 약효 지연에 각각 어떤 역할을 하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB23Analysis_v1.0.0.md",
+      "note": "인쇄된 저장 구획의 물질수지 오류를 찾아 양쪽 모형의 지연과 총량을 분리했다. 보정 모형은 위 전체 농도와 약효를 결정하는 농도의 시간차를 설명한다. 이상적인 연속 자료에서 두 구획을 구별할 조건도 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GastricExchangeDelay identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GastricExchangeDelay.lean",
+      "note": "인쇄식과 보정식의 총량, 표의 수치 반례, 저장량 비, 역함수 계수의 유일성 및 약효 증가 부호를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physiologically-based-pharmacokinetic-s110950151787y/verify.py",
+      "note": "세 구획 전달함수, 극점 상쇄 예외, 면적과 평균 체류시간, 원문 수치의 수지를 검산했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s11095-015-1787-y",
+    "upstream_url": "https://doi.org/10.1007/s11095-015-1787-y",
+    "note": "인쇄된 저장 구획의 물질수지 오류를 찾아 양쪽 모형의 지연과 총량을 분리했다. Fig. 2, Eqs. (1)–(9), fitted rates and response profile. docs/TrackB23Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "However, the role of these stomach compartments in pharmacokinetics and pharmacodynamics of acotiamide remains unclear.",
+    "original_statement": "However, the role of these stomach compartments in pharmacokinetics and pharmacodynamics of acotiamide remains unclear.",
+    "location": "Fig. 2, Eqs. (1)–(9), fitted rates and response profile",
+    "scope": "Both the printed and mass-balanced PK equations, concentrations versus amounts, fitted positive rates, dose response, total versus precursor observation, delay, identifiability and interpretation of the measured pharmacodynamic response.",
+    "frozen_utc": "2026-12-19T09:25:50.612167+00:00",
+    "original_api_sha256": "b02603a60daeaa018cc6db2f7a9b03028c44e0aad53f811e724be006732519ae",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4709389.1/PMC4709389.1.xml",
+    "source_sha256": "b100e078fa7b673175aaed663a9ccb5299e58ea05ef4633dd9c46f3770de73a2",
+    "impact": {
+      "provider": "NIH iCite",
+      "citations": 7,
+      "rcr": 0.3993959616480251,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=26350104",
+      "accessed": "2026-12-19"
+    },
+    "analysis": "docs/TrackB23Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}
