@@ -1,0 +1,125 @@
+{
+  "id": "phenotype-structured-tumour-immune-response-230105473",
+  "title": "A phenotype-structured model for the tumour-immune response",
+  "title_ko": "종양 세포의 형질 분포와 면역 반응의 장기 거동",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Zineb Kaid et al. (2023), A phenotype-structured model for the tumour-immune response, arXiv:2301.05473",
+    "authors": [
+      "Zineb Kaid",
+      "Camille Pouchol",
+      "Jean Clairambault"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2301.05473",
+    "url": "https://arxiv.org/abs/2301.05473",
+    "target_ref": "arXiv:2301.05473 (math.AP, q-bio.CB)"
+  },
+  "biological_context": "This paper presents a mathematical model for tumour-immune response interactions in the perspective of immunotherapy by immune checkpoint inhibitors ICIs. The model is of the nonlocal integro-differential Lotka-Volterra type, in which heterogeneity of the cell populations is taken into account by structuring variables that are continuous internal traits (aka phenotypes) present in each individual cell.",
+  "biological_context_ko": "형질이 하나로 모여도 종양의 총량은 안정된 주기로 진동할 수 있다.",
+  "mathematical_statement": "This paper presents a mathematical model for tumour-immune response interactions in the perspective of immunotherapy by immune checkpoint inhibitors ICIs. The model is of the nonlocal integro-differential Lotka-Volterra type, in which heterogeneity of the cell populations is taken into account by structuring variables that are continuous internal traits (aka phenotypes) present in each individual cell.",
+  "equations": [
+    "R′=R(1+m−R−mL−ε Eₜ[x])",
+    "L′=P−(1+R)L/2",
+    "P′=P(R−P)"
+  ],
+  "open_question": "We analyse the asymptotic behaviour of the model in the absence of treatment.",
+  "open_question_ko": "치료가 없을 때 종양 형질 분포는 언제 한 점에 모이고 언제 진동하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "m near 4, positive constant initial densities and strictly decreasing linear intrinsic fitness."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhenotypeLimitSupport.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhenotypeLimitSupport.lean"
+    ],
+    "certificate_script": "certificates/phenotype-structured-tumour-immune-response-230105473/verify.py",
+    "certificate_json": "certificates/phenotype-structured-tumour-immune-response-230105473/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We analyse the asymptotic behaviour of the model in the absence of treatment.",
+      "label_ko": "치료가 없을 때 종양 형질 분포는 언제 한 점에 모이고 언제 진동하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "약한 극한이 존재하면 소멸할 수 없음을 보였고 형질 선택과 지속 진동이 함께 일어나는 예를 구했다. 형질이 하나로 모여도 종양의 총량은 안정된 주기로 진동할 수 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PhenotypeLimitSupport identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhenotypeLimitSupport.lean",
+      "note": "평형식과 성장률 부등식, 유일한 최고점, 지수 감쇠 및 특성다항식 분해를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/phenotype-structured-tumour-immune-response-230105473/verify.py",
+      "note": "평형의 야코비 행렬, 고유값 횡단 속도, 비선형 진동의 첫 리아푸노프 계수와 형질별 비율을 검증했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "일반 양의 커널과 초기자료를 수렴 영역과 진동 영역으로 분류하는 문제 및 원문 수치 사례의 장기 극한은 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2301.05473",
+    "upstream_url": "https://arxiv.org/abs/2301.05473",
+    "note": "약한 극한이 존재하면 소멸할 수 없음을 보였고 형질 선택과 지속 진동이 함께 일어나는 예를 구했다. Asymptotic analysis, H4, H3, H2 and H2-tilde, thm_pricnipal, thm_secondary, conclusions. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "We analyse the asymptotic behaviour of the model in the absence of treatment.",
+    "original_statement": "This paper presents a mathematical model for tumour-immune response interactions in the perspective of immunotherapy by immune checkpoint inhibitors ICIs. The model is of the nonlocal integro-differential Lotka-Volterra type, in which heterogeneity of the cell populations is taken into account by structuring variables that are continuous internal traits (aka phenotypes) present in each individual cell.",
+    "location": "Asymptotic analysis, H4, H3, H2 and H2-tilde, thm_pricnipal, thm_secondary, conclusions",
+    "scope": "Both innate and adaptive positive continuous kernels. Separate conditional weak-limit characterizations under unique maximizers from the explicit question on convergence versus oscillation, the zero limit and numerical regime claims.",
+    "frozen_utc": "2026-12-19T09:01:36.669799+00:00",
+    "original_api_sha256": "65e536f4d1af840ac5a5cc6d8a7de8c627e3f84c4b0240f82c5a022df68754b7",
+    "full_text": "https://arxiv.org/src/2301.05473",
+    "source_sha256": "6ec1e6239405829f515674fcd11707bd69124b632034fcab2168b02b76697314",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 10,
+      "url": "https://openalex.org/W4316096538",
+      "doi": "https://doi.org/10.1051/mmnp/2023025",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "일반 양의 커널과 초기자료를 수렴 영역과 진동 영역으로 분류하는 문제 및 원문 수치 사례의 장기 극한은 남아 있다.",
+    "comments": ""
+  }
+}

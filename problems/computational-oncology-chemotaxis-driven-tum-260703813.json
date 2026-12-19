@@ -1,0 +1,119 @@
+{
+  "id": "computational-oncology-chemotaxis-driven-tum-260703813",
+  "title": "Computational Oncology of Chemotaxis-Driven Tumour--Immune Spatial Patterning and Stability",
+  "title_ko": "종양이 사라진 상태의 안정성 경계와 공존 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "development",
+    "immunology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Zonghao Liu et al. (2026), Computational Oncology of Chemotaxis-Driven Tumour--Immune Spatial Patterning and Stability, arXiv:2607.03813",
+    "authors": [
+      "Zonghao Liu",
+      "Jiguang Yu",
+      "Lei Su",
+      "Louis Shuo Wang",
+      "Yang Du",
+      "Jingfeng Liu"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2607.03813",
+    "url": "https://arxiv.org/abs/2607.03813",
+    "target_ref": "arXiv:2607.03813 (math.AP, math.NA)"
+  },
+  "biological_context": "We develop a reaction--diffusion--chemotaxis model for spatial tumour--immune--chemokine dynamics that couples logistic tumour growth, immune-mediated killing, chemokine-dependent immune recruitment, chemotactic migration, and signal production. For the nondimensional system, we establish local classical solvability, nonnegativity, a uniform tumour-density bound, and global mass estimates for the immune and chemokine components.",
+  "biological_context_ko": "신호의 두 생성률이 모두 0이면 스칼라 방정식에 내부 근이 있어도 신호 농도는 0이다. 이 경우를 포함한 필요충분조건을 구했다.",
+  "mathematical_statement": "We develop a reaction--diffusion--chemotaxis model for spatial tumour--immune--chemokine dynamics that couples logistic tumour growth, immune-mediated killing, chemokine-dependent immune recruitment, chemotactic migration, and signal production. For the nondimensional system, we establish local classical solvability, nonnegativity, a uniform tumour-density bound, and global mass estimates for the immune and chemokine components.",
+  "equations": [
+    "λu(q)=1−σ₀/δ−d₁q",
+    "P(u)=(σ₀−(δ+βu)(1−u))(ℓ+N)+σ₁N",
+    "N=u(α+γ(1−u))"
+  ],
+  "open_question": "The tumour-free equilibrium is stable precisely when the baseline immune-control index satisfies \\(σ_0/δ>1\\), whereas positive homogeneous coexistence is characterized by a scalar nonlinear equation.",
+  "open_question_ko": "무종양 평형의 선형 안정성은 어디서 바뀌며 균일한 양의 공존 상태는 언제 생기는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit diffusion, degradation and immune loss with baseline 1/2. Switching on α=1 restores positive signal."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourImmuneInvasion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourImmuneInvasion.lean"
+    ],
+    "certificate_script": "certificates/computational-oncology-chemotaxis-driven-tum-260703813/verify.py",
+    "certificate_json": "certificates/computational-oncology-chemotaxis-driven-tum-260703813/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The tumour-free equilibrium is stable precisely when the baseline immune-control index satisfies \\(σ_0/δ>1\\), whereas positive homogeneous coexistence is characterized by a scalar nonlinear equation.",
+      "label_ko": "무종양 평형의 선형 안정성은 어디서 바뀌며 균일한 양의 공존 상태는 언제 생기는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "선형 침입 경계는 맞지만 세 성분이 모두 양수라는 공존 존재 명제는 반례가 있다. 신호의 두 생성률이 모두 0이면 스칼라 방정식에 내부 근이 있어도 신호 농도는 0이다. 이 경우를 포함한 필요충분조건을 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumourImmuneInvasion identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourImmuneInvasion.lean",
+      "note": "모드별 임계값과 등호, 분모 제거, 중간값 정리, 무생성 반례와 엄격한 양성 조건을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-oncology-chemotaxis-driven-tum-260703813/verify.py",
+      "note": "세 고유값의 인수분해, 4차 이하 다항식, 두 내부 근 예시와 중립점 궤적을 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2607.03813",
+    "upstream_url": "https://arxiv.org/abs/2607.03813",
+    "note": "선형 침입 경계는 맞지만 세 성분이 모두 양수라는 공존 존재 명제는 반례가 있다. nondim-model, nondim-noflux, thm:tumour-free-threshold, prop:coexistence-equilibria. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "The tumour-free equilibrium is stable precisely when the baseline immune-control index satisfies \\(σ_0/δ>1\\), whereas positive homogeneous coexistence is characterized by a scalar nonlinear equation.",
+    "original_statement": "We develop a reaction--diffusion--chemotaxis model for spatial tumour--immune--chemokine dynamics that couples logistic tumour growth, immune-mediated killing, chemokine-dependent immune recruitment, chemotactic migration, and signal production. For the nondimensional system, we establish local classical solvability, nonnegativity, a uniform tumour-density bound, and global mass estimates for the immune and chemokine components.",
+    "location": "nondim-model, nondim-noflux, thm:tumour-free-threshold, prop:coexistence-equilibria",
+    "scope": "Smooth bounded domain, no flux, positive diffusions, δ and ℓ positive, remaining coefficients nonnegative. Resolve all Neumann modes, equality, attraction interpretation, coexistence equation including zero production and all roots in (0,1).",
+    "frozen_utc": "2026-12-19T09:01:36.669259+00:00",
+    "original_api_sha256": "dc7d0fef00a0362c1abbadbfcc7d127719fae60e37d7524a151614dfc2bb4594",
+    "full_text": "https://arxiv.org/src/2607.03813",
+    "source_sha256": "8ad405c05766e49a4259332593e5c0bf692e991854115aa2f35c388e49bc887a",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 16,
+      "url": "https://openalex.org/W7167583904",
+      "doi": "https://doi.org/10.3390/bioengineering13080952",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}

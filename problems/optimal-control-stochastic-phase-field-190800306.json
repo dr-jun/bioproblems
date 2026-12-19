@@ -1,0 +1,122 @@
+{
+  "id": "optimal-control-stochastic-phase-field-190800306",
+  "title": "Optimal control of stochastic phase-field models related to tumor growth",
+  "title_ko": "불확실한 종양 성장에서 두 치료 제어의 최적 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Carlo Orrieri et al. (2019), Optimal control of stochastic phase-field models related to tumor growth, arXiv:1908.00306",
+    "authors": [
+      "Carlo Orrieri",
+      "Elisabetta Rocca",
+      "Luca Scarpa"
+    ],
+    "year": 2019,
+    "doi": "10.1051/cocv/2020022",
+    "arxiv": "1908.00306",
+    "url": "https://arxiv.org/abs/1908.00306",
+    "target_ref": "arXiv:1908.00306 (math.AP, math.OC)"
+  },
+  "biological_context": "We study a stochastic phase-field model for tumor growth dynamics coupling a stochastic Cahn-Hilliard equation for the tumor phase parameter with a stochastic reaction-diffusion equation governing the nutrient proportion. We prove strong well-posedness of the system in a general framework through monotonicity and stochastic compactness arguments.",
+  "biological_context_ko": "종단 오차 항을 복원해도 두 번째 독립 잡음에서 오는 변동을 첫 잡음만으로 표현할 수 없다.",
+  "mathematical_statement": "We study a stochastic phase-field model for tumor growth dynamics coupling a stochastic Cahn-Hilliard equation for the tumor phase parameter with a stochastic reaction-diffusion equation governing the nutrient proportion. We prove strong well-posedness of the system in a general framework through monotonicity and stochastic compactness arguments.",
+  "equations": [
+    "J ≥ E[(e²+U²+W²)/2] ≥ 1/4",
+    "π(T)=β₂(φ(T)−φT)+β₃/2"
+  ],
+  "open_question": "We introduce then suitable controls representing the concentration of cytotoxic drugs administered in medical treatment and we analyze a related optimal control problem.",
+  "open_question_ko": "무작위성이 있는 종양 모형에서 최적 제어의 존재와 두 약물의 일차 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The constant adapted controls (1/2,0) attain the Jensen bound."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StochasticTumourVariations.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StochasticTumourVariations.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-stochastic-phase-field-190800306/verify.py",
+    "certificate_json": "certificates/optimal-control-stochastic-phase-field-190800306/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We introduce then suitable controls representing the concentration of cytotoxic drugs administered in medical treatment and we analyze a related optimal control problem.",
+      "label_ko": "무작위성이 있는 종양 모형에서 최적 제어의 존재와 두 약물의 일차 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "최적쌍에서도 인쇄된 약한 수반식이 일차 조건을 깨뜨리는 반례를 얻었다. 종단 오차 항을 복원해도 두 번째 독립 잡음에서 오는 변동을 첫 잡음만으로 표현할 수 없다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "StochasticTumourVariations identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StochasticTumourVariations.lean",
+      "note": "평균 비용의 전역 하한, 최솟점, 잘못된 변분 부호와 보정, 직교성과 분산의 모순을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-stochastic-phase-field-190800306/verify.py",
+      "note": "제곱 완성, 균일 해, 종단 오차 미분, 보정 수반해 및 잡음 공분산의 대수식을 검증했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 무작위 자료에서 완화 최적해 존재와 두 잡음을 모두 쓰는 보정 수반계의 정칙성 및 쌍대성은 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1908.00306",
+    "upstream_url": "https://arxiv.org/abs/1908.00306",
+    "note": "최적쌍에서도 인쇄된 약한 수반식이 일차 조건을 깨뜨리는 반례를 얻었다. Equations eq:1–eq:init, th:4–th:9, lin1–lin3, ad1–ad3. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "We introduce then suitable controls representing the concentration of cytotoxic drugs administered in medical treatment and we analyze a related optimal control problem.",
+    "original_statement": "We study a stochastic phase-field model for tumor growth dynamics coupling a stochastic Cahn-Hilliard equation for the tumor phase parameter with a stochastic reaction-diffusion equation governing the nutrient proportion. We prove strong well-posedness of the system in a general framework through monotonicity and stochastic compactness arguments.",
+    "location": "Equations eq:1–eq:init, th:4–th:9, lin1–lin3, ad1–ad3",
+    "scope": "A1–A7 and all strengthened control assumptions. Separate relaxed existence from the necessary condition for strict admissible adapted optima. Preserve nutrient coupling, stochastic integrals, admissibility filtration, both tracking terms and all allowed zero costs.",
+    "frozen_utc": "2026-12-19T09:01:36.668818+00:00",
+    "original_api_sha256": "2cfc360283a7e197f825ef9249c3622d9692e28d56def417274bf1ac7bfcaebf",
+    "full_text": "https://arxiv.org/src/1908.00306",
+    "source_sha256": "bbdce892f795946869ee040a6de9c0816c228b31cc51c6c03e36e444e82d30be",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 19,
+      "url": "https://openalex.org/W2966254017",
+      "doi": "https://doi.org/10.1051/cocv/2020022",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "전체 무작위 자료에서 완화 최적해 존재와 두 잡음을 모두 쓰는 보정 수반계의 정칙성 및 쌍대성은 남아 있다.",
+    "comments": ""
+  }
+}

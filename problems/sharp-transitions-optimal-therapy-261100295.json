@@ -1,0 +1,110 @@
+{
+  "id": "sharp-transitions-optimal-therapy-261100295",
+  "title": "Sharp transitions between optimal therapy regimes reveal robust dosing strategies against drug-induced persistence",
+  "title_ko": "가역적 약물 내성에서 저농도·간헐 전략이 유리한 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Einar Bjarki Gunnarsson (2026), Sharp transitions between optimal therapy regimes reveal robust dosing strategies against drug-induced persistence, arXiv (q-bio.PE)",
+    "authors": [
+      "Einar Bjarki Gunnarsson"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2611.00295",
+    "url": "https://arxiv.org/abs/2611.00295",
+    "target_ref": "arXiv:2611.00295 (q-bio.PE)"
+  },
+  "biological_context": "Anti-cancer drug treatment can induce tumor cells to adopt reversible drug-tolerant persister states, facilitating resistance evolution and eventual treatment failure. Although low-dose and intermittent therapies have been proposed as alternatives to maximum tolerated dose (MTD) therapy in this setting, it remains unclear when and why these strategies are optimal.",
+  "biological_context_ko": "같은 평균 살상 효과에서도 약물에 대한 두 전환율의 반응에 따라 유리한 전략이 바뀐다. 두 효과가 반대여도 판정할 수 있다.",
+  "mathematical_statement": "To address this question, we develop a mathematical model of drug-induced persistence where the drug can promote switching to a drug-tolerant state or inhibit reversions to sensitivity in a dose-dependent manner.",
+  "equations": [
+    "σ=(A+D+√((A−D)²+4BC))/2",
+    "σ≤z ⇔ 2z≥A+D and (z−A)(z−D)≥BC"
+  ],
+  "open_question": "Although low-dose and intermittent therapies have been proposed as alternatives to maximum tolerated dose (MTD) therapy in this setting, it remains unclear when and why these strategies are optimal.",
+  "open_question_ko": "내성으로의 전환과 복귀를 약물이 바꿀 때 저농도 또는 간헐 전략이 최대 농도보다 유리한 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Baseline rates, finite dose cap 1000, competing strategies (10,1) and (1000,3/4) under two different switching profiles."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PersisterSpectralChoice.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PersisterSpectralChoice.lean"
+    ],
+    "certificate_script": "certificates/sharp-transitions-optimal-therapy-261100295/verify.py",
+    "certificate_json": "certificates/sharp-transitions-optimal-therapy-261100295/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although low-dose and intermittent therapies have been proposed as alternatives to maximum tolerated dose (MTD) therapy in this setting, it remains unclear when and why these strategies are optimal.",
+      "label_ko": "내성으로의 전환과 복귀를 약물이 바꿀 때 저농도 또는 간헐 전략이 최대 농도보다 유리한 조건은 무엇인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "짧은 주기 극한에서 개인별 최적 전략을 구분하는 필요충분 판정식을 도출했다. 같은 평균 살상 효과에서도 약물에 대한 두 전환율의 반응에 따라 유리한 전략이 바뀐다. 두 효과가 반대여도 판정할 수 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PersisterSpectralChoice identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PersisterSpectralChoice.lean",
+      "note": "최대 고유값의 준위 조건, 판별식의 이차식화, 꼭짓점과 척도 순서, 동일 효과 곡선을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/sharp-transitions-optimal-therapy-261100295/verify.py",
+      "note": "평균 행렬식, 곡선과 극한, 저농도 및 간헐 방식이 최대 농도 연속 방식보다 엄격히 작은 두 예를 유리수로 검증했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2611.00295",
+    "upstream_url": "https://arxiv.org/abs/2611.00295",
+    "note": "짧은 주기 극한에서 개인별 최적 전략을 구분하는 필요충분 판정식을 도출했다. Results, Methods: long-run growth, Supplementary Note 1, eq:cphicurve. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Although low-dose and intermittent therapies have been proposed as alternatives to maximum tolerated dose (MTD) therapy in this setting, it remains unclear when and why these strategies are optimal.",
+    "original_statement": "To address this question, we develop a mathematical model of drug-induced persistence where the drug can promote switching to a drug-tolerant state or inhibit reversions to sensitivity in a dose-dependent manner.",
+    "location": "Results, Methods: long-run growth, Supplementary Note 1, eq:cphicurve",
+    "scope": "Long-run growth of the two-state system in the short-cycle limit, continuous and intermittent schedules, finite dose cap and infinite-dose limits, Hill-scale ordering, including combined changes. Keep alternative switching laws, tie boundaries and distinguish finite-cycle or virtual-cohort extrapolations.",
+    "frozen_utc": "2026-12-19T09:01:36.671805+00:00",
+    "original_api_sha256": "8b2680b090dec915524f0b67297833a0d28e3ab5c1757d661e3c127be0950275",
+    "full_text": "https://arxiv.org/src/2611.00295",
+    "source_sha256": "5b95b1af0e86c9ce041d4bfc0fa827612c7ac4557edcedef64b85eb4c64b9feb",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 0,
+      "url": "https://openalex.org/W7225164520",
+      "doi": "https://doi.org/10.48550/arxiv.2611.00295",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": "개별 최적화에 대한 독립적인 판정법이다. 모수 분포에 대한 로그 평균 목적식 eq:optproblem, 재발시각 및 유한 주기 효과는 다른 목적함수다. 가상 코호트의 수치 순위를 재현했다는 주장은 하지 않는다."
+  }
+}

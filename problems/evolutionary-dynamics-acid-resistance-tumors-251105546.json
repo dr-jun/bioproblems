@@ -1,0 +1,125 @@
+{
+  "id": "evolutionary-dynamics-acid-resistance-tumors-251105546",
+  "title": "Evolutionary Dynamics of Acid Resistance in Tumors: A Mathematical Model",
+  "title_ko": "종양의 산성 환경과 내성 세포의 전환",
+  "discipline": "evolution",
+  "cross_disciplines": [
+    "oncology",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Prithvi Anickode & Fabio Milner (2025), Evolutionary Dynamics of Acid Resistance in Tumors: A Mathematical Model, arXiv:2511.05546",
+    "authors": [
+      "Prithvi Anickode",
+      "Fabio Milner"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2511.05546",
+    "url": "https://arxiv.org/abs/2511.05546",
+    "target_ref": "arXiv:2511.05546 (q-bio.TO)"
+  },
+  "biological_context": "Acidosis in tumors arises from reprogrammed metabolism and compromised vasculature, creating a harsh, acidic microenvironment that drives the evolutionary selection of acid-resistant cell phenotypes. A mathematical model is proposed to integrate phenotypic evolution, microenvironmental acidification, and tumor density dynamics.",
+  "biological_context_ko": "내성 전환이 빠른 경우에도 같은 제거율·보호율에서 서로 다른 장기 상태가 가능하다. 한 초기값으로 그린 곡선과 전체 평형 집합은 구별해야 한다.",
+  "mathematical_statement": "A mathematical model is proposed to integrate phenotypic evolution, microenvironmental acidification, and tumor density dynamics. Numerical simulations across biologically relevant parameter regimes lead to identifying two therapeutically targetable parameters as critical bifurcation parameters for resistance evolution: baseline acid clearance rate and a protection factor representing acid-resistance machinery effectiveness.",
+  "equations": [
+    "x′=x(1−x)S+μ(1−x)−νx",
+    "n=1−(1−φx)dS(h)/r",
+    "γ₀=α n(1+βx)Kg(1+ηn)/((Kg+h)(h−1))"
+  ],
+  "open_question": "Numerical simulations across biologically relevant parameter regimes lead to identifying two therapeutically targetable parameters as critical bifurcation parameters for resistance evolution: baseline acid clearance rate and a protection factor representing acid-resistance machinery effectiveness.",
+  "open_question_ko": "산의 제거 속도와 세포 보호 효과를 바꾸면 내성 비율이 급변하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Published 50×50 sweep at indices (22,45) from zero, with a second check in each plasticity regime."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AcidResistanceEquilibria.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AcidResistanceEquilibria.lean"
+    ],
+    "certificate_script": "certificates/evolutionary-dynamics-acid-resistance-tumors-251105546/verify.py",
+    "certificate_json": "certificates/evolutionary-dynamics-acid-resistance-tumors-251105546/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Numerical simulations across biologically relevant parameter regimes lead to identifying two therapeutically targetable parameters as critical bifurcation parameters for resistance evolution: baseline acid clearance rate and a protection factor representing acid-resistance machinery effectiveness.",
+      "label_ko": "산의 제거 속도와 세포 보호 효과를 바꾸면 내성 비율이 급변하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "원문의 고가소성 격자 한 점에서 안정한 양의 평형이 적어도 두 개임을 보였다. 내성 전환이 빠른 경우에도 같은 제거율·보호율에서 서로 다른 장기 상태가 가능하다. 한 초기값으로 그린 곡선과 전체 평형 집합은 구별해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "AcidResistanceEquilibria identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AcidResistanceEquilibria.lean",
+      "note": "내성률의 유일성, 소멸점 부호, 양의 밀도식과 산 균형식, 세 근의 존재에 쓰는 중간값 정리 및 원식 반례를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/evolutionary-dynamics-acid-resistance-tumors-251105546/verify.py",
+      "note": "정확한 유리수 구간으로 세 조건의 평형 아홉 개를 각각 포함하는 서로 다른 구간을 구하고 야코비 삼차식의 안정·불안정 부호와 보고된 상태의 잔차를 검증했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 지수 기재에 따른 전체 분기 곡선, 중립 고유값에서의 비선형 안정성 및 지정 초기조건이 선택하는 가지의 전역 판정이 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2511.05546",
+    "upstream_url": "https://arxiv.org/abs/2511.05546",
+    "note": "원문의 고가소성 격자 한 점에서 안정한 양의 평형이 적어도 두 개임을 보였다. eq:model through eq:avgdeath, equilibria and numerical simulations, regimes A and B. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "Numerical simulations across biologically relevant parameter regimes lead to identifying two therapeutically targetable parameters as critical bifurcation parameters for resistance evolution: baseline acid clearance rate and a protection factor representing acid-resistance machinery effectiveness.",
+    "original_statement": "A mathematical model is proposed to integrate phenotypic evolution, microenvironmental acidification, and tumor density dynamics. Numerical simulations across biologically relevant parameter regimes lead to identifying two therapeutically targetable parameters as critical bifurcation parameters for resistance evolution: baseline acid clearance rate and a protection factor representing acid-resistance machinery effectiveness.",
+    "location": "eq:model through eq:avgdeath, equilibria and numerical simulations, regimes A and B",
+    "scope": "Nonnegative tumour density, resistant fraction [0,1], acidity at least one, stress switching and reversal. Audit interior and tumour-free equilibria, local stability, both plasticity regimes, one- and two-parameter sweeps and the conjectured absence of folds.",
+    "frozen_utc": "2026-12-19T09:01:36.672535+00:00",
+    "original_api_sha256": "e3074a8a64003a8354d33451f88c899d1a9dd6b8e8e89e496e2ed1428a8ea6b9",
+    "full_text": "https://arxiv.org/src/2511.05546",
+    "source_sha256": "d1debd63d59e2de631934ac60506622df8f5a94ebad1ac07d57028e742c49ac7",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 0,
+      "url": "https://openalex.org/W7125815663",
+      "doi": "https://doi.org/10.3934/mbe.2026023",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "두 지수 기재에 따른 전체 분기 곡선, 중립 고유값에서의 비선형 안정성 및 지정 초기조건이 선택하는 가지의 전역 판정이 남았다.",
+    "comments": ""
+  }
+}

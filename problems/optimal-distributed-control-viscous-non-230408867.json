@@ -1,0 +1,109 @@
+{
+  "id": "optimal-distributed-control-viscous-non-230408867",
+  "title": "Optimal distributed control for a viscous non-local tumour growth model",
+  "title_ko": "방사선과 약물의 복합 치료에 최적해가 존재할 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 85,
+  "source": {
+    "citation": "Matteo Fornoni (2023), Optimal distributed control for a viscous non-local tumour growth model, arXiv:2304.08867",
+    "authors": [
+      "Matteo Fornoni"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2304.08867",
+    "url": "https://arxiv.org/abs/2304.08867",
+    "target_ref": "arXiv:2304.08867 (math.AP, math.OC)"
+  },
+  "biological_context": "In this paper, we address an optimal distributed control problem for a non-local model of phase-field type, describing the evolution of tumour cells in presence of a nutrient. The model couples a non-local and viscous Cahn-Hilliard equation for the phase parameter with a reaction-diffusion equation for the nutrient.",
+  "biological_context_ko": "최소 투여량이 시간에 따른 제어 노름 상한과 충돌하는 적법한 자료를 구성했다. 허용 집합이 비지 않는 경우의 조건부 최적성은 유지된다.",
+  "mathematical_statement": "In this paper, we address an optimal distributed control problem for a non-local model of phase-field type, describing the evolution of tumour cells in presence of a nutrient. The model couples a non-local and viscous Cahn-Hilliard equation for the phase parameter with a reaction-diffusion equation for the nutrient.",
+  "equations": [
+    "‖u‖²_H¹ = ∫(u²+|∂tu|²) ≥ |Ω|T L²"
+  ],
+  "open_question": "The optimal control problem aims at finding a therapy, encoded as a source term in the system, both in the form of radiotherapy and chemotherapy, which could lead to the evolution of the phase variable towards a desired final target.",
+  "open_question_ko": "공간별로 방사선과 약물을 조절하는 문제의 가정은 최적해의 존재를 보장하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Ordered boxes [1,2] and [0,1], unit cylinder and M=1/2. Constant u=1 is feasible exactly from M=1 onwards."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NonlocalTherapyFeasibility.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NonlocalTherapyFeasibility.lean"
+    ],
+    "certificate_script": "certificates/optimal-distributed-control-viscous-non-230408867/verify.py",
+    "certificate_json": "certificates/optimal-distributed-control-viscous-non-230408867/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The optimal control problem aims at finding a therapy, encoded as a source term in the system, both in the form of radiotherapy and chemotherapy, which could lead to the evolution of the phase variable towards a desired final target.",
+      "label_ko": "공간별로 방사선과 약물을 조절하는 문제의 가정은 최적해의 존재를 보장하는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "가정만으로는 허용되는 치료 자체가 존재하지 않을 수 있다. 최소 투여량이 시간에 따른 제어 노름 상한과 충돌하는 적법한 자료를 구성했다. 허용 집합이 비지 않는 경우의 조건부 최적성은 유지된다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "NonlocalTherapyFeasibility identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NonlocalTherapyFeasibility.lean",
+      "note": "정규화한 에너지 모순, 일정한 하한에서의 정확한 가능 조건, 경계 달성과 두 변분의 결합을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-distributed-control-viscous-non-230408867/verify.py",
+      "note": "제어 에너지의 제곱 분해, 퍼텐셜 강제성, 비용 미분과 두 입력 부호를 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2304.08867",
+    "upstream_url": "https://arxiv.org/abs/2304.08867",
+    "note": "가정만으로는 허용되는 치료 자체가 존재하지 않을 수 있다. CP, C1–C4, ass:coeff through ass:fc0, ass:j2 through ass:initial2, thm:excont, thm:optcond. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "The optimal control problem aims at finding a therapy, encoded as a source term in the system, both in the form of radiotherapy and chemotherapy, which could lead to the evolution of the phase variable towards a desired final target.",
+    "original_statement": "In this paper, we address an optimal distributed control problem for a non-local model of phase-field type, describing the evolution of tumour cells in presence of a nutrient. The model couples a non-local and viscous Cahn-Hilliard equation for the phase parameter with a reaction-diffusion equation for the nutrient.",
+    "location": "CP, C1–C4, ass:coeff through ass:fc0, ass:j2 through ass:initial2, thm:excont, thm:optcond",
+    "scope": "Full constrained CP with H¹ bound M, pointwise boxes for u and v, all printed structural and data hypotheses, C1–C4, target tracking, optimal existence and conditional first-order inequality. Do not assume nonemptiness without checking it.",
+    "frozen_utc": "2026-12-19T09:01:36.669440+00:00",
+    "original_api_sha256": "e2b69d009a185f6a6bd73223db3e2b199e1108fa3937e14a67d21205161eb237",
+    "full_text": "https://arxiv.org/src/2304.08867",
+    "source_sha256": "a61dbcee0b600178214b6b69ab3c831bdbf3c936dc28401af5ef10ac9639f10f",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 12,
+      "url": "https://openalex.org/W4389054143",
+      "doi": "https://doi.org/10.1007/s00245-023-10076-4",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}

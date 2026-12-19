@@ -1,0 +1,112 @@
+{
+  "id": "optimal-control-treatment-time-diffuse-160800488",
+  "title": "Optimal control of treatment time in a diffuse interface model of tumor growth",
+  "title_ko": "종양 치료 기간과 약물 농도의 동시 최적화",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Harald Garcke et al. (2016), Optimal control of treatment time in a diffuse interface model of tumor growth, arXiv:1608.00488",
+    "authors": [
+      "Harald Garcke",
+      "Kei-Fong Lam",
+      "Elisabetta Rocca"
+    ],
+    "year": 2016,
+    "doi": null,
+    "arxiv": "1608.00488",
+    "url": "https://arxiv.org/abs/1608.00488",
+    "target_ref": "arXiv:1608.00488 (math.OC, math.AP)"
+  },
+  "biological_context": "We consider an optimal control problem for a diffuse interface model of tumor growth. The state equations couples a Cahn-Hilliard equation and a reaction-diffusion equation, which models the growth of a tumor in the presence of a nutrient and surrounded by host tissue.",
+  "biological_context_ko": "고정 기간 전체의 약물 비용은 치료 종료 시각을 바꿔도 변하지 않는다. 종료 뒤 최적 농도는 0이다. 원문의 중간 미분식과 문제 표시의 열린 구간 표기에 각각 반례가 있다.",
+  "mathematical_statement": "We consider an optimal control problem for a diffuse interface model of tumor growth. The state equations couples a Cahn-Hilliard equation and a reaction-diffusion equation, which models the growth of a tumor in the presence of a nutrient and surrounded by host tissue.",
+  "equations": [
+    "Jr = βu‖u‖²/2 + βT τ + βQ∫₀^τ Q/2 + ∫_{τ−r}^τ H/(2r)",
+    "u = clip(α h(φ) p / βu, 0, 1)"
+  ],
+  "open_question": "We consider an optimal control problem for a diffuse interface model of tumor growth.",
+  "open_question_ko": "세포독성 약물의 농도와 종료 시각을 함께 고를 때 어느 조건이 필요한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit volume, T=1, smooth constant controls, only positive time and control costs."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FreeHorizonTumourCost.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FreeHorizonTumourCost.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-treatment-time-diffuse-160800488/verify.py",
+    "certificate_json": "certificates/optimal-control-treatment-time-diffuse-160800488/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We consider an optimal control problem for a diffuse interface model of tumor growth.",
+      "label_ko": "세포독성 약물의 농도와 종료 시각을 함께 고를 때 어느 조건이 필요한가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB21Analysis_v1.0.0.md",
+      "note": "닫힌 종료 구간에 대해 존재와 두 일차 필요조건을 재검증했다. 고정 기간 전체의 약물 비용은 치료 종료 시각을 바꿔도 변하지 않는다. 종료 뒤 최적 농도는 0이다. 원문의 중간 미분식과 문제 표시의 열린 구간 표기에 각각 반례가 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "FreeHorizonTumourCost identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FreeHorizonTumourCost.lean",
+      "note": "이동 창의 도함수, 고정 비용 반례, 열린 구간의 실패, 두 끝과 내부의 변분 부호, 닫힌 상자로의 유일한 사영을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-treatment-time-diffuse-160800488/verify.py",
+      "note": "고정 비용과 두 끝점의 차, 음의 시각 연장, 선형화된 두 성분의 전치 및 입력 부호를 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1608.00488",
+    "upstream_url": "https://arxiv.org/abs/1608.00488",
+    "note": "닫힌 종료 구간에 대해 존재와 두 일차 필요조건을 재검증했다. OCProblem, Assumptions A1–A4 and regularityU, time derivative theorem, FONC:u and FONC:tau. docs/TrackB21Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-19",
+  "scope_audit": {
+    "original_question": "We consider an optimal control problem for a diffuse interface model of tumor growth.",
+    "original_statement": "We consider an optimal control problem for a diffuse interface model of tumor growth. The state equations couples a Cahn-Hilliard equation and a reaction-diffusion equation, which models the growth of a tumor in the presence of a nutrient and surrounded by host tissue.",
+    "location": "OCProblem, Assumptions A1–A4 and regularityU, time derivative theorem, FONC:u and FONC:tau",
+    "scope": "Original relaxed moving window r>0, fixed horizon control cost, admissible box, free stopping time in [0,T]. Keep stated regularity for existence and for each first variation, the pre-zero extension, endpoint signs and adjoint elimination. Distinguish the introductory unrelaxed objective.",
+    "frozen_utc": "2026-12-19T09:01:36.668412+00:00",
+    "original_api_sha256": "b9b074d10b40f23c887cbe47588b911509dd9bf2808a699060e066c2c652423b",
+    "full_text": "https://arxiv.org/src/1608.00488",
+    "source_sha256": "f6d81e876d6fc0ceae2f16871401a2975d001d974a96173b2a875195b25fbfc6",
+    "impact": {
+      "provider": "OpenAlex",
+      "citations": 90,
+      "url": "https://openalex.org/W2483737390",
+      "doi": "https://doi.org/10.1007/s00245-017-9414-4",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB21Analysis_v1.0.0.md",
+    "remaining": "",
+    "comments": ""
+  }
+}
