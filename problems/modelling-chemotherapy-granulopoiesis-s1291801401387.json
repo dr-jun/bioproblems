@@ -1,0 +1,125 @@
+{
+  "id": "modelling-chemotherapy-granulopoiesis-s1291801401387",
+  "title": "Modelling chemotherapy effects on granulopoiesis",
+  "title_ko": "항암제에 따른 과립구 감소의 시간 지연",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Sibylle Schirm et al. (2014), Modelling chemotherapy effects on granulopoiesis, BMC systems biology",
+    "authors": [
+      "Sibylle Schirm",
+      "Christoph Engel",
+      "Markus Loeffler",
+      "Markus Scholz"
+    ],
+    "year": 2014,
+    "doi": "10.1186/s12918-014-0138-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-014-0138-7",
+    "target_ref": "BMC systems biology · PMID:25539928"
+  },
+  "biological_context": "Although the growth-factor G-CSF is widely used to prevent granulotoxic side effects of cytotoxic chemotherapies, its optimal use is still unknown since treatment outcome depends on many parameters such as dosing and timing of chemotherapies, pharmaceutical derivative of G-CSF used and individual risk factors. We showed in the past that a pharmacokinetic and -dynamic model of G-CSF and human granulopoiesis can be used to predict the performance of yet…",
+  "biological_context_ko": "4단계 지연을 통과하는 단위 입력의 평균 지연은 4/k, 순간 입력의 정점은 3/k다. 유한한 주입 시간은 정점을 더 늦춘다.",
+  "mathematical_statement": "Although the growth-factor G-CSF is widely used to prevent granulotoxic side effects of cytotoxic chemotherapies, its optimal use is still unknown since treatment outcome depends on many parameters such as dosing and timing of chemotherapies, pharmaceutical derivative of G-CSF used and individual risk factors.",
+  "equations": [
+    "g(t)=k⁴t³ exp(−kt)/6",
+    "out_h(t)=[F(t)−F(t−h)]/h"
+  ],
+  "open_question": "Although the growth-factor G-CSF is widely used to prevent granulotoxic side effects of cytotoxic chemotherapies, its optimal use is still unknown since treatment outcome depends on many parameters such as dosing and timing of chemotherapies, pharmaceutical derivative of G-CSF used and individual risk factors.",
+  "open_question_ko": "항암제의 지연 독성과 성장인자 투여 시점은 과립구 감소에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit impulse with k=1 has strictly positive output and zero derivative at time 3."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GranulocyteToxicityKernel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GranulocyteToxicityKernel.lean"
+    ],
+    "certificate_script": "certificates/modelling-chemotherapy-granulopoiesis-s1291801401387/verify.py",
+    "certificate_json": "certificates/modelling-chemotherapy-granulopoiesis-s1291801401387/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although the growth-factor G-CSF is widely used to prevent granulotoxic side effects of cytotoxic chemotherapies, its optimal use is still unknown since treatment outcome depends on many parameters such as dosing and timing of chemotherapies, pharmaceutical derivative of G-CSF used and individual risk factors.",
+      "label_ko": "항암제의 지연 독성과 성장인자 투여 시점은 과립구 감소에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20Analysis_v1.0.0.md",
+      "note": "독성이 나타나는 시간과 첫 주기 보정의 정확한 적용 범위를 구했다. 4단계 지연을 통과하는 단위 입력의 평균 지연은 4/k, 순간 입력의 정점은 3/k다. 유한한 주입 시간은 정점을 더 늦춘다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GranulocyteToxicityKernel identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GranulocyteToxicityKernel.lean",
+      "note": "지연 밀도의 도함수와 부호, 4단계 수지식, 기호 불일치와 첫 주기 꼬리의 오차를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modelling-chemotherapy-granulopoiesis-s1291801401387/verify.py",
+      "note": "각 단계의 미분방정식·초기조건, 누적량, 0~2차 적률, 직사각형 입력의 정점 식을 검사했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "다른 세포 구획과 성장인자 피드백, 위험군별 자료 적합 및 투여 시점 최적화의 전체 비교는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12918-014-0138-7",
+    "upstream_url": "https://doi.org/10.1186/s12918-014-0138-7",
+    "note": "독성이 나타나는 시간과 첫 주기 보정의 정확한 적용 범위를 구했다. Equa–Equk and scenarios for G-CSF timing. docs/TrackB20Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "Although the growth-factor G-CSF is widely used to prevent granulotoxic side effects of cytotoxic chemotherapies, its optimal use is still unknown since treatment outcome depends on many parameters such as dosing and timing of chemotherapies, pharmaceutical derivative of G-CSF used and individual risk factors.",
+    "original_statement": "Although the growth-factor G-CSF is widely used to prevent granulotoxic side effects of cytotoxic chemotherapies, its optimal use is still unknown since treatment outcome depends on many parameters such as dosing and timing of chemotherapies, pharmaceutical derivative of G-CSF used and individual risk factors.",
+    "location": "Equa–Equk and scenarios for G-CSF timing",
+    "scope": "Unit-area finite pulses, four equal transit rates, drug-specific toxicity, cycle and first-cycle modifiers, nonnegative blood compartments. Retain full schedule-dependent outcomes, measured-data loss and growth-factor optimization.",
+    "frozen_utc": "2026-12-19T03:16:44.386388+00:00",
+    "original_api_sha256": "f54b4c8d1d2031cc08c63c95e554a5d0db36b5733064de601da03abdfc886a6c",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4302124.1/PMC4302124.1.xml",
+    "source_sha256": "78234d4dbaec609724f707c3db272cfc50ac27f9aad4f09e9ea5a1f62c7c6559",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=25539928",
+      "citations": 10,
+      "relative_citation_ratio": 0.35872697896571953,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB20Analysis_v1.0.0.md",
+    "remaining": "다른 세포 구획과 성장인자 피드백, 위험군별 자료 적합 및 투여 시점 최적화의 전체 비교는 남는다.",
+    "comments": ""
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "prospective-population-pharmacokinetic-har20221031969",
+  "title": "Prospective population pharmacokinetic study of tacrolimus in adult recipients early after liver transplantation: A comparison of Michaelis-Menten and theory-based pharmacokinetic models",
+  "title_ko": "이식 초기 타크로리무스 농도의 비선형성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Xiao-Jun Cai et al. (2022), Prospective population pharmacokinetic study of tacrolimus in adult recipients early after liver transplantation: A comparison of Michaelis-Menten and theory-based pharmacokinetic models, Frontiers in pharmacolog",
+    "authors": [
+      "Xiao-Jun Cai",
+      "Rui-Dong Li",
+      "Jian-Hua Li",
+      "Yi-Feng Tao",
+      "Quan-Bao Zhang"
+    ],
+    "year": 2022,
+    "doi": "10.3389/fphar.2022.1031969",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2022.1031969",
+    "target_ref": "Frontiers in pharmacology · PMID:36438793"
+  },
+  "biological_context": "Background and Objective: Tacrolimus, a calcineurin inhibitor widely used as a potent immunosuppressant to prevent graft rejection, exhibits nonlinear kinetics in patients with kidney transplantation and nephrotic syndrome. However, whether nonlinear drug metabolism occurs in adult patients undergoing liver transplantation remains unclear, as do the main underlying mechanisms.",
+  "biological_context_ko": "전혈 농도와 투여량의 포화 곡선은 적혈구 결합만으로 설명되는 곡선과 굽는 방향이 다르다. 농도 자료만으로 제거 기전을 하나로 정할 수 없다.",
+  "mathematical_statement": "Background and Objective: Tacrolimus, a calcineurin inhibitor widely used as a potent immunosuppressant to prevent graft rejection, exhibits nonlinear kinetics in patients with kidney transplantation and nephrotic syndrome.",
+  "equations": [
+    "y=x+Bx/(L+x)",
+    "D=Vy/(K+y), y=KD/(V−D)"
+  ],
+  "open_question": "However, whether nonlinear drug metabolism occurs in adult patients undergoing liver transplantation remains unclear, as do the main underlying mechanisms.",
+  "open_question_ko": "관측된 전혈 농도만으로 약물 대사 자체의 비선형성을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "With V=6.62 and K=y=6.46 the fitted function equals 3.31."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TacrolimusBindingCurvature.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TacrolimusBindingCurvature.lean"
+    ],
+    "certificate_script": "certificates/prospective-population-pharmacokinetic-har20221031969/verify.py",
+    "certificate_json": "certificates/prospective-population-pharmacokinetic-har20221031969/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, whether nonlinear drug metabolism occurs in adult patients undergoing liver transplantation remains unclear, as do the main underlying mechanisms.",
+      "label_ko": "관측된 전혈 농도만으로 약물 대사 자체의 비선형성을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20Analysis_v1.0.0.md",
+      "note": "혈중 농도의 비선형성과 대사 기전의 식별을 구분했다. 전혈 농도와 투여량의 포화 곡선은 적혈구 결합만으로 설명되는 곡선과 굽는 방향이 다르다. 농도 자료만으로 제거 기전을 하나로 정할 수 없다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TacrolimusBindingCurvature identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TacrolimusBindingCurvature.lean",
+      "note": "포화식의 역함수·상한, 절반 농도 아래의 엄격 부등식, 결합식의 접선 오차를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/prospective-population-pharmacokinetic-har20221031969/verify.py",
+      "note": "각 곡선의 미분, 결합식의 이차방정식, 전형적 계수와 모형 외삽 경계를 검사했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "이식 환자에서 흡수·대사·결합의 기여를 따로 식별하고 실제 환자별 자료로 모형을 재비교하는 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2022.1031969",
+    "upstream_url": "https://doi.org/10.3389/fphar.2022.1031969",
+    "note": "혈중 농도의 비선형성과 대사 기전의 식별을 구분했다. Equations e1–e13, equ1–equ12, model comparisons. docs/TrackB20Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "However, whether nonlinear drug metabolism occurs in adult patients undergoing liver transplantation remains unclear, as do the main underlying mechanisms.",
+    "original_statement": "Background and Objective: Tacrolimus, a calcineurin inhibitor widely used as a potent immunosuppressant to prevent graft rejection, exhibits nonlinear kinetics in patients with kidney transplantation and nephrotic syndrome.",
+    "location": "Equations e1–e13, equ1–equ12, model comparisons",
+    "scope": "Nonnegative concentrations, positive capacity and half-saturation constants, measured covariates. Analyze both plasma and whole blood, binding, regression versus clearance, identifiability and the clinical data comparison.",
+    "frozen_utc": "2026-12-19T03:16:44.386081+00:00",
+    "original_api_sha256": "16d59b10a3595526bc25ea48f5a8249b1bc6792f19ccb62a178b02a536f25282",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9681907.1/PMC9681907.1.xml",
+    "source_sha256": "eeb3b4c1adca2afa678568affbeb19c003fdfddf97d78f90339835db0b124661",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36438793",
+      "citations": 13,
+      "relative_citation_ratio": 1.6449381140917865,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB20Analysis_v1.0.0.md",
+    "remaining": "이식 환자에서 흡수·대사·결합의 기여를 따로 식별하고 실제 환자별 자료로 모형을 재비교하는 문제는 남는다.",
+    "comments": ""
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "mechanical-control-fate-decisions-41467025628829",
+  "title": "Mechanical control of cell fate decisions in the skin epidermis",
+  "title_ko": "피부 세포의 모양과 살아남은 계통의 크기",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Preeti Sahu et al. (2025), Mechanical control of cell fate decisions in the skin epidermis, Nature communications",
+    "authors": [
+      "Preeti Sahu",
+      "Sara Monteiro-Ferreira",
+      "Sara Canato",
+      "Raquel Maia Soares",
+      "Adriana Sánchez-Danés"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41467-025-62882-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-025-62882-9",
+    "target_ref": "Nature communications · PMID:41006218"
+  },
+  "biological_context": "Homeostasis relies on a precise balance of fate choices between renewal and differentiation. Although progress has been done to characterize the dynamics of single-cell fate choices, their underlying mechanistic basis often remains unclear.",
+  "biological_context_ko": "분열 뒤 기저층에 남는 딸세포 수의 편향이 주어지면, 무조건 평균과 생존 계통의 평균을 정확히 구분할 수 있다.",
+  "mathematical_statement": "Although progress has been done to characterize the dynamics of single-cell fate choices, their underlying mechanistic basis often remains unclear.",
+  "equations": [
+    "b=λr(1+x), d=λr(1−x)",
+    "N=E/p, N|_(b=d)=1+bt"
+  ],
+  "open_question": "Although progress has been done to characterize the dynamics of single-cell fate choices, their underlying mechanistic basis often remains unclear.",
+  "open_question_ko": "표피의 기계적 힘과 세포 모양은 분화 선택 및 장기 계통 성장과 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "b=1,d=2,E=1/2 give survival 1/3 and conditional size 3/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpidermalCloneConditioning.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpidermalCloneConditioning.lean"
+    ],
+    "certificate_script": "certificates/mechanical-control-fate-decisions-41467025628829/verify.py",
+    "certificate_json": "certificates/mechanical-control-fate-decisions-41467025628829/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although progress has been done to characterize the dynamics of single-cell fate choices, their underlying mechanistic basis often remains unclear.",
+      "label_ko": "표피의 기계적 힘과 세포 모양은 분화 선택 및 장기 계통 성장과 어떻게 연결되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20Analysis_v1.0.0.md",
+      "note": "살아남은 계통의 크기 공식을 중립과 소멸 경계까지 확장했다. 분열 뒤 기저층에 남는 딸세포 수의 편향이 주어지면, 무조건 평균과 생존 계통의 평균을 정확히 구분할 수 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EpidermalCloneConditioning identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpidermalCloneConditioning.lean",
+      "note": "분열 결과의 확률합과 부호, 식 (5)로의 환원, 생존 가중치와 시간 역산 조건을 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mechanical-control-fate-decisions-41467025628829/verify.py",
+      "note": "생존 방정식과 초기조건, 중립·순수 증가·순수 감소 극한 및 방향 잡음의 투영행렬을 검사했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "정점 모형의 기계적 힘과 이탈이 실제 운명 확률을 결정하는 과정, 형상 공통 곡선과 동물 자료의 일치는 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41467-025-62882-9",
+    "upstream_url": "https://doi.org/10.1038/s41467-025-62882-9",
+    "note": "살아남은 계통의 크기 공식을 중립과 소멸 경계까지 확장했다. Equations 1–5, clonal and fate analyses, Figs. 2–5. docs/TrackB20Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "Although progress has been done to characterize the dynamics of single-cell fate choices, their underlying mechanistic basis often remains unclear.",
+    "original_statement": "Although progress has been done to characterize the dynamics of single-cell fate choices, their underlying mechanistic basis often remains unclear.",
+    "location": "Equations 1–5, clonal and fate analyses, Figs. 2–5",
+    "scope": "Full vertex energy, active noise, extrusion, tension-dependent fate probabilities and surviving clone size including neutral, biased and degenerate fates. Keep the inferred shape relation and mouse comparison.",
+    "frozen_utc": "2026-12-19T03:16:44.386586+00:00",
+    "original_api_sha256": "23154d4626e505f798235bb298283a584d20de166a66f7fc3e09e371e21afeca",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12475150.1/PMC12475150.1.xml",
+    "source_sha256": "94323266fb0aa7753964d5cb390acb05db7be779abba7b4b6abcd0bcdee9c316",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=41006218",
+      "citations": 9,
+      "relative_citation_ratio": 1.9795233526775218,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB20Analysis_v1.0.0.md",
+    "remaining": "정점 모형의 기계적 힘과 이탈이 실제 운명 확률을 결정하는 과정, 형상 공통 곡선과 동물 자료의 일치는 남아 있다.",
+    "comments": ""
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "chemotherapeutic-dosing-implicated-pha-s1092801795402",
+  "title": "Chemotherapeutic dosing implicated by pharmacodynamic modeling of in vitro cytotoxic data: a case study of paclitaxel",
+  "title_ko": "항암제의 분할 투여와 종양 억제",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Hua He & Yanguang Cao (2017), Chemotherapeutic dosing implicated by pharmacodynamic modeling of in vitro cytotoxic data: a case study of paclitaxel, Journal of pharmacokinetics and pharmacodynamics",
+    "authors": [
+      "Hua He",
+      "Yanguang Cao"
+    ],
+    "year": 2017,
+    "doi": "10.1007/s10928-017-9540-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10928-017-9540-2",
+    "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:28861682"
+  },
+  "biological_context": "Conventional maximum tolerated doses (MTD) in chemotherapy are recently challenged by an alternative dosing method with low doses and high dosing frequency (LDHF). Still, it remains unclear which chemotherapies would potentially benefit from LDHF.",
+  "biological_context_ko": "농도를 일정하게 둘 때와 짧게 집중시킬 때의 평균 사멸률 차이는 반응 곡선의 기울기에도 의존한다.",
+  "mathematical_statement": "Still, it remains unclear which chemotherapies would potentially benefit from LDHF.",
+  "equations": [
+    "W=Σ_{i=1}^5 S_i, DTF=∫1{W<0.01}dt",
+    "H(x)−dH(x/d)=z[(1−d)z+w−d]/[(1+z)(w+z)]"
+  ],
+  "open_question": "Still, it remains unclear which chemotherapies would potentially benefit from LDHF.",
+  "open_question_ko": "총량이 같은 두 투여 방식의 우열을 정상 농도와 반응 문턱의 비로 가릴 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "With d=1/2 and γ=2, normalized means 1/4 and 1 give opposite signs."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CytotoxicScheduleCriterion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CytotoxicScheduleCriterion.lean"
+    ],
+    "certificate_script": "certificates/chemotherapeutic-dosing-implicated-pha-s1092801795402/verify.py",
+    "certificate_json": "certificates/chemotherapeutic-dosing-implicated-pha-s1092801795402/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Still, it remains unclear which chemotherapies would potentially benefit from LDHF.",
+      "label_ko": "총량이 같은 두 투여 방식의 우열을 정상 농도와 반응 문턱의 비로 가릴 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20Analysis_v1.0.0.md",
+      "note": "같은 평균 노출에서 힐 반응의 우열이 바뀌는 정확한 경계를 구했다. 농도를 일정하게 둘 때와 짧게 집중시킬 때의 평균 사멸률 차이는 반응 곡선의 기울기에도 의존한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CytotoxicScheduleCriterion identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CytotoxicScheduleCriterion.lean",
+      "note": "경계 양쪽과 등호를 포함한 인수분해, 전체 종양량 수지, 혈장 노출과 1% 미만의 엄격 경계를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chemotherapeutic-dosing-implicated-pha-s1092801795402/verify.py",
+      "note": "힐 지수에 따른 부호 역전, 증식 방정식 해, 지연 소실 분포, 같은 약동학 속도의 극한을 검사했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "농도비 0.065~65, 지수 0.1~10, 초기 비율 0~1에서 실제 투입 시간표별 DTF 우열과 약물별 자료 비교는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s10928-017-9540-2",
+    "upstream_url": "https://doi.org/10.1007/s10928-017-9540-2",
+    "note": "같은 평균 노출에서 힐 반응의 우열이 바뀌는 정확한 경계를 구했다. Equations 1–8, Selection between MTD and LDHF, Figs. 4–6. docs/TrackB20Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "Still, it remains unclear which chemotherapies would potentially benefit from LDHF.",
+    "original_statement": "Still, it remains unclear which chemotherapies would potentially benefit from LDHF.",
+    "location": "Equations 1–8, Selection between MTD and LDHF, Figs. 4–6",
+    "scope": "Two logistic populations, transit stages, plasma and tumour PK. Equal total dose and horizon, strict 1% tumour-free time. Include Hill exponents 0.1 to 10, fractions 0 to 1, ratio .065 to 65, and the actual empirical schedule comparisons.",
+    "frozen_utc": "2026-12-19T03:16:44.386795+00:00",
+    "original_api_sha256": "c9bb3d4ab679c7b74443c307dcae16d62597a9c43413be7ab2478292dd7f5ffd",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6505692.1/PMC6505692.1.xml",
+    "source_sha256": "2e367131bbe9bd449f8e2585d1ef9ec20c72a64322714cf40a063f1b79298ce3",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28861682",
+      "citations": 4,
+      "relative_citation_ratio": 0.18395950200747105,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB20Analysis_v1.0.0.md",
+    "remaining": "농도비 0.065~65, 지수 0.1~10, 초기 비율 0~1에서 실제 투입 시간표별 DTF 우열과 약물별 자료 비교는 남는다.",
+    "comments": ""
+  }
+}

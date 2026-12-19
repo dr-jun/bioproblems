@@ -1,0 +1,128 @@
+{
+  "id": "modelling-hydrocortisone-pharmacokinet-eutics13060769",
+  "title": "Modelling Hydrocortisone Pharmacokinetics on a Subcutaneous Pulsatile Infusion Replacement Strategy in Patients with Adrenocortical Insufficiency",
+  "title_ko": "코르티솔 주입 펌프의 약동학 보정",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Ioannis G Violaris et al. (2021), Modelling Hydrocortisone Pharmacokinetics on a Subcutaneous Pulsatile Infusion Replacement Strategy in Patients with Adrenocortical Insufficiency, Pharmaceutics",
+    "authors": [
+      "Ioannis G Violaris",
+      "Konstantinos Kalafatakis",
+      "Eder Zavala",
+      "Ioannis G Tsoulos",
+      "Theodoros Lampros"
+    ],
+    "year": 2021,
+    "doi": "10.3390/pharmaceutics13060769",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics13060769",
+    "target_ref": "Pharmaceutics · PMID:34064165"
+  },
+  "biological_context": "In the context of glucocorticoid (GC) therapeutics, recent studies have utilised a subcutaneous hydrocortisone (HC) infusion pump programmed to deliver multiple HC pulses throughout the day, with the purpose of restoring normal circadian and ultradian GC rhythmicity. A key challenge for the advancement of novel HC replacement therapies is the calibration of infusion pumps against cortisol levels measured in blood.",
+  "biological_context_ko": "현재 속도를 과거 전체에 적용하면 농도가 불연속으로 변할 수 있다. 일정한 속도에서는 네 관측값으로 두 속도를 가릴 수 있는 조건을 구했다.",
+  "mathematical_statement": "A key challenge for the advancement of novel HC replacement therapies is the calibration of infusion pumps against cortisol levels measured in blood.",
+  "equations": [
+    "A=exp(−au), B=exp(−ku)",
+    "Cnext=BC+aD(B−A)/(a−k)",
+    "L=(xw−yz)/(xz−y²)"
+  ],
+  "open_question": "A key challenge for the advancement of novel HC replacement therapies is the calibration of infusion pumps against cortisol levels measured in blood.",
+  "open_question_ko": "혈액 농도에서 흡수·제거 속도를 추정하고 시간에 따라 바뀌는 주입 모형을 보정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "One constant-rate step with a=2,k=1,D=C=1 and duration log 2 gives C=1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CortisolPumpCalibration.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CortisolPumpCalibration.lean"
+    ],
+    "certificate_script": "certificates/modelling-hydrocortisone-pharmacokinet-eutics13060769/verify.py",
+    "certificate_json": "certificates/modelling-hydrocortisone-pharmacokinet-eutics13060769/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A key challenge for the advancement of novel HC replacement therapies is the calibration of infusion pumps against cortisol levels measured in blood.",
+      "label_ko": "혈액 농도에서 흡수·제거 속도를 추정하고 시간에 따라 바뀌는 주입 모형을 보정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20Analysis_v1.0.0.md",
+      "note": "주입 후 속도가 바뀔 때 과거 농도를 정확히 이어 주는 식을 구했다. 현재 속도를 과거 전체에 적용하면 농도가 불연속으로 변할 수 있다. 일정한 속도에서는 네 관측값으로 두 속도를 가릴 수 있는 조건을 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CortisolPumpCalibration identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CortisolPumpCalibration.lean",
+      "note": "구간 합성, 속도 교환, 4점 재귀 계수, 교체 시 반례, 반지름 관계와 평균 오차의 분모를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modelling-hydrocortisone-pharmacokinet-eutics13060769/verify.py",
+      "note": "흡수·제거 방정식, 동일 속도 극한, 표본 행렬식, 시간 경계와 계산 반례를 검사했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "변동 속도를 쓰는 24시간 펌프 모형의 자료 기반 식별성, 최소제곱 해의 유일성과 개별 시계열 재현은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/pharmaceutics13060769",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics13060769",
+    "note": "주입 후 속도가 바뀔 때 과거 농도를 정확히 이어 주는 식을 구했다. Equations 1–11 and time-dependent model in Methods. docs/TrackB20Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "A key challenge for the advancement of novel HC replacement therapies is the calibration of infusion pumps against cortisol levels measured in blood.",
+    "original_statement": "A key challenge for the advancement of novel HC replacement therapies is the calibration of infusion pumps against cortisol levels measured in blood.",
+    "location": "Equations 1–11 and time-dependent model in Methods",
+    "scope": "Positive rates, repeated or single input and initial baseline. Constant and time-varying rates, equal-rate limit, clearance history and reset, depot depletion, timing and measured least-square fit.",
+    "frozen_utc": "2026-12-19T03:16:44.387029+00:00",
+    "original_api_sha256": "1d03553f15bda97b80cc989f0bae69adcb69777a63030661b4b3cd3f6b1e9375",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8224376.1/PMC8224376.1.xml",
+    "source_sha256": "515a71e9e8a41e35476ae1739df1b5941ecb2112c9477e61e8182bd33c023b2c",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34064165",
+      "citations": 3,
+      "relative_citation_ratio": 0.22109970787734015,
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB20Analysis_v1.0.0.md",
+    "remaining": "변동 속도를 쓰는 24시간 펌프 모형의 자료 기반 식별성, 최소제곱 해의 유일성과 개별 시계열 재현은 남는다.",
+    "comments": ""
+  }
+}

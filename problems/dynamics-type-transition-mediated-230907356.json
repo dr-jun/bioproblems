@@ -1,0 +1,124 @@
+{
+  "id": "dynamics-type-transition-mediated-230907356",
+  "title": "Dynamics of cell-type transition mediated by epigenetic modifications",
+  "title_ko": "줄기세포의 후성유전과 분화 균형",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Rongsheng Huang et al. (2023), Dynamics of cell-type transition mediated by epigenetic modifications, arXiv (q-bio.QM, math-ph)",
+    "authors": [
+      "Rongsheng Huang",
+      "Qiaojun Situ",
+      "Jinzhi Lei"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2309.07356",
+    "url": "https://arxiv.org/abs/2309.07356",
+    "target_ref": "arXiv:2309.07356 (q-bio.QM, math-ph)"
+  },
+  "biological_context": "Maintaining tissue homeostasis requires appropriate regulation of stem cell differentiation. The Waddington landscape posits that gene circuits in a cell form a potential landscape of different cell types, wherein cells follow attractors of the probability landscape to develop into distinct cell types.",
+  "biological_context_ko": "휴지기 줄기세포 수가 증가할 때 자손 수가 1 아래로 떨어지는 조건과 후성유전 상태 전달의 유효 범위를 구했다.",
+  "mathematical_statement": "However, how adult stem cells achieve a delicate balance between self-renewal and differentiation remains unclear.",
+  "equations": [
+    "φ(v)=.08+4bv²/(1+4v²)",
+    "R=2sp/(p+q)"
+  ],
+  "open_question": "However, how adult stem cells achieve a delicate balance between self-renewal and differentiation remains unclear.",
+  "open_question_ko": "분열 시 전달되는 후성유전 상태와 세포 수의 되먹임이 자가재생과 분화에 어떤 균형을 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "a=.08, b=1, v=1 gives .88 and the zero-pool, no-cycle-loss multiplier is 1.6."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpigeneticRenewalLaw.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpigeneticRenewalLaw.lean"
+    ],
+    "certificate_script": "certificates/dynamics-type-transition-mediated-230907356/verify.py",
+    "certificate_json": "certificates/dynamics-type-transition-mediated-230907356/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, how adult stem cells achieve a delicate balance between self-renewal and differentiation remains unclear.",
+      "label_ko": "분열 시 전달되는 후성유전 상태와 세포 수의 되먹임이 자가재생과 분화에 어떤 균형을 만드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20Analysis_v1.0.0.md",
+      "note": "고정된 세포 환경에서 분열과 제거가 균형을 이루는 경계를 구했다. 휴지기 줄기세포 수가 증가할 때 자손 수가 1 아래로 떨어지는 조건과 후성유전 상태 전달의 유효 범위를 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EpigeneticRenewalLaw identities and checks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpigeneticRenewalLaw.lean",
+      "note": "베타분포 평균의 유효 범위와 최댓값, 대체율 부등식, 세포 수 문턱과 15회 경계의 차이를 증명했다."
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic and rational checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-type-transition-mediated-230907356/verify.py",
+      "note": "조건부 평균과 분산, 대기 재귀식, 표의 16단계 생존율 및 경계 값을 계산했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining branches",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "표현형 전환, 세포 수 되먹임, 잡음과 재프로그래밍을 합친 계통의 장기 평형과 전이 확률은 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2309.07356",
+    "upstream_url": "https://arxiv.org/abs/2309.07356",
+    "note": "고정된 세포 환경에서 분열과 제거가 균형을 이루는 경계를 구했다. G0 cell cycle, epiphi, numerical scheme, kinetic and parameter tables. docs/TrackB20Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-18",
+  "scope_audit": {
+    "original_question": "However, how adult stem cells achieve a delicate balance between self-renewal and differentiation remains unclear.",
+    "original_statement": "However, how adult stem cells achieve a delicate balance between self-renewal and differentiation remains unclear.",
+    "location": "G0 cell cycle, epiphi, numerical scheme, kinetic and parameter tables",
+    "scope": "Two daughter cells, unit-square marks, conditional beta laws, SC, TA and terminal phenotypes, resting pool and cycle survival. Keep the division cap, numerical step, phenotypic switching, noise and reprogramming experiments distinct.",
+    "frozen_utc": "2026-12-19T03:16:44.385640+00:00",
+    "original_api_sha256": "430664481ac6b68bd6fadecb81748be6505d42b248f0b626ebc5094223fbabc5",
+    "full_text": "https://arxiv.org/src/2309.07356",
+    "source_sha256": "e87ff19c35dde554c75b4148ed2d743bfe8ac62d4c8368d1e6b8c4462c88fa24",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4388718771",
+      "citations": 14,
+      "version_doi": "https://doi.org/10.1016/j.jtbi.2023.111664",
+      "accessed": "2026-12-18"
+    },
+    "analysis": "docs/TrackB20Analysis_v1.0.0.md",
+    "remaining": "표현형 전환, 세포 수 되먹임, 잡음과 재프로그래밍을 합친 계통의 장기 평형과 전이 확률은 남아 있다.",
+    "comments": ""
+  }
+}
