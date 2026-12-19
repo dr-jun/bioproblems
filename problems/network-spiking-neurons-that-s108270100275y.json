@@ -1,0 +1,120 @@
+{
+  "id": "network-spiking-neurons-that-s108270100275y",
+  "title": "A network of spiking neurons that can represent interval timing: mean field analysis",
+  "title_ko": "[뇌과학] 시간 간격 표상을 학습하는 스파이킹 신경망의 평균장 분석: 컨덕턴스 기반 LIF·포화 NMDA 시냅스·임계 감속 안장점 분기·자극 강도 불변성·RDE 가중치 학습 및 원논문 5개 수식·서술 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jeffrey P. Gavornik & Harel Z. Shouval (2011), A network of spiking neurons that can represent interval timing: mean field analysis, Journal of Computational Neuroscience 30(2), 501–513, doi:10.1007/s10827-010-0275-y (PMID:20830512, PMCID:PMC3059329)",
+    "authors": [
+      "Jeffrey P. Gavornik",
+      "Harel Z. Shouval"
+    ],
+    "year": 2011,
+    "doi": "10.1007/s10827-010-0275-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10827-010-0275-y",
+    "target_ref": "Journal of Computational Neuroscience 30(2), 501–513 · PMID:20830512 · PMCID:PMC3059329 · Eqs. (1)–(16), Sections 2–8, Figs. 1–8"
+  },
+  "biological_context": "Electrophysiological recordings in rat primary visual cortex (V1; Shuler & Bear, 2006) revealed that early sensory neurons can learn sustained post-stimulus firing responses whose duration matches the temporal interval between a visual cue and a delayed water reward, challenging the view of V1 as a purely static feature detector. Gavornik et al. (2009) proposed Reward Dependent Expression (RDE) of Hebbian plasticity in locally recurrent excitatory cortical microcircuits to explain how synapses self-tune to encode reward timing, and Gavornik & Shouval (2011, J Comput Neurosci 30(2):501–513, DOI:10.1007/s10827-010-0275-y, PMID:20830512, PMCID:PMC3059329) develop a mean-field theory (MFT) for a fully recurrent network of N = 100 conductance-based leaky integrate-and-fire (LIF) neurons coupled by slow saturable NMDA-type excitatory synapses (tau_s = 80 ms, utilization fraction rho = 1/7, membrane time constant tau_m = 20 ms, refractory period t_ref = 2 ms). Reducing the 100-neuron stochastic spiking system to a single pseudo-steady-state synaptic activation ODE ds/dt = phi(s, L) rho (1 - s) - s / tau_s, they show that subcritical recurrent feedback just below a saddle-node bifurcation (L < L_c ≈ 4.78 nS) generates a critical slowing bottleneck that explains the rapid post-stimulus drop to a firing plateau, slow 1–2 s temporal report, abrupt drop back to baseline, approximate invariance to stimulus intensity above s(0) ≈ 0.45, training-induced increases in fluctuation-driven spontaneous firing (4.2 Hz to 12.5 Hz), and transition to working-memory-like persistent bistability when L > L_c.",
+  "biological_context_ko": "쥐 일차시각피질(V1; Shuler & Bear, 2006) 전기생리 기록에서는 시각 자극과 지연된 물 보상 사이의 시간 간격을 지속 발화 기간으로 학습·표상하는 뉴런 활동이 관찰되어, V1을 고정된 시각 특징 검출기로만 보던 기존 관점에 도전했습니다. Gavornik 등(2009)은 국소 재귀 흥분성 피질 회로에서 보상 의존 발현(RDE) 가소성이 보상 시점을 부호화하도록 시냅스 가중치를 자동 조율하는 이론 틀을 제시했으며, Gavornik & Shouval(2011, J Comput Neurosci 30(2):501–513, DOI:10.1007/s10827-010-0275-y, PMID:20830512, PMCID:PMC3059329)은 느린 포화성 NMDA 흥분 시냅스(tau_s = 80 ms, 자원 사용률 rho = 1/7, 막 시간상수 tau_m = 20 ms, 불응기 t_ref = 2 ms)로 전결합된 N = 100개 컨덕턴스 기반 LIF 스파이킹 신경망의 평균장 이론(MFT)을 전개했습니다. 100개 뉴런의 확률적 연립 미분방정식을 단일 준정상 시냅스 활성화 ODE ds/dt = phi(s, L) rho (1 - s) - s / tau_s로 축약함으로써, 안장-마디 분기 임계값 직전(L < L_c ≈ 4.78 nS)의 임계 감속 병목이 자극 직후 급강하·1–2초 평탄부 유지·기저선 급락·자극 강도 불변성(s(0) ≥ 0.45)·학습에 따른 요동 구동 자발 발화율 증가(4.2 Hz → 12.5 Hz) 및 L > L_c에서의 작업기억형 쌍안정 지속 발화로의 전이를 일관되게 설명함을 보였습니다.",
+  "mathematical_statement": "For the conductance-based spiking interval-timing mean-field model of Gavornik & Shouval (2011, J Comput Neurosci 30(2):501–513, PMC3059329, Eqs. 1–16, Sections 2–8, Figs. 2–8): (1) **Conductance-Based LIF Membrane ODE & Effective Voltage (`Eqs. 1, 2, 10`)**: prove exact algebraic equivalence of Eq. (1) and Eq. (10), exact closed-form `HasDerivAt` solution `V(t) = V_inf - (V_inf - V_reset) exp(-(g_tot / C) t)`, convexity `E_L <= V_inf < E_E` and strict monotonicity in `g_E`, shunting time-constant reduction `tau_eff = C / (g_E + g_L) <= tau_m`, exact threshold equivalence `V_inf > V_theta <-> g_E > g_E^theta = g_L (V_theta - E_L) / (E_E - V_theta)` (`1 nS` nominal), subthreshold non-spiking vs. exact hitting `V(t_spike) = V_theta`, and homogeneous recurrent conductance collapse `sum W_ij s_j = L s`; (2) **Synaptic Gating ODE, Saturation & Verbatim Erratum 1 (`Eqs. 3–9`, `FD6`)**: prove exact `HasDerivAt` solution of Eq. (5) for repaired Eq. (6) `s_E(t) = mu rho (1 - exp(-t (mu rho + tau_s^{-1}))) / (mu rho + tau_s^{-1})`, strict monotonicity and bounds `0 < s_E(t) < s_E^inf(mu) < 1`, Michaelis–Menten saturation (Eq. 7) with half-saturation `mu_{1/2} = 1/(rho tau_s) = 87.5 Hz` and effective time constant `14/275 s ≈ 50.91 ms` at `50 Hz`, and **Verbatim Erratum 1** (`FD6`, Eq. 6 dropped parentheses `-t mu rho + 1/tau_s` violating `s_E(0) = 0` with `s_E^{verb}(0) ≈ -97,577 < 0`, failing Eq. 5 with exact negative ODE residual, and remaining unphysically negative on `[0, 1/(mu rho tau_s)) = [0, 1.75 s)`); (3) **Mean-Field Covariance Gap, Periodic vs. Poisson Saturation & Delta-Jump Audit (`Eqs. 3–5, 7`, Verbatim Erratum 4)**: prove exact ensemble moment identity `E[X rho(1 - S) - S/tau_s] = E[X] rho(1 - E[S]) - E[S]/tau_s - rho Cov(X, S)` with Chebyshev positive-feedback drag `Cov(f(S), S) > 0`, exact closed-form periodic-vs-Poisson saturation excess `s_per(mu) - s_E^inf(mu) = rho^2 (1 - (1+x) e^{-x}) / (x (x+rho) (1 - (1-rho) e^{-x})) > 0` (`x = 1/(mu tau_s)`, `+4.55%` at `50 Hz`), and exact Ito vs. Stratonovich delta-jump gap `0 < 1 - exp(-rho) < rho` (`-6.82%`); (4) **Interspike Interval `t_spike`, I/O Transfer Function `phi(mu, W)` & Verbatim Errata 2–3 (`Eqs. 11–14`, `P19`–`P20`)**: prove `t_spike > 0`, refractory ceiling `0 < phi < 1/t_ref = 500 Hz`, exact log-ratio factorization proving strict monotonicity of `t_spike` and `phi` in `g_E`, `mu`, `W`, exact threshold equivalence `g_E^inf > g_E^theta <-> mu > mu^theta` (for `W > g_E^theta`), **Verbatim Erratum 2a** (`P20` prose numerator-vs-denominator inversion yielding `-1/5600 uS < 0`), **Verbatim Erratum 2b** (`FD13` Eq. 13 wrong sign `+ g_L E_L` and undefined ghost `g_I` missing `-g_I E_I`, giving `-23 nS` instead of `+1 nS` and cascading to `-76.23 Hz` in Eq. 14), and **Verbatim Erratum 3** (`FD14` missing domain `W > g_E^theta`, boundary `phi(mu^theta, W) = 0`, `P19` omission of `t_ref`, and real negative `t_spike` when `V_inf < V_reset`); (5) **Recurrent Mean-Field Dynamics, Saddle-Node Bistability & Critical Weight `L_c` (`Eqs. 15–16`, `Figs. 3, 8`)**: prove `[0, 1]` forward invariance, local stability of `s = 0`, exact Eq. (7)–(16) bijection, universal fixed-point ceiling `s^* < s_max = 40/47` and NMDA `tau_s`-scaling, rigorous **global monostability** for all `0 <= L <= 4.7 nS` (covering Fig. 3's `2.2, 4.4 nS` and Figs. 2/6/7's `3.4 nS` via 3rd-order Pade lower bound `log x >= 2u + 2u^3/3` and an exact integer SOS polynomial), and rigorous **IVT bistability** (3 fixed points `0 < s_u < 1/3 < s_up < 40/47`) at both `L = 5.0 nS` and Fig. 3's `L = 8.8 nS`, machine-bracketing `4.7 nS < L_c < 5.0 nS` (exact `4.7756 nS`); (6) **Encoded Interval `T_E(L)`, Stimulus-Intensity Invariance & RDE Weight Learning (`Sections 2, 5.2–5.3`, `Fig. 5`)**: prove exact subthreshold passive decay `s_0 exp(-t/tau_s)` with `L`-independent duration `tau_s log(s_0 / s_end)`, strict weight monotonicity of inverse decay speed `1/(-ds/dt)`, universal `L`-independent fast-drop saturation bound above `s_max = 40/47`, and fixed-point uniqueness, Lyapunov contraction, and subcriticality-preserving safety (`L < L_c`) of activity-inhibited RDE weight updates `L_{k+1} = L_k + eta (s_target - R(L_k))`; (7) **Eq. (16) Non-Equilibrium Bias, Fluctuation-Driven Spontaneous Activity & Published Benchmarks (`Eq. 16`, `Section 6`, `Figs. 2–8`, Verbatim Erratum 5)**: prove **Verbatim Erratum 5a** (`nu^inf(s) - phi(s, L) = -(ds/dt) / (rho (1 - s))`, proving strict overestimation throughout decay, `25.74 Hz` spurious firing at threshold `s_th` where `phi = 0`, and `L`-independent `145.83 Hz` at Fig. 4's `s(0) = 0.625`), **Verbatim Erratum 5b** (`12 Hz` prose vs. `12.5 Hz` Fig. 6 caption), exact subthreshold mean feed-forward conductance (`0.354–0.368 nS < g_E^theta = 1 nS` yielding `0 Hz` deterministic rate) vs. suprathreshold single-spike kick (`3 nS = 3 g_E^theta`), and Fig. 7A steady-state pairs `(4.2 Hz, 6/131 ≈ 0.046)` and `(12.5 Hz, 1/8 = 0.125)`.",
+  "equations": [
+    "C dV_i/dt = g_L (E_L - V_i) + g_{E,i} (E_E - V_i) = -V_i g_tot + I_rev,   g_tot = g_E + g_L,   I_rev = g_E E_E + g_L E_L",
+    "dE[S_E]/dt = E[X] rho (1 - E[S_E]) - E[S_E]/tau_s - rho Cov(X, S_E),   s_E(t) = mu rho (1 - exp(-t (mu rho + tau_s^{-1}))) / (mu rho + tau_s^{-1})",
+    "phi(mu, W) = [t_ref + (C / (g_E^inf + g_L)) log((I_rev - g_tot V_reset) / (I_rev - g_tot V_theta))]^{-1}   (g_E^inf > g_E^theta),   0 <= phi < 1/t_ref",
+    "g_E^theta = g_L (V_theta - E_L) / (E_E - V_theta) = 1 nS   (repaired Eq. 13),   mu^theta = g_E^theta / (rho tau_s (W - g_E^theta))   (W > g_E^theta)",
+    "ds/dt = phi(s, L) rho (1 - s) - s / tau_s = rho (1 - s) (phi(s, L) - nu^inf(s)),   nu^inf(s) = s / (tau_s rho (1 - s))"
+  ],
+  "open_question": "Deriving an exact analytical fluctuation-driven input-output curve for conductance-based LIF neurons receiving dual-timescale synaptic inputs (fast feed-forward tau_f = 10 ms plus slow recurrent NMDA tau_s = 80 ms), reconciling realistic high in vivo cortical firing variability (CV ≈ 1 during temporal reports, e.g., via balanced recurrent inhibition, elevated reset potential, or short-term synaptic depression/adaptation) with the regular near-bifurcation slow dynamics (CV ≈ 0.4) of the present excitatory model, characterizing homeostatic mechanisms that keep V1 recurrent weights below the working-memory bistability threshold L_c, and experimentally distinguishing local recurrent-network versus single-neuron active-conductance (Shouval & Gavornik, 2010) substrates of cortical interval timing remain open.",
+  "open_question_ko": "빠른 피드포워드(tau_f = 10 ms)와 느린 재귀 NMDA(tau_s = 80 ms) 이중 시간상수 시냅스 입력을 받는 컨덕턴스 기반 LIF 뉴런의 요동 구동(fluctuation-driven) 입출력 곡선에 대한 해석적 유도, 생체 피질의 높은 발화 변동성(시간 표상 중 CV ≈ 1; 균형 억제, 높은 리셋 전위, 단기 시냅스 억제·적응 포함)과 현재 흥분성 모형의 분기 근방 규칙적 감속 동역학(CV ≈ 0.4)의 통합, V1 재귀 가중치가 작업기억 쌍안정 임계값 L_c를 넘지 않도록 제한하는 항상성 기전 규명, 그리고 국소 재귀 신경망 기전과 단일 뉴런 능동 컨덕턴스 기전(Shouval & Gavornik, 2010)을 실험적으로 판별하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Gavornik & Shouval (2011) witnesses in Lean 4 (`witnessGavornik2011`, `witnessGavornik2011Stats`) and SymPy+NumPy: Section 3 nominal parameters (`N = 100`, `E_L = -60 mV`, `E_E = -5 mV`, `V_theta = -55 mV`, `V_reset = -61 mV`, `t_ref = 2 ms`, `g_L = 10 nS`, `tau_m = 20 ms`, `C = 0.2 nF`, `rho = 1/7`, `tau_s = 80 ms`), exact threshold conductance `g_E^theta = 1 nS` (vs. verbatim Eq. 13 `-23 nS` and numerator-zero `-0.1786 nS`), refractory ceiling `500 Hz`, universal fixed-point ceiling `s_max = 40/47 = 0.8511`, exact SOS monostability certificate through `L = 4.7 nS` and IVT 3-fixed-point bistability at `L = 5.0` and `8.8 nS` bracketing `L_c = 4.7756 nS`, K = 100 stochastic LIF I/O (`45.10 Hz` vs. `45.04 Hz`), N = 100 recurrent spiking vs. MFT (RMSE `0.00329` at `3.4 nS`; periodic `CV = 0` boost at `4.4 nS`), RDE 600 ms target convergence (`L = 4.3871 nS`, `T_E = 0.5999 s`), and fluctuation-driven spontaneous firing (`0.354–0.368 nS < 1 nS < 3 nS`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpikingIntervalTimingMeanField.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpikingIntervalTimingMeanField.lean"
+    ],
+    "certificate_script": "certificates/network-spiking-neurons-that-s108270100275y/verify.py",
+    "certificate_json": "certificates/network-spiking-neurons-that-s108270100275y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Conductance-based LIF spiking interval-timing mean-field model: membrane ODE, saturable NMDA kinetics, covariance/periodic gaps, I/O curve, saddle-node bistability bracket, stimulus invariance, RDE weight learning & 5 verbatim published errata",
+      "label_ko": "컨덕턴스 기반 LIF 스파이킹 시간 간격 평균장 모형: 막전위 ODE·포화 NMDA 동역학·공분산/주기 격차·입출력 곡선·안장점 쌍안정 임계 구간·자극 불변성·RDE 학습 및 원논문 5개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites (conductance-based LIF ODE & effective reversal voltage, synaptic gating ODE & Michaelis–Menten saturation, mean-field covariance / periodic-vs-Poisson / Ito-vs-Stratonovich gaps, I/O transfer function monotonicity & threshold equivalence, recurrent pseudo-steady-state monostability & IVT saddle-node bistability bracket 4.7 < L_c < 5.0 nS, encoded duration / stimulus-intensity invariance / RDE weight contraction, and Eq. 16 non-equilibrium bias & fluctuation-driven spontaneous activity) plus 5 verbatim-verified published mathematical errata are formally proved in Lean 4 & SymPy+NumPy; analytical dual-timescale fluctuation-driven I/O theory, high-CV balanced-network timing, and homeostatic subcriticality mechanisms remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 spiking interval-timing mean-field theorem suites and 5 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 스파이킹 시간 간격 평균장 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpikingIntervalTimingMeanField.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy/SciPy LIF, N=100 spiking network, bifurcation, and RDE numerical verification of all 7 theorem suites and 5 published-paper errata",
+      "label_ko": "7개 정리군, K=100·N=100 스파이킹 시뮬레이션, 안장점 분기 곡선, RDE 학습 및 원논문 5개 오류 감사 항목에 대한 SymPy 기호 및 NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/network-spiking-neurons-that-s108270100275y/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix fb744aaa3d62)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical dual-timescale fluctuation-driven I/O curve, high-CV balanced-network interval timing, homeostatic subcriticality control, and network-vs-single-cell discrimination",
+      "label_ko": "이중 시간상수 요동 구동 해석적 I/O 곡선, 고변동성(CV≈1) 균형 회로 시간 표상, 항상성 아임계 조절 및 신경망-단일세포 기전 판별",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open biophysical and theoretical challenges identified in Section 6 and Section 8 (Discussion) of Gavornik & Shouval (2011)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s10827-010-0275-y",
+    "upstream_url": "https://doi.org/10.1007/s10827-010-0275-y",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Gavornik & Shouval (2011), Journal of Computational Neuroscience 30(2), 501–513, DOI:10.1007/s10827-010-0275-y, PMID:20830512, PMCID:PMC3059329 (verified directly against PMC3059329.xml, all 16 MathML disp-formula equations FD1–FD16, Sections 1–8, and Figs. 1–8), authored by @dr-jun. Documents 5 rigorously proved verbatim published mathematical errata plus minor verbatim editorial notes: (1) Erratum 1 (Dropped Parentheses in Exponential Decay Rate of Eq. 6, <disp-formula id='FD6'>): Verbatim MathML prints s_E(t) = mu rho (1 - exp(-t   mu rho + 1/tau_s)) / (mu rho + tau_s^{-1}) with three non-breaking spaces where parentheses around (mu rho + 1/tau_s) were omitted; as printed, it violates its own initial condition s_E(0) = 0 with s_E^{verb}(0) = mu rho (1 - exp(1/tau_s)) / (mu rho + 1/tau_s) < 0 (at nominal mu = 50 Hz, tau_s = 80 ms, rho = 1/7: s_E^{verb}(0) ≈ -97,577 < 0, off physical [0, 1] by 5 orders of magnitude), fails Eq. (5) at every t with exact negative residual -((mu rho / tau_s)/(mu rho + 1/tau_s)) exp(-t mu rho + 1/tau_s) < 0, remains unphysically negative on the entire window 0 <= t < 1/(mu rho tau_s) = 1.75 s (longer than the entire 400 ms stimulation period), and contradicts Section 4.2 prose (<math id='M16'>) quoting the true time constant 1/(mu rho + tau_s^{-1}); (2) Erratum 2 (Numerator/Denominator Inversion in P20 Prose, Wrong Sign + g_L E_L & Undefined Ghost Conductance g_I in Eq. 13, <disp-formula id='FD13'>): (2a) Prose immediately preceding Eq. (13) states threshold occurs when the numerator of the log operand in Eq. (12) equals 0, which solves I_rev - g_tot V_reset = 0 => g_E = g_L (V_reset - E_L) / (E_E - V_reset) = -1/5600 uS ≈ -0.1786 nS < 0 (V_inf = V_reset, log 0 = -inf), whereas deterministic spiking threshold actually occurs when the denominator I_rev - g_tot V_theta = 0 vanishes; (2b) Verbatim Eq. (13) prints g_E^theta = (V_theta (g_I + g_L) + g_L E_L) / (E_E - V_theta), containing both a sign error (+ g_L E_L instead of - g_L E_L) and an undefined ghost inhibitory conductance g_I explicitly dropped in Section 3 and absent from Eqs. (1), (10), (12) (and even with inhibition restored, missing - g_I E_I), with exact discrepancy (V_theta g_I + 2 g_L E_L) / (E_E - V_theta); at nominal parameters (g_I = 0), verbatim Eq. (13) yields g_E^{theta,verb} = -23 nS < 0 vs. true +1 nS (opposite sign and 23x wrong magnitude), cascading via Eq. (14) at W = 3.4 nS into an unphysical negative threshold rate mu^{theta,verb} = -76.23 Hz vs. true +36.46 Hz; (3) Erratum 3 (Unstated Weight Domain W > g_E^theta, Non-Strict Boundary mu >= mu^theta in Eq. 14 & P19 Refractory Omission / Real Negative t_spike): (3a) Because s_E^inf(mu) < 1 for all finite mu >= 0, g_E^inf(mu, W) < W, so any 0 < W <= g_E^theta never reaches deterministic spiking (phi = 0 for all mu >= 0), yet Eq. (14) divides by W - g_E^theta and yields mu^theta < 0 whenever 0 < W < g_E^theta (e.g., -175 Hz at W = 0.5 nS), under which the verbatim rule 'mu >= mu^theta' falsely predicts firing for all mu >= 0; (3b) Even for W > g_E^theta, at mu = mu^theta we have g_E^inf = g_E^theta and phi(mu^theta, W) = 0, requiring strict inequality mu > mu^theta; (3c) Prose below Eq. (11) states firing rate equals t_spike^{-1} (omitting + t_ref used in Eq. 12, violating phi_max = 1/t_ref = 500 Hz for large g_E) and characterizes spiking solely by 'If t_spike is real', even though sub-reset reversal V_inf < V_reset makes both log numerator and denominator negative and yields real negative t_spike < 0; (4) Erratum 4 (Mean-Field Factorization Covariance Gap Cov(X, S_E) in Eqs. 4–5, Periodic vs. Poisson Saturation Gap & Eq. 3 Ito/Stratonovich Jump Ambiguity): (4a) Taking expectation of Eq. (4) yields exact moment equation dE[S_E]/dt = E[X] rho (1 - E[S_E]) - E[S_E]/tau_s - rho Cov(X, S_E), so Eq. (5) holds only when Cov(X, S_E) = 0 (causal Ito external Poisson input) and acquires a strict negative drag -rho Cov(f(S), S) < 0 under monotone recurrent feedback; (4b) A noise-free LIF neuron fires periodically (CV = 0), whose exact cycle-averaged activation s_per(mu) strictly exceeds Eq. (7)'s Poisson steady state s_E^inf(mu) for all mu, tau_s > 0, rho in (0, 1) by rho^2 (1 - (1+x) e^{-x}) / (x (x+rho) (1 - (1-rho) e^{-x})) > 0 (x = 1/(mu tau_s); +4.55% at 50 Hz, visibly elevating noise-free N = 100 spiking decay above MFT near L_c); (4c) Eq. (3)'s distributional delta term rho(1 - s) delta(t - t_pre) yields per-spike jump rho(1 - s^-) only in the left-limit (Ito) sense matching prose, whereas integrating a smooth narrow pulse (Stratonovich) yields effective utilization 1 - exp(-rho) < rho (0.1331 vs. 1/7 = 0.1429, -6.82%); (5) Erratum 5 (Eq. 16 Non-Equilibrium Firing-Rate Bias in Decay Trajectories & Internal Spontaneous Drive Discrepancy 12 Hz vs. 12.5 Hz): (5a) From Eq. (15), nu^inf(s) - phi(s, L) = -(ds/dt) / (rho (1 - s)), so Eq. (16) strictly overestimates the instantaneous mean-field firing rate phi(s, L) everywhere during monostable decay (ds/dt < 0), diverges to +inf at the Section 5.1/5.2 initial condition s(0) = 1, predicts spurious positive firing (e.g., 25.74 Hz at s_th = 5/22 for L = 4.4 nS) throughout the subthreshold regime where phi = 0, and gives an L-independent 145.83 Hz at Fig. 4's s(0) = 0.625 (vs. phi = 84.36 Hz at L = 4.4 nS); (5b) Section 6 prose (P33) specifies 12 Hz Poisson feed-forward spontaneous input whereas Fig. 6 caption (P51) specifies 12.5 Hz (both yield subthreshold mean conductance 0.354–0.368 nS < g_E^theta = 1 nS with 0 Hz deterministic rate vs. 3 nS = 3 g_E^theta single-spike kick, proving spontaneous firing is 100% fluctuation-driven). Minor verbatim editorial notes also documented: Section 8 cites Eq. (13) instead of Eq. (14) for the spike-frequency threshold; Introduction cites section 5.2 instead of section 5.3 for stimulus invariance; notation variants V_thresh vs. V_theta, tau_S vs. tau_s, S = 0 vs. s = 0; rho = 1/7 ≈ 14.29% described as 'approximately 15%'; and prose typos ('we presents', 'Poission', 'though the steady state', 'the the', 'is is', 'wether', 'at and average rate')."
+  },
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18"
+}
