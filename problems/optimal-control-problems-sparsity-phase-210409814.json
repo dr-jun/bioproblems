@@ -1,0 +1,131 @@
+{
+  "id": "optimal-control-problems-sparsity-phase-210409814",
+  "title": "Optimal control problems with sparsity for phase field tumor growth models involving variational inequalities",
+  "title_ko": "종양 치료 두 경로가 멈추는 정확한 시간 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Pierluigi Colli et al. (2021), Optimal control problems with sparsity for phase field tumor growth models involving variational inequalities, arXiv:2104.09814",
+    "authors": [
+      "Pierluigi Colli",
+      "Andrea Signori",
+      "Jürgen Sprekels"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2104.09814",
+    "url": "https://arxiv.org/abs/2104.09814",
+    "target_ref": "arXiv:2104.09814 (math.OC) · C1–C4, gT2, varin1–varin2, u1sparsity, u2sparsity and projection in final theorem. Remark immediately after it asking whether every optimal control vanishes for sufficiently large kappa."
+  },
+  "biological_context": "This paper treats a distributed optimal control problem for a tumor growth model of Cahn-Hilliard type including chemotaxis. The evolution of the tumor fraction is governed by a variational inequality corresponding to a double obstacle nonlinearity occurring in the associated potential.",
+  "biological_context_ko": "저자가 미결로 둔 질문에 상태 차이의 직접 추정으로 답했다. 유한 상계 이상이면 등호에서도 영 제어가 유일한 전역 최적점이다.",
+  "mathematical_statement": "This paper treats a distributed optimal control problem for a tumor growth model of Cahn-Hilliard type including chemotaxis. In addition, the control and state variables are nonlinearly coupled and, furthermore, the cost functional contains a nondifferentiable term like the $L^1$-norm in order to include sparsity effects which is of utmost relevance, especially time sparsity, in the context of cancer therapies as applying a control to the system reflects in exposing the patient to an intensive medical treatment.",
+  "equations": [
+    "αμ_t+φ_t−Δμ=P(φ)(σ+χ(1−φ)−μ)−h(φ)u₁",
+    "βφ_t−Δφ+ξ+F₂′(φ)=μ+χσ, ξ∈∂I_[−1,1](φ)",
+    "σ_t−Δσ=−χΔφ−P(φ)(σ+χ(1−φ)−μ)+u₂",
+    "g(u)=∫(‖u₁(t)‖₂+‖u₂(t)‖₂)dt"
+  ],
+  "open_question": "This paper treats a distributed optimal control problem for a tumor growth model of Cahn-Hilliard type including chemotaxis.",
+  "open_question_ko": "이중 장애물 종양 모형에서 시간 벌점이 충분히 크면 두 제어가 모두 사라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 상자 [−1,2], β=α=χ=1, 영 초기 자료, 영 제어, P=h=1, F₂=0, b₀=1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SparseGroupResolvent.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SparseGroupResolvent.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-problems-sparsity-phase-210409814/verify.py",
+    "certificate_json": "certificates/optimal-control-problems-sparsity-phase-210409814/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This paper treats a distributed optimal control problem for a tumor growth model of Cahn-Hilliard type including chemotaxis.",
+      "label_ko": "이중 장애물 종양 모형에서 시간 벌점이 충분히 크면 두 제어가 모두 사라지는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB28Analysis_v1.0.0.md",
+      "note": "저자가 미결로 둔 질문에 상태 차이의 직접 추정으로 답했다. 유한 상계 이상이면 등호에서도 영 제어가 유일한 전역 최적점이다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SparseGroupResolvent",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SparseGroupResolvent.lean",
+      "note": "확산항 양성, 시간 최댓값, 전역 유일성과 성분별 소멸 판정"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-problems-sparsity-phase-210409814/verify.py",
+      "note": "교차항과 추적 비용 차, 상자 및 등호 검사"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2104.09814",
+    "upstream_id": "arXiv:2104.09814 (math.OC) · C1–C4, gT2, varin1–varin2, u1sparsity, u2sparsity and projection in final theorem. Remark immediately after it asking whether every optimal control vanishes for sufficiently large kappa.",
+    "note": "저자가 미결로 둔 질문에 상태 차이의 직접 추정으로 답했다. 유한 상계 이상이면 등호에서도 영 제어가 유일한 전역 최적점이다. docs/TrackB28Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "This paper treats a distributed optimal control problem for a tumor growth model of Cahn-Hilliard type including chemotaxis.",
+    "original_statement": "This paper treats a distributed optimal control problem for a tumor growth model of Cahn-Hilliard type including chemotaxis. In addition, the control and state variables are nonlinearly coupled and, furthermore, the cost functional contains a nondifferentiable term like the $L^1$-norm in order to include sparsity effects which is of utmost relevance, especially time sparsity, in the context of cancer therapies as applying a control to the system reflects in exposing the patient to an intensive medical treatment.",
+    "location": "C1–C4, gT2, varin1–varin2, u1sparsity, u2sparsity and projection in final theorem. Remark immediately after it asking whether every optimal control vanishes for sufficiently large kappa.",
+    "scope": "Obstacle problem, deep quench, adjoints, all time groups in both components, strictly straddling bounds for the time theorem, projection and zero threshold with equality, global vanishing at large time penalty for the obstacle system itself.",
+    "original_api_sha256": "405ba71451dac1132e52bcf4dd6d4bc760cd81eaeb1bdfd961271ed42f7904aa",
+    "full_text": "https://arxiv.org/src/2104.09814",
+    "source_sha256": "cad3a96eeb0cadf5a7904fca5ce61c92d6cccffacf4de40f3bbc19a184783e20",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4214747931",
+      "doi": "https://doi.org/10.1007/s10957-022-02000-7",
+      "citations": 21,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T11:04:11.435326+00:00",
+    "analysis": "docs/TrackB28Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "확산항 양성, 시간 최댓값, 전역 유일성과 성분별 소멸 판정",
+    "certificate_scope": "교차항과 추적 비용 차, 상자 및 등호 검사",
+    "original_source": {
+      "citation": "Pierluigi Colli et al. (2021), Optimal control problems with sparsity for phase field tumor growth models involving variational inequalities, arXiv:2104.09814",
+      "authors": [
+        "Pierluigi Colli",
+        "Andrea Signori",
+        "Jürgen Sprekels"
+      ],
+      "year": 2021,
+      "doi": null,
+      "arxiv": "2104.09814",
+      "url": "https://arxiv.org/abs/2104.09814",
+      "target_ref": "arXiv:2104.09814 (math.OC)"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB28Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "argument for an explicit open question"
+  }
+}
