@@ -1,0 +1,116 @@
+{
+  "id": "minimizing-metastatic-risk-radiotherapy-fracti-13127337",
+  "title": "Minimizing Metastatic Risk in Radiotherapy Fractionation Schedules",
+  "title_ko": "전이 위험 모형에서 방사선 분할 순서와 횟수",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Hamidreza Badri et al. (2013), Minimizing Metastatic Risk in Radiotherapy Fractionation Schedules, arXiv:1312.7337",
+    "authors": [
+      "Hamidreza Badri",
+      "Jagdish Ramakrishnan",
+      "Kevin Leder"
+    ],
+    "year": 2013,
+    "doi": "10.1088/0031-9155/60/22/N405",
+    "arxiv": "1312.7337",
+    "url": "https://arxiv.org/abs/1312.7337",
+    "target_ref": "arXiv:1312.7337 (q-bio.TO, physics.med-ph)"
+  },
+  "biological_context": "Metastasis is the process by which cells from a primary tumor disperse and form new tumors at distant anatomical locations. The treatment and prevention of metastatic cancer remains an extremely challenging problem.",
+  "biological_context_ko": "투여 전후를 바꾼 재귀식이 전역 최적해와 다른 순위를 내는 예를 보였다. 낮은 비율에서는 단일 분할의 최적성을 별도로 증명했다.",
+  "mathematical_statement": "A dynamic programming framework is utilized to determine the optimal fractionation scheme. For small tumor $α/β$ values, hypo-fractionated schedules were optimal, which is consistent with standard models.",
+  "equations": [
+    "Uₜ=Uₜ₋₁+dₜ",
+    "Vₜ=Vₜ₋₁+dₜ²",
+    "γᵢU+γᵢ²V/Aᵢ≤cᵢ",
+    "Xₜ⁻=X₀exp(−αUₜ₋₁−βVₜ₋₁+log(2)(t−Tₖ)₊/τ_d)"
+  ],
+  "open_question": "The treatment and prevention of metastatic cancer remains an extremely challenging problem.",
+  "open_question_ko": "인쇄된 동적 계획법으로 원래 위험 목적의 최적 분할을 얻는가? 낮은 종양 α/β에서는 적은 횟수의 분할이 최적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two days, positive coefficients and doses with organ load at most two."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MetastaticSchedule.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MetastaticSchedule.lean"
+    ],
+    "certificate_script": "certificates/minimizing-metastatic-risk-radiotherapy-fracti-13127337/verify.py",
+    "certificate_json": "certificates/minimizing-metastatic-risk-radiotherapy-fracti-13127337/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The treatment and prevention of metastatic cancer remains an extremely challenging problem.",
+      "label_ko": "인쇄된 동적 계획법으로 원래 위험 목적의 최적 분할을 얻는가? 낮은 종양 α/β에서는 적은 횟수의 분할이 최적인가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB26Analysis_v1.0.0.md",
+      "note": "투여 전후를 바꾼 재귀식이 전역 최적해와 다른 순위를 내는 예를 보였다. 낮은 비율에서는 단일 분할의 최적성을 별도로 증명했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MetastaticSchedule",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MetastaticSchedule.lean",
+      "note": "장기별 제약과 모든 접두 구간 부등식, 교환, 누적 상태와 순위 조건"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/minimizing-metastatic-risk-radiotherapy-fracti-13127337/verify.py",
+      "note": "두 일정의 실현 가능성 및 엄밀한 정수 거듭제곱 비교"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/1312.7337",
+    "upstream_id": "arXiv:1312.7337 (q-bio.TO, physics.med-ph)",
+    "note": "투여 전후를 바꾼 재귀식이 전역 최적해와 다른 순위를 내는 예를 보였다. 낮은 비율에서는 단일 분할의 최적성을 별도로 증명했다. docs/TrackB26Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "The treatment and prevention of metastatic cancer remains an extremely challenging problem.",
+    "original_statement": "A dynamic programming framework is utilized to determine the optimal fractionation scheme. For small tumor $α/β$ values, hypo-fractionated schedules were optimal, which is consistent with standard models.",
+    "location": "LinearQuadraticExp, LinearQuadraticExp1, BED, opt, two-state forward recursion and sensitivity discussion.",
+    "scope": "Positive parameters, 0<ξ≤1, N≥1, all nonnegative fractions satisfying multiple organ caps, times during and after treatment, incubation and switch, low α/β regime, numerical grid and exact objective. Distinguish actual prevention.",
+    "original_api_sha256": "24e342eb9f9fed3675151245b1cb695ca33fcd28943db7549b247a4bb1889d15",
+    "full_text": "https://arxiv.org/src/1312.7337",
+    "source_sha256": "7b906b6dd0d24802ae8a41a4b4db75aeab8a7fc0662280c483d8190e55096436",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W1958553200",
+      "doi": "https://doi.org/10.1088/0031-9155/60/22/n405",
+      "citations": 8,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T23:16:07.909108+00:00",
+    "analysis": "docs/TrackB26Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "장기별 제약과 모든 접두 구간 부등식, 교환, 누적 상태와 순위 조건",
+    "certificate_scope": "두 일정의 실현 가능성 및 엄밀한 정수 거듭제곱 비교"
+  }
+}

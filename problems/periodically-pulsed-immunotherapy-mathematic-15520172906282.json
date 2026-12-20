@@ -1,0 +1,128 @@
+{
+  "id": "periodically-pulsed-immunotherapy-mathematic-15520172906282",
+  "title": "Periodically Pulsed Immunotherapy in a Mathematical Model of Tumor, CD4 + T Cells, and Antitumor Cytokine Interactions",
+  "title_ko": "주기적 면역치료의 무종양 안정 문턱",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Wei HC et al. (2017), Periodically Pulsed Immunotherapy in a Mathematical Model of Tumor, CD4 + T Cells, and Antitumor Cytokine Interactions, Computational and mathematical methods in medicine",
+    "authors": [
+      "Wei HC",
+      "Yu JL",
+      "Hsu CY"
+    ],
+    "year": 2017,
+    "doi": "10.1155/2017/2906282",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2017/2906282",
+    "target_ref": "Computational and mathematical methods in medicine · PMID:29250133"
+  },
+  "biological_context": "Immunotherapy is one of the most recent approaches for controlling and curing malignant tumors. In this paper, we consider a mathematical model of periodically pulsed immunotherapy using CD4 + T cells and an antitumor cytokine.",
+  "biological_context_ko": "축소 모형과 전체 모형의 안정성이 달라지는 예를 찾고 주기 투여의 잘못 적힌 문턱을 보정했다.",
+  "mathematical_statement": "In this paper, we consider a mathematical model of periodically pulsed immunotherapy using CD4 + T cells and an antitumor cytokine. Mathematical analyses are performed to determine the threshold of a successful treatment.",
+  "equations": [
+    "x′=rx(1−x/K)−δxz/(m+x)",
+    "y′=βxy/(k+x)−ay",
+    "z′=αxy/(b+x)−μz",
+    "Δy=d₁, Δz=d₂ at nτ"
+  ],
+  "open_question": "The interindividual variability is explored by one-, two-, and three-parameter bifurcation diagrams for a nontreatment case.",
+  "open_question_ko": "무치료 분기와 개인차를 고려하면 어떤 주기 면역치료에서 무종양 상태가 안정한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit rates and period, with and without cytokine pulses."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CytokinePulses.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CytokinePulses.lean"
+    ],
+    "certificate_script": "certificates/periodically-pulsed-immunotherapy-mathematic-15520172906282/verify.py",
+    "certificate_json": "certificates/periodically-pulsed-immunotherapy-mathematic-15520172906282/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The interindividual variability is explored by one-, two-, and three-parameter bifurcation diagrams for a nontreatment case.",
+      "label_ko": "무치료 분기와 개인차를 고려하면 어떤 주기 면역치료에서 무종양 상태가 안정한가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB26Analysis_v1.0.0.md",
+      "note": "축소 모형과 전체 모형의 안정성이 달라지는 예를 찾고 주기 투여의 잘못 적힌 문턱을 보정했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CytokinePulses",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CytokinePulses.lean",
+      "note": "주기 고정점과 문턱 등호, 삼차식과 축소계 반례의 부호"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/periodically-pulsed-immunotherapy-mathematic-15520172906282/verify.py",
+      "note": "주기 적분, 전체 및 축소 야코비 행렬"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "병용과 퇴화 문턱에서의 비선형 안정성, 전역 동역학과 무치료 분기 전체가 남았다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "병용과 퇴화 문턱에서의 비선형 안정성, 전역 동역학과 무치료 분기 전체가 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1155/2017/2906282",
+    "upstream_id": "Computational and mathematical methods in medicine · PMID:29250133",
+    "note": "축소 모형과 전체 모형의 안정성이 달라지는 예를 찾고 주기 투여의 잘못 적힌 문턱을 보정했다. docs/TrackB26Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "The interindividual variability is explored by one-, two-, and three-parameter bifurcation diagrams for a nontreatment case.",
+    "original_statement": "In this paper, we consider a mathematical model of periodically pulsed immunotherapy using CD4 + T cells and an antitumor cytokine. Mathematical analyses are performed to determine the threshold of a successful treatment.",
+    "location": "Equations (1)–(13), Theorems 1–4, Sections 3–4, including text after Theorem 3.",
+    "scope": "All positive rates and period, no treatment bifurcations including reduced versus full stability, single and dual pulses, threshold equality, local and global distinctions and individual variation.",
+    "original_api_sha256": "572228a2455058ceeb5fded0412a3816ddd9e146a829f78b72c05a9f59e9a594",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5700558.1/PMC5700558.1.xml",
+    "source_sha256": "e60567caa364635f673df781258f4f4e15da2c9b80ed4fbc2726e39770a5ecba",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29250133",
+      "citations": 6,
+      "relative_citation_ratio": 0.17573592784507155,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T23:16:07.909108+00:00",
+    "analysis": "docs/TrackB26Analysis_v1.0.0.md",
+    "remaining": "병용과 퇴화 문턱에서의 비선형 안정성, 전역 동역학과 무치료 분기 전체가 남았다.",
+    "formal_scope": "주기 고정점과 문턱 등호, 삼차식과 축소계 반례의 부호",
+    "certificate_scope": "주기 적분, 전체 및 축소 야코비 행렬"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "long-time-dynamics-optimal-control-190107500",
+  "title": "Long-time Dynamics and Optimal Control of a Diffuse Interface Model for Tumor Growth",
+  "title_ko": "치료 종료 시각을 함께 고르는 종양 모형",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Cecilia Cavaterra et al. (2019), Long-time Dynamics and Optimal Control of a Diffuse Interface Model for Tumor Growth, arXiv:1901.07500",
+    "authors": [
+      "Cecilia Cavaterra",
+      "Elisabetta Rocca",
+      "Hao Wu"
+    ],
+    "year": 2019,
+    "doi": "10.1007/s00245-019-09562-5",
+    "arxiv": "1901.07500",
+    "url": "https://arxiv.org/abs/1901.07500",
+    "target_ref": "arXiv:1901.07500 (math.AP)"
+  },
+  "biological_context": "We investigate the long-time dynamics and optimal control problem of a diffuse interface model that describes the growth of a tumor in presence of a nutrient and surrounded by host tissues. The state system consists of a Cahn-Hilliard type equation for the tumor cell fraction and a reaction-diffusion equation for the nutrient.",
+  "biological_context_ko": "초기 시각 근방에서 화학 퍼텐셜의 균일 감쇠 상계가 불가능하다. 종료 시각 구간에 따라서도 최소값 달성 여부가 바뀐다.",
+  "mathematical_statement": "We investigate the long-time dynamics and optimal control problem of a diffuse interface model that describes the growth of a tumor in presence of a nutrient and surrounded by host tissues. The state system consists of a Cahn-Hilliard type equation for the tumor cell fraction and a reaction-diffusion equation for the nutrient.",
+  "equations": [
+    "μ=−Δφ+F′(φ)",
+    "(φ+σ)ₜ=Δ(μ+σ)+u",
+    "J=τ when only β_T=1",
+    "J=max(0,τ−1) for a step target"
+  ],
+  "open_question": "We investigate the long-time dynamics and optimal control problem of a diffuse interface model that describes the growth of a tumor in presence of a nutrient and surrounded by host tissues.",
+  "open_question_ko": "장기 수렴과 명시한 전 시간대 감쇠 추정, 치료 종료 시각과 제어의 최적화가 모두 명시된 조건에서 성립하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Zero control, unit terminal time cost, T positive."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TreatmentTime.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TreatmentTime.lean"
+    ],
+    "certificate_script": "certificates/long-time-dynamics-optimal-control-190107500/verify.py",
+    "certificate_json": "certificates/long-time-dynamics-optimal-control-190107500/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We investigate the long-time dynamics and optimal control problem of a diffuse interface model that describes the growth of a tumor in presence of a nutrient and surrounded by host tissues.",
+      "label_ko": "장기 수렴과 명시한 전 시간대 감쇠 추정, 치료 종료 시각과 제어의 최적화가 모두 명시된 조건에서 성립하는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB26Analysis_v1.0.0.md",
+      "note": "초기 시각 근방에서 화학 퍼텐셜의 균일 감쇠 상계가 불가능하다. 종료 시각 구간에 따라서도 최소값 달성 여부가 바뀐다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TreatmentTime",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TreatmentTime.lean",
+      "note": "경계 시험함수의 상계 모순, 시간 구간과 미분의 좌우 차이, 에너지와 조건부 최소점"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/long-time-dynamics-optimal-control-190107500/verify.py",
+      "note": "방사형 적분, 교환항과 시간 차분"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/1901.07500",
+    "upstream_id": "arXiv:1901.07500 (math.AP)",
+    "note": "초기 시각 근방에서 화학 퍼텐셜의 균일 감쇠 상계가 불가능하다. 종료 시각 구간에 따라서도 최소값 달성 여부가 바뀐다. docs/TrackB26Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "We investigate the long-time dynamics and optimal control problem of a diffuse interface model that describes the growth of a tumor in presence of a nutrient and surrounded by host tissues.",
+    "original_statement": "We investigate the long-time dynamics and optimal control problem of a diffuse interface model that describes the growth of a tumor in presence of a nutrient and surrounded by host tissues. The state system consists of a Cahn-Hilliard type equation for the tumor cell fraction and a reaction-diffusion equation for the nutrient.",
+    "location": "p1–ini, cost:i, Uad:i, P1/P2, F1, U1/U2, C1–C3, longtime, thm:minimizer, difft, necess1.",
+    "scope": "Both long-time dynamics and optimal control. Original open and half-open times versus closed theorem domain, time-varying nutrient targets, all cost weights, initial and final derivatives.",
+    "original_api_sha256": "7f8ede04f0dfb70b953bb535ffbdff21d0f1a648cddd88d96c2d96533f558460",
+    "full_text": "https://arxiv.org/src/1901.07500",
+    "source_sha256": "28a4449cc8320cc54a685410230b04227942123b607d56819da8a99e4546c54f",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W2913832872",
+      "doi": "https://doi.org/10.1007/s00245-019-09562-5",
+      "citations": 55,
+      "accessed": "2026-12-19"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-19T23:16:07.909105+00:00",
+    "analysis": "docs/TrackB26Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "경계 시험함수의 상계 모순, 시간 구간과 미분의 좌우 차이, 에너지와 조건부 최소점",
+    "certificate_scope": "방사형 적분, 교환항과 시간 차분"
+  }
+}
