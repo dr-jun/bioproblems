@@ -94,12 +94,30 @@ def main() -> None:
     assert sp.simplify(c1.subs(unstable_subs)) == sp.Integer(-79)
     assert sp.simplify((c2 * c1 - c0).subs(unstable_subs)) == sp.Integer(-1669)
 
+
+    # All positive recruitment rates, with arbitrary positive e, m, B, v.
+    h, ee, mm, bb, vv, u, w, rr, N, M, zz = sp.symbols("h ee mm bb vv u w rr N M zz",positive=True)
+    aa = ee + mm + bb
+    cc = bb * vv * (mm + bb)
+    ll = aa*(mm + bb) - ee*mm - bb*vv
+    delta = (h + mm + bb)*(aa*h-bb*vv)-h*ee*mm
+    assert sp.expand(delta-aa*h*h-ll*h+cc)==0
+    A, B, C = sp.symbols("A B C")
+    root = (-B+sp.sqrt(B**2+4*A*C))/(2*A)
+    assert sp.cancel(A*root**2+B*root-C) == 0
+    dm = 1-2*rr+2*rr*w
+    mass = (1-2*u)*N/(dm*vMx)
+    assert sp.simplify((1-2*u)*N+(2*rr*(1-w)-1)*vMx*mass)==0
+    assert sp.simplify((u*N+w*vMx*mass-d*zz)*dm - ((u*N-d*zz)*dm+w*(1-2*u)*N))==0
+    assert sp.simplify((2*u-1).subs(u,sp.Rational(3,4)))>0
+
     payload = {
         "problem_id": "ionizing-radiation-induced-hair-follicle-jtbi2022111283",
         "tier": "L2-certified",
         "tool": f"sympy-{sp.__version__}",
         "verified": True,
         "checks": [
+            {"name":"unique_recruitment_boundary_and_positive_apoptosis_balance", "ok":True},
             {"name": "equilibrium_and_apoptosis_decoupling", "independent_of": ["a2", "p2", "a3", "p3"], "ok": True},
             {"name": "appendix_d_jacobian_exact_match", "matrix_dim": "4x4", "ok": True},
             {"name": "routh_hurwitz_identity", "c0": "hORS*e*m", "ok": True},

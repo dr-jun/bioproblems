@@ -21,7 +21,7 @@
     "doi": "10.1016/j.jtbi.2022.111283",
     "arxiv": null,
     "url": "https://doi.org/10.1016/j.jtbi.2022.111283",
-    "target_ref": "Journal of theoretical biology · PMID:36181867 · PMC10151310 (Lemma 2 & Appendix D)"
+    "target_ref": "Journal of theoretical biology · PMID:36181867 · PMC10151310 (Lemma 2 & Appendix D) · Duran et al., (1)–(6), (9), (11)–(13), Lemma 2 and Appendix D, Figs. 7–8."
   },
   "biological_context": "Anagen hair follicles (HFs) undergo transient radiation-induced degeneration followed by nearly complete stem-cell-driven regeneration from quiescent and active outer root sheath (ORS) progenitors and matrix (Mx) cells, whereas catagen triggers irreversible follicle regression. Determining exact analytical parameter conditions separating robust homeostatic regeneration from irreversible collapse is central to follicular stem-cell biology and alopecia prevention.",
   "biological_context_ko": "성장기(anagen) 모낭 줄기세포는 전리방사선(IR) 손상 후 일시적 퇴행을 거쳐 휴지·활성 외모근초(ORS) 줄기세포와 기질(Mx) 세포 분화를 통해 거의 완전한 재생을 이루지만, 퇴행기(catagen)에는 비가역적 퇴행으로 전환됩니다. 모낭 재생 항상성의 엄밀한 안정 조건과 붕괴 경계를 규명하는 문제입니다.",
@@ -31,7 +31,9 @@
     "d[ORS_a]/dt = h_ORS (C_ORS - [ORS_a]) + (2 p_ORS^p - 1) ν_ORS [ORS_a]",
     "d[Mx]/dt = 2 p_ORS^d ν_ORS [ORS_a] + (2 p_Mx^p - 1) ν_Mx [Mx]",
     "d[Apop]/dt = p_ORS^a ν_ORS [ORS_a] + p_Mx^a ν_Mx [Mx] - d [Apop]",
-    "det(λ I - J) = (λ + d)(λ³ + c₂ λ² + c₁ λ + c₀),  c₁ = h_ORS(e + m) + B(h_ORS - ν_ORS)"
+    "det(λ I - J) = (λ + d)(λ³ + c₂ λ² + c₁ λ + c₀),  c₁ = h_ORS(e + m) + B(h_ORS - ν_ORS)",
+    "Δ=(h+m+B)(h(e+m+B)−Bv)−hem",
+    "F(z)=(uN−dz)(1−2r+2rw)+wN(1−2u)"
   ],
   "open_question": "Characterize the full analytical stability boundary of the anagen homeostatic steady state for s_2 = s_3 = 0 across all positive parameters and determine the exact nonlinear bifurcation threshold separating IR-induced recovery from irreversible catagen collapse when spontaneous apoptosis rates s_2, s_3 > 0.",
   "open_question_ko": "자발적 세포사멸이 없는 성장기 모낭 항상성 평형점(s₂ = s₃ = 0)의 전체 양의 매개변수 공간에서의 안정 경계를 규명하고, s₂, s₃ > 0일 때 방사선 재생과 퇴행기 비가역적 붕괴를 가르는 비선형 분기 임계값을 엄밀히 결정하는 문제입니다.",
@@ -56,8 +58,8 @@
       "label_ko": "방사선 유도 모낭 줄기세포 재생 동역학의 해석적 안정성 및 퇴행 분기 규명",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Exact zero-apoptosis Routh-Hurwitz stability (h_ORS ≥ ν_ORS) and slow-recruitment instability counterexample sharpening Lemma 2 are Lean 4 + SymPy verified; nonlinear s2,s3 > 0 catagen bifurcation remains open."
+      "artifact": "docs/TrackB31Analysis_v1.0.0.md",
+      "note": "기존 결과를 확장해 동원 속도의 필요충분 경계와 양의 평형 전체의 단일 변수 방정식을 구했다. 양의 자발적 사멸률에서 주기 분기와 전역 회복·퇴행의 흡인영역 경계가 남는다."
     },
     {
       "id": "H1",
@@ -88,6 +90,26 @@
       "tier": "open",
       "artifact": null,
       "note": "Open nonlinear bifurcation problem from Duran, Barcenas & Wang (2022)."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "HairFollicleStemCellStability",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HairFollicleStemCellStability.lean",
+      "note": "기존 특성식, 임계근의 존재·유일성과 부호, 휴지 세포 수지 부호의 반례와 보정, 기질 세포량 양수의 필요조건과 사멸 수지"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/ionizing-radiation-induced-hair-follicle-jtbi2022111283/verify.py",
+      "note": "기존 야코비안, 임계근 대입과 양의 평형 소거"
     }
   ],
   "contributors": [
@@ -116,5 +138,42 @@
     "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate sharpening Lemma 2 of Duran, Barcenas & Wang (2022), authored by @dr-jun."
   },
   "created_at": "2026-12-10",
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Characterize the full analytical stability boundary of the anagen homeostatic steady state for s_2 = s_3 = 0 across all positive parameters and determine the exact nonlinear bifurcation threshold separating IR-induced recovery from irreversible catagen collapse when spontaneous apoptosis rates s_2, s_3 > 0.",
+    "original_statement": "For the 4-compartment anagen HF stem-cell ODE ([ORS_q], [ORS_a], [Mx], [Apop]) of Duran, Barcenas & Wang (2022) at homeostatic equilibrium (E_q, C_ORS, E_Mx, 0) with zero spontaneous apoptosis (s_2 = s_3 = 0), prove the exact characteristic factorization of the 4×4 Jacobian J, establish universal Routh-Hurwitz stability conditions across all positive biological parameters, and determine whether Lemma 2 holds unconditionally or admits slow-recruitment destabilization when h_ORS < ν_ORS.",
+    "location": "Duran et al., (1)–(6), (9), (11)–(13), Lemma 2 and Appendix D, Figs. 7–8.",
+    "scope": "Retain H1–H3, entire positive feasible parameter domain, zero and positive spontaneous rates, linear and nonlinear stability, IR initial conditions and global basins.",
+    "original_api_sha256": "75d333d4c1a3be246885cfc6f3ca074dff85b26d407849af434385c7564c47b9",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10151310.1/PMC10151310.1.xml",
+    "source_sha256": "7c86878a72ee44d675db669eedb902cdf689a9900be3b6867ef23ddfe69d8128",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36181867",
+      "citations": 3,
+      "relative_citation_ratio": 0.2696867021687191,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "hair_follicle",
+    "frozen_utc": "2026-12-20T17:32:18.728256+00:00",
+    "analysis": "docs/TrackB31Analysis_v1.0.0.md",
+    "remaining": "양의 자발적 사멸률에서 주기 분기와 전역 회복·퇴행의 흡인영역 경계가 남는다.",
+    "formal_scope": "기존 특성식, 임계근의 존재·유일성과 부호, 휴지 세포 수지 부호의 반례와 보정, 기질 세포량 양수의 필요조건과 사멸 수지",
+    "certificate_scope": "기존 야코비안, 임계근 대입과 양의 평형 소거",
+    "original_source": {
+      "citation": "Duran C et al. (2022), Modeling of ionizing radiation induced hair follicle regenerative dynamics, Journal of theoretical biology",
+      "authors": [
+        "Duran C",
+        "Barcenas M",
+        "Wang Q"
+      ],
+      "year": 2022,
+      "doi": "10.1016/j.jtbi.2022.111283",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jtbi.2022.111283",
+      "target_ref": "Journal of theoretical biology · PMID:36181867 · PMC10151310 (Lemma 2 & Appendix D)"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB31Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "extension of an existing partial result"
+  }
 }

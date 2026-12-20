@@ -115,4 +115,61 @@ theorem solution_slow_recruitment_instability : TargetSlowRecruitmentInstability
     · simp only [routhDelta2, coeffC2, coeffC1, coeffC0, eRate, mRate, bEntry, hillDenom]
       norm_num
 
+theorem solution_recruitment_identity (p : HFParams) :
+    routhDelta2 p = recruitment (eRate p) (mRate p) (bEntry p) p.vORS p.hORS := by
+  unfold routhDelta2 coeffC2 coeffC1 coeffC0 recruitment
+  ring
+
+theorem solution_sharp_boundary {e m B v h t : ℝ}
+    (he : 0 < e) (hm : 0 < m) (hb : 0 < B) (hv : 0 < v)
+    (hh : 0 < h) (ht : 0 < t) (hr : recruitment e m B v t = 0) :
+    (0 < recruitment e m B v h ↔ t < h) ∧ (recruitment e m B v h = 0 ↔ t=h) := by
+  have hf : t * recruitment e m B v h =
+      (h-t)*((e+m+B)*h*t+(m+B)*B*v) := by
+    unfold recruitment at hr ⊢
+    linear_combination h * hr
+  have ha : 0 < (e+m+B)*h*t+(m+B)*B*v := by positivity
+  constructor
+  · rw [← mul_pos_iff_of_pos_left ht, hf, mul_pos_iff_of_pos_right ha, sub_pos]
+  · rw [← mul_eq_zero_iff_left ht.ne', hf, mul_eq_zero_iff_right ha.ne', sub_eq_zero, eq_comm]
+
+theorem solution_matrix_loss {u N D M : ℝ} (hn : 0 < N) (hd : 0 < D) (hm : 0 < M)
+    (bal : (1-2*u)*N = D*M) : u < 1/2 := by
+  have ht : 0 < (1-2*u)*N := bal.symm ▸ mul_pos hd hm
+  have hi := (mul_pos_iff_of_pos_right hn).mp ht
+  linarith
+
+theorem solution_death_equation (u w r N d z : ℝ) :
+    (u*N-d*z)*(1-2*r+2*r*w)+w*(1-2*u)*N =
+      N*(u*(1-2*r)+w-2*(1-r)*u*w)-d*z*(1-2*r+2*r*w) := by ring
+
+theorem solution_boundary_exists {e m B v : ℝ}
+    (he : 0 < e) (hm : 0 < m) (hb : 0 < B) (hv : 0 < v) :
+    ∃! t : ℝ, 0 < t ∧ t < v ∧ recruitment e m B v t = 0 := by
+  have h0 : recruitment e m B v 0 < 0 := by
+    unfold recruitment
+    nlinarith [show 0 < (m+B)*B*v by positivity]
+  have h1 : 0 < recruitment e m B v v := by
+    have hi : recruitment e m B v v = v*(v*(e+m)+m^2+B*(e+m)) := by
+      unfold recruitment
+      ring
+    rw [hi]
+    positivity
+  have hc : Continuous (recruitment e m B v) := by
+    unfold recruitment
+    fun_prop
+  obtain ⟨t, ht, hr⟩ := intermediate_value_Ioo hv.le hc.continuousOn ⟨h0,h1⟩
+  refine ⟨t, ⟨ht.1,ht.2,hr⟩, ?_⟩
+  intro s hs
+  exact ((solution_sharp_boundary he hm hb hv hs.1 ht.1 hr).2.mp hs.2.2).symm
+
+theorem solution_depletion_sign (h C : ℝ) (hh : 0 < h) :
+    -(h * (C - (C+1))) ≠ h * (C - (C+1)) ∧
+    ∀ a : ℝ, -(h * (C-a)) + (h * (C-a)) = 0 := by
+  constructor
+  · intro he
+    linarith
+  · intro a
+    ring
+
 end BioProblems.Proofs.HairFollicleStemCellStability

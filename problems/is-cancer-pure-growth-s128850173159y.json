@@ -1,0 +1,146 @@
+{
+  "id": "is-cancer-pure-growth-s128850173159y",
+  "title": "Is cancer a pure growth curve or does it follow a kinetics of dynamical structural transformation?",
+  "title_ko": "종양 성장곡선의 시간 지연과 식별 가능성",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Maraelys Morales González et al. (2017), Is cancer a pure growth curve or does it follow a kinetics of dynamical structural transformation?, BMC cancer",
+    "authors": [
+      "Maraelys Morales González",
+      "Javier Antonio González Joa",
+      "Luis Enrique Bergues Cabrales",
+      "Ana Elisa Bergues Pupo",
+      "Baruch Schneider"
+    ],
+    "year": 2017,
+    "doi": "10.1186/s12885-017-3159-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12885-017-3159-y",
+    "target_ref": "BMC cancer · PMID:28270135 · Eqs. (1)–(6), Criteria for model assessment (8)–(15) and discussion."
+  },
+  "biological_context": "Unperturbed tumor growth kinetics is one of the more studied cancer topics; however, it is poorly understood. Mathematical modeling is a useful tool to elucidate new mechanisms involved in tumor growth kinetics, which can be relevant to understand cancer genesis and select the most suitable treatment.",
+  "biological_context_ko": "두 성장식의 원점 변환을 증명하고 기준 측정이 독립적일 때의 차이를 밝혔다.",
+  "mathematical_statement": "Unperturbed tumor growth kinetics is one of the more studied cancer topics; however, it is poorly understood.",
+  "equations": [
+    "V=K/(1+(K/Vτ−1)exp(r(τ−t)))",
+    "log V=log Vτ+(α/β)(1−exp(β(τ−t)))",
+    "p=1−(1+(λ−1)(Kt)ⁿ)^(−1/(λ−1))"
+  ],
+  "open_question": "Unperturbed tumor growth kinetics is one of the more studied cancer topics; however, it is poorly understood.",
+  "open_question_ko": "종양 부피의 곡선만으로 시간 지연과 성장 기전을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "수용량 2, 초기값 1, 원점 0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DelayedGrowthOrbits.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DelayedGrowthOrbits.lean"
+    ],
+    "certificate_script": "certificates/is-cancer-pure-growth-s128850173159y/verify.py",
+    "certificate_json": "certificates/is-cancer-pure-growth-s128850173159y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Unperturbed tumor growth kinetics is one of the more studied cancer topics; however, it is poorly understood.",
+      "label_ko": "종양 부피의 곡선만으로 시간 지연과 성장 기전을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB31Analysis_v1.0.0.md",
+      "note": "두 성장식의 원점 변환을 증명하고 기준 측정이 독립적일 때의 차이를 밝혔다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DelayedGrowthOrbits",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DelayedGrowthOrbits.lean",
+      "note": "로지스틱과 곰페르츠의 연속한 두 원점 이동, 포화 경계"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/is-cancer-pure-growth-s128850173159y/verify.py",
+      "note": "두 불변량과 민감도, 수정 KJMA의 λ=1 극한"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "형상과 측정 오차를 고려한 기전 구별 및 예측 검증이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "형상과 측정 오차를 고려한 기전 구별 및 예측 검증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1186/s12885-017-3159-y",
+    "upstream_id": "BMC cancer · PMID:28270135 · Eqs. (1)–(6), Criteria for model assessment (8)–(15) and discussion.",
+    "note": "두 성장식의 원점 변환을 증명하고 기준 측정이 독립적일 때의 차이를 밝혔다. docs/TrackB31Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Unperturbed tumor growth kinetics is one of the more studied cancer topics; however, it is poorly understood.",
+    "original_statement": "Unperturbed tumor growth kinetics is one of the more studied cancer topics; however, it is poorly understood.",
+    "location": "Eqs. (1)–(6), Criteria for model assessment (8)–(15) and discussion.",
+    "scope": "Logistic, Gompertz and modified KJMA. Measured versus free initial data, time shift, parameter range, shape and predictive evidence for mechanisms.",
+    "original_api_sha256": "660f0ee95efd9b90fc440d777d2e642345d3b647045841ae75ba73af0833e377",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5339962.1/PMC5339962.1.xml",
+    "source_sha256": "e3b5e0f960a18200aad5b17ffc41929ae6b770f8bea35ea3cf12e284715a692d",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28270135",
+      "citations": 18,
+      "relative_citation_ratio": 0.567261964247397,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T17:32:14.889316+00:00",
+    "analysis": "docs/TrackB31Analysis_v1.0.0.md",
+    "remaining": "형상과 측정 오차를 고려한 기전 구별 및 예측 검증이 남는다.",
+    "formal_scope": "로지스틱과 곰페르츠의 연속한 두 원점 이동, 포화 경계",
+    "certificate_scope": "두 불변량과 민감도, 수정 KJMA의 λ=1 극한",
+    "original_source": {
+      "citation": "Maraelys Morales González et al. (2017), Is cancer a pure growth curve or does it follow a kinetics of dynamical structural transformation?, BMC cancer",
+      "authors": [
+        "Maraelys Morales González",
+        "Javier Antonio González Joa",
+        "Luis Enrique Bergues Cabrales",
+        "Ana Elisa Bergues Pupo",
+        "Baruch Schneider"
+      ],
+      "year": 2017,
+      "doi": "10.1186/s12885-017-3159-y",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12885-017-3159-y",
+      "target_ref": "BMC cancer · PMID:28270135"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB31Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}

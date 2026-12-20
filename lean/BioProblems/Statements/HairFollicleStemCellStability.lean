@@ -128,4 +128,10 @@ theorem nonvacuous : ∃ p : HFParams, p.vORS ≤ p.hORS := by
     h_r_feasible := by norm_num
   }, by norm_num⟩
 
+/-- Recruitment discriminant at h, with e,m,B and division rate v fixed. -/
+noncomputable def recruitment (e m B v h : ℝ) :=
+  (h+m+B)*(h*(e+m+B)-B*v) - h*e*m
+
+theorem nonvacuous_boundary : recruitment 1 1 1 2 1 = 2 := by norm_num [recruitment]
+
 end BioProblems.Statements.HairFollicleStemCellStability
