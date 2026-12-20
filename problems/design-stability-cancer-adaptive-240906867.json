@@ -1,0 +1,141 @@
+{
+  "id": "design-stability-cancer-adaptive-240906867",
+  "title": "On the design and stability of cancer adaptive therapy cycles: deterministic and stochastic models",
+  "title_ko": "적응 치료 주기의 안정성과 시간평균 추측",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Yuri G. Vilela et al. (2024), On the design and stability of cancer adaptive therapy cycles: deterministic and stochastic models, arXiv (q-bio.PE, q-bio.TO)",
+    "authors": [
+      "Yuri G. Vilela",
+      "Artur C. Fassoni",
+      "Armando G. M. Neves"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2409.06867",
+    "url": "https://arxiv.org/abs/2409.06867",
+    "target_ref": "arXiv:2409.06867 (q-bio.PE, q-bio.TO) · Deterministic Models, eqs:systemLV, ctr:lvPhase2, ctr:lvPhase3, eq:inclinacaoLvBio, eq:systemRep, Cycle stability conjecture and Moran process discussion."
+  },
+  "biological_context": "Adaptive therapy is a promising paradigm for treating cancers, that exploits competitive interactions between drug-sensitive and drug-resistant cells, thereby avoiding or delaying treatment failure due to evolution of drug resistance within the tumor. Previous studies have shown the mathematical possibility of building cyclic schemes of drug administration which restore tumor composition to its exact initial value in deterministic models.",
+  "biological_context_ko": "경쟁 모형에서 평균계는 안정하나 실제 주기는 불안정한 반례족과 주기가 세 개 이상인 예를 얻었다. 안정한 내부 복제자 주기의 Moran 고정 시간은 지수 차수다.",
+  "mathematical_statement": "We also analyze stochastic versions of the above deterministic models, a necessary step if we want to take into account that real tumors are composed by a finite population of cells subject to randomness, a relevant feature in the context of low tumor burden.",
+  "equations": [
+    "x′=diag(x)(rᵢ−Mᵢx)",
+    "xⱼ′=xⱼ(fⱼ−Φ)/Φ",
+    "fⱼ=1+wⱼ(Ax)ⱼ",
+    "det(I−P)=−7h³/3+O(h⁴) [counterexample]"
+  ],
+  "open_question": "However, algorithms for cycle design, the conditions on which such algorithms are certain to work, as well as conditions for cycle stability remain elusive.",
+  "open_question_ko": "종양 모형에서 닫힌 주기를 언제 구성할 수 있으며 시간평균으로 안정성을 판정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "시작점 (1,1), 양의 행렬과 엄격한 속도·절편 조건"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CycleStabilityReversal.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CycleStabilityReversal.lean"
+    ],
+    "certificate_script": "certificates/design-stability-cancer-adaptive-240906867/verify.py",
+    "certificate_json": "certificates/design-stability-cancer-adaptive-240906867/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, algorithms for cycle design, the conditions on which such algorithms are certain to work, as well as conditions for cycle stability remain elusive.",
+      "label_ko": "종양 모형에서 닫힌 주기를 언제 구성할 수 있으며 시간평균으로 안정성을 판정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB30Analysis_v1.0.0.md",
+      "note": "경쟁 모형에서 평균계는 안정하나 실제 주기는 불안정한 반례족과 주기가 세 개 이상인 예를 얻었다. 안정한 내부 복제자 주기의 Moran 고정 시간은 지수 차수다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CycleStabilityReversal",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CycleStabilityReversal.lean",
+      "note": "평균 공존점, 귀환 미분 전개의 부호에서 불안정 승수의 존재, 기울기와 세 교점, 생존확률 하한의 마지막 산술"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/design-stability-cancer-adaptive-240906867/verify.py",
+      "note": "구간별 절편, 폐쇄 보정, 귀환 미분의 이차항과 행렬식 삼차항"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "시간평균 추측 전체를 쌍조건으로 쓰면 한 방향이 깨졌다. 조정 복제자 자체의 평균 판정과 역방향, 확률적 경쟁계의 장기 분포는 미해결이다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "시간평균 추측 전체를 쌍조건으로 쓰면 한 방향이 깨졌다. 조정 복제자 자체의 평균 판정과 역방향, 확률적 경쟁계의 장기 분포는 미해결이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2409.06867",
+    "upstream_id": "arXiv:2409.06867 (q-bio.PE, q-bio.TO) · Deterministic Models, eqs:systemLV, ctr:lvPhase2, ctr:lvPhase3, eq:inclinacaoLvBio, eq:systemRep, Cycle stability conjecture and Moran process discussion.",
+    "note": "경쟁 모형에서 평균계는 안정하나 실제 주기는 불안정한 반례족과 주기가 세 개 이상인 예를 얻었다. 안정한 내부 복제자 주기의 Moran 고정 시간은 지수 차수다. docs/TrackB30Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "However, algorithms for cycle design, the conditions on which such algorithms are certain to work, as well as conditions for cycle stability remain elusive.",
+    "original_statement": "We also analyze stochastic versions of the above deterministic models, a necessary step if we want to take into account that real tumors are composed by a finite population of cells subject to randomness, a relevant feature in the context of low tumor burden.",
+    "location": "Deterministic Models, eqs:systemLV, ctr:lvPhase2, ctr:lvPhase3, eq:inclinacaoLvBio, eq:systemRep, Cycle stability conjecture and Moran process discussion.",
+    "scope": "Both deterministic constructions, existence, uniqueness, stability and instability under averaging. Distinguish the average vector field from averaging raw parameters. Stochastic correspondence and fixation times including the exponential conjecture.",
+    "original_api_sha256": "ea3e8d834990216952d96ec75d41af9759f35c039d0697c3f5db7248328619f2",
+    "full_text": "https://arxiv.org/src/2409.06867",
+    "source_sha256": "72e55f3353c946e53903327790d93f086cfd6601ffb3f072d97349389380d118",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4412458998",
+      "doi": "https://doi.org/10.1016/j.mbs.2025.109504",
+      "citations": 2,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T17:11:14.037317+00:00",
+    "analysis": "docs/TrackB30Analysis_v1.0.0.md",
+    "remaining": "시간평균 추측 전체를 쌍조건으로 쓰면 한 방향이 깨졌다. 조정 복제자 자체의 평균 판정과 역방향, 확률적 경쟁계의 장기 분포는 미해결이다.",
+    "formal_scope": "평균 공존점, 귀환 미분 전개의 부호에서 불안정 승수의 존재, 기울기와 세 교점, 생존확률 하한의 마지막 산술",
+    "certificate_scope": "구간별 절편, 폐쇄 보정, 귀환 미분의 이차항과 행렬식 삼차항",
+    "original_source": {
+      "citation": "Yuri G. Vilela et al. (2024), On the design and stability of cancer adaptive therapy cycles: deterministic and stochastic models, arXiv (q-bio.PE, q-bio.TO)",
+      "authors": [
+        "Yuri G. Vilela",
+        "Artur C. Fassoni",
+        "Armando G. M. Neves"
+      ],
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2409.06867",
+      "url": "https://arxiv.org/abs/2409.06867",
+      "target_ref": "arXiv:2409.06867 (q-bio.PE, q-bio.TO)"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB30Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "new argument addressing stated conjectures, no priority claim"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "optimal-distributed-control-cahn-hilliard-230801569",
+  "title": "Optimal Distributed Control for a Cahn-Hilliard-Darcy System with Mass Sources, Unmatched Viscosities and Singular Potential",
+  "title_ko": "점도가 변하는 종양 모형의 최적 제어",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Marco Abatangelo et al. (2023), Optimal Distributed Control for a Cahn-Hilliard-Darcy System with Mass Sources, Unmatched Viscosities and Singular Potential, arXiv:2308.01569",
+    "authors": [
+      "Marco Abatangelo",
+      "Cecilia Cavaterra",
+      "Maurizio Grasselli",
+      "Hao Wu"
+    ],
+    "year": 2023,
+    "doi": "10.1051/cocv/2024041",
+    "arxiv": "2308.01569",
+    "url": "https://arxiv.org/abs/2308.01569",
+    "target_ref": "arXiv:2308.01569 (math.OC, math.AP) · CHHS, global weak solutions and subsequent uniqueness question, admissible controls, NCLO2 and second-order sufficient condition."
+  },
+  "biological_context": "We study a Cahn-Hilliard-Darcy system with mass sources, which can be considered as a basic, though simplified, diffuse interface model for the evolution of tumor growth. This system is equipped with an impermeability condition for the (volume) averaged velocity $\\mathbf{u}$ as well as homogeneous Neumann boundary conditions for the phase function $\\varphi$ and the chemical potential $μ$.",
+  "biological_context_ko": "점별 절단이 실제 최적 제어와 다른 사례를 구성하고 허용집합 전체에 대한 사영으로 보정했다.",
+  "mathematical_statement": "We study a Cahn-Hilliard-Darcy system with mass sources, which can be considered as a basic, though simplified, diffuse interface model for the evolution of tumor growth. This system is equipped with an impermeability condition for the (volume) averaged velocity $\\mathbf{u}$ as well as homogeneous Neumann boundary conditions for the phase function $\\varphi$ and the chemical potential $μ$.",
+  "equations": [
+    "ν(φ)u=−∇P+μ∇φ",
+    "div u=S",
+    "φ_t+div(φu)=Δμ+S+R",
+    "μ=−Δφ+Ψ′(φ)",
+    "∫Q(ρ+βR*)(R−R*)≥0"
+  ],
+  "open_question": "Our goal is to study a distributed optimal control problem in the two dimensional setting with a cost functional of tracking-type.",
+  "open_question_ko": "질량 및 노름 제약이 있는 종양 모형에서 최적 제어를 어떻게 구하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "면적과 시간 1, R=1/2, 질량 상한 1/2, ν=2+sin s"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DarcyControlGeometry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DarcyControlGeometry.lean"
+    ],
+    "certificate_script": "certificates/optimal-distributed-control-cahn-hilliard-230801569/verify.py",
+    "certificate_json": "certificates/optimal-distributed-control-cahn-hilliard-230801569/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Our goal is to study a distributed optimal control problem in the two dimensional setting with a cost functional of tracking-type.",
+      "label_ko": "질량 및 노름 제약이 있는 종양 모형에서 최적 제어를 어떻게 구하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB30Analysis_v1.0.0.md",
+      "note": "점별 절단이 실제 최적 제어와 다른 사례를 구성하고 허용집합 전체에 대한 사영으로 보정했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DarcyControlGeometry",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DarcyControlGeometry.lean",
+      "note": "점도 가정 해석과 평균값 정리, 전역 비용 차이, 절단과 사영의 불일치"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-distributed-control-cahn-hilliard-230801569/verify.py",
+      "note": "균일 해와 수반 종단값, 승수와 제곱거리 항등식"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "변점도 약한 해의 일반 유일성과 노름 제약이 활성인 일반 이차조건의 독립 증명이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "변점도 약한 해의 일반 유일성과 노름 제약이 활성인 일반 이차조건의 독립 증명이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2308.01569",
+    "upstream_id": "arXiv:2308.01569 (math.OC, math.AP) · CHHS, global weak solutions and subsequent uniqueness question, admissible controls, NCLO2 and second-order sufficient condition.",
+    "note": "점별 절단이 실제 최적 제어와 다른 사례를 구성하고 허용집합 전체에 대한 사영으로 보정했다. docs/TrackB30Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Our goal is to study a distributed optimal control problem in the two dimensional setting with a cost functional of tracking-type.",
+    "original_statement": "We study a Cahn-Hilliard-Darcy system with mass sources, which can be considered as a basic, though simplified, diffuse interface model for the evolution of tumor growth. This system is equipped with an impermeability condition for the (volume) averaged velocity $\\mathbf{u}$ as well as homogeneous Neumann boundary conditions for the phase function $\\varphi$ and the chemical potential $μ$.",
+    "location": "CHHS, global weak solutions and subsequent uniqueness question, admissible controls, NCLO2 and second-order sufficient condition.",
+    "scope": "Unmatched viscosity and singular potential. Source and data assumptions of the weak problem and S1–S5 for the strong problem. Uniqueness, global minimum, first and second order conditions with both norm constraints.",
+    "original_api_sha256": "fb38bb26631b4783c3b93019a2f824e1f61defbf42288f05fc95b06a7f8b1eab",
+    "full_text": "https://arxiv.org/src/2308.01569",
+    "source_sha256": "8f59d27a6452faaa8fada27c23d47b696499435f078e6c8b1fc646c232675582",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4396592998",
+      "doi": "https://doi.org/10.1051/cocv/2024041",
+      "citations": 11,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T17:11:13.862936+00:00",
+    "analysis": "docs/TrackB30Analysis_v1.0.0.md",
+    "remaining": "변점도 약한 해의 일반 유일성과 노름 제약이 활성인 일반 이차조건의 독립 증명이 남는다.",
+    "formal_scope": "점도 가정 해석과 평균값 정리, 전역 비용 차이, 절단과 사영의 불일치",
+    "certificate_scope": "균일 해와 수반 종단값, 승수와 제곱거리 항등식",
+    "original_source": {
+      "citation": "Marco Abatangelo et al. (2023), Optimal Distributed Control for a Cahn-Hilliard-Darcy System with Mass Sources, Unmatched Viscosities and Singular Potential, arXiv:2308.01569",
+      "authors": [
+        "Marco Abatangelo",
+        "Cecilia Cavaterra",
+        "Maurizio Grasselli",
+        "Hao Wu"
+      ],
+      "year": 2023,
+      "doi": "10.1051/cocv/2024041",
+      "arxiv": "2308.01569",
+      "url": "https://arxiv.org/abs/2308.01569",
+      "target_ref": "arXiv:2308.01569 (math.OC, math.AP)"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB30Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "projection counterexample under stated viscosity interpretation"
+  }
+}

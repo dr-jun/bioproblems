@@ -1,0 +1,144 @@
+{
+  "id": "dynamics-hepatocyte-cholangiocyte-cell-fate-isci2022104955",
+  "title": "Dynamics of hepatocyte-cholangiocyte cell-fate decisions during liver development and regeneration",
+  "title_ko": "간세포 분화 회로의 조절인자와 잡음",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Sahoo S et al. (2022), Dynamics of hepatocyte-cholangiocyte cell-fate decisions during liver development and regeneration, iScience",
+    "authors": [
+      "Sahoo S",
+      "Mishra A",
+      "Diehl AM",
+      "Jolly MK"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.isci.2022.104955",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2022.104955",
+    "target_ref": "iScience · PMID:36060070 · STAR Methods, bifurcation diagrams, three coupled equations, hysteresis and Wiener process."
+  },
+  "biological_context": "The immense regenerative potential of the liver is attributed to the ability of its two key cell types - hepatocytes and cholangiocytes - to trans -differentiate to one another either directly or through intermediate progenitor states. However, the dynamic features of decision-making between these cell-fates during liver development and regeneration remains elusive.",
+  "biological_context_ko": "TGFBR2 식의 조절자 첨자와 실제 인자 사이에 불일치가 있다. 두 입력이 같은 효과를 내는 조건을 구했다.",
+  "mathematical_statement": "Here, we identify a core gene regulatory network comprising c/EBPα, TGFBR2, and SOX9 which is multistable in nature, enabling three distinct cell states - hepatocytes, cholangiocytes, and liver progenitor cells (hepatoblasts/oval cells) - and stochastic switching among them. This network can also explain the experimentally observed spatial organization of phenotypes in liver parenchyma and predict strategies for efficient cellular reprogramming.",
+  "equations": [
+    "H(z)=(K+λz)/(K+z)",
+    "TGFBR2′=g H(TGFβ)H(TGFBR2)H(SOX9)H(CEBPA)−κ TGFBR2 [index-consistent form]",
+    "du=f dt+g dW"
+  ],
+  "open_question": "However, the dynamic features of decision-making between these cell-fates during liver development and regeneration remains elusive.",
+  "open_question_ko": "간세포와 담관세포의 분화 신호를 결정하는 피드백은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "λ=1/2, 입력 1과 2, 임계값 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HepaticSwitchSource.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HepaticSwitchSource.lean"
+    ],
+    "certificate_script": "certificates/dynamics-hepatocyte-cholangiocyte-cell-fate-isci2022104955/verify.py",
+    "certificate_json": "certificates/dynamics-hepatocyte-cholangiocyte-cell-fate-isci2022104955/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the dynamic features of decision-making between these cell-fates during liver development and regeneration remains elusive.",
+      "label_ko": "간세포와 담관세포의 분화 신호를 결정하는 피드백은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB30Analysis_v1.0.0.md",
+      "note": "TGFBR2 식의 조절자 첨자와 실제 인자 사이에 불일치가 있다. 두 입력이 같은 효과를 내는 조건을 구했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "HepaticSwitchSource",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HepaticSwitchSource.lean",
+      "note": "Hill 인자 차이와 일치 조건, 분류 중복 예와 확률 증분"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-hepatocyte-cholangiocyte-cell-fate-isci2022104955/verify.py",
+      "note": "조절 방향, 인자 교체, 닫힌 두 변수 블록과 분산"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "실제 코드의 조절자 선택 및 두 초기 상태의 잡음·이력 의존 분화 확률은 독립적으로 확인하지 못했다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 코드의 조절자 선택 및 두 초기 상태의 잡음·이력 의존 분화 확률은 독립적으로 확인하지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2022.104955",
+    "upstream_id": "iScience · PMID:36060070 · STAR Methods, bifurcation diagrams, three coupled equations, hysteresis and Wiener process.",
+    "note": "TGFBR2 식의 조절자 첨자와 실제 인자 사이에 불일치가 있다. 두 입력이 같은 효과를 내는 조건을 구했다. docs/TrackB30Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "However, the dynamic features of decision-making between these cell-fates during liver development and regeneration remains elusive.",
+    "original_statement": "Here, we identify a core gene regulatory network comprising c/EBPα, TGFBR2, and SOX9 which is multistable in nature, enabling three distinct cell states - hepatocytes, cholangiocytes, and liver progenitor cells (hepatoblasts/oval cells) - and stochastic switching among them. This network can also explain the experimentally observed spatial organization of phenotypes in liver parenchyma and predict strategies for efficient cellular reprogramming.",
+    "location": "STAR Methods, bifurcation diagrams, three coupled equations, hysteresis and Wiener process.",
+    "scope": "All three coupled states, external signal, shifted Hill factors, initial values, hysteresis, noise, lineage predictions and experimental comparison.",
+    "original_api_sha256": "50b46c8a0a2189349b2e0942ba8f0edd29c6a95d07a6cdfe572c4767ece3dee9",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9437857.1/PMC9437857.1.xml",
+    "source_sha256": "8af00d7ab530e82fec97fa6897123e5844251625b79d6a4b1d6a35ba4e2a6b18",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36060070",
+      "citations": 19,
+      "relative_citation_ratio": 1.116426093004365,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-20T17:14:18.098609+00:00",
+    "analysis": "docs/TrackB30Analysis_v1.0.0.md",
+    "remaining": "실제 코드의 조절자 선택 및 두 초기 상태의 잡음·이력 의존 분화 확률은 독립적으로 확인하지 못했다.",
+    "formal_scope": "Hill 인자 차이와 일치 조건, 분류 중복 예와 확률 증분",
+    "certificate_scope": "조절 방향, 인자 교체, 닫힌 두 변수 블록과 분산",
+    "original_source": {
+      "citation": "Sahoo S et al. (2022), Dynamics of hepatocyte-cholangiocyte cell-fate decisions during liver development and regeneration, iScience",
+      "authors": [
+        "Sahoo S",
+        "Mishra A",
+        "Diehl AM",
+        "Jolly MK"
+      ],
+      "year": 2022,
+      "doi": "10.1016/j.isci.2022.104955",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.isci.2022.104955",
+      "target_ref": "iScience · PMID:36060070"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB30Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}

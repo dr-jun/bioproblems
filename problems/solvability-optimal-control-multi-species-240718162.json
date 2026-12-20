@@ -1,0 +1,147 @@
+{
+  "id": "solvability-optimal-control-multi-species-240718162",
+  "title": "Solvability and optimal control of a multi-species Cahn-Hilliard-Keller-Segel tumor growth model",
+  "title_ko": "혈관과 영양을 포함한 종양 모형의 추적 비용",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "development",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 85,
+  "source": {
+    "citation": "Pierluigi Colli et al. (2024), Solvability and optimal control of a multi-species Cahn-Hilliard-Keller-Segel tumor growth model, arXiv:2407.18162",
+    "authors": [
+      "Pierluigi Colli",
+      "Gianni Gilardi",
+      "Andrea Signori",
+      "Jürgen Sprekels"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2407.18162",
+    "url": "https://arxiv.org/abs/2407.18162",
+    "target_ref": "arXiv:2407.18162 (math.AP, math.OC) · Iprima–Icauchy, HPconst–HPsigz, Wellposedness, Optimum and nc."
+  },
+  "biological_context": "This paper investigates an optimal control problem associated with a two-dimensional multi-species Cahn-Hilliard-Keller-Segel tumor growth model, which incorporates complex biological processes such as species diffusion, chemotaxis, angiogenesis, and nutrient consumption, resulting in a highly nonlinear system of nonlinear partial differential equations. The modeling derivation and corresponding analysis have been addressed in a previous contribution.",
+  "biological_context_ko": "도입부와 변분식에서 서로 다른 영양 항을 확인했다. 본문 변분식에 맞춰 제어의 수반 조건을 재구성했다.",
+  "mathematical_statement": "This paper investigates an optimal control problem associated with a two-dimensional multi-species Cahn-Hilliard-Keller-Segel tumor growth model, which incorporates complex biological processes such as species diffusion, chemotaxis, angiogenesis, and nutrient consumption, resulting in a highly nonlinear system of nonlinear partial differential equations. The modeling derivation and corresponding analysis have been addressed in a previous contribution.",
+  "equations": [
+    "φ_t−Δμ+χφΔn=−mφ+h(φ)",
+    "μ=−Δφ+F′(φ)",
+    "a_t−Δa+χa div(a∇σ)=a−a²+u",
+    "n_t−Δn−χφ φ=Sn [quarta]",
+    "σ_t−Δσ=1−σ+a(χa−σ)"
+  ],
+  "open_question": "This paper investigates an optimal control problem associated with a two-dimensional multi-species Cahn-Hilliard-Keller-Segel tumor growth model, which incorporates complex biological processes such as species diffusion, chemotaxis, angiogenesis, and nutrient consumption, resulting in a highly nonlinear system of nonlinear partial differential equations.",
+  "open_question_ko": "다섯 변수의 종양 방정식에서 강한 해와 추적 비용 최소해를 어떻게 보장하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "φ=1/2, a=1, σ=3/4, n=t/4, μ=0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FiveFieldTracking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FiveFieldTracking.lean"
+    ],
+    "certificate_script": "certificates/solvability-optimal-control-multi-species-240718162/verify.py",
+    "certificate_json": "certificates/solvability-optimal-control-multi-species-240718162/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This paper investigates an optimal control problem associated with a two-dimensional multi-species Cahn-Hilliard-Keller-Segel tumor growth model, which incorporates complex biological processes such as species diffusion, chemotaxis, angiogenesis, and nutrient consumption, resulting in a highly nonlinear system of nonlinear partial differential equations.",
+      "label_ko": "다섯 변수의 종양 방정식에서 강한 해와 추적 비용 최소해를 어떻게 보장하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB30Analysis_v1.0.0.md",
+      "note": "도입부와 변분식에서 서로 다른 영양 항을 확인했다. 본문 변분식에 맞춰 제어의 수반 조건을 재구성했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "FiveFieldTracking",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FiveFieldTracking.lean",
+      "note": "두 영양식의 충돌과 보정, 전치 소거와 상자 사영 동치"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/solvability-optimal-control-multi-species-240718162/verify.py",
+      "note": "공간 상수 반례와 고유모드별 수반 전치"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "특이 퍼텐셜에서의 일양 분리와 비선형계 전체 적정성 추정은 원논문에 의존한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "특이 퍼텐셜에서의 일양 분리와 비선형계 전체 적정성 추정은 원논문에 의존한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/2407.18162",
+    "upstream_id": "arXiv:2407.18162 (math.AP, math.OC) · Iprima–Icauchy, HPconst–HPsigz, Wellposedness, Optimum and nc.",
+    "note": "도입부와 변분식에서 서로 다른 영양 항을 확인했다. 본문 변분식에 맞춰 제어의 수반 조건을 재구성했다. docs/TrackB30Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "This paper investigates an optimal control problem associated with a two-dimensional multi-species Cahn-Hilliard-Keller-Segel tumor growth model, which incorporates complex biological processes such as species diffusion, chemotaxis, angiogenesis, and nutrient consumption, resulting in a highly nonlinear system of nonlinear partial differential equations.",
+    "original_statement": "This paper investigates an optimal control problem associated with a two-dimensional multi-species Cahn-Hilliard-Keller-Segel tumor growth model, which incorporates complex biological processes such as species diffusion, chemotaxis, angiogenesis, and nutrient consumption, resulting in a highly nonlinear system of nonlinear partial differential equations. The modeling derivation and corresponding analysis have been addressed in a previous contribution.",
+    "location": "Iprima–Icauchy, HPconst–HPsigz, Wellposedness, Optimum and nc.",
+    "scope": "Full two-dimensional five-field system with regular and singular F, separation, dependence, existence, all nonnegative weights and box faces, adjoint.",
+    "original_api_sha256": "b1ab14a5730710878a1af65e8fdd564c9939c4941cabea2b25bbedb2d5daf579",
+    "full_text": "https://arxiv.org/src/2407.18162",
+    "source_sha256": "f7b8d843ba9a3c8a4fcaac4bfae4f5cc6f8cb1106c4f14a1423729fa6805cb99",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4413667371",
+      "doi": "https://doi.org/10.1051/cocv/2025070",
+      "citations": 7,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T17:11:13.984792+00:00",
+    "analysis": "docs/TrackB30Analysis_v1.0.0.md",
+    "remaining": "특이 퍼텐셜에서의 일양 분리와 비선형계 전체 적정성 추정은 원논문에 의존한다.",
+    "formal_scope": "두 영양식의 충돌과 보정, 전치 소거와 상자 사영 동치",
+    "certificate_scope": "공간 상수 반례와 고유모드별 수반 전치",
+    "original_source": {
+      "citation": "Pierluigi Colli et al. (2024), Solvability and optimal control of a multi-species Cahn-Hilliard-Keller-Segel tumor growth model, arXiv:2407.18162",
+      "authors": [
+        "Pierluigi Colli",
+        "Gianni Gilardi",
+        "Andrea Signori",
+        "Jürgen Sprekels"
+      ],
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2407.18162",
+      "url": "https://arxiv.org/abs/2407.18162",
+      "target_ref": "arXiv:2407.18162 (math.AP, math.OC)"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB30Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "source discrepancy and conditional reverification"
+  }
+}
