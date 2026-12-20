@@ -1,0 +1,120 @@
+{
+  "id": "computing-optimal-drug-dosing-regarding-10928024099409",
+  "title": "Computing optimal drug dosing regarding efficacy and safety: the enhanced OptiDose method in NONMEM",
+  "title_ko": "약효와 안전 제약을 함께 고려한 최적화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Bachmann F et al. (2024), Computing optimal drug dosing regarding efficacy and safety: the enhanced OptiDose method in NONMEM, Journal of pharmacokinetics and pharmacodynamics",
+    "authors": [
+      "Bachmann F",
+      "Koch G",
+      "Bauer RJ",
+      "Steffens B",
+      "Szinnai G",
+      "Pfister M",
+      "Schropp J"
+    ],
+    "year": 2024,
+    "doi": "10.1007/s10928-024-09940-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10928-024-09940-9",
+    "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:39377900"
+  },
+  "biological_context": "Recently, an optimal dosing algorithm (OptiDose) was developed to compute the optimal drug doses for any pharmacometrics model for a given dosing scenario. In the present work, we enhance the OptiDose concept to compute optimal drug dosing with respect to both efficacy and safety targets.",
+  "biological_context_ko": "실현 가능한 연속 모형에서 전역 벌점 최소점과 원 최적해 집합 사이의 거리가 0으로 감을 재검증했다. 유한 벌점의 한계도 입증했다.",
+  "mathematical_statement": "Recently, an optimal dosing algorithm (OptiDose) was developed to compute the optimal drug doses for any pharmacometrics model for a given dosing scenario. In the present work, we enhance the OptiDose concept to compute optimal drug dosing with respect to both efficacy and safety targets.",
+  "equations": [
+    "y′=f(t,y,θ,D)",
+    "g(y(t,D))≤0",
+    "P=ρ∫max(0,g(y))²dt/2",
+    "min(J+P), Dmin≤D≤Dmax"
+  ],
+  "open_question": "Recently, an optimal dosing algorithm (OptiDose) was developed to compute the optimal drug doses for any pharmacometrics model for a given dosing scenario.",
+  "open_question_ko": "효능과 안전성을 동시에 고려하는 상태제약 최적화에서 벌점법이 원래 최적해를 어떤 의미에서 복원하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A smooth scalar state with a feasible zero control and strictly better penalized positive control."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DosePenaltyLimit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DosePenaltyLimit.lean"
+    ],
+    "certificate_script": "certificates/computing-optimal-drug-dosing-regarding-10928024099409/verify.py",
+    "certificate_json": "certificates/computing-optimal-drug-dosing-regarding-10928024099409/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Recently, an optimal dosing algorithm (OptiDose) was developed to compute the optimal drug doses for any pharmacometrics model for a given dosing scenario.",
+      "label_ko": "효능과 안전성을 동시에 고려하는 상태제약 최적화에서 벌점법이 원래 최적해를 어떤 의미에서 복원하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB27Analysis_v1.0.0.md",
+      "note": "실현 가능한 연속 모형에서 전역 벌점 최소점과 원 최적해 집합 사이의 거리가 0으로 감을 재검증했다. 유한 벌점의 한계도 입증했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DosePenaltyLimit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DosePenaltyLimit.lean",
+      "note": "모든 양의 유한 벌점에서의 엄격 최소점 반례, 상계와 극한점 정리, 닫힌 집합 배제에 의한 최적해 집합 수렴, 동률과 점 제약"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computing-optimal-drug-dosing-regarding-10928024099409/verify.py",
+      "note": "누적 적분과 미분, 경계 전환과 비용 극한"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1007/s10928-024-09940-9",
+    "upstream_id": "Journal of pharmacokinetics and pharmacodynamics · PMID:39377900",
+    "note": "실현 가능한 연속 모형에서 전역 벌점 최소점과 원 최적해 집합 사이의 거리가 0으로 감을 재검증했다. 유한 벌점의 한계도 입증했다. docs/TrackB27Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Recently, an optimal dosing algorithm (OptiDose) was developed to compute the optimal drug doses for any pharmacometrics model for a given dosing scenario.",
+    "original_statement": "Recently, an optimal dosing algorithm (OptiDose) was developed to compute the optimal drug doses for any pharmacometrics model for a given dosing scenario. In the present work, we enhance the OptiDose concept to compute optimal drug dosing with respect to both efficacy and safety targets.",
+    "location": "Eqs. (1)–(11) and Penalty methods, fixed finite coefficient versus limit.",
+    "scope": "General bounded dose box and unique ODE response, time interval or point and multiple constraints, finite and infinite penalty, feasible and infeasible cases, nonunique minimizers and numerical implementation.",
+    "original_api_sha256": "8fa7545093f47b111600076d034e0fb1c8deff950dbd6fb07e38b6bb4bad30a0",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11579100.1/PMC11579100.1.xml",
+    "source_sha256": "c808f764061f05839203c31180a568fafc404edd69e2e49d2b6a127652e06f08",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39377900",
+      "citations": 5,
+      "relative_citation_ratio": 1.1751296699299512,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T05:17:51.211164+00:00",
+    "analysis": "docs/TrackB27Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "모든 양의 유한 벌점에서의 엄격 최소점 반례, 상계와 극한점 정리, 닫힌 집합 배제에 의한 최적해 집합 수렴, 동률과 점 제약",
+    "certificate_scope": "누적 적분과 미분, 경계 전환과 비용 극한"
+  }
+}

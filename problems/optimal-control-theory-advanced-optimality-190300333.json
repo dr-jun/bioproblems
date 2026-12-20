@@ -1,0 +1,125 @@
+{
+  "id": "optimal-control-theory-advanced-optimality-190300333",
+  "title": "Optimal control theory and advanced optimality conditions for a diffuse interface model of tumor growth",
+  "title_ko": "종양 유체 모형의 최적 제어와 종료 시점",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Matthias Ebenbeck & Patrik Knopf (2019), Optimal control theory and advanced optimality conditions for a diffuse interface model of tumor growth, arXiv:1903.00333",
+    "authors": [
+      "Matthias Ebenbeck",
+      "Patrik Knopf"
+    ],
+    "year": 2019,
+    "doi": "10.1051/cocv/2019059",
+    "arxiv": "1903.00333",
+    "url": "https://arxiv.org/abs/1903.00333",
+    "target_ref": "arXiv:1903.00333 (math.OC, math.AP)"
+  },
+  "biological_context": "In this paper, we study a distributed optimal control problem for a diffuse interface model for tumor growth. The model consists of a Cahn-Hilliard type equation for the phase field variable coupled to a reaction diffusion equation for the nutrient and a Brinkman type equation for the velocity.",
+  "biological_context_ko": "종말 비용이 남을 때 유일성 증명의 끝점 항과 사영 계수를 보정했다.",
+  "mathematical_statement": "In this paper, we study a distributed optimal control problem for a diffuse interface model for tumor growth. The model consists of a Cahn-Hilliard type equation for the phase field variable coupled to a reaction diffusion equation for the nutrient and a Brinkman type equation for the velocity.",
+  "equations": [
+    "div v=(Pσ−A)h(φ)",
+    "φₜ+div(φv)=mΔμ+(Pσ−A−u)h(φ)",
+    "μ=−Δφ+φ³−φ−χσ",
+    "w(T)=α₀(φᵤ(T)−φᵥ(T))"
+  ],
+  "open_question": "In this paper, we study a distributed optimal control problem for a diffuse interface model for tumor growth.",
+  "open_question_ko": "유체 흐름을 포함하는 종양 모형에서 전역 최적 제어는 언제 존재하며 언제 유일한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit terminal weight and two distinct constant controls."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BrinkmanFinalTrace.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BrinkmanFinalTrace.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-theory-advanced-optimality-190300333/verify.py",
+    "certificate_json": "certificates/optimal-control-theory-advanced-optimality-190300333/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this paper, we study a distributed optimal control problem for a diffuse interface model for tumor growth.",
+      "label_ko": "유체 흐름을 포함하는 종양 모형에서 전역 최적 제어는 언제 존재하며 언제 유일한가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB27Analysis_v1.0.0.md",
+      "note": "종말 비용이 남을 때 유일성 증명의 끝점 항과 사영 계수를 보정했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BrinkmanFinalTrace",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BrinkmanFinalTrace.lean",
+      "note": "종말 잔차, 사영 곱 상계와 보정 수축 조건, 균일 모드의 비용 차이"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-theory-advanced-optimality-190300333/verify.py",
+      "note": "역방향 적분과 상수해의 상태·추적 비용"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "원문의 보정 전 짧은 시간 조건만으로 유일한지와 전체 이계 및 전역 충분조건이 남았다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 보정 전 짧은 시간 조건만으로 유일한지와 전체 이계 및 전역 충분조건이 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_url": "https://arxiv.org/abs/1903.00333",
+    "upstream_id": "arXiv:1903.00333 (math.OC, math.AP)",
+    "note": "종말 비용이 남을 때 유일성 증명의 끝점 항과 사영 계수를 보정했다. docs/TrackB27Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "In this paper, we study a distributed optimal control problem for a diffuse interface model for tumor growth.",
+    "original_statement": "In this paper, we study a distributed optimal control problem for a diffuse interface model for tumor growth. The model consists of a Cahn-Hilliard type equation for the phase field variable coupled to a reaction diffusion equation for the nutrient and a Brinkman type equation for the velocity.",
+    "location": "CHB1–8, A1–A4, OCP and §5, adjoint terminal condition, ASS:UNIQ, UNIQ1–2.",
+    "scope": "Strong states, L² boxes, nonnegative weights, existence, necessary and second-order conditions, globality and short-time uniqueness under the paper's bounds including nonzero terminal weight.",
+    "original_api_sha256": "d15fc3235083a399f7d84d4a6eb4f4ef5ac0b3b9ff7a042f4152558faa23d3bd",
+    "full_text": "https://arxiv.org/src/1903.00333",
+    "source_sha256": "11d2f6ca6a1819ca294776fd763d7720d846f741496f10892904ffcd5467b2ae",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W2920457940",
+      "doi": "https://doi.org/10.1051/cocv/2019059",
+      "citations": 43,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T05:17:46.774366+00:00",
+    "analysis": "docs/TrackB27Analysis_v1.0.0.md",
+    "remaining": "원문의 보정 전 짧은 시간 조건만으로 유일한지와 전체 이계 및 전역 충분조건이 남았다.",
+    "formal_scope": "종말 잔차, 사영 곱 상계와 보정 수축 조건, 균일 모드의 비용 차이",
+    "certificate_scope": "역방향 적분과 상수해의 상태·추적 비용"
+  }
+}

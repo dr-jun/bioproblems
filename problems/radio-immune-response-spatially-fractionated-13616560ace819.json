@@ -1,0 +1,129 @@
+{
+  "id": "radio-immune-response-spatially-fractionated-13616560ace819",
+  "title": "Radio-immune response modelling for spatially fractionated radiotherapy",
+  "title_ko": "방사선 면역 모형의 종양 성장 분기",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Cho YB et al. (2023), Radio-immune response modelling for spatially fractionated radiotherapy, Physics in medicine and biology",
+    "authors": [
+      "Cho YB",
+      "Yoon N",
+      "Suh JH",
+      "Scott JG"
+    ],
+    "year": 2023,
+    "doi": "10.1088/1361-6560/ace819",
+    "arxiv": null,
+    "url": "https://doi.org/10.1088/1361-6560/ace819",
+    "target_ref": "Physics in medicine and biology · PMID:37459862"
+  },
+  "biological_context": "Radiation-induced cell death is a complex process influenced by physical, chemical and biological phenomena. Although consensus on the nature and the mechanism of the bystander effect were not yet made, the immune process presumably plays an important role in many aspects of the radiotherapy including the bystander effect.",
+  "biological_context_ko": "무조사 평형이 합쳐지는 정확한 문턱을 구하고 그 위에서 탈출함을 보였다. 문턱 아래에서는 초기값도 중요하다.",
+  "mathematical_statement": "A mathematical model of immune response during and after radiation therapy is presented. Immune response of host body and immune suppression of tumor cells are modelled with four compartments in this study; viable tumor cells, T cell lymphocytes, immune triggering cells, and doomed cells.",
+  "equations": [
+    "Tₙ₊₁=Tₙexp(μ−Zₙ)S_T",
+    "Zₚ=wL/(1+κT^(2/3)L/(1+p))",
+    "k=(x−1)/x^(5/3)"
+  ],
+  "open_question": "The growth of tumor was analyzed in two distinctive modes of tumor status (immune limited and immune escape) and its bifurcation condition.",
+  "open_question_ko": "면역 억제 정도에 따라 종양이 제한되거나 계속 성장하는 분기 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Suppression and cell counts equal to one, positive response."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RadioImmuneFold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RadioImmuneFold.lean"
+    ],
+    "certificate_script": "certificates/radio-immune-response-spatially-fractionated-13616560ace819/verify.py",
+    "certificate_json": "certificates/radio-immune-response-spatially-fractionated-13616560ace819/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The growth of tumor was analyzed in two distinctive modes of tumor status (immune limited and immune escape) and its bifurcation condition.",
+      "label_ko": "면역 억제 정도에 따라 종양이 제한되거나 계속 성장하는 분기 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB27Analysis_v1.0.0.md",
+      "note": "무조사 평형이 합쳐지는 정확한 문턱을 구하고 그 위에서 탈출함을 보였다. 문턱 아래에서는 초기값도 중요하다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RadioImmuneFold",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RadioImmuneFold.lean",
+      "note": "다항식 최대점, 선형 안정 조건, 반응식 보정과 탈출 상계"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/radio-immune-response-spatially-fractionated-13616560ace819/verify.py",
+      "note": "평형 야코비 행렬, 행렬식과 분기 미분"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "퇴화점에서의 비선형 안정성과 이차 면역·조사가 함께 있을 때의 동역학이 남았다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "퇴화점에서의 비선형 안정성과 이차 면역·조사가 함께 있을 때의 동역학이 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1088/1361-6560/ace819",
+    "upstream_id": "Physics in medicine and biology · PMID:37459862",
+    "note": "무조사 평형이 합쳐지는 정확한 문턱을 구하고 그 위에서 탈출함을 보였다. 문턱 아래에서는 초기값도 중요하다. docs/TrackB27Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "The growth of tumor was analyzed in two distinctive modes of tumor status (immune limited and immune escape) and its bifurcation condition.",
+    "original_statement": "A mathematical model of immune response during and after radiation therapy is presented. Immune response of host body and immune suppression of tumor cells are modelled with four compartments in this study; viable tumor cells, T cell lymphocytes, immune triggering cells, and doomed cells.",
+    "location": "Eq. (1), Cases 1–3 and primary response, Eqs. (2)–(10).",
+    "scope": "Original four compartments, small positive growth, suppression and no suppression, fixed points and their stability, equilibrium versus escape and treatment transients.",
+    "original_api_sha256": "1d198ac23b9a41e36b90e97b2fd7df3558f28b13e48b0819f1b22e02902260c1",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10409909.1/PMC10409909.1.xml",
+    "source_sha256": "2a6e716e633301efe036dec5ba1ac954132e64a1d886b456ab9a4df5fb4de21d",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=37459862",
+      "citations": 16,
+      "relative_citation_ratio": 1.9405240419489116,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T05:17:51.211222+00:00",
+    "analysis": "docs/TrackB27Analysis_v1.0.0.md",
+    "remaining": "퇴화점에서의 비선형 안정성과 이차 면역·조사가 함께 있을 때의 동역학이 남았다.",
+    "formal_scope": "다항식 최대점, 선형 안정 조건, 반응식 보정과 탈출 상계",
+    "certificate_scope": "평형 야코비 행렬, 행렬식과 분기 미분"
+  }
+}
