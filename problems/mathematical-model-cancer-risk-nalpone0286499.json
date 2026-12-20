@@ -1,0 +1,139 @@
+{
+  "id": "mathematical-model-cancer-risk-nalpone0286499",
+  "title": "A mathematical model for cancer risk and accumulation of mutations caused by replication errors and external factors",
+  "title_ko": "줄기세포 돌연변이 모형의 저선량 효과",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Kouki Uchinomiya & Masanori Tomita (2023), A mathematical model for cancer risk and accumulation of mutations caused by replication errors and external factors, PloS one",
+    "authors": [
+      "Kouki Uchinomiya",
+      "Masanori Tomita"
+    ],
+    "year": 2023,
+    "doi": "10.1371/journal.pone.0286499",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0286499",
+    "target_ref": "PloS one · PMID:37315031 · PMC10266611, (1)–(20), low-dose comparison"
+  },
+  "biological_context": "Replication errors influence mutations, and thus, lifetime cancer risk can be explained by the number of stem-cell divisions. Additionally, mutagens also affect cancer risk, for instance, high-dose radiation exposure increases lifetime cancer risk.",
+  "biological_context_ko": "식 (5)의 지수 오식을 바로잡아 전체 사건율을 복원하고 식 (25)의 모든 정수 단계에 대해 위험도 변화율을 구했다.",
+  "mathematical_statement": "We can assess the minimal influence of the mutagen by virtually comparing the states with and without mutagen using a mathematical model.",
+  "equations": [
+    "G′(x)=exp(−x)x^(g−1)/(g−1)!, x=p m"
+  ],
+  "open_question": "However, the influence of low-dose radiation exposure is still unclear because this influence, if any, is very slight.",
+  "open_question_ko": "모형에서 저선량 노출로 인한 작은 위험도 차이를 어떻게 평가하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "g=1, x=0에서 위험도 0, 가중치의 첫 항 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MutationClockAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MutationClockAudit.lean"
+    ],
+    "certificate_script": "certificates/mathematical-model-cancer-risk-nalpone0286499/verify.py",
+    "certificate_json": "certificates/mathematical-model-cancer-risk-nalpone0286499/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the influence of low-dose radiation exposure is still unclear because this influence, if any, is very slight.",
+      "label_ko": "모형에서 저선량 노출로 인한 작은 위험도 차이를 어떻게 평가하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB33Analysis_v1.0.0.md",
+      "note": "식 (5)의 지수 오식을 바로잡아 전체 사건율을 복원하고 식 (25)의 모든 정수 단계에 대해 위험도 변화율을 구했다. 세포별 선택 효과가 있는 전체 확률 과정의 위험도와 실제 선량에서 모수로 가는 관계는 확정하지 못했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "세포별 선택 효과가 있는 전체 확률 과정의 위험도와 실제 선량에서 모수로 가는 관계는 확정하지 못했다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포별 선택 효과가 있는 전체 확률 과정의 위험도와 실제 선량에서 모수로 가는 관계는 확정하지 못했다."
+    },
+    {
+      "id": "formal33",
+      "parent": "root",
+      "label": "MutationClockAudit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MutationClockAudit.lean",
+      "note": "무한급수 정규화의 필요충분조건, 불일치 반례, (21)–(22) 누락 지표와 보정, 포아송 꼬리의 일반 미분"
+    },
+    {
+      "id": "check33",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-model-cancer-risk-nalpone0286499/verify.py",
+      "note": "인쇄식의 잘못된 질량, 초기 여섯 차수의 꼬리 미분, 단일세포 특례와 식 (31)"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0286499",
+    "upstream_id": "PloS one · PMID:37315031",
+    "note": "식 (5)의 지수 오식을 바로잡아 전체 사건율을 복원하고 식 (25)의 모든 정수 단계에 대해 위험도 변화율을 구했다. docs/TrackB33Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "However, the influence of low-dose radiation exposure is still unclear because this influence, if any, is very slight.",
+    "original_statement": "We can assess the minimal influence of the mutagen by virtually comparing the states with and without mutagen using a mathematical model.",
+    "original_source": {
+      "citation": "Kouki Uchinomiya & Masanori Tomita (2023), A mathematical model for cancer risk and accumulation of mutations caused by replication errors and external factors, PloS one",
+      "authors": [
+        "Kouki Uchinomiya",
+        "Masanori Tomita"
+      ],
+      "year": 2023,
+      "doi": "10.1371/journal.pone.0286499",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0286499",
+      "target_ref": "PloS one · PMID:37315031"
+    },
+    "location": "PMC10266611, (1)–(20), low-dose comparison",
+    "scope": "성장기와 정체기 전체 사건율, 절단 경계, 저선량의 영향과 암 위험을 구분한다. 원래 관측량을 보존한다.",
+    "original_api_sha256": "bb758429230e8ccfc51a007ea059f86a02a5ccd0cf47b85dd1e4873530d0addc",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10266611.1/PMC10266611.1.xml",
+    "source_sha256": "067ae8a5feb40ff20ed337393b23806ecc37331c2d1fb9c09ba33e9872102030",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=37315031",
+      "citations": 4,
+      "relative_citation_ratio": 0.39596404053876244,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-20T23:24:43.813979+00:00",
+    "analysis": "docs/TrackB33Analysis_v1.0.0.md",
+    "remaining": "세포별 선택 효과가 있는 전체 확률 과정의 위험도와 실제 선량에서 모수로 가는 관계는 확정하지 못했다.",
+    "formal_scope": "무한급수 정규화의 필요충분조건, 불일치 반례, (21)–(22) 누락 지표와 보정, 포아송 꼬리의 일반 미분",
+    "certificate_scope": "인쇄식의 잘못된 질량, 초기 여섯 차수의 꼬리 미분, 단일세포 특례와 식 (31)",
+    "study_type": "partial independent audit of the source model and its published conclusions",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 식 (5)의 지수 오식을 바로잡아 전체 사건율을 복원하고 식 (25)의 모든 정수 단계에 대해 위험도 변화율을 구했다."
+  }
+}
