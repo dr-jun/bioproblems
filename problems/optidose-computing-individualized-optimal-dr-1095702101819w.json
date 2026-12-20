@@ -1,0 +1,148 @@
+{
+  "id": "optidose-computing-individualized-optimal-dr-1095702101819w",
+  "title": "OptiDose: Computing the Individualized Optimal Drug Dosing Regimen Using Optimal Control",
+  "title_ko": "반복 투여 모형의 최적해와 기울기",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Bachmann F et al. (2021), OptiDose: Computing the Individualized Optimal Drug Dosing Regimen Using Optimal Control, Journal of optimization theory and applications",
+    "authors": [
+      "Bachmann F",
+      "Koch G",
+      "Pfister M",
+      "Szinnai G",
+      "Schropp J"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s10957-021-01819-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10957-021-01819-w",
+    "target_ref": "Journal of optimization theory and applications · PMID:34720180 · Assumption Optimal Control Problem, Remark 3.1, Eqs. (1)–(12) including graphics 8 and 11."
+  },
+  "biological_context": "Providing the optimal dosing strategy of a drug for an individual patient is an important task in pharmaceutical sciences and daily clinical application. We developed and validated an optimal dosing algorithm (OptiDose) that computes the optimal individualized dosing regimen for pharmacokinetic-pharmacodynamic models in substantially different scenarios with various routes of administration by solving an optimal control problem.",
+  "biological_context_ko": "전역 해의 존재와 모든 경로의 수반식을 재검증했다. 일차 정지 판정만으로는 전역성을 보장하지 못한다.",
+  "mathematical_statement": "Providing the optimal dosing strategy of a drug for an individual patient is an important task in pharmaceutical sciences and daily clinical application. We developed and validated an optimal dosing algorithm (OptiDose) that computes the optimal individualized dosing regimen for pharmacokinetic-pharmacodynamic models in substantially different scenarios with various routes of administration by solving an optimal control problem.",
+  "equations": [
+    "y′=g̃(t,y)+Σuᵢbᵢ(t)",
+    "J=∫(h(y)−href)²/2 dt+Σnᵢαᵢuᵢ",
+    "∂ᵢĴ=nᵢαᵢ−∫pᵀbᵢ dt"
+  ],
+  "open_question": "Providing the optimal dosing strategy of a drug for an individual patient is an important task in pharmaceutical sciences and daily clinical application.",
+  "open_question_ko": "경로와 투여 시각이 정해진 개인별 최적 입력을 어떻게 계산하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단위 상자, 단위 지평 및 영 입력"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DoseIntervalAdjoint.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DoseIntervalAdjoint.lean"
+    ],
+    "certificate_script": "certificates/optidose-computing-individualized-optimal-dr-1095702101819w/verify.py",
+    "certificate_json": "certificates/optidose-computing-individualized-optimal-dr-1095702101819w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Providing the optimal dosing strategy of a drug for an individual patient is an important task in pharmaceutical sciences and daily clinical application.",
+      "label_ko": "경로와 투여 시각이 정해진 개인별 최적 입력을 어떻게 계산하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB29Analysis_v1.0.0.md",
+      "note": "전역 해의 존재와 모든 경로의 수반식을 재검증했다. 일차 정지 판정만으로는 전역성을 보장하지 못한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DoseIntervalAdjoint",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DoseIntervalAdjoint.lean",
+      "note": "유한 상자의 최소 달성, 수반 소거, 경계 부호와 구간 절단, 정지점 반례"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optidose-computing-individualized-optimal-dr-1095702101819w/verify.py",
+      "note": "선형 상태 예의 미분과 구간 질량"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "원문 수치 알고리즘이 보고한 각 비선형 사례와 이동 지평의 실제 해에 대한 독립적인 최적성 검증이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문 수치 알고리즘이 보고한 각 비선형 사례와 이동 지평의 실제 해에 대한 독립적인 최적성 검증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1007/s10957-021-01819-w",
+    "upstream_id": "Journal of optimization theory and applications · PMID:34720180 · Assumption Optimal Control Problem, Remark 3.1, Eqs. (1)–(12) including graphics 8 and 11.",
+    "note": "전역 해의 존재와 모든 경로의 수반식을 재검증했다. 일차 정지 판정만으로는 전역성을 보장하지 못한다. docs/TrackB29Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Providing the optimal dosing strategy of a drug for an individual patient is an important task in pharmaceutical sciences and daily clinical application.",
+    "original_statement": "Providing the optimal dosing strategy of a drug for an individual patient is an important task in pharmaceutical sciences and daily clinical application. We developed and validated an optimal dosing algorithm (OptiDose) that computes the optimal individualized dosing regimen for pharmacokinetic-pharmacodynamic models in substantially different scenarios with various routes of administration by solving an optimal control problem.",
+    "location": "Assumption Optimal Control Problem, Remark 3.1, Eqs. (1)–(12) including graphics 8 and 11.",
+    "scope": "All regularized finite input groups, routes, jumps, possible clipping, reduced gradient and global existence. Distinguish model applications and empirical convergence from the existence theorem.",
+    "original_api_sha256": "4a13e1c84e34bd83b8af10d25e0b87b1cae47bd1360b45aed14712a91543caa7",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8550736.1/PMC8550736.1.xml",
+    "source_sha256": "f6853dcefa938510b044556593bdb08562c1ec615d7f93aea215a448ac3b881e",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34720180",
+      "citations": 15,
+      "relative_citation_ratio": 1.1483953163327516,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T11:22:24.388510+00:00",
+    "graphics": {
+      "8": "91daad77c9798d1ce667fd48c4203551a9ff3fe708b03c059e4ab5e6d27b9ee9",
+      "11": "dc2e4b7a5aab515de0dc9f056cf58d2c8926c2988e6575567b824038ad69e443"
+    },
+    "analysis": "docs/TrackB29Analysis_v1.0.0.md",
+    "remaining": "원문 수치 알고리즘이 보고한 각 비선형 사례와 이동 지평의 실제 해에 대한 독립적인 최적성 검증이 남는다.",
+    "formal_scope": "유한 상자의 최소 달성, 수반 소거, 경계 부호와 구간 절단, 정지점 반례",
+    "certificate_scope": "선형 상태 예의 미분과 구간 질량",
+    "original_source": {
+      "citation": "Bachmann F et al. (2021), OptiDose: Computing the Individualized Optimal Drug Dosing Regimen Using Optimal Control, Journal of optimization theory and applications",
+      "authors": [
+        "Bachmann F",
+        "Koch G",
+        "Pfister M",
+        "Szinnai G",
+        "Schropp J"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s10957-021-01819-w",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s10957-021-01819-w",
+      "target_ref": "Journal of optimization theory and applications · PMID:34720180"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB29Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}

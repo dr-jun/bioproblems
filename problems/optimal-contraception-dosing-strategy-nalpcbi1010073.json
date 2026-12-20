@@ -1,0 +1,143 @@
+{
+  "id": "optimal-contraception-dosing-strategy-nalpcbi1010073",
+  "title": "Toward an optimal contraception dosing strategy",
+  "title_ko": "호르몬 모형의 최고치 제한과 총량 최소화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Gavina BLA et al. (2023), Toward an optimal contraception dosing strategy, PLoS computational biology",
+    "authors": [
+      "Gavina BLA",
+      "de Los Reyes V AA",
+      "Olufsen MS",
+      "Lenhart S",
+      "Ottesen JT"
+    ],
+    "year": 2023,
+    "doi": "10.1371/journal.pcbi.1010073",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1010073",
+    "target_ref": "PLoS computational biology · PMID:37053167 · Eqs. (1)–(16), optimal control section after Fig. 4, integral with fourth power and 28-day horizon."
+  },
+  "biological_context": "Anovulation refers to a menstrual cycle characterized by the absence of ovulation. Exogenous hormones such as synthetic progesterone and estrogen have been used to attain this state to achieve contraception.",
+  "biological_context_ko": "엄격한 최고치 조건만 적용하면 연속적인 축소가 가능한 양의 총량 해는 최소일 수 없다.",
+  "mathematical_statement": "This study utilizes optimal control theory on a modified menstrual cycle model to determine the minimum total exogenous estrogen/progesterone dose, and timing of administration to induce anovulation. The mathematical model correctly predicts the mean daily levels of pituitary hormones LH and FSH, and ovarian hormones E2, P4, and Inh throughout a normal menstrual cycle and reflects the reduction in these hormone levels caused by exogenous estrogen and/or progesterone.",
+  "equations": [
+    "P4=p₀+p₁Lut3+p₂Lut4+b₂u₂",
+    "J=∫₀²⁸((P4−P₀)²+a₁u₁+a₂u₂⁴)dt"
+  ],
+  "open_question": "This study utilizes optimal control theory on a modified menstrual cycle model to determine the minimum total exogenous estrogen/progesterone dose, and timing of administration to induce anovulation.",
+  "open_question_ko": "원래 호르몬 방정식에서 총량과 투여 시기를 동시에 최소화할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "p(r)=6−2r, r=3/4, m=1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StrictPeakPenalty.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StrictPeakPenalty.lean"
+    ],
+    "certificate_script": "certificates/optimal-contraception-dosing-strategy-nalpcbi1010073/verify.py",
+    "certificate_json": "certificates/optimal-contraception-dosing-strategy-nalpcbi1010073/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This study utilizes optimal control theory on a modified menstrual cycle model to determine the minimum total exogenous estrogen/progesterone dose, and timing of administration to induce anovulation.",
+      "label_ko": "원래 호르몬 방정식에서 총량과 투여 시기를 동시에 최소화할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB29Analysis_v1.0.0.md",
+      "note": "엄격한 최고치 조건만 적용하면 연속적인 축소가 가능한 양의 총량 해는 최소일 수 없다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "StrictPeakPenalty",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StrictPeakPenalty.lean",
+      "note": "최고치 연속성 아래의 엄격한 개선, 추적항과 네제곱 비교"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-contraception-dosing-strategy-nalpcbi1010073/verify.py",
+      "note": "연속 및 구간별 제어의 적분, 열린 경계"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "원래 지연계의 전체 판정 조건과 보간 제약에서의 최적 시기 및 비용 인증이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 지연계의 전체 판정 조건과 보간 제약에서의 최적 시기 및 비용 인증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1010073",
+    "upstream_id": "PLoS computational biology · PMID:37053167 · Eqs. (1)–(16), optimal control section after Fig. 4, integral with fourth power and 28-day horizon.",
+    "note": "엄격한 최고치 조건만 적용하면 연속적인 축소가 가능한 양의 총량 해는 최소일 수 없다. docs/TrackB29Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "This study utilizes optimal control theory on a modified menstrual cycle model to determine the minimum total exogenous estrogen/progesterone dose, and timing of administration to induce anovulation.",
+    "original_statement": "This study utilizes optimal control theory on a modified menstrual cycle model to determine the minimum total exogenous estrogen/progesterone dose, and timing of administration to induce anovulation. The mathematical model correctly predicts the mean daily levels of pituitary hormones LH and FSH, and ovarian hormones E2, P4, and Inh throughout a normal menstrual cycle and reflects the reduction in these hormone levels caused by exogenous estrogen and/or progesterone.",
+    "location": "Eqs. (1)–(16), optimal control section after Fig. 4, integral with fourth power and 28-day horizon.",
+    "scope": "Original delay equations, dose minimum, strict peak constraint, tracking objective, continuous interpolants, individual or joint inputs and timings.",
+    "original_api_sha256": "1b4c02519b781dde468c501b59151f77fc4a2bfda8a61653d81a739297a24c0c",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10101497.1/PMC10101497.1.xml",
+    "source_sha256": "c09cf4aa356ed840eddc24c1294154b2508de07882cadd7d45651e67e5b918d1",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=37053167",
+      "citations": 8,
+      "relative_citation_ratio": 1.5360162556957255,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T11:22:24.599470+00:00",
+    "analysis": "docs/TrackB29Analysis_v1.0.0.md",
+    "remaining": "원래 지연계의 전체 판정 조건과 보간 제약에서의 최적 시기 및 비용 인증이 남는다.",
+    "formal_scope": "최고치 연속성 아래의 엄격한 개선, 추적항과 네제곱 비교",
+    "certificate_scope": "연속 및 구간별 제어의 적분, 열린 경계",
+    "original_source": {
+      "citation": "Gavina BLA et al. (2023), Toward an optimal contraception dosing strategy, PLoS computational biology",
+      "authors": [
+        "Gavina BLA",
+        "de Los Reyes V AA",
+        "Olufsen MS",
+        "Lenhart S",
+        "Ottesen JT"
+      ],
+      "year": 2023,
+      "doi": "10.1371/journal.pcbi.1010073",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1010073",
+      "target_ref": "PLoS computational biology · PMID:37053167"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB29Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}

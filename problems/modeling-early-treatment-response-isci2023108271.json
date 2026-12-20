@@ -1,0 +1,149 @@
+{
+  "id": "modeling-early-treatment-response-isci2023108271",
+  "title": "Modeling early treatment response in AML from cell-free tumor DNA",
+  "title_ko": "혈액 속 종양 DNA와 골수 세포량의 관계",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Dantong Wang et al. (2023), Modeling early treatment response in AML from cell-free tumor DNA, iScience",
+    "authors": [
+      "Dantong Wang",
+      "Christian Rausch",
+      "Simon A Buerger",
+      "Sebastian Tschuri",
+      "Maja Rothenberg-Thurley"
+    ],
+    "year": 2023,
+    "doi": "10.1016/j.isci.2023.108271",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2023.108271",
+    "target_ref": "iScience · PMID:38047080 · Equations 1–3 and STAR Methods, explicit solutions and sensitivity equations for models 1–3."
+  },
+  "biological_context": "Monitoring disease response after intensive chemotherapy for acute myeloid leukemia (AML) currently requires invasive bone marrow biopsies, imposing a significant burden on patients. In contrast, cell-free tumor DNA (ctDNA) in peripheral blood, carrying tumor-specific mutations, offers a less-invasive assessment of residual disease.",
+  "biological_context_ko": "세 속도가 겹치는 해의 누락항과 민감도 부호를 고쳤다. 제거 속도를 고정해도 관측이 같은 두 해를 구성했다.",
+  "mathematical_statement": "However, the relationship between ctDNA levels and bone marrow blast kinetics remains unclear.",
+  "equations": [
+    "B′=−dB",
+    "M′=dB−bM",
+    "P′=bM−cP",
+    "M₀=cP₀s_c/b, s_c≥1",
+    "y=aP"
+  ],
+  "open_question": "However, the relationship between ctDNA levels and bone marrow blast kinetics remains unclear.",
+  "open_question_ko": "혈중 종양 DNA로 골수 세포량과 이동 속도를 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "제거율 33, 이동률 2와 3, 초기 혈중 관측 1/33"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BloodMarrowModes.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BloodMarrowModes.lean"
+    ],
+    "certificate_script": "certificates/modeling-early-treatment-response-isci2023108271/verify.py",
+    "certificate_json": "certificates/modeling-early-treatment-response-isci2023108271/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the relationship between ctDNA levels and bone marrow blast kinetics remains unclear.",
+      "label_ko": "혈중 종양 DNA로 골수 세포량과 이동 속도를 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB29Analysis_v1.0.0.md",
+      "note": "세 속도가 겹치는 해의 누락항과 민감도 부호를 고쳤다. 제거 속도를 고정해도 관측이 같은 두 해를 구성했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BloodMarrowModes",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BloodMarrowModes.lean",
+      "note": "두 시점의 식별 조건, 특이해 두 개, 변환식과 미분 재귀식, 초기 기울기 및 부호 반례"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-early-treatment-response-isci2023108271/verify.py",
+      "note": "속도 일치 다섯 유형의 역변환과 미분식 및 동일 출력"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "혼합효과와 측정 오차가 있는 임상 자료에서 골수량을 복원하는 문제는 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "혼합효과와 측정 오차가 있는 임상 자료에서 골수량을 복원하는 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2023.108271",
+    "upstream_id": "iScience · PMID:38047080 · Equations 1–3 and STAR Methods, explicit solutions and sensitivity equations for models 1–3.",
+    "note": "세 속도가 겹치는 해의 누락항과 민감도 부호를 고쳤다. 제거 속도를 고정해도 관측이 같은 두 해를 구성했다. docs/TrackB29Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "However, the relationship between ctDNA levels and bone marrow blast kinetics remains unclear.",
+    "original_statement": "However, the relationship between ctDNA levels and bone marrow blast kinetics remains unclear.",
+    "location": "Equations 1–3 and STAR Methods, explicit solutions and sensitivity equations for models 1–3.",
+    "scope": "One, two and three compartments, all positive rates and their coincidences, initial pools, observation scale, sensitivities, identifiability and clinical inference.",
+    "original_api_sha256": "f981ca54b8d5b88802e9990a2cbee445f4c050043a43b6b756f3c5d511dcf0e0",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10690559.1/PMC10690559.1.xml",
+    "source_sha256": "ab81d16fc05bf11256a1c10a7e4350e90459c9178f8a44ea699a2160ac0abc53",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=38047080",
+      "citations": 5,
+      "relative_citation_ratio": 0.4906153790082023,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T11:22:24.750887+00:00",
+    "analysis": "docs/TrackB29Analysis_v1.0.0.md",
+    "remaining": "혼합효과와 측정 오차가 있는 임상 자료에서 골수량을 복원하는 문제는 남는다.",
+    "formal_scope": "두 시점의 식별 조건, 특이해 두 개, 변환식과 미분 재귀식, 초기 기울기 및 부호 반례",
+    "certificate_scope": "속도 일치 다섯 유형의 역변환과 미분식 및 동일 출력",
+    "original_source": {
+      "citation": "Dantong Wang et al. (2023), Modeling early treatment response in AML from cell-free tumor DNA, iScience",
+      "authors": [
+        "Dantong Wang",
+        "Christian Rausch",
+        "Simon A Buerger",
+        "Sebastian Tschuri",
+        "Maja Rothenberg-Thurley"
+      ],
+      "year": 2023,
+      "doi": "10.1016/j.isci.2023.108271",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.isci.2023.108271",
+      "target_ref": "iScience · PMID:38047080"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB29Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}

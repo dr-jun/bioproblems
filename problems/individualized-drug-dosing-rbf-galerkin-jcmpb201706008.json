@@ -1,0 +1,145 @@
+{
+  "id": "individualized-drug-dosing-rbf-galerkin-jcmpb201706008",
+  "title": "Individualized drug dosing using RBF-Galerkin method: Case of anemia management in chronic kidney disease",
+  "title_ko": "빈혈 제어에서 임의 기저의 수렴 보장",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Mirinejad H et al. (2017), Individualized drug dosing using RBF-Galerkin method: Case of anemia management in chronic kidney disease, Computer methods and programs in biomedicine",
+    "authors": [
+      "Mirinejad H",
+      "Gaweda AE",
+      "Brier ME",
+      "Zurada JM",
+      "Inanc T"
+    ],
+    "year": 2017,
+    "doi": "10.1016/j.cmpb.2017.06.008",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cmpb.2017.06.008",
+    "target_ref": "Computer methods and programs in biomedicine · PMID:28774438 · RBF-Galerkin method, Eqs. (1)–(18), flexibility claim after (18), MRHC (19)–(20)."
+  },
+  "biological_context": "Background and objective Anemia is a common comorbidity in patients with chronic kidney disease (CKD) and is frequently associated with decreased physical component of quality of life, as well as adverse cardiovascular events. Current treatment methods for renal anemia are mostly population-based approaches treating individual patients with a one-size-fits-all model.",
+  "biological_context_ko": "무조건 보간 유일성과 잔차만으로 얻는 최적쌍 수렴에 반례를 구성했다.",
+  "mathematical_statement": "Current treatment methods for renal anemia are mostly population-based approaches treating individual patients with a one-size-fits-all model. In accordance with these recommendations, this work presents an individualized drug dosing approach to anemia management by leveraging the theory of optimal control.",
+  "equations": [
+    "G(s)=k/(τs+1)²",
+    "x₁′=−2x₁/τ−x₂/τ²+ku/τ²",
+    "x₂′=x₁",
+    "∫ψρⱼ dt=0"
+  ],
+  "open_question": "In accordance with these recommendations, this work presents an individualized drug dosing approach to anemia management by leveraging the theory of optimal control.",
+  "open_question_ko": "빈혈 모형에서 임의의 전역 방사기저로 개인별 최적 제어를 근사할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 이득과 시정수에서 상수 방사기저와 영 초기값"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GlobalBasisFailure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GlobalBasisFailure.lean"
+    ],
+    "certificate_script": "certificates/individualized-drug-dosing-rbf-galerkin-jcmpb201706008/verify.py",
+    "certificate_json": "certificates/individualized-drug-dosing-rbf-galerkin-jcmpb201706008/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In accordance with these recommendations, this work presents an individualized drug dosing approach to anemia management by leveraging the theory of optimal control.",
+      "label_ko": "빈혈 모형에서 임의의 전역 방사기저로 개인별 최적 제어를 근사할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB29Analysis_v1.0.0.md",
+      "note": "무조건 보간 유일성과 잔차만으로 얻는 최적쌍 수렴에 반례를 구성했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GlobalBasisFailure",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GlobalBasisFailure.lean",
+      "note": "상수 기저의 퇴화, 유일한 영 제어, 제약을 지키는 비용 개선과 단사 조건"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/individualized-drug-dosing-rbf-galerkin-jcmpb201706008/verify.py",
+      "note": "상태 방정식, 초기값 및 행렬 계수"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "실제로 사용한 기저와 이동 지평 제어에 대한 정확도 및 개인별 성능의 독립 검증이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제로 사용한 기저와 이동 지평 제어에 대한 정확도 및 개인별 성능의 독립 검증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1016/j.cmpb.2017.06.008",
+    "upstream_id": "Computer methods and programs in biomedicine · PMID:28774438 · RBF-Galerkin method, Eqs. (1)–(18), flexibility claim after (18), MRHC (19)–(20).",
+    "note": "무조건 보간 유일성과 잔차만으로 얻는 최적쌍 수렴에 반례를 구성했다. docs/TrackB29Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "In accordance with these recommendations, this work presents an individualized drug dosing approach to anemia management by leveraging the theory of optimal control.",
+    "original_statement": "Current treatment methods for renal anemia are mostly population-based approaches treating individual patients with a one-size-fits-all model. In accordance with these recommendations, this work presents an individualized drug dosing approach to anemia management by leveraging the theory of optimal control.",
+    "location": "RBF-Galerkin method, Eqs. (1)–(18), flexibility claim after (18), MRHC (19)–(20).",
+    "scope": "Fixed and arbitrary global radial functions and points, continuous and quadrature constraints, all sizes, convergence to the exact optimal state and control, distinguish MRHC simulation.",
+    "original_api_sha256": "8990b94b81ea0c2d37a84fd039de50576eabf4dd81b67506ed0bbf71678c9866",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6287741.1/PMC6287741.1.xml",
+    "source_sha256": "f83e62d63c8c26fd84a62a6f11ebf798adad36521883d9c4f3c9eece06d1877a",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28774438",
+      "citations": 4,
+      "relative_citation_ratio": 0.1942732595056692,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T11:22:24.880912+00:00",
+    "analysis": "docs/TrackB29Analysis_v1.0.0.md",
+    "remaining": "실제로 사용한 기저와 이동 지평 제어에 대한 정확도 및 개인별 성능의 독립 검증이 남는다.",
+    "formal_scope": "상수 기저의 퇴화, 유일한 영 제어, 제약을 지키는 비용 개선과 단사 조건",
+    "certificate_scope": "상태 방정식, 초기값 및 행렬 계수",
+    "original_source": {
+      "citation": "Mirinejad H et al. (2017), Individualized drug dosing using RBF-Galerkin method: Case of anemia management in chronic kidney disease, Computer methods and programs in biomedicine",
+      "authors": [
+        "Mirinejad H",
+        "Gaweda AE",
+        "Brier ME",
+        "Zurada JM",
+        "Inanc T"
+      ],
+      "year": 2017,
+      "doi": "10.1016/j.cmpb.2017.06.008",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.cmpb.2017.06.008",
+      "target_ref": "Computer methods and programs in biomedicine · PMID:28774438"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB29Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}

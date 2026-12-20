@@ -1,0 +1,146 @@
+{
+  "id": "combination-treatment-optimization-pan-nalpcbi1009689",
+  "title": "Combination treatment optimization using a pan-cancer pathway model",
+  "title_ko": "여러 암세포에 대한 병용 순서와 최악 반응",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Robin Schmucker et al. (2021), Combination treatment optimization using a pan-cancer pathway model, PLoS computational biology",
+    "authors": [
+      "Robin Schmucker",
+      "Gabriele Farina",
+      "James Faeder",
+      "Fabian Fröhlich",
+      "Ali Sinan Saglam"
+    ],
+    "year": 2021,
+    "doi": "10.1371/journal.pcbi.1009689",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1009689",
+    "target_ref": "PLoS computational biology · PMID:34962919 · Combination treatment optimization, Eqs. (1)–(8)."
+  },
+  "biological_context": "The design of efficient combination therapies is a difficult key challenge in the treatment of complex diseases such as cancers. The large heterogeneity of cancers and the large number of available drugs renders exhaustive in vivo or even in vitro investigation of possible treatments impractical.",
+  "biological_context_ko": "지수성장 가정에서 순서 불변성을 보이고 단계별 반응과 누적 반응을 분리했다.",
+  "mathematical_statement": "In recent years, sophisticated mechanistic, ordinary differential equation-based pathways models that can predict treatment responses at a molecular level have been developed.",
+  "equations": [
+    "g(xss,p,e,τ)=0",
+    "T={τ≥0: Σᵢτᵢ≤α}",
+    "min max_c ∏ᵢ Vc(τᵢ)+λΣᵢ R(τᵢ)"
+  ],
+  "open_question": "The design of efficient combination therapies is a difficult key challenge in the treatment of complex diseases such as cancers.",
+  "open_question_ko": "여러 암세포에 대해 최악의 증식을 최소화하는 병용 계획은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 세포주에 반응 (1/4,1), (1,1/4)인 예"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PanCancerEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PanCancerEnvelope.lean"
+    ],
+    "certificate_script": "certificates/combination-treatment-optimization-pan-nalpcbi1009689/verify.py",
+    "certificate_json": "certificates/combination-treatment-optimization-pan-nalpcbi1009689/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The design of efficient combination therapies is a difficult key challenge in the treatment of complex diseases such as cancers.",
+      "label_ko": "여러 암세포에 대해 최악의 증식을 최소화하는 병용 계획은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB29Analysis_v1.0.0.md",
+      "note": "지수성장 가정에서 순서 불변성을 보이고 단계별 반응과 누적 반응을 분리했다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PanCancerEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PanCancerEnvelope.lean",
+      "note": "곱과 합의 순열 불변성, 이단계 개선, 누적량 보정 및 곱 오차"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Independent algebra checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/combination-treatment-optimization-pan-nalpcbi1009689/verify.py",
+      "note": "유한 사례 전수 비교와 지수 곱"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "실제 경로 모형에서 정상점 선택과 연속성, 개별 최적값의 엄밀한 오차 인증이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 경로 모형에서 정상점 선택과 연속성, 개별 최적값의 엄밀한 오차 인증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1009689",
+    "upstream_id": "PLoS computational biology · PMID:34962919 · Combination treatment optimization, Eqs. (1)–(8).",
+    "note": "지수성장 가정에서 순서 불변성을 보이고 단계별 반응과 누적 반응을 분리했다. docs/TrackB29Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "The design of efficient combination therapies is a difficult key challenge in the treatment of complex diseases such as cancers.",
+    "original_statement": "In recent years, sophisticated mechanistic, ordinary differential equation-based pathways models that can predict treatment responses at a molecular level have been developed.",
+    "location": "Combination treatment optimization, Eqs. (1)–(8).",
+    "scope": "Seven components, three penalties, single and robust scenarios, any number of steps, zero and positive viability, mechanistic response and global optimization.",
+    "original_api_sha256": "0b374f92b099ac10d8409be5c399aca12f74b7d08ee6aaa56e0da437cf0374c9",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8747684.1/PMC8747684.1.xml",
+    "source_sha256": "a902f4b58eeda3fee59370866106c2f017729d48ad0b4e711a69939a5f0323c8",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34962919",
+      "citations": 11,
+      "relative_citation_ratio": 0.5896527909587075,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T11:22:24.388355+00:00",
+    "analysis": "docs/TrackB29Analysis_v1.0.0.md",
+    "remaining": "실제 경로 모형에서 정상점 선택과 연속성, 개별 최적값의 엄밀한 오차 인증이 남는다.",
+    "formal_scope": "곱과 합의 순열 불변성, 이단계 개선, 누적량 보정 및 곱 오차",
+    "certificate_scope": "유한 사례 전수 비교와 지수 곱",
+    "original_source": {
+      "citation": "Robin Schmucker et al. (2021), Combination treatment optimization using a pan-cancer pathway model, PLoS computational biology",
+      "authors": [
+        "Robin Schmucker",
+        "Gabriele Farina",
+        "James Faeder",
+        "Fabian Fröhlich",
+        "Ali Sinan Saglam"
+      ],
+      "year": 2021,
+      "doi": "10.1371/journal.pcbi.1009689",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1009689",
+      "target_ref": "PLoS computational biology · PMID:34962919"
+    },
+    "reasoning": "Mixed verification. See the separate mathematical argument in docs/TrackB29Analysis_v1.0.0.md. The formal scope lists only the machine-checked portion.",
+    "study_type": "partial analysis"
+  }
+}
