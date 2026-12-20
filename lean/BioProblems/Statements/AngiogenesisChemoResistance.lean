@@ -205,4 +205,11 @@ theorem nonvacuous :
   unfold discrim coeffA coeffB coeffC
   norm_num
 
+/- Bodzioch et al., system (1), (2), (6), (7)–(8), Optimal control problem, Table 2.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC8236485.1/PMC8236485.1.xml -/
+
+noncomputable def Switch (theta B beta x z p r : ℝ) := theta - B*x*p-beta*z*r
+
+theorem nonvacuous_switch : Switch 2 1 1 1 1 1 1=0 := by norm_num [Switch]
+
 end BioProblems.Statements.AngiogenesisChemoResistance

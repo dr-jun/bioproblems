@@ -286,4 +286,12 @@ theorem nonvacuous :
   unfold saaMax
   norm_num
 
+/- Peng et al., (1)–(6), (12)–(16), two seeding passages, Fig. 6.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC5434622.1/PMC5434622.1.xml -/
+
+noncomputable def FoldAt (res slope : ℝ → ℝ) (x : ℝ) := res x = 0 ∧ slope x = 0
+
+theorem nonvacuous_fold : FoldAt (fun x => x^2) (fun x => 2*x) 0 := by
+  norm_num [FoldAt]
+
 end BioProblems.Statements.MSCMechanotransductionMemory

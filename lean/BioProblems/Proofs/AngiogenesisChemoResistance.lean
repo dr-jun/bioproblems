@@ -372,4 +372,41 @@ theorem solution_unconditional_routh_hurwitz_stability :
       have hterm2 : 0 < S3 * (S1 + S2 + M + (1 / 3) * X) := by positivity
       nlinarith
 
+/- Bodzioch et al., system (1), (2), (6), (7)–(8), Optimal control problem, Table 2.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC8236485.1/PMC8236485.1.xml -/
+
+theorem solution_minimizer (a w u : ℝ) (hu : 0 ≤ u) (hb : u ≤ 1) :
+    (∀ v : ℝ, 0 ≤ v → v ≤ 1 → a+w*u ≤ a+w*v) ↔
+    (0 < w → u=0) ∧ (w < 0 → u=1) := by
+  constructor
+  · intro h
+    constructor
+    · intro hp
+      have hl := h 0 le_rfl zero_le_one
+      by_contra he
+      linarith [mul_pos hp (lt_of_le_of_ne hu (Ne.symm he))]
+    · intro hn
+      have hl := h 1 zero_le_one le_rfl
+      by_contra he
+      linarith [mul_lt_mul_of_neg_left (lt_of_le_of_ne hb he) hn]
+  · rintro ⟨p,n⟩ v hv hm
+    rcases lt_trichotomy w 0 with h|h|h
+    · rw [n h]
+      linarith [mul_le_mul_of_nonpos_left hm h.le]
+    · simp [h]
+    · rw [p h]
+      linarith [mul_nonneg h.le hv]
+
+theorem solution_switch_derivative (u B beta x z p r fx fz hx hz : ℝ) :
+    -B*((fx-u*B*x)*p+x*(-hx+u*B*p)) -
+      beta*((fz-u*beta*z)*r+z*(-hz+u*beta*r)) =
+      -B*(fx*p-x*hx)-beta*(fz*r-z*hz) := by ring
+
+theorem solution_singular_iff (a b u : ℝ) :
+    a+b*u=0 ↔ (b=0 ∧ a=0) ∨ (b≠0 ∧ u= -a/b) := by
+  by_cases h : b=0
+  · simp [h]
+  simp only [h, false_and, false_or, ne_eq, not_false_eq_true, true_and, eq_div_iff h]
+  constructor <;> intro h1 <;> linarith
+
 end BioProblems.Proofs.AngiogenesisChemoResistance

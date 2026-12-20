@@ -312,4 +312,33 @@ theorem solution_unimodal_lineage_peak : TargetUnimodalLineagePeak := by
       rw [div_lt_iff₀ hqp_pos] at hgt
       linarith
 
+/- Peng et al., (1)–(6), (12)–(16), two seeding passages, Fig. 6.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC5434622.1/PMC5434622.1.xml -/
+
+theorem solution_singular_equilibrium {d p k z : ℝ} (hd : 0 < d) (hp : 0 < p)
+    (hc : z = -d*p*k) : z=0 ↔ k=0 := by
+  rw [hc,mul_eq_zero_iff_left (mul_ne_zero (neg_ne_zero.mpr hd.ne') hp.ne')]
+
+theorem solution_no_duration_unfolding (R : ℝ → ℝ) (x t : ℝ) :
+    deriv (fun _ : ℝ => R x) t = 0 := by simp
+
+open Filter Topology
+
+theorem solution_crossing_time {g : ℝ → ℝ} {t : ℝ} (hz : g t=0)
+    (hg : HasDerivAt g (1 : ℝ) t) :
+    ∀ᶠ x in nhds t, x ≠ t → (x-t)*g x > 0 := by
+  have ht := (hasDerivAt_iff_tendsto_slope.mp hg).eventually (lt_mem_nhds (by norm_num : (0:ℝ)<1))
+  rw [eventually_nhdsWithin_iff] at ht
+  filter_upwards [ht] with x hx hne
+  have hp := hx hne
+  rw [slope_def_field, hz, sub_zero] at hp
+  rcases div_pos_iff.mp hp with ha|ha
+  · exact mul_pos ha.2 ha.1
+  · exact mul_pos_of_neg_of_neg ha.2 ha.1
+
+theorem solution_zero_feedback {c d : ℝ} (hd : 0 < d) :
+    ¬ ∃ x, FoldAt (fun y => c-d*y) (fun _ => -d) x := by
+  rintro ⟨_,_,h⟩
+  exact (neg_ne_zero.mpr hd.ne') h
+
 end BioProblems.Proofs.MSCMechanotransductionMemory

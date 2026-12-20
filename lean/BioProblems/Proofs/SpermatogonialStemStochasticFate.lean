@@ -216,4 +216,33 @@ theorem solution_jcb_eq2_dimensional_and_boundary_erratum :
       exact div_lt_div_of_pos_left (by norm_num) hneg_log_pos hneg_log_lt
     constructor <;> linarith
 
+/- Wu et al., (1)–(3), Fig. 5, Materials and methods and Discussion, extrinsic input.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC2779229.1/PMC2779229.1.xml -/
+
+theorem solution_fixed_points {s r x : ℝ} (hr : 0 < r) :
+    Daughters s r x=x ↔ x=1 ∨ x=(1-2*s+r)/r := by
+  have he : Daughters s r x-x=(x-1)*(x*r-(1-2*s+r)) := by unfold Daughters; ring
+  rw [← sub_eq_zero,he,mul_eq_zero,sub_eq_zero,sub_eq_zero,eq_div_iff hr.ne']
+
+theorem solution_same_marginal (x : ℝ) :
+    Daughters (1/2) 0 x=x ∧ Daughters (1/2) (1/2) x-x=(x-1)^2/2 := by
+  unfold Daughters
+  constructor <;> ring
+
+theorem solution_uniform_loss {q : ℝ} (hq : 0 ≤ q) (h1 : q < 1)
+    (p : ℕ → ℝ) (hp : p 0 ≤ 1) (hn : ∀ n, 0 ≤ p n)
+    (hstep : ∀ n, p (n+1) ≤ q*p n) :
+    (∀ n, p n ≤ q^n) ∧ Filter.Tendsto p Filter.atTop (nhds 0) := by
+  have h (n : ℕ) : p n ≤ q^n := by
+    induction n with
+    | zero => simpa using hp
+    | succ n ih =>
+      rw [pow_succ']
+      exact (hstep n).trans (mul_le_mul_of_nonneg_left ih hq)
+  exact ⟨h, tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+    (tendsto_pow_atTop_nhds_zero_of_lt_one hq h1) hn h⟩
+
+theorem solution_capacity {a : ℝ} {n K : ℕ} (ha : 0 ≤ a) (hu : a ≤ 1) (hn : n ≤ K) :
+    a^K ≤ a^n := pow_le_pow_of_le_one ha hu hn
+
 end BioProblems.Proofs.SpermatogonialStemStochasticFate

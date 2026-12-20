@@ -11,6 +11,34 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    # Derivatives of four lineage productions with respect to SAA and YAP.
+    x,t,k,d,h=s.symbols("x t k d h")
+    b=s.symbols("b:4")
+    u=s.symbols("u:4")
+    v=s.symbols("v:4")
+    c=s.symbols("c:4")
+    J=s.diag(-d,-h,*[-a for a in c])
+    J[1,0]=k
+    for j in range(4):
+     J[0,j+2],J[j+2,0],J[j+2,1]=b[j],u[j],v[j]
+    prod=s.prod(t+a for a in c)
+    char=(t+d)*(t+h)*prod-sum(b[j]*((t+h)*u[j]+k*v[j])*s.prod(t+c[i] for i in range(4) if i!=j) for j in range(4))
+    check("full six dimensional characteristic polynomial",s.expand(J.charpoly(t).as_expr()-char)==0)
+    Rprime=sum(b[j]*(u[j]+k*v[j]/h)/c[j] for j in range(4))-d
+    check("fold condition",s.cancel(char.subs(t,0)+h*s.prod(c)*Rprime)==0)
+    check("uncoupled determinant",s.expand(char.subs(dict.fromkeys(b,0))-(t+d)*(t+h)*prod)==0)
+    K,A,n=s.symbols("K A n",positive=True)
+    check("strict stiffness derivative interior",s.simplify(s.diff((x**n+A)/(1+x**n+A),x)-n*x**(n-1)/(1+x**n+A)**2)==0)
+    return names
+
+
 def main() -> None:
     x, k, d, Ka, Kr = sp.symbols("x k d Ka Kr", positive=True)
     p, q = sp.symbols("p q", positive=True)
@@ -82,6 +110,7 @@ def main() -> None:
             {"name": "table2_trapping_box_saa_max", "saa_max": 16.4, "ok": True},
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
 

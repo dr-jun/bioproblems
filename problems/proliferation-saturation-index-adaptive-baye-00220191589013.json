@@ -1,0 +1,150 @@
+{
+  "id": "proliferation-saturation-index-adaptive-baye-00220191589013",
+  "title": "Proliferation saturation index in an adaptive Bayesian approach to predict patient-specific radiotherapy responses",
+  "title_ko": "방사선 뒤 종양 부피로 성장과 민감도 구분",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Sunassee ED et al. (2019), Proliferation saturation index in an adaptive Bayesian approach to predict patient-specific radiotherapy responses, International journal of radiation biology",
+    "authors": [
+      "Sunassee ED",
+      "Tan D",
+      "Ji N",
+      "Brady R",
+      "Moros EG",
+      "Caudell JJ",
+      "Yartsev S",
+      "Enderling H"
+    ],
+    "year": 2019,
+    "doi": "10.1080/09553002.2019.1589013",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/09553002.2019.1589013",
+    "target_ref": "International journal of radiation biology · PMID:30831050 · Sunassee et al., (1), fraction update immediately after (1), alpha/beta constraint, (2) and Bayesian fitting."
+  },
+  "biological_context": "Purpose: Radiotherapy prescription dose and dose fractionation protocols vary little between individual patients having the same tumor grade and stage. To personalize radiotherapy a predictive model is needed to simulate radiation response.",
+  "biological_context_ko": "서로 다른 두 조사 전후 관측으로 반응과 수용량을 복원했다. 식 (2)의 AIC는 같은 모수 수에서 잔차 순위를 거꾸로 매긴다.",
+  "mathematical_statement": "To personalize radiotherapy a predictive model is needed to simulate radiation response. Previous modeling attempts with multiple variables and parameters have been shown to yield excellent data fits at the cost of non-identifiability and clinically unrealistic results.",
+  "equations": [
+    "V′=λV(1−V/K), V⁺=V−gV(1−V/K)"
+  ],
+  "open_question": "Previous modeling attempts with multiple variables and parameters have been shown to yield excellent data fits at the cost of non-identifiability and clinically unrealistic results.",
+  "open_question_ko": "성장과 방사선 민감도를 구분해 환자별 종양 반응을 예측할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "V=1, K=2, g=1/2이면 조사 뒤 3/4"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SaturationPulseInverse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SaturationPulseInverse.lean"
+    ],
+    "certificate_script": "certificates/proliferation-saturation-index-adaptive-baye-00220191589013/verify.py",
+    "certificate_json": "certificates/proliferation-saturation-index-adaptive-baye-00220191589013/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Previous modeling attempts with multiple variables and parameters have been shown to yield excellent data fits at the cost of non-identifiability and clinically unrealistic results.",
+      "label_ko": "성장과 방사선 민감도를 구분해 환자별 종양 반응을 예측할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB32Analysis_v1.0.0.md",
+      "note": "서로 다른 두 조사 전후 관측으로 반응과 수용량을 복원했다. 식 (2)의 AIC는 같은 모수 수에서 잔차 순위를 거꾸로 매긴다. 간헐적인 영상 자료에서의 예측 성능과 환자별 모수 불확실성 평가가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "간헐적인 영상 자료에서의 예측 성능과 환자별 모수 불확실성 평가가 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "간헐적인 영상 자료에서의 예측 성능과 환자별 모수 불확실성 평가가 남는다."
+    },
+    {
+      "id": "formal32",
+      "parent": "root",
+      "label": "SaturationPulseInverse",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SaturationPulseInverse.lean",
+      "note": "두 점에서 선형 계수 식별, 한 점 반례, 보존 범위, 인쇄식과 보정식의 순위"
+    },
+    {
+      "id": "check32",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/proliferation-saturation-index-adaptive-baye-00220191589013/verify.py",
+      "note": "조사 사이의 흐름, 두 점 역산과 포화 경계, 잔차 민감도"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1080/09553002.2019.1589013",
+    "upstream_id": "International journal of radiation biology · PMID:30831050",
+    "note": "서로 다른 두 조사 전후 관측으로 반응과 수용량을 복원했다. 식 (2)의 AIC는 같은 모수 수에서 잔차 순위를 거꾸로 매긴다. docs/TrackB32Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Previous modeling attempts with multiple variables and parameters have been shown to yield excellent data fits at the cost of non-identifiability and clinically unrealistic results.",
+    "original_statement": "To personalize radiotherapy a predictive model is needed to simulate radiation response. Previous modeling attempts with multiple variables and parameters have been shown to yield excellent data fits at the cost of non-identifiability and clinically unrealistic results.",
+    "original_source": {
+      "citation": "Sunassee ED et al. (2019), Proliferation saturation index in an adaptive Bayesian approach to predict patient-specific radiotherapy responses, International journal of radiation biology",
+      "authors": [
+        "Sunassee ED",
+        "Tan D",
+        "Ji N",
+        "Brady R",
+        "Moros EG",
+        "Caudell JJ",
+        "Yartsev S",
+        "Enderling H"
+      ],
+      "year": 2019,
+      "doi": "10.1080/09553002.2019.1589013",
+      "arxiv": null,
+      "url": "https://doi.org/10.1080/09553002.2019.1589013",
+      "target_ref": "International journal of radiation biology · PMID:30831050"
+    },
+    "location": "Sunassee et al., (1), fraction update immediately after (1), alpha/beta constraint, (2) and Bayesian fitting.",
+    "scope": "Fixed carrying capacity, unknown growth, sensitivity and saturation, individual and common parameters, pulses, identification and actual predictions.",
+    "original_api_sha256": "8bae53bc7c8afd75e3d2c29dd1ebaf34fc1b94de360f6ed5f966001b4a8532bb",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7081883.1/PMC7081883.1.xml",
+    "source_sha256": "b039fe9597ef5bb5d214dd5de925af3eefc22aba90436f191e88add0aabe7ba0",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30831050",
+      "citations": 28,
+      "relative_citation_ratio": 1.4149205009019372,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T23:09:49.271446+00:00",
+    "analysis": "docs/TrackB32Analysis_v1.0.0.md",
+    "remaining": "간헐적인 영상 자료에서의 예측 성능과 환자별 모수 불확실성 평가가 남는다.",
+    "formal_scope": "두 점에서 선형 계수 식별, 한 점 반례, 보존 범위, 인쇄식과 보정식의 순위",
+    "certificate_scope": "조사 사이의 흐름, 두 점 역산과 포화 경계, 잔차 민감도",
+    "study_type": "partial independent model audit",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 서로 다른 두 조사 전후 관측으로 반응과 수용량을 복원했다. 식 (2)의 AIC는 같은 모수 수에서 잔차 순위를 거꾸로 매긴다."
+  }
+}

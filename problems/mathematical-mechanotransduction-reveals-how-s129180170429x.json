@@ -24,7 +24,7 @@
     "doi": "10.1186/s12918-017-0429-x",
     "arxiv": null,
     "url": "https://doi.org/10.1186/s12918-017-0429-x",
-    "target_ref": "BMC Systems Biology 11:55 · PMID:28511648 · PMC5434622 · 49 NIH cites (RCR 1.8, 69.1st pct)"
+    "target_ref": "BMC Systems Biology 11:55 · PMID:28511648 · PMC5434622 · 49 NIH cites (RCR 1.8, 69.1st pct) · Peng et al., (1)–(6), (12)–(16), two seeding passages, Fig. 6."
   },
   "biological_context": "Mesenchymal stem cells (MSCs) sense extracellular matrix stiffness through integrin adhesion area (SAA) and nuclear YAP/TAZ localization to differentiate into four distinct lineages—neurogenic (TUBB3), adipogenic (PPARG), myogenic (MYOD1), and osteogenic (RUNX2)—while retaining 'mechanical memory' of prior substrate stiffness. Peng et al. formulated a 6-variable Hill ODE network demonstrating mechanical memory regions across all four lineages and numerically observing that blocking lineage-to-adhesion feedback abolishes hysteresis.",
   "biological_context_ko": "중간엽 줄기세포(MSC)는 세포외기질의 강성(stiffness)을 접착면적(SAA)과 핵 내 YAP/TAZ 전사인자로 감지해 신경(TUBB3)·지방(PPARG)·근육(MYOD1)·골(RUNX2) 4개 계보로 분화하며 이전 배양 강성의 '기계적 기억'을 유지합니다. 펑 등(*BMC Syst. Biol.* 2017)은 6변수 힐(Hill) 동역학 모델로 4개 계보 모두에서 기계적 기억 영역이 나타남과 피드백 차단 시 이력현상이 소멸함을 보였습니다.",
@@ -33,7 +33,8 @@
     "d[SAA]/dt = Σ_{j=1}^4 k_j ((S/K_{2j-1})^{n_{2j-1}} + fb·(x_{j+2}/K_{2j})^{n_{2j}}) / (1 + …) - d₁[SAA]",
     "d[YAP/TAZ]/dt = k₅[SAA] - d₂[YAP/TAZ],   d(L_i)/dt = k_i u_i / (1 + u_i + v_i) - d_j L_i",
     "R'(x) = (k/d)(x^{p-1}/K_a^p)(p - (q - p)(x/K_r)^q) / (1 + (x/K_a)^p + (x/K_r)^q)^2",
-    "Unique lineage peak (p < q): (x_peak / K_r)^q = p / (q - p)  (independent of K_a)"
+    "Unique lineage peak (p < q): (x_peak / K_r)^q = p / (q - p)  (independent of K_a)",
+    "P(0)=−d₂(Πcᵢ)Rₓ, H(S,τ)=B(Φ_S(τ,X₀))"
   ],
   "open_question": "Characterize analytically the exact codimension-2 saddle-node hysteresis boundaries in substrate-stiffness and culture-duration parameter space for the full 6-variable coupled feedback system (Eqs. 1–6) and its stochastic Fokker–Planck cell-fate landscape (Eqs. 12–16).",
   "open_question_ko": "완전 결합 피드백 6변수 모델(식 1–6)과 확률 포커-플랑크 세포운명 지형(식 12–16)에서 4개 줄기세포 계보별 기계적 기억(쌍안정 이력현상)을 가르는 여차원-2 안장-마디 분기 경계와 최소 배양시간 임계식을 해석적으로 규명하는 문제입니다.",
@@ -58,8 +59,8 @@
       "label_ko": "중간엽 줄기세포 기계전달망의 다중안정성, 기계적 기억 및 4계보 분화 창 (식 1–16)",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "6D trapping box, exact 1D reduction, feedback-ablation uniqueness (Fig. 6), and exact unimodal lineage peak law verified in Lean 4 (L1) and SymPy (L2); full coupled hysteresis boundaries and Fokker–Planck landscape transitions remain open."
+      "artifact": "docs/TrackB32Analysis_v1.0.0.md",
+      "note": "6D trapping box, exact 1D reduction, feedback-ablation uniqueness (Fig. 6), and exact unimodal lineage peak law verified in Lean 4 (L1) and SymPy (L2); full coupled hysteresis boundaries and Fokker–Planck landscape transitions remain open. | 2026-12-20 배양 시간은 평형식의 독립 변수가 아니다. 고유값이 0이 되는 조건과 배양 전환 조건을 분리했다. 실제 분리면과 전환 시간, 퇴화점, 확률 장벽 통과 시간은 미해결이다."
     },
     {
       "id": "H1",
@@ -89,14 +90,46 @@
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Open global multistability & stochastic landscape problem (Peng et al. 2017)."
+      "note": "Open global multistability & stochastic landscape problem (Peng et al. 2017). 실제 분리면과 전환 시간, 퇴화점, 확률 장벽 통과 시간은 미해결이다."
+    },
+    {
+      "id": "formal32",
+      "parent": "root",
+      "label": "MSCMechanotransductionMemory",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MSCMechanotransductionMemory.lean",
+      "note": "행렬식과 기울기 등가, 시간 미분, 비퇴화 횡단, 피드백이 없을 때 접힘 배제"
+    },
+    {
+      "id": "check32",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-mechanotransduction-reveals-how-s129180170429x/verify.py",
+      "note": "6차 특성다항식과 영점 조건, 피드백 제거와 강성 미분"
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
@@ -106,5 +139,45 @@
     "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Peng et al. (2017) BMC Systems Biology MSC mechanotransduction model, authored by @dr-jun."
   },
   "created_at": "2026-12-11",
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Characterize analytically the exact codimension-2 saddle-node hysteresis boundaries in substrate-stiffness and culture-duration parameter space for the full 6-variable coupled feedback system (Eqs. 1–6) and its stochastic Fokker–Planck cell-fate landscape (Eqs. 12–16).",
+    "original_statement": "For the 6-variable Peng et al. (2017) MSC mechanotransduction ODE system (Eqs. 1–6) governing [SAA], [YAP/TAZ], [TUBB3], [PPARG], [MYOD1], and [RUNX2] under substrate stiffness S ≥ 0 and feedback gain fb ≥ 0: prove (1) global nonnegative orthant invariance and the compact 6D trapping hyper-rectangle [0, (k₁+k₂+k₃+k₄)/d₁] × [0, k₅ SAA_max/d₂] × ∏ [0, kᵢ/dⱼ], (2) exact 1D equilibrium reduction in [SAA] and the Feedback-Ablation Uniqueness Theorem proving that for fb = 0 every S ≥ 0 yields a unique strictly S-increasing steady state with lower-triangular stable Jacobian {-d₁,…,-d₆} (ruling out hysteresis and mechanical memory), and (3) the exact derivative and K_a-independent unimodal peak criterion (x / K_r)^q = p / (q - p) whenever 0 < p < q, analytically reproducing the Table 2 four-lineage peak ordering TUBB3 < PPARG < MYOD1 < RUNX2.",
+    "original_source": {
+      "citation": "Peng T, Liu L, MacLean AL, Wong CW, Zhao W, Nie Q (2017), A mathematical model of mechanotransduction reveals how mechanical memory regulates mesenchymal stem cell fate decisions, BMC Systems Biology 11:55",
+      "authors": [
+        "Peng T",
+        "Liu L",
+        "MacLean AL",
+        "Wong CW",
+        "Zhao W",
+        "Nie Q"
+      ],
+      "year": 2017,
+      "doi": "10.1186/s12918-017-0429-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12918-017-0429-x",
+      "target_ref": "BMC Systems Biology 11:55 · PMID:28511648 · PMC5434622 · 49 NIH cites (RCR 1.8, 69.1st pct)"
+    },
+    "location": "Peng et al., (1)–(6), (12)–(16), two seeding passages, Fig. 6.",
+    "scope": "All six states with feedback and its ablation, zero stiffness, saddle-node versus duration, stochastic landscape and transition times.",
+    "original_api_sha256": "3d8a17b239365328efe1e3ae15f83283136d48fa424e627a03b1c150133ad013",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5434622.1/PMC5434622.1.xml",
+    "source_sha256": "87d6751a58fbd51e853226012fc1db22916b63cb510222a3a29222f8f1c354ae",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28511648",
+      "citations": 49,
+      "relative_citation_ratio": 1.7457981681126178,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-20T23:09:49.244677+00:00",
+    "analysis": "docs/TrackB32Analysis_v1.0.0.md",
+    "remaining": "실제 분리면과 전환 시간, 퇴화점, 확률 장벽 통과 시간은 미해결이다.",
+    "formal_scope": "행렬식과 기울기 등가, 시간 미분, 비퇴화 횡단, 피드백이 없을 때 접힘 배제",
+    "certificate_scope": "6차 특성다항식과 영점 조건, 피드백 제거와 강성 미분",
+    "study_type": "extension of a prior partial result",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 배양 시간은 평형식의 독립 변수가 아니다. 고유값이 0이 되는 조건과 배양 전환 조건을 분리했다."
+  }
 }

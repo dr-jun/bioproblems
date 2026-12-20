@@ -11,6 +11,38 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    # System (1). The first derivative cancels u. The second is affine.
+    x,y,z,U,V=s.symbols("x y z u v",positive=True)
+    l,m,a,b,B,beta,mu,w,d,c,theta,e,eta,xi=s.symbols("l m a b B beta mu w d c theta e eta xi", positive=True)
+    p,q,r=s.symbols("p q r")
+    X=s.Matrix([x,y,z]); P=s.Matrix([p,q,r]);N=x+y
+    f=s.Matrix([-l*x*s.log(N/z)-a*x+b*y,-m*y*s.log(N/z)+a*x-b*y,
+                -(mu+c*V)*z+w*N-d*N**s.Rational(2,3)*z])
+    g=s.Matrix([-B*x,0,-beta*z])
+    cost=x+eta*y+xi*(1+s.tanh((y-x)/e))/2
+    H=cost+theta*U+P.dot(f+U*g)
+    def grad(F,variables):return s.Matrix([F.diff(i) for i in variables])
+    def along(F):return grad(F,X).dot(f+U*g)-grad(F,P).dot(grad(H,X))
+    sw=H.diff(U)
+    derivative=along(sw)
+    bracket=g.jacobian(X)*f-f.jacobian(X)*g
+    psi=P.dot(bracket)-grad(cost,X).dot(g)
+    check("switching function",sw==theta-B*x*p-beta*z*r)
+    check("bracket including tanh cost",s.expand(derivative-psi)==0)
+    check("u and v cancel",s.expand(psi.diff(U))==s.expand(psi.diff(V))==0)
+    second=along(psi)
+    check("affine second derivative",s.expand(second-second.subs(U,0)-U*second.diff(U))==0)
+    check("degenerate weights",s.expand(H.subs({p:0,q:0,r:0,theta:0}).diff(U))==0)
+    return names
+
+
 def main() -> None:
     l1, l2, t1, t2, b, d, mu, beta, beta1, gamma, u, v = sp.symbols(
         "l1 l2 t1 t2 b d mu beta beta1 gamma u v", positive=True
@@ -79,6 +111,7 @@ def main() -> None:
             {"name": "chemotherapy_dose_decreases_sensitive_resistant_ratio", "ok": True},
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
 

@@ -125,4 +125,11 @@ theorem nonvacuous :
     (0 ≤ (33 : ℝ) / 10) := by
   norm_num
 
+/- Wu et al., (1)–(3), Fig. 5, Materials and methods and Discussion, extrinsic input.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC2779229.1/PMC2779229.1.xml -/
+
+noncomputable def Daughters (s r x : ℝ) := (1-2*s+r) + 2*(s-r)*x + r*x^2
+
+theorem nonvacuous_law : Daughters (1/2) (1/4) 1=1 := by norm_num [Daughters]
+
 end BioProblems.Statements.SpermatogonialStemStochasticFate

@@ -20,7 +20,7 @@
     "doi": "10.1007/s00432-021-03657-9",
     "arxiv": null,
     "url": "https://doi.org/10.1007/s00432-021-03657-9",
-    "target_ref": "J Cancer Res Clin Oncol 147:2281–2295 · PMID:34050795 · PMC8236485 · 22 NIH cites (RCR 1.3, 59.9th pct)"
+    "target_ref": "J Cancer Res Clin Oncol 147:2281–2295 · PMID:34050795 · PMC8236485 · 22 NIH cites (RCR 1.3, 59.9th pct) · Bodzioch et al., system (1), (2), (6), (7)–(8), Optimal control problem, Table 2."
   },
   "biological_context": "Metronomic (low-dose continuous) chemotherapy suppresses tumor vasculature while delaying acquired drug resistance compared to maximum-tolerated-dose regimens. Bodzioch, Bajger, and Foryś coupled Hahnfeldt-type tumor angiogenesis with two-compartment sensitive/resistant Gompertzian tumor dynamics under cytotoxic and anti-angiogenic therapy. Formal Lean 4 and SymPy verification not only proves global well-posedness and equilibrium uniqueness, but discovers and corrects two published algebraic errors in the Appendix (swapped N̄₁/N̄₂ numerators in Eq. 2 and a missing factor N₁+N₂ in column 3 of the Jacobian), strengthening Propositions 4–5 to unconditional local asymptotic stability.",
   "biological_context_ko": "저용량 지속 항암요법(메트로노믹 요법)은 종양 신생혈관을 억제하면서 획득 약물 내성 출현을 늦추는 전략으로 주목받습니다. 보지오흐·바이게르·포리스(*J. Cancer Res. Clin. Oncol.* 2021)는 한펠트 혈관신생 모델과 감수성·내성 2구획 곰페르츠 종양 모델을 결합했습니다. 본 Lean 4 및 SymPy 형식 검증은 전역 유계성과 유일성을 증명할 뿐 아니라, 원논문 부록의 두 가지 대수 오류(식 2의 N̄₁/N̄₂ 분자 뒤바뀜과 야코비안 3열의 N₁+N₂ 누락)를 발견·정정하여 양평형점이 존재할 때마다 조건 없이 항상 국소 점근 안정함을 강화 증명합니다.",
@@ -29,7 +29,8 @@
     "dN₁/dt = -λ₁ N₁ ln((N₁+N₂)/K) - τ₁ N₁ + τ₂ N₂ - β₁ N₁ u,   dN₂/dt = -λ₂ N₂ ln((N₁+N₂)/K) + τ₁ N₁ - τ₂ N₂",
     "dK/dt = -μ K + b(N₁+N₂) - d(N₁+N₂)^{2/3} K - β K u - γ K v",
     "Corrected Eq. (2): N̄₁ = K̄ e^α (√Δ - B)/(2A - B + √Δ),   N̄₂ = K̄ e^α (2A)/(2A - B + √Δ)   (N̄₁/N̄₂ = R)",
-    "True J(S*) unconditional Routh–Hurwitz (X = b e^α - μ - βu - γv > 0): a₀ = (2/3)X(λ₁τ₁R + λ₂τ₂/R) > 0, a₁a₂ > a₀"
+    "True J(S*) unconditional Routh–Hurwitz (X = b e^α - μ - βu - γv > 0): a₀ = (2/3)X(λ₁τ₁R + λ₂τ₂/R) > 0, a₁a₂ > a₀",
+    "φ=θ−β₁xp₁−βzp₃, φ″=A+B u"
   ],
   "open_question": "Characterize analytically the Pontryagin optimal singular-arc and metronomic switching structure u*(t) minimizing the resistance-penalized objective functional J(u) (Eq. 6) across arbitrary clinical horizons T and combined anti-angiogenic schedules v(t).",
   "open_question_ko": "내성 지배 구간을 페널티로 포함한 목적 범함수 J(u)(식 6)를 최소화하는 폰트랴긴 특이호(singular arc) 및 메트로노믹 항암·항혈관신생 병용 투약 스케줄 u*(t), v*(t)의 전역 해석 구조를 규명하는 문제입니다.",
@@ -54,8 +55,8 @@
       "label_ko": "혈관신생 결합 항암 내성 모델의 전역 유계성, 평형 안정성 및 메트로노믹 최적 제어 (System 1)",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Global growth bound, corrected Prop. 3 unique positive equilibrium (fixing Eq. 2 swap), dose-selection monotonicity, and unconditional Routh–Hurwitz local stability (fixing Jacobian col. 3 and eliminating Eqs. 7–8) verified in Lean 4 (L1) and SymPy (L2); finite-horizon optimal control synthesis remains open."
+      "artifact": "docs/TrackB32Analysis_v1.0.0.md",
+      "note": "Global growth bound, corrected Prop. 3 unique positive equilibrium (fixing Eq. 2 swap), dose-selection monotonicity, and unconditional Routh–Hurwitz local stability (fixing Jacobian col. 3 and eliminating Eqs. 7–8) verified in Lean 4 (L1) and SymPy (L2); finite-horizon optimal control synthesis remains open. | 2026-12-20 임의의 유한 기간에서 치료의 전환식과 특이 구간의 유일 후보를 도출했다. 고차 특이 구간과 전역 최적 치료 경로의 결정이 남는다."
     },
     {
       "id": "H1",
@@ -85,14 +86,46 @@
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Open optimal scheduling problem (Bodzioch et al. 2021)."
+      "note": "Open optimal scheduling problem (Bodzioch et al. 2021). 고차 특이 구간과 전역 최적 치료 경로의 결정이 남는다."
+    },
+    {
+      "id": "formal32",
+      "parent": "root",
+      "label": "AngiogenesisChemoResistance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AngiogenesisChemoResistance.lean",
+      "note": "선형 비용 최소점, 제어항 소거와 특이 구간의 모든 대수 분기"
+    },
+    {
+      "id": "check32",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/angiogenesis-chemotherapy-resistance-optimiz-00432021036579/verify.py",
+      "note": "로그 성장과 저항 비용을 포함한 전환식의 두 번 미분"
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
@@ -102,5 +135,42 @@
     "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including formal errata correction to Propositions 3–5) for Bodzioch, Bajger & Foryś (2021) J. Cancer Res. Clin. Oncol., authored by @dr-jun."
   },
   "created_at": "2026-12-11",
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-20",
+  "scope_audit": {
+    "original_question": "Characterize analytically the Pontryagin optimal singular-arc and metronomic switching structure u*(t) minimizing the resistance-penalized objective functional J(u) (Eq. 6) across arbitrary clinical horizons T and combined anti-angiogenic schedules v(t).",
+    "original_statement": "For the 3D Bodzioch–Bajger–Foryś vascularized chemo-resistance ODE system (System 1) dN₁/dt = -λ₁ N₁ ln((N₁+N₂)/K) - τ₁ N₁ + τ₂ N₂ - β₁ N₁ u, dN₂/dt = -λ₂ N₂ ln((N₁+N₂)/K) + τ₁ N₁ - τ₂ N₂, dK/dt = -μ K + b(N₁+N₂) - d(N₁+N₂)^{2/3} K - β K u - γ K v: prove (1) inward flow on K = 0 and global sub-exponential growth d(N₁+N₂+K)/dt ≤ max(λ₁+λ₂, τ₁+b, τ₂+b)(N₁+N₂+K) (Props. 1–2), (2) the corrected unique positive equilibrium N̄₁ = K̄ e^α (√Δ - B)/(2A - B + √Δ), N̄₂ = K̄ e^α (2A)/(2A - B + √Δ) (correcting the numerator swap in printed Eq. 2), necessary-and-sufficient existence threshold b e^α > μ + β u + γ v (Eq. 3), and strict decrease of R(u) = N̄₁/N̄₂ with chemotherapy dose u, and (3) for the true dimensionally consistent Jacobian J_true(S*) (restoring ∂(dNᵢ/dt)/∂K = λᵢ Nᵢ/K = λᵢ(Nᵢ/(N₁+N₂))e^α), all Routh–Hurwitz conditions a₂ > 0, a₁ > 0, a₀ > 0, a₁ a₂ > a₀ hold unconditionally whenever b e^α > μ + β u + γ v (eliminating the spurious stability constraints Eqs. 7–8 in Props. 4–5).",
+    "original_source": {
+      "citation": "Bodzioch M, Bajger P, Foryś U (2021), Angiogenesis and chemotherapy resistance: optimizing chemotherapy scheduling using mathematical modeling, Journal of Cancer Research and Clinical Oncology 147:2281–2295",
+      "authors": [
+        "Bodzioch M",
+        "Bajger P",
+        "Foryś U"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s00432-021-03657-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s00432-021-03657-9",
+      "target_ref": "J Cancer Res Clin Oncol 147:2281–2295 · PMID:34050795 · PMC8236485 · 22 NIH cites (RCR 1.3, 59.9th pct)"
+    },
+    "location": "Bodzioch et al., system (1), (2), (6), (7)–(8), Optimal control problem, Table 2.",
+    "scope": "Original vascular dynamics, arbitrary finite horizon, combined schedules, nonnegative weights, resistance penalty, singular arcs and global synthesis.",
+    "original_api_sha256": "062206957b7d4f0461e992495b2e79ab33598cb118b3e3162b8b02b470946ee9",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8236485.1/PMC8236485.1.xml",
+    "source_sha256": "dd946c8e0afe00e172e27db6b986b3afc337b4576b66723f9080358aa4a7eb54",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34050795",
+      "citations": 22,
+      "relative_citation_ratio": 1.3236184857714963,
+      "accessed": "2026-12-20"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-20T23:09:49.425568+00:00",
+    "analysis": "docs/TrackB32Analysis_v1.0.0.md",
+    "remaining": "고차 특이 구간과 전역 최적 치료 경로의 결정이 남는다.",
+    "formal_scope": "선형 비용 최소점, 제어항 소거와 특이 구간의 모든 대수 분기",
+    "certificate_scope": "로그 성장과 저항 비용을 포함한 전환식의 두 번 미분",
+    "study_type": "extension of a prior partial result",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 임의의 유한 기간에서 치료의 전환식과 특이 구간의 유일 후보를 도출했다."
+  }
 }

@@ -12,6 +12,27 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    s0,r,x=s.symbols("s r x")
+    a,b,c=1-2*s0+r,2*(s0-r),r
+    check("joint daughter probabilities",s.expand(a+b+c)==1 and s.expand(b+2*c)==2*s0)
+    check("fixed point polynomial",s.expand(a+b*x+c*x*x-x-(x-1)*(c*x-a))==0)
+    check("identical marginal, different extinction",s.expand((a+b*x+c*x*x).subs(s0,s.Rational(1,2)).subs(r,0))==x and a.subs({s0:s.Rational(1,2),r:s.Rational(1,2)})==s.Rational(1,2))
+    for n in range(1,7):
+     g=s.Poly((a+b*x+c*x*x)**n,x)
+     check("loss of all stem lines "+str(n),s.expand(g.nth(0)-a**n)==0)
+     check("conditional mass "+str(n),s.simplify(g.eval(1))==1)
+    # One niche slot, retention unless no SSC daughter is born.
+    check("one slot lifetime",s.cancel(1+(1-a)/a-1/a)==0)
+    return names
+
+
 def main() -> None:
     S0, s, c = sp.symbols("S0 s c", positive=True)
     t, q = sp.symbols("t q", real=True, nonnegative=True)
@@ -95,6 +116,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

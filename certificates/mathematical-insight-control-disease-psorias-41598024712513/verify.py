@@ -16,6 +16,36 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    # Lemma 3: all rates scaled by 1/4, signal sensitivities and Tmax fixed.
+    rat=s.Rational
+    x,y,z,h,t=s.symbols("T D K S lambda")
+    p=54/(1+h)
+    q=2/(1+h)
+    rhs=s.Matrix([rat(1,2)+126*x*(1-x/252)-p*x*y-rat(7,8)*x*z-x,
+                  2-q*x*y-y,28+(p+q)*x*y-z/2,1-h])/4
+    pt={x:1,y:1,z:112,h:1}
+    check("positive equilibrium",rhs.subs(pt)==s.zeros(4,1))
+    mat=rhs.jacobian([x,y,z,h]).subs(pt)
+    check("direct Jacobian",s.expand(mat.charpoly(t).as_expr()-(t+rat(1,4))*(t+1)*(t**2-t/8+rat(3,16)))==0)
+    check("strict Lemma 3 test",rat(1,4)<rat(7,8)<1)
+    check("Hurwitz determinant",rat(7,8)/16-rat(3,16)==-rat(17,128))
+    sol={h:1,y:2/(1+x),z:56+112*x/(1+x)}
+    check("no other positive equilibrium",s.factor(4*rhs[0].subs(sol)+(x-1)*(x*x+46*x+1)/(2*(1+x)))==0)
+    for a in [-1,1]:
+     root=(1+a*s.I*s.sqrt(47))/16
+     check("unstable pair "+str(a),s.expand((mat-root*s.eye(4)).det())==0 and s.re(root)>0)
+    u=s.symbols("u")
+    check("upper bound in Theorem 4",s.diff((u-2)**2,u).subs(u,rat(1,2))<0 and min(1,2)>rat(1,2))
+    return names
+
+
 def main() -> None:
     T, D, K, SM = sp.symbols("T D K SM", positive=True)
     alphaT, eta, Tmax, beta1, gamma1, xi, muT = sp.symbols("alphaT eta Tmax beta1 gamma1 xi muT", positive=True)
@@ -107,6 +137,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
 

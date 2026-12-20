@@ -155,4 +155,11 @@ theorem nonvacuous : ∃ p : PsoriasisParams, 0 < capB1 p ∧ 0 < capB3 p 0 ∧ 
   · unfold capB3 capB1 capB2; norm_num
   · unfold capB4; norm_num
 
+/- Kushary et al., (2), (8)–(11), Lemma 3, (12)–(22), Theorem 4 and Tables.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC11413237.1/PMC11413237.1.xml -/
+
+noncomputable def CubicRH (a b c : ℝ) : Prop := 0 < a ∧ 0 < c ∧ c < a*b
+
+theorem nonvacuous_cubic : CubicRH 3 3 1 := by norm_num [CubicRH]
+
 end BioProblems.Statements.PsoriasisMSCControl

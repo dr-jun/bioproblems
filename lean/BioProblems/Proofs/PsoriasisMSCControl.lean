@@ -182,4 +182,82 @@ theorem solution_impulsive_msc_periodic_ceiling : TargetImpulsiveMSCPeriodicCeil
     change capB4 p < capB4 p + delta / (1 - r)
     linarith
 
+/- Kushary et al., (2), (8)–(11), Lemma 3, (12)–(22), Theorem 4 and Tables.
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC11413237.1/PMC11413237.1.xml -/
+
+theorem solution_unique_interior {x : ℝ} (hx : 0 < x)
+    (he : (x-1)*(x^2+46*x+1)=0) : x=1 :=
+  sub_eq_zero.mp ((mul_eq_zero.mp he).resolve_right (by positivity))
+
+theorem solution_lemma_three_failure :
+    max (1/4:ℝ) (1/4) < 7/8 ∧ (7/8:ℝ) < 1 ∧
+    ¬ CubicRH (7/8) (1/16) (3/16) := by norm_num [CubicRH]
+
+theorem solution_unstable_root {y : ℝ} (hy : y^2=47/256) :
+    let x : ℝ := 1/16
+    0 < x ∧ x^3-3*x*y^2+7/8*(x^2-y^2)+x/16+3/16=0 ∧
+    y*(3*x^2-y^2+7/4*x+1/16)=0 := by
+  dsimp
+  rw [hy]
+  norm_num
+
+theorem solution_correct_hurwitz {a b c x y : ℝ}
+    (hr : CubicRH a b c)
+    (re : x^3-3*x*y^2+a*(x^2-y^2)+b*x+c=0)
+    (im : y*(3*x^2-y^2+2*a*x+b)=0) : x < 0 := by
+  obtain ⟨ha,hc,hd⟩ := hr
+  have hb := pos_of_mul_pos_right (hc.trans hd) ha.le
+  by_contra! hx
+  rcases mul_eq_zero.mp im with hy|hy
+  · rw [hy] at re
+    have : 0 < x^3+a*x^2+b*x+c := by positivity
+    linarith
+  · have he : 8*x^3+8*a*x^2+2*a^2*x+2*b*x+(a*b-c)=0 := by
+      linear_combination -re + (3*x+a)*hy
+    have ht := sub_pos.mpr hd
+    exact (show 0 < 8*x^3+8*a*x^2+2*a^2*x+2*b*x+(a*b-c) by positivity).ne he.symm
+
+theorem solution_cap_mismatch : min (1:ℝ) 2 > 1/2 ∧
+    max 0 (min (1/2:ℝ) 2)=1/2 := by norm_num
+
+theorem solution_projection {m w : ℝ} (hm : 0 ≤ m) (z u : ℝ)
+    (hw : 0 < w) (hu : 0 ≤ u) (hb : u ≤ m) :
+    let t := max 0 (min m z)
+    0 ≤ t ∧ t ≤ m ∧ w*(u-t)^2 ≤ w*(u-z)^2-w*(t-z)^2 := by
+  intro t
+  refine ⟨le_max_left _ _,max_le hm (min_le_left _ _), ?_⟩
+  have h : 0 ≤ (u-t)*(t-z) := by
+    unfold t
+    rcases le_total m z with hz|hz
+    · rw [min_eq_left hz, max_eq_right hm]
+      exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hb) (sub_nonpos.mpr hz)
+    rw [min_eq_right hz]
+    rcases le_total 0 z with ht|ht
+    · rw [max_eq_right ht, sub_self, mul_zero]
+    · rw [max_eq_left ht, sub_zero]
+      exact mul_nonneg hu (sub_nonneg.mpr ht)
+  linarith [mul_nonneg hw.le h]
+
+theorem solution_boundary_tangent : ¬ ((1:ℝ)-1*1 < 0) ∧
+    ∀ a b z : ℝ, a=b*z → a-b*z=0 := by
+  exact ⟨by norm_num, fun _ _ _ => sub_eq_zero.mpr⟩
+
+theorem solution_exact_instability (x : ℝ) :
+    let A : Matrix (Fin 3) (Fin 3) ℝ :=
+      !![-1/4,-27/4,-7/32; -1/4,-2/4,0; 7,7,-1/8]
+    (x • (1 : Matrix (Fin 3) (Fin 3) ℝ) - A).det =
+      (x+1)*(x^2-x/8+3/16) := by
+  dsimp
+  simp [Matrix.det_fin_three]
+  ring
+
+theorem solution_interior_witness :
+    (1:ℝ)/2+126*(1-1/252)-27-7/8*112-1=0 ∧
+    (2:ℝ)-1-1=0 ∧ (28:ℝ)+28-112/2=0 ∧ (1:ℝ)-1=0 ∧
+    ∀ t : ℝ, (1/2+125*t-t^2/2-49*t)*(1+t)-54*t-98*t^2 =
+      -(t-1)*(t^2+46*t+1)/2 := by
+  norm_num
+  intro t
+  ring
+
 end BioProblems.Proofs.PsoriasisMSCControl
