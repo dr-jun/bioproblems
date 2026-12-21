@@ -1,0 +1,147 @@
+{
+  "id": "parameter-estimation-multistage-clonal-expan-nalpcbi1005431",
+  "title": "Parameter estimation for multistage clonal expansion models from cancer incidence data: A practical identifiability analysis",
+  "title_ko": "암 발생률로 구별할 수 있는 단계별 변화율",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Brouwer AF et al. (2017), Parameter estimation for multistage clonal expansion models from cancer incidence data: A practical identifiability analysis, PLoS computational biology",
+    "authors": [
+      "Brouwer AF",
+      "Meza R",
+      "Eisenberg MC"
+    ],
+    "year": 2017,
+    "doi": "10.1371/journal.pcbi.1005431",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1005431",
+    "target_ref": "PLoS computational biology · PMID:28288156 · PMC5367820, Eqs 1–4 and 8–14, Figs 2–3"
+  },
+  "biological_context": "Many cancers are understood to be the product of multiple somatic mutations or other rate-limiting events. Multistage clonal expansion (MSCE) models are a class of continuous-time Markov chain models that capture the multi-hit initiation-promotion-malignant-conversion hypothesis of carcinogenesis.",
+  "biological_context_ko": "이상적인 발생률 곡선은 2·3·4단계에서 각각 3·4·5개 조합을 구별한다. 유한 연령 구간에서는 단계별 속도의 곱을 보존하는 근사가 균일해진다.",
+  "mathematical_statement": "Multistage clonal expansion (MSCE) models are a class of continuous-time Markov chain models that capture the multi-hit initiation-promotion-malignant-conversion hypothesis of carcinogenesis. These models have been used broadly to investigate the epidemiology of many cancers, assess the impact of carcinogen exposures on cancer risk, and evaluate the potential impact of cancer prevention and control strategies on cancer rates.",
+  "equations": [
+    "D=(q exp(−pt)−p exp(−qt))/(q−p), L=log D",
+    "h₃=N(1−exp(−bL)), h₄=N(1−exp(−μ₁∫(1−exp(−bL))))"
+  ],
+  "open_question": "Structural identifiability (the analysis of the maximum parametric information available for a model given perfectly measured data) of certain MSCE models has been previously investigated.",
+  "open_question_ko": "나이별 암 발생률로 어떤 매개변수를 이론상 구별할 수 있고 실제 자료에서는 왜 곱만 남는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At a=g=b=N=1 the derivative triple is (1,1,−4)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ClonalHazardResolution.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ClonalHazardResolution.lean"
+    ],
+    "certificate_script": "certificates/parameter-estimation-multistage-clonal-expan-nalpcbi1005431/verify.py",
+    "certificate_json": "certificates/parameter-estimation-multistage-clonal-expan-nalpcbi1005431/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Structural identifiability (the analysis of the maximum parametric information available for a model given perfectly measured data) of certain MSCE models has been previously investigated.",
+      "label_ko": "나이별 암 발생률로 어떤 매개변수를 이론상 구별할 수 있고 실제 자료에서는 왜 곱만 남는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB50Analysis_v1.0.0.md",
+      "note": "이상적인 발생률 곡선은 2·3·4단계에서 각각 3·4·5개 조합을 구별한다. 유한 연령 구간에서는 단계별 속도의 곱을 보존하는 근사가 균일해진다. 식 8의 제곱근과 식 10의 세제곱근을 유지했다. 독립 수치 계산은 논문과 연령 처리와 재매개화 방식이 다르다. 남은 범위는 원문과 같은 우도에서 전체 프로파일과 99% 구간, 전역 최적값의 재검증."
+    },
+    {
+      "id": "proof50",
+      "parent": "root",
+      "label": "ClonalHazardResolution proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ClonalHazardResolution.lean",
+      "note": "포화값과 2∼4차 도함수로 3단계 모형 계수를 유일하게 복원하는 대수."
+    },
+    {
+      "id": "cert50",
+      "parent": "root",
+      "label": "ClonalHazardResolution cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/parameter-estimation-multistage-clonal-expan-nalpcbi1005431/verify.py",
+      "note": "로그 미분과 초기 도함수. 별도로 공개 집계표로 수치 적합을 계산했다."
+    },
+    {
+      "id": "remaining50",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문과 같은 우도에서 전체 프로파일과 99% 구간, 전역 최적값의 재검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1005431",
+    "upstream_id": "PLoS computational biology · PMID:28288156",
+    "note": "이상적인 발생률 곡선은 2·3·4단계에서 각각 3·4·5개 조합을 구별한다. 유한 연령 구간에서는 단계별 속도의 곱을 보존하는 근사가 균일해진다. 식 8의 제곱근과 식 10의 세제곱근을 유지했다. 독립 수치 계산은 논문과 연령 처리와 재매개화 방식이 다르다. 남은 범위는 원문과 같은 우도에서 전체 프로파일과 99% 구간, 전역 최적값의 재검증. docs/TrackB50Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Structural identifiability (the analysis of the maximum parametric information available for a model given perfectly measured data) of certain MSCE models has been previously investigated.",
+    "original_statement": "Multistage clonal expansion (MSCE) models are a class of continuous-time Markov chain models that capture the multi-hit initiation-promotion-malignant-conversion hypothesis of carcinogenesis. These models have been used broadly to investigate the epidemiology of many cancers, assess the impact of carcinogen exposures on cancer risk, and evaluate the potential impact of cancer prevention and control strategies on cancer rates.",
+    "original_source": {
+      "citation": "Brouwer AF et al. (2017), Parameter estimation for multistage clonal expansion models from cancer incidence data: A practical identifiability analysis, PLoS computational biology",
+      "authors": [
+        "Brouwer AF",
+        "Meza R",
+        "Eisenberg MC"
+      ],
+      "year": 2017,
+      "doi": "10.1371/journal.pcbi.1005431",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1005431",
+      "target_ref": "PLoS computational biology · PMID:28288156"
+    },
+    "required_scope": "Two-, three- and four-stage positive rate models with perfect age-specific hazards, finite-age product approximation, practical identifiability and actual profile likelihoods.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Structural identifiability (the analysis of the maximum parametric information available for a model given perfectly measured data) of certain MSCE models has been previously inves",
+        "label_ko": "[종양] 원 논문 미해결 목표: Structural identifiability (the analysis of the maximum parametric information available for a model given perfectly measured data) of certa",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pcbi.1005431 (PLoS computational biology · PMID:28288156). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "2ef35fe08f08c96dd0ec2c533ae06cf9df4c0744cf5af924234931fe5479cd30",
+    "formal": "포화값과 2∼4차 도함수로 3단계 모형 계수를 유일하게 복원하는 대수.",
+    "certificate": "로그 미분과 초기 도함수. 별도로 공개 집계표로 수치 적합을 계산했다.",
+    "analysis": "이상적인 발생률 곡선은 2·3·4단계에서 각각 3·4·5개 조합을 구별한다. 유한 연령 구간에서는 단계별 속도의 곱을 보존하는 근사가 균일해진다.",
+    "source_audit": "식 8의 제곱근과 식 10의 세제곱근을 유지했다. 독립 수치 계산은 논문과 연령 처리와 재매개화 방식이 다르다.",
+    "unresolved": "원문과 같은 우도에서 전체 프로파일과 99% 구간, 전역 최적값의 재검증.",
+    "analysis_file": "docs/TrackB50Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 17,
+      "rcr": 0.6642480417693657,
+      "pmid": "28288156",
+      "pmc": "PMC5367820"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ustekinumab-dosing-individualization-crohn-d-eutics13101587",
+  "title": "Ustekinumab Dosing Individualization in Crohn's Disease Guided by a Population Pharmacokinetic-Pharmacodynamic Model",
+  "title_ko": "크론병 항체 치료에서 표적과 염증 지표의 시간차",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Aguiar Zdovc J et al. (2021), Ustekinumab Dosing Individualization in Crohn's Disease Guided by a Population Pharmacokinetic-Pharmacodynamic Model, Pharmaceutics",
+    "authors": [
+      "Aguiar Zdovc J",
+      "Hanžel J",
+      "Kurent T",
+      "Sever N",
+      "Koželj M",
+      "Smrekar N",
+      "Novak G",
+      "Štabuc B",
+      "Dreesen E",
+      "Thomas D"
+    ],
+    "year": 2021,
+    "doi": "10.3390/pharmaceutics13101587",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics13101587",
+    "target_ref": "Pharmaceutics · PMID:34683880 · PMC8538292, PK-PD model, parameter table footnote a and simulation endpoints"
+  },
+  "biological_context": "Ustekinumab is a monoclonal antibody used in Crohn's disease (CD). Dose optimization in case of non-response and the role of pharmacokinetic-pharmacodynamic (PK-PD) monitoring remain unresolved dilemmas in clinical practice.",
+  "biological_context_ko": "표적 농도 이력이 주어지면 대변 칼프로텍틴은 지수 가중 평균을 따른다. 기준값 100에 도달한 순간은 논문의 관해 조건에 포함되지 않는다.",
+  "mathematical_statement": "We aimed to develop a population PK-PD model for ustekinumab in CD and simulate efficacy of alternative dosing regimens. Ustekinumab PK-PD was described by a two-compartment target-mediated drug disposition model linked to an indirect response model.",
+  "equations": [
+    "H(L)=1+Emax L/(C50+L), Y(L)=FC₀ H(L)/H(Ksyn/Kdeg)",
+    "FC′=Kout(Y(L(t))−FC)"
+  ],
+  "open_question": "Dose optimization in case of non-response and the role of pharmacokinetic-pharmacodynamic (PK-PD) monitoring remain unresolved dilemmas in clinical practice.",
+  "open_question_ko": "항체의 표적 농도 변화가 크론병 염증 지표에 언제 반영되며 모형의 관해 기준은 언제 충족되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "With initial 120, target 80 and weight 1/2 the marker is 100, outside the strict endpoint."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/UstekinumabIndirect.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/UstekinumabIndirect.lean"
+    ],
+    "certificate_script": "certificates/ustekinumab-dosing-individualization-crohn-d-eutics13101587/verify.py",
+    "certificate_json": "certificates/ustekinumab-dosing-individualization-crohn-d-eutics13101587/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dose optimization in case of non-response and the role of pharmacokinetic-pharmacodynamic (PK-PD) monitoring remain unresolved dilemmas in clinical practice.",
+      "label_ko": "항체의 표적 농도 변화가 크론병 염증 지표에 언제 반영되며 모형의 관해 기준은 언제 충족되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB50Analysis_v1.0.0.md",
+      "note": "표적 농도 이력이 주어지면 대변 칼프로텍틴은 지수 가중 평균을 따른다. 기준값 100에 도달한 순간은 논문의 관해 조건에 포함되지 않는다. 모형의 생화학 지표를 임상적 관해나 개인별 투여 권고로 확대하지 않았다. 남은 범위는 두 구획에서의 비선형 결합, 모니터링 전략과 네 평가 시점의 집단 관해율."
+    },
+    {
+      "id": "proof50",
+      "parent": "root",
+      "label": "UstekinumabIndirect proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/UstekinumabIndirect.lean",
+      "note": "정확한 관해 문턱과 경계, 연속 구간 합성 및 입력 순서 보존."
+    },
+    {
+      "id": "cert50",
+      "parent": "root",
+      "label": "UstekinumabIndirect cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/ustekinumab-dosing-individualization-crohn-d-eutics13101587/verify.py",
+      "note": "고정 표적에서의 해, 기저선 복구와 단조성."
+    },
+    {
+      "id": "remaining50",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 구획에서의 비선형 결합, 모니터링 전략과 네 평가 시점의 집단 관해율."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics13101587",
+    "upstream_id": "Pharmaceutics · PMID:34683880",
+    "note": "표적 농도 이력이 주어지면 대변 칼프로텍틴은 지수 가중 평균을 따른다. 기준값 100에 도달한 순간은 논문의 관해 조건에 포함되지 않는다. 모형의 생화학 지표를 임상적 관해나 개인별 투여 권고로 확대하지 않았다. 남은 범위는 두 구획에서의 비선형 결합, 모니터링 전략과 네 평가 시점의 집단 관해율. docs/TrackB50Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Dose optimization in case of non-response and the role of pharmacokinetic-pharmacodynamic (PK-PD) monitoring remain unresolved dilemmas in clinical practice.",
+    "original_statement": "We aimed to develop a population PK-PD model for ustekinumab in CD and simulate efficacy of alternative dosing regimens. Ustekinumab PK-PD was described by a two-compartment target-mediated drug disposition model linked to an indirect response model.",
+    "original_source": {
+      "citation": "Aguiar Zdovc J et al. (2021), Ustekinumab Dosing Individualization in Crohn's Disease Guided by a Population Pharmacokinetic-Pharmacodynamic Model, Pharmaceutics",
+      "authors": [
+        "Aguiar Zdovc J",
+        "Hanžel J",
+        "Kurent T",
+        "Sever N",
+        "Koželj M",
+        "Smrekar N",
+        "Novak G",
+        "Štabuc B",
+        "Dreesen E",
+        "Thomas D"
+      ],
+      "year": 2021,
+      "doi": "10.3390/pharmaceutics13101587",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/pharmaceutics13101587",
+      "target_ref": "Pharmaceutics · PMID:34683880"
+    },
+    "required_scope": "Two-compartment target-mediated disposition, indirect FC response, variable exposure, biochemical remission below 100 at weeks 8,16,24,32 and regimen comparison.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Dose optimization in case of non-response and the role of pharmacokinetic-pharmacodynamic (PK-PD) monitoring remain unresolved dilemmas in clinical practice.",
+        "label_ko": "[약리] 원 논문 미해결 목표: Dose optimization in case of non-response and the role of pharmacokinetic-pharmacodynamic (PK-PD) monitoring remain unresolved dilemmas in c",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.3390/pharmaceutics13101587 (Pharmaceutics · PMID:34683880). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "a61d40d7757c595586948e5409da846bd4438c5d9e1fe538025fadb1d605a0c7",
+    "formal": "정확한 관해 문턱과 경계, 연속 구간 합성 및 입력 순서 보존.",
+    "certificate": "고정 표적에서의 해, 기저선 복구와 단조성.",
+    "analysis": "표적 농도 이력이 주어지면 대변 칼프로텍틴은 지수 가중 평균을 따른다. 기준값 100에 도달한 순간은 논문의 관해 조건에 포함되지 않는다.",
+    "source_audit": "모형의 생화학 지표를 임상적 관해나 개인별 투여 권고로 확대하지 않았다.",
+    "unresolved": "두 구획에서의 비선형 결합, 모니터링 전략과 네 평가 시점의 집단 관해율.",
+    "analysis_file": "docs/TrackB50Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 21,
+      "rcr": 1.6262528880771632,
+      "pmid": "34683880",
+      "pmc": "PMC8538292"
+    }
+  }
+}

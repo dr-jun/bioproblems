@@ -1,0 +1,151 @@
+{
+  "id": "modeling-survival-change-amount-01093jrrrrw110",
+  "title": "Modeling cell survival and change in amount of DNA during protracted irradiation",
+  "title_ko": "장시간 조사에서 DNA 양과 세포 생존율",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Yusuke Matsuya et al. (2017), Modeling cell survival and change in amount of DNA during protracted irradiation, Journal of radiation research",
+    "authors": [
+      "Yusuke Matsuya",
+      "Kaori Tsutsumi",
+      "Kohei Sasaki",
+      "Yuji Yoshii",
+      "Takaaki Kimura"
+    ],
+    "year": 2017,
+    "doi": "10.1093/jrr/rrw110",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/jrr/rrw110",
+    "target_ref": "Journal of radiation research · PMID:27974510 · PMC5465389, Eqs 1a–9b and experimental protracted fractions"
+  },
+  "biological_context": "Hyper-radiosensitivity (HRS) is a well-known bioresponse under low-dose or low-dose-rate exposures. Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term irradiation is still unclear.",
+  "biological_context_ko": "원문의 근사를 쓰지 않아도 구간별 손상을 정확히 전파할 수 있다. 선형화한 식의 두 조사 사이 교차항은 복구 시간이 지나면 사라진다.",
+  "mathematical_statement": "Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term irradiation is still unclear.",
+  "equations": [
+    "x′=−kx−2bx², k=a+c",
+    "x(t)=kx₀ exp(−kt)/(k+2bx₀(1−exp(−kt)))"
+  ],
+  "open_question": "Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term irradiation is still unclear.",
+  "open_question_ko": "장기간 나누어 조사할 때 DNA 양 증가와 복구되지 않은 손상이 생존율에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "For initial damage 1 and k=b=1 a half-decay interval leaves 1/4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RadiationRepairMemory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RadiationRepairMemory.lean"
+    ],
+    "certificate_script": "certificates/modeling-survival-change-amount-01093jrrrrw110/verify.py",
+    "certificate_json": "certificates/modeling-survival-change-amount-01093jrrrrw110/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term irradiation is still unclear.",
+      "label_ko": "장기간 나누어 조사할 때 DNA 양 증가와 복구되지 않은 손상이 생존율에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB50Analysis_v1.0.0.md",
+      "note": "원문의 근사를 쓰지 않아도 구간별 손상을 정확히 전파할 수 있다. 선형화한 식의 두 조사 사이 교차항은 복구 시간이 지나면 사라진다. 식 6의 자기항에 쓰인 gᵤ는 합의 첨자에 맞추면 gₙ이다. 유한 복구식은 두 펄스가 겹칠 때만 유효하다. 남은 범위는 세포주기별 DNA 분포와 생존 자료를 결합한 과민성의 정량적 설명."
+    },
+    {
+      "id": "proof50",
+      "parent": "root",
+      "label": "RadiationRepairMemory proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RadiationRepairMemory.lean",
+      "note": "연속 구간 전파의 합성법칙과 선형식이 손상량을 과대평가하는 조건."
+    },
+    {
+      "id": "cert50",
+      "parent": "root",
+      "label": "RadiationRepairMemory cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-survival-change-amount-01093jrrrrw110/verify.py",
+      "note": "비선형 원식의 해와 유한 복구 기간 동안 두 펄스의 겹침 적분."
+    },
+    {
+      "id": "remaining50",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포주기별 DNA 분포와 생존 자료를 결합한 과민성의 정량적 설명."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1093/jrr/rrw110",
+    "upstream_id": "Journal of radiation research · PMID:27974510",
+    "note": "원문의 근사를 쓰지 않아도 구간별 손상을 정확히 전파할 수 있다. 선형화한 식의 두 조사 사이 교차항은 복구 시간이 지나면 사라진다. 식 6의 자기항에 쓰인 gᵤ는 합의 첨자에 맞추면 gₙ이다. 유한 복구식은 두 펄스가 겹칠 때만 유효하다. 남은 범위는 세포주기별 DNA 분포와 생존 자료를 결합한 과민성의 정량적 설명. docs/TrackB50Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term irradiation is still unclear.",
+    "original_statement": "Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term irradiation is still unclear.",
+    "original_source": {
+      "citation": "Yusuke Matsuya et al. (2017), Modeling cell survival and change in amount of DNA during protracted irradiation, Journal of radiation research",
+      "authors": [
+        "Yusuke Matsuya",
+        "Kaori Tsutsumi",
+        "Kohei Sasaki",
+        "Yuji Yoshii",
+        "Takaaki Kimura"
+      ],
+      "year": 2017,
+      "doi": "10.1093/jrr/rrw110",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/jrr/rrw110",
+      "target_ref": "Journal of radiation research · PMID:27974510"
+    },
+    "required_scope": "Nonnegative pulses, full and linearized lesion equations, finite repair window, cross terms and DNA accumulation as a mechanism for observed low-dose hypersensitivity.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the mechanism for inducing HRS by long-term ir",
+        "label_ko": "[임상] 미해결 목표: Although disorder of the DNA repair function, non-targeted effects and accumulation of cells in G2 have been experimentally observed, the me",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1093/jrr/rrw110 (Journal of radiation research · PMID:27974510). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "8ea937e7e04106d82724935eb900649c2fc2bd3d1440932de4d57d726ddddb50",
+    "formal": "연속 구간 전파의 합성법칙과 선형식이 손상량을 과대평가하는 조건.",
+    "certificate": "비선형 원식의 해와 유한 복구 기간 동안 두 펄스의 겹침 적분.",
+    "analysis": "원문의 근사를 쓰지 않아도 구간별 손상을 정확히 전파할 수 있다. 선형화한 식의 두 조사 사이 교차항은 복구 시간이 지나면 사라진다.",
+    "source_audit": "식 6의 자기항에 쓰인 gᵤ는 합의 첨자에 맞추면 gₙ이다. 유한 복구식은 두 펄스가 겹칠 때만 유효하다.",
+    "unresolved": "세포주기별 DNA 분포와 생존 자료를 결합한 과민성의 정량적 설명.",
+    "analysis_file": "docs/TrackB50Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 18,
+      "rcr": 1.0946201981025514,
+      "pmid": "27974510",
+      "pmc": "PMC5465389"
+    }
+  }
+}
