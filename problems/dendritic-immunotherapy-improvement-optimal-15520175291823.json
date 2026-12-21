@@ -1,0 +1,145 @@
+{
+  "id": "dendritic-immunotherapy-improvement-optimal-15520175291823",
+  "title": "Dendritic Immunotherapy Improvement for an Optimal Control Murine Model",
+  "title_ko": "수지상세포 면역치료 모형의 지연과 주입 시각 민감도",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Rangel-Reyes JC et al. (2017), Dendritic Immunotherapy Improvement for an Optimal Control Murine Model, Computational and mathematical methods in medicine",
+    "authors": [
+      "Rangel-Reyes JC",
+      "Chimal-Eguía JC",
+      "Castillo-Montiel E"
+    ],
+    "year": 2017,
+    "doi": "10.1155/2017/5291823",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2017/5291823",
+    "target_ref": "Computational and mathematical methods in medicine · PMID:28912828 · PMC5585610 · Eqs. 1–13, Algorithms 1–2 and switching times"
+  },
+  "biological_context": "Therapeutic protocols in immunotherapy are usually proposed following the intuition and experience of the therapist. In order to deduce such protocols mathematical modeling, optimal control and simulations are used instead of the therapist's experience.",
+  "biological_context_ko": "식 10의 지연 괄호는 맞는다. 알고리즘 1의 네 번째 성분은 수지상세포의 민감도다. 종양량 기울기는 첫 성분이며 전달률을 반영한 도착 시점에서 계산해야 한다.",
+  "mathematical_statement": "In order to deduce such protocols mathematical modeling, optimal control and simulations are used instead of the therapist's experience. Clinical efficacy of dendritic cell (DC) vaccines to cancer treatment is still unclear, since dendritic cells face several obstacles in the host environment, such as immunosuppression and poor transference to the lymph nodes reducing the vaccine effect.",
+  "equations": [
+    "aᵢ=tᵢ+τ, Jᵢ=e_f V e₄, ∂T(tf)/∂tᵢ=e₁ᵀΦ(tf,aᵢ)[f(x⁻)−f(x⁻+Jᵢ)]"
+  ],
+  "open_question": "In order to deduce such protocols mathematical modeling, optimal control and simulations are used instead of the therapist's experience.",
+  "open_question_ko": "수지상세포의 전달 지연과 투여 시각을 고려해 최종 종양량을 어떻게 최소화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "소실률 2, 전달률 1/2, 크기 3에서 네 번째 점프 민감도는 3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DendriticImpulseShift.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DendriticImpulseShift.lean"
+    ],
+    "certificate_script": "certificates/dendritic-immunotherapy-improvement-optimal-15520175291823/verify.py",
+    "certificate_json": "certificates/dendritic-immunotherapy-improvement-optimal-15520175291823/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In order to deduce such protocols mathematical modeling, optimal control and simulations are used instead of the therapist's experience.",
+      "label_ko": "수지상세포의 전달 지연과 투여 시각을 고려해 최종 종양량을 어떻게 최소화하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "식 10의 지연 괄호는 맞는다. 알고리즘 1의 네 번째 성분은 수지상세포의 민감도다. 종양량 기울기는 첫 성분이며 전달률을 반영한 도착 시점에서 계산해야 한다. 원문의 엄격한 시간 순서 아래 전역 최적 일정의 달성 여부와 매개변수별 실제 해는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 엄격한 시간 순서 아래 전역 최적 일정의 달성 여부와 매개변수별 실제 해는 남는다."
+    },
+    {
+      "id": "formal68",
+      "parent": "root",
+      "label": "DendriticImpulseShift",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DendriticImpulseShift.lean",
+      "note": "두 성분 차이의 반례, 현재 세포 수와 전달률을 포함한 세 성분의 점프, 수반벡터 내적 및 엄격 순서 근사."
+    },
+    {
+      "id": "check68",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dendritic-immunotherapy-improvement-optimal-15520175291823/verify.py",
+      "note": "지연 괄호, 점프 직후의 차이, 종단 수지상세포 민감도와 좌표 선택."
+    },
+    {
+      "id": "analysis68",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "식 10의 지연 괄호는 맞는다. 알고리즘 1의 네 번째 성분은 수지상세포의 민감도다. 종양량 기울기는 첫 성분이며 전달률을 반영한 도착 시점에서 계산해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1155/2017/5291823",
+    "upstream_url": "https://doi.org/10.1155/2017/5291823",
+    "note": "식 10의 지연 괄호는 맞는다. 알고리즘 1의 네 번째 성분은 수지상세포의 민감도다. 종양량 기울기는 첫 성분이며 전달률을 반영한 도착 시점에서 계산해야 한다. docs/TrackB68Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Rangel-Reyes JC et al. (2017), Dendritic Immunotherapy Improvement for an Optimal Control Murine Model, Computational and mathematical methods in medicine",
+      "authors": [
+        "Rangel-Reyes JC",
+        "Chimal-Eguía JC",
+        "Castillo-Montiel E"
+      ],
+      "year": 2017,
+      "doi": "10.1155/2017/5291823",
+      "arxiv": null,
+      "url": "https://doi.org/10.1155/2017/5291823",
+      "target_ref": "Computational and mathematical methods in medicine · PMID:28912828"
+    },
+    "original_question": "In order to deduce such protocols mathematical modeling, optimal control and simulations are used instead of the therapist's experience.",
+    "original_statement": "In order to deduce such protocols mathematical modeling, optimal control and simulations are used instead of the therapist's experience. Clinical efficacy of dendritic cell (DC) vaccines to cancer treatment is still unclear, since dendritic cells face several obstacles in the host environment, such as immunosuppression and poor transference to the lymph nodes reducing the vaccine effect.",
+    "location": "PMC5585610 · Eqs. 1–13, Algorithms 1–2 and switching times",
+    "scope": "고정 개수의 동일 크기 충격과 전달 지연, 순서가 엄격한 유한 구간의 최적화. 경계 접근과 실제 최적화 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585610/",
+    "source_sha256": "95d1eb0cd3a760d477a8aa69a40dc34b4f2879b266ae97f28a59000cb03e04b5",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.17,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28912828"
+    },
+    "analysis": "docs/TrackB68Analysis_v1.0.0.md",
+    "remaining": "원문의 엄격한 시간 순서 아래 전역 최적 일정의 달성 여부와 매개변수별 실제 해는 남는다.",
+    "formal_scope": "두 성분 차이의 반례, 현재 세포 수와 전달률을 포함한 세 성분의 점프, 수반벡터 내적 및 엄격 순서 근사.",
+    "certificate_scope": "지연 괄호, 점프 직후의 차이, 종단 수지상세포 민감도와 좌표 선택.",
+    "study_type": "원문 알고리즘의 종단 목적 성분 보정",
+    "reasoning": "식 10의 지연 괄호는 맞는다. 알고리즘 1의 네 번째 성분은 수지상세포의 민감도다. 종양량 기울기는 첫 성분이며 전달률을 반영한 도착 시점에서 계산해야 한다."
+  }
+}

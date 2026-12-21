@@ -1,0 +1,147 @@
+{
+  "id": "computational-modeling-reveals-key-41540024003704",
+  "title": "Computational modeling reveals key factors driving treatment-free remission in chronic myeloid leukemia patients",
+  "title_ko": "백혈병의 치료 중단 후 재발 모형과 골수 경쟁 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Xiulan Lai et al. (2024), Computational modeling reveals key factors driving treatment-free remission in chronic myeloid leukemia patients, NPJ systems biology and applications",
+    "authors": [
+      "Xiulan Lai",
+      "Xiaopei Jiao",
+      "Haojian Zhang",
+      "Jinzhi Lei"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41540-024-00370-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-024-00370-4",
+    "target_ref": "NPJ systems biology and applications · PMID:38678088 · PMC11055880 · Eqs. 2–5, η₀ before Eq. 2 and equilibria following Eq. 5"
+  },
+  "biological_context": "Patients with chronic myeloid leukemia (CML) who receive tyrosine kinase inhibitors (TKIs) have been known to achieve treatment-free remission (TFR) upon discontinuing treatment. However, the underlying mechanisms of this phenomenon remain incompletely understood.",
+  "biological_context_ko": "식 2 앞 전환율의 마지막 분모가 전환 시점에 0이 된다. 식 5 뒤 백혈병 단독 평형의 안정 조건도 두 경쟁 가중치가 다르면 뒤집힌다. 부호와 가중치를 보정했다.",
+  "mathematical_statement": "We have developed a mathematical model to explore the interplay between leukemia stem cells and the bone marrow microenvironment, allowing for the simulation of CML progression dynamics.",
+  "equations": [
+    "A=θ_H(β_H/(μ̄_H+η)−1), B=θ_L(β_L/μ̄_L−1), A<ρ₁B/ρ₂"
+  ],
+  "open_question": "However, the underlying mechanisms of this phenomenon remain incompletely understood.",
+  "open_question_ko": "만성골수성백혈병에서 치료 중단 후 관해가 유지되거나 깨지는 기전은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "지수항이 1이면 보정된 감소 인자는 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukemiaNicheExclusion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukemiaNicheExclusion.lean"
+    ],
+    "certificate_script": "certificates/computational-modeling-reveals-key-41540024003704/verify.py",
+    "certificate_json": "certificates/computational-modeling-reveals-key-41540024003704/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the underlying mechanisms of this phenomenon remain incompletely understood.",
+      "label_ko": "만성골수성백혈병에서 치료 중단 후 관해가 유지되거나 깨지는 기전은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "식 2 앞 전환율의 마지막 분모가 전환 시점에 0이 된다. 식 5 뒤 백혈병 단독 평형의 안정 조건도 두 경쟁 가중치가 다르면 뒤집힌다. 부호와 가중치를 보정했다. 미세환경의 시간 변화, 확률적 전환과 임상 관해 지속의 원인에 대한 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "미세환경의 시간 변화, 확률적 전환과 임상 관해 지속의 원인에 대한 검증이 남는다."
+    },
+    {
+      "id": "formal68",
+      "parent": "root",
+      "label": "LeukemiaNicheExclusion",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukemiaNicheExclusion.lean",
+      "note": "특이점과 음수 반례, 감소하는 대체항의 범위, 가중 침입 조건 동치와 두 수치 반례, 무전환 공존점 행렬식."
+    },
+    {
+      "id": "check68",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-modeling-reveals-key-41540024003704/verify.py",
+      "note": "연속 펄스 후보의 도함수, 가중치의 영향 및 야코비 행렬식."
+    },
+    {
+      "id": "analysis68",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "식 2 앞 전환율의 마지막 분모가 전환 시점에 0이 된다. 식 5 뒤 백혈병 단독 평형의 안정 조건도 두 경쟁 가중치가 다르면 뒤집힌다. 부호와 가중치를 보정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41540-024-00370-4",
+    "upstream_url": "https://doi.org/10.1038/s41540-024-00370-4",
+    "note": "식 2 앞 전환율의 마지막 분모가 전환 시점에 0이 된다. 식 5 뒤 백혈병 단독 평형의 안정 조건도 두 경쟁 가중치가 다르면 뒤집힌다. 부호와 가중치를 보정했다. docs/TrackB68Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xiulan Lai et al. (2024), Computational modeling reveals key factors driving treatment-free remission in chronic myeloid leukemia patients, NPJ systems biology and applications",
+      "authors": [
+        "Xiulan Lai",
+        "Xiaopei Jiao",
+        "Haojian Zhang",
+        "Jinzhi Lei"
+      ],
+      "year": 2024,
+      "doi": "10.1038/s41540-024-00370-4",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-024-00370-4",
+      "target_ref": "NPJ systems biology and applications · PMID:38678088"
+    },
+    "original_question": "However, the underlying mechanisms of this phenomenon remain incompletely understood.",
+    "original_statement": "We have developed a mathematical model to explore the interplay between leukemia stem cells and the bone marrow microenvironment, allowing for the simulation of CML progression dynamics.",
+    "location": "PMC11055880 · Eqs. 2–5, η₀ before Eq. 2 and equilibria following Eq. 5",
+    "scope": "고정 미세환경과 가변 미세환경, 양의 경쟁 가중치, 비음수 전환률, 정상·백혈병 계통과 무치료 관해의 구별.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11055880/",
+    "source_sha256": "54f02da69cfe2b92f53a510a877a25254f9138760be175268b3845121cbffe83",
+    "impact": {
+      "citations": 3,
+      "rcr": 0.33,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=38678088"
+    },
+    "analysis": "docs/TrackB68Analysis_v1.0.0.md",
+    "remaining": "미세환경의 시간 변화, 확률적 전환과 임상 관해 지속의 원인에 대한 검증이 남는다.",
+    "formal_scope": "특이점과 음수 반례, 감소하는 대체항의 범위, 가중 침입 조건 동치와 두 수치 반례, 무전환 공존점 행렬식.",
+    "certificate_scope": "연속 펄스 후보의 도함수, 가중치의 영향 및 야코비 행렬식.",
+    "study_type": "원문 전환 함수와 안정성 기준 보정",
+    "reasoning": "식 2 앞 전환율의 마지막 분모가 전환 시점에 0이 된다. 식 5 뒤 백혈병 단독 평형의 안정 조건도 두 경쟁 가중치가 다르면 뒤집힌다. 부호와 가중치를 보정했다."
+  }
+}

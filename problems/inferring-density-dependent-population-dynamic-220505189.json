@@ -1,0 +1,136 @@
+{
+  "id": "inferring-density-dependent-population-dynamic-220505189",
+  "title": "Inferring Density-Dependent Population Dynamics Mechanisms through Rate Disambiguation for Logistic Birth-Death Processes",
+  "title_ko": "항암제 내성 모형의 세포 분열률과 소실률 추정 오차",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "evolution",
+    "pharmacology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Linh Huynh et al. (2022), Inferring Density-Dependent Population Dynamics Mechanisms through Rate Disambiguation for Logistic Birth-Death Processes, arXiv:2205.05189",
+    "authors": [
+      "Linh Huynh",
+      "Jacob G. Scott",
+      "Peter J. Thomas"
+    ],
+    "year": 2022,
+    "doi": "10.1007/s00285-023-01877-w",
+    "arxiv": "2205.05189",
+    "url": "https://arxiv.org/abs/2205.05189",
+    "target_ref": "arXiv:2205.05189 (q-bio.PE, math.PR) · arXiv:2205.05189 · Direct estimation, tau-leaping-step, Error Analysis of the Direct Estimation Method, lines 891–1063"
+  },
+  "biological_context": "Density dependence is important in the ecology and evolution of microbial and cancer cells. Typically, we can only measure net growth rates, but the underlying density-dependent mechanisms that give rise to the observed dynamics can manifest in birth processes, death processes, or both.",
+  "biological_context_ko": "원문 일차 근사에서는 양의 세포 수마다 두 비율이 결정된다. 유한 시간 이항 모형에는 두 해가 가능하다. 구간 내 비대칭 때문에 부록의 두 추정 오차 분산은 일반적으로 같지 않다. 누락된 공분산을 포함한 식을 얻었다.",
+  "mathematical_statement": "Therefore, we utilize the mean and variance of cell number fluctuations to separately identify birth and death rates from time series that follow stochastic birth-death processes with logistic growth. Our method provides a novel perspective on stochastic parameter identifiability, which we validate by analyzing the accuracy in terms of the discretization bin size.",
+  "equations": [
+    "Var(B̂)−Var(D̂)=μ₃/(nΔt²)"
+  ],
+  "open_question": "Our method provides a novel perspective on stochastic parameter identifiability, which we validate by analyzing the accuracy in terms of the discretization bin size.",
+  "open_question_ko": "세포 수 변화의 평균과 분산으로 분열과 소실을 구별할 수 있는가? 구간 폭은 두 추정량의 오차를 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "p=1/4, q=1/8에서 개체당 순변화 분산은 19/64다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LogisticBinUncertainty.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LogisticBinUncertainty.lean"
+    ],
+    "certificate_script": "certificates/inferring-density-dependent-population-dynamic-220505189/verify.py",
+    "certificate_json": "certificates/inferring-density-dependent-population-dynamic-220505189/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Our method provides a novel perspective on stochastic parameter identifiability, which we validate by analyzing the accuracy in terms of the discretization bin size.",
+      "label_ko": "세포 수 변화의 평균과 분산으로 분열과 소실을 구별할 수 있는가? 구간 폭은 두 추정량의 오차를 어떻게 바꾸는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "원문 일차 근사에서는 양의 세포 수마다 두 비율이 결정된다. 유한 시간 이항 모형에는 두 해가 가능하다. 구간 내 비대칭 때문에 부록의 두 추정 오차 분산은 일반적으로 같지 않다. 누락된 공분산을 포함한 식을 얻었다. "
+    },
+    {
+      "id": "formal68",
+      "parent": "root",
+      "label": "LogisticBinUncertainty",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LogisticBinUncertainty.lean",
+      "note": "이항 해의 두 갈래와 작은 확률 합에서 유일성, 일차 역산, 표본 모멘트의 대수 전개와 오차분산 차이와 비대칭 반례."
+    },
+    {
+      "id": "check68",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/inferring-density-dependent-population-dynamic-220505189/verify.py",
+      "note": "이항 분산의 대칭, 베르누이 사례, 표본분산 전개 및 균일 구간에서의 평균 편향."
+    },
+    {
+      "id": "analysis68",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "원문 일차 근사에서는 양의 세포 수마다 두 비율이 결정된다. 유한 시간 이항 모형에는 두 해가 가능하다. 구간 내 비대칭 때문에 부록의 두 추정 오차 분산은 일반적으로 같지 않다. 누락된 공분산을 포함한 식을 얻었다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2205.05189",
+    "upstream_url": "https://arxiv.org/abs/2205.05189",
+    "note": "원문 일차 근사에서는 양의 세포 수마다 두 비율이 결정된다. 유한 시간 이항 모형에는 두 해가 가능하다. 구간 내 비대칭 때문에 부록의 두 추정 오차 분산은 일반적으로 같지 않다. 누락된 공분산을 포함한 식을 얻었다. docs/TrackB68Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Linh Huynh et al. (2022), Inferring Density-Dependent Population Dynamics Mechanisms through Rate Disambiguation for Logistic Birth-Death Processes, arXiv:2205.05189",
+      "authors": [
+        "Linh Huynh",
+        "Jacob G. Scott",
+        "Peter J. Thomas"
+      ],
+      "year": 2022,
+      "doi": "10.1007/s00285-023-01877-w",
+      "arxiv": "2205.05189",
+      "url": "https://arxiv.org/abs/2205.05189",
+      "target_ref": "arXiv:2205.05189 (q-bio.PE, math.PR)"
+    },
+    "original_question": "Our method provides a novel perspective on stochastic parameter identifiability, which we validate by analyzing the accuracy in terms of the discretization bin size.",
+    "original_statement": "Therefore, we utilize the mean and variance of cell number fluctuations to separately identify birth and death rates from time series that follow stochastic birth-death processes with logistic growth. Our method provides a novel perspective on stochastic parameter identifiability, which we validate by analyzing the accuracy in terms of the discretization bin size.",
+    "location": "arXiv:2205.05189 · Direct estimation, tau-leaping-step, Error Analysis of the Direct Estimation Method, lines 891–1063",
+    "scope": "Δt>0, 세포 수≥0, γ∈[0,1], 양의 K. 구간 너비·표본 수별 평균과 분산, 절단 출생률, 조건부 근사와 궤적 의존성 및 원래 변동량의 식별 범위를 구분.",
+    "full_text": "https://arxiv.org/abs/2205.05189",
+    "source_sha256": "198302048213e4c5c6be1fbfca61cd77fec44888d47ab90150a37f9b7c46cbf7",
+    "impact": {
+      "citations": 8,
+      "rcr": null,
+      "url": "https://openalex.org/W4323037519"
+    },
+    "analysis": "docs/TrackB68Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "이항 해의 두 갈래와 작은 확률 합에서 유일성, 일차 역산, 표본 모멘트의 대수 전개와 오차분산 차이와 비대칭 반례.",
+    "certificate_scope": "이항 분산의 대칭, 베르누이 사례, 표본분산 전개 및 균일 구간에서의 평균 편향.",
+    "study_type": "기존 식별성 결과 재검증 및 구간 오차식 보정. 별도 확률 논증 포함.",
+    "reasoning": "원문 일차 근사에서는 양의 세포 수마다 두 비율이 결정된다. 유한 시간 이항 모형에는 두 해가 가능하다. 구간 내 비대칭 때문에 부록의 두 추정 오차 분산은 일반적으로 같지 않다. 누락된 공분산을 포함한 식을 얻었다."
+  }
+}

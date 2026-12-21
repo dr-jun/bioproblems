@@ -1,0 +1,147 @@
+{
+  "id": "modeling-low-dose-radiation-00411020008809",
+  "title": "Modeling low-dose radiation-induced acute myeloid leukemia in male CBA/H mice",
+  "title_ko": "저선량 방사선 모형에서 초기 변이 세포가 최대가 되는 지점",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Sjors Stouten et al. (2021), Modeling low-dose radiation-induced acute myeloid leukemia in male CBA/H mice, Radiation and environmental biophysics",
+    "authors": [
+      "Sjors Stouten",
+      "Sjoerd Verduyn Lunel",
+      "Rosemary Finnon",
+      "Christophe Badie",
+      "Fieke Dekkers"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s00411-020-00880-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00411-020-00880-9",
+    "target_ref": "Radiation and environmental biophysics · PMID:33221961 · PMC7902600 · Eqs. 1–12, healthy and initiated stem cell compartments"
+  },
+  "biological_context": "The effect of low-dose ionizing radiation exposure on leukemia incidence remains poorly understood. Possible dose-response curves for various forms of leukemia are largely based on cohorts of atomic bomb survivors.",
+  "biological_context_ko": "초기 변이 세포의 절대 수는 한 번 최대가 되지만 생존 집단 안의 비율은 계속 증가할 수 있다. 식 7과 8의 지수와 부호가 수지식에 맞는다.",
+  "mathematical_statement": "In the present study (historical) mouse data were used and these processes were translated into a mathematical model to study photon-induced low-dose AML incidence in male CBA/H mice following acute exposure.",
+  "equations": [
+    "x=αD+βD², I/H₀=exp(−x)−exp(−(1+m)x)"
+  ],
+  "open_question": "The effect of low-dose ionizing radiation exposure on leukemia incidence remains poorly understood.",
+  "open_question_ko": "저선량 방사선 노출과 급성골수성백혈병의 발생률은 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "생존율 1/2, 미변이 조건부 비율 1/4에서 초기 집단 대비 변이 비율은 3/8이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowInitiationPeak.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowInitiationPeak.lean"
+    ],
+    "certificate_script": "certificates/modeling-low-dose-radiation-00411020008809/verify.py",
+    "certificate_json": "certificates/modeling-low-dose-radiation-00411020008809/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The effect of low-dose ionizing radiation exposure on leukemia incidence remains poorly understood.",
+      "label_ko": "저선량 방사선 노출과 급성골수성백혈병의 발생률은 어떻게 연결되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "초기 변이 세포의 절대 수는 한 번 최대가 되지만 생존 집단 안의 비율은 계속 증가할 수 있다. 식 7과 8의 지수와 부호가 수지식에 맞는다. 후속 증식과 추가 변이가 실제 백혈병 발생률과 잠복기에 미치는 영향이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "후속 증식과 추가 변이가 실제 백혈병 발생률과 잠복기에 미치는 영향이 남는다."
+    },
+    {
+      "id": "formal68",
+      "parent": "root",
+      "label": "MarrowInitiationPeak",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowInitiationPeak.lean",
+      "note": "변이 세포 비율의 항등식, 극대점의 미분 부호 조건, 누적 손상의 엄격한 증가."
+    },
+    {
+      "id": "check68",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-low-dose-radiation-00411020008809/verify.py",
+      "note": "조사 중 수지, 정상점과 곡률, 일정 조사율에서의 누적 손상 적분."
+    },
+    {
+      "id": "analysis68",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB68Analysis_v1.0.0.md",
+      "note": "초기 변이 세포의 절대 수는 한 번 최대가 되지만 생존 집단 안의 비율은 계속 증가할 수 있다. 식 7과 8의 지수와 부호가 수지식에 맞는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s00411-020-00880-9",
+    "upstream_url": "https://doi.org/10.1007/s00411-020-00880-9",
+    "note": "초기 변이 세포의 절대 수는 한 번 최대가 되지만 생존 집단 안의 비율은 계속 증가할 수 있다. 식 7과 8의 지수와 부호가 수지식에 맞는다. docs/TrackB68Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sjors Stouten et al. (2021), Modeling low-dose radiation-induced acute myeloid leukemia in male CBA/H mice, Radiation and environmental biophysics",
+      "authors": [
+        "Sjors Stouten",
+        "Sjoerd Verduyn Lunel",
+        "Rosemary Finnon",
+        "Christophe Badie",
+        "Fieke Dekkers"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s00411-020-00880-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s00411-020-00880-9",
+      "target_ref": "Radiation and environmental biophysics · PMID:33221961"
+    },
+    "original_question": "The effect of low-dose ionizing radiation exposure on leukemia incidence remains poorly understood.",
+    "original_statement": "In the present study (historical) mouse data were used and these processes were translated into a mathematical model to study photon-induced low-dose AML incidence in male CBA/H mice following acute exposure.",
+    "location": "PMC7902600 · Eqs. 1–12, healthy and initiated stem cell compartments",
+    "scope": "비음수 선량과 계수, 조사 직후와 후속 진행, 초기 집단 및 경계, 발생률까지 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7902600/",
+    "source_sha256": "94f8cab39841436e2f652c083d75dc1274ecbbb0f61f036ece45ad2bb0e40af9",
+    "impact": {
+      "citations": 10,
+      "rcr": 0.71,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=33221961"
+    },
+    "analysis": "docs/TrackB68Analysis_v1.0.0.md",
+    "remaining": "후속 증식과 추가 변이가 실제 백혈병 발생률과 잠복기에 미치는 영향이 남는다.",
+    "formal_scope": "변이 세포 비율의 항등식, 극대점의 미분 부호 조건, 누적 손상의 엄격한 증가.",
+    "certificate_scope": "조사 중 수지, 정상점과 곡률, 일정 조사율에서의 누적 손상 적분.",
+    "study_type": "원문 모형의 표본 집단과 분모 차이 분석",
+    "reasoning": "초기 변이 세포의 절대 수는 한 번 최대가 되지만 생존 집단 안의 비율은 계속 증가할 수 있다. 식 7과 8의 지수와 부호가 수지식에 맞는다."
+  }
+}
