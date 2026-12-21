@@ -1,0 +1,145 @@
+{
+  "id": "oxygen-depletion-cellular-antioxidants-antiox14040406",
+  "title": "Oxygen Depletion and the Role of Cellular Antioxidants in FLASH Radiotherapy: Mechanistic Insights from Monte Carlo Radiation-Chemical Modeling",
+  "title_ko": "초고속 방사선 조사에서 산소 소진의 문턱",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Israth Rabeya et al. (2025), Oxygen Depletion and the Role of Cellular Antioxidants in FLASH Radiotherapy: Mechanistic Insights from Monte Carlo Radiation-Chemical Modeling, Antioxidants (Basel, Switzerland)",
+    "authors": [
+      "Israth Rabeya",
+      "Jintana Meesungnoen",
+      "Jean-Paul Jay-Gerin"
+    ],
+    "year": 2025,
+    "doi": "10.3390/antiox14040406",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/antiox14040406",
+    "target_ref": "Antioxidants (Basel, Switzerland) · PMID:40298624 · PMC12024430, reactions 1–7, Eq 8 and Figs 3–6"
+  },
+  "biological_context": "FLASH radiotherapy is a novel irradiation modality that employs ultra-high mean dose rates exceeding 40-150 Gy/s, far surpassing the typical ~0.03 Gy/s used in conventional radiotherapy. This advanced technology delivers high doses of radiation within milliseconds, effectively targeting tumors while minimizing damage to the surrounding healthy tissues.",
+  "biological_context_ko": "식 8의 단위 환산을 확인하고 수율을 고정했을 때와 시간·입자 수에 따라 바뀔 때의 소진 조건을 분리했습니다.",
+  "mathematical_statement": "However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+  "equations": [
+    "[−O₂] in mM ≈ 5.3×10⁻⁴ N LET G",
+    "τ₂=1/(k₂[O₂])"
+  ],
+  "open_question": "However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+  "open_question_ko": "방사선 조사 직후 산소 소진과 항산화 반응이 종양과 정상 조직의 차이를 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At LET 0.3, N=20 and unit yield the rounded model gives 159/50000 mM."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FlashOxygenYield.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FlashOxygenYield.lean"
+    ],
+    "certificate_script": "certificates/oxygen-depletion-cellular-antioxidants-antiox14040406/verify.py",
+    "certificate_json": "certificates/oxygen-depletion-cellular-antioxidants-antiox14040406/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+      "label_ko": "방사선 조사 직후 산소 소진과 항산화 반응이 종양과 정상 조직의 차이를 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB55Analysis_v1.0.0.md",
+      "note": "식 8의 단위 환산을 확인하고 수율을 고정했을 때와 시간·입자 수에 따라 바뀔 때의 소진 조건을 분리했습니다. 30 μM 산소와 반응 2의 속도상수로 계산한 시간은 약 16.7 μs입니다. 이 역수 논리로 반응 1이 2 ns 이내라는 문장을 뒷받침할 수 없습니다. 남은 범위는 전체 반응망의 수율 변화, 선량률 의존성과 종양·정상 조직 간 반응 차이."
+    },
+    {
+      "id": "proof55",
+      "parent": "root",
+      "label": "FlashOxygenYield proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FlashOxygenYield.lean",
+      "note": "양의 수율에 대한 소진 조건, 고정 수율의 정수 경계, 반응시간의 반례와 보정 조건."
+    },
+    {
+      "id": "cert55",
+      "parent": "root",
+      "label": "FlashOxygenYield cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/oxygen-depletion-cellular-antioxidants-antiox14040406/verify.py",
+      "note": "원기둥 부피와 단위 환산, 시간척도와 경쟁 반응의 상대 속도."
+    },
+    {
+      "id": "remaining55",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 반응망의 수율 변화, 선량률 의존성과 종양·정상 조직 간 반응 차이."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.3390/antiox14040406",
+    "upstream_id": "Antioxidants (Basel, Switzerland) · PMID:40298624",
+    "note": "식 8의 단위 환산을 확인하고 수율을 고정했을 때와 시간·입자 수에 따라 바뀔 때의 소진 조건을 분리했습니다. 30 μM 산소와 반응 2의 속도상수로 계산한 시간은 약 16.7 μs입니다. 이 역수 논리로 반응 1이 2 ns 이내라는 문장을 뒷받침할 수 없습니다. 남은 범위는 전체 반응망의 수율 변화, 선량률 의존성과 종양·정상 조직 간 반응 차이. docs/TrackB55Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+    "original_statement": "However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+    "original_source": {
+      "citation": "Israth Rabeya et al. (2025), Oxygen Depletion and the Role of Cellular Antioxidants in FLASH Radiotherapy: Mechanistic Insights from Monte Carlo Radiation-Chemical Modeling, Antioxidants (Basel, Switzerland)",
+      "authors": [
+        "Israth Rabeya",
+        "Jintana Meesungnoen",
+        "Jean-Paul Jay-Gerin"
+      ],
+      "year": 2025,
+      "doi": "10.3390/antiox14040406",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/antiox14040406",
+      "target_ref": "Antioxidants (Basel, Switzerland) · PMID:40298624"
+    },
+    "required_scope": "Reported pulse counts, time-dependent yields and units, antioxidant competing reactions and differential response of tumor and healthy tissues.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+        "label_ko": "[종양] 미해결 목표: However, the precise mechanism that differentiates responses between tumor and normal tissues is not yet understood.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.3390/antiox14040406 (Antioxidants (Basel, Switzerland) · PMID:40298624). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "b4483fbc943f3c881f5a9b0dd6ebf93741251c290bdd5ac10566aa867d38a84c",
+    "formal": "양의 수율에 대한 소진 조건, 고정 수율의 정수 경계, 반응시간의 반례와 보정 조건.",
+    "certificate": "원기둥 부피와 단위 환산, 시간척도와 경쟁 반응의 상대 속도.",
+    "analysis": "식 8의 단위 환산을 확인하고 수율을 고정했을 때와 시간·입자 수에 따라 바뀔 때의 소진 조건을 분리했습니다.",
+    "source_audit": "30 μM 산소와 반응 2의 속도상수로 계산한 시간은 약 16.7 μs입니다. 이 역수 논리로 반응 1이 2 ns 이내라는 문장을 뒷받침할 수 없습니다.",
+    "unresolved": "전체 반응망의 수율 변화, 선량률 의존성과 종양·정상 조직 간 반응 차이.",
+    "analysis_file": "docs/TrackB55Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 9,
+      "rcr": 3.886086581784,
+      "pmid": "40298624",
+      "pmc": "PMC12024430"
+    }
+  }
+}
