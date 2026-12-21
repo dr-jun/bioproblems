@@ -1,0 +1,155 @@
+{
+  "id": "liouville-dynamical-control-framework-oesoph-1098rsos261866",
+  "title": "A Liouville dynamical modelling and control framework for oesophageal cancer-induced immune response",
+  "title_ko": "식도암 치료 모형에서 투약이 바뀔 때 해의 매끄러움",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Roy S et al. (2026), A Liouville dynamical modelling and control framework for oesophageal cancer-induced immune response, Royal Society open science",
+    "authors": [
+      "Roy S",
+      "Qarnayn NA",
+      "Alajmi MHF",
+      "Alghamdi A",
+      "Alshaoosh I",
+      "Chaturvedi S",
+      "Dehinsilu O",
+      "El-Adawy R",
+      "Gandhi D",
+      "Patterson D"
+    ],
+    "year": 2026,
+    "doi": "10.1098/rsos.261866",
+    "arxiv": null,
+    "url": "https://doi.org/10.1098/rsos.261866",
+    "target_ref": "Royal Society open science · PMID:42953350 · PMC13714371, (2.1)–(2.4), Theorem 2.1, Propositions 5–10, synthetic control experiments"
+  },
+  "biological_context": "A Liouville-based framework is developed for optimizing treatment strategies in oesophageal cancer (OC) while accounting for inter-patient heterogeneity. Variability within a patient cohort is represented through uncertain initial cancer and immune cell populations, whose probability distribution is propagated by a Liouville partial differential equation while the underlying individual dynamics remains deterministic.",
+  "biological_context_ko": "허용된 계단 제어에서는 기울기가 뛰며, 전 경계에 0을 요구하면 일부 허용 초기밀도와 충돌한다.",
+  "mathematical_statement": "Variability within a patient cohort is represented through uncertain initial cancer and immune cell populations, whose probability distribution is propagated by a Liouville partial differential equation while the underlying individual dynamics remains deterministic. First, model parameters are estimated from population-level data using an adjoint-based projected nonlinear conjugate-gradient (NCG) method.",
+  "equations": [
+    "Δy₂′=ν₂Δu₂"
+  ],
+  "open_question": "Numerical experiments with synthetic population data are used to demonstrate the parameter-estimation framework and the ability of the proposed optimal control strategy to determine treatment protocols that effectively modify the population-level cancer-immune response while limiting treatment exposure.",
+  "open_question_ko": "합성 자료에서 치료 제어가 독성 부담을 줄이면서 암세포와 면역세포의 집단 분포를 목표에 맞출 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "암세포 0과 허용된 한 차례의 제어 변경"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LiouvilleTreatmentRegularity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LiouvilleTreatmentRegularity.lean"
+    ],
+    "certificate_script": "certificates/liouville-dynamical-control-framework-oesoph-1098rsos261866/verify.py",
+    "certificate_json": "certificates/liouville-dynamical-control-framework-oesoph-1098rsos261866/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Numerical experiments with synthetic population data are used to demonstrate the parameter-estimation framework and the ability of the proposed optimal control strategy to determine treatment protocols that effectively modify the population-level cancer-immune response while limiting treatment exposure.",
+      "label_ko": "합성 자료에서 치료 제어가 독성 부담을 줄이면서 암세포와 면역세포의 집단 분포를 목표에 맞출 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB35Analysis_v1.0.0.md",
+      "note": "허용된 계단 제어에서는 기울기가 뛰며, 전 경계에 0을 요구하면 일부 허용 초기밀도와 충돌한다. 일반 경계에서의 밀도 추정과 합성 자료에 대한 치료 전역 최적성은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "일반 경계에서의 밀도 추정과 합성 자료에 대한 치료 전역 최적성은 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "일반 경계에서의 밀도 추정과 합성 자료에 대한 치료 전역 최적성은 남는다."
+    },
+    {
+      "id": "formal35",
+      "parent": "root",
+      "label": "LiouvilleTreatmentRegularity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LiouvilleTreatmentRegularity.lean",
+      "note": "전환 구간의 미분, 기울기의 불연속, 경계 극한 모순 및 성장률 환산"
+    },
+    {
+      "id": "check35",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/liouville-dynamical-control-framework-oesoph-1098rsos261866/verify.py",
+      "note": "접합 해와 도함수의 차이, 단위 변환"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1098/rsos.261866",
+    "upstream_id": "Royal Society open science · PMID:42953350",
+    "note": "허용된 계단 제어에서는 기울기가 뛰며, 전 경계에 0을 요구하면 일부 허용 초기밀도와 충돌한다. docs/TrackB35Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Numerical experiments with synthetic population data are used to demonstrate the parameter-estimation framework and the ability of the proposed optimal control strategy to determine treatment protocols that effectively modify the population-level cancer-immune response while limiting treatment exposure.",
+    "original_statement": "Variability within a patient cohort is represented through uncertain initial cancer and immune cell populations, whose probability distribution is propagated by a Liouville partial differential equation while the underlying individual dynamics remains deterministic. First, model parameters are estimated from population-level data using an adjoint-based projected nonlinear conjugate-gradient (NCG) method.",
+    "original_source": {
+      "citation": "Roy S et al. (2026), A Liouville dynamical modelling and control framework for oesophageal cancer-induced immune response, Royal Society open science",
+      "authors": [
+        "Roy S",
+        "Qarnayn NA",
+        "Alajmi MHF",
+        "Alghamdi A",
+        "Alshaoosh I",
+        "Chaturvedi S",
+        "Dehinsilu O",
+        "El-Adawy R",
+        "Gandhi D",
+        "Patterson D"
+      ],
+      "year": 2026,
+      "doi": "10.1098/rsos.261866",
+      "arxiv": null,
+      "url": "https://doi.org/10.1098/rsos.261866",
+      "target_ref": "Royal Society open science · PMID:42953350"
+    },
+    "location": "PMC13714371, (2.1)–(2.4), Theorem 2.1, Propositions 5–10, synthetic control experiments",
+    "scope": "본래 제어 공간과 비음수 초기값을 보존한다. 개별 궤적의 정칙성, 집단 수송의 경계, 추정과 제어 성능을 구분한다.",
+    "original_api_sha256": "809704caf5a1ac192436e077d08aeaaade1057447c4a97fe655fbb7bc0f19538",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13714371.1/PMC13714371.1.xml",
+    "source_sha256": "78505dd34530ec2523b86c4b07e1de767c03ebccfe920c78c1161f92326420e3",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=42953350",
+      "citations": 0,
+      "relative_citation_ratio": null,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-21T05:16:30.739668+00:00",
+    "analysis": "docs/TrackB35Analysis_v1.0.0.md",
+    "remaining": "일반 경계에서의 밀도 추정과 합성 자료에 대한 치료 전역 최적성은 남는다.",
+    "formal_scope": "전환 구간의 미분, 기울기의 불연속, 경계 극한 모순 및 성장률 환산",
+    "certificate_scope": "접합 해와 도함수의 차이, 단위 변환",
+    "study_type": "model extension and independent audit of published equations",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 허용된 계단 제어에서는 기울기가 뛰며, 전 경계에 0을 요구하면 일부 허용 초기밀도와 충돌한다."
+  }
+}
