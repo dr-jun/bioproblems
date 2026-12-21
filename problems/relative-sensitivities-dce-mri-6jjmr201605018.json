@@ -1,0 +1,149 @@
+{
+  "id": "relative-sensitivities-dce-mri-6jjmr201605018",
+  "title": "Relative sensitivities of DCE-MRI pharmacokinetic parameters to arterial input function (AIF) scaling",
+  "title_ko": "조영제 입력 배율에 따른 MRI 약동학 추정 오차",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Xin Li et al. (2016), Relative sensitivities of DCE-MRI pharmacokinetic parameters to arterial input function (AIF) scaling, Journal of magnetic resonance (San Diego, Calif. : 1997)",
+    "authors": [
+      "Xin Li",
+      "Yu Cai",
+      "Brendan Moloney",
+      "Yiyi Chen",
+      "Wei Huang"
+    ],
+    "year": 2016,
+    "doi": "10.1016/j.jmr.2016.05.018",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jmr.2016.05.018",
+    "target_ref": "Journal of magnetic resonance (San Diego, Calif. : 1997) · PMID:27288764 · PMC4958517, Equations 1–7, Appendix 1a and 2a"
+  },
+  "biological_context": "Dynamic-Contrast-Enhanced Magnetic Resonance Imaging (DCE-MRI) has been used widely for clinical applications. Pharmacokinetic modeling of DCE-MRI data that extracts quantitative contrast reagent/tissue-specific model parameters is the most investigated method.",
+  "biological_context_ko": "표준 모형에서는 입력을 b배로 하면 전달계수와 부피분율을 각각 1/b배로 바꿔 신호를 보존한다. 유한 교환 모형에서는 이 대칭이 깨진다.",
+  "mathematical_statement": "Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground truth AIF often remains unknown, variations in estimated pharmacokinetic parameters due to varying AIF scaling factors are of special interest.",
+  "equations": [
+    "v=ve, x=r₁o[CRo], k=kio, z=ΔR₁t",
+    "P=vz²−(vx+k)z+vxk"
+  ],
+  "open_question": "Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground truth AIF often remains unknown, variations in estimated pharmacokinetic parameters due to varying AIF scaling factors are of special interest.",
+  "open_question_ko": "동맥 입력 함수의 배율을 바꾸면 두 약동학 모형의 추정값이 어떻게 변하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "v=1/2, k=2, x=3 gives z=1 on the smaller branch."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AifScalingResponse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AifScalingResponse.lean"
+    ],
+    "certificate_script": "certificates/relative-sensitivities-dce-mri-6jjmr201605018/verify.py",
+    "certificate_json": "certificates/relative-sensitivities-dce-mri-6jjmr201605018/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground truth AIF often remains unknown, variations in estimated pharmacokinetic parameters due to varying AIF scaling factors are of special interest.",
+      "label_ko": "동맥 입력 함수의 배율을 바꾸면 두 약동학 모형의 추정값이 어떻게 변하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB48Analysis_v1.0.0.md",
+      "note": "표준 모형에서는 입력을 b배로 하면 전달계수와 부피분율을 각각 1/b배로 바꿔 신호를 보존한다. 유한 교환 모형에서는 이 대칭이 깨진다. 논문의 근사적인 적합 경향을 정확한 등식으로 확대할 수 없다. 남은 범위는 교환 시간까지 다시 적합한 경우의 오차 민감도와 실제 환자별 최적화 결과."
+    },
+    {
+      "id": "proof48",
+      "parent": "root",
+      "label": "AifScalingResponse proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AifScalingResponse.lean",
+      "note": "표준 모형의 배율 대칭과 물 교환 모형의 이차식 잔차."
+    },
+    {
+      "id": "cert48",
+      "parent": "root",
+      "label": "AifScalingResponse cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/relative-sensitivities-dce-mri-6jjmr201605018/verify.py",
+      "note": "판별식, 배율 변환, 유출 속도비의 불변성."
+    },
+    {
+      "id": "remaining48",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "교환 시간까지 다시 적합한 경우의 오차 민감도와 실제 환자별 최적화 결과."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1016/j.jmr.2016.05.018",
+    "upstream_id": "Journal of magnetic resonance (San Diego, Calif. : 1997) · PMID:27288764",
+    "note": "표준 모형에서는 입력을 b배로 하면 전달계수와 부피분율을 각각 1/b배로 바꿔 신호를 보존한다. 유한 교환 모형에서는 이 대칭이 깨진다. 논문의 근사적인 적합 경향을 정확한 등식으로 확대할 수 없다. 남은 범위는 교환 시간까지 다시 적합한 경우의 오차 민감도와 실제 환자별 최적화 결과. docs/TrackB48Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground truth AIF often remains unknown, variations in estimated pharmacokinetic parameters due to varying AIF scaling factors are of special interest.",
+    "original_statement": "Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground truth AIF often remains unknown, variations in estimated pharmacokinetic parameters due to varying AIF scaling factors are of special interest.",
+    "original_source": {
+      "citation": "Xin Li et al. (2016), Relative sensitivities of DCE-MRI pharmacokinetic parameters to arterial input function (AIF) scaling, Journal of magnetic resonance (San Diego, Calif. : 1997)",
+      "authors": [
+        "Xin Li",
+        "Yu Cai",
+        "Brendan Moloney",
+        "Yiyi Chen",
+        "Wei Huang"
+      ],
+      "year": 2016,
+      "doi": "10.1016/j.jmr.2016.05.018",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jmr.2016.05.018",
+      "target_ref": "Journal of magnetic resonance (San Diego, Calif. : 1997) · PMID:27288764"
+    },
+    "required_scope": "Positive AIF multiplier, original TP and SSP estimates including exchange and kep, boundary identifiability, scaling sensitivity in fits and subject data.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground truth AIF often remains unknown, variat",
+        "label_ko": "[약리] 미해결 목표: Since the AIF varies among individuals even with the same CR injection protocol and the perfect scaling factor for reconstructing the ground",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1016/j.jmr.2016.05.018 (Journal of magnetic resonance (San Diego, Calif. : 1997) · PMID:27288764). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "530950a417fb41c369030f1856c73e924f4e98a59d1cd82ab8b6da2e3be4582c",
+    "formal": "표준 모형의 배율 대칭과 물 교환 모형의 이차식 잔차.",
+    "certificate": "판별식, 배율 변환, 유출 속도비의 불변성.",
+    "analysis": "표준 모형에서는 입력을 b배로 하면 전달계수와 부피분율을 각각 1/b배로 바꿔 신호를 보존한다. 유한 교환 모형에서는 이 대칭이 깨진다.",
+    "source_audit": "논문의 근사적인 적합 경향을 정확한 등식으로 확대할 수 없다.",
+    "unresolved": "교환 시간까지 다시 적합한 경우의 오차 민감도와 실제 환자별 최적화 결과.",
+    "analysis_file": "docs/TrackB48Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 32,
+      "rcr": 1.7156258521648524,
+      "pmid": "27288764",
+      "pmc": "PMC4958517"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "propensity-score-adjusted-three-i101002sim8457",
+  "title": "Propensity score-adjusted three-component mixture model for drug-drug interaction data mining in FDA Adverse Event Reporting System",
+  "title_ko": "두 약물을 함께 쓸 때 이상반응 신호의 통계 모형",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Xueying Wang et al. (2020), Propensity score-adjusted three-component mixture model for drug-drug interaction data mining in FDA Adverse Event Reporting System, Statistics in medicine",
+    "authors": [
+      "Xueying Wang",
+      "Lang Li",
+      "Lei Wang",
+      "Weixing Feng",
+      "Pengyue Zhang"
+    ],
+    "year": 2020,
+    "doi": "10.1002/sim.8457",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.8457",
+    "target_ref": "Statistics in medicine · PMID:31880829 · PMC9292662, Equations 8–17, especially 15"
+  },
+  "biological_context": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice. As premarketing clinical trials usually have stringent inclusion/exclusion criteria, limited comedication data capture and often times small sample size have limited values in study DDIs.",
+  "biological_context_ko": "식 15의 첫 성분에서 관측 건수 N 대신 기대 건수 E로 정규화해야 한다.",
+  "mathematical_statement": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice.",
+  "equations": [
+    "pⱼ(E)=1−(βⱼ/(βⱼ+E))^αⱼ",
+    "P(k given N>0)=(f₂(k)+wf₃(k))/(p₂(E)+wp₃(E))"
+  ],
+  "open_question": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice.",
+  "open_question_ko": "두 약물의 이상반응 신고가 양수일 때 혼합모형의 확률과 오발견 확률을 어떻게 정규화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "E=1, gamma shape/rate (1,1) and (2,1), equal positive component weights."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MixtureExposure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MixtureExposure.lean"
+    ],
+    "certificate_script": "certificates/propensity-score-adjusted-three-i101002sim8457/verify.py",
+    "certificate_json": "certificates/propensity-score-adjusted-three-i101002sim8457/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice.",
+      "label_ko": "두 약물의 이상반응 신고가 양수일 때 혼합모형의 확률과 오발견 확률을 어떻게 정규화하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB48Analysis_v1.0.0.md",
+      "note": "식 15의 첫 성분에서 관측 건수 N 대신 기대 건수 E로 정규화해야 한다. PMC 수식과 설명에 같은 N 표기가 있다. 문자 그대로 적용하면 전체 질량이 1보다 작아진다. 남은 범위는 성향 점수 추정, 우도 적합과 실제 신고 자료에서의 신호 검출 성능."
+    },
+    {
+      "id": "proof48",
+      "parent": "root",
+      "label": "MixtureExposure proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MixtureExposure.lean",
+      "note": "혼합확률의 양수 조건화와 원문 분모의 반례를 증명했다."
+    },
+    {
+      "id": "cert48",
+      "parent": "root",
+      "label": "MixtureExposure cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/propensity-score-adjusted-three-i101002sim8457/verify.py",
+      "note": "기하분포 성분의 질량 결손과 사후확률 합."
+    },
+    {
+      "id": "remaining48",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "성향 점수 추정, 우도 적합과 실제 신고 자료에서의 신호 검출 성능."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1002/sim.8457",
+    "upstream_id": "Statistics in medicine · PMID:31880829",
+    "note": "식 15의 첫 성분에서 관측 건수 N 대신 기대 건수 E로 정규화해야 한다. PMC 수식과 설명에 같은 N 표기가 있다. 문자 그대로 적용하면 전체 질량이 1보다 작아진다. 남은 범위는 성향 점수 추정, 우도 적합과 실제 신고 자료에서의 신호 검출 성능. docs/TrackB48Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice.",
+    "original_statement": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice.",
+    "original_source": {
+      "citation": "Xueying Wang et al. (2020), Propensity score-adjusted three-component mixture model for drug-drug interaction data mining in FDA Adverse Event Reporting System, Statistics in medicine",
+      "authors": [
+        "Xueying Wang",
+        "Lang Li",
+        "Lei Wang",
+        "Weixing Feng",
+        "Pengyue Zhang"
+      ],
+      "year": 2020,
+      "doi": "10.1002/sim.8457",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/sim.8457",
+      "target_ref": "Statistics in medicine · PMID:31880829"
+    },
+    "required_scope": "Adjusted interaction null, compound Poisson mixture, positive-count truncation, posterior and empirical detection in reporting data under the original constraints.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge for clinical practice.",
+        "label_ko": "[약리] 미해결 목표: With increasing trend of polypharmacy, drug-drug interaction (DDI)-induced adverse drug events (ADEs) are considered as a major challenge fo",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1002/sim.8457 (Statistics in medicine · PMID:31880829). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "296928550b6ff9b74d2d07e8726bf64ce7a67ccd7c551ea39a319108917709a5",
+    "formal": "혼합확률의 양수 조건화와 원문 분모의 반례를 증명했다.",
+    "certificate": "기하분포 성분의 질량 결손과 사후확률 합.",
+    "analysis": "식 15의 첫 성분에서 관측 건수 N 대신 기대 건수 E로 정규화해야 한다.",
+    "source_audit": "PMC 수식과 설명에 같은 N 표기가 있다. 문자 그대로 적용하면 전체 질량이 1보다 작아진다.",
+    "unresolved": "성향 점수 추정, 우도 적합과 실제 신고 자료에서의 신호 검출 성능.",
+    "analysis_file": "docs/TrackB48Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 25,
+      "rcr": 1.8338158301028313,
+      "pmid": "31880829",
+      "pmc": "PMC9292662"
+    }
+  }
+}

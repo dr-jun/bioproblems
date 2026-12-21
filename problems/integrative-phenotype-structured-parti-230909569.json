@@ -1,0 +1,149 @@
+{
+  "id": "integrative-phenotype-structured-parti-230909569",
+  "title": "An integrative phenotype-structured partial differential equation model for the population dynamics of epithelial-mesenchymal transition",
+  "title_ko": "암세포의 표현형 전환과 분열·사멸의 상호작용",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Jules Guilberteau et al. (2023), An integrative phenotype-structured partial differential equation model for the population dynamics of epithelial-mesenchymal transition, arXiv (math.AP)",
+    "authors": [
+      "Jules Guilberteau",
+      "Paras Jain",
+      "Mohit Kumar Jolly",
+      "Nastassia Pouradier Duteil",
+      "Camille Pouchol"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2309.09569",
+    "url": "https://arxiv.org/abs/2309.09569",
+    "target_ref": "arXiv:2309.09569 (math.AP) · advection-selection-mutation, eq f_S, advection-selection-mutation_re and entropy-dependent equation"
+  },
+  "biological_context": "Phenotypic heterogeneity along the epithelial-mesenchymal (E-M) axis contributes to cancer metastasis and drug resistance. Recent experimental efforts have collated detailed time-course data on the emergence and dynamics of E-M heterogeneity in a cell population.",
+  "biological_context_ko": "모든 표현형에 같은 사멸률을 적용하면 사멸률은 조성식에서 사라진다. 분열률은 전환을 거친 새 세포 분포를 통해 남는다.",
+  "mathematical_statement": "However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regulatory interaction among biomolecules, b) cell division and death, and c) stochastic cell-state transition (biochemical reaction noise and asymmetric cell division).",
+  "equations": [
+    "p=u/ρ, r̄=∫r p",
+    "∂ₜp+div(fp)=P∗(rp)−r̄p for state-independent mortality"
+  ],
+  "open_question": "However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regulatory interaction among biomolecules, b) cell division and death, and c) stochastic cell-state transition (biochemical reaction noise and asymmetric cell division).",
+  "open_question_ko": "세포 내부 조절과 분열·사멸, 상태 전환이 암세포 표현형 분포를 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Jacobian 6 with density 2 gives transformed density 12."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhenotypeTransport.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhenotypeTransport.lean"
+    ],
+    "certificate_script": "certificates/integrative-phenotype-structured-parti-230909569/verify.py",
+    "certificate_json": "certificates/integrative-phenotype-structured-parti-230909569/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regulatory interaction among biomolecules, b) cell division and death, and c) stochastic cell-state transition (biochemical reaction noise and asymmetric cell division).",
+      "label_ko": "세포 내부 조절과 분열·사멸, 상태 전환이 암세포 표현형 분포를 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB48Analysis_v1.0.0.md",
+      "note": "모든 표현형에 같은 사멸률을 적용하면 사멸률은 조성식에서 사라진다. 분열률은 전환을 거친 새 세포 분포를 통해 남는다. 정규화한 방정식에서 두 전환항 모두 원래 밀도 u 대신 변환한 밀도 u_re가 필요하다. 남은 범위는 엔트로피 되먹임과 서로 다른 성장률을 포함한 분포의 시간 경과 및 논문의 비교 실험."
+    },
+    {
+      "id": "proof48",
+      "parent": "root",
+      "label": "PhenotypeTransport proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhenotypeTransport.lean",
+      "note": "정규화한 조성식의 상쇄, 좌표 변환에서 밀도 누락의 반례와 보정."
+    },
+    {
+      "id": "cert48",
+      "parent": "root",
+      "label": "PhenotypeTransport cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/integrative-phenotype-structured-parti-230909569/verify.py",
+      "note": "성장·사멸 및 전환 손실 상쇄와 야코비안 인자."
+    },
+    {
+      "id": "remaining48",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "엔트로피 되먹임과 서로 다른 성장률을 포함한 분포의 시간 경과 및 논문의 비교 실험."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2309.09569",
+    "upstream_id": "arXiv:2309.09569 (math.AP)",
+    "note": "모든 표현형에 같은 사멸률을 적용하면 사멸률은 조성식에서 사라진다. 분열률은 전환을 거친 새 세포 분포를 통해 남는다. 정규화한 방정식에서 두 전환항 모두 원래 밀도 u 대신 변환한 밀도 u_re가 필요하다. 남은 범위는 엔트로피 되먹임과 서로 다른 성장률을 포함한 분포의 시간 경과 및 논문의 비교 실험. docs/TrackB48Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regulatory interaction among biomolecules, b) cell division and death, and c) stochastic cell-state transition (biochemical reaction noise and asymmetric cell division).",
+    "original_statement": "However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regulatory interaction among biomolecules, b) cell division and death, and c) stochastic cell-state transition (biochemical reaction noise and asymmetric cell division).",
+    "original_source": {
+      "citation": "Jules Guilberteau et al. (2023), An integrative phenotype-structured partial differential equation model for the population dynamics of epithelial-mesenchymal transition, arXiv (math.AP)",
+      "authors": [
+        "Jules Guilberteau",
+        "Paras Jain",
+        "Mohit Kumar Jolly",
+        "Nastassia Pouradier Duteil",
+        "Camille Pouchol"
+      ],
+      "year": 2023,
+      "doi": null,
+      "arxiv": "2309.09569",
+      "url": "https://arxiv.org/abs/2309.09569",
+      "target_ref": "arXiv:2309.09569 (math.AP)"
+    },
+    "required_scope": "Entire phenotype distribution under intracellular flow, selection and division-associated transitions, including differing birth rates, simulations, heterogeneity feedback and scaled variables.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regulatory interaction among biomolecules, b) ",
+        "label_ko": "[발달] 미해결 목표: However, it remains unclear how different possible processes interplay in shaping the dynamics of E-M heterogeneity: a) intracellular regula",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2309.09569 (arXiv:2309.09569 (math.AP)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "8d76a975191bb2df2d7b7886997d89584f61ce55f044434cc002dacd1740f9dd",
+    "formal": "정규화한 조성식의 상쇄, 좌표 변환에서 밀도 누락의 반례와 보정.",
+    "certificate": "성장·사멸 및 전환 손실 상쇄와 야코비안 인자.",
+    "analysis": "모든 표현형에 같은 사멸률을 적용하면 사멸률은 조성식에서 사라진다. 분열률은 전환을 거친 새 세포 분포를 통해 남는다.",
+    "source_audit": "정규화한 방정식에서 두 전환항 모두 원래 밀도 u 대신 변환한 밀도 u_re가 필요하다.",
+    "unresolved": "엔트로피 되먹임과 서로 다른 성장률을 포함한 분포의 시간 경과 및 논문의 비교 실험.",
+    "analysis_file": "docs/TrackB48Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "title": "An integrative phenotype-structured partial differential equation model for the population dynamics of epithelial-mesenchymal transition",
+      "cited_by_count": 11,
+      "id": "https://openalex.org/W4408178260",
+      "doi": "https://doi.org/10.1038/s41540-025-00502-4"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "interstitial-fluid-flow-drug-nalpone0070395",
+  "title": "Interstitial fluid flow and drug delivery in vascularized tumors: a computational model",
+  "title_ko": "종양의 간질압과 혈관을 통한 약물 유입",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Michael Welter & Heiko Rieger (2013), Interstitial fluid flow and drug delivery in vascularized tumors: a computational model, PloS one",
+    "authors": [
+      "Michael Welter",
+      "Heiko Rieger"
+    ],
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0070395",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0070395",
+    "target_ref": "PloS one · PMID:23940570 · PMC3734291, Eqs 12–13 and 20–23"
+  },
+  "biological_context": "Interstitial fluid is a solution that bathes and surrounds the human cells and provides them with nutrients and a way of waste removal. It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors, but the complex interplay of extravasation, permeabilities, vascular heterogeneities and diffusive and convective drug transport remains…",
+  "biological_context_ko": "혈관 투과도가 커질 때와 림프 배출이 줄 때 간질압은 같이 오를 수 있지만 유입량은 반대로 변한다.",
+  "mathematical_statement": "It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors, but the complex interplay of extravasation, permeabilities, vascular heterogeneities and diffusive and convective drug transport remains poorly understood.",
+  "equations": [
+    "Qv=a(P−p), Ql=b(L−p)",
+    "Qv=ab(P−L)/(a+b)"
+  ],
+  "open_question": "It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors, but the complex interplay of extravasation, permeabilities, vascular heterogeneities and diffusive and convective drug transport remains poorly understood.",
+  "open_question_ko": "간질압력이 올라가면 혈관에서 종양으로 들어가는 약물도 항상 줄어드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "P=2,L=0,a=b=1 gives p=1,Qv=1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorPressureFlux.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorPressureFlux.lean"
+    ],
+    "certificate_script": "certificates/interstitial-fluid-flow-drug-nalpone0070395/verify.py",
+    "certificate_json": "certificates/interstitial-fluid-flow-drug-nalpone0070395/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors, but the complex interplay of extravasation, permeabilities, vascular heterogeneities and diffusive and convective drug transport remains poorly understood.",
+      "label_ko": "간질압력이 올라가면 혈관에서 종양으로 들어가는 약물도 항상 줄어드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB48Analysis_v1.0.0.md",
+      "note": "혈관 투과도가 커질 때와 림프 배출이 줄 때 간질압은 같이 오를 수 있지만 유입량은 반대로 변한다. 압력 하나로 약물 전달을 판정할 수 없다는 논문의 해석과 일치한다. 남은 범위는 이질적인 혈관망과 세포 내 축적까지 포함한 공간·시간 분포."
+    },
+    {
+      "id": "proof48",
+      "parent": "root",
+      "label": "TumorPressureFlux proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorPressureFlux.lean",
+      "note": "국소 유량 평형과 같은 압력 상승에서 유량이 반대로 변하는 두 반례."
+    },
+    {
+      "id": "cert48",
+      "parent": "root",
+      "label": "TumorPressureFlux cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/interstitial-fluid-flow-drug-nalpone0070395/verify.py",
+      "note": "혈관·림프 전도도별 압력 및 유량 민감도."
+    },
+    {
+      "id": "remaining48",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "이질적인 혈관망과 세포 내 축적까지 포함한 공간·시간 분포."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0070395",
+    "upstream_id": "PloS one · PMID:23940570",
+    "note": "혈관 투과도가 커질 때와 림프 배출이 줄 때 간질압은 같이 오를 수 있지만 유입량은 반대로 변한다. 압력 하나로 약물 전달을 판정할 수 없다는 논문의 해석과 일치한다. 남은 범위는 이질적인 혈관망과 세포 내 축적까지 포함한 공간·시간 분포. docs/TrackB48Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors, but the complex interplay of extravasation, permeabilities, vascular heterogeneities and diffusive and convective drug transport remains poorly understood.",
+    "original_statement": "It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors, but the complex interplay of extravasation, permeabilities, vascular heterogeneities and diffusive and convective drug transport remains poorly understood.",
+    "original_source": {
+      "citation": "Michael Welter & Heiko Rieger (2013), Interstitial fluid flow and drug delivery in vascularized tumors: a computational model, PloS one",
+      "authors": [
+        "Michael Welter",
+        "Heiko Rieger"
+      ],
+      "year": 2013,
+      "doi": "10.1371/journal.pone.0070395",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0070395",
+      "target_ref": "PloS one · PMID:23940570"
+    },
+    "required_scope": "Coupled tissue, vascular, lymphatic, drug transport and sequestration model with local flux reversal, including distributed heterogeneous delivery.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distribution of therapeutic agents in solid tumors",
+        "label_ko": "[종양] 미해결 목표: It is generally believed that elevated tumor interstitial fluid pressure (IFP) is partly responsible for the poor penetration and distributi",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pone.0070395 (PloS one · PMID:23940570). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "b17674936c7712514532689b29b1c5a95a52aac2d96caeedc48c1f735a481af0",
+    "formal": "국소 유량 평형과 같은 압력 상승에서 유량이 반대로 변하는 두 반례.",
+    "certificate": "혈관·림프 전도도별 압력 및 유량 민감도.",
+    "analysis": "혈관 투과도가 커질 때와 림프 배출이 줄 때 간질압은 같이 오를 수 있지만 유입량은 반대로 변한다.",
+    "source_audit": "압력 하나로 약물 전달을 판정할 수 없다는 논문의 해석과 일치한다.",
+    "unresolved": "이질적인 혈관망과 세포 내 축적까지 포함한 공간·시간 분포.",
+    "analysis_file": "docs/TrackB48Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 114,
+      "rcr": 3.631995289771407,
+      "pmid": "23940570",
+      "pmc": "PMC3734291"
+    }
+  }
+}
