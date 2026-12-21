@@ -172,4 +172,38 @@ theorem solution_notch_wnt_yap_monotonicity : TargetNotchWntYAPMonotonicity := b
     have hta1p : 0 ≤ wTA1 ^ n := pow_nonneg hta1 n
     exact div_lt_div_of_pos_left hwP (by linarith) (by linarith)
 
+/- PMC12485183, (8)–(11)
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC12485183.1/PMC12485183.1.xml -/
+
+theorem solution_notch_projection (n : ℕ) (x d b a s t y : ℝ)
+    (hx : 0 ≤ x) (hs : 0 ≤ s) (ht : 0 ≤ t) (hy : 0 ≤ y) :
+    d*x = b + a*(s/(1+x^n))^n /
+      (1+(s/(1+x^n))^n+(t/(1+x^n))^n+(y/(1+x^n))^n) ↔
+    reducedNotch n x d b a s t y = 0 := by
+  have h : 0 < (1+x^n)^n := by positivity
+  have hp : 0 < 1+(s/(1+x^n))^n+(t/(1+x^n))^n+(y/(1+x^n))^n := by positivity
+  rw [← sub_eq_iff_eq_add', eq_div_iff hp.ne']
+  unfold reducedNotch
+  simp only [div_pow]
+  field_simp
+  constructor <;> intro e <;> linarith only [e]
+
+theorem solution_quartic_imaginary (A B C D : ℝ) (ha : 0 < A) :
+    (∃ z : ℝ, 0 < z ∧ z^2-B*z+D = 0 ∧ C = A*z) ↔
+      0 < C ∧ hopfMinor A B C D = 0 := by
+  unfold hopfMinor
+  constructor
+  · rintro ⟨z,hz,he,rfl⟩
+    exact ⟨mul_pos ha hz, by linear_combination -A^2 * he⟩
+  · rintro ⟨hc,he⟩
+    refine ⟨C/A, div_pos hc ha, ?_, (mul_div_cancel₀ C ha.ne').symm⟩
+    field_simp
+    linarith only [he]
+
+theorem solution_transverse_pair (A B C D z r : ℝ)
+    (hz : z^2-B*z+D = 0) (hc : C = A*z) :
+    r^4+A*r^3+B*r^2+C*r+D = (r^2+z)*(r^2+A*r+B-z) := by
+  rw [hc]
+  linear_combination hz
+
 end BioProblems.Proofs.EpidermalStemnessNotch

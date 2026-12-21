@@ -162,4 +162,13 @@ theorem nonvacuous :
   · unfold tr2 J3_11; norm_num
   · unfold det2 J3_11; norm_num
 
+/- PMC10217192, (1)–(3), (4)–(6)
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC10217192.1/PMC10217192.1.xml -/
+
+/-- D = sigma²/2. Scores of the multiplicative model 1 on each open half-plane. -/
+noncomputable def logSlope (D M m : ℝ) := (M^2-D-m^2)/(D*m)
+noncomputable def centerXi (D M : ℝ) := 1-M^2-D
+
+theorem noise_example : logSlope 1 2 1 = 2 := by norm_num [logSlope]
+
 end BioProblems.Statements.SelfRegulatedStemCellSymmetryBreaking

@@ -204,4 +204,18 @@ theorem nonvacuous :
   refine ⟨1000, 1000, 1 / 10, 1 / 20, 1 / 2, 1, 1 / 5, 1 / 10, 1 / 10, ?_⟩
   norm_num
 
+/- PMC13789009, (1)–(2), (25), combined proliferation and discussion
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC13789009.1/PMC13789009.1.xml -/
+
+/-- Shared capacities one, variable order Q1,A1,Q2,A2. -/
+noncomputable def pairedField (q a r b : ℝ) : ℝ × ℝ × ℝ × ℝ :=
+  let x := 1-a-b
+  let y := 1-q-r
+  let f := 4*y*a-x*q
+  let g := 4*y*b-16*x*r
+  (f, -f+x*(2*a+q/4)-5*a/3, g, -g+x*(b+8*r)-5*b/3)
+
+theorem paired_example : pairedField 0 0 0 0 = (0,0,0,0) := by
+  norm_num [pairedField]
+
 end BioProblems.Statements.LeukemicStemCellNicheEquivalence

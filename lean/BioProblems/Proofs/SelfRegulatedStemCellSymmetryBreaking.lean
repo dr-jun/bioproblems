@@ -207,4 +207,31 @@ theorem solution_published_stability_and_positivity_errata_audit :
       rw [mul_pos_iff_of_pos_right hpos]
       constructor <;> intro h <;> linarith
 
+/- PMC10217192, (1)–(3), (4)–(6)
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC10217192.1/PMC10217192.1.xml -/
+
+theorem solution_stationary_current (D M m y G : ℝ) (hd : 0 < D) (hm : m ≠ 0) (hg : 0 < G) :
+    (1-y-m^2)*m - D*(2*m+m^2*logSlope D M m) = (centerXi D M-y)*m ∧
+    (centerXi D M-y)*(1+m*logSlope D M m) +
+      G*(m^2-M^2)*((centerXi D M-y)/(G*D)) = 0 := by
+  unfold logSlope centerXi
+  constructor <;> field_simp <;> ring
+
+theorem solution_modal_change (D M m : ℝ) (hd : 0 < D) (hm : 0 < m) :
+    (0 < logSlope D M m ↔ D+m^2 < M^2) ∧
+    (logSlope D M m = 0 ↔ D+m^2 = M^2) ∧
+    (logSlope D M m < 0 ↔ M^2 < D+m^2) := by
+  unfold logSlope
+  rw [lt_div_iff₀ (mul_pos hd hm), div_eq_iff (mul_pos hd hm).ne',
+    div_lt_iff₀ (mul_pos hd hm)]
+  constructor
+  · constructor <;> intro h <;> linarith
+  constructor <;> constructor <;> intro h <;> linarith
+
+theorem solution_boundary_loss (G M m : ℝ) (hG : 0 < G) (hm : m^2 < M^2) :
+    G*(m^2-M^2) < 0 := mul_neg_of_pos_of_neg hG (sub_neg.mpr hm)
+
+theorem solution_action_gap (v u r : ℝ) :
+    (v+u+r)^2/4 - (u*v+u*r) = (v-u+r)^2/4 := by ring
+
 end BioProblems.Proofs.SelfRegulatedStemCellSymmetryBreaking

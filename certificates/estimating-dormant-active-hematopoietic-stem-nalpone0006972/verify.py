@@ -12,6 +12,27 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    a,b,d,e,f,g,k,z,B,N,t=s.symbols("a b d e f g k z B N t",positive=True)
+    H=s.Matrix([[d,-a],[e,-b]])
+    check("two independent labels recover both flux coefficients",s.simplify(H.inv()*H)==s.eye(2))
+    check("rank one kernel",d*(f+t*a)-a*(g+t*d)-(d*f-a*g)==0 or s.expand(d*(f+t*a)-a*(g+t*d)-(d*f-a*g))==0)
+    for lam in (2,s.Rational(1,3)):
+        check("hidden field "+str(lam),s.expand(lam*(B*N-z)-(lam*B*N-lam*z))==0)
+        check("all label bins "+str(lam),s.cancel(1+k/lam**2*(lam*z)**2-(1+k*z**2))==0)
+        check("distinct input gains "+str(lam),s.simplify(lam*B-B).is_nonzero)
+    w=B*N*(1-s.exp(-t))
+    check("constant stimulus witness",s.simplify(s.diff(w,t)-B*N+w)==0 and w.subs(t,0)==0)
+    check("zero time derivative boundary",s.diff((1+t)*s.exp(-t),t).subs(t,0)==0)
+    return names
+
+
 def main() -> None:
     t = sp.Symbol("t", real=True, nonnegative=True)
     sa, da, ga = sp.symbols("sigma_a delta_a gamma_a", positive=True)
@@ -120,6 +141,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

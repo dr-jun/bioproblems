@@ -350,4 +350,48 @@ theorem solution_two_pop_biexponential_dormant_dominance :
       simpa using hlim
     · exact htend_ratio
 
+/- PMC2745578, Methods (1)–(4), XML graphics e102, e104, e110, e112 and Discussion
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC2745578.1/PMC2745578.1.xml -/
+
+theorem solution_two_barcodes (d a e b f g u v : ℝ)
+    (hr : d * b - a * e ≠ 0)
+    (h₁ : transferFlux d a f g = transferFlux d a u v)
+    (h₂ : transferFlux e b f g = transferFlux e b u v) :
+    f = u ∧ g = v := by
+  unfold transferFlux at *
+  constructor
+  · apply sub_eq_zero.mp
+    apply (mul_eq_zero.mp (show (d*b-a*e)*(f-u) = 0 by
+      linear_combination b * h₁ - a * h₂)).resolve_left hr
+  · apply sub_eq_zero.mp
+    apply (mul_eq_zero.mp (show (d*b-a*e)*(g-v) = 0 by
+      linear_combination e * h₁ - d * h₂)).resolve_left hr
+
+theorem solution_niche_gain (z : ℝ → ℝ) (t b input k d a f : ℝ)
+    (h : HasDerivAt z (b * input - z t) t) :
+    HasDerivAt (fun s => 2 * z s) ((2*b) * input - 2 * z t) t ∧
+    transferFlux d a f (returnRate (4*k) (z t)) =
+    transferFlux d a f (returnRate k (2*z t)) := by
+  constructor
+  · rw [show 2*b*input-2*z t = 2*(b*input-z t) by ring]
+    exact h.const_mul 2
+  · unfold transferFlux returnRate
+    ring
+
+theorem solution_identifiable_product (u v w p q : ℝ)
+    (h : w ≠ 0) :
+    returnRate u (p*w) = returnRate v (q*w) ↔ u*p^2 = v*q^2 := by
+  unfold returnRate
+  simp only [mul_pow, ← mul_assoc, add_right_inj, mul_left_inj' (pow_ne_zero 2 h)]
+
+theorem solution_rank_defect (d a f g t : ℝ) :
+    transferFlux d a (f+t*a) (g+t*d) = transferFlux d a f g := by
+  unfold transferFlux
+  ring
+
+theorem solution_scaled_family (r k z : ℝ) (hr : 0 < r) :
+    returnRate (k/r^2) (r*z) = returnRate k z := by
+  unfold returnRate
+  field_simp
+
 end BioProblems.Proofs.HSCDormantActiveBrdUKinetics

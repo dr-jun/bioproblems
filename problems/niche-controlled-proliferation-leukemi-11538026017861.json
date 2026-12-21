@@ -23,7 +23,7 @@
     "doi": "10.1007/s11538-026-01786-1",
     "arxiv": null,
     "url": "https://doi.org/10.1007/s11538-026-01786-1",
-    "target_ref": "Bull Math Biol (2026) · PMID:43066859 · PMC13789009"
+    "target_ref": "Bull Math Biol (2026) · PMID:43066859 · PMC13789009 · PMC13789009, (1)–(2), (25), combined proliferation and discussion"
   },
   "biological_context": "In acute myeloid leukemia (AML), normal hematopoietic stem cells (HSCs) and leukemic stem cells (LSCs) compete for bone-marrow niche spaces while cycling between drug-insensitive quiescent (Q) and chemotherapy-sensitive proliferative (A) states. Harnisch et al. (2026) compared quiescence-independent proliferation (Hoffmann model), quiescence-dependent proliferation (reduced Pedersen model), and a unified combined-proliferation ODE across 275 AML patients' minimal residual disease trajectories.",
   "biological_context_ko": "급성골수성백혈병(AML)에서 정상 조혈줄기세포(HSC)와 백혈병 줄기세포(LSC)는 항암제 내성 휴지 상태(Q)와 약물 민감 증식 상태(A)를 오가며 골수 니치 수용능력을 두고 경쟁합니다. Harnisch 등(2026)은 휴지 독립 증식(Hoffmann), 휴지 의존 증식(축약 Pedersen), 그리고 두 기전을 결합한 통합 모형을 275명 AML 환자의 미세잔존질환(MRD) 궤적과 함께 비교·분석했습니다.",
@@ -32,7 +32,8 @@
     "Hoffmann & Pedersen competitive exclusion:  E_n LAS  ⟺  α_n > α_l   (d₀ = (1-α_n) t_{QA,l} p_{A,l} (α_n - α_l)  or  t_{QA,l} t_{AQ,l} p_{A,l} (α_n - α_l))",
     "Audit Eq. (29):  d₁^{exact} - d₁^{pub} = t_{AQ,l} (1 - α_l) (p_{A,l} - p_{A,n})   (Eq. 29 misprints p_{A,n} for p_{A,l})",
     "Unified Model (Eq. 25):  u(0) = α K_A² K_Q t_{QA},  u(K_A) = -K_A³ t_{AQ} (d_A + c) < 0  ⟹  ∃! (N_Q*, N_A*) ∈ (0,K_Q)×(0,K_A)  ∀ α > 0",
-    "Dulac–Bendixson (Eq. 40):  ∇·((N_Q N_A)⁻¹ X) = -p_A/(K_A N_Q) - (p_Q+1)t_{QA}/N_A² - t_{AQ}/N_Q² < 0  on ℝ_{>0}²"
+    "Dulac–Bendixson (Eq. 40):  ∇·((N_Q N_A)⁻¹ X) = -p_A/(K_A N_Q) - (p_Q+1)t_{QA}/N_A² - t_{AQ}/N_Q² < 0  on ℝ_{>0}²",
+    "det B=vx(L−px−wuy)"
   ],
   "open_question": "Establishing global asymptotic stability (excluding multistability or heteroclinic cycles) and optimal pulsed-chemotherapy schedules `c(t)` for the full 4-dimensional two-clone Unified Combined-Proliferation competition system remains open.",
   "open_question_ko": "정상·백혈병 두 클론이 동시에 경쟁하는 4차원 통합 결합증식 모형의 전역 점근안정성(다중안정·이종궤도 배제)과 최적 펄스 항암 투약 스케줄 `c(t)` 규명은 미해결입니다.",
@@ -57,8 +58,8 @@
       "label_ko": "AML·조혈줄기세포 골수 니치 동역학적 동치성, 둘락-벤딕손 비진동 및 식(18·20·29) 오식 감사",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Full monoclonal stability, two-clone competitive exclusion equivalence, Eqs. (18)/(20)/(29) errata audit, unified equilibrium uniqueness, and Dulac-Bendixson criterion proved in Lean 4 & SymPy; 4D two-clone unified global stability and pulsed chemotherapy control remain open."
+      "artifact": "docs/TrackB34Analysis_v1.0.0.md",
+      "note": "두 계통이 같은 공간을 두고 경쟁할 때 안정한 평형 두 개가 공존해 한 평형으로의 전역 수렴은 실패한다. 전역 수렴의 일반 주장은 반증했다. 주기적 투약의 최적화는 비용과 허용 제어 조건을 포함해 남는다."
     },
     {
       "id": "H1",
@@ -85,17 +86,49 @@
       "parent": "root",
       "label": "Global stability and optimal pulsed chemotherapy scheduling c(t) for the 4D two-clone unified AML/HSC model",
       "label_ko": "4차원 두 클론 통합 AML/HSC 모형의 전역 안정성 및 최적 펄스 항암 투약 c(t) 해석",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Open stem-cell oncology modeling problem from Harnisch et al. (2026)."
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB34Analysis_v1.0.0.md",
+      "note": "두 계통이 같은 공간을 두고 경쟁할 때 안정한 평형 두 개가 공존해 한 평형으로의 전역 수렴은 실패한다. 전역 수렴의 일반 주장은 반증했다. 주기적 투약의 최적화는 비용과 허용 제어 조건을 포함해 남는다."
+    },
+    {
+      "id": "formal34",
+      "parent": "root",
+      "label": "LeukemicStemCellNicheEquivalence",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukemicStemCellNicheEquivalence.lean",
+      "note": "두 평형, 특성식의 모든 복소근에 대한 실수부 부호, 침입 조건"
+    },
+    {
+      "id": "check34",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/niche-controlled-proliferation-leukemi-11538026017861/verify.py",
+      "note": "4차원 벡터장 미분과 두 특성식 및 고윳값"
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
@@ -105,5 +138,44 @@
     "note": "Original BioProblems formal proof & published-formula audit of Harnisch et al. (2026) Bull Math Biol (PMC13789009), authored by @dr-jun."
   },
   "created_at": "2026-12-17",
-  "updated_at": "2026-12-17"
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Establishing global asymptotic stability (excluding multistability or heteroclinic cycles) and optimal pulsed-chemotherapy schedules `c(t)` for the full 4-dimensional two-clone Unified Combined-Proliferation competition system remains open.",
+    "original_statement": "For all three stem-cell niche ODE models in Harnisch et al. (2026) (Eqs. 1–2, 8–29, and Appendix A Eqs. A1–A6): (1) **Monoclonal Equilibria & Routh–Hurwitz Stability Equivalence**: prove for both the Hoffmann model (`α = (p_A - d_A - c)/p_A`) and the reduced Pedersen model (`α = (p_A t_{AQ} - d_A - c)/(p_A t_{AQ})`) that `E₀ = (0,0)` is LAS for `α < 0` and a saddle for `α > 0`, while the positive equilibrium `E_C` exists uniquely and is LAS (`c₁ > 0, c₀ > 0`) for all `0 < α < 1`; (2) **Two-Clone Competitive Exclusion Equivalence & Published Typo Audit (Eqs. 18, 20, 29)**: prove in BOTH models that the leukemic invasion block `B_n` at the normal-dominance equilibrium `E_n` is Hurwitz-stable (`det B_n > 0 ∧ -tr B_n > 0`) **if and only if** `α_n > α_l`; simultaneously audit two published typos: (i) Hoffmann Eqs. (18) & (20) print `(1 - α₁)` instead of `(1 - α_n)` in `B_n` and `d₁` (exact discrepancy `K_Q t_{AQ,l} t_{QA,n} (α₁ - α_n) / (α_n K_A t_{AQ,n} + (1 - α_n) K_Q t_{QA,n})`); (ii) Reduced Pedersen Eq. (29) prints `p_{A,n}` instead of `p_{A,l}` in `d₁` (exact discrepancy `d₁^{exact} - d₁^{pub} = t_{AQ,l} (1 - α_l) (p_{A,l} - p_{A,n}) ≠ 0` whenever `p_{A,l} ≠ p_{A,n}`); (3) **Unified Combined-Proliferation Model Equilibrium Uniqueness & Dulac–Bendixson Theorem (Eq. 25, Appendix A)**: prove `u(0) = α K_A² K_Q t_{QA}` and `u(K_A) = -K_A³ t_{AQ} (d_A + c) < 0` guarantee a **unique** positive equilibrium `(N_Q*, N_A*) ∈ (0, K_Q) × (0, K_A)` iff `α = p_A + t_{AQ} p_Q - (d_A + c) > 0` across all signs of `κ = t_{AQ} K_A - t_{QA} K_Q`, and prove via exact `HasDerivAt` that the Dulac divergence `∇ · (φ X)` with `φ = 1/(N_Q N_A)` equals `-p_A/(K_A N_Q) - (p_Q + 1) t_{QA}/N_A² - t_{AQ}/N_Q² < 0` everywhere on `ℝ_{>0}²`, precluding periodic orbits.",
+    "original_source": {
+      "citation": "Harnisch C, Uschner F, Roeder I, Glauche I, Fassoni AC (2026), Niche-Controlled Proliferation of Leukemic Stem Cells: Insights from Integrative Modeling Approaches, Bulletin of Mathematical Biology (PMC13789009)",
+      "authors": [
+        "C. Harnisch",
+        "F. Uschner",
+        "I. Roeder",
+        "I. Glauche",
+        "A. C. Fassoni"
+      ],
+      "year": 2026,
+      "doi": "10.1007/s11538-026-01786-1",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s11538-026-01786-1",
+      "target_ref": "Bull Math Biol (2026) · PMID:43066859 · PMC13789009"
+    },
+    "location": "PMC13789009, (1)–(2), (25), combined proliferation and discussion",
+    "scope": "4차원 결합 증식 경쟁에서 공동 수용량과 경쟁, 전역 안정성, 주기적 제어 문제를 구분한다. 기존 단일 계통 결과를 그대로 보존한다.",
+    "original_api_sha256": "898b6462c71d3804e95f7a5a1a6c32219bfcd107ceb6a20d5d27f1ab2107a24f",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13789009.1/PMC13789009.1.xml",
+    "source_sha256": "a7f22c5c93ca3d6f57eea26c51f24278909a432c890b8ff69a66bf615043349a",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=43066859",
+      "citations": 0,
+      "relative_citation_ratio": null,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-21T05:03:08.650715+00:00",
+    "analysis": "docs/TrackB34Analysis_v1.0.0.md",
+    "remaining": "전역 수렴의 일반 주장은 반증했다. 주기적 투약의 최적화는 비용과 허용 제어 조건을 포함해 남는다.",
+    "formal_scope": "두 평형, 특성식의 모든 복소근에 대한 실수부 부호, 침입 조건",
+    "certificate_scope": "4차원 벡터장 미분과 두 특성식 및 고윳값",
+    "study_type": "model extension and independent audit of published equations",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 두 계통이 같은 공간을 두고 경쟁할 때 안정한 평형 두 개가 공존해 한 평형으로의 전역 수렴은 실패한다."
+  }
 }

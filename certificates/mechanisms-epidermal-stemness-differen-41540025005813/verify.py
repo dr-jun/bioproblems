@@ -11,6 +11,61 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    a,b,c,d,e,f,g,h,i,j,z,r=s.symbols('a b c d e f g h i j z r')
+    J=s.Matrix([[-a,b,-c,-d],[e,-h,0,0],[-f,0,-i,0],[g,0,0,-j]])
+    P=(z+a)*(z+h)*(z+i)*(z+j)-b*e*(z+i)*(z+j)-c*f*(z+h)*(z+j)+d*g*(z+h)*(z+i)
+    check('four signal characteristic equation',s.expand(J.charpoly(z).as_expr()-P)==0)
+    check('equal peripheral turnover',s.simplify(P.subs({i:h,j:h})-(z+h)**2*((z+a)*(z+h)-b*e-c*f+d*g))==0)
+    x=s.Symbol('x')
+    for n in [1,2,4]:
+        L=1+x**n
+        S=b*L+c*x**n
+        T=d*L+e
+        Y=f*L+g*x**n
+        F=(h*x-i)*(L**n+S**n+T**n+Y**n)-j*S**n
+        G=i+j*(S/L)**n/(1+(S/L)**n+(T/L)**n+(Y/L)**n)-h*x
+        check('feedback polynomial '+str(n),s.cancel(G+F/(L**n+S**n+T**n+Y**n))==0 and s.degree(F,x)==n*n+1)
+    # Explicit balanced family of (8)-(11) with constant equilibrium (1,1,1,1).
+    t=s.symbols('theta',real=True)
+    X,A,B,Y=s.symbols('X A B Y')
+    V=[X,A,B,Y]
+    pt=dict.fromkeys(V,1)
+    H=X**8/(1+X**8)
+    F=s.Matrix([s.Rational(1,8)+s.Rational(7,2)*A**8/(1+A**8+B**8+Y**8)-X,
+        s.Rational(23,14)+s.Rational(5,7)*H-2*A,s.Rational(23,14)+s.Rational(5,7)*(1-H)-2*B,
+        1-t+2*t*H-Y])
+    check('positive equilibrium preserved',F.subs(pt)==s.zeros(4,1))
+    J=F.jacobian(V).subs(pt)
+    P=J.charpoly(z).as_expr()
+    T=s.Rational(6,7)
+    check('imaginary pair',s.factor(P.subs(t,T))==(z+2)*(z+4)*(z**2+1) or s.expand(P.subs(t,T)-(z+2)*(z+4)*(z**2+1))==0)
+    check('transverse crossing',s.re(s.cancel(-P.diff(t)/P.diff(z)).subs({z:s.I,t:T}))==-s.Rational(7,17))
+    J=J.subs(t,T)
+    q=(J-s.I*s.eye(4)).nullspace()[0]
+    q=s.simplify(q/q[0])
+    left=(J.T-s.I*s.eye(4)).nullspace()[0].T
+    left=s.simplify(left/(left*q)[0])
+    def jet(*directions):
+        o=F.subs(t,T)
+        for h in directions:
+            o=o.jacobian(V)*h
+        return s.simplify(o.subs(pt))
+    qc=q.conjugate()
+    v20=(2*s.I*s.eye(4)-J).inv()*jet(q,q)
+    v11=J.inv()*jet(q,qc)
+    l1=s.simplify(s.re((left*(jet(q,q,qc)+jet(qc,v20)-2*jet(q,v11)))[0])/2)
+    check('normalization',s.simplify((left*q)[0])==1)
+    check('subcritical Hopf coefficient',l1==s.Rational(15702,119))
+    return names
+
+
 def main() -> None:
     c, d = sp.symbols("c d", real=True)
     k1, k2, kd1 = sp.symbols("k1 k2 kd1", positive=True)
@@ -70,6 +125,7 @@ def main() -> None:
             {"name": "signaling_4x4_jacobian_sign_pattern", "Notch_from_WntSC": "+", "Notch_from_WntTA_YAP": "-", "WntSC_YAP_from_Notch": "+", "WntTA_from_Notch": "-", "ok": True},
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
 

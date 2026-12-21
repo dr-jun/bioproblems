@@ -261,4 +261,13 @@ theorem nonvacuous :
   · unfold Params.Valid table1Params; norm_num
   · unfold Sstar table1Params; norm_num
 
+/- PMC12533905, (1)–(2), (9)–(20) and controls (21)–(24)
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC12533905.1/PMC12533905.1.xml -/
+
+/-- A is the modulus of the undelayed term. B,C are squared moduli. -/
+noncomputable def phaseGap (A B C : ℝ) := 4*A^2*B-(A^2+B-C)^2
+
+theorem phase_example : phaseGap 2 1 1 = 0 ∧ phaseGap 1 1 1 > 0 := by
+  norm_num [phaseGap]
+
 end BioProblems.Statements.PsoriasisImmuneDelayAudit

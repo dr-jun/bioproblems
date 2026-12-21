@@ -339,4 +339,36 @@ theorem solution_unified_model_equilibrium_and_dulac :
           -(tAQ / NQ ^ 2 + pA / (KA * NQ) + (pQ + 1) * tQA / NA ^ 2) := by ring
       linarith
 
+/- PMC13789009, (1)–(2), (25), combined proliferation and discussion
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC13789009.1/PMC13789009.1.xml -/
+
+theorem solution_two_sinks_equilibria :
+    pairedField (2/3) (1/3) 0 0 = (0,0,0,0) ∧
+    pairedField 0 0 (1/3) (2/3) = (0,0,0,0) ∧
+    (2/3 : ℝ) ≠ 0 := by norm_num [pairedField]
+
+theorem solution_sink_blocks (z : ℂ) (h :
+    (6*z^2+31*z+12)*(9*z^2+117*z+32) = 0 ∨
+    (3*z^2+62*z+48)*(9*z^2+36*z+1) = 0) : z.re < 0 := by
+  by_contra! hh
+  rcases h with h | h <;> rcases mul_eq_zero.mp h with he | he
+  all_goals
+    have hr := congrArg Complex.re he
+    have hi := congrArg Complex.im he
+    norm_num [pow_two, Complex.add_re, Complex.add_im, Complex.mul_re,
+      Complex.mul_im] at hr hi
+    have hz : z.im = 0 := by
+      rcases lt_trichotomy z.im 0 with hn | hn | hn
+      · nlinarith [mul_nonpos_of_nonneg_of_nonpos hh hn.le]
+      · exact hn
+      · nlinarith [mul_nonneg hh hn.le]
+    rw [hz] at hr
+    nlinarith [sq_nonneg z.re]
+
+theorem solution_invasion_test (u v x y p w loss : ℝ) (hv : 0 < v) (hx : 0 < x) :
+    (-v*x) * (-u*y+p*x-loss) - u*y*((1+w)*v*x) > 0 ↔ p*x+w*u*y < loss := by
+  rw [show -v*x*(-u*y+p*x-loss)-u*y*((1+w)*v*x) =
+    v*x*(loss-(p*x+w*u*y)) by ring]
+  exact (mul_pos_iff_of_pos_left (mul_pos hv hx)).trans sub_pos
+
 end BioProblems.Proofs.LeukemicStemCellNicheEquivalence

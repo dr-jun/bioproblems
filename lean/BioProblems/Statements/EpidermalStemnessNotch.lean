@@ -171,4 +171,16 @@ theorem nonvacuous : ∃ p : EpidermalParams, dCrit p = 5 := by
   unfold dCrit
   norm_num
 
+/- PMC12485183, (8)–(11)
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC12485183.1/PMC12485183.1.xml -/
+
+/-- Cleared target for the scalar Notch equilibrium after the 3 peripheral balances. -/
+noncomputable def reducedNotch (n : ℕ) (x d b a s t y : ℝ) :=
+  (d*x-b)*((1+x^n)^n+s^n+t^n+y^n)-a*s^n
+
+noncomputable def hopfMinor (A B C D : ℝ) := C*(A*B-C)-A^2*D
+
+theorem notch_example : reducedNotch 1 1 1 0 5 1 1 1 = 0 := by
+  norm_num [reducedNotch]
+
 end BioProblems.Statements.EpidermalStemnessNotch

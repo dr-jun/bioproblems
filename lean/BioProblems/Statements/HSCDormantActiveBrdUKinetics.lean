@@ -215,4 +215,15 @@ theorem nonvacuous :
   · unfold lrcFraction
     simp [Finset.sum_range_succ]
 
+/- PMC2745578, Methods (1)–(4), XML graphics e102, e104, e110, e112 and Discussion
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC2745578.1/PMC2745578.1.xml -/
+
+/-- Exchange from dormant to active and back within a single labelled cohort. -/
+noncomputable def transferFlux (d a forward backward : ℝ) := d * forward - a * backward
+
+noncomputable def returnRate (k z : ℝ) := 1 + k * z^2
+
+theorem niche_example : returnRate 4 1 ≠ returnRate 1 1 := by
+  norm_num [returnRate]
+
 end BioProblems.Statements.HSCDormantActiveBrdUKinetics

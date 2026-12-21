@@ -23,7 +23,7 @@
     "doi": "10.1371/journal.pone.0006972",
     "arxiv": null,
     "url": "https://doi.org/10.1371/journal.pone.0006972",
-    "target_ref": "PLoS ONE 4(9):e6972 · PMID:19771180 · PMC2745578 · 61 cites · RCR 1.0"
+    "target_ref": "PLoS ONE 4(9):e6972 · PMID:19771180 · PMC2745578 · 61 cites · RCR 1.0 · PMC2745578, Methods (1)–(4), XML graphics e102, e104, e110, e112 and Discussion"
   },
   "biological_context": "Long-term bromodeoxyuridine (BrdU) label-retaining cell (LRC) assays revealed that adult murine hematopoietic stem cells (HSCs) divide far less uniformly than predicted by a single homogeneous pool. van der Wath et al. (2009) coupled multi-division BrdU uptake and chase linear ODE cascades (Eqs. 1–4) with stochastic master-equation simulations over an extended 220-day chase, showing that a two-population model comprising ~40% deeply dormant HSCs (dividing once every ~165 days) feeding ~60% active HSCs (dividing once every ~31 days) explains long-term label retention whereas single-population kinetics fail.",
   "biological_context_ko": "장기 BrdU 표지 유지 세포(LRC) 추적 실험은 성체 마우스 조혈줄기세포(HSC)가 단일 균질 집단이 아님을 시사했습니다. van der Wath 등(2009)은 다중 분열 구획 BrdU 흡수·추적 선형 ODE 연쇄 모형(식 1–4)과 220일 장기 추적 데이터를 결합해, 약 165일 주기로 분열하는 40% 휴면 HSC(d-HSC)가 약 31일 주기로 분열하는 60% 활성 HSC(a-HSC)로 분화·공급하는 2-집단 모형만이 장기 표지 유지를 설명할 수 있음을 규명했습니다.",
@@ -33,7 +33,8 @@
     "f_D = D_tot / (D_tot + A_tot) = (δ_a + γ_a - σ_a) / (δ_d + δ_a + γ_a - σ_a)",
     "A_j(t) = A_0 · ((2 σ_a t)^j / j!) · exp(-λ_a t),   λ_a = σ_a + δ_a + γ_a",
     "L_n(t) = ∑_{j=0}^{n-1} ((2 σ_a t)^j / j!) exp(-2 σ_a t),   dL_n/dt = -2 σ_a ((2 σ_a t)^{n-1}/(n-1)!) exp(-2 σ_a t)",
-    "A_{c0}(t) = A_0 exp(-λ_a t) + (δ_d D_0 / (λ_a - λ_d)) (exp(-λ_d t) - exp(-λ_a t))"
+    "A_{c0}(t) = A_0 exp(-λ_a t) + (δ_d D_0 / (λ_a - λ_d)) (exp(-λ_d t) - exp(-λ_a t))",
+    "g=1+kz², z′=bN−z, (b,k)↦(ρb,k/ρ²)"
   ],
   "open_question": "The piecewise-constant-rate linear ODE cascade assumes stage-wise fixed rates without explicit niche feedback, reversible active-to-dormant return dynamics during injury recovery, or continuous age/division-structured heterogeneity; identifying coupled nonlinear dormant–active HSC niche feedback models uniquely from single-cell lineage barcoding and BrdU data remains open.",
   "open_question_ko": "구간별 상수 비율 선형 ODE 계층은 조혈 니치 피드백, 손상 후 활성 HSC의 휴면 상태 가역 회귀 동역학, 연속적인 분열 이질성을 직접 반영하지 못하므로, 단일세포 계보 바코딩과 BrdU 데이터를 결합해 비선형 휴면-활성 HSC 니치 피드백 모형을 유일하게 동정하는 과제는 여전히 미해결입니다.",
@@ -58,8 +59,8 @@
       "label_ko": "휴면·활성 HSC BrdU 표지 유지 ODE 동역학, 항상성 평형, 해석적 희석 해 및 비선형 니치 피드백",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Exact population conservation, two-population homeostasis dormant fraction, arbitrary-depth Erlang/Poisson chase cascade solution, and bi-exponential dormant tail dominance verified in Lean 4 (L1) and SymPy (L2); reversible active-to-dormant niche feedback identifiability remains open."
+      "artifact": "docs/TrackB34Analysis_v1.0.0.md",
+      "note": "관측되지 않는 틈새 신호의 크기와 복귀 민감도를 따로 알아낼 수 없는 모형을 구성했다. 일반적인 유일 식별은 실패한다. 실제 유한 바코드·BrdU 표본에서 관측 가능한 모형과 복귀율의 식별 범위는 남는다."
     },
     {
       "id": "H1",
@@ -86,17 +87,49 @@
       "parent": "root",
       "label": "Identifiable nonlinear niche-feedback models with reversible active-to-dormant HSC return under stress hematopoiesis",
       "label_ko": "스트레스 조혈 환경에서 활성→휴면 가역 회귀를 포함하는 비선형 니치 피드백 모형의 파라미터 동정",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Open stem-cell kinetics problem highlighted by van der Wath et al. (2009) Discussion."
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB34Analysis_v1.0.0.md",
+      "note": "관측되지 않는 틈새 신호의 크기와 복귀 민감도를 따로 알아낼 수 없는 모형을 구성했다. 일반적인 유일 식별은 실패한다. 실제 유한 바코드·BrdU 표본에서 관측 가능한 모형과 복귀율의 식별 범위는 남는다."
+    },
+    {
+      "id": "formal34",
+      "parent": "root",
+      "label": "HSCDormantActiveBrdUKinetics",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HSCDormantActiveBrdUKinetics.lean",
+      "note": "두 계보의 유일 복원, 계수행렬의 퇴화와 숨은 신호 배율 변환, 식별되는 곱"
+    },
+    {
+      "id": "check34",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/estimating-dormant-active-hematopoietic-stem-nalpone0006972/verify.py",
+      "note": "계보 행렬 역산과 두 배율, 상수 입력의 해 및 추적 초기 경계"
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
@@ -106,5 +139,44 @@
     "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for van der Wath et al. (2009) PLoS ONE HSC BrdU LRC kinetics, authored by @dr-jun."
   },
   "created_at": "2026-12-12",
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "The piecewise-constant-rate linear ODE cascade assumes stage-wise fixed rates without explicit niche feedback, reversible active-to-dormant return dynamics during injury recovery, or continuous age/division-structured heterogeneity; identifying coupled nonlinear dormant–active HSC niche feedback models uniquely from single-cell lineage barcoding and BrdU data remains open.",
+    "original_statement": "For the one-population and two-population n-division linear BrdU uptake and chase ODE cascades (van der Wath et al. 2009, Methods, Eqs. 1–4): (1) prove exact total population conservation ∑_{i=0}^n dA_{u_i}/dt = (σ_a - δ_a - γ_a) A_tot (Eq. 1) and dD_tot/dt = (σ_d - δ_d - γ_d) D_tot, dA_tot/dt = δ_d D_tot + (σ_a - δ_a - γ_a) A_tot (Eq. 3), showing that simultaneous positive two-population homeostasis forces dormant balance σ_d = δ_d + γ_d, a strict active-HSC self-renewal deficit σ_a < δ_a + γ_a, and the exact equilibrium dormant fraction f_D = (δ_a + γ_a - σ_a) / (δ_d + δ_a + γ_a - σ_a) ∈ (0, 1); (2) prove the exact closed-form Erlang-type analytic HasDerivAt solution A_j(t) = A_0 ((2 σ_a t)^j / j!) exp(-λ_a t) for the arbitrary-depth chase cascade (Eq. 2), together with homeostatic Poisson infinite-series normalization (HasSum = 1) and strictly negative telescoping derivative dL_n/dt = -2 σ_a ((2 σ_a t)^{n-1}/(n-1)!) exp(-2 σ_a t) of the label-retaining fraction L_n(t); (3) prove the exact coupled two-population zero-division bi-exponential solution (Eq. 4, j = 0), strict positivity for t ≥ 0, and exact asymptotic dormant dominance (A_0(t) + D_0(t)) / (D_0 exp(-λ_d t)) → 1 + δ_d / (λ_a - λ_d) as t → ∞ whenever λ_d < λ_a.",
+    "original_source": {
+      "citation": "van der Wath RC, Wilson A, Laurenti E, Trumpp A, Liò P (2009), Estimating Dormant and Active Hematopoietic Stem Cell Kinetics through Extensive Modeling of Bromodeoxyuridine Label-Retaining Cell Dynamics, PLoS ONE 4(9):e6972 (PMC2745578)",
+      "authors": [
+        "Richard C. van der Wath",
+        "Anne Wilson",
+        "Elisa Laurenti",
+        "Andreas Trumpp",
+        "Pietro Liò"
+      ],
+      "year": 2009,
+      "doi": "10.1371/journal.pone.0006972",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0006972",
+      "target_ref": "PLoS ONE 4(9):e6972 · PMID:19771180 · PMC2745578 · 61 cites · RCR 1.0"
+    },
+    "location": "PMC2745578, Methods (1)–(4), XML graphics e102, e104, e110, e112 and Discussion",
+    "scope": "원래 두 집단의 BrdU 유입·추적 조건을 유지한다. 추가 질문에 따라 계통 기록과 분열 표지를 관측할 때 휴면 복귀와 비선형 틈새 피드백의 유일 식별 여부를 조사한다. 저자가 설정한 선형 모형과 후속 비선형 모형을 분리한다. 모든 시간에 두 표지 집단을 관측하는 경우와 틈새 자체를 측정하지 않은 경우의 구조적 식별성을 구분한다.",
+    "original_api_sha256": "2648ab9eb69a7a8d9d7c600a8f992dc066d437a9f7193f8f00a6275ee4f6d906",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2745578.1/PMC2745578.1.xml",
+    "source_sha256": "5c99479739cd87dedad8a4b13ebc3d9038785c0685f1d95d3c7b4ea4a66fc3aa",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=19771180",
+      "citations": 61,
+      "relative_citation_ratio": 1.003946914820304,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "stem_cell",
+    "frozen_utc": "2026-12-21T05:03:07.936808+00:00",
+    "analysis": "docs/TrackB34Analysis_v1.0.0.md",
+    "remaining": "일반적인 유일 식별은 실패한다. 실제 유한 바코드·BrdU 표본에서 관측 가능한 모형과 복귀율의 식별 범위는 남는다.",
+    "formal_scope": "두 계보의 유일 복원, 계수행렬의 퇴화와 숨은 신호 배율 변환, 식별되는 곱",
+    "certificate_scope": "계보 행렬 역산과 두 배율, 상수 입력의 해 및 추적 초기 경계",
+    "study_type": "model extension and independent audit of published equations",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 관측되지 않는 틈새 신호의 크기와 복귀 민감도를 따로 알아낼 수 없는 모형을 구성했다."
+  }
 }

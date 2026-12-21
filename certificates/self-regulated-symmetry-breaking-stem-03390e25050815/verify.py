@@ -29,6 +29,29 @@ def first_lyapunov(F_expr, G_expr, x, y, omega):
     )
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    D,m,M,G=s.symbols('D m M G',positive=True)
+    y=s.Symbol('y',real=True)
+    c=1-M**2-D
+    logp=(M**2/D-1)*s.log(m)-m**2/(2*D)-(y-c)**2/(2*D*G)
+    u=(1-y-m**2)*m-D*(2*m+m**2*s.diff(logp,m))
+    v=G*(m**2-M**2)
+    check('probability current',s.simplify(u-m*(c-y))==0)
+    check('stationary forward equation',s.simplify(s.diff(u,m)+u*s.diff(logp,m)+s.diff(v,y)+v*s.diff(logp,y))==0)
+    check('gamma transformation',s.simplify(s.diff(logp-s.log(2*m),m)-2*m*((M**2/(2*D)-1)/m**2-1/(2*D)))==0)
+    check('threshold at the origin',s.simplify(s.diff(logp,m).subs(D,M**2)+m/M**2)==0)
+    check('negative boundary drift',v.subs({m:0,G:1,M:1})==-1)
+    u,r,H=s.symbols('u r H')
+    check('action identity',s.expand((H+u+r)**2/4-u*(H+r)-(H-u+r)**2/4)==0)
+    return names
+
+
 def main() -> None:
     m, xi, G, M, x, y = sp.symbols("m xi G M x y", real=True)
     Gp, Mp = sp.symbols("Gp Mp", positive=True)
@@ -145,6 +168,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

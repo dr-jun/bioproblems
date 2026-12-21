@@ -353,4 +353,60 @@ theorem solution_triple_delayed_jacobian_errata_audit :
     by simp [J0_true, Jtau1_true, Jtau2_true],
     by simp [J0_true, Jtau1_true, Jtau2_true]⟩
 
+/- PMC12533905, (1)–(2), (9)–(20) and controls (21)–(24)
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC12533905.1/PMC12533905.1.xml -/
+
+theorem solution_phase_circle (A B C : ℝ) (ha : 0 < A) :
+    (∃ x y : ℝ, x^2+y^2=B ∧ (A-x)^2+y^2=C) ↔ 0 ≤ phaseGap A B C := by
+  unfold phaseGap
+  constructor
+  · rintro ⟨x,y,hb,hc⟩
+    rw [← hb, ← hc]
+    linarith only [sq_nonneg (2*A*y)]
+  · intro h
+    let x := (A^2+B-C)/(2*A)
+    have hx : 2*A*x = A^2+B-C := by unfold x; field_simp
+    have hy : 0 ≤ B-x^2 := by
+      rw [← hx] at h
+      apply nonneg_of_mul_nonneg_right _ (show 0 < 4*A^2 by positivity)
+      linarith only [h]
+    refine ⟨x, Real.sqrt (B-x^2), ?_, ?_⟩ <;>
+      rw [Real.sq_sqrt hy] <;> linarith
+
+theorem solution_repaired_control (L F U w z : ℝ) (hl : 0 < L)
+    (hw : 0 ≤ w) (hu : w ≤ U) (hz : z = max 0 (min U (F/(2*L)))) :
+    L*(w-z)^2 ≤ (L*w^2-F*w)-(L*z^2-F*z) := by
+  rcases le_total (F/(2*L)) 0 with h | h
+  · rw [hz, max_eq_left (le_trans (min_le_right _ _) h)]
+    have he := (div_le_iff₀ (show 0 < 2*L by positivity)).mp h
+    nlinarith [mul_nonpos_of_nonpos_of_nonneg (show F ≤ 0 by linarith) hw]
+  rcases le_total (F/(2*L)) U with hm | hm
+  · rw [hz, min_eq_right hm, max_eq_right h]
+    apply le_of_eq
+    field_simp
+    ring
+  · rw [hz, min_eq_left hm, max_eq_right (hw.trans hu)]
+    have he := (le_div_iff₀ (show 0 < 2*L by positivity)).mp hm
+    linarith only [mul_nonneg (sub_nonneg.mpr he) (sub_nonneg.mpr hu)]
+
+theorem solution_printed_coefficients :
+    (2 : ℝ)*3*5 ≠ 2*(3+5)*3*5 ∧
+    (max 0 (min 1 ((2 : ℝ)/2))) > 1/2 ∧
+    (1 : ℝ)/(1+1*1) ≠ 1/(1+2*1) := by norm_num
+
+theorem solution_phase_normalization (b c w x y : ℝ) (he : x^2+y^2 = 1) :
+    (b*x+c*w*y)^2+(b*y-c*w*x)^2 = b^2+c^2*w^2 := by
+  linear_combination (b^2+c^2*w^2)*he
+
+theorem solution_phase_errata :
+    ((2:ℝ)^3 ≠ 2^2) ∧ ((1:ℝ)^2+3^2*2^2 ≠ 1^2+3) ∧
+    ((1:ℝ) - 2*3*2^2 + 3^2*2^4 + 4^2*2^2 ≠ 3^2*2^4+4+1) := by
+  norm_num
+
+theorem solution_delayed_sample (g v a b : ℝ) :
+    g*(1-v)*b - g*(1-v)*a = g*(1-v)*(b-a) := by ring
+
+theorem solution_delay_time_counterexample :
+    ((1:ℝ)-1/4)*2 ≠ (1-1/2)*2 := by norm_num
+
 end BioProblems.Proofs.PsoriasisImmuneDelayAudit

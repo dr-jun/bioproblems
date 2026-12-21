@@ -11,6 +11,30 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    q,a,r,b,z=s.symbols('q a r b z')
+    x,y=1-a-b,1-q-r
+    F=[]
+    for Q,A,v,p,w in [(q,a,1,2,s.Rational(1,4)),(r,b,16,1,s.Rational(1,2))]:
+        f=4*y*A-v*x*Q
+        F.extend([f,-f+x*(p*A+v*w*Q)-s.Rational(5,3)*A])
+    F=s.Matrix(F)
+    J=F.jacobian([q,a,r,b])
+    for e,h in [([2,1,0,0],(6*z**2+31*z+12)*(9*z**2+117*z+32)/54),([0,0,1,2],(3*z**2+62*z+48)*(9*z**2+36*z+1)/27)]:
+        point=dict(zip([q,a,r,b],[s.Rational(i,3) for i in e]))
+        check('equilibrium '+str(e),F.subs(point)==s.zeros(4,1))
+        check('characteristic polynomial '+str(e),s.expand(J.subs(point).charpoly(z).as_expr()-h)==0)
+        check('all eigenvalues negative '+str(e),all(t.is_negative for t in J.subs(point).eigenvals()))
+    check('zero net flux on Q capacity',s.simplify((F[0]+F[2]).subs(r,1-q)+(1-a-b)*(q+16*(1-q)))==0)
+    return names
+
+
 def main() -> None:
     tAQ, tQA, KQ, KA, pA, pQ, dA, c = sp.symbols("tAQ tQA KQ KA pA pQ dA c", positive=True)
     NQ, NA = sp.symbols("NQ NA", positive=True)
@@ -110,6 +134,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

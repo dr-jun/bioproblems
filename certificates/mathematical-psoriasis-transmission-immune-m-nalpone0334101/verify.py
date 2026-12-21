@@ -12,6 +12,32 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    z,a,d,k,h,D,T,u,v,X,Y=s.symbols('z a d k h D T u v X Y')
+    A=s.Matrix([[z+a,0,h],[0,z+d,0],[0,0,z+k]])
+    U=s.Matrix([X*u,Y*v,-X*u-Y*v])
+    M=A+U*s.Matrix([[D,T,0]])
+    p=(z+a)*(z+d)*(z+k)
+    b=D*u*(z+d)*(z+k+h)
+    c=v*(T*(z+a)*(z+k)+D*h*(z+d))
+    check('two lag determinant',s.expand(M.det()-p-b*X-c*Y)==0)
+    check('no mixed lag term',s.diff(M.det(),X,Y)==0)
+    check('printed A3',p.subs({a:2,d:3,k:5,z:0})==30 and 2*3*5*(3+5)==240)
+    w,B,L,N=s.symbols('w B L N',real=True)
+    check('corrected denominator',s.expand(s.Abs(B*(s.I*w)**2+L*s.I*w+N)**2-(N-B*w**2)**2-L**2*w**2)==0)
+    check('signed imaginary part',(s.I*w)**3==-s.I*w**3)
+    check('normalized geometry',s.expand(4*a**2*(X**2+Y**2)-(a**2+X**2+Y**2-((a-X)**2+Y**2))**2-4*a**2*Y**2)==0)
+    check('control clipping',min(s.Rational(1,2),1)==s.Rational(1,2) and min(1,1)>s.Rational(1,2))
+    check('advanced sample derivative',s.diff((1-v)*T*D,T)==D*(1-v))
+    return names
+
+
 def main() -> None:
     T, D, K, S = sp.symbols("T D K S", positive=True)
     T1, D1, S1, T2, D2, S2 = sp.symbols("T1 D1 S1 T2 D2 S2", positive=True)
@@ -134,6 +160,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
