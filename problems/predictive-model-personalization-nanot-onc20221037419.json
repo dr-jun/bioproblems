@@ -1,0 +1,145 @@
+{
+  "id": "predictive-model-personalization-nanot-onc20221037419",
+  "title": "A predictive model for personalization of nanotechnology-based phototherapy in cancer treatment",
+  "title_ko": "광치료 두 방식을 연속 적용했을 때 추가 효과를 비교하는 법",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Eli Varon et al. (2022), A predictive model for personalization of nanotechnology-based phototherapy in cancer treatment, Frontiers in oncology",
+    "authors": [
+      "Eli Varon",
+      "Gaddi Blumrosen",
+      "Orit Shefi"
+    ],
+    "year": 2022,
+    "doi": "10.3389/fonc.2022.1037419",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fonc.2022.1037419",
+    "target_ref": "Frontiers in oncology · PMID:36911792 · PMC9999042 · Sections 2.2–3, Eqs. 9–20 and Fig. 5"
+  },
+  "biological_context": "A major challenge in radiation oncology is the prediction and optimization of clinical responses in a personalized manner. Recently, nanotechnology-based cancer treatments are being combined with photodynamic therapy (PDT) and photothermal therapy (PTT).",
+  "biological_context_ko": "식 19는 아래로 굽은 반응면이고 식 20은 안장형이다. 식 15의 마지막 항에 같은 조건이 두 번 들어가 무영향 세포의 기여가 사라진다. 식 13·14에서 직접 빼면 누락분을 복구할 수 있다.",
+  "mathematical_statement": "A major challenge in radiation oncology is the prediction and optimization of clinical responses in a personalized manner.",
+  "equations": [
+    "1000D_PDT=11129/13−(I−τ−20)²−13(τ−105/13)², SG=a(x−z)+b(y−w)."
+  ],
+  "open_question": "A major challenge in radiation oncology is the prediction and optimization of clinical responses in a personalized manner.",
+  "open_question_ko": "광역학·광열 치료의 강도와 시간을 개인별 목표에 맞추려면 두 반응면을 어떻게 최적화하고 연속 처리의 추가 효과를 어떻게 계산해야 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "원문의 변수 순서에서 I=15, τ=4를 대입하면 두 인쇄 이차식이 모두 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhototherapyGainGeometry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhototherapyGainGeometry.lean"
+    ],
+    "certificate_script": "certificates/predictive-model-personalization-nanot-onc20221037419/verify.py",
+    "certificate_json": "certificates/predictive-model-personalization-nanot-onc20221037419/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major challenge in radiation oncology is the prediction and optimization of clinical responses in a personalized manner.",
+      "label_ko": "광역학·광열 치료의 강도와 시간을 개인별 목표에 맞추려면 두 반응면을 어떻게 최적화하고 연속 처리의 추가 효과를 어떻게 계산해야 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "식 19는 아래로 굽은 반응면이고 식 20은 안장형이다. 식 15의 마지막 항에 같은 조건이 두 번 들어가 무영향 세포의 기여가 사라진다. 식 13·14에서 직접 빼면 누락분을 복구할 수 있다. 모형별 잡음 분산과 정상세포 손상, 환자별 임상 예측 및 연속 처리의 조건부 확률 추정은 미결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "모형별 잡음 분산과 정상세포 손상, 환자별 임상 예측 및 연속 처리의 조건부 확률 추정은 미결이다."
+    },
+    {
+      "id": "formal75",
+      "parent": "root",
+      "label": "PhototherapyGainGeometry",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhototherapyGainGeometry.lean",
+      "note": "식 19의 상한과 유일한 등호점, 식 20의 양방향 곡률, 전체 확률의 차이와 식 15 반례·보정 및 독립 효과."
+    },
+    {
+      "id": "check75",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predictive-model-personalization-nanot-onc20221037419/verify.py",
+      "note": "두 이차식의 헤시안과 정지점, 완전제곱, 누락 항의 크기와 세 상태 혼합."
+    },
+    {
+      "id": "analysis75",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "식 19는 아래로 굽은 반응면이고 식 20은 안장형이다. 식 15의 마지막 항에 같은 조건이 두 번 들어가 무영향 세포의 기여가 사라진다. 식 13·14에서 직접 빼면 누락분을 복구할 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fonc.2022.1037419",
+    "upstream_url": "https://doi.org/10.3389/fonc.2022.1037419",
+    "note": "식 19는 아래로 굽은 반응면이고 식 20은 안장형이다. 식 15의 마지막 항에 같은 조건이 두 번 들어가 무영향 세포의 기여가 사라진다. 식 13·14에서 직접 빼면 누락분을 복구할 수 있다. docs/TrackB75Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Eli Varon et al. (2022), A predictive model for personalization of nanotechnology-based phototherapy in cancer treatment, Frontiers in oncology",
+      "authors": [
+        "Eli Varon",
+        "Gaddi Blumrosen",
+        "Orit Shefi"
+      ],
+      "year": 2022,
+      "doi": "10.3389/fonc.2022.1037419",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fonc.2022.1037419",
+      "target_ref": "Frontiers in oncology · PMID:36911792"
+    },
+    "original_question": "A major challenge in radiation oncology is the prediction and optimization of clinical responses in a personalized manner.",
+    "original_statement": "A major challenge in radiation oncology is the prediction and optimization of clinical responses in a personalized manner.",
+    "location": "PMC9999042 · Sections 2.2–3, Eqs. 9–20 and Fig. 5",
+    "scope": "비음 강도·시간과 엄격한 상한, 회귀 반응면과 목표 손실, 첫 처리 후 세 상태의 확률, 독립 효과와 후속 효과, 임상 예측과 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999042/",
+    "source_sha256": "fb18fc5de8f75024d03e9d5b9aaa40a0ba818487a7bf9e8d3d24cc3fd166ad65",
+    "impact": {
+      "citations": 8,
+      "rcr": 0.9203895716535728,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36911792"
+    },
+    "analysis": "docs/TrackB75Analysis_v1.0.0.md",
+    "remaining": "모형별 잡음 분산과 정상세포 손상, 환자별 임상 예측 및 연속 처리의 조건부 확률 추정은 미결이다.",
+    "formal_scope": "식 19의 상한과 유일한 등호점, 식 20의 양방향 곡률, 전체 확률의 차이와 식 15 반례·보정 및 독립 효과.",
+    "certificate_scope": "두 이차식의 헤시안과 정지점, 완전제곱, 누락 항의 크기와 세 상태 혼합.",
+    "study_type": "세포 실험 회귀식의 수학적 최적화와 확률식 보정이다. 유효 강도·시간이나 개인별 치료 권고를 도출하지 않았다.",
+    "reasoning": "식 19는 아래로 굽은 반응면이고 식 20은 안장형이다. 식 15의 마지막 항에 같은 조건이 두 번 들어가 무영향 세포의 기여가 사라진다. 식 13·14에서 직접 빼면 누락분을 복구할 수 있다."
+  }
+}

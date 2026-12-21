@@ -1,0 +1,143 @@
+{
+  "id": "adaptive-non-linear-control-cancer-ietsyb20170032",
+  "title": "Adaptive non-linear control for cancer therapy through a Fokker-Planck observer",
+  "title_ko": "종양 크기 분포를 추정하는 방정식이 확률을 잃는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Shakeri E et al. (2018), Adaptive non-linear control for cancer therapy through a Fokker-Planck observer, IET systems biology",
+    "authors": [
+      "Shakeri E",
+      "Latif-Shabgahi G",
+      "Esmaeili Abharian A"
+    ],
+    "year": 2018,
+    "doi": "10.1049/iet-syb.2017.0032",
+    "arxiv": null,
+    "url": "https://doi.org/10.1049/iet-syb.2017.0032",
+    "target_ref": "IET systems biology · PMID:29533221 · PMC8687374 · Sections 2–4, Eqs. 2–11, 14–19, 24–26 and simulation"
+  },
+  "biological_context": "In recent years, many efforts have been made to present optimal strategies for cancer therapy through the mathematical modelling of tumour-cell population dynamics and optimal control theory. In many cases, therapy effect is included in the drift term of the stochastic Gompertz model.",
+  "biological_context_ko": "양의 크기에 대한 정확한 로그 정규 분포와 상한 30에서 흡수되는 분포는 다르다. 식 9의 보정항을 0으로 바꾸면 원방정식이 달라지고, 제시한 에너지는 0 경계 근처에서 통상적인 미분 노름을 제어하지 못한다.",
+  "mathematical_statement": "In recent years, many efforts have been made to present optimal strategies for cancer therapy through the mathematical modelling of tumour-cell population dynamics and optimal control theory. In many cases, therapy effect is included in the drift term of the stochastic Gompertz model.",
+  "equations": [
+    "d log X=(α−u−σ²/2−β log X)dt+σdW, Var(log Xₜ)=σ²(1−exp(−2βt))/(2β)."
+  ],
+  "open_question": "In recent years, many efforts have been made to present optimal strategies for cancer therapy through the mathematical modelling of tumour-cell population dynamics and optimal control theory.",
+  "open_question_ko": "확률적 곰페르츠 종양 성장 모형에서 제시한 밀도 방정식은 전체 확률을 보존하며 논문의 조건으로 최적 제어의 유일성을 보장할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "σ=1, 시험함수 지지 길이 1에서 에너지와 도함수 노름 제곱의 비율은 1/28이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GompertzObserverMass.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GompertzObserverMass.lean"
+    ],
+    "certificate_script": "certificates/adaptive-non-linear-control-cancer-ietsyb20170032/verify.py",
+    "certificate_json": "certificates/adaptive-non-linear-control-cancer-ietsyb20170032/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In recent years, many efforts have been made to present optimal strategies for cancer therapy through the mathematical modelling of tumour-cell population dynamics and optimal control theory.",
+      "label_ko": "확률적 곰페르츠 종양 성장 모형에서 제시한 밀도 방정식은 전체 확률을 보존하며 논문의 조건으로 최적 제어의 유일성을 보장할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "양의 크기에 대한 정확한 로그 정규 분포와 상한 30에서 흡수되는 분포는 다르다. 식 9의 보정항을 0으로 바꾸면 원방정식이 달라지고, 제시한 에너지는 0 경계 근처에서 통상적인 미분 노름을 제어하지 못한다. 식 11의 조건에서 원래 퇴화 경계 방정식의 최적 제어 유일성 및 유전 알고리즘의 전역 최적성은 미결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "식 11의 조건에서 원래 퇴화 경계 방정식의 최적 제어 유일성 및 유전 알고리즘의 전역 최적성은 미결이다."
+    },
+    {
+      "id": "formal75",
+      "parent": "root",
+      "label": "GompertzObserverMass",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GompertzObserverMass.lean",
+      "note": "로그 변환의 생성자와 양의 분산, 확산항 전개의 반례와 보정, 축소 시험함수의 비율과 균일 하한의 부재, 격자 정규화와 제어 미분."
+    },
+    {
+      "id": "check75",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/adaptive-non-linear-control-cancer-ietsyb20170032/verify.py",
+      "note": "분산 방정식과 극한, 확산항 전개, 경계 유출 및 시험함수의 두 적분과 비율."
+    },
+    {
+      "id": "analysis75",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "양의 크기에 대한 정확한 로그 정규 분포와 상한 30에서 흡수되는 분포는 다르다. 식 9의 보정항을 0으로 바꾸면 원방정식이 달라지고, 제시한 에너지는 0 경계 근처에서 통상적인 미분 노름을 제어하지 못한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1049/iet-syb.2017.0032",
+    "upstream_url": "https://doi.org/10.1049/iet-syb.2017.0032",
+    "note": "양의 크기에 대한 정확한 로그 정규 분포와 상한 30에서 흡수되는 분포는 다르다. 식 9의 보정항을 0으로 바꾸면 원방정식이 달라지고, 제시한 에너지는 0 경계 근처에서 통상적인 미분 노름을 제어하지 못한다. docs/TrackB75Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Shakeri E et al. (2018), Adaptive non-linear control for cancer therapy through a Fokker-Planck observer, IET systems biology",
+      "authors": [
+        "Shakeri E",
+        "Latif-Shabgahi G",
+        "Esmaeili Abharian A"
+      ],
+      "year": 2018,
+      "doi": "10.1049/iet-syb.2017.0032",
+      "arxiv": null,
+      "url": "https://doi.org/10.1049/iet-syb.2017.0032",
+      "target_ref": "IET systems biology · PMID:29533221"
+    },
+    "original_question": "In recent years, many efforts have been made to present optimal strategies for cancer therapy through the mathematical modelling of tumour-cell population dynamics and optimal control theory.",
+    "original_statement": "In recent years, many efforts have been made to present optimal strategies for cancer therapy through the mathematical modelling of tumour-cell population dynamics and optimal control theory. In many cases, therapy effect is included in the drift term of the stochastic Gompertz model.",
+    "location": "PMC8687374 · Sections 2–4, Eqs. 2–11, 14–19, 24–26 and simulation",
+    "scope": "양의 종양 크기, 실제 범위 0–30, 유한 15주와 주별 제어, 로그 약효, 확률밀도·경계·약한 해·최적해의 존재 및 유일성과 수치법 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8687374/",
+    "source_sha256": "c7f4c67fe01ba32d35f2f3354fc724506d3d69ca081748d3da26066f12528144",
+    "impact": {
+      "citations": 1,
+      "rcr": 0.09466564241881562,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29533221"
+    },
+    "analysis": "docs/TrackB75Analysis_v1.0.0.md",
+    "remaining": "식 11의 조건에서 원래 퇴화 경계 방정식의 최적 제어 유일성 및 유전 알고리즘의 전역 최적성은 미결이다.",
+    "formal_scope": "로그 변환의 생성자와 양의 분산, 확산항 전개의 반례와 보정, 축소 시험함수의 비율과 균일 하한의 부재, 격자 정규화와 제어 미분.",
+    "certificate_scope": "분산 방정식과 극한, 확산항 전개, 경계 유출 및 시험함수의 두 적분과 비율.",
+    "study_type": "본문 증명에서 쓰인 전제와 수치법의 차이를 확인했다. 최적해가 반드시 여럿 존재한다는 결론은 얻지 않았다.",
+    "reasoning": "양의 크기에 대한 정확한 로그 정규 분포와 상한 30에서 흡수되는 분포는 다르다. 식 9의 보정항을 0으로 바꾸면 원방정식이 달라지고, 제시한 에너지는 0 경계 근처에서 통상적인 미분 노름을 제어하지 못한다."
+  }
+}

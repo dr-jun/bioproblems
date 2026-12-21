@@ -1,0 +1,149 @@
+{
+  "id": "cooperation-dual-modes-cell-motility-180801954",
+  "title": "Cooperation of dual modes of cell motility promotes epithelial stress relaxation to accelerate wound healing",
+  "title_ko": "상처를 메우는 두 가지 세포 운동의 균형",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Michael F. Staddon et al. (2018), Cooperation of dual modes of cell motility promotes epithelial stress relaxation to accelerate wound healing, arXiv:1808.01954",
+    "authors": [
+      "Michael F. Staddon",
+      "Dapeng Bi",
+      "A. Pasha Tabatabai",
+      "Visar Ajeti",
+      "Michael P. Murrell",
+      "Shiladitya Banerjee"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pcbi.1006502",
+    "arxiv": "1808.01954",
+    "url": "https://arxiv.org/abs/1808.01954",
+    "target_ref": "arXiv:1808.01954 (physics.bio-ph, cond-mat.soft) · arXiv:1808.01954 · Vertex model Eq. vm, Fig. 1G and Fig. 4, catch bond model and model implementation"
+  },
+  "biological_context": "Collective cell migration in cohesive units is vital for tissue morphogenesis, wound repair, and immune response. While the fundamental driving forces for collective cell motion stem from contractile and protrusive activities of individual cells, it remains unknown how their balance is optimized to maintain tissue cohesiveness and the fluidity for motion.",
+  "biological_context_ko": "세포 에너지의 완전제곱식에는 상수항이 빠졌다. 세포별 계수와 세포 수가 고정되면 힘은 같다. 고정 집단에서 두 운동의 공존이 최대가 되는 조건과 실제 상처 폐쇄 시간의 최소 조건을 분리했다.",
+  "mathematical_statement": "Here we present a cell-based computational model for collective cell migration during wound healing that incorporates mechanochemical coupling of cell motion and adhesion kinetics with stochastic transformation of active motility forces.",
+  "equations": [
+    "ΓP²+γP=Γ(P+γ/(2Γ))²−γ²/(4Γ). p(t)=exp(−kₚt)."
+  ],
+  "open_question": "While the fundamental driving forces for collective cell motion stem from contractile and protrusive activities of individual cells, it remains unknown how their balance is optimized to maintain tissue cohesiveness and the fluidity for motion.",
+  "open_question_ko": "상처 가장자리에서 기어가는 운동과 수축띠 운동을 어떤 비율로 섞으면 조직 결속과 이동 유동성을 함께 유지할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Γ=1, γ=−2, P=1이면 원래 둘레 에너지는 −1이고 상수 누락식은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpithelialClosureMechanics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpithelialClosureMechanics.lean"
+    ],
+    "certificate_script": "certificates/cooperation-dual-modes-cell-motility-180801954/verify.py",
+    "certificate_json": "certificates/cooperation-dual-modes-cell-motility-180801954/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While the fundamental driving forces for collective cell motion stem from contractile and protrusive activities of individual cells, it remains unknown how their balance is optimized to maintain tissue cohesiveness and the fluidity for motion.",
+      "label_ko": "상처 가장자리에서 기어가는 운동과 수축띠 운동을 어떤 비율로 섞으면 조직 결속과 이동 유동성을 함께 유지할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "세포 에너지의 완전제곱식에는 상수항이 빠졌다. 세포별 계수와 세포 수가 고정되면 힘은 같다. 고정 집단에서 두 운동의 공존이 최대가 되는 조건과 실제 상처 폐쇄 시간의 최소 조건을 분리했다. 경계 세포의 진입·이탈과 둘레 변화, 재배열과 기질 변형을 결합한 전체 폐쇄 시간의 전역 최적 전환률은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "경계 세포의 진입·이탈과 둘레 변화, 재배열과 기질 변형을 결합한 전체 폐쇄 시간의 전역 최적 전환률은 남아 있다."
+    },
+    {
+      "id": "formal75",
+      "parent": "root",
+      "label": "EpithelialClosureMechanics",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpithelialClosureMechanics.lean",
+      "note": "에너지 차이 보존과 원식 반례, 하중 증가에 따른 해리율 감소, 능동력에 의한 에너지 변화율 상한과 혼합 지표의 등호 조건."
+    },
+    {
+      "id": "check75",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cooperation-dual-modes-cell-motility-180801954/verify.py",
+      "note": "누락 상수, 힘과 강성, 해리율과 영 하중 값, 상태 전환과 기계적 일률의 항등식."
+    },
+    {
+      "id": "analysis75",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "세포 에너지의 완전제곱식에는 상수항이 빠졌다. 세포별 계수와 세포 수가 고정되면 힘은 같다. 고정 집단에서 두 운동의 공존이 최대가 되는 조건과 실제 상처 폐쇄 시간의 최소 조건을 분리했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1808.01954",
+    "upstream_url": "https://arxiv.org/abs/1808.01954",
+    "note": "세포 에너지의 완전제곱식에는 상수항이 빠졌다. 세포별 계수와 세포 수가 고정되면 힘은 같다. 고정 집단에서 두 운동의 공존이 최대가 되는 조건과 실제 상처 폐쇄 시간의 최소 조건을 분리했다. docs/TrackB75Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Michael F. Staddon et al. (2018), Cooperation of dual modes of cell motility promotes epithelial stress relaxation to accelerate wound healing, arXiv:1808.01954",
+      "authors": [
+        "Michael F. Staddon",
+        "Dapeng Bi",
+        "A. Pasha Tabatabai",
+        "Visar Ajeti",
+        "Michael P. Murrell",
+        "Shiladitya Banerjee"
+      ],
+      "year": 2018,
+      "doi": "10.1371/journal.pcbi.1006502",
+      "arxiv": "1808.01954",
+      "url": "https://arxiv.org/abs/1808.01954",
+      "target_ref": "arXiv:1808.01954 (physics.bio-ph, cond-mat.soft)"
+    },
+    "original_question": "While the fundamental driving forces for collective cell motion stem from contractile and protrusive activities of individual cells, it remains unknown how their balance is optimized to maintain tissue cohesiveness and the fluidity for motion.",
+    "original_statement": "Here we present a cell-based computational model for collective cell migration during wound healing that incorporates mechanochemical coupling of cell motion and adhesion kinetics with stochastic transformation of active motility forces.",
+    "location": "arXiv:1808.01954 · Vertex model Eq. vm, Fig. 1G and Fig. 4, catch bond model and model implementation",
+    "scope": "면적·둘레 에너지와 접착 해리율, 전환 속도 0부터 유한 양수 및 빠른 극한, 수축·기어가기 혼합, 조직 역학과 폐쇄 시간 최적성 구분.",
+    "full_text": "https://arxiv.org/abs/1808.01954",
+    "source_sha256": "8c40d37523af116df27655e1afbe800a3aecdcad9c06444bf389893c18cff35f",
+    "impact": {
+      "citations": 61,
+      "rcr": null,
+      "url": "https://api.openalex.org/works/W2886451184"
+    },
+    "analysis": "docs/TrackB75Analysis_v1.0.0.md",
+    "remaining": "경계 세포의 진입·이탈과 둘레 변화, 재배열과 기질 변형을 결합한 전체 폐쇄 시간의 전역 최적 전환률은 남아 있다.",
+    "formal_scope": "에너지 차이 보존과 원식 반례, 하중 증가에 따른 해리율 감소, 능동력에 의한 에너지 변화율 상한과 혼합 지표의 등호 조건.",
+    "certificate_scope": "누락 상수, 힘과 강성, 해리율과 영 하중 값, 상태 전환과 기계적 일률의 항등식.",
+    "study_type": "원문의 운동 모형을 감사했다. 두 상태가 균등해지는 시점은 주어진 관측 시각의 혼합 기준이며 실제 최단 폐쇄 시각과는 다른 양이다.",
+    "reasoning": "세포 에너지의 완전제곱식에는 상수항이 빠졌다. 세포별 계수와 세포 수가 고정되면 힘은 같다. 고정 집단에서 두 운동의 공존이 최대가 되는 조건과 실제 상처 폐쇄 시간의 최소 조건을 분리했다."
+  }
+}

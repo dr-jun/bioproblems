@@ -1,0 +1,141 @@
+{
+  "id": "diffusive-mediator-feedbacks-control-nalpcbi1011693",
+  "title": "Diffusive mediator feedbacks control the health-to-disease transition of skin inflammation",
+  "title_ko": "피부 염증이 가라앉거나 퍼지기 시작하는 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Maki Sudo & Koichi Fujimoto (2024), Diffusive mediator feedbacks control the health-to-disease transition of skin inflammation, PLoS computational biology",
+    "authors": [
+      "Maki Sudo",
+      "Koichi Fujimoto"
+    ],
+    "year": 2024,
+    "doi": "10.1371/journal.pcbi.1011693",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1011693",
+    "target_ref": "PLoS computational biology · PMID:38236792 · PMC10796066 · Eqs. 1A–2B, Figs. 1J, 2–4 and S1–S4"
+  },
+  "biological_context": "The spatiotemporal dynamics of inflammation provide vital insights into the understanding of skin inflammation. Skin inflammation primarily depends on the regulatory feedback between pro- and anti-inflammatory mediators.",
+  "biological_context_ko": "두 확산계수가 같으면 안정한 균일 평형은 확산만으로 선형 불안정해지지 않는다. 서로 다르면 불안정한 공간 주파수 범위를 식으로 판정할 수 있다. 강한 소실 조건에서는 자극 뒤 모든 공간 차이가 사라진다.",
+  "mathematical_statement": "Accordingly, a reaction-diffusion model incorporating mediator feedback reproduced the five observed types of diseased expanding and healthy fading patterns.",
+  "equations": [
+    "D(m)=jd−bc−(Dᵢj+Dₐd)m+DₐDᵢm², H(x)=x²/(1+x²)."
+  ],
+  "open_question": "However, the mechanism by which feedback selectively drives the transition from a healthy fading erythema to each of the five types of diseased expanding erythema remains unclear.",
+  "open_question_ko": "피부 염증 매개물질의 피드백과 확산은 어느 조건에서 국소 홍반을 소실시키며 언제 공간적으로 불안정하게 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "일반 선형화 예에서 (j,b,c,d)=(1,−3,1,−2), (Dₐ,Dᵢ)=(0.1,10)이면 균일 모드는 안정이고 m=1에서 행렬식이 음수다. 실측 모수는 아니다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SkinMediatorModes.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SkinMediatorModes.lean"
+    ],
+    "certificate_script": "certificates/diffusive-mediator-feedbacks-control-nalpcbi1011693/verify.py",
+    "certificate_json": "certificates/diffusive-mediator-feedbacks-control-nalpcbi1011693/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanism by which feedback selectively drives the transition from a healthy fading erythema to each of the five types of diseased expanding erythema remains unclear.",
+      "label_ko": "피부 염증 매개물질의 피드백과 확산은 어느 조건에서 국소 홍반을 소실시키며 언제 공간적으로 불안정하게 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "두 확산계수가 같으면 안정한 균일 평형은 확산만으로 선형 불안정해지지 않는다. 서로 다르면 불안정한 공간 주파수 범위를 식으로 판정할 수 있다. 강한 소실 조건에서는 자극 뒤 모든 공간 차이가 사라진다. 유한 자극이 유발하는 비선형 전선의 속도와 다섯 형상의 경계, 각 모수에서의 선택 및 수치 격자 오차는 미결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "유한 자극이 유발하는 비선형 전선의 속도와 다섯 형상의 경계, 각 모수에서의 선택 및 수치 격자 오차는 미결이다."
+    },
+    {
+      "id": "formal75",
+      "parent": "root",
+      "label": "SkinMediatorModes",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SkinMediatorModes.lean",
+      "note": "힐 함수의 차와 기울기 상한, 불안정 대역의 필요충분조건, 확산이 같거나 한쪽이 0인 경우 및 수축 부등식."
+    },
+    {
+      "id": "check75",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/diffusive-mediator-feedbacks-control-nalpcbi1011693/verify.py",
+      "note": "반응 함수와 소실 판정, 모드별 행렬식 및 판별식, 확산이 같거나 없는 경우의 환원."
+    },
+    {
+      "id": "analysis75",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "두 확산계수가 같으면 안정한 균일 평형은 확산만으로 선형 불안정해지지 않는다. 서로 다르면 불안정한 공간 주파수 범위를 식으로 판정할 수 있다. 강한 소실 조건에서는 자극 뒤 모든 공간 차이가 사라진다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1011693",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1011693",
+    "note": "두 확산계수가 같으면 안정한 균일 평형은 확산만으로 선형 불안정해지지 않는다. 서로 다르면 불안정한 공간 주파수 범위를 식으로 판정할 수 있다. 강한 소실 조건에서는 자극 뒤 모든 공간 차이가 사라진다. docs/TrackB75Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Maki Sudo & Koichi Fujimoto (2024), Diffusive mediator feedbacks control the health-to-disease transition of skin inflammation, PLoS computational biology",
+      "authors": [
+        "Maki Sudo",
+        "Koichi Fujimoto"
+      ],
+      "year": 2024,
+      "doi": "10.1371/journal.pcbi.1011693",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1011693",
+      "target_ref": "PLoS computational biology · PMID:38236792"
+    },
+    "original_question": "However, the mechanism by which feedback selectively drives the transition from a healthy fading erythema to each of the five types of diseased expanding erythema remains unclear.",
+    "original_statement": "Accordingly, a reaction-diffusion model incorporating mediator feedback reproduced the five observed types of diseased expanding and healthy fading patterns.",
+    "location": "PMC10796066 · Eqs. 1A–2B, Figs. 1J, 2–4 and S1–S4",
+    "scope": "주기 경계와 비음 농도, 두 매개물질의 양방향 피드백, 확산 0·동일·상이, 국소 자극 후 소실과 다섯 가지 확산형 홍반 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10796066/",
+    "source_sha256": "33f9185a5614a2cc4a285621f92c67d8d5d3bdfcf1682b37bbbb23bbf215d6cb",
+    "impact": {
+      "citations": 0,
+      "rcr": 0.0,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=38236792"
+    },
+    "analysis": "docs/TrackB75Analysis_v1.0.0.md",
+    "remaining": "유한 자극이 유발하는 비선형 전선의 속도와 다섯 형상의 경계, 각 모수에서의 선택 및 수치 격자 오차는 미결이다.",
+    "formal_scope": "힐 함수의 차와 기울기 상한, 불안정 대역의 필요충분조건, 확산이 같거나 한쪽이 0인 경우 및 수축 부등식.",
+    "certificate_scope": "반응 함수와 소실 판정, 모드별 행렬식 및 판별식, 확산이 같거나 없는 경우의 환원.",
+    "study_type": "식 1–2의 변수 변환과 국소 안정성을 재검증했다. 차원 변환에서 결론을 바꾸는 오식은 확인하지 못했다.",
+    "reasoning": "두 확산계수가 같으면 안정한 균일 평형은 확산만으로 선형 불안정해지지 않는다. 서로 다르면 불안정한 공간 주파수 범위를 식으로 판정할 수 있다. 강한 소실 조건에서는 자극 뒤 모든 공간 차이가 사라진다."
+  }
+}

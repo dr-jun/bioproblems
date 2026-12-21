@@ -1,0 +1,150 @@
+{
+  "id": "population-pharmacodynamic-modeling-ep-01002psp412556",
+  "title": "Population Pharmacodynamic Modeling of Epoetin Alfa in End-Stage Renal Disease Patients Receiving Maintenance Treatment Using Bayesian Approach",
+  "title_ko": "에포에틴 모형에서 헤모글로빈을 일정하게 유지하는 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Ly Minh Nguyen et al. (2020), Population Pharmacodynamic Modeling of Epoetin Alfa in End-Stage Renal Disease Patients Receiving Maintenance Treatment Using Bayesian Approach, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Ly Minh Nguyen",
+      "Calvin J Meaney",
+      "Gauri G Rao",
+      "Mandip Panesar",
+      "Wojciech Krzyzanski"
+    ],
+    "year": 2020,
+    "doi": "10.1002/psp4.12556",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12556",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:32996284 · PMC7577019 · PK and PD models, Eqs. 1–8 and Bayesian fit"
+  },
+  "biological_context": "The ability to control dosage regimens of erythropoiesis-stimulating agents (ESAs) to maintain a desired hemoglobin (HGB) target is still elusive. We utilized a Bayesian approach and informative priors to characterize HGB profiles, using simulated drug concentrations, in patients with end-stage renal disease receiving maintenance doses of epoetin alfa.",
+  "biological_context_ko": "균등한 초기량으로 목표를 정확히 유지하려면 농도가 일정해야 하고 그 값은 유일하다. 지연된 입력에서 식 2의 분모를 투입 기간으로 해석하면 지연만큼 총량이 줄어든다.",
+  "mathematical_statement": "We utilized a Bayesian approach and informative priors to characterize HGB profiles, using simulated drug concentrations, in patients with end-stage renal disease receiving maintenance doses of epoetin alfa.",
+  "equations": [
+    "k=5/L, u=S C/(K+C), H′=u−kH₅, C*=K H*/(LS−H*)."
+  ],
+  "open_question": "The ability to control dosage regimens of erythropoiesis-stimulating agents (ESAs) to maintain a desired hemoglobin (HGB) target is still elusive.",
+  "open_question_ko": "에포에틴 농도에서 헤모글로빈 목표치를 계속 유지할 수 있는 조건은 무엇이며 투입량과 지연 흡수의 관계는 일관적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "S=2, K=C=1이면 u=1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpoetinTransitTracking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpoetinTransitTracking.lean"
+    ],
+    "certificate_script": "certificates/population-pharmacodynamic-modeling-ep-01002psp412556/verify.py",
+    "certificate_json": "certificates/population-pharmacodynamic-modeling-ep-01002psp412556/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The ability to control dosage regimens of erythropoiesis-stimulating agents (ESAs) to maintain a desired hemoglobin (HGB) target is still elusive.",
+      "label_ko": "에포에틴 농도에서 헤모글로빈 목표치를 계속 유지할 수 있는 조건은 무엇이며 투입량과 지연 흡수의 관계는 일관적인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "균등한 초기량으로 목표를 정확히 유지하려면 농도가 일정해야 하고 그 값은 유일하다. 지연된 입력에서 식 2의 분모를 투입 기간으로 해석하면 지연만큼 총량이 줄어든다. 실제 유지 용량에서의 목표 허용 범위, 개인별 베이지안 매개변수의 불확실성과 장기 임상 추적은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 유지 용량에서의 목표 허용 범위, 개인별 베이지안 매개변수의 불확실성과 장기 임상 추적은 남아 있다."
+    },
+    {
+      "id": "formal75",
+      "parent": "root",
+      "label": "EpoetinTransitTracking",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpoetinTransitTracking.lean",
+      "note": "다섯 구획 수지와 포화 상한, 농도 역산, 순환 이차형식의 소산 및 지연 구간 반례와 총량 보정."
+    },
+    {
+      "id": "check75",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/population-pharmacodynamic-modeling-ep-01002psp412556/verify.py",
+      "note": "전달함수와 영 주파수 극한, 사슬 합·에너지, 유한 농도 역산, 지연분 부족량."
+    },
+    {
+      "id": "analysis75",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB75Analysis_v1.0.0.md",
+      "note": "균등한 초기량으로 목표를 정확히 유지하려면 농도가 일정해야 하고 그 값은 유일하다. 지연된 입력에서 식 2의 분모를 투입 기간으로 해석하면 지연만큼 총량이 줄어든다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.12556",
+    "upstream_url": "https://doi.org/10.1002/psp4.12556",
+    "note": "균등한 초기량으로 목표를 정확히 유지하려면 농도가 일정해야 하고 그 값은 유일하다. 지연된 입력에서 식 2의 분모를 투입 기간으로 해석하면 지연만큼 총량이 줄어든다. docs/TrackB75Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ly Minh Nguyen et al. (2020), Population Pharmacodynamic Modeling of Epoetin Alfa in End-Stage Renal Disease Patients Receiving Maintenance Treatment Using Bayesian Approach, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "Ly Minh Nguyen",
+        "Calvin J Meaney",
+        "Gauri G Rao",
+        "Mandip Panesar",
+        "Wojciech Krzyzanski"
+      ],
+      "year": 2020,
+      "doi": "10.1002/psp4.12556",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.12556",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:32996284"
+    },
+    "original_question": "The ability to control dosage regimens of erythropoiesis-stimulating agents (ESAs) to maintain a desired hemoglobin (HGB) target is still elusive.",
+    "original_statement": "We utilized a Bayesian approach and informative priors to characterize HGB profiles, using simulated drug concentrations, in patients with end-stage renal disease receiving maintenance doses of epoetin alfa.",
+    "location": "PMC7577019 · PK and PD models, Eqs. 1–8 and Bayesian fit",
+    "scope": "유한 비음 농도, 5단계와 균등·일반 초기량, 수명과 포화 상수 양수, 지연 흡수·분할 입력, 목표 유지와 환자별 변동 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7577019/",
+    "source_sha256": "67d577d8b225aa5b056c9505012550d13a9dbf9370f794cd2c27ea1be24c8dea",
+    "impact": {
+      "citations": 0,
+      "rcr": 0.0,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32996284"
+    },
+    "analysis": "docs/TrackB75Analysis_v1.0.0.md",
+    "remaining": "실제 유지 용량에서의 목표 허용 범위, 개인별 베이지안 매개변수의 불확실성과 장기 임상 추적은 남아 있다.",
+    "formal_scope": "다섯 구획 수지와 포화 상한, 농도 역산, 순환 이차형식의 소산 및 지연 구간 반례와 총량 보정.",
+    "certificate_scope": "전달함수와 영 주파수 극한, 사슬 합·에너지, 유한 농도 역산, 지연분 부족량.",
+    "study_type": "다섯 구획 모형의 정확한 유지 조건을 판정했다. 약동학 식의 지연 기호는 두 가지 관례가 있어 분모를 기간으로 읽는 경우에 한해 보정했다.",
+    "reasoning": "균등한 초기량으로 목표를 정확히 유지하려면 농도가 일정해야 하고 그 값은 유일하다. 지연된 입력에서 식 2의 분모를 투입 기간으로 해석하면 지연만큼 총량이 줄어든다."
+  }
+}
