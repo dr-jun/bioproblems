@@ -1,0 +1,104 @@
+{
+  "id": "chemomechanical-regulation-growing-tis-pmid39679269",
+  "title": "Chemomechanical regulation of growing tissues from a thermodynamically-consistent framework and its application to tumor spheroid growth",
+  "title_ko": "구형 종양의 성장이 멈출 때 외부 압력과 표면 변형의 관계",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Nonthakorn Olaranont et al. (2024), Chemomechanical regulation of growing tissues from a thermodynamically-consistent framework and its application to tumor spheroid growth, ArXiv",
+    "authors": [
+      "Nonthakorn Olaranont",
+      "Chaozhen Wei",
+      "John Lowengrub",
+      "Min Wu"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39679269/",
+    "target_ref": "ArXiv · PMID:39679269 · PMC11643224, Eq. 15, Fig. 8 and Eqs. 63–66, incompressible β=0 · 0 · RCR 0.00"
+  },
+  "biological_context": "It is widely recognized that reciprocal interactions between cells and their microenvironment, via mechanical forces and biochemical signaling pathways, regulate cell behaviors during normal development, homeostasis and disease progression such as cancer. However, it is still not well understood how complex patterns of tissue growth emerge.",
+  "biological_context_ko": "[종양] 원논문(Nonthakorn Olaranont et al., 2024) 생물학·임상 맥락: It is widely recognized that reciprocal interactions between cells and their microenvironment, via mechanical forces and biochemical signaling pathways, regulate cell behaviors during normal development, homeostasis and disease progression such as cancer. However, it is still not well understood how complex patterns of tissue growth emerge.",
+  "mathematical_statement": "However, it is still not well understood how complex patterns of tissue growth emerge.",
+  "equations": [
+    "q=fₑθ(R)²",
+    "G(q)=(q⁻²+2q−3)/2+(2/3)(q⁻²−q)",
+    "Fext=k/2−G(q)"
+  ],
+  "open_question": "However, it is still not well understood how complex patterns of tissue growth emerge.",
+  "open_question_ko": "원 논문 미해결 질문: However, it is still not well understood how complex patterns of tissue growth emerge.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "TumorElasticLoad.nonvacuous · 제곱 변형률에 대한 손실의 엄격한 감소, 경계·중심 조건을 함께 썼을 때의 하중 범위와 상한 등호 조건."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorElasticLoad.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorElasticLoad.lean"
+    ],
+    "certificate_script": "certificates/chemomechanical-regulation-growing-tis-pmid39679269/verify.py",
+    "certificate_json": "certificates/chemomechanical-regulation-growing-tis-pmid39679269/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it is still not well understood how complex patterns of tissue growth emerge.",
+      "label_ko": "구형 종양의 성장이 멈출 때 외부 압력과 표면 변형의 관계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB66Analysis_v1.0.0.md",
+      "note": "비압축성 구형 평형에서 논문의 수치적 변형 범위를 가정하면 가능한 표면 변형은 하중마다 하나뿐이다. 압력은 0보다 크고 k/2 이하여야 한다. 식 66의 역방향 적분 부호를 대조했다. 응력과 에너지의 합에 괄호가 있는 식 65와 양립한다. 평형 부재만으로 수축 또는 발산의 시간 극한은 따라오지 않는다. 0<fₑθ≤1의 전역 보장, 내부 경계값 문제의 존재·유일성과 시간에 따른 패턴 형성이 남는다."
+    },
+    {
+      "id": "B66math",
+      "parent": "root",
+      "label": "TumorElasticLoad",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorElasticLoad.lean",
+      "note": "제곱 변형률에 대한 손실의 엄격한 감소, 경계·중심 조건을 함께 썼을 때의 하중 범위와 상한 등호 조건."
+    },
+    {
+      "id": "B66sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chemomechanical-regulation-growing-tis-pmid39679269/verify.py",
+      "note": "변형 에너지와 응력차를 합친 유리함수의 인수분해, 미분과 두 입력의 차, 변형값 두 사례."
+    },
+    {
+      "id": "B66gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "0<fₑθ≤1의 전역 보장, 내부 경계값 문제의 존재·유일성과 시간에 따른 패턴 형성이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "PMID:39679269",
+    "upstream_url": "https://pubmed.ncbi.nlm.nih.gov/39679269/",
+    "note": "비압축성 구형 평형에서 논문의 수치적 변형 범위를 가정하면 가능한 표면 변형은 하중마다 하나뿐이다. 압력은 0보다 크고 k/2 이하여야 한다. 식 66의 역방향 적분 부호를 대조했다. 응력과 에너지의 합에 괄호가 있는 식 65와 양립한다. 평형 부재만으로 수축 또는 발산의 시간 극한은 따라오지 않는다. 0<fₑθ≤1의 전역 보장, 내부 경계값 문제의 존재·유일성과 시간에 따른 패턴 형성이 남는다. docs/TrackB66Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

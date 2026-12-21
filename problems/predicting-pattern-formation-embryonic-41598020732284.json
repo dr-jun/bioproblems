@@ -1,0 +1,107 @@
+{
+  "id": "predicting-pattern-formation-embryonic-41598020732284",
+  "title": "Predicting pattern formation in embryonic stem cells using a minimalist, agent-based probabilistic model",
+  "title_ko": "배아줄기세포가 서로 다르게 모여도 같은 패턴 점수를 받는 조건",
+  "discipline": "development",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Minhong Wang et al. (2020), Predicting pattern formation in embryonic stem cells using a minimalist, agent-based probabilistic model, Scientific reports",
+    "authors": [
+      "Minhong Wang",
+      "Athanasios Tsanas",
+      "Guillaume Blin",
+      "Dave Robertson"
+    ],
+    "year": 2020,
+    "doi": "10.1038/s41598-020-73228-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-020-73228-4",
+    "target_ref": "Scientific reports · PMID:33004880 · PMC7529768, Eqs. 1–4, Figs. 4 and 6, T+ and T− pattern distances · 3 · RCR 0.13"
+  },
+  "biological_context": "The mechanisms of pattern formation during embryonic development remain poorly understood. Embryonic stem cells in culture self-organise to form spatial patterns of gene expression upon geometrical confinement indicating that patterning is an emergent phenomenon that results from the many interactions between the cells.",
+  "biological_context_ko": "[발달] 원논문(Minhong Wang et al., 2020) 생물학·임상 맥락: The mechanisms of pattern formation during embryonic development remain poorly understood. Embryonic stem cells in culture self-organise to form spatial patterns of gene expression upon geometrical confinement indicating that patterning is an emergent phenomenon that results from the many interactions between the cells.",
+  "mathematical_statement": "The mechanisms of pattern formation during embryonic development remain poorly understood.",
+  "equations": [
+    "F∝1/D²",
+    "vactual=vΣF/Σ‖F‖",
+    "T=(max g+min g)/2",
+    "SCAPD=|E₊−M₊|+|E₋−M₋|"
+  ],
+  "open_question": "The mechanisms of pattern formation during embryonic development remain poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: The mechanisms of pattern formation during embryonic development remain poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "EmbryoPatternKernel.nonvacuous · 두 총량이 일치할 필요충분조건, 구역 내부의 질량 재배치, 양의 일차변환에서 경계 보존과 두 힘의 합 상한."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EmbryoPatternKernel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EmbryoPatternKernel.lean"
+    ],
+    "certificate_script": "certificates/predicting-pattern-formation-embryonic-41598020732284/verify.py",
+    "certificate_json": "certificates/predicting-pattern-formation-embryonic-41598020732284/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The mechanisms of pattern formation during embryonic development remain poorly understood.",
+      "label_ko": "배아줄기세포가 서로 다르게 모여도 같은 패턴 점수를 받는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB66Analysis_v1.0.0.md",
+      "note": "두 세포 유형의 영역별 총량만 유지하면 서로 다른 밀도 지도가 같은 점수를 받는다. 거리가 0인 패턴의 조건을 정확히 구했다. 점수식은 두 차이의 절댓값을 각각 취한다. 밀도 지도의 동일성까지 보장하지 않는다. 인쇄식 자체의 오식은 확인되지 않았다. 실제 허용된 모형 궤적 중 어느 상호작용이 패턴을 생성했는지와 개별 기전의 판별이 남는다."
+    },
+    {
+      "id": "B66math",
+      "parent": "root",
+      "label": "EmbryoPatternKernel",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EmbryoPatternKernel.lean",
+      "note": "두 총량이 일치할 필요충분조건, 구역 내부의 질량 재배치, 양의 일차변환에서 경계 보존과 두 힘의 합 상한."
+    },
+    {
+      "id": "B66sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predicting-pattern-formation-embryonic-41598020732284/verify.py",
+      "note": "네 구획의 선형 사상 영공간, 서로 다른 분포가 같은 관측을 주는 예와 힘·문턱 항등식을 검산했다."
+    },
+    {
+      "id": "B66gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 허용된 모형 궤적 중 어느 상호작용이 패턴을 생성했는지와 개별 기전의 판별이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-020-73228-4",
+    "upstream_url": "https://doi.org/10.1038/s41598-020-73228-4",
+    "note": "두 세포 유형의 영역별 총량만 유지하면 서로 다른 밀도 지도가 같은 점수를 받는다. 거리가 0인 패턴의 조건을 정확히 구했다. 점수식은 두 차이의 절댓값을 각각 취한다. 밀도 지도의 동일성까지 보장하지 않는다. 인쇄식 자체의 오식은 확인되지 않았다. 실제 허용된 모형 궤적 중 어느 상호작용이 패턴을 생성했는지와 개별 기전의 판별이 남는다. docs/TrackB66Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

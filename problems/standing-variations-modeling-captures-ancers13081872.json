@@ -1,0 +1,107 @@
+{
+  "id": "standing-variations-modeling-captures-ancers13081872",
+  "title": "Standing Variations Modeling Captures Inter-Individual Heterogeneity in a Deterministic Model of Prostate Cancer Response to Combination Therapy",
+  "title_ko": "전립선암의 두 세포 집단에서 치료 순서와 최종 구성비의 관계",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Harsh Vardhan Jain et al. (2021), Standing Variations Modeling Captures Inter-Individual Heterogeneity in a Deterministic Model of Prostate Cancer Response to Combination Therapy, Cancers",
+    "authors": [
+      "Harsh Vardhan Jain",
+      "Inmaculada C Sorribes",
+      "Samuel K Handelman",
+      "Johnna Barnaby",
+      "Trachette L Jackson"
+    ],
+    "year": 2021,
+    "doi": "10.3390/cancers13081872",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/cancers13081872",
+    "target_ref": "Cancers · PMID:33919753 · PMC8070719, Supplement S1.1, Eqs. S1.1–S1.2, shared CTL killing term · 11 · RCR 0.61"
+  },
+  "biological_context": "Sipuleucel-T (Provenge) is the first live cell vaccine approved for advanced, hormonally refractive prostate cancer. However, survival benefit is modest and the optimal combination or schedule of sipuleucel-T with androgen depletion remains unknown.",
+  "biological_context_ko": "[임상] 원논문(Harsh Vardhan Jain et al., 2021) 생물학·임상 맥락: Sipuleucel-T (Provenge) is the first live cell vaccine approved for advanced, hormonally refractive prostate cancer. However, survival benefit is modest and the optimal combination or schedule of sipuleucel-T with androgen depletion remains unknown.",
+  "mathematical_statement": "However, survival benefit is modest and the optimal combination or schedule of sipuleucel-T with androgen depletion remains unknown.",
+  "equations": [
+    "N′=(r−h)N, M′=(s−h)M",
+    "(log(M/N))′=s−r",
+    "p′=p(1−p)(s−r)"
+  ],
+  "open_question": "However, survival benefit is modest and the optimal combination or schedule of sipuleucel-T with androgen depletion remains unknown.",
+  "open_question_ko": "원 논문 미해결 질문: However, survival benefit is modest and the optimal combination or schedule of sipuleucel-T with androgen depletion remains unknown.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ProstateLogOdds.nonvacuous · 공통항 소거와 비율 방정식, 최종 비율 조건의 동치, 두 상태의 노출시간에 따른 단조성."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProstateLogOdds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProstateLogOdds.lean"
+    ],
+    "certificate_script": "certificates/standing-variations-modeling-captures-ancers13081872/verify.py",
+    "certificate_json": "certificates/standing-variations-modeling-captures-ancers13081872/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, survival benefit is modest and the optimal combination or schedule of sipuleucel-T with androgen depletion remains unknown.",
+      "label_ko": "전립선암의 두 세포 집단에서 치료 순서와 최종 구성비의 관계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB66Analysis_v1.0.0.md",
+      "note": "공통 면역 사멸항은 두 종양 집단의 구성비에서 소거된다. 진료 일정의 효과 중 어느 부분이 구성비만으로 식별되지 않는지 밝혔다. 보충 식 S1.1–S1.2의 공통항 동일성을 대조했다. 구성비 불변성을 전체 종양량 불변성으로 확대할 수 없다. 원래의 연동계에서 누적 면역 효과와 생존 목표까지 고려한 전역 최적 일정이 남는다."
+    },
+    {
+      "id": "B66math",
+      "parent": "root",
+      "label": "ProstateLogOdds",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProstateLogOdds.lean",
+      "note": "공통항 소거와 비율 방정식, 최종 비율 조건의 동치, 두 상태의 노출시간에 따른 단조성."
+    },
+    {
+      "id": "B66sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/standing-variations-modeling-captures-ancers13081872/verify.py",
+      "note": "몫의 미분, 일정 교환, 누적 공통 위험에 따른 전체량 미분, 전환 기울기를 검사했다."
+    },
+    {
+      "id": "B66gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래의 연동계에서 누적 면역 효과와 생존 목표까지 고려한 전역 최적 일정이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/cancers13081872",
+    "upstream_url": "https://doi.org/10.3390/cancers13081872",
+    "note": "공통 면역 사멸항은 두 종양 집단의 구성비에서 소거된다. 진료 일정의 효과 중 어느 부분이 구성비만으로 식별되지 않는지 밝혔다. 보충 식 S1.1–S1.2의 공통항 동일성을 대조했다. 구성비 불변성을 전체 종양량 불변성으로 확대할 수 없다. 원래의 연동계에서 누적 면역 효과와 생존 목표까지 고려한 전역 최적 일정이 남는다. docs/TrackB66Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

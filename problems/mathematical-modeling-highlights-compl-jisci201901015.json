@@ -1,0 +1,103 @@
+{
+  "id": "mathematical-modeling-highlights-compl-jisci201901015",
+  "title": "Mathematical Modeling Highlights the Complex Role of AKT in TRAIL-Induced Apoptosis of Colorectal Carcinoma Cells",
+  "title_ko": "대장암 세포사멸 모형에서 AKT와 결합체를 합한 총량의 변화",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Matthew W Anderson et al. (2019), Mathematical Modeling Highlights the Complex Role of AKT in TRAIL-Induced Apoptosis of Colorectal Carcinoma Cells, iScience",
+    "authors": [
+      "Matthew W Anderson",
+      "Joanna J Moss",
+      "Robert Szalai",
+      "Jon D Lane"
+    ],
+    "year": 2019,
+    "doi": "10.1016/j.isci.2019.01.015",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2019.01.015",
+    "target_ref": "iScience · PMID:30690394 · PMC6354781, supplemental Tables S3–S4, reactions 6, 7, 17, 18 and species 9, 13, 15–17, 23, 31, 33, 34, 36 · 17 · RCR 0.62"
+  },
+  "biological_context": "Protein kinase B/AKT is a highly connected protein involved in a range of signaling pathways. Although it is known to regulate several proteins in the apoptotic pathway, its system-level effects remain poorly understood.",
+  "biological_context_ko": "[종양] 원논문(Matthew W Anderson et al., 2019) 생물학·임상 맥락: Protein kinase B/AKT is a highly connected protein involved in a range of signaling pathways. Although it is known to regulate several proteins in the apoptotic pathway, its system-level effects remain poorly understood.",
+  "mathematical_statement": "We investigated the dynamic interactions between AKT and key apoptotic proteins and constructed a deterministic ordinary differential equation protein interaction model of extrinsic apoptosis.",
+  "equations": [
+    "S=x₁₅+x₁₆+x₁₇+x₂₃+x₃₃+x₃₄+x₃₆",
+    "S′=s₁₅−Σrᵢxᵢ+(k₁₈−kc₁₈)x₃₆"
+  ],
+  "open_question": "Although it is known to regulate several proteins in the apoptotic pathway, its system-level effects remain poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: Although it is known to regulate several proteins in the apoptotic pathway, its system-level effects remain poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "AktSuppBalance.nonvacuous · 7개 반응식 내부 유량 합, 복합체가 양수일 때 상쇄 필요충분조건, 표의 상수 반례와 SMAC 전환 첨자의 반례·보정."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AktSuppBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AktSuppBalance.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-highlights-compl-jisci201901015/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-highlights-compl-jisci201901015/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although it is known to regulate several proteins in the apoptotic pathway, its system-level effects remain poorly understood.",
+      "label_ko": "대장암 세포사멸 모형에서 AKT와 결합체를 합한 총량의 변화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB66Analysis_v1.0.0.md",
+      "note": "보충표의 7개 AKT 보유 상태를 합하면 내부 반응에서 상쇄돼야 하는 항이 남는다. 반응표대로 수정한 뒤 총량의 상하한을 구했다. S4의 15행에 k₁₈=10⁻⁹가 쓰였으나 S3와 36행에서는 kc₁₈=1이다. x₃₆=1에서 잔차는 10⁻⁹−1이다. 9·31행의 x₃₁ 전환 첨자 6도 반응 7과 맞춰 7로 쓰면 13행과 상쇄된다. 예컨대 두 촉매율이 1과 2이면 잔차가 생기지만 해당 표의 두 값은 같아 이 첨자 차이는 수치상 사라진다. 세포사멸 지표까지 연결되는 전체 동역학 및 신호별 효과는 남는다. 인쇄된 식으로 실제 구현의 오류까지 단정할 수 없다."
+    },
+    {
+      "id": "B66math",
+      "parent": "root",
+      "label": "AktSuppBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AktSuppBalance.lean",
+      "note": "7개 반응식 내부 유량 합, 복합체가 양수일 때 상쇄 필요충분조건, 표의 상수 반례와 SMAC 전환 첨자의 반례·보정."
+    },
+    {
+      "id": "B66sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-highlights-compl-jisci201901015/verify.py",
+      "note": "7개 식의 합과 보정 후 잔차, 같은 분해율에서 총량의 시간해를 검사했다."
+    },
+    {
+      "id": "B66gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포사멸 지표까지 연결되는 전체 동역학 및 신호별 효과는 남는다. 인쇄된 식으로 실제 구현의 오류까지 단정할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.isci.2019.01.015",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2019.01.015",
+    "note": "보충표의 7개 AKT 보유 상태를 합하면 내부 반응에서 상쇄돼야 하는 항이 남는다. 반응표대로 수정한 뒤 총량의 상하한을 구했다. S4의 15행에 k₁₈=10⁻⁹가 쓰였으나 S3와 36행에서는 kc₁₈=1이다. x₃₆=1에서 잔차는 10⁻⁹−1이다. 9·31행의 x₃₁ 전환 첨자 6도 반응 7과 맞춰 7로 쓰면 13행과 상쇄된다. 예컨대 두 촉매율이 1과 2이면 잔차가 생기지만 해당 표의 두 값은 같아 이 첨자 차이는 수치상 사라진다. 세포사멸 지표까지 연결되는 전체 동역학 및 신호별 효과는 남는다. 인쇄된 식으로 실제 구현의 오류까지 단정할 수 없다. docs/TrackB66Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

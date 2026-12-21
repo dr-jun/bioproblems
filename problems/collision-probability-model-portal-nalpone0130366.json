@@ -1,0 +1,101 @@
+{
+  "id": "collision-probability-model-portal-nalpone0130366",
+  "title": "A Collision Probability Model of Portal Vein Tumor Thrombus Formation in Hepatocellular Carcinoma",
+  "title_ko": "간암 문맥 종양혈전 모형에서 특정 경로와 충돌 확률의 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Fei Xiong (2015), A Collision Probability Model of Portal Vein Tumor Thrombus Formation in Hepatocellular Carcinoma, PloS one",
+    "authors": [
+      "Fei Xiong"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0130366",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0130366",
+    "target_ref": "PloS one · PMID:26131562 · PMC4489575, Eqs. 12–13, 15–22, 25–29, random walks · 5 · RCR 0.23"
+  },
+  "biological_context": "Hepatocellular carcinoma is one of the most common malignancies worldwide, with a high risk of portal vein tumor thrombus (PVTT). Some promising results have been achieved for venous metastases of hepatocellular carcinoma; however, the etiology of PVTT is largely unknown, and it is unclear why the incidence of PVTT is not proportional to its distance from the carcinoma.",
+  "biological_context_ko": "[종양] 원논문(Fei Xiong, 2015) 생물학·임상 맥락: Hepatocellular carcinoma is one of the most common malignancies worldwide, with a high risk of portal vein tumor thrombus (PVTT). Some promising results have been achieved for venous metastases of hepatocellular carcinoma; however, the etiology of PVTT is largely unknown, and it is unclear why the incidence of PVTT is not proportional to its distance from the carcinoma.",
+  "mathematical_statement": "Some promising results have been achieved for venous metastases of hepatocellular carcinoma; however, the etiology of PVTT is largely unknown, and it is unclear why the incidence of PVTT is not proportional to its distance from the carcinoma.",
+  "equations": [
+    "q=1/(360k)",
+    "P(path)=qⁿ",
+    "P(event)=Nₙqⁿ (equiprobable disjoint paths)"
+  ],
+  "open_question": "Some promising results have been achieved for venous metastases of hepatocellular carcinoma; however, the etiology of PVTT is largely unknown, and it is unclear why the incidence of PVTT is not proportional to its distance from the carcinoma.",
+  "open_question_ko": "원 논문 미해결 질문: Some promising results have been achieved for venous metastases of hepatocellular carcinoma; however, the etiology of PVTT is largely unknown, and it is unclear why the incidence of PVTT is not proportional to its distance from the carcinoma.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "PortalPathCount.nonvacuous · 임의의 허용 지수에 대한 올바른 부등호, 정수 예시 반례, 경로 수 비교 동치, 원점 표기와 삼각함수 미분·길이 보정."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PortalPathCount.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PortalPathCount.lean"
+    ],
+    "certificate_script": "certificates/collision-probability-model-portal-nalpone0130366/verify.py",
+    "certificate_json": "certificates/collision-probability-model-portal-nalpone0130366/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Some promising results have been achieved for venous metastases of hepatocellular carcinoma; however, the etiology of PVTT is largely unknown, and it is unclear why the incidence o",
+      "label_ko": "간암 문맥 종양혈전 모형에서 특정 경로와 충돌 확률의 차이",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB66Analysis_v1.0.0.md",
+      "note": "식 22의 부등호가 뒤집혀 있다. 같은 길이의 모든 충돌 경로를 합산하면 경로 수에 따라 비교 방향이 다시 달라진다. 식 22에서 k=1,n=2,m=1이면 1/360²<1/360이다. 식 17·20 좌변은 Wₙ과 Wₙ₋ₘ이어야 한다. 식 12 뒤의 cos 미분은 −sin이다. 길이가 d/sin θ이면 θ=π에서 정의되지 않고 0<θ<π 중 π/2에서 최소이다. 실제 혈류의 경계, 농도와 충돌 경로 수를 함께 정해야 병변 거리와 발생률의 관계를 결론 내릴 수 있다."
+    },
+    {
+      "id": "B66math",
+      "parent": "root",
+      "label": "PortalPathCount",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PortalPathCount.lean",
+      "note": "임의의 허용 지수에 대한 올바른 부등호, 정수 예시 반례, 경로 수 비교 동치, 원점 표기와 삼각함수 미분·길이 보정."
+    },
+    {
+      "id": "B66sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/collision-probability-model-portal-nalpone0130366/verify.py",
+      "note": "1/360 반례, 두 경로의 합, 최초 도달 예시, 10단계까지 반사 원리의 계수 항등식과 미분값."
+    },
+    {
+      "id": "B66gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 혈류의 경계, 농도와 충돌 경로 수를 함께 정해야 병변 거리와 발생률의 관계를 결론 내릴 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0130366",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0130366",
+    "note": "식 22의 부등호가 뒤집혀 있다. 같은 길이의 모든 충돌 경로를 합산하면 경로 수에 따라 비교 방향이 다시 달라진다. 식 22에서 k=1,n=2,m=1이면 1/360²<1/360이다. 식 17·20 좌변은 Wₙ과 Wₙ₋ₘ이어야 한다. 식 12 뒤의 cos 미분은 −sin이다. 길이가 d/sin θ이면 θ=π에서 정의되지 않고 0<θ<π 중 π/2에서 최소이다. 실제 혈류의 경계, 농도와 충돌 경로 수를 함께 정해야 병변 거리와 발생률의 관계를 결론 내릴 수 있다. docs/TrackB66Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

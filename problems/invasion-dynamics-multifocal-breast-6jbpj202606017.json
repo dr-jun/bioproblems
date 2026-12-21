@@ -1,0 +1,107 @@
+{
+  "id": "invasion-dynamics-multifocal-breast-6jbpj202606017",
+  "title": "Invasion dynamics of multifocal breast tumor spheroids in three-dimensional extracellular matrix",
+  "title_ko": "다발성 유방암 세포 이동에서 과거 마찰을 즉시 마찰로 근사할 수 있는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Madison L Kucera et al. (2026), Invasion dynamics of multifocal breast tumor spheroids in three-dimensional extracellular matrix, Biophysical journal",
+    "authors": [
+      "Madison L Kucera",
+      "Matthew Hines",
+      "David Keeney",
+      "Austin Naylor",
+      "Yang Jiao"
+    ],
+    "year": 2026,
+    "doi": "10.1016/j.bpj.2026.06.017",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.bpj.2026.06.017",
+    "target_ref": "Biophysical journal · PMID:42304682 · PMC13394874, Eqs. 1–4, generalized Langevin equation and effective friction · 0 · RCR 미제공"
+  },
+  "biological_context": "Breast cancer in human patients often occurs as multifocal lesions, and the mechanisms through which primary tumors in proximity interact with each other is not well understood. Here, we study an in vitro model of bifocal breast tumors by embedding tumor spheroids of MDA-MB-231 cells in 3D extracellular matrices (ECMs) made of type I collagen at different concentrations.",
+  "biological_context_ko": "[종양] 원논문(Madison L Kucera et al., 2026) 생물학·임상 맥락: Breast cancer in human patients often occurs as multifocal lesions, and the mechanisms through which primary tumors in proximity interact with each other is not well understood. Here, we study an in vitro model of bifocal breast tumors by embedding tumor spheroids of MDA-MB-231 cells in 3D extracellular matrices (ECMs) made of type I collagen at different concentrations.",
+  "mathematical_statement": "Breast cancer in human patients often occurs as multifocal lesions, and the mechanisms through which primary tumors in proximity interact with each other is not well understood.",
+  "equations": [
+    "Γ(t)=γ₀+Σγⱼ exp(−t/τⱼ)",
+    "Γeff=γ₀+Σγⱼτⱼ",
+    "Fmech=κA∂xA+κs∂xs"
+  ],
+  "open_question": "Breast cancer in human patients often occurs as multifocal lesions, and the mechanisms through which primary tumors in proximity interact with each other is not well understood.",
+  "open_question_ko": "원 논문 미해결 질문: Breast cancer in human patients often occurs as multifocal lesions, and the mechanisms through which primary tumors in proximity interact with each other is not well understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "BreastMemoryKernel.nonvacuous · 상수항 반례와 일치 조건, 순간항을 쓴 유효 마찰, 두 오차의 결합 부등식, 기공 크기에 따른 마찰 순서와 이동 기여의 부호."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BreastMemoryKernel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BreastMemoryKernel.lean"
+    ],
+    "certificate_script": "certificates/invasion-dynamics-multifocal-breast-6jbpj202606017/verify.py",
+    "certificate_json": "certificates/invasion-dynamics-multifocal-breast-6jbpj202606017/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Breast cancer in human patients often occurs as multifocal lesions, and the mechanisms through which primary tumors in proximity interact with each other is not well understood.",
+      "label_ko": "다발성 유방암 세포 이동에서 과거 마찰을 즉시 마찰로 근사할 수 있는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB66Analysis_v1.0.0.md",
+      "note": "식 2의 상수항을 그대로 적분하면 식 4의 순간 마찰로 환원되지 않는다. 순간항을 분리하고 과거 속도를 현재 값으로 바꿀 때의 오차 상한을 구했다. γ₀=v=1,t=2에서 상수 적분은 2, 순간값은 1이다. 식 9 앞의 두 번째 ∂xA>0은 기공 감소를 나타내려면 ∂xs<0이어야 한다. ∂xA=1, ∂xs=1은 반례다. 기공이 커질수록 마찰이 감소한다는 가정에서는 작은 기공 쪽 마찰이 더 크다. 두 종양 사이의 비균질 신호장과 확률적 이동이 실제 침윤을 설명하는 범위가 남는다."
+    },
+    {
+      "id": "B66math",
+      "parent": "root",
+      "label": "BreastMemoryKernel",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BreastMemoryKernel.lean",
+      "note": "상수항 반례와 일치 조건, 순간항을 쓴 유효 마찰, 두 오차의 결합 부등식, 기공 크기에 따른 마찰 순서와 이동 기여의 부호."
+    },
+    {
+      "id": "B66sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/invasion-dynamics-multifocal-breast-6jbpj202606017/verify.py",
+      "note": "상수항과 지수 커널의 적분, 첫 모멘트와 일차 속도에서 오차 경계의 달성 여부를 계산했다."
+    },
+    {
+      "id": "B66gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 종양 사이의 비균질 신호장과 확률적 이동이 실제 침윤을 설명하는 범위가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.bpj.2026.06.017",
+    "upstream_url": "https://doi.org/10.1016/j.bpj.2026.06.017",
+    "note": "식 2의 상수항을 그대로 적분하면 식 4의 순간 마찰로 환원되지 않는다. 순간항을 분리하고 과거 속도를 현재 값으로 바꿀 때의 오차 상한을 구했다. γ₀=v=1,t=2에서 상수 적분은 2, 순간값은 1이다. 식 9 앞의 두 번째 ∂xA>0은 기공 감소를 나타내려면 ∂xs<0이어야 한다. ∂xA=1, ∂xs=1은 반례다. 기공이 커질수록 마찰이 감소한다는 가정에서는 작은 기공 쪽 마찰이 더 크다. 두 종양 사이의 비균질 신호장과 확률적 이동이 실제 침윤을 설명하는 범위가 남는다. docs/TrackB66Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
