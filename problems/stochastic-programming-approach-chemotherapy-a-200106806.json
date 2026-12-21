@@ -1,0 +1,135 @@
+{
+  "id": "stochastic-programming-approach-chemotherapy-a-200106806",
+  "title": "A Stochastic Programming Approach for Chemotherapy Appointment Scheduling",
+  "title_ko": "항암 주사 예약과 간호사 초과근무",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Nur Banu Demir et al. (2020), A Stochastic Programming Approach for Chemotherapy Appointment Scheduling, arXiv:2001.06806",
+    "authors": [
+      "Nur Banu Demir",
+      "Serhat Gul",
+      "Melih Celik"
+    ],
+    "year": 2020,
+    "doi": "10.1002/nav.21952",
+    "arxiv": "2001.06806",
+    "url": "https://arxiv.org/abs/2001.06806",
+    "target_ref": "arXiv:2001.06806 (math.OC) · Two-stage SMIP, timeeq to Isign, Proposition 1 and Appendix"
+  },
+  "biological_context": "Chemotherapy appointment scheduling is a challenging problem due to the uncertainty in pre-medication and infusion durations. In this paper, we formulate a two-stage stochastic mixed integer programming model for the chemotherapy appointment scheduling problem under limited availability and number of nurses and infusion chairs.",
+  "biological_context_ko": "등록된 2단계 예약 문제를 유한 최소화로 풀었다. 원고 명제 1의 즉시 배정은 비용 9.7로, 1분 기다리는 배정의 5.9보다 비싸다.",
+  "mathematical_statement": "In this paper, we formulate a two-stage stochastic mixed integer programming model for the chemotherapy appointment scheduling problem under limited availability and number of nurses and infusion chairs. The computational burden to solve real-life instances of this problem to optimality is significantly high, even in the deterministic case.",
+  "equations": [
+    "Q=λ₁Σw+λ₂ΣO+λ₃ΣI",
+    "u_j=max(a_j,u_prev,max_same_nurse(u_i+s_i),max_same_chair(u_i+s_i+t_i))"
+  ],
+  "open_question": "Chemotherapy appointment scheduling is a challenging problem due to the uncertainty in pre-medication and infusion durations.",
+  "open_question_ko": "환자 순서가 고정될 때 대기·초과근무·의자 유휴시간의 가중 비용을 어떻게 최소화할까?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two patients, H=L=10, appointments 0 and 1, two chairs and nurses."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InfusionRecourse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InfusionRecourse.lean"
+    ],
+    "certificate_script": "certificates/stochastic-programming-approach-chemotherapy-a-200106806/verify.py",
+    "certificate_json": "certificates/stochastic-programming-approach-chemotherapy-a-200106806/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Chemotherapy appointment scheduling is a challenging problem due to the uncertainty in pre-medication and infusion durations.",
+      "label_ko": "환자 순서가 고정될 때 대기·초과근무·의자 유휴시간의 가중 비용을 어떻게 최소화할까?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB46Analysis_v1.0.0.md",
+      "note": "등록된 2단계 예약 문제를 유한 최소화로 풀었다. 원고 명제 1의 즉시 배정은 비용 9.7로, 1분 기다리는 배정의 5.9보다 비싸다. arXiv 명제 1은 반례로 기각했다. 등록 질문 전체에는 대체 최적화 해법을 제공했다. 학술지 판본의 오류 여부는 판정하지 않았다."
+    },
+    {
+      "id": "proof46",
+      "parent": "root",
+      "label": "InfusionRecourse proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InfusionRecourse.lean",
+      "note": "두 시작 시각의 가능 조건과 비용 차이, 선행 제약을 따른 최소 시작 시각의 귀납적 최적성."
+    },
+    {
+      "id": "cert46",
+      "parent": "root",
+      "label": "InfusionRecourse cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-programming-approach-chemotherapy-a-200106806/verify.py",
+      "note": "간호사·의자 배정 16가지의 비용 최솟값과 탐욕 배정의 비용을 유리수로 대조."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2001.06806",
+    "upstream_id": "arXiv:2001.06806 (math.OC)",
+    "note": "등록된 2단계 예약 문제를 유한 최소화로 풀었다. 원고 명제 1의 즉시 배정은 비용 9.7로, 1분 기다리는 배정의 5.9보다 비싸다. arXiv 명제 1은 반례로 기각했다. 등록 질문 전체에는 대체 최적화 해법을 제공했다. 학술지 판본의 오류 여부는 판정하지 않았다. docs/TrackB46Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Chemotherapy appointment scheduling is a challenging problem due to the uncertainty in pre-medication and infusion durations.",
+    "original_statement": "In this paper, we formulate a two-stage stochastic mixed integer programming model for the chemotherapy appointment scheduling problem under limited availability and number of nurses and infusion chairs. The computational burden to solve real-life instances of this problem to optimality is significantly high, even in the deterministic case.",
+    "original_source": {
+      "citation": "Nur Banu Demir et al. (2020), A Stochastic Programming Approach for Chemotherapy Appointment Scheduling, arXiv:2001.06806",
+      "authors": [
+        "Nur Banu Demir",
+        "Serhat Gul",
+        "Melih Celik"
+      ],
+      "year": 2020,
+      "doi": "10.1002/nav.21952",
+      "arxiv": "2001.06806",
+      "url": "https://arxiv.org/abs/2001.06806",
+      "target_ref": "arXiv:2001.06806 (math.OC)"
+    },
+    "required_scope": "All three costs, ordered starts, identical resources, scenarios, integer appointments, overtime cap. Resolve fixed-sequence recourse claim and give complete finite scheduling formulation.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Chemotherapy appointment scheduling is a challenging problem due to the uncertainty in pre-medication and infusion durations.",
+        "label_ko": "[종양] 원 논문 미해결 목표: Chemotherapy appointment scheduling is a challenging problem due to the uncertainty in pre-medication and infusion durations.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2001.06806 (arXiv:2001.06806 (math.OC)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "c01f62f60728c926ab877790c7ff9334b28500a1e62cc39db518da059e8741bf",
+    "formal": "두 시작 시각의 가능 조건과 비용 차이, 선행 제약을 따른 최소 시작 시각의 귀납적 최적성.",
+    "certificate": "간호사·의자 배정 16가지의 비용 최솟값과 탐욕 배정의 비용을 유리수로 대조.",
+    "analysis": "등록된 2단계 예약 문제를 유한 최소화로 풀었다. 원고 명제 1의 즉시 배정은 비용 9.7로, 1분 기다리는 배정의 5.9보다 비싸다.",
+    "source_audit": "arXiv 명제 1은 반례로 기각했다. 등록 질문 전체에는 대체 최적화 해법을 제공했다. 학술지 판본의 오류 여부는 판정하지 않았다.",
+    "unresolved": "",
+    "analysis_file": "docs/TrackB46Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "title": "A stochastic programming approach for chemotherapy appointment scheduling",
+      "cited_by_count": 50,
+      "id": "https://openalex.org/W3001465562",
+      "doi": "https://doi.org/10.1002/nav.21952"
+    }
+  }
+}

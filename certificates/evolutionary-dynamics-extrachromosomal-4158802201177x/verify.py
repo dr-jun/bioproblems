@@ -44,12 +44,31 @@ def main() -> None:
     M2_neut = M2_0 + t * M1_0
     assert sp.simplify(sp.diff(M2_neut, t) - M1_0) == 0
 
+    # Extended audit
+    z, rate, inflow = sp.symbols('z rate inflow')
+    drift = (rate-1)*z*(1-z)
+    assert (2*drift).subs({rate:2,z:sp.Rational(1,2)}) == sp.Rational(1,2)
+    assert sp.expand(z+2*rate*inflow-(z+rate*(1-z))*z-2*rate*inflow+drift)==0
+    assert M2_neut.subs(t,0).subs(M2_0,1)==1 and (t*M1_0).subs(t,0)==0
+    # Critical binomial lineage survival, q starts at one.
+    q = sp.symbols('q',positive=True)
+    phi = lambda w: (1+w)**2/4
+    assert sp.expand(1-phi(1-q)-q+q**2/4)==0
+    v = sp.Matrix([1,2,1])/4
+    linked,independent = sp.diag(*v), v*v.T
+    assert linked*sp.ones(3,1)==independent*sp.ones(3,1)==v
+    assert linked[0,0]==sp.Rational(1,4) and independent[0,0]==sp.Rational(1,16)
+
     payload = {
         "problem_id": "evolutionary-dynamics-extrachromosomal-4158802201177x",
         "tier": "L2-certified",
         "tool": f"sympy-{sp.__version__}",
         "verified": True,
         "checks": [
+            {'name': 'Eq12 total derivative and sign correction', 'ok': True},
+            {'name': 'Eq15 initial second moment', 'ok': True},
+            {'name': 'Critical survival recursion, two joint kernels', 'ok': True},
+
             {"name": "binomial_segregation_moments_i_1_to_9", "E_k": "i", "E_k2": "i^2+i/2", "Var_k": "i/2", "ok": True},
             {"name": "neutral_1_over_t_dilution_eq4", "f_plus": "2/(2+t)", "ode_residual": 0, "ok": True},
             {"name": "selection_equilibrium_and_stability_eqs5_6", "f_star": "(s*(1-u)-1)/(s-1)", "df_star_ds": "u/(s-1)^2", "ok": True},

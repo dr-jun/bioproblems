@@ -1,0 +1,142 @@
+{
+  "id": "optimized-treatment-schedules-chronic-myeloid-160404913",
+  "title": "Optimized Treatment Schedules for Chronic Myeloid Leukemia",
+  "title_ko": "만성 골수성 백혈병의 월별 치료 순서",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology",
+    "evolution"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Qie He et al. (2016), Optimized Treatment Schedules for Chronic Myeloid Leukemia, arXiv:1604.04913",
+    "authors": [
+      "Qie He",
+      "Junfeng Zhu",
+      "David Dingli",
+      "Jasmine Foo",
+      "Kevin Leder"
+    ],
+    "year": 2016,
+    "doi": "10.1371/journal.pcbi.1005129",
+    "arxiv": "1604.04913",
+    "url": "https://arxiv.org/abs/1604.04913",
+    "target_ref": "arXiv:1604.04913 (q-bio.TO, math.OC) · Hierarchical ODE, OTP, toxicity modeling, Appendix toxlin and odelin"
+  },
+  "biological_context": "Over the past decade, several targeted therapies (e.g. imatinib, dasatinib, nilotinib) have been developed to treat Chronic Myeloid Leukemia (CML). Despite an initial response to therapy, drug resistance remains a problem for some CML patients.",
+  "biological_context_ko": "모든 유한 월수에 대해 원래의 세포 동역학과 호중구 하한을 유지하는 최적 순서의 재귀식을 유도했다.",
+  "mathematical_statement": "Recent studies have shown that resistance mutations that preexist treatment can be detected in a substan- tial number of patients, and that this may be associated with eventual treatment failure. In this work we mathematically model the dynamics of CML response to combination therapy and analyze the impact of combination treatment schedules on treatment efficacy in patients with preexisting resistance.",
+  "equations": [
+    "V₀(x,y)=ΣₗΣᵢ≥₂ xₗᵢ",
+    "Vₘ(x,y)=minⱼ Vₘ₋₁(Φⱼ(x),min(U,y+b−Σⱼ>₀(b+dⱼ)zⱼ))"
+  ],
+  "open_question": "However, the design of such combination therapies (timing, sequence, etc.) remains an open challenge.",
+  "open_question_ko": "주어진 돌연변이별 초기량과 호중구 제약에서 어떤 월별 치료 순서가 마지막 백혈병 세포 합을 최소화할까?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ANC 1350 minus 350 reaches the inclusive boundary 1000."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukemiaSchedule.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukemiaSchedule.lean"
+    ],
+    "certificate_script": "certificates/optimized-treatment-schedules-chronic-myeloid-160404913/verify.py",
+    "certificate_json": "certificates/optimized-treatment-schedules-chronic-myeloid-160404913/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the design of such combination therapies (timing, sequence, etc.) remains an open challenge.",
+      "label_ko": "주어진 돌연변이별 초기량과 호중구 제약에서 어떤 월별 치료 순서가 마지막 백혈병 세포 합을 최소화할까?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB46Analysis_v1.0.0.md",
+      "note": "모든 유한 월수에 대해 원래의 세포 동역학과 호중구 하한을 유지하는 최적 순서의 재귀식을 유도했다. 원고의 목적식에 반복된 유형 2와 부록에서 투약 중에도 더한 회복량을 바로잡았다. 환자별 처방이나 논문 그림의 수치 재현은 범위 밖이다."
+    },
+    {
+      "id": "proof46",
+      "parent": "root",
+      "label": "LeukemiaSchedule proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukemiaSchedule.lean",
+      "note": "호중구 한계의 등호, 과다 회복 반례와 한 달 전이 보정, 두 단계 최소화의 합성."
+    },
+    {
+      "id": "cert46",
+      "parent": "root",
+      "label": "LeukemiaSchedule cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimized-treatment-schedules-chronic-myeloid-160404913/verify.py",
+      "note": "도달 가능한 호중구 수 반례, 목적함수 인덱스 차이, 사멸률이 같은 두 층의 전이식."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/1604.04913",
+    "upstream_id": "arXiv:1604.04913 (q-bio.TO, math.OC)",
+    "note": "모든 유한 월수에 대해 원래의 세포 동역학과 호중구 하한을 유지하는 최적 순서의 재귀식을 유도했다. 원고의 목적식에 반복된 유형 2와 부록에서 투약 중에도 더한 회복량을 바로잡았다. 환자별 처방이나 논문 그림의 수치 재현은 범위 밖이다. docs/TrackB46Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, the design of such combination therapies (timing, sequence, etc.) remains an open challenge.",
+    "original_statement": "Recent studies have shown that resistance mutations that preexist treatment can be detected in a substan- tial number of patients, and that this may be associated with eventual treatment failure. In this work we mathematically model the dynamics of CML response to combination therapy and analyze the impact of combination treatment schedules on treatment efficacy in patients with preexisting resistance.",
+    "original_source": {
+      "citation": "Qie He et al. (2016), Optimized Treatment Schedules for Chronic Myeloid Leukemia, arXiv:1604.04913",
+      "authors": [
+        "Qie He",
+        "Junfeng Zhu",
+        "David Dingli",
+        "Jasmine Foo",
+        "Kevin Leder"
+      ],
+      "year": 2016,
+      "doi": "10.1371/journal.pcbi.1005129",
+      "arxiv": "1604.04913",
+      "url": "https://arxiv.org/abs/1604.04913",
+      "target_ref": "arXiv:1604.04913 (q-bio.TO, math.OC)"
+    },
+    "required_scope": "Exact finite horizon with all four layers, all malignant types, three drugs or rest, initial and all subsequent ANC limits incl equality, preexisting mutants, ties, infeasibility.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, the design of such combination therapies (timing, sequence, etc.) remains an open challenge.",
+        "label_ko": "[종양] 원 논문 미해결 목표: However, the design of such combination therapies (timing, sequence, etc.) remains an open challenge.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/1604.04913 (arXiv:1604.04913 (q-bio.TO, math.OC)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "2a700428497aae6829def2d0613bdfef74cab177687270c607f6c4e30d6ac5c0",
+    "formal": "호중구 한계의 등호, 과다 회복 반례와 한 달 전이 보정, 두 단계 최소화의 합성.",
+    "certificate": "도달 가능한 호중구 수 반례, 목적함수 인덱스 차이, 사멸률이 같은 두 층의 전이식.",
+    "analysis": "모든 유한 월수에 대해 원래의 세포 동역학과 호중구 하한을 유지하는 최적 순서의 재귀식을 유도했다.",
+    "source_audit": "원고의 목적식에 반복된 유형 2와 부록에서 투약 중에도 더한 회복량을 바로잡았다. 환자별 처방이나 논문 그림의 수치 재현은 범위 밖이다.",
+    "unresolved": "",
+    "analysis_file": "docs/TrackB46Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "title": "Optimized Treatment Schedules for Chronic Myeloid Leukemia",
+      "cited_by_count": 20,
+      "id": "https://openalex.org/W2340724314",
+      "doi": "https://doi.org/10.1371/journal.pcbi.1005129"
+    }
+  }
+}
