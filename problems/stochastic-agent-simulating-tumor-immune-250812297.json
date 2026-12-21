@@ -1,0 +1,142 @@
+{
+  "id": "stochastic-agent-simulating-tumor-immune-250812297",
+  "title": "A stochastic agent-based model for simulating tumor-immune dynamics and evaluating therapeutic strategies",
+  "title_ko": "항암제 노출과 약제 내성의 확률적 변화",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Yuhong Zhang et al. (2025), A stochastic agent-based model for simulating tumor-immune dynamics and evaluating therapeutic strategies, arXiv:2508.12297",
+    "authors": [
+      "Yuhong Zhang",
+      "Chenghang Li",
+      "Boya Wang",
+      "Jinzhi Lei"
+    ],
+    "year": 2025,
+    "doi": "10.3934/mbe.2026052",
+    "arxiv": "2508.12297",
+    "url": "https://arxiv.org/abs/2508.12297",
+    "target_ref": "arXiv:2508.12297 (q-bio.TO, q-bio.QM) · C_dea_targeted, Targeted_beta, eqB, treatment strengths and Figs. 11–13"
+  },
+  "biological_context": "Tumor-immune interactions are central to cancer progression and treatment outcomes. In this study, we present a stochastic agent-based model that integrates cellular heterogeneity, spatial cell-cell interactions, and drug resistance evolution to simulate tumor growth and immune response in a two-dimensional microenvironment.",
+  "biological_context_ko": "베타 전이가 정의되지 않는 두 끝점을 보정하고 단일 계통의 내성 극한을 구했다. 다섯 강도에서의 값만으로 연속 최적점을 정할 수 없다.",
+  "mathematical_statement": "In this study, we present a stochastic agent-based model that integrates cellular heterogeneity, spatial cell-cell interactions, and drug resistance evolution to simulate tumor growth and immune response in a two-dimensional microenvironment. The model captures dynamic behaviors of four major cell types--tumor cells, cytotoxic T lymphocytes, helper T cells, and regulatory T cells--and incorporates key biological processes such as proliferation, apoptosis, migration, and immune regulation.",
+  "equations": [
+    "a=ηx, b=η(1−x), Dₙ₊₁=ηDₙ/(1+η)"
+  ],
+  "open_question": "Additionally, sensitivity analyses reveal a nonlinear relationship between treatment intensity and therapeutic efficacy, highlighting the existence of optimal dosing thresholds.",
+  "open_question_ko": "모의치료 강도와 효과의 비선형 관계에서 최적 강도 문턱을 확인할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At x=1/2 and eta=2 both shape parameters and diversity are positive."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ResistanceKernelLimit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ResistanceKernelLimit.lean"
+    ],
+    "certificate_script": "certificates/stochastic-agent-simulating-tumor-immune-250812297/verify.py",
+    "certificate_json": "certificates/stochastic-agent-simulating-tumor-immune-250812297/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Additionally, sensitivity analyses reveal a nonlinear relationship between treatment intensity and therapeutic efficacy, highlighting the existence of optimal dosing thresholds.",
+      "label_ko": "모의치료 강도와 효과의 비선형 관계에서 최적 강도 문턱을 확인할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB42Analysis_v1.0.0.md",
+      "note": "베타 전이가 정의되지 않는 두 끝점을 보정하고 단일 계통의 내성 극한을 구했다. 다섯 강도에서의 값만으로 연속 최적점을 정할 수 없다. 선택과 공간 상호작용을 포함한 방사선·표적·면역치료의 전체 강도별 효과와 최적 문턱은 미해결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "선택과 공간 상호작용을 포함한 방사선·표적·면역치료의 전체 강도별 효과와 최적 문턱은 미해결이다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "선택과 공간 상호작용을 포함한 방사선·표적·면역치료의 전체 강도별 효과와 최적 문턱은 미해결이다."
+    },
+    {
+      "id": "formal42",
+      "parent": "root",
+      "label": "ResistanceKernelLimit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ResistanceKernelLimit.lean",
+      "note": "베타 모수 영역, 다양성 소멸, 끝점 및 격자 비식별 반례"
+    },
+    {
+      "id": "check42",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-agent-simulating-tumor-immune-250812297/verify.py",
+      "note": "조건부 모멘트, Hill 반응 및 끝점"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2508.12297",
+    "upstream_id": "arXiv:2508.12297 (q-bio.TO, q-bio.QM)",
+    "note": "베타 전이가 정의되지 않는 두 끝점을 보정하고 단일 계통의 내성 극한을 구했다. 다섯 강도에서의 값만으로 연속 최적점을 정할 수 없다. docs/TrackB42Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Additionally, sensitivity analyses reveal a nonlinear relationship between treatment intensity and therapeutic efficacy, highlighting the existence of optimal dosing thresholds.",
+    "original_statement": "In this study, we present a stochastic agent-based model that integrates cellular heterogeneity, spatial cell-cell interactions, and drug resistance evolution to simulate tumor growth and immune response in a two-dimensional microenvironment. The model captures dynamic behaviors of four major cell types--tumor cells, cytotoxic T lymphocytes, helper T cells, and regulatory T cells--and incorporates key biological processes such as proliferation, apoptosis, migration, and immune regulation.",
+    "original_source": {
+      "citation": "Yuhong Zhang et al. (2025), A stochastic agent-based model for simulating tumor-immune dynamics and evaluating therapeutic strategies, arXiv:2508.12297",
+      "authors": [
+        "Yuhong Zhang",
+        "Chenghang Li",
+        "Boya Wang",
+        "Jinzhi Lei"
+      ],
+      "year": 2025,
+      "doi": "10.3934/mbe.2026052",
+      "arxiv": "2508.12297",
+      "url": "https://arxiv.org/abs/2508.12297",
+      "target_ref": "arXiv:2508.12297 (q-bio.TO, q-bio.QM)"
+    },
+    "location": "C_dea_targeted, Targeted_beta, eqB, treatment strengths and Figs. 11–13",
+    "scope": "표적 치료와 면역치료·화학요법의 강도에 따른 비선형성과 최적 문턱을 검토한다. 개별 내성 전이의 양쪽 끝과 선택을 거친 전체 집단의 효과를 분리한다.",
+    "original_api_sha256": "6c3235fa09cff7707068e9cf5acd9d06aeee627b825f38e978540e034cb751c8",
+    "full_text": "https://arxiv.org/src/2508.12297",
+    "source_sha256": "9928c7eb1097355c10da66a237c6ece58837f83836244fc37459cc3310bc7ff1",
+    "impact": {
+      "provider": "OpenAlex",
+      "url": "https://openalex.org/W4414461102",
+      "citations": 5,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-21T16:01:42.581566+00:00",
+    "analysis": "docs/TrackB42Analysis_v1.0.0.md",
+    "remaining": "선택과 공간 상호작용을 포함한 방사선·표적·면역치료의 전체 강도별 효과와 최적 문턱은 미해결이다.",
+    "formal_scope": "베타 모수 영역, 다양성 소멸, 끝점 및 격자 비식별 반례",
+    "certificate_scope": "조건부 모멘트, Hill 반응 및 끝점",
+    "study_type": "partial model analysis",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 베타 전이가 정의되지 않는 두 끝점을 보정하고 단일 계통의 내성 극한을 구했다. 다섯 강도에서의 값만으로 연속 최적점을 정할 수 없다."
+  }
+}
