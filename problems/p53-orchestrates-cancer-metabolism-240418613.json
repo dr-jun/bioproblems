@@ -1,0 +1,107 @@
+{
+  "id": "p53-orchestrates-cancer-metabolism-240418613",
+  "title": "P53 Orchestrates Cancer Metabolism: Unveiling Strategies to Reverse the Warburg Effect",
+  "title_ko": "암세포에서 p53과 산화적 인산화의 에너지 수지",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Roba Abukwaik et al. (2024), P53 Orchestrates Cancer Metabolism: Unveiling Strategies to Reverse the Warburg Effect, arXiv (q-bio.MN, math.DS)",
+    "authors": [
+      "Roba Abukwaik",
+      "Elias Vera-Siguenza",
+      "Daniel Tennant",
+      "Fabian Spill"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2404.18613",
+    "url": "https://arxiv.org/abs/2404.18613",
+    "target_ref": "arXiv:2404.18613 (q-bio.MN, math.DS) · arXiv:2404.18613, Mathematical framework labels 20–33 and Fig 7 · Crossref 20 (10.1007/s11538-024-01346-5)"
+  },
+  "biological_context": "Cancer cells exhibit significant alterations in their metabolism, characterised by a reduction in oxidative phosphorylation (OXPHOS) and an increased reliance on glycolysis, even in the presence of oxygen. This metabolic shift, known as the Warburg effect, is pivotal in fuelling cancer's uncontrolled growth, invasion, and therapeutic resistance.",
+  "biological_context_ko": "[생화학] 원논문(Roba Abukwaik et al., 2024) 생물학·임상 맥락: Cancer cells exhibit significant alterations in their metabolism, characterised by a reduction in oxidative phosphorylation (OXPHOS) and an increased reliance on glycolysis, even in the presence of oxygen. This metabolic shift, known as the Warburg effect, is pivotal in fuelling cancer's uncontrolled growth, invasion, and therapeutic resistance.",
+  "mathematical_statement": "This study introduces a comprehensive mathematical model, integrating essential p53 targets, offering insights into how p53 orchestrates its targets to redirect cancer metabolism towards an OXPHOS-dominant state.",
+  "equations": [
+    "2g=l+i, i=b=t, n=2g−l",
+    "z=b+3t+n, v=t",
+    "2w=z+v",
+    "u=−h+3g+t+2.5z+1.5v"
+  ],
+  "open_question": "Yet, the molecular mechanisms remain elusive.",
+  "open_question_ko": "원 논문 미해결 질문: Yet, the molecular mechanisms remain elusive.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "WarburgFluxAccounting.nonvacuous · 논문 식 23–33의 정상 수지에서 산소·젖산·에너지 항을 제거 계산하고 두 형태의 피루브산탈수소효소 총량을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WarburgFluxAccounting.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WarburgFluxAccounting.lean"
+    ],
+    "certificate_script": "certificates/p53-orchestrates-cancer-metabolism-240418613/verify.py",
+    "certificate_json": "certificates/p53-orchestrates-cancer-metabolism-240418613/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Yet, the molecular mechanisms remain elusive.",
+      "label_ko": "암세포에서 p53과 산화적 인산화의 에너지 수지",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB58Analysis_v1.0.0.md",
+      "note": "정상상태에서 산소 소비 속도와 젖산 생성, ATP 사용량을 연결했다. 산화적 인산화가 지정한 해당과정 기준을 넘는 조건도 구했다. 식 33의 산소 변수는 누적량이다. 산소 소비가 양수일 때 속도가 일정해도 누적량의 도함수는 0이 아니다. 기호의 의미를 구별했다. p53 변화가 이 흐름으로 이어지는 전체 비선형계의 평형 존재, 분기와 안정성 및 측정치 연결은 남는다."
+    },
+    {
+      "id": "B58math",
+      "parent": "root",
+      "label": "WarburgFluxAccounting",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WarburgFluxAccounting.lean",
+      "note": "논문 식 23–33의 정상 수지에서 산소·젖산·에너지 항을 제거 계산하고 두 형태의 피루브산탈수소효소 총량을 증명했다."
+    },
+    {
+      "id": "B58sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/p53-orchestrates-cancer-metabolism-240418613/verify.py",
+      "note": "아홉 개의 독립 수지식을 동시에 풀어 산소 소비와 ATP 관계를 확인했다."
+    },
+    {
+      "id": "B58gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "p53 변화가 이 흐름으로 이어지는 전체 비선형계의 평형 존재, 분기와 안정성 및 측정치 연결은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2404.18613",
+    "upstream_url": "https://arxiv.org/abs/2404.18613",
+    "note": "정상상태에서 산소 소비 속도와 젖산 생성, ATP 사용량을 연결했다. 산화적 인산화가 지정한 해당과정 기준을 넘는 조건도 구했다. 식 33의 산소 변수는 누적량이다. 산소 소비가 양수일 때 속도가 일정해도 누적량의 도함수는 0이 아니다. 기호의 의미를 구별했다. p53 변화가 이 흐름으로 이어지는 전체 비선형계의 평형 존재, 분기와 안정성 및 측정치 연결은 남는다. docs/TrackB58Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

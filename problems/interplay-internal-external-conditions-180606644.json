@@ -1,0 +1,106 @@
+{
+  "id": "interplay-internal-external-conditions-180606644",
+  "title": "Role of the Interplay Between the Internal and External Conditions in Invasive Behavior of Tumors",
+  "title_ko": "흑색종 암 줄기세포가 자손 수와 산소 소비에 미치는 영향",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Youness Azimzade et al. (2018), Role of the Interplay Between the Internal and External Conditions in Invasive Behavior of Tumors, arXiv (physics.bio-ph, physics.med-ph)",
+    "authors": [
+      "Youness Azimzade",
+      "Abbas Ali Saberi",
+      "Muhammad Sahimi"
+    ],
+    "year": 2018,
+    "doi": "10.1038/s41598-018-24418-8",
+    "arxiv": "1806.06644",
+    "url": "https://arxiv.org/abs/1806.06644",
+    "target_ref": "arXiv:1806.06644 (physics.bio-ph, physics.med-ph) · arXiv:1806.06644, The model, Eq2–Eq6 and Fig 4 · Crossref 9 (10.1038/s41598-018-24418-8)"
+  },
+  "biological_context": "Tumor growth, which plays a central role in cancer evolution, depends on both the internal features of the cells, such as their ability for unlimited duplication, and the external conditions, e.g., supply of nutrients, as well as the dynamic interactions between the two. A stem cell theory of cancer has recently been developed that suggests the existence of a subpopulation of self-renewing tumor cells which is responsible for tumorigenesis, and is able…",
+  "biological_context_ko": "[종양] 원논문(Youness Azimzade et al., 2018) 생물학·임상 맥락: Tumor growth, which plays a central role in cancer evolution, depends on both the internal features of the cells, such as their ability for unlimited duplication, and the external conditions, e.g., supply of nutrients, as well as the dynamic interactions between the two. A stem cell theory of cancer has recently been developed that suggests the existence of a subpopulation of self-renewing tumor cells which is responsible for tumorigenesis, and is able…",
+  "mathematical_statement": "In this paper, we propose a novel model beyond the standard stochastic models of tumor development, in order to explore the effect of the density of the CSCs and oxygen on the tumor's invasive behavior.",
+  "equations": [
+    "z=Rₘ(1−Cₜ)",
+    "S′=zpS",
+    "B₁′=z(1−p)S−zB₁",
+    "Bⱼ′=2zBⱼ₋₁−lossⱼ"
+  ],
+  "open_question": "The question of abundance of the cancer stem cells (CSCs) and its relation to tumor malignancy has, however, remained an unsolved problem and has been a subject of recent debates.",
+  "open_question_ko": "원 논문 미해결 질문: The question of abundance of the cancer stem cells (CSCs) and its relation to tumor malignancy has, however, remained an unsolved problem and has been a subject of recent debates.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "MelanomaLineageBudget.nonvacuous · 빈 상태의 반례와 보정, 다섯 세대의 총 생세포 수지 및 줄기세포 비율 증가의 필요충분조건을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MelanomaLineageBudget.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MelanomaLineageBudget.lean"
+    ],
+    "certificate_script": "certificates/interplay-internal-external-conditions-180606644/verify.py",
+    "certificate_json": "certificates/interplay-internal-external-conditions-180606644/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The question of abundance of the cancer stem cells (CSCs) and its relation to tumor malignancy has, however, remained an unsolved problem and has been a subject of recent debates.",
+      "label_ko": "흑색종 암 줄기세포가 자손 수와 산소 소비에 미치는 영향",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB58Analysis_v1.0.0.md",
+      "note": "공개 수식에서는 모세포가 없는 빈 영역에서도 암세포가 생긴다. 그림 4에 맞춰 세포 수를 보정하고 암 줄기세포 비율의 증가 조건을 구했다. 공개 원고 Eq5 첫 유입의 S 인자와 다음 세대의 두 딸세포 계수를 그림 4의 사건 확률에 맞게 보정했다. 구현에서 같은 누락이 있었다고 추정하지 않는다. 산소 경계와 에너지 문턱, 이동 및 죽은 세포의 공간 분포까지 결합한 침윤 형태와 악성도 판정은 남는다."
+    },
+    {
+      "id": "B58math",
+      "parent": "root",
+      "label": "MelanomaLineageBudget",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MelanomaLineageBudget.lean",
+      "note": "빈 상태의 반례와 보정, 다섯 세대의 총 생세포 수지 및 줄기세포 비율 증가의 필요충분조건을 증명했다."
+    },
+    {
+      "id": "B58sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/interplay-internal-external-conditions-180606644/verify.py",
+      "note": "세대별 출생·소실 항과 반례를 독립 전개했다. 산소 식이 포함하는 살아 있는 세포 항을 확인했다."
+    },
+    {
+      "id": "B58gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "산소 경계와 에너지 문턱, 이동 및 죽은 세포의 공간 분포까지 결합한 침윤 형태와 악성도 판정은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1806.06644",
+    "upstream_url": "https://arxiv.org/abs/1806.06644",
+    "note": "공개 수식에서는 모세포가 없는 빈 영역에서도 암세포가 생긴다. 그림 4에 맞춰 세포 수를 보정하고 암 줄기세포 비율의 증가 조건을 구했다. 공개 원고 Eq5 첫 유입의 S 인자와 다음 세대의 두 딸세포 계수를 그림 4의 사건 확률에 맞게 보정했다. 구현에서 같은 누락이 있었다고 추정하지 않는다. 산소 경계와 에너지 문턱, 이동 및 죽은 세포의 공간 분포까지 결합한 침윤 형태와 악성도 판정은 남는다. docs/TrackB58Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

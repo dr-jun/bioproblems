@@ -1,0 +1,105 @@
+{
+  "id": "quantitative-fate-mapping-general-jcell202210028",
+  "title": "Quantitative fate mapping: A general framework for analyzing progenitor state dynamics via retrospective lineage barcoding",
+  "title_ko": "계통 바코드로 전구세포의 운명 분기를 복원하는 한계",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Weixiang Fang et al. (2022), Quantitative fate mapping: A general framework for analyzing progenitor state dynamics via retrospective lineage barcoding, Cell",
+    "authors": [
+      "Weixiang Fang",
+      "Claire M Bell",
+      "Abel Sapirstein",
+      "Soichiro Asami",
+      "Kathleen Leeper"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.cell.2022.10.028",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cell.2022.10.028",
+    "target_ref": "Cell · PMID:36423582 · PMC9708097, STAR Methods, count graph process 2, split, stochastic coal and stochastic asymm coal · 38"
+  },
+  "biological_context": "Natural and induced somatic mutations that accumulate in the genome during development record the phylogenetic relationships of cells; whether these lineage barcodes capture the complex dynamics of progenitor states remains unclear. We introduce quantitative fate mapping, an approach to reconstruct the hierarchy, commitment times, population sizes, and commitment biases of intermediate progenitor states during development based on a time-scaled phylogeny…",
+  "biological_context_ko": "[줄기세포] 원논문(Weixiang Fang et al., 2022) 생물학·임상 맥락: Natural and induced somatic mutations that accumulate in the genome during development record the phylogenetic relationships of cells; whether these lineage barcodes capture the complex dynamics of progenitor states remains unclear. We introduce quantitative fate mapping, an approach to reconstruct the hierarchy, commitment times, population sizes, and commitment biases of intermediate progenitor states during development based on a time-scaled phylogeny…",
+  "mathematical_statement": "Natural and induced somatic mutations that accumulate in the genome during development record the phylogenetic relationships of cells; whether these lineage barcodes capture the complex dynamics of progenitor states remains unclear.",
+  "equations": [
+    "a+b+c=N",
+    "J=2a+c, K=2b+c",
+    "max(0,k−N)≤z≤⌊k/2⌋"
+  ],
+  "open_question": "Natural and induced somatic mutations that accumulate in the genome during development record the phylogenetic relationships of cells; whether these lineage barcodes capture the complex dynamics of progenitor states remains unclear.",
+  "open_question_ko": "원 논문 미해결 질문: Natural and induced somatic mutations that accumulate in the genome during development record the phylogenetic relationships of cells; whether these lineage barcodes capture the complex dynamics of progenitor states remains unclear.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "FateBarcodeBias.nonvacuous · 분화 비율 정규화, 분열 횟수 해집합과 짝홀 조건, 최소수 보정, 표본 내 자매쌍 범위를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FateBarcodeBias.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FateBarcodeBias.lean"
+    ],
+    "certificate_script": "certificates/quantitative-fate-mapping-general-jcell202210028/verify.py",
+    "certificate_json": "certificates/quantitative-fate-mapping-general-jcell202210028/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Natural and induced somatic mutations that accumulate in the genome during development record the phylogenetic relationships of cells; whether these lineage barcodes capture the co",
+      "label_ko": "계통 바코드로 전구세포의 운명 분기를 복원하는 한계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB58Analysis_v1.0.0.md",
+      "note": "분화한 두 계통의 세포 수를 알아도 대칭·비대칭 분열의 횟수는 하나로 정해지지 않는다. 양립하는 모든 정수 조합과 자매세포 쌍의 범위를 구했다. 두 분화 확률에 제시된 2a+c, 2b+c는 합이 2이므로 각각 2로 나눈다. split의 잔여 배정도 N=12, 확률 (1/2,0,1/2), 최소 (4,4,0)에서 첫 그룹이 2로 줄어든다. 최소량을 먼저 확보하고 남은 정수를 배분하면 이 제약을 만족한다. 시점·계통수·사멸과 바코드 유실을 포함한 전체 자료에서 전구세포 수와 분기 시점이 얼마나 구별되는지는 남는다."
+    },
+    {
+      "id": "B58math",
+      "parent": "root",
+      "label": "FateBarcodeBias",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FateBarcodeBias.lean",
+      "note": "분화 비율 정규화, 분열 횟수 해집합과 짝홀 조건, 최소수 보정, 표본 내 자매쌍 범위를 증명했다."
+    },
+    {
+      "id": "B58sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-fate-mapping-general-jcell202210028/verify.py",
+      "note": "생성함수의 계수 합과 세 분열 방식의 동일 관측값을 검사하고 두 종류의 역방향 표집에 필요한 다항식 항등식을 확인했다."
+    },
+    {
+      "id": "B58gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "시점·계통수·사멸과 바코드 유실을 포함한 전체 자료에서 전구세포 수와 분기 시점이 얼마나 구별되는지는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.cell.2022.10.028",
+    "upstream_url": "https://doi.org/10.1016/j.cell.2022.10.028",
+    "note": "분화한 두 계통의 세포 수를 알아도 대칭·비대칭 분열의 횟수는 하나로 정해지지 않는다. 양립하는 모든 정수 조합과 자매세포 쌍의 범위를 구했다. 두 분화 확률에 제시된 2a+c, 2b+c는 합이 2이므로 각각 2로 나눈다. split의 잔여 배정도 N=12, 확률 (1/2,0,1/2), 최소 (4,4,0)에서 첫 그룹이 2로 줄어든다. 최소량을 먼저 확보하고 남은 정수를 배분하면 이 제약을 만족한다. 시점·계통수·사멸과 바코드 유실을 포함한 전체 자료에서 전구세포 수와 분기 시점이 얼마나 구별되는지는 남는다. docs/TrackB58Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

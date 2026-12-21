@@ -1,0 +1,105 @@
+{
+  "id": "multicompartment-modeling-protein-shed-41598020738668",
+  "title": "Multicompartment modeling of protein shedding kinetics during vascularized tumor growth",
+  "title_ko": "혈중 종양 표지 단백질로 산 세포와 죽은 세포의 기여를 구별하는 한계",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "biochemistry",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Gautam B Machiraju et al. (2020), Multicompartment modeling of protein shedding kinetics during vascularized tumor growth, Scientific reports",
+    "authors": [
+      "Gautam B Machiraju",
+      "Parag Mallick",
+      "Hermann B Frieboes"
+    ],
+    "year": 2020,
+    "doi": "10.1038/s41598-020-73866-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-020-73866-8",
+    "target_ref": "Scientific reports · PMID:33028917 · PMC7542472, Methods Eqs 4, 8–15, Table 2 and shell recursion before Eq 9 · 5"
+  },
+  "biological_context": "Identification of protein biomarkers for cancer diagnosis and prognosis remains a critical unmet clinical need. A major reason is that the dynamic relationship between proliferating and necrotic cell populations during vascularized tumor growth, and the associated extra- and intra-cellular protein outflux from these populations into blood circulation remains poorly understood.",
+  "biological_context_ko": "[종양] 원논문(Gautam B Machiraju et al., 2020) 생물학·임상 맥락: Identification of protein biomarkers for cancer diagnosis and prognosis remains a critical unmet clinical need. A major reason is that the dynamic relationship between proliferating and necrotic cell populations during vascularized tumor growth, and the associated extra- and intra-cellular protein outflux from these populations into blood circulation remains poorly understood.",
+  "mathematical_statement": "Complementary to experimental efforts, mathematical approaches have been employed to effectively simulate the kinetics of detectable surface proteins (e.g., CA-125) shed into the bloodstream.",
+  "equations": [
+    "vᵢ/(πh)=(2i−1)σ²+2σδ",
+    "qₜ₊₁=(1−kΔ)qₜ+Δ(Σuᵢ+uH)"
+  ],
+  "open_question": "A major reason is that the dynamic relationship between proliferating and necrotic cell populations during vascularized tumor growth, and the associated extra- and intra-cellular protein outflux from these populations into blood circulation remains poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: A major reason is that the dynamic relationship between proliferating and necrotic cell populations during vascularized tumor growth, and the associated extra- and intra-cellular protein outflux from these populations into blood circulation remains poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "PlasmaShellBalance.nonvacuous · 중심부 반례, 각 고리 부피의 차분·점화식, 혈중 총 유입량 역산 및 두 관측 방정식의 유일성 조건을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PlasmaShellBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PlasmaShellBalance.lean"
+    ],
+    "certificate_script": "certificates/multicompartment-modeling-protein-shed-41598020738668/verify.py",
+    "certificate_json": "certificates/multicompartment-modeling-protein-shed-41598020738668/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major reason is that the dynamic relationship between proliferating and necrotic cell populations during vascularized tumor growth, and the associated extra- and intra-cellular p",
+      "label_ko": "혈중 종양 표지 단백질로 산 세포와 죽은 세포의 기여를 구별하는 한계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB58Analysis_v1.0.0.md",
+      "note": "혈중 단백질 시계열로 복원되는 총 유입량과 층별 기여를 나눴다. 중심 혈관 부피를 중복해서 세는 경우를 보정했다. 명제 1의 첫 층을 원판으로 두면 일반항과 πhδ²만큼 차이 난다. 중심 혈관을 제외한 고리라면 첫 항을 πh(σ²+2σδ)로 바꿔야 한다. 원판을 유지하면 2층은 직접 계산하고 3층부터 점화식을 쓴다. 층별 증식·사멸과 유출을 모두 결합한 모형에서 단일 시계열로 구별되는 매개변수의 전체 범위는 남는다."
+    },
+    {
+      "id": "B58math",
+      "parent": "root",
+      "label": "PlasmaShellBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PlasmaShellBalance.lean",
+      "note": "중심부 반례, 각 고리 부피의 차분·점화식, 혈중 총 유입량 역산 및 두 관측 방정식의 유일성 조건을 증명했다."
+    },
+    {
+      "id": "B58sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multicompartment-modeling-protein-shed-41598020738668/verify.py",
+      "note": "첫 층의 부피 오차와 점화식, 총 유입량 및 관측 행렬의 계수를 확인했다."
+    },
+    {
+      "id": "B58gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "층별 증식·사멸과 유출을 모두 결합한 모형에서 단일 시계열로 구별되는 매개변수의 전체 범위는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-020-73866-8",
+    "upstream_url": "https://doi.org/10.1038/s41598-020-73866-8",
+    "note": "혈중 단백질 시계열로 복원되는 총 유입량과 층별 기여를 나눴다. 중심 혈관 부피를 중복해서 세는 경우를 보정했다. 명제 1의 첫 층을 원판으로 두면 일반항과 πhδ²만큼 차이 난다. 중심 혈관을 제외한 고리라면 첫 항을 πh(σ²+2σδ)로 바꿔야 한다. 원판을 유지하면 2층은 직접 계산하고 3층부터 점화식을 쓴다. 층별 증식·사멸과 유출을 모두 결합한 모형에서 단일 시계열로 구별되는 매개변수의 전체 범위는 남는다. docs/TrackB58Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

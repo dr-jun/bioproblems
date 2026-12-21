@@ -1,0 +1,105 @@
+{
+  "id": "stress-clamp-experiments-multicellular-11115814",
+  "title": "Stress Clamp Experiments on Multicellular Tumor Spheroids",
+  "title_ko": "외부 압력이 종양 구의 성장과 평형에 미치는 영향",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Fabien Montel et al. (2011), Stress Clamp Experiments on Multicellular Tumor Spheroids, arXiv (physics.bio-ph, physics.med-ph)",
+    "authors": [
+      "Fabien Montel",
+      "Morgan Delarue",
+      "Jens Elgeti",
+      "Laurent Malaquin",
+      "Markus Basan"
+    ],
+    "year": 2011,
+    "doi": "10.1016/j.bpj.2011.11.1208",
+    "arxiv": "1111.5814",
+    "url": "https://arxiv.org/abs/1111.5814",
+    "target_ref": "arXiv:1111.5814 (physics.bio-ph, physics.med-ph) · arXiv:1111.5814, growth and growth2, Figs Growth curves and Surface model · Crossref 238 (10.1103/PhysRevLett.107.188102)"
+  },
+  "biological_context": "The precise role of the microenvironment on tumor growth is poorly understood. Whereas the tumor is in constant competition with the surrounding tissue, little is known about the mechanics of this interaction.",
+  "biological_context_ko": "[종양] 원논문(Fabien Montel et al., 2011) 생물학·임상 맥락: The precise role of the microenvironment on tumor growth is poorly understood. Whereas the tumor is in constant competition with the surrounding tissue, little is known about the mechanics of this interaction.",
+  "mathematical_statement": "The precise role of the microenvironment on tumor growth is poorly understood.",
+  "equations": [
+    "N′=kN+δkₛNₛ",
+    "V′=kV+(36π)^(1/3)δkₛλV^(2/3)",
+    "R′=kR/3+a, a=δkₛλ"
+  ],
+  "open_question": "The precise role of the microenvironment on tumor growth is poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: The precise role of the microenvironment on tumor growth is poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "SpheroidPressureProfile.nonvacuous · 양·음의 순성장률과 영인 경우의 해를 미분했다. 서로 다른 두 반지름과 성장 속도가 주어질 때 두 계수의 유일성, 얇은 껍질 근사의 오차 부호를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpheroidPressureProfile.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpheroidPressureProfile.lean"
+    ],
+    "certificate_script": "certificates/stress-clamp-experiments-multicellular-11115814/verify.py",
+    "certificate_json": "certificates/stress-clamp-experiments-multicellular-11115814/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The precise role of the microenvironment on tumor growth is poorly understood.",
+      "label_ko": "외부 압력이 종양 구의 성장과 평형에 미치는 영향",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB58Analysis_v1.0.0.md",
+      "note": "종양 구의 크기가 멈추는 조건과 성장 기록에서 압력 효과를 구분할 수 있는 조건을 유도했다. 표면적에 두께를 곱한 값은 실제 껍질 부피보다 4πλ²(3R−λ)/3만큼 크다. 이는 얇은 층 근사의 차이다. 아주 작은 구와 큰 구 사이의 전이 및 압력별 분열·사멸·층 두께 변화를 실제 자료로 분리하는 문제가 남는다."
+    },
+    {
+      "id": "B58math",
+      "parent": "root",
+      "label": "SpheroidPressureProfile",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpheroidPressureProfile.lean",
+      "note": "양·음의 순성장률과 영인 경우의 해를 미분했다. 서로 다른 두 반지름과 성장 속도가 주어질 때 두 계수의 유일성, 얇은 껍질 근사의 오차 부호를 증명했다."
+    },
+    {
+      "id": "B58sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stress-clamp-experiments-multicellular-11115814/verify.py",
+      "note": "세 가지 부호에서 부피 방정식과 초기값을 복원하고 표면층 두께와 성장률의 곱 불변성을 검사했다."
+    },
+    {
+      "id": "B58gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "아주 작은 구와 큰 구 사이의 전이 및 압력별 분열·사멸·층 두께 변화를 실제 자료로 분리하는 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1111.5814",
+    "upstream_url": "https://arxiv.org/abs/1111.5814",
+    "note": "종양 구의 크기가 멈추는 조건과 성장 기록에서 압력 효과를 구분할 수 있는 조건을 유도했다. 표면적에 두께를 곱한 값은 실제 껍질 부피보다 4πλ²(3R−λ)/3만큼 크다. 이는 얇은 층 근사의 차이다. 아주 작은 구와 큰 구 사이의 전이 및 압력별 분열·사멸·층 두께 변화를 실제 자료로 분리하는 문제가 남는다. docs/TrackB58Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
