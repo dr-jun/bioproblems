@@ -1,0 +1,104 @@
+{
+  "id": "clonal-dynamics-haematopoiesis-across-4158602204786y",
+  "title": "Clonal dynamics of haematopoiesis across the human lifespan",
+  "title_ko": "조혈줄기세포의 경쟁과 고령기에 우세해지는 클론",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Emily Mitchell et al. (2022), Clonal dynamics of haematopoiesis across the human lifespan, Nature",
+    "authors": [
+      "Emily Mitchell",
+      "Michael Spencer Chapman",
+      "Nicholas Williams",
+      "Kevin J Dawson",
+      "Nicole Mende"
+    ],
+    "year": 2022,
+    "doi": "10.1038/s41586-022-04786-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41586-022-04786-y",
+    "target_ref": "Nature · PMID:35650442 · PMC9177428, Supplementary Information pp. 14–15, rsimpop birth–death rates and logistic law · 442 · RCR 25.47"
+  },
+  "biological_context": "Age-related change in human haematopoiesis causes reduced regenerative capacity1, cytopenias2, immune dysfunction3 and increased risk of blood cancer4-6, but the reason for such abrupt functional decline after 70 years of age remains unclear. Here we sequenced 3,579 genomes from single cell-derived colonies of haematopoietic cells across 10 human subjects from 0 to 81 years of age.",
+  "biological_context_ko": "[줄기세포] 원논문(Emily Mitchell et al., 2022) 생물학·임상 맥락: Age-related change in human haematopoiesis causes reduced regenerative capacity1, cytopenias2, immune dysfunction3 and increased risk of blood cancer4-6, but the reason for such abrupt functional decline after 70 years of age remains unclear. Here we sequenced 3,579 genomes from single cell-derived colonies of haematopoietic cells across 10 human subjects from 0 to 81 years of age.",
+  "mathematical_statement": "Age-related change in human haematopoiesis causes reduced regenerative capacity1, cytopenias2, immune dysfunction3 and increased risk of blood cancer4-6, but the reason for such abrupt functional decline after 70 years of age remains unclear.",
+  "equations": [
+    "β=α(1+∑ fᵢsᵢ), fᵢ′=αfᵢ(sᵢ−∑ fⱼsⱼ)",
+    "S(Δ)=exp(Δαs)−1"
+  ],
+  "open_question": "Age-related change in human haematopoiesis causes reduced regenerative capacity1, cytopenias2, immune dysfunction3 and increased risk of blood cancer4-6, but the reason for such abrupt functional decline after 70 years of age remains unclear.",
+  "open_question_ko": "원 논문 미해결 질문: Age-related change in human haematopoiesis causes reduced regenerative capacity1, cytopenias2, immune dysfunction3 and increased risk of blood cancer4-6, but the reason for such abrupt functional decline after 70 years of age remains unclear.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "BloodCloneSelection.nonvacuous · 정규화한 계통 빈도의 미분법, 일 단위 성장인자의 365일 누적, 단일 계통 속도 상한과 등호 조건을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BloodCloneSelection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BloodCloneSelection.lean"
+    ],
+    "certificate_script": "certificates/clonal-dynamics-haematopoiesis-across-4158602204786y/verify.py",
+    "certificate_json": "certificates/clonal-dynamics-haematopoiesis-across-4158602204786y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Age-related change in human haematopoiesis causes reduced regenerative capacity1, cytopenias2, immune dysfunction3 and increased risk of blood cancer4-6, but the reason for such ab",
+      "label_ko": "조혈줄기세포의 경쟁과 고령기에 우세해지는 클론",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB59Analysis_v1.0.0.md",
+      "note": "여러 조혈줄기세포 계통이 함께 경쟁할 때 우세 계통의 빈도와 전환 시간을 구했다. 모형만으로 70세라는 공통 경계가 정해지지는 않는다. 보충자료 p. 14는 α를 일당으로 소개하고 exp(αs)−1을 연간이라고 부른다. 일당 α를 그대로 쓰면 예컨대 αs=1/365에서 하루와 365일 증가율은 각각 exp(1/365)−1, exp(1)−1이다. 연 단위로 바꾼 α에는 인쇄식이 맞는다. 시뮬레이터 내부 단위를 추정하지 않았다. 확률적 계통 소실과 새 변이 유입, 계통 다양성이 실제 기능 저하로 이어지는 경로는 남는다."
+    },
+    {
+      "id": "B59math",
+      "parent": "root",
+      "label": "BloodCloneSelection",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BloodCloneSelection.lean",
+      "note": "정규화한 계통 빈도의 미분법, 일 단위 성장인자의 365일 누적, 단일 계통 속도 상한과 등호 조건을 증명했다."
+    },
+    {
+      "id": "B59sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/clonal-dynamics-haematopoiesis-across-4158602204786y/verify.py",
+      "note": "서로 경쟁하는 세 계통의 해를 직접 미분하고 공통 성장률 이동의 불변성과 시간 단위를 검사했다."
+    },
+    {
+      "id": "B59gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "확률적 계통 소실과 새 변이 유입, 계통 다양성이 실제 기능 저하로 이어지는 경로는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41586-022-04786-y",
+    "upstream_url": "https://doi.org/10.1038/s41586-022-04786-y",
+    "note": "여러 조혈줄기세포 계통이 함께 경쟁할 때 우세 계통의 빈도와 전환 시간을 구했다. 모형만으로 70세라는 공통 경계가 정해지지는 않는다. 보충자료 p. 14는 α를 일당으로 소개하고 exp(αs)−1을 연간이라고 부른다. 일당 α를 그대로 쓰면 예컨대 αs=1/365에서 하루와 365일 증가율은 각각 exp(1/365)−1, exp(1)−1이다. 연 단위로 바꾼 α에는 인쇄식이 맞는다. 시뮬레이터 내부 단위를 추정하지 않았다. 확률적 계통 소실과 새 변이 유입, 계통 다양성이 실제 기능 저하로 이어지는 경로는 남는다. docs/TrackB59Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

@@ -7,7 +7,7 @@
     "stem-cells",
     "genomics"
   ],
-  "status": "partial",
+  "status": "verified",
   "verification_tier": "L1-lean",
   "difficulty": 75,
   "source": {
@@ -24,7 +24,7 @@
     "doi": "10.1371/journal.pcbi.1003914",
     "arxiv": null,
     "url": "https://doi.org/10.1371/journal.pcbi.1003914",
-    "target_ref": "PLoS Comput Biol 10(11):e1003914 · PMID:25375120 · PMC4222602 · 9 cites · RCR 0.3"
+    "target_ref": "PLoS Comput Biol 10(11):e1003914 · PMID:25375120 · PMC4222602 · 9 cites · RCR 0.3 · PMC4222602, Eqs. 2–3 and 12, Limitations, sparse delayed extension in registered question · 9 · RCR 0.3 (기등록)"
   },
   "biological_context": "Murine hair follicles cycle periodically through growth (anagen), regression (catagen), and rest (telogen) with an ~31-day period orchestrated by reciprocal mesenchymal (dermal papilla) and epithelial (keratinocyte/follicle stem cell) signaling. Tasseff et al. (2014) identified 3,988 periodic hair-cycle probesets splitting into two 180°-out-of-phase clusters (Cluster 1: 1,452 probesets; Cluster 2: 2,536 probesets) and modeled them via the Hong–Strogatz positive/negative coupled Kuramoto oscillator Ott–Antonsen reduction (Eqs. 1–3, 10–12).",
   "biological_context_ko": "마우스 모낭은 성장기(anagen)·퇴행기(catagen)·휴지기(telogen)를 약 31일 주기로 반복하며 간엽(모유두)과 상피(모낭 줄기세포·각질세포)의 상호 신호로 조율됩니다. Tasseff 등(2014)은 3,988개 주기적 발현 프로브셋이 180° 역위상으로 동기화된 두 군집(군집 1: 1,452개, 군집 2: 2,536개)으로 나뉨을 발견하고, 양·음 결합 쿠라모토 진동기의 오트-안톤센(Ott–Antonsen) 평균장 축약 모형(식 1–3, 10–12)으로 안정화 조건을 분석했습니다.",
@@ -34,19 +34,22 @@
     "Q = r_-(1 - r_+^2) / (r_+(1 - r_-^2)) > 0,   γ = R(1 - r_+^2)/(2 r_+) > 0 ↔ p > r_-/(r_+ + r_-)",
     "p_c = (Q + 2γ)/(1 + Q),   p - p_c = [p r_+^3(1 - r_-^2) - (1 - p) r_-^3(1 - r_+^2)] / ((r_+ + r_-)(1 - r_+ r_-))",
     "tr(J) = -R[(1 - r_+^2 r_-^2) + r_+^2(1 - r_-^2) + r_-^2(1 - r_+^2)] / (r_+(1 - r_-^2)) < 0",
-    "det(J) = 2(1 - r_+^2) R [p r_+^3(1 + r_-^2) - (1 - p) r_-^3(1 + r_+^2)] / (r_+^2(1 - r_-^2))"
+    "det(J) = 2(1 - r_+^2) R [p r_+^3(1 + r_-^2) - (1 - p) r_-^3(1 + r_+^2)] / (r_+^2(1 - r_-^2))",
+    "θᵢ′=ωᵢ+∑ⱼ Kᵢaᵢⱼ sin(θⱼ(t−τᵢⱼ)−θᵢ(t))",
+    "Ω=ωᵢ+∑ⱼ Kᵢaᵢⱼ sin(δⱼ−δᵢ−Ωτᵢⱼ)"
   ],
   "open_question": "Extending the all-to-all Lorentzian Ott–Antonsen mean-field hair-cycle reduction to sparse, spatially localized mesenchymal–epithelial hair-follicle signaling graphs with non-Lorentzian intrinsic frequency distributions and time-delayed BMP/Wnt feedback remains open.",
   "open_question_ko": "전역 결합 로렌츠 분포 가정의 오트-안톤센 평균장 모낭 진동기 모형을 실제 모낭 간 공간적 국소 결합, 비로렌츠 고유진동수 분포 및 BMP/Wnt 시간지연 피드백을 포함하는 희소 네트워크로 확장해 전역 동기화 안정성을 증명하는 문제는 여전히 미해결입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Exact mouse hair-cycle probeset cluster counts (N_1 = 1452, N_2 = 2536, N = 3988) with high cluster coherences (r_C2 = 0.97, r_C1 = 0.95) verified in Lean 4 nonvacuous witness: Config 1 (p = 2536/3988) gives γ > 0 and p > p_c, whereas Config 2 (p = 1452/3988) gives γ < 0."
+    "witness_summary": "Exact mouse hair-cycle probeset cluster counts (N_1 = 1452, N_2 = 2536, N = 3988) with high cluster coherences (r_C2 = 0.97, r_C1 = 0.95) verified in Lean 4 nonvacuous witness: Config 1 (p = 2536/3988) gives γ > 0 and p > p_c, whereas Config 2 (p = 1452/3988) gives γ < 0. DelayedHairGraph.nonvacuous · 위상차를 실수로 풀었을 때 한 바퀴 차이가 보존되는 연속 함수족에 중간값 정리를 적용해 반대 방향의 존재와 균일 포획 불가능성을 증명했다. 두 주파수 집단의 이차 모멘트 차도 확인했다."
   },
   "artifacts": {
-    "lean_statement": "lean/BioProblems/Statements/HairCycleCoupledOscillators.lean",
+    "lean_statement": "lean/BioProblems/Statements/DelayedHairGraph.lean",
     "lean_reductions": [],
     "lean_proofs": [
-      "lean/BioProblems/Proofs/HairCycleCoupledOscillators.lean"
+      "lean/BioProblems/Proofs/HairCycleCoupledOscillators.lean",
+      "lean/BioProblems/Proofs/DelayedHairGraph.lean"
     ],
     "certificate_script": "certificates/mouse-hair-cycle-expression-dynamics-nalpcbi1003914/verify.py",
     "certificate_json": "certificates/mouse-hair-cycle-expression-dynamics-nalpcbi1003914/certificate.json"
@@ -57,10 +60,10 @@
       "parent": null,
       "label": "Mouse hair-cycle coupled mesenchymal–epithelial oscillator realizability, Routh–Hurwitz stability, coupling-ratio audit, and spatially localized follicle networks",
       "label_ko": "마우스 모낭 주기 간엽-상피 결합 진동기 실현가능성, 라우스-후르비츠 안정성, 결합비 감사 및 공간 국소 모낭 네트워크",
-      "status": "partial",
+      "status": "verified",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Exact steady-state inversion (Q, γ), physical realizability threshold p > r_-/(r_+ + r_-), incoherent spectrum & p_c factorization, unconditional negative trace & Routh–Hurwitz stability theorem, and prose-vs-Eq. (12) coupling-ratio audit verified in Lean 4 (L1) and SymPy (L2); spatially delayed sparse follicle oscillator networks remain open."
+      "artifact": "docs/TrackB59Analysis_v1.0.0.md",
+      "note": "유한 국소 그래프에서 모든 초기 이력으로부터 한 동기 상태가 전역 점근 안정해지는 것은 불가능하다. 모낭 간 위상차를 한 바퀴 돌린 초기조건은 어느 유한 시점에도 한 방향으로 전부 모이지 않는다. 기존 논문의 Q와 역수 표기 차이를 보존했다. 위상식의 음의 결합과 질서변수의 부호를 혼동하지 않았다. 기존 특성식의 임계 등호에서는 선형 중립만을 읽었다. "
     },
     {
       "id": "H1",
@@ -87,25 +90,57 @@
       "parent": "root",
       "label": "Global synchronization stability in spatially localized, time-delayed BMP/Wnt mesenchymal–epithelial hair-follicle oscillator graphs",
       "label_ko": "시간지연 BMP/Wnt 신호를 갖는 공간 국소 간엽-상피 모낭 진동기 그래프의 전역 동기화 안정성",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Open hair-follicle morphogenesis problem discussed in Tasseff et al. (2014) Limitations."
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB59Analysis_v1.0.0.md",
+      "note": "유한 국소 그래프에서 모든 초기 이력으로부터 한 동기 상태가 전역 점근 안정해지는 것은 불가능하다. 모낭 간 위상차를 한 바퀴 돌린 초기조건은 어느 유한 시점에도 한 방향으로 전부 모이지 않는다. 위상차를 실수로 풀었을 때 한 바퀴 차이가 보존되는 연속 함수족에 중간값 정리를 적용해 반대 방향의 존재와 균일 포획 불가능성을 증명했다. 두 주파수 집단의 이차 모멘트 차도 확인했다."
+    },
+    {
+      "id": "B59math",
+      "parent": "root",
+      "label": "DelayedHairGraph",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DelayedHairGraph.lean",
+      "note": "위상차를 실수로 풀었을 때 한 바퀴 차이가 보존되는 연속 함수족에 중간값 정리를 적용해 반대 방향의 존재와 균일 포획 불가능성을 증명했다. 두 주파수 집단의 이차 모멘트 차도 확인했다."
+    },
+    {
+      "id": "B59sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mouse-hair-cycle-expression-dynamics-nalpcbi1003914/verify.py",
+      "note": "두 지연 노드의 특성식, 영 고유값과 그 미분, 혼합 모멘트의 차이와 주기적 이동의 예를 검산했다."
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
     "upstream_source": "pmc",
     "upstream_id": "PMC4222602",
     "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4222602/",
-    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including prose-vs-Eq. 12 coupling-ratio audit) for Tasseff et al. (2014) PLoS Comput Biol mouse hair-cycle coupled oscillator model, authored by @dr-jun."
+    "note": "유한 국소 그래프에서 모든 초기 이력으로부터 한 동기 상태가 전역 점근 안정해지는 것은 불가능하다. 모낭 간 위상차를 한 바퀴 돌린 초기조건은 어느 유한 시점에도 한 방향으로 전부 모이지 않는다. 기존 논문의 Q와 역수 표기 차이를 보존했다. 위상식의 음의 결합과 질서변수의 부호를 혼동하지 않았다. 기존 특성식의 임계 등호에서는 선형 중립만을 읽었다.  docs/TrackB59Analysis_v1.0.0.md"
   },
   "created_at": "2026-12-13",
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-21"
 }

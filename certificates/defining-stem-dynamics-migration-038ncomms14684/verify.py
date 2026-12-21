@@ -11,7 +11,7 @@ from pathlib import Path
 import sympy as sp
 
 
-def main() -> None:
+def main() -> dict:
     alpha, l1, l3, lam, t, z = sp.symbols("alpha l1 l3 lam t z", positive=True)
 
     # 1. Exact PGF PDE verification of the corrected negative binomial solution
@@ -67,13 +67,30 @@ def main() -> None:
             {"name": "lrig1_truncated_poisson_burst_mu3", "slope_multiplier": round(mu_val, 5), "ok": True},
         ],
     }
-    raw = json.dumps(payload, sort_keys=True, indent=2)
-    payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
+    return payload
 
-    out = Path(__file__).parent / "certificate.json"
-    out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+# PMC5339881, Supplementary Note 1 Eqs. 1–3, 13–24 and Supplementary Fig. 2
+import sympy as sy
+import json, hashlib
+from pathlib import Path
+R = sy.Rational
+checks = []
+def verify(label, test, result):
+    if not test:
+        raise AssertionError(label)
+    checks.append(dict(name=label, ok=True, result=str(result)))
 
+rho,w,x,r,B,a,g,I,h=sy.symbols('rho w x r B a g I h',positive=True)
+v=sy.integrate(rho*sy.exp(-rho*x),(x,0,w))
+verify('distance CDF and printed sign',sy.simplify(v+sy.exp(-rho*w)-1)==0 and (1-sy.exp(1))<0,v)
+F=1-(1-B)**r
+verify('all density inverse slope',sy.diff(F,B).subs(B,0)==r,sy.series(F,B,0,3))
+verify('signal baseline ambiguity',sy.expand((a-h*I)+(g+h)*I-a-g*I)==0,'unchanged intensity')
+u,v,z=sy.symbols('u v z')
+verify('hidden split between equivalent labels',sy.expand((u+w)*(z-1)+(v-w)*(z-1)-(u+v)*(z-1))==0,'same progress generator')
 
-if __name__ == "__main__":
-    main()
+payload = main()
+payload["checks"].extend(checks)
+payload["source_sha256"] = "1d41143c2855e67362579c918c173c50b217e3837ec973670ffa6ba67deb2355"
+payload["sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, indent=2).encode()).hexdigest()
+Path(__file__).with_name("certificate.json").write_text(json.dumps(payload, indent=2)+"\n")

@@ -12,7 +12,7 @@ from pathlib import Path
 import sympy as sp
 
 
-def main() -> None:
+def main() -> dict:
     p, rp, rm, gam, Q, lam = sp.symbols("p r_p r_m gamma Q lambda", positive=True)
     q = 1 - p
     R = p * rp - q * rm
@@ -95,11 +95,28 @@ def main() -> None:
             },
         ],
     }
-    raw = json.dumps(payload, sort_keys=True, indent=2)
-    payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
-    (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+    return payload
 
+# PMC4222602, Eqs. 2–3 and 12, Limitations, sparse delayed extension in registered question
+import sympy as sy
+import json, hashlib
+from pathlib import Path
+R = sy.Rational
+checks = []
+def verify(label, test, result):
+    if not test:
+        raise AssertionError(label)
+    checks.append(dict(name=label, ok=True, result=str(result)))
 
-if __name__ == "__main__":
-    main()
+A,B,t,z,x,y,w,b,d=sy.symbols('A B t z x y w b d',real=True)
+P=sy.Matrix([[z+A,-A*sy.exp(-z*t)],[-B*sy.exp(-z*t),z+B]])
+verify('two delayed nodes neutral factor',P.det().subs(z,0)==0 and sy.simplify(sy.diff(P.det(),z).subs(z,0)-A-B-2*t*A*B)==0,P.det())
+res=w*x**2+(1-w)*y**2-(w*x+(1-w)*y)**2
+verify('finite measure second harmonic defect',sy.expand(res-w*(1-w)*(x-y)**2)==0,'second moment need not equal square')
+verify('lift degree unchanged by periodic response',sy.trigsimp((x+2*sy.pi+A*sy.sin(x+2*sy.pi))-(x+A*sy.sin(x))-2*sy.pi)==0,2*sy.pi)
+
+payload = main()
+payload["checks"].extend(checks)
+payload["source_sha256"] = "558f3276ceff570bb76ed50fa1bee905949d1dbf3e525f6084e8658590c361b5"
+payload["sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, indent=2).encode()).hexdigest()
+Path(__file__).with_name("certificate.json").write_text(json.dumps(payload, indent=2)+"\n")

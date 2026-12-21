@@ -1,0 +1,107 @@
+{
+  "id": "dynamics-lgr6-progenitor-hair-temcr201509013",
+  "title": "Dynamics of Lgr6 + Progenitor Cells in the Hair Follicle, Sebaceous Gland, and Interfollicular Epidermis",
+  "title_ko": "모낭과 표피의 동일색 계통이 우연히 만날 확률",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "clinical",
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Anja Füllgrabe et al. (2015), Dynamics of Lgr6 + Progenitor Cells in the Hair Follicle, Sebaceous Gland, and Interfollicular Epidermis, Stem Cell Reports",
+    "authors": [
+      "Anja Füllgrabe",
+      "Simon Joost",
+      "Alexandra Are",
+      "Tina Jacob",
+      "Unnikrishnan Sivan"
+    ],
+    "year": 2015,
+    "doi": "10.1016/j.stemcr.2015.09.013",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.stemcr.2015.09.013",
+    "target_ref": "Stem Cell Reports · PMID:26607954 · PMC4649262, Fig. 2E and Supplemental Experimental Procedures, Simulation strategy for IFE–PSU color correlation · 90 · RCR 2.54"
+  },
+  "biological_context": "The dynamics and interactions between stem cell pools in the hair follicle (HF), sebaceous gland (SG), and interfollicular epidermis (IFE) of murine skin are still poorly understood. In this study, we used multicolor lineage tracing to mark Lgr6⁺ -expressing basal cells in the HF isthmus, SG, and IFE.We show that these Lgr6⁺ cells constitute long-term self-renewing populations within each compartment in adult skin.",
+  "biological_context_ko": "[줄기세포] 원논문(Anja Füllgrabe et al., 2015) 생물학·임상 맥락: The dynamics and interactions between stem cell pools in the hair follicle (HF), sebaceous gland (SG), and interfollicular epidermis (IFE) of murine skin are still poorly understood. In this study, we used multicolor lineage tracing to mark Lgr6⁺ -expressing basal cells in the HF isthmus, SG, and IFE.We show that these Lgr6⁺ cells constitute long-term self-renewing populations within each compartment in adult skin.",
+  "mathematical_statement": "The dynamics and interactions between stem cell pools in the hair follicle (HF), sebaceous gland (SG), and interfollicular epidermis (IFE) of murine skin are still poorly understood.",
+  "equations": [
+    "N∼Poisson(μ), Λ∼Gamma(L/r,r), C|Λ∼Poisson(Λ)",
+    "H(p)=exp{μ[(1+rp)^(−L/r)−1]}"
+  ],
+  "open_question": "The dynamics and interactions between stem cell pools in the hair follicle (HF), sebaceous gland (SG), and interfollicular epidermis (IFE) of murine skin are still poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: The dynamics and interactions between stem cell pools in the hair follicle (HF), sebaceous gland (SG), and interfollicular epidermis (IFE) of murine skin are still poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "FollicleColourNull.nonvacuous · 세 범주의 비음성과 총합, 주변 단위 수가 양의 평균을 가질 때의 역변환, 실제 공유 계통을 가정한 혼합 비율의 유일성을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FollicleColourNull.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FollicleColourNull.lean"
+    ],
+    "certificate_script": "certificates/dynamics-lgr6-progenitor-hair-temcr201509013/verify.py",
+    "certificate_json": "certificates/dynamics-lgr6-progenitor-hair-temcr201509013/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The dynamics and interactions between stem cell pools in the hair follicle (HF), sebaceous gland (SG), and interfollicular epidermis (IFE) of murine skin are still poorly understoo",
+      "label_ko": "모낭과 표피의 동일색 계통이 우연히 만날 확률",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB59Analysis_v1.0.0.md",
+      "note": "표피 세포와 주변 모낭이 독립이어도 색이 같은 빈도를 모의실험 없이 계산하는 식을 얻었다. 보충자료가 σ로 적은 분산은 채택한 모수에서 L(1+r)이다. 저자도 관측 분산 rL보다 크다는 점을 명시했다. 오식으로 세지 않았다. 관측 누락과 공간 의존성을 보정한 실제 표피·피지샘·모낭 간 이동과 장기 분화율의 결정이 남는다."
+    },
+    {
+      "id": "B59math",
+      "parent": "root",
+      "label": "FollicleColourNull",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FollicleColourNull.lean",
+      "note": "세 범주의 비음성과 총합, 주변 단위 수가 양의 평균을 가질 때의 역변환, 실제 공유 계통을 가정한 혼합 비율의 유일성을 증명했다."
+    },
+    {
+      "id": "B59sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-lgr6-progenitor-hair-temcr201509013/verify.py",
+      "note": "한 모낭 단위 및 이웃 전체의 평균·분산, 세 범주 합, 과산포가 없는 극한을 확인했다."
+    },
+    {
+      "id": "B59gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "관측 누락과 공간 의존성을 보정한 실제 표피·피지샘·모낭 간 이동과 장기 분화율의 결정이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.stemcr.2015.09.013",
+    "upstream_url": "https://doi.org/10.1016/j.stemcr.2015.09.013",
+    "note": "표피 세포와 주변 모낭이 독립이어도 색이 같은 빈도를 모의실험 없이 계산하는 식을 얻었다. 보충자료가 σ로 적은 분산은 채택한 모수에서 L(1+r)이다. 저자도 관측 분산 rL보다 크다는 점을 명시했다. 오식으로 세지 않았다. 관측 누락과 공간 의존성을 보정한 실제 표피·피지샘·모낭 간 이동과 장기 분화율의 결정이 남는다. docs/TrackB59Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

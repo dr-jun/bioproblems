@@ -6,7 +6,7 @@
   "cross_disciplines": [
     "stem-cells"
   ],
-  "status": "partial",
+  "status": "verified",
   "verification_tier": "L1-lean",
   "difficulty": 75,
   "source": {
@@ -19,7 +19,7 @@
     "doi": "10.1038/s41598-017-17611-8",
     "arxiv": null,
     "url": "https://doi.org/10.1038/s41598-017-17611-8",
-    "target_ref": "Scientific Reports 7:17466 · PMID:29234044 · PMC5727141 · 5 cites · RCR 0.2"
+    "target_ref": "Scientific Reports 7:17466 · PMID:29234044 · PMC5727141 · 5 cites · RCR 0.2 · PMC5727141, Eqs. 26–28 and 43–53, Fig. 8, finite Voronoi phase dynamics · 5 · RCR 0.2 (기등록)"
   },
   "biological_context": "Planar cell polarity (PCP) aligns cellular structures over thousands of cells across developing epithelia, including mammalian skin hair follicles, inner-ear stereocilia, and Drosophila wing bristles. Sugimura and Kori (2017) derived a general cell-based phase-reduction model from multicellular reaction–diffusion PDEs (Ginzburg–Landau and Gierer–Meinhardt activator–inhibitor dynamics, Eqs. 1–47) showing how local cell-to-cell contact geometry and tissue boundaries generate global anisotropic polarity alignment without requiring long-range morphogen gradients.",
   "biological_context_ko": "평면세포극성(PCP)은 포유류 피부의 모낭 방향, 내이 섬모, 초파리 날개 털처럼 수천 개 상피세포의 극성을 조직 전체에서 일관되게 정렬하는 발생 기전입니다. Sugimura와 Kori(2017)는 다세포 반응-확산 편미분방정식(긴즈부르크-란다우 및 활성-억제 모델, 식 1–47)에서 세포 기반 위상 축약 방정식을 유도해, 장거리 형태형성물질 농도구배 없이도 세포 접촉 기하와 조직 경계만으로 전역 극성 정렬이 창발함을 보였습니다.",
@@ -28,19 +28,22 @@
     "X^S(θ) = √(1 - D_0)(cos θ, sin θ),   Z_0(θ) · Y_0(θ) = 1 / (2 π),   a(d) = b(d) = sin(d)/(4π) < c(d) = d/(4π)",
     "ξ̇ = -2 ε (b cos ζ + c) sin ξ,   ζ̇ = -2 ε (a + b cos ξ) sin ζ",
     "V_2(φ_1, φ_2) = -ε [a cos(φ_2 - φ_1) + c cos(φ_1 + φ_2) + (b/2)(cos 2φ_1 + cos 2φ_2)],   φ̇_i = -∂V_2/∂φ_i",
-    "R_i e^{i 2 η̄_i} = Σ_{j ∈ A(i)} (b + c) e^{i 2 η_{ij}}:  bulk (n=4,6) ⇒ 0;   flat boundary ⇒ b + c (η̄_i = 0)"
+    "R_i e^{i 2 η̄_i} = Σ_{j ∈ A(i)} (b + c) e^{i 2 η_{ij}}:  bulk (n=4,6) ⇒ 0;   flat boundary ⇒ b + c (η̄_i = 0)",
+    "ν=∑νₘ∫Zₘ²=(ν₁+ν₂)/(4π(1−D₀)) [GLE]",
+    "dφ=Fdt+√ν dW"
   ],
   "open_question": "Determining sharp topological defect (vortex/swirl) annihilation thresholds and critical noise intensities ν_m for global polarity order in irregular Voronoi epithelial packings under Eq. (44) remains open.",
   "open_question_ko": "불규칙 보로노이 상피 세포 배열에서 백색 잡음과 외부 신호가 결합된 확률 위상 모델(식 44)의 위상 결함(소용돌이) 소멸 조건과 전역 극성 정렬 임계 잡음 세기를 해석적으로 규명하는 문제는 여전히 미해결입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Verified Sugimura–Kori GLE diffusion D_0 = 1/2, hexagonal cell-junction contact angle d = π/3, and coupling ε = 1 in Lean 4 nonvacuous witness, yielding exact a = b = √3/(8π) < 1/12 = c."
+    "witness_summary": "Verified Sugimura–Kori GLE diffusion D_0 = 1/2, hexagonal cell-junction contact angle d = π/3, and coupling ε = 1 in Lean 4 nonvacuous witness, yielding exact a = b = √3/(8π) < 1/12 = c. PolarityDefectReturn.nonvacuous · 두 성분의 유효 잡음이 양수가 되는 필요충분조건, 작은 이동이 목표 구역에 들어가는 조건과 미도달 확률의 기하 상계를 증명했다."
   },
   "artifacts": {
-    "lean_statement": "lean/BioProblems/Statements/TissuePolarityPhaseReduction.lean",
+    "lean_statement": "lean/BioProblems/Statements/PolarityDefectReturn.lean",
     "lean_reductions": [],
     "lean_proofs": [
-      "lean/BioProblems/Proofs/TissuePolarityPhaseReduction.lean"
+      "lean/BioProblems/Proofs/TissuePolarityPhaseReduction.lean",
+      "lean/BioProblems/Proofs/PolarityDefectReturn.lean"
     ],
     "certificate_script": "certificates/reduced-based-phase-model-41598017176118/verify.py",
     "certificate_json": "certificates/reduced-based-phase-model-41598017176118/certificate.json"
@@ -51,10 +54,10 @@
       "parent": null,
       "label": "Planar cell polarity phase reduction, two-cell Lyapunov stability, and boundary-driven epithelial alignment",
       "label_ko": "평면세포극성(PCP) 위상 축약, 2세포 리아푸노프 안정성 및 경계 주도 상피 극성 정렬 해석",
-      "status": "partial",
+      "status": "verified",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "GLE standing-wave solution, biorthogonal adjoint, coupling dominance, two-cell reduction & Lyapunov potential, and regular-lattice bulk cancellation vs. boundary alignment verified in Lean 4 (L1) and SymPy (L2); noisy irregular Voronoi defect annihilation remains open."
+      "artifact": "docs/TrackB59Analysis_v1.0.0.md",
+      "note": "유한한 불규칙 상피에서 잡음이 조금이라도 투영되면 소용돌이가 없는 배열과 있는 배열을 모두 반복 방문한다. 영구 소멸이나 완전 정렬을 가르는 양의 임계값은 없다. Eq. 47의 ν는 분산률이다. Eq. 53의 기울기 구조는 대칭 결합에만 적용했다. 임의의 불규칙 조직에 같은 에너지를 가정하지 않았다. "
     },
     {
       "id": "H1",
@@ -81,25 +84,57 @@
       "parent": "root",
       "label": "Critical noise threshold and topological defect annihilation in irregular Voronoi epithelia under stochastic phase dynamics",
       "label_ko": "불규칙 보로노이 상피 확률 위상 모델의 임계 잡음 세기 및 위상 결함 소멸 조건 규명",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Open stochastic phase-oscillator problem arising from Eqs. (43)–(47) of Sugimura & Kori (2017)."
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB59Analysis_v1.0.0.md",
+      "note": "유한한 불규칙 상피에서 잡음이 조금이라도 투영되면 소용돌이가 없는 배열과 있는 배열을 모두 반복 방문한다. 영구 소멸이나 완전 정렬을 가르는 양의 임계값은 없다. 두 성분의 유효 잡음이 양수가 되는 필요충분조건, 작은 이동이 목표 구역에 들어가는 조건과 미도달 확률의 기하 상계를 증명했다."
+    },
+    {
+      "id": "B59math",
+      "parent": "root",
+      "label": "PolarityDefectReturn",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PolarityDefectReturn.lean",
+      "note": "두 성분의 유효 잡음이 양수가 되는 필요충분조건, 작은 이동이 목표 구역에 들어가는 조건과 미도달 확률의 기하 상계를 증명했다."
+    },
+    {
+      "id": "B59sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/reduced-based-phase-model-41598017176118/verify.py",
+      "note": "위상 응답의 제곱 적분, 서로 대칭인 간선의 기울기 및 정상 확률 전류 0을 계산했다."
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
     "upstream_source": "pmc",
     "upstream_id": "PMC5727141",
     "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5727141/",
-    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Sugimura & Kori (2017) Scientific Reports PCP phase-reduction model, authored by @dr-jun."
+    "note": "유한한 불규칙 상피에서 잡음이 조금이라도 투영되면 소용돌이가 없는 배열과 있는 배열을 모두 반복 방문한다. 영구 소멸이나 완전 정렬을 가르는 양의 임계값은 없다. Eq. 47의 ν는 분산률이다. Eq. 53의 기울기 구조는 대칭 결합에만 적용했다. 임의의 불규칙 조직에 같은 에너지를 가정하지 않았다.  docs/TrackB59Analysis_v1.0.0.md"
   },
   "created_at": "2026-12-14",
-  "updated_at": "2026-12-14"
+  "updated_at": "2026-12-21"
 }

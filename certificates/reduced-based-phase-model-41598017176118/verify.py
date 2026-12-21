@@ -11,7 +11,7 @@ from pathlib import Path
 import sympy as sp
 
 
-def main() -> None:
+def main() -> dict:
     # 1. Exact Ginzburg-Landau standing-wave polarity solution & biorthogonal adjoint (Eqs. 23-26)
     D0, theta = sp.symbols("D0 theta", real=True)
     amp = sp.sqrt(1 - D0)
@@ -109,11 +109,31 @@ def main() -> None:
             },
         ],
     }
-    raw = json.dumps(payload, sort_keys=True, indent=2)
-    payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
-    (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+    return payload
 
+# PMC5727141, Eqs. 26–28 and 43–53, Fig. 8, finite Voronoi phase dynamics
+import sympy as sy
+import json, hashlib
+from pathlib import Path
+R = sy.Rational
+checks = []
+def verify(label, test, result):
+    if not test:
+        raise AssertionError(label)
+    checks.append(dict(name=label, ok=True, result=str(result)))
 
-if __name__ == "__main__":
-    main()
+x,y,t,D,V,W,nu=sy.symbols('x y t D V W nu',positive=True)
+var=sy.integrate(V*sy.sin(x)**2+W*sy.cos(x)**2,(x,0,2*sy.pi))/(4*sy.pi**2*(1-D))
+verify('projected noise',sy.cancel(var-(V+W)/(4*sy.pi*(1-D)))==0,var)
+a,b,c=sy.symbols('a b c',real=True)
+H=-a*sy.cos(y-x)-b*(sy.cos(2*(t-x))+sy.cos(2*(t-y)))/2-c*sy.cos(2*t-x-y)
+F=a*sy.sin(y-x)+b*sy.sin(2*(t-x))+c*sy.sin(2*t-x-y)
+verify('reciprocal edge drift',sy.trigsimp(sy.diff(H,x)+F)==0,F)
+p=sy.exp(-2*H/nu)
+verify('stationary current',sy.simplify((F*p-nu*sy.diff(p,x)/2)/p)==0,0)
+
+payload = main()
+payload["checks"].extend(checks)
+payload["source_sha256"] = "0cf74d77a9d1292cb9e3b58f03d9f3e575337ce21999cef510fa5e7d3deabaec"
+payload["sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, indent=2).encode()).hexdigest()
+Path(__file__).with_name("certificate.json").write_text(json.dumps(payload, indent=2)+"\n")
