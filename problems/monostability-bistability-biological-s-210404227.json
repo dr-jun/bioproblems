@@ -1,0 +1,94 @@
+{
+  "id": "monostability-bistability-biological-s-210404227",
+  "title": "Monostability and bistability of biological switches",
+  "title_ko": "줄기세포 운명 스위치의 안정 평형 개수",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Nastassia Pouradier Duteil et al. (2021), Monostability and bistability of biological switches, arXiv (math.DS, q-bio.SC)",
+    "authors": [
+      "Nastassia Pouradier Duteil",
+      "Jules Guilberteau",
+      "Camille Pouchol",
+      "Nastassia Duteil"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2104.04227",
+    "url": "https://arxiv.org/abs/2104.04227",
+    "target_ref": "arXiv:2104.04227 (math.DS, q-bio.SC) · arXiv:2104.04227v1, Intro main theorem, Preliminary results system, At_most_bistability.tex theorem and curvature criterion · Crossref 5 (10.1007/s00285-021-01687-y)"
+  },
+  "biological_context": "Cell-fate transition can be modeled by ordinary differential equations (ODEs) which describe the behavior of several molecules in interaction, and for which each stable equilibrium corresponds to a possible phenotype (or 'biological trait'). In this paper, we focus on simple ODE systems modeling two molecules which each negatively (or positively) regulate the other.",
+  "biological_context_ko": "[임상] 원논문(Nastassia Pouradier Duteil et al., 2021) 생물학·임상 맥락: Cell-fate transition can be modeled by ordinary differential equations (ODEs) which describe the behavior of several molecules in interaction, and for which each stable equilibrium corresponds to a possible phenotype (or 'biological trait'). In this paper, we focus on simple ODE systems modeling two molecules which each negatively (or positively) regulate the other.",
+  "mathematical_statement": "In this paper, we focus on simple ODE systems modeling two molecules which each negatively (or positively) regulate the other.",
+  "equations": [
+    "x′=αf(y)−x, y′=βg(x)−y",
+    "F(x)=αf(βg(x))",
+    "B(f)=3(f″)²−2f′f‴"
+  ],
+  "open_question": "However, extensive numerical simulations have led systems biologists to conjecture that in the vast majority of cases, there cannot be more than two stable points.",
+  "open_question_ko": "원 논문 미해결 질문: However, extensive numerical simulations have led systems biologists to conjecture that in the vast majority of cases, there cannot be more than two stable points.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "LineageSwitchCurvature.nonvacuous · 합성의 곡률 항등식과 엄격 볼록성에서 기울기 조건을 얻는 과정, 평균값 정리로 네 고정점을 배제하는 과정, 세 점 중 가운데 기울기가 1을 초과함을 증명했다. 감소·증가 함수 모두에 적용된다. 증인 F(x)=2−1/(2(1+x)²)는 g(x)=x, α=β=1인 경우다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LineageSwitchCurvature.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LineageSwitchCurvature.lean"
+    ],
+    "certificate_script": "certificates/monostability-bistability-biological-s-210404227/verify.py",
+    "certificate_json": "certificates/monostability-bistability-biological-s-210404227/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, extensive numerical simulations have led systems biologists to conjecture that in the vast majority of cases, there cannot be more than two stable points.",
+      "label_ko": "줄기세포 운명 스위치의 안정 평형 개수",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB57Analysis_v1.0.0.md",
+      "note": "원고가 정식화한 같은 방향의 두 조절 함수와 곡률 가정에서 안정 평형은 최대 두 개다. 원 논문 정리의 독립 재증명이다. 임의의 조절 함수에 대한 빈도 주장은 아니다. 공개 원고 At_most_bistability.tex 첫 요약식의 계수 1은 본문 유도식의 3/2와 다르다. f=1+1/(1+x)는 역제곱근이 선형인데 x=0에서 6>4다. 2f′f‴≤3(f″)²로 고치면 등호다. 출판본에 같은 오식이 있다고 단정하지 않는다. "
+    },
+    {
+      "id": "B57math",
+      "parent": "root",
+      "label": "LineageSwitchCurvature",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LineageSwitchCurvature.lean",
+      "note": "합성의 곡률 항등식과 엄격 볼록성에서 기울기 조건을 얻는 과정, 평균값 정리로 네 고정점을 배제하는 과정, 세 점 중 가운데 기울기가 1을 초과함을 증명했다. 감소·증가 함수 모두에 적용된다. 증인 F(x)=2−1/(2(1+x)²)는 g(x)=x, α=β=1인 경우다."
+    },
+    {
+      "id": "B57sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/monostability-bistability-biological-s-210404227/verify.py",
+      "note": "두 도함수 부호에서 곡률식을 미분했고, 분수함수 반례와 기울기 1인 임계 사례를 계산했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2104.04227",
+    "upstream_url": "https://arxiv.org/abs/2104.04227",
+    "note": "원고가 정식화한 같은 방향의 두 조절 함수와 곡률 가정에서 안정 평형은 최대 두 개다. 원 논문 정리의 독립 재증명이다. 임의의 조절 함수에 대한 빈도 주장은 아니다. 공개 원고 At_most_bistability.tex 첫 요약식의 계수 1은 본문 유도식의 3/2와 다르다. f=1+1/(1+x)는 역제곱근이 선형인데 x=0에서 6>4다. 2f′f‴≤3(f″)²로 고치면 등호다. 출판본에 같은 오식이 있다고 단정하지 않는다.  docs/TrackB57Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

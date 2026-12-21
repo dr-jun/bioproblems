@@ -1,0 +1,108 @@
+{
+  "id": "prospective-population-pharmacokinetic-s4026201604717",
+  "title": "A Prospective Population Pharmacokinetic Study on Morphine Metabolism in Cancer Patients",
+  "title_ko": "암 환자에서 체중과 신장 기능에 따른 모르핀 대사체 청소율",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "biochemistry",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Astrid W Oosten et al. (2017), A Prospective Population Pharmacokinetic Study on Morphine Metabolism in Cancer Patients, Clinical pharmacokinetics",
+    "authors": [
+      "Astrid W Oosten",
+      "João A Abrantes",
+      "Siv Jönsson",
+      "Maja Matic",
+      "Ron H N van Schaik"
+    ],
+    "year": 2017,
+    "doi": "10.1007/s40262-016-0471-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40262-016-0471-7",
+    "target_ref": "Clinical pharmacokinetics · PMID:27815868 · PMC5488155, Tables 2 and 3 notes b–e, Fig 3, treatment failure comparison · 15 · RCR 0.90"
+  },
+  "biological_context": "Oral and subcutaneous morphine is widely used for the treatment of cancer-related pain; however, solid pharmacokinetic data on this practice are lacking. Furthermore, it is largely unknown which factors contribute to the variability in clearances of morphine and its metabolites and whether morphine clearance is related to treatment outcome.",
+  "biological_context_ko": "[임상] 원논문(Astrid W Oosten et al., 2017) 생물학·임상 맥락: Oral and subcutaneous morphine is widely used for the treatment of cancer-related pain; however, solid pharmacokinetic data on this practice are lacking. Furthermore, it is largely unknown which factors contribute to the variability in clearances of morphine and its metabolites and whether morphine clearance is related to treatment outcome.",
+  "mathematical_statement": "Furthermore, it is largely unknown which factors contribute to the variability in clearances of morphine and its metabolites and whether morphine clearance is related to treatment outcome.",
+  "equations": [
+    "w=(weight/70)^0.75",
+    "CLmet=4.71w(1+0.0128(min(g,90)−81))",
+    "Z=1+θ₁+θ₂+θ₃"
+  ],
+  "open_question": "Furthermore, it is largely unknown which factors contribute to the variability in clearances of morphine and its metabolites and whether morphine clearance is related to treatment outcome.",
+  "open_question_ko": "원 논문 미해결 질문: Furthermore, it is largely unknown which factors contribute to the variability in clearances of morphine and its metabolites and whether morphine clearance is related to treatment outcome.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "MorphineRenalPlateau.nonvacuous · 양의 청소율 조건, 역함수, 상한 이후 일정성, 서로 다른 체중·신장 기능이 같은 값을 만드는 조건, 초회 통과 분율 합을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MorphineRenalPlateau.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MorphineRenalPlateau.lean"
+    ],
+    "certificate_script": "certificates/prospective-population-pharmacokinetic-s4026201604717/verify.py",
+    "certificate_json": "certificates/prospective-population-pharmacokinetic-s4026201604717/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Furthermore, it is largely unknown which factors contribute to the variability in clearances of morphine and its metabolites and whether morphine clearance is related to treatment ",
+      "label_ko": "암 환자에서 체중과 신장 기능에 따른 모르핀 대사체 청소율",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB57Analysis_v1.0.0.md",
+      "note": "체중을 고정하면 대사체 청소율로 신장 기능을 역산할 수 있는 범위와 역산할 수 없는 상한을 구했다. 표 3의 선형식은 그림 3과 본문의 90 상한을 함께 적용한다. 표시 계수로 재계산한 기울기와 본문의 소수점 차이는 반올림 전 값이 없어 오식으로 확정하지 않았다. 원약물 및 두 대사체의 개인별 잔여 변동과 유전 요인, 치료 결과의 연관성은 개인별 관측과 결측 구조가 필요하다."
+    },
+    {
+      "id": "B57math",
+      "parent": "root",
+      "label": "MorphineRenalPlateau",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MorphineRenalPlateau.lean",
+      "note": "양의 청소율 조건, 역함수, 상한 이후 일정성, 서로 다른 체중·신장 기능이 같은 값을 만드는 조건, 초회 통과 분율 합을 증명했다."
+    },
+    {
+      "id": "B57sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/prospective-population-pharmacokinetic-s4026201604717/verify.py",
+      "note": "체중 탄력성 3/4, 70 kg에서 신장 기능 지표 10당 기울기 0.60288, 두 대사체의 상관행렬과 표 3의 분율을 확인했다."
+    },
+    {
+      "id": "B57gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원약물 및 두 대사체의 개인별 잔여 변동과 유전 요인, 치료 결과의 연관성은 개인별 관측과 결측 구조가 필요하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40262-016-0471-7",
+    "upstream_url": "https://doi.org/10.1007/s40262-016-0471-7",
+    "note": "체중을 고정하면 대사체 청소율로 신장 기능을 역산할 수 있는 범위와 역산할 수 없는 상한을 구했다. 표 3의 선형식은 그림 3과 본문의 90 상한을 함께 적용한다. 표시 계수로 재계산한 기울기와 본문의 소수점 차이는 반올림 전 값이 없어 오식으로 확정하지 않았다. 원약물 및 두 대사체의 개인별 잔여 변동과 유전 요인, 치료 결과의 연관성은 개인별 관측과 결측 구조가 필요하다. docs/TrackB57Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

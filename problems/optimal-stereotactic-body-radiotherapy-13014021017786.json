@@ -1,0 +1,108 @@
+{
+  "id": "optimal-stereotactic-body-radiotherapy-13014021017786",
+  "title": "Optimal stereotactic body radiotherapy dosage for hepatocellular carcinoma: a multicenter study",
+  "title_ko": "간암 방사선 분할 방식과 생존율 비교의 한계",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Ting-Shi Su et al. (2021), Optimal stereotactic body radiotherapy dosage for hepatocellular carcinoma: a multicenter study, Radiation oncology (London, England)",
+    "authors": [
+      "Ting-Shi Su",
+      "Qiu-Hua Liu",
+      "Xiao-Fei Zhu",
+      "Ping Liang",
+      "Shi-Xiong Liang"
+    ],
+    "year": 2021,
+    "doi": "10.1186/s13014-021-01778-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13014-021-01778-6",
+    "target_ref": "Radiation oncology (London, England) · PMID:33882972 · PMC8058965, Calculated values, Table 1, Fig 1a, recommendations for 3–5 fractions · 31 · RCR 2.31"
+  },
+  "biological_context": "The optimal dose and fractionation scheme of stereotactic body radiation therapy (SBRT) for hepatocellular carcinoma (HCC) remains unclear due to different tolerated liver volumes and degrees of cirrhosis. In this study, we aimed to verify the dose-survival relationship to optimize dose selection for treatment of HCC.",
+  "biological_context_ko": "[종양] 원논문(Ting-Shi Su et al., 2021) 생물학·임상 맥락: The optimal dose and fractionation scheme of stereotactic body radiation therapy (SBRT) for hepatocellular carcinoma (HCC) remains unclear due to different tolerated liver volumes and degrees of cirrhosis. In this study, we aimed to verify the dose-survival relationship to optimize dose selection for treatment of HCC.",
+  "mathematical_statement": "The optimal dose and fractionation scheme of stereotactic body radiation therapy (SBRT) for hepatocellular carcinoma (HCC) remains unclear due to different tolerated liver volumes and degrees of cirrhosis.",
+  "equations": [
+    "B=nd(1+d/10)",
+    "E=nd(10+d)/12",
+    "Sⱼ=wⱼpⱼ+(1−wⱼ)uⱼ"
+  ],
+  "open_question": "The optimal dose and fractionation scheme of stereotactic body radiation therapy (SBRT) for hepatocellular carcinoma (HCC) remains unclear due to different tolerated liver volumes and degrees of cirrhosis.",
+  "open_question_ko": "원 논문 미해결 질문: The optimal dose and fractionation scheme of stereotactic body radiation therapy (SBRT) for hepatocellular carcinoma (HCC) remains unclear due to different tolerated liver volumes and degrees of cirrhosis.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "HepaticFractionChoice.nonvacuous · 5B=6E, 네 분할에서 경계 반례, 보정한 전 범위 분류 및 두 집단의 반사실적 생존 순위 역전을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HepaticFractionChoice.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HepaticFractionChoice.lean"
+    ],
+    "certificate_script": "certificates/optimal-stereotactic-body-radiotherapy-13014021017786/verify.py",
+    "certificate_json": "certificates/optimal-stereotactic-body-radiotherapy-13014021017786/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The optimal dose and fractionation scheme of stereotactic body radiation therapy (SBRT) for hepatocellular carcinoma (HCC) remains unclear due to different tolerated liver volumes ",
+      "label_ko": "간암 방사선 분할 방식과 생존율 비교의 한계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB57Analysis_v1.0.0.md",
+      "note": "분할선량 분류에서 비는 경계를 찾고, 관측 생존율을 고정해도 치료군의 인과적 순위를 뒤집을 수 있음을 증명했다. 계산 절의 E>74와 E<74는 n=4, d=√247−5에서 모두 거짓이다. 결론의 E≥74를 중간군에 적용하고 B≥100을 우선하면 중복 없이 분류된다. 간경변 정도와 정상 간 허용 부피별 실제 허용 집합, 부작용 및 생존의 비교가 남는다. 관찰 자료만으로 최적 분할을 확정할 수 없다."
+    },
+    {
+      "id": "B57math",
+      "parent": "root",
+      "label": "HepaticFractionChoice",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HepaticFractionChoice.lean",
+      "note": "5B=6E, 네 분할에서 경계 반례, 보정한 전 범위 분류 및 두 집단의 반사실적 생존 순위 역전을 증명했다."
+    },
+    {
+      "id": "B57sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-stereotactic-body-radiotherapy-13014021017786/verify.py",
+      "note": "세 가지 분할 수에서 두 경곗값의 양의 근, 총량 고정 시 감소식과 네 생존 시점의 가능한 범위를 계산했다."
+    },
+    {
+      "id": "B57gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "간경변 정도와 정상 간 허용 부피별 실제 허용 집합, 부작용 및 생존의 비교가 남는다. 관찰 자료만으로 최적 분할을 확정할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13014-021-01778-6",
+    "upstream_url": "https://doi.org/10.1186/s13014-021-01778-6",
+    "note": "분할선량 분류에서 비는 경계를 찾고, 관측 생존율을 고정해도 치료군의 인과적 순위를 뒤집을 수 있음을 증명했다. 계산 절의 E>74와 E<74는 n=4, d=√247−5에서 모두 거짓이다. 결론의 E≥74를 중간군에 적용하고 B≥100을 우선하면 중복 없이 분류된다. 간경변 정도와 정상 간 허용 부피별 실제 허용 집합, 부작용 및 생존의 비교가 남는다. 관찰 자료만으로 최적 분할을 확정할 수 없다. docs/TrackB57Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

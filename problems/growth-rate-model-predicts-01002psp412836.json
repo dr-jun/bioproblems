@@ -1,0 +1,106 @@
+{
+  "id": "growth-rate-model-predicts-01002psp412836",
+  "title": "Growth-rate model predicts in vivo tumor response from in vitro data",
+  "title_ko": "세포 실험에서 예측한 항암 효과와 종양 성장의 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Rocky Diegmiller et al. (2022), Growth-rate model predicts in vivo tumor response from in vitro data, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Rocky Diegmiller",
+      "Laurent Salphati",
+      "Bruno Alicke",
+      "Timothy R Wilson",
+      "Thomas J Stout"
+    ],
+    "year": 2022,
+    "doi": "10.1002/psp4.12836",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12836",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:35731938 · PMC9469692, Results Modeling the intrinsic tumor growth, displayed TGR equation, Figs 1 and 3 · 10"
+  },
+  "biological_context": "A major challenge in oncology drug development is to elucidate why drugs that show promising results in cancer cell lines in vitro fail in mouse studies or human trials. One of the fundamental steps toward solving this problem is to better predict how in vitro potency translates into in vivo efficacy.",
+  "biological_context_ko": "[종양] 원논문(Rocky Diegmiller et al., 2022) 생물학·임상 맥락: A major challenge in oncology drug development is to elucidate why drugs that show promising results in cancer cell lines in vitro fail in mouse studies or human trials. One of the fundamental steps toward solving this problem is to better predict how in vitro potency translates into in vivo efficacy.",
+  "mathematical_statement": "To address these challenges, we propose a mathematical model integrating in vitro growth rate inhibition values with pharmacokinetic parameters to estimate in vivo drug response.",
+  "equations": [
+    "z=(αd/TGEC50)^h",
+    "T=r+(1−r)/(1+z)"
+  ],
+  "open_question": "A major challenge in oncology drug development is to elucidate why drugs that show promising results in cancer cell lines in vitro fail in mouse studies or human trials.",
+  "open_question_ko": "원 논문 미해결 질문: A major challenge in oncology drug development is to elucidate why drugs that show promising results in cancer cell lines in vitro fail in mouse studies or human trials.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "TumorResponseCalibration.nonvacuous · 성장률 부호, 지수화한 입력 z의 유일 복원, 두 모수 비율의 동치, 동일 평균에서 반대 방향으로 달라지는 두 예를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorResponseCalibration.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorResponseCalibration.lean"
+    ],
+    "certificate_script": "certificates/growth-rate-model-predicts-01002psp412836/verify.py",
+    "certificate_json": "certificates/growth-rate-model-predicts-01002psp412836/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major challenge in oncology drug development is to elucidate why drugs that show promising results in cancer cell lines in vitro fail in mouse studies or human trials.",
+      "label_ko": "세포 실험에서 예측한 항암 효과와 종양 성장의 차이",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB57Analysis_v1.0.0.md",
+      "note": "투여량 전 범위의 같은 종양 성장 곡선을 만드는 보정계수와 반응 농도의 비율을 구했다. 평균 노출이 같아도 효과 순위가 바뀌는 조건을 보였다. 본문 식과 그림 1의 입력 보정 방향이 일치한다. 보정된 용량 반응 곡선과 실험 중 순간 성장의 시간 평균을 구별했다. 개별 세포주와 생체 내 약동학의 연결, 약물별 보정 오차 및 실제 예측 실패의 원인 분해는 남는다."
+    },
+    {
+      "id": "B57math",
+      "parent": "root",
+      "label": "TumorResponseCalibration",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorResponseCalibration.lean",
+      "note": "성장률 부호, 지수화한 입력 z의 유일 복원, 두 모수 비율의 동치, 동일 평균에서 반대 방향으로 달라지는 두 예를 증명했다."
+    },
+    {
+      "id": "B57sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/growth-rate-model-predicts-01002psp412836/verify.py",
+      "note": "반응 함수 미분과 역산, 보정계수의 공통 배율 불변성과 힐 지수 세 사례의 곡률을 확인했다."
+    },
+    {
+      "id": "B57gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개별 세포주와 생체 내 약동학의 연결, 약물별 보정 오차 및 실제 예측 실패의 원인 분해는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.12836",
+    "upstream_url": "https://doi.org/10.1002/psp4.12836",
+    "note": "투여량 전 범위의 같은 종양 성장 곡선을 만드는 보정계수와 반응 농도의 비율을 구했다. 평균 노출이 같아도 효과 순위가 바뀌는 조건을 보였다. 본문 식과 그림 1의 입력 보정 방향이 일치한다. 보정된 용량 반응 곡선과 실험 중 순간 성장의 시간 평균을 구별했다. 개별 세포주와 생체 내 약동학의 연결, 약물별 보정 오차 및 실제 예측 실패의 원인 분해는 남는다. docs/TrackB57Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

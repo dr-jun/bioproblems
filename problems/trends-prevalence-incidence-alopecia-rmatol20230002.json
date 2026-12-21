@@ -26,7 +26,7 @@
     "doi": "10.1001/jamadermatol.2023.0002",
     "arxiv": null,
     "url": "https://doi.org/10.1001/jamadermatol.2023.0002",
-    "target_ref": "JAMA Dermatology 159(4):411–418 · PMID:36857069 · PMC9979012 · 84 cites · RCR 12.9"
+    "target_ref": "JAMA Dermatology 159(4):411–418 · PMID:36857069 · PMC9979012 · 84 cites · RCR 12.9 · PMC9979012, Methods Prevalence and Incidence, incidence cohort Table, Results by subgroup, Limitations · 84 · RCR 12.92"
   },
   "biological_context": "Alopecia areata (AA) is an autoimmune nonscarring hair-loss disorder targeting hair follicles, with severe phenotypes progressing to complete scalp hair loss (alopecia totalis, AT) or complete scalp, facial, and body hair loss (alopecia universalis, AU). Using IBM MarketScan Commercial and Medicare Supplemental claims (2015–2019) weighted via American Community Survey (ACS) demographics, Mostaghimi et al. (2023) quantified contemporary US annual prevalence (0.199%–0.222% for AA; 0.012%–0.019% for AT/AU) and incidence (87.39–92.90 per 100,000 person-years for AA; 7.09–8.92 for AT/AU) across sex, age, and geographic strata.",
   "biological_context_ko": "원형탈모(AA)는 모낭을 표적으로 하는 자가면역성 비반흔 탈모 질환으로, 중증 아형은 전두탈모(AT)와 범발성탈모(AU)로 진행합니다. Mostaghimi 등(2023)은 2015–2019년 미국 IBM MarketScan 보험청구 자료에 미국 지역사회조사(ACS) 인구 가중치를 적용해 전국 AA·AT/AU 연간 유병률(AA 0.199%–0.222%, AT/AU 0.012%–0.019%)과 발생률(AA 10만 인년당 87.39–92.90건, AT/AU 7.09–8.92건)의 성별·연령·지역별 추이를 추정했습니다.",
@@ -35,19 +35,23 @@
     "P = (I · D) / (1 + I · D) ≤ I · D,   (I · D - P) / (I · D) = P,   D = P / (I · (1 - P))",
     "R_pooled = (∑_i w_i · C_i) / (∑_i w_i · PY_i) = ∑_i ((w_i · PY_i) / W) · (C_i / PY_i)",
     "PR = (C_prior + C_inc) / N,   IR = C_inc / (N - C_prior),   1 - PR = (1 - C_prior / N) · (1 - IR)",
-    "Table 2018 erratum: 8998 + 5374 = 14372 ≠ 14231 (Δ = +141); unique fix: M_2018 = 14231 - 8998 = 5233 (36.77% ≈ 36.8%)"
+    "Table 2018 erratum: 8998 + 5374 = 14372 ≠ 14231 (Δ = +141); unique fix: M_2018 = 14231 - 8998 = 5233 (36.77% ≈ 36.8%)",
+    "q=sp+f(1−p)",
+    "wx≤p≤wx+1−w",
+    "0≤P(AT/AU)≤P(AA)≤1"
   ],
   "open_question": "Quantifying true community-wide AA and AT/AU prevalence beyond claims-seeking employer-insured populations, resolving unmeasured racial/ethnic disparities and scalp hair-loss severity gradations outside AT/AU, and separating true biological incidence trends from post-JAK-inhibitor (e.g., baricitinib) health care–seeking shifts remain open epidemiological problems.",
   "open_question_ko": "직장건강보험 청구 자료에 포착되지 않는 지역사회 미진료 환자를 포함한 실제 유병률·발생률 추정, 인종·민족별 격차 및 AT/AU 외 두피 탈모 중증도 계층화, 그리고 JAK 억제제(바리시티닙 등) 승인 이후 진료 이용 증가와 실제 생물학적 발병률 변동의 분리는 여전히 미해결 역학 과제입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Evaluated at Mostaghimi et al.'s published 2016 AA prevalence (0.199%) and incidence (91.46 per 100,000 PYs) verifying exact inversion P = I·D/(1+I·D), 2016 cohort partition (12295+6073 = 18368; 1694+16674 = 18368), and the exact 2018 Table sex-count discrepancy (5374 - 5233 = 141)."
+    "witness_summary": "Evaluated at Mostaghimi et al.'s published 2016 AA prevalence (0.199%) and incidence (91.46 per 100,000 PYs) verifying exact inversion P = I·D/(1+I·D), 2016 cohort partition (12295+6073 = 18368; 1694+16674 = 18368), and the exact 2018 Table sex-count discrepancy (5374 - 5233 = 141). AlopeciaHiddenPopulation.nonvacuous · 임의 오분류와 위양성 없는 경우의 정확한 가능 범위, 집단 가중치가 0 또는 1인 경계, 양방향 추세 예와 단위 환산을 증명했다. 이전 세 정리는 그대로 유지했다."
   },
   "artifacts": {
-    "lean_statement": "lean/BioProblems/Statements/AlopeciaEpidemiologyRates.lean",
+    "lean_statement": "lean/BioProblems/Statements/AlopeciaHiddenPopulation.lean",
     "lean_reductions": [],
     "lean_proofs": [
-      "lean/BioProblems/Proofs/AlopeciaEpidemiologyRates.lean"
+      "lean/BioProblems/Proofs/AlopeciaEpidemiologyRates.lean",
+      "lean/BioProblems/Proofs/AlopeciaHiddenPopulation.lean"
     ],
     "certificate_script": "certificates/trends-prevalence-incidence-alopecia-rmatol20230002/verify.py",
     "certificate_json": "certificates/trends-prevalence-incidence-alopecia-rmatol20230002/certificate.json"
@@ -60,8 +64,8 @@
       "label_ko": "미국 원형탈모 코호트의 역학 비율 항등식, 하위군 순서, 표 분할 감사 및 미포착 지역사회 질병부담 추론",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Steady-state prevalence–incidence–duration laws, 2016–2019 AA/AT/AU & demographic orderings, 2018 Table erratum counterexample + unique correction, and ACS-weighted person-year pooling / washout cohort identities verified in Lean 4 (L1) and SymPy (L2); community-wide ascertainment bias and post-JAK-inhibitor incidence separation remain open."
+      "artifact": "docs/TrackB57Analysis_v1.0.0.md",
+      "note": "기존 미포착 부담 분기에 대해 관측으로 구별할 수 있는 범위를 구했다. 동일한 청구 추세로 실제 발생률 증가와 감소가 모두 가능하다. 기존 2018년 표의 남성 수는 합계·여성 수 고정 시 5,233명으로 일치한다. 그림 3의 1,000인년 표기와 본문의 100,000인년 표기는 같은 수에 쓸 수 없다. 본문 단위를 따르면 1,000인년당 수치는 100으로 나눠야 한다. 그림 3B 범례는 65세 초과, 등록 명제는 65세 이상이다. 보충표의 민감도 분석을 주 분석으로 대체할 수 없어 65세 포함 연간 발생률 순서의 원자료 대조를 남겼다. 미포착 부담에 대한 식별 범위 증명으로 이 분기까지 완료 처리하지 않았다."
     },
     {
       "id": "H1",
@@ -71,7 +75,7 @@
       "status": "verified",
       "tier": "L1-lean",
       "artifact": "lean/BioProblems/Proofs/AlopeciaEpidemiologyRates.lean",
-      "note": "Lean 4.33.1 + Mathlib verified with HasDerivAt sensitivities, Finset weighted pooling, and exact rational/integer audit of published 2016–2019 counts."
+      "note": "Lean 4.33.1 + Mathlib verified with HasDerivAt sensitivities, Finset weighted pooling, and exact rational/integer audit of published 2016–2019 counts. Rates are conditional on input ranges. The exact age-65 boundary is audited separately."
     },
     {
       "id": "H2",
@@ -88,25 +92,67 @@
       "parent": "root",
       "label": "Identifiability bounds separating true biological AA incidence trends from claims-ascertainment and treatment-seeking shifts across racial/ethnic and uninsured US subpopulations",
       "label_ko": "비보험·인종/민족 하위군을 포함한 실제 생물학적 원형탈모 발생 추이와 치료 접근성·진료 이용 변화의 식별가능성 경계",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB57Analysis_v1.0.0.md",
+      "note": "기존 미포착 부담 분기에 대해 관측으로 구별할 수 있는 범위를 구했다. 동일한 청구 추세로 실제 발생률 증가와 감소가 모두 가능하다."
+    },
+    {
+      "id": "B57math",
+      "parent": "root",
+      "label": "AlopeciaHiddenPopulation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlopeciaHiddenPopulation.lean",
+      "note": "임의 오분류와 위양성 없는 경우의 정확한 가능 범위, 집단 가중치가 0 또는 1인 경계, 양방향 추세 예와 단위 환산을 증명했다. 이전 세 정리는 그대로 유지했다."
+    },
+    {
+      "id": "B57sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/trends-prevalence-incidence-alopecia-rmatol20230002/verify.py",
+      "note": "기존 청구 코호트 검사에 2016·2019년 반대 방향 추세, 하위 집단 보완 확률 및 증가율 비교를 추가했다."
+    },
+    {
+      "id": "B57gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Open clinical dermatology and pharmacoepidemiology identifiability problem."
+      "note": "그림 3B 범례는 65세 초과, 등록 명제는 65세 이상이다. 보충표의 민감도 분석을 주 분석으로 대체할 수 없어 65세 포함 연간 발생률 순서의 원자료 대조를 남겼다. 미포착 부담에 대한 식별 범위 증명으로 이 분기까지 완료 처리하지 않았다."
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
     "upstream_source": "pmc",
     "upstream_id": "PMC9979012",
     "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979012/",
-    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including verified 2018 Table sex-count erratum and unique correction) for Mostaghimi et al. (2023) JAMA Dermatology, authored by @dr-jun."
+    "note": "기존 미포착 부담 분기에 대해 관측으로 구별할 수 있는 범위를 구했다. 동일한 청구 추세로 실제 발생률 증가와 감소가 모두 가능하다. 기존 2018년 표의 남성 수는 합계·여성 수 고정 시 5,233명으로 일치한다. 그림 3의 1,000인년 표기와 본문의 100,000인년 표기는 같은 수에 쓸 수 없다. 본문 단위를 따르면 1,000인년당 수치는 100으로 나눠야 한다. 그림 3B 범례는 65세 초과, 등록 명제는 65세 이상이다. 보충표의 민감도 분석을 주 분석으로 대체할 수 없어 65세 포함 연간 발생률 순서의 원자료 대조를 남겼다. 미포착 부담에 대한 식별 범위 증명으로 이 분기까지 완료 처리하지 않았다. docs/TrackB57Analysis_v1.0.0.md"
   },
   "created_at": "2026-12-11",
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-21"
 }

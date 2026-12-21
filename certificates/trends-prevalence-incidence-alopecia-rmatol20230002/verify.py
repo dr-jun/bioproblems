@@ -173,13 +173,32 @@ def main() -> None:
             },
         ],
     }
-    raw = json.dumps(payload, sort_keys=True, indent=2)
-    payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
+    return payload
 
-    out = Path(__file__).parent / "certificate.json"
-    out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+# PMC9979012, Methods Prevalence and Incidence, incidence cohort Table, Results by subgroup, Limitations
+import sympy as sy
+import json, hashlib
+from pathlib import Path
+R = sy.Rational
+checks = []
+def verify(label, test, result):
+    if not test:
+        raise AssertionError(label)
+    checks.append(dict(name=label, ok=True, result=str(result)))
 
+q,s,f,p,w,x,y=sy.symbols('q s f p w x y')
+verify('unrestricted recording',sy.expand(q*p+q*(1-p)-q)==0,'all latent margins')
+verify('group complement',sy.cancel(w*x+(1-w)*(p-w*x)/(1-w)-p)==0,'w<1')
+for a,b in [(1,2),(2,1)]:
+    for claim,latent in zip([R(9146,10**7),R(9290,10**7)],[R(a,200),R(b,200)]):
+        se=claim/latent
+        verify('opposing latent trends',0<se<=1 and se*latent==claim,(claim,latent,se))
+verify('nested diagnoses',sy.expand(x*y+x*(1-y)+(1-x)-1)==0,'severity partitions cases')
+verify('percentage increase',R(19-12,12)==R(7,12)>R(222-199,199)==R(23,199),'AT/AU vs AA')
+verify('reported risk ranges',R(19,100000)<R(2,10000) and R(222,100000)<R(25,10000) and 892<8739,'endpoint errors and incidence ordering')
 
-if __name__ == "__main__":
-    main()
+payload = main()
+payload["checks"].extend(checks)
+payload["source_sha256"] = "f151cd8a5e3585fd6c6022df64b7b0c7773b20d7eca12c8552a24cf206b0ab72"
+payload["sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, indent=2).encode()).hexdigest()
+Path(__file__).with_name("certificate.json").write_text(json.dumps(payload, indent=2)+"\n")
