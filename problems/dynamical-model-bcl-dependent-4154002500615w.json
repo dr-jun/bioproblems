@@ -1,0 +1,101 @@
+{
+  "id": "dynamical-model-bcl-dependent-4154002500615w",
+  "title": "Dynamical analysis of a model of BCL-2-dependent cellular decision making",
+  "title_ko": "BCL-2 모형에서 세포 운명이 하나에서 셋으로 갈리는 임계점",
+  "discipline": "immunology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Ielyaas Cloete & Tomás Alarcón (2025), Dynamical analysis of a model of BCL-2-dependent cellular decision making, NPJ systems biology and applications",
+    "authors": [
+      "Ielyaas Cloete",
+      "Tomás Alarcón"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41540-025-00615-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-025-00615-w",
+    "target_ref": "NPJ systems biology and applications · PMID:41274885 · PMC12717186, Eqs. 2–9, Fig. 2 and Tables 1 and 2 · 1 · RCR 0.21"
+  },
+  "biological_context": "The BCL-2 protein family governs critical cell-fate decisions between survival, senescence, and apoptosis, yet the dynamical principles underlying these choices remain poorly understood. Here, we integrate mathematical modeling, bifurcation analysis, and stochastic simulations to dissect how BCL-2 network architecture encodes multistability and fate plasticity.",
+  "biological_context_ko": "[면역] 원논문(Ielyaas Cloete & Tomás Alarcón, 2025) 생물학·임상 맥락: The BCL-2 protein family governs critical cell-fate decisions between survival, senescence, and apoptosis, yet the dynamical principles underlying these choices remain poorly understood. Here, we integrate mathematical modeling, bifurcation analysis, and stochastic simulations to dissect how BCL-2 network architecture encodes multistability and fate plasticity.",
+  "mathematical_statement": "Here, we integrate mathematical modeling, bifurcation analysis, and stochastic simulations to dissect how BCL-2 network architecture encodes multistability and fate plasticity.",
+  "equations": [
+    "t=A₁², h=1+y², k=t+h², D=(hk)²+(450th+45k)²",
+    "P=(yk−40h²)D−400k(hk)²"
+  ],
+  "open_question": "The BCL-2 protein family governs critical cell-fate decisions between survival, senescence, and apoptosis, yet the dynamical principles underlying these choices remain poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: The BCL-2 protein family governs critical cell-fate decisions between survival, senescence, and apoptosis, yet the dynamical principles underlying these choices remain poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "BclFateFolds.nonvacuous · 축약식의 서로 겹치지 않는 세 상향 부호변화 구간에서 각각 영점의 존재와 양의 특성근에 대한 안정 판정의 동치를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BclFateFolds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BclFateFolds.lean"
+    ],
+    "certificate_script": "certificates/dynamical-model-bcl-dependent-4154002500615w/verify.py",
+    "certificate_json": "certificates/dynamical-model-bcl-dependent-4154002500615w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The BCL-2 protein family governs critical cell-fate decisions between survival, senescence, and apoptosis, yet the dynamical principles underlying these choices remain poorly under",
+      "label_ko": "BCL-2 모형에서 세포 운명이 하나에서 셋으로 갈리는 임계점",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB62Analysis_v1.0.0.md",
+      "note": "표 2의 모수로는 표 1의 네 전환점이 재현되지 않는다. A₁=400에서 안정 평형은 2개가 아니라 3개이며 양의 전 구간의 전환점을 분리했다. 표 1의 수치와 식 2–4·표 2를 함께 적용할 때의 불일치다. A₁=5도 안정 평형이 1개뿐이다. 기준 농도 10의 단위 환산만으로는 설명되지 않으며 논문 그림에 사용된 실제 설정은 단정하지 않는다. 다른 모수에서의 분기 구조와 잡음에 의한 운명 전환, 기전 모형까지의 일반화는 남는다."
+    },
+    {
+      "id": "B62math",
+      "parent": "root",
+      "label": "BclFateFolds",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BclFateFolds.lean",
+      "note": "축약식의 서로 겹치지 않는 세 상향 부호변화 구간에서 각각 영점의 존재와 양의 특성근에 대한 안정 판정의 동치를 증명했다."
+    },
+    {
+      "id": "B62sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamical-model-bcl-dependent-4154002500615w/verify.py",
+      "note": "17차 소거, 판별식의 양근 4개 격리, 다섯 구간과 원점의 실근 개수, 야코비 행렬의 특성다항식을 정확한 유리수로 검증했다."
+    },
+    {
+      "id": "B62gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "다른 모수에서의 분기 구조와 잡음에 의한 운명 전환, 기전 모형까지의 일반화는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41540-025-00615-w",
+    "upstream_url": "https://doi.org/10.1038/s41540-025-00615-w",
+    "note": "표 2의 모수로는 표 1의 네 전환점이 재현되지 않는다. A₁=400에서 안정 평형은 2개가 아니라 3개이며 양의 전 구간의 전환점을 분리했다. 표 1의 수치와 식 2–4·표 2를 함께 적용할 때의 불일치다. A₁=5도 안정 평형이 1개뿐이다. 기준 농도 10의 단위 환산만으로는 설명되지 않으며 논문 그림에 사용된 실제 설정은 단정하지 않는다. 다른 모수에서의 분기 구조와 잡음에 의한 운명 전환, 기전 모형까지의 일반화는 남는다. docs/TrackB62Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

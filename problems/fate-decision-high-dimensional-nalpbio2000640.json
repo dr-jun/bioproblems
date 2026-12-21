@@ -1,0 +1,104 @@
+{
+  "id": "fate-decision-high-dimensional-nalpbio2000640",
+  "title": "Cell Fate Decision as High-Dimensional Critical State Transition",
+  "title_ko": "전구세포가 분화를 시작할 때 상관 지표가 커지는 조건",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Mitra Mojtahedi et al. (2016), Cell Fate Decision as High-Dimensional Critical State Transition, PLoS biology",
+    "authors": [
+      "Mitra Mojtahedi",
+      "Alexander Skupin",
+      "Joseph Zhou",
+      "Ivan G Castaño",
+      "Rebecca Y Y Leong-Quong"
+    ],
+    "year": 2016,
+    "doi": "10.1371/journal.pbio.2000640",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pbio.2000640",
+    "target_ref": "PLoS biology · PMID:28027308 · PMC5189937, Fig. 2 and I_C definition, S2 Appendix B, eigenmode argument · 253 · RCR 6.73"
+  },
+  "biological_context": "Cell fate choice and commitment of multipotent progenitor cells to a differentiated lineage requires broad changes of their gene expression profile. But how progenitor cells overcome the stability of their gene expression configuration (attractor) to exit the attractor in one direction remains elusive.",
+  "biological_context_ko": "[줄기세포] 원논문(Mitra Mojtahedi et al., 2016) 생물학·임상 맥락: Cell fate choice and commitment of multipotent progenitor cells to a differentiated lineage requires broad changes of their gene expression profile. But how progenitor cells overcome the stability of their gene expression configuration (attractor) to exit the attractor in one direction remains elusive.",
+  "mathematical_statement": "But how progenitor cells overcome the stability of their gene expression configuration (attractor) to exit the attractor in one direction remains elusive.",
+  "equations": [
+    "I_C = mean|R(gᵢ,gⱼ)| / mean R(Sₖ,Sₗ)",
+    "Cᵢⱼ = Qᵢⱼ/(1−λᵢλⱼ)"
+  ],
+  "open_question": "But how progenitor cells overcome the stability of their gene expression configuration (attractor) to exit the attractor in one direction remains elusive.",
+  "open_question_ko": "원 논문 미해결 질문: But how progenitor cells overcome the stability of their gene expression configuration (attractor) to exit the attractor in one direction remains elusive.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "LineageCriticalIndex.nonvacuous · 가역인 2차 조르당 행렬의 고유공간이 한 직선인 반례, 정상분산 방정식의 해, 공통 이동의 소거와 상관의 1까지의 차이를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LineageCriticalIndex.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LineageCriticalIndex.lean"
+    ],
+    "certificate_script": "certificates/fate-decision-high-dimensional-nalpbio2000640/verify.py",
+    "certificate_json": "certificates/fate-decision-high-dimensional-nalpbio2000640/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "But how progenitor cells overcome the stability of their gene expression configuration (attractor) to exit the attractor in one direction remains elusive.",
+      "label_ko": "전구세포가 분화를 시작할 때 상관 지표가 커지는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB62Analysis_v1.0.0.md",
+      "note": "임계 모드가 모든 유전자에 같은 크기로 작용하면 유전자 상관은 1로 가도 세포 간 상관은 그대로다. 한쪽으로 분화하는 확률과 이 지표를 구분했다. S2의 식 6 다음에서 전계수가 대각화를 보장한다는 추론은 틀린다. 대각 성분이 1/2이고 위쪽 비대각 성분이 1인 행렬이 반례다. 대각화 가정 또는 직접 공분산 방정식이 필요하며 식 24의 감소도 일반적이지 않다. 실제 전구세포의 비선형 유전자 조절망에서 이탈 방향을 선택하는 비대칭 요인과 계통별 확률은 남는다."
+    },
+    {
+      "id": "B62math",
+      "parent": "root",
+      "label": "LineageCriticalIndex",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LineageCriticalIndex.lean",
+      "note": "가역인 2차 조르당 행렬의 고유공간이 한 직선인 반례, 정상분산 방정식의 해, 공통 이동의 소거와 상관의 1까지의 차이를 증명했다."
+    },
+    {
+      "id": "B62sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/fate-decision-high-dimensional-nalpbio2000640/verify.py",
+      "note": "대각화 반례, 정상 공분산, 행별 중심화와 단위벡터들의 평균 상관을 검사했다."
+    },
+    {
+      "id": "B62gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 전구세포의 비선형 유전자 조절망에서 이탈 방향을 선택하는 비대칭 요인과 계통별 확률은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pbio.2000640",
+    "upstream_url": "https://doi.org/10.1371/journal.pbio.2000640",
+    "note": "임계 모드가 모든 유전자에 같은 크기로 작용하면 유전자 상관은 1로 가도 세포 간 상관은 그대로다. 한쪽으로 분화하는 확률과 이 지표를 구분했다. S2의 식 6 다음에서 전계수가 대각화를 보장한다는 추론은 틀린다. 대각 성분이 1/2이고 위쪽 비대각 성분이 1인 행렬이 반례다. 대각화 가정 또는 직접 공분산 방정식이 필요하며 식 24의 감소도 일반적이지 않다. 실제 전구세포의 비선형 유전자 조절망에서 이탈 방향을 선택하는 비대칭 요인과 계통별 확률은 남는다. docs/TrackB62Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

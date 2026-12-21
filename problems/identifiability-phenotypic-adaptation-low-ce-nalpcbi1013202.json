@@ -1,0 +1,107 @@
+{
+  "id": "identifiability-phenotypic-adaptation-low-ce-nalpcbi1013202",
+  "title": "Identifiability of phenotypic adaptation from low-cell-count experiments and a stochastic model",
+  "title_ko": "세포 수로 암세포의 약물 적응 속도와 편차를 구별할 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 85,
+  "source": {
+    "citation": "Browning AP et al. (2025), Identifiability of phenotypic adaptation from low-cell-count experiments and a stochastic model, PLoS computational biology",
+    "authors": [
+      "Browning AP",
+      "Crossley RM",
+      "Villa C",
+      "Maini PK",
+      "Jenner AL",
+      "Cassidy T",
+      "Hamis S"
+    ],
+    "year": 2025,
+    "doi": "10.1371/journal.pcbi.1013202",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1013202",
+    "target_ref": "PLoS computational biology · PMID:40554749 · PMC12204626, Eqs. 1–12 and 17, Figs. 2–7 and §§2–3 · 4 · RCR 1.11"
+  },
+  "biological_context": "Phenotypic plasticity contributes significantly to treatment failure in many cancers. Despite the increased prevalence of experimental studies that interrogate this phenomenon, there remains a lack of applicable quantitative tools to characterise data, and importantly to distinguish between resistance as a discrete phenotype and a continuous distribution of phenotypes.",
+  "biological_context_ko": "종양 분야 원논문(Browning AP et al. (2025), Identifiability of phenotypic adaptation from low-cell-count experiments and a stochastic model, PLoS computational biology)에서 다룬 생물학·임상 모델링 난제입니다. 원문 맥락: Phenotypic plasticity contributes significantly to treatment failure in many cancers. Despite the increased prevalence of experimental studies that interrogate this phenomenon, there remains a lack of applicable quantitative tools to characterise data, and importantly to distinguish between resistance as a discrete phenotype and a continuous distribution of phenotypes.",
+  "mathematical_statement": "Despite the increased prevalence of experimental studies that interrogate this phenomenon, there remains a lack of applicable quantitative tools to characterise data, and importantly to distinguish between resistance as a discrete phenotype and a continuous distribution of phenotypes. To address this, we develop a stochastic individual-based model of plastic phenotype adaptation through a continuously-structured phenotype space in low-cell-count proliferation assays.",
+  "equations": [
+    "dX=−ν(X−T)dt+βdW",
+    "λ=g+kX",
+    "V′=β²−2νV, m′=−ν(m−T)+kV, (log M)′=g+km"
+  ],
+  "open_question": "We apply our framework to assess the identifiability of key model parameters in several population-level data collection regimes; in particular, parameters relating to the adaptation velocity and cell-to-cell heterogeneity.",
+  "open_question_ko": "원 논문에서 제기·정식화된 핵심 미해결 목표: We apply our framework to assess the identifiability of key model parameters in several population-level data collection regimes; in particular, parameters relating to the adaptation velocity and cell-to-cell heterogeneity.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "AdaptationMomentLaw.nonvacuous · 확산계수의 수치 반례와 보정, 가우스 밀도 항등식, 평균이 같은 두 모수와 기울기·분산을 함께 쓴 복원 유일성을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdaptationMomentLaw.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdaptationMomentLaw.lean"
+    ],
+    "certificate_script": "certificates/identifiability-phenotypic-adaptation-low-ce-nalpcbi1013202/verify.py",
+    "certificate_json": "certificates/identifiability-phenotypic-adaptation-low-ce-nalpcbi1013202/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We apply our framework to assess the identifiability of key model parameters in several population-level data collection regimes; in particular, parameters relating to the adaptati",
+      "label_ko": "세포 수로 암세포의 약물 적응 속도와 편차를 구별할 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB62Analysis_v1.0.0.md",
+      "note": "세포 수 평균만으로는 적응의 크기와 세포 간 이질성이 서로 바뀔 수 있다. 선형 모형에서 평균과 분산을 연속 관측하면 두 효과가 분리되는 조건을 구했다. 식 4의 β는 식 1과 같은 기호라면 β²/2로 바뀌어야 한다. β=0.05일 때 두 식의 분산 증가율 차이는 39/400이다. 비선형 식 17과 유한 시점 표본의 실제 식별력, 이산 내성 모형과 연속 모형의 전반적인 구별은 남는다."
+    },
+    {
+      "id": "B62math",
+      "parent": "root",
+      "label": "AdaptationMomentLaw",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdaptationMomentLaw.lean",
+      "note": "확산계수의 수치 반례와 보정, 가우스 밀도 항등식, 평균이 같은 두 모수와 기울기·분산을 함께 쓴 복원 유일성을 증명했다."
+    },
+    {
+      "id": "B62sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/identifiability-phenotypic-adaptation-low-ce-nalpcbi1013202/verify.py",
+      "note": "보정 편미분방정식의 잔차, 절댓값 평균의 편차 미분, 출생·사멸 횟수의 2차 모멘트 식을 검증했다."
+    },
+    {
+      "id": "B62gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "비선형 식 17과 유한 시점 표본의 실제 식별력, 이산 내성 모형과 연속 모형의 전반적인 구별은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1013202",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1013202",
+    "note": "세포 수 평균만으로는 적응의 크기와 세포 간 이질성이 서로 바뀔 수 있다. 선형 모형에서 평균과 분산을 연속 관측하면 두 효과가 분리되는 조건을 구했다. 식 4의 β는 식 1과 같은 기호라면 β²/2로 바뀌어야 한다. β=0.05일 때 두 식의 분산 증가율 차이는 39/400이다. 비선형 식 17과 유한 시점 표본의 실제 식별력, 이산 내성 모형과 연속 모형의 전반적인 구별은 남는다. docs/TrackB62Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "comparing-individual-based-approaches-nalpcbi1005387",
+  "title": "Comparing individual-based approaches to modelling the self-organization of multicellular tissues",
+  "title_ko": "장샘 줄기세포의 크기와 세포주기가 클론 경쟁에 미치는 영향",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "James M Osborne et al. (2017), Comparing individual-based approaches to modelling the self-organization of multicellular tissues, PLoS computational biology",
+    "authors": [
+      "James M Osborne",
+      "Alexander G Fletcher",
+      "Joe M Pitt-Francis",
+      "Philip K Maini",
+      "David J Gavaghan"
+    ],
+    "year": 2017,
+    "doi": "10.1371/journal.pcbi.1005387",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1005387",
+    "target_ref": "PLoS computational biology · PMID:28192427 · PMC5330541, Eq. 13, Table 3 and Figs. 5–7, crypt clonal comparison · 145 · RCR 5.04"
+  },
+  "biological_context": "The coordinated behaviour of populations of cells plays a central role in tissue growth and renewal. Cells react to their microenvironment by modulating processes such as movement, growth and proliferation, and signalling.",
+  "biological_context_ko": "[발달] 원논문(James M Osborne et al., 2017) 생물학·임상 맥락: The coordinated behaviour of populations of cells plays a central role in tissue growth and renewal. Cells react to their microenvironment by modulating processes such as movement, growth and proliferation, and signalling.",
+  "mathematical_statement": "However, it remains unclear how these approaches compare when applied to the same biological problem, and what differences in behaviour are due to different model assumptions and abstractions.",
+  "equations": [
+    "Aᵢ < r_CI Aᵢ(0)",
+    "Cᵣ(s)=∫₀ˢ 1{A(t)≥rA₀}dt",
+    "t_S+t_G2+t_M=10 h"
+  ],
+  "open_question": "However, it remains unclear how these approaches compare when applied to the same biological problem, and what differences in behaviour are due to different model assumptions and abstractions.",
+  "open_question_ko": "원 논문 미해결 질문: However, it remains unclear how these approaches compare when applied to the same biological problem, and what differences in behaviour are due to different model assumptions and abstractions.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "CryptClockComparison.nonvacuous · 부분 구간별 세포주기 진척의 단조성, 잘린 분포의 모든 시계에 대한 비교 조건과 사라진 클론 수의 항등식을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CryptClockComparison.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CryptClockComparison.lean"
+    ],
+    "certificate_script": "certificates/comparing-individual-based-approaches-nalpcbi1005387/verify.py",
+    "certificate_json": "certificates/comparing-individual-based-approaches-nalpcbi1005387/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains unclear how these approaches compare when applied to the same biological problem, and what differences in behaviour are due to different model assumptions and a",
+      "label_ko": "장샘 줄기세포의 크기와 세포주기가 클론 경쟁에 미치는 영향",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB62Analysis_v1.0.0.md",
+      "note": "장샘 모형들이 세포 면적을 다르게 계산해도 분열 시점의 분포가 일치하는 정확한 조건을 구했다. 압박이 언제 발생했는지가 중요하다. 식 13은 엄격한 부등호다. 표 3의 10시간은 G1 이후 단계에만 적용한다. 대조한 범위에 식의 부호 오류는 없었다. 높이 6의 경계 처리와 이동·탈락·분열로 면적 자체가 바뀌는 각 공간 모형의 결합분포, 단일 클론 도달시간의 차이는 남는다."
+    },
+    {
+      "id": "B62math",
+      "parent": "root",
+      "label": "CryptClockComparison",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CryptClockComparison.lean",
+      "note": "부분 구간별 세포주기 진척의 단조성, 잘린 분포의 모든 시계에 대한 비교 조건과 사라진 클론 수의 항등식을 증명했다."
+    },
+    {
+      "id": "B62sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/comparing-individual-based-approaches-nalpcbi1005387/verify.py",
+      "note": "절단 정규분포의 정규화와 밀도, 면적 경곗값에서의 작동시간과 두 일정 간 차를 대조했다."
+    },
+    {
+      "id": "B62gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "높이 6의 경계 처리와 이동·탈락·분열로 면적 자체가 바뀌는 각 공간 모형의 결합분포, 단일 클론 도달시간의 차이는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1005387",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1005387",
+    "note": "장샘 모형들이 세포 면적을 다르게 계산해도 분열 시점의 분포가 일치하는 정확한 조건을 구했다. 압박이 언제 발생했는지가 중요하다. 식 13은 엄격한 부등호다. 표 3의 10시간은 G1 이후 단계에만 적용한다. 대조한 범위에 식의 부호 오류는 없었다. 높이 6의 경계 처리와 이동·탈락·분열로 면적 자체가 바뀌는 각 공간 모형의 결합분포, 단일 클론 도달시간의 차이는 남는다. docs/TrackB62Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

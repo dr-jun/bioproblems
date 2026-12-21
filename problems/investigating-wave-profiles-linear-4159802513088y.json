@@ -1,0 +1,104 @@
+{
+  "id": "investigating-wave-profiles-linear-4159802513088y",
+  "title": "Investigating the wave profiles to the linear quadratic model in mathematical biology",
+  "title_ko": "암세포 침윤 모형에서 허용되는 진행파 속도와 모양",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Younas U et al. (2025), Investigating the wave profiles to the linear quadratic model in mathematical biology, Scientific reports",
+    "authors": [
+      "Younas U",
+      "Muhammad J",
+      "Ismael HF",
+      "Sulaiman TA",
+      "Ali MR"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41598-025-13088-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-025-13088-y",
+    "target_ref": "Scientific reports · PMID:40744984 · PMC12314015, Eqs. 1–10, travelling coordinate and auxiliary derivative · 2 · RCR 1.88"
+  },
+  "biological_context": "This study investigates the dynamic behavior of the linear quadratic model (LQM), a fundamental framework in radiation biology that describes cellular response to radiation, particularly in the context of DNA damage and cancer progression. The LQM was originally developed to quantify radiation-induced cell death and repair mechanisms, with a focus on double-stranded DNA breaks, the most critical type of radiation damage.",
+  "biological_context_ko": "[종양] 원논문(Younas U et al., 2025) 생물학·임상 맥락: This study investigates the dynamic behavior of the linear quadratic model (LQM), a fundamental framework in radiation biology that describes cellular response to radiation, particularly in the context of DNA damage and cancer progression. The LQM was originally developed to quantify radiation-induced cell death and repair mechanisms, with a focus on double-stranded DNA breaks, the most critical type of radiation damage.",
+  "mathematical_statement": "By transforming the governing PDE into an ordinary differential equation using β-derivative and wave transformations, we derive exact solutions in the form of dark, bright, singular, mixed, complex, and combined soliton waves.",
+  "equations": [
+    "ZΦ″−cΦ′+kΦ(1−Φ/N)=0, k=r−R",
+    "ℵ⁽²ʲ⁺ᵠ⁾=(ln δ)²ʲ ℵ⁽ᵠ⁾, q=0,1"
+  ],
+  "open_question": "Despite advances in tracking tumor cell dissemination, the mechanisms underlying cancer invasion remain poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: Despite advances in tracking tumor cell dissemination, the mechanisms underlying cancer invasion remain poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "TumourFrontBarrier.nonvacuous · 보조함수 도함수의 4차 반례와 전 차수 재귀, 위상평면 영역의 경계 부호와 판별식, 상수 계열의 소거를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourFrontBarrier.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourFrontBarrier.lean"
+    ],
+    "certificate_script": "certificates/investigating-wave-profiles-linear-4159802513088y/verify.py",
+    "certificate_json": "certificates/investigating-wave-profiles-linear-4159802513088y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite advances in tracking tumor cell dissemination, the mechanisms underlying cancer invasion remain poorly understood.",
+      "label_ko": "암세포 침윤 모형에서 허용되는 진행파 속도와 모양",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB62Analysis_v1.0.0.md",
+      "note": "밀도가 0과 수용량 사이에 머무는 전 실수축 진행파의 속도 경계를 구했다. 제시된 파동 중 상수로 소거되는 두 계열과 특이점을 구분했다. 식 9의 고정된 로그 제곱은 4차에서 틀린다. 식 10에서 ln δ=2, B=1, ρ=16, ξ=0이면 64와 16이 다르다. 2회 미분마다 로그 제곱이 누적된다. 식 15·16은 정의역에서 모두 N이다. 나머지 복소·혼합 해의 모든 매개변수 분기와 실제 암 침윤 기전에 대한 등록 질문은 남는다."
+    },
+    {
+      "id": "B62math",
+      "parent": "root",
+      "label": "TumourFrontBarrier",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourFrontBarrier.lean",
+      "note": "보조함수 도함수의 4차 반례와 전 차수 재귀, 위상평면 영역의 경계 부호와 판별식, 상수 계열의 소거를 증명했다."
+    },
+    {
+      "id": "B62sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/investigating-wave-profiles-linear-4159802513088y/verify.py",
+      "note": "식 8과 1–8차 미분을 확인하고 식 12·13의 잔차를 정의역에서, 식 15·16의 소거를 항등식으로 검증했다."
+    },
+    {
+      "id": "B62gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "나머지 복소·혼합 해의 모든 매개변수 분기와 실제 암 침윤 기전에 대한 등록 질문은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-025-13088-y",
+    "upstream_url": "https://doi.org/10.1038/s41598-025-13088-y",
+    "note": "밀도가 0과 수용량 사이에 머무는 전 실수축 진행파의 속도 경계를 구했다. 제시된 파동 중 상수로 소거되는 두 계열과 특이점을 구분했다. 식 9의 고정된 로그 제곱은 4차에서 틀린다. 식 10에서 ln δ=2, B=1, ρ=16, ξ=0이면 64와 16이 다르다. 2회 미분마다 로그 제곱이 누적된다. 식 15·16은 정의역에서 모두 N이다. 나머지 복소·혼합 해의 모든 매개변수 분기와 실제 암 침윤 기전에 대한 등록 질문은 남는다. docs/TrackB62Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
