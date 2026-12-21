@@ -1,0 +1,144 @@
+{
+  "id": "handling-missing-dosing-history-01002psp412374",
+  "title": "Handling Missing Dosing History in Population Pharmacokinetic Modeling: An Extension to MDM Method",
+  "title_ko": "약을 먹은 기록이 빠졌을 때 남은 양의 복원",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yuhuan Wang & Xiaoxi Liu (2019), Handling Missing Dosing History in Population Pharmacokinetic Modeling: An Extension to MDM Method, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Yuhuan Wang",
+      "Xiaoxi Liu"
+    ],
+    "year": 2019,
+    "doi": "10.1002/psp4.12374",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12374",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:30536631 · PMC6363138, Methods, MDM and CIM, displayed equations 2–6"
+  },
+  "biological_context": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records. Leaving such records untreated or \"commented out\" will cause bias in parameter estimates.",
+  "biological_context_ko": "정맥 투여와 경구 투여를 구분해 첫 관측이 충분한 조건과 빠진 흡수량의 복원식을 구했다.",
+  "mathematical_statement": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+  "equations": [
+    "X₀=C₀V",
+    "X(t)=X₀ exp(−kt)+G₀ a[exp(−kt)−exp(−at)]/(a−k)",
+    "D(t)=kt exp(−kt) at a=k"
+  ],
+  "open_question": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+  "open_question_ko": "투약 이력이 빠진 뒤 첫 혈중 농도로 약물의 남은 양을 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Same central amount 1 and two distinct depot amounts yield the same first observation."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OralDoseHistory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OralDoseHistory.lean"
+    ],
+    "certificate_script": "certificates/handling-missing-dosing-history-01002psp412374/verify.py",
+    "certificate_json": "certificates/handling-missing-dosing-history-01002psp412374/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+      "label_ko": "투약 이력이 빠진 뒤 첫 혈중 농도로 약물의 남은 양을 복원할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB52Analysis_v1.0.0.md",
+      "note": "정맥 투여와 경구 투여를 구분해 첫 관측이 충분한 조건과 빠진 흡수량의 복원식을 구했다. 마지막 오차식 왼쪽은 본문 정의대로 표준화한 sRMSE여야 한다. 분모가 0이면 이 비율을 정의할 수 없다. 남은 범위는 개인별 속도·분포 용적까지 미지인 혼합집단의 모수 추정 오차와 네 가지 결측 사례의 비교."
+    },
+    {
+      "id": "proof52",
+      "parent": "root",
+      "label": "OralDoseHistory proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OralDoseHistory.lean",
+      "note": "첫 관측의 비식별 반례, 두 관측의 유일 복원, 초기화 오차와 표준화 표기 반례를 증명했다."
+    },
+    {
+      "id": "cert52",
+      "parent": "root",
+      "label": "OralDoseHistory cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/handling-missing-dosing-history-01002psp412374/verify.py",
+      "note": "흡수·제거 방정식의 해와 중복 속도 극한, 두 관측의 행렬식을 확인했다."
+    },
+    {
+      "id": "remaining52",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개인별 속도·분포 용적까지 미지인 혼합집단의 모수 추정 오차와 네 가지 결측 사례의 비교."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1002/psp4.12374",
+    "upstream_id": "CPT: pharmacometrics & systems pharmacology · PMID:30536631",
+    "note": "정맥 투여와 경구 투여를 구분해 첫 관측이 충분한 조건과 빠진 흡수량의 복원식을 구했다. 마지막 오차식 왼쪽은 본문 정의대로 표준화한 sRMSE여야 한다. 분모가 0이면 이 비율을 정의할 수 없다. 남은 범위는 개인별 속도·분포 용적까지 미지인 혼합집단의 모수 추정 오차와 네 가지 결측 사례의 비교. docs/TrackB52Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+    "original_statement": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+    "original_source": {
+      "citation": "Yuhuan Wang & Xiaoxi Liu (2019), Handling Missing Dosing History in Population Pharmacokinetic Modeling: An Extension to MDM Method, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "Yuhuan Wang",
+        "Xiaoxi Liu"
+      ],
+      "year": 2019,
+      "doi": "10.1002/psp4.12374",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.12374",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:30536631"
+    },
+    "required_scope": "One-compartment first-order elimination and absorption, oral and IV routes, multiple missing histories, mixture/population error and initialization.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+        "label_ko": "[약리] 미해결 목표: A major challenge in population pharmacokinetic modeling is handling data with missing or potentially incorrect dosing records.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1002/psp4.12374 (CPT: pharmacometrics & systems pharmacology · PMID:30536631). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "000841e538c82ce1aaee68149162636ee5d602635b96d91cbcf4460f2fbf6b0d",
+    "formal": "첫 관측의 비식별 반례, 두 관측의 유일 복원, 초기화 오차와 표준화 표기 반례를 증명했다.",
+    "certificate": "흡수·제거 방정식의 해와 중복 속도 극한, 두 관측의 행렬식을 확인했다.",
+    "analysis": "정맥 투여와 경구 투여를 구분해 첫 관측이 충분한 조건과 빠진 흡수량의 복원식을 구했다.",
+    "source_audit": "마지막 오차식 왼쪽은 본문 정의대로 표준화한 sRMSE여야 한다. 분모가 0이면 이 비율을 정의할 수 없다.",
+    "unresolved": "개인별 속도·분포 용적까지 미지인 혼합집단의 모수 추정 오차와 네 가지 결측 사례의 비교.",
+    "analysis_file": "docs/TrackB52Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 8,
+      "rcr": 0.5830461200501388,
+      "pmid": "30536631",
+      "pmc": "PMC6363138"
+    }
+  }
+}

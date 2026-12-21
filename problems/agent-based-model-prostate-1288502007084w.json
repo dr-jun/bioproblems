@@ -1,0 +1,146 @@
+{
+  "id": "agent-based-model-prostate-1288502007084w",
+  "title": "An agent-based model of prostate Cancer bone metastasis progression and response to Radium223",
+  "title_ko": "전립선암 골전이에서 라듐 효과의 시간·거리 변화",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Stefano Casarin & Eleonora Dondossola (2020), An agent-based model of prostate Cancer bone metastasis progression and response to Radium223, BMC cancer",
+    "authors": [
+      "Stefano Casarin",
+      "Eleonora Dondossola"
+    ],
+    "year": 2020,
+    "doi": "10.1186/s12885-020-07084-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12885-020-07084-w",
+    "target_ref": "BMC cancer · PMID:32600282 · PMC7325060, Eqs 2–8, Fig. 4 and calibration text"
+  },
+  "biological_context": "Bone metastasis is the most frequent complication in prostate cancer patients and associated outcome remains fatal. Radium223 (Rad223), a bone targeting radioisotope improves overall survival in patients (3.6 months vs. placebo).",
+  "biological_context_ko": "인쇄된 시간상수와 오차식에 각각 반례를 제시했다. 확률 범위를 보존하는 시간·거리 결합식도 구했다.",
+  "mathematical_statement": "However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are poorly understood.",
+  "equations": [
+    "p=αφ/[φ(1−ζ)+αζ]",
+    "φ=K/[1+(K/φ₀−1)exp(−rd)]",
+    "ζ=exp(−t/τ), τ=11/log 2 for an 11-day half-life"
+  ],
+  "open_question": "However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are poorly understood.",
+  "open_question_ko": "골전이 병변에서 라듐의 위치와 시간에 따른 효과가 치료 후 재성장을 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At day 11 the corrected decay factor is 1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RadiumBoneMask.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RadiumBoneMask.lean"
+    ],
+    "certificate_script": "certificates/agent-based-model-prostate-1288502007084w/verify.py",
+    "certificate_json": "certificates/agent-based-model-prostate-1288502007084w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are poorly understood.",
+      "label_ko": "골전이 병변에서 라듐의 위치와 시간에 따른 효과가 치료 후 재성장을 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB52Analysis_v1.0.0.md",
+      "note": "인쇄된 시간상수와 오차식에 각각 반례를 제시했다. 확률 범위를 보존하는 시간·거리 결합식도 구했다. 식 8의 −0.06을 시간상수로 쓰면 활동이 증가한다. 식 7의 합은 제곱근 밖에 있다. 실제 프로그램 구현은 확인하지 못했다. 남은 범위는 보정한 두 식으로 원자료를 다시 적합하고 공간 모의실험의 재발 예측을 검증하는 단계."
+    },
+    {
+      "id": "proof52",
+      "parent": "root",
+      "label": "RadiumBoneMask proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RadiumBoneMask.lean",
+      "note": "음의 시간상수 반례와 반감기 보정, 두 잔차 집합에서 적합 순위가 바뀌는 반례, 제곱평균제곱근의 보정식을 증명했다."
+    },
+    {
+      "id": "cert52",
+      "parent": "root",
+      "label": "RadiumBoneMask cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/agent-based-model-prostate-1288502007084w/verify.py",
+      "note": "로지스틱 거리식, 역수 보간, 감쇠 방향과 두 손실함수의 순위 역전을 확인했다."
+    },
+    {
+      "id": "remaining52",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "보정한 두 식으로 원자료를 다시 적합하고 공간 모의실험의 재발 예측을 검증하는 단계."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1186/s12885-020-07084-w",
+    "upstream_id": "BMC cancer · PMID:32600282",
+    "note": "인쇄된 시간상수와 오차식에 각각 반례를 제시했다. 확률 범위를 보존하는 시간·거리 결합식도 구했다. 식 8의 −0.06을 시간상수로 쓰면 활동이 증가한다. 식 7의 합은 제곱근 밖에 있다. 실제 프로그램 구현은 확인하지 못했다. 남은 범위는 보정한 두 식으로 원자료를 다시 적합하고 공간 모의실험의 재발 예측을 검증하는 단계. docs/TrackB52Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are poorly understood.",
+    "original_statement": "However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are poorly understood.",
+    "original_source": {
+      "citation": "Stefano Casarin & Eleonora Dondossola (2020), An agent-based model of prostate Cancer bone metastasis progression and response to Radium223, BMC cancer",
+      "authors": [
+        "Stefano Casarin",
+        "Eleonora Dondossola"
+      ],
+      "year": 2020,
+      "doi": "10.1186/s12885-020-07084-w",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12885-020-07084-w",
+      "target_ref": "BMC cancer · PMID:32600282"
+    },
+    "required_scope": "Time-dependent and distance-dependent probability model, fitted error metric, particle geometry, response and relapse.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are poorly understood.",
+        "label_ko": "[종양] 미해결 목표: However, clinical response is often followed by relapse and disease progression, and associated mechanisms of efficacy and resistance are po",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1186/s12885-020-07084-w (BMC cancer · PMID:32600282). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "0035b543bc362f3107d013af5d828f48959180598bf7a73bc8f2e1f8eb047b63",
+    "formal": "음의 시간상수 반례와 반감기 보정, 두 잔차 집합에서 적합 순위가 바뀌는 반례, 제곱평균제곱근의 보정식을 증명했다.",
+    "certificate": "로지스틱 거리식, 역수 보간, 감쇠 방향과 두 손실함수의 순위 역전을 확인했다.",
+    "analysis": "인쇄된 시간상수와 오차식에 각각 반례를 제시했다. 확률 범위를 보존하는 시간·거리 결합식도 구했다.",
+    "source_audit": "식 8의 −0.06을 시간상수로 쓰면 활동이 증가한다. 식 7의 합은 제곱근 밖에 있다. 실제 프로그램 구현은 확인하지 못했다.",
+    "unresolved": "보정한 두 식으로 원자료를 다시 적합하고 공간 모의실험의 재발 예측을 검증하는 단계.",
+    "analysis_file": "docs/TrackB52Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 15,
+      "rcr": 0.6194865882331549,
+      "pmid": "32600282",
+      "pmc": "PMC7325060"
+    }
+  }
+}
