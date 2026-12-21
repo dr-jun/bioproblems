@@ -1,0 +1,154 @@
+{
+  "id": "mechanistic-model-captures-emergence-3narcanzcab027",
+  "title": "A mechanistic model captures the emergence and implications of non-genetic heterogeneity and reversible drug resistance in ER+ breast cancer cells",
+  "title_ko": "유방암 세포의 내성 점수와 생존 확률이 뒤집히는 문제",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Sarthak Sahoo et al. (2021), A mechanistic model captures the emergence and implications of non-genetic heterogeneity and reversible drug resistance in ER+ breast cancer cells, NAR cancer",
+    "authors": [
+      "Sarthak Sahoo",
+      "Ashutosh Mishra",
+      "Harsimran Kaur",
+      "Kishore Hari",
+      "Srinath Muralidharan"
+    ],
+    "year": 2021,
+    "doi": "10.1093/narcan/zcab027",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/narcan/zcab027",
+    "target_ref": "NAR cancer · PMID:34316714 · PMC8271219 · Population dynamics model formulation and Fig. 5A–F"
+  },
+  "biological_context": "Resistance to anti-estrogen therapy is an unsolved clinical challenge in successfully treating ER+ breast cancer patients. Recent studies have demonstrated the role of non-genetic (i.e. phenotypic) adaptations in tolerating drug treatments; however, the mechanisms and dynamics of such non-genetic adaptation remain elusive.",
+  "biological_context_ko": "방법의 사멸 확률 식은 내성 점수가 클수록 커진다. Fig. 5A의 생존 해석과 맞추려면 사멸 확률에 여사건을 써야 한다. 내성 세포가 늘 때 한 단계 생존이 개선되는 조건을 분리했다.",
+  "mathematical_statement": "Next, in a population dynamics framework, we exemplify the implications of phenotypic plasticity (both drug-induced and intrinsic stochastic switching) and/or non-genetic heterogeneity in promoting population survival in a mixture of sensitive and resistant cells, even in the absence of any cell-cell cooperation.",
+  "equations": [
+    "f(x)=exp(x)/(exp(x)+c), 1−f(x)=c/(exp(x)+c), r′=(1−q)r+p(1−r)."
+  ],
+  "open_question": "Resistance to anti-estrogen therapy is an unsolved clinical challenge in successfully treating ER+ breast cancer patients.",
+  "open_question_ko": "가역적인 약제 내성 모형에서 내성 점수와 상태 전환은 약물에 노출된 세포 집단의 생존에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "c=0.6, x=0에서 f=5/8이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BreastSurvivalOrientation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BreastSurvivalOrientation.lean"
+    ],
+    "certificate_script": "certificates/mechanistic-model-captures-emergence-3narcanzcab027/verify.py",
+    "certificate_json": "certificates/mechanistic-model-captures-emergence-3narcanzcab027/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Resistance to anti-estrogen therapy is an unsolved clinical challenge in successfully treating ER+ breast cancer patients.",
+      "label_ko": "가역적인 약제 내성 모형에서 내성 점수와 상태 전환은 약물에 노출된 세포 집단의 생존에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB73Analysis_v1.0.0.md",
+      "note": "방법의 사멸 확률 식은 내성 점수가 클수록 커진다. Fig. 5A의 생존 해석과 맞추려면 사멸 확률에 여사건을 써야 한다. 내성 세포가 늘 때 한 단계 생존이 개선되는 조건을 분리했다. 매 단계의 선택과 재표본화, 유도 전환, 밀도 의존 증식까지 결합한 장기 생존과 Fig. 5의 집단별 차이는 미결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "매 단계의 선택과 재표본화, 유도 전환, 밀도 의존 증식까지 결합한 장기 생존과 Fig. 5의 집단별 차이는 미결이다."
+    },
+    {
+      "id": "formal73",
+      "parent": "root",
+      "label": "BreastSurvivalOrientation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BreastSurvivalOrientation.lean",
+      "note": "실수 전체에서 두 확률의 반대 단조성, 두 분포 중심의 반례, 여사건 보정 및 전환 이득의 필요충분조건."
+    },
+    {
+      "id": "check73",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mechanistic-model-captures-emergence-3narcanzcab027/verify.py",
+      "note": "도함수 부호에 쓰이는 식, 기저 사멸과 결합한 확률, 고정 혼합비 및 이득의 인수분해."
+    },
+    {
+      "id": "analysis73",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB73Analysis_v1.0.0.md",
+      "note": "방법의 사멸 확률 식은 내성 점수가 클수록 커진다. Fig. 5A의 생존 해석과 맞추려면 사멸 확률에 여사건을 써야 한다. 내성 세포가 늘 때 한 단계 생존이 개선되는 조건을 분리했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1093/narcan/zcab027",
+    "upstream_url": "https://doi.org/10.1093/narcan/zcab027",
+    "note": "방법의 사멸 확률 식은 내성 점수가 클수록 커진다. Fig. 5A의 생존 해석과 맞추려면 사멸 확률에 여사건을 써야 한다. 내성 세포가 늘 때 한 단계 생존이 개선되는 조건을 분리했다. docs/TrackB73Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sarthak Sahoo et al. (2021), A mechanistic model captures the emergence and implications of non-genetic heterogeneity and reversible drug resistance in ER+ breast cancer cells, NAR cancer",
+      "authors": [
+        "Sarthak Sahoo",
+        "Ashutosh Mishra",
+        "Harsimran Kaur",
+        "Kishore Hari",
+        "Srinath Muralidharan"
+      ],
+      "year": 2021,
+      "doi": "10.1093/narcan/zcab027",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/narcan/zcab027",
+      "target_ref": "NAR cancer · PMID:34316714"
+    },
+    "original_question": "Resistance to anti-estrogen therapy is an unsolved clinical challenge in successfully treating ER+ breast cancer patients.",
+    "original_statement": "Next, in a population dynamics framework, we exemplify the implications of phenotypic plasticity (both drug-induced and intrinsic stochastic switching) and/or non-genetic heterogeneity in promoting population survival in a mixture of sensitive and resistant cells, even in the absence of any cell-cell cooperation.",
+    "location": "PMC8271219 · Population dynamics model formulation and Fig. 5A–F",
+    "scope": "x∈[−6,6] 및 정규분포 꼬리, c=0.6과 임의 양수, 사멸·생존 해석, 기저 사멸과 양방향 전환, 약물 노출에 따른 집단 생존 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8271219/",
+    "source_sha256": "fc4c82dbda49d5d362ad9156e74465e75482e0bb7f13da5c4a2f8d0b803023c4",
+    "impact": {
+      "citations": 64,
+      "rcr": 3.2772804579293187,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34316714",
+      "provider": "NIH iCite",
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "original_api_sha256": "22da95d8be595d72d3bd270fd0c96a3b7b8e9328076064a9ec261ed2507029b4",
+    "analysis": "docs/TrackB73Analysis_v1.0.0.md",
+    "remaining": "매 단계의 선택과 재표본화, 유도 전환, 밀도 의존 증식까지 결합한 장기 생존과 Fig. 5의 집단별 차이는 미결이다.",
+    "formal_scope": "실수 전체에서 두 확률의 반대 단조성, 두 분포 중심의 반례, 여사건 보정 및 전환 이득의 필요충분조건.",
+    "certificate_scope": "도함수 부호에 쓰이는 식, 기저 사멸과 결합한 확률, 고정 혼합비 및 이득의 인수분해.",
+    "study_type": "원문 표현 사이의 불일치를 보정한 조건부 결론이다. 실제 모의실험 코드에 같은 오류가 있었는지는 확인하지 못했다.",
+    "reasoning": "방법의 사멸 확률 식은 내성 점수가 클수록 커진다. Fig. 5A의 생존 해석과 맞추려면 사멸 확률에 여사건을 써야 한다. 내성 세포가 늘 때 한 단계 생존이 개선되는 조건을 분리했다."
+  }
+}

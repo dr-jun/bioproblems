@@ -1,0 +1,141 @@
+{
+  "id": "assessing-chemotherapy-dosing-strategi-fonc2022980770",
+  "title": "Assessing chemotherapy dosing strategies in a spatial cell culture model",
+  "title_ko": "총량을 같게 나눌 때 종양 세포 수와 내성 비율의 최적 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Dhruba Deb et al. (2022), Assessing chemotherapy dosing strategies in a spatial cell culture model, Frontiers in oncology",
+    "authors": [
+      "Dhruba Deb",
+      "Shu Zhu",
+      "Michael J LeBlanc",
+      "Tal Danino"
+    ],
+    "year": 2022,
+    "doi": "10.3389/fonc.2022.980770",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fonc.2022.980770",
+    "target_ref": "Frontiers in oncology · PMID:36505801 · PMC9729937 · Mathematical model of chemosensitive and chemoresistant populations, Fig. 4A–D"
+  },
+  "biological_context": "Predicting patient responses to chemotherapy regimens is a major challenge in cancer treatment. Experimental model systems coupled with quantitative mathematical models to calculate optimal dose and frequency of drugs can enable improved chemotherapy regimens.",
+  "biological_context_ko": "표준 힐 생존곡선에서 최적 정수 횟수는 연속 최적점의 바로 양옆을 비교해 정한다. 혼합 집단에서 총세포 수가 줄면 내성 비율은 반드시 오른다. Fig. 4A의 단위로 두 번과 한 번의 교차점은 약 9.05 μM이다.",
+  "mathematical_statement": "We then built a mathematical model to describe the dynamics of both chemosensitive and chemoresistant populations, where we determined which number of doses can produce the smallest tumor size based on parameters in the system.",
+  "equations": [
+    "z=(x/K)², K=3.2 μM, Gₙ=(1+z/n²)ⁿ, Nₙ=S/Gₙ+R. G₂>G₁ ⇔ z>8 (z≥0)."
+  ],
+  "open_question": "Predicting patient responses to chemotherapy regimens is a major challenge in cancer treatment.",
+  "open_question_ko": "총량이 정해진 항암제의 균등 분할 횟수 중 종양 세포 수를 최소화하는 값은 무엇이며 내성 비율까지 함께 낮출 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "z=9이고 두 성장 보정 집단의 크기가 1씩이면 2회 분할의 총량이 1회보다 작다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorHillPartition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorHillPartition.lean"
+    ],
+    "certificate_script": "certificates/assessing-chemotherapy-dosing-strategi-fonc2022980770/verify.py",
+    "certificate_json": "certificates/assessing-chemotherapy-dosing-strategi-fonc2022980770/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Predicting patient responses to chemotherapy regimens is a major challenge in cancer treatment.",
+      "label_ko": "총량이 정해진 항암제의 균등 분할 횟수 중 종양 세포 수를 최소화하는 값은 무엇이며 내성 비율까지 함께 낮출 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB73Analysis_v1.0.0.md",
+      "note": "표준 힐 생존곡선에서 최적 정수 횟수는 연속 최적점의 바로 양옆을 비교해 정한다. 혼합 집단에서 총세포 수가 줄면 내성 비율은 반드시 오른다. Fig. 4A의 단위로 두 번과 한 번의 교차점은 약 9.05 μM이다. "
+    },
+    {
+      "id": "formal73",
+      "parent": "root",
+      "label": "TumorHillPartition",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorHillPartition.lean",
+      "note": "임의의 두 정수 분할에 대한 비교 동치, 내성 비율 역전, 1회와 2회의 정확한 경계, 단위 반례와 최적 조건 함수의 도함수."
+    },
+    {
+      "id": "check73",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/assessing-chemotherapy-dosing-strategi-fonc2022980770/verify.py",
+      "note": "분할 지수의 도함수, 교차 다항식, 무한 분할의 극한, 분할과 무관하게 보존되는 내성 세포 수."
+    },
+    {
+      "id": "analysis73",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB73Analysis_v1.0.0.md",
+      "note": "표준 힐 생존곡선에서 최적 정수 횟수는 연속 최적점의 바로 양옆을 비교해 정한다. 혼합 집단에서 총세포 수가 줄면 내성 비율은 반드시 오른다. Fig. 4A의 단위로 두 번과 한 번의 교차점은 약 9.05 μM이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fonc.2022.980770",
+    "upstream_url": "https://doi.org/10.3389/fonc.2022.980770",
+    "note": "표준 힐 생존곡선에서 최적 정수 횟수는 연속 최적점의 바로 양옆을 비교해 정한다. 혼합 집단에서 총세포 수가 줄면 내성 비율은 반드시 오른다. Fig. 4A의 단위로 두 번과 한 번의 교차점은 약 9.05 μM이다. docs/TrackB73Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Dhruba Deb et al. (2022), Assessing chemotherapy dosing strategies in a spatial cell culture model, Frontiers in oncology",
+      "authors": [
+        "Dhruba Deb",
+        "Shu Zhu",
+        "Michael J LeBlanc",
+        "Tal Danino"
+      ],
+      "year": 2022,
+      "doi": "10.3389/fonc.2022.980770",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fonc.2022.980770",
+      "target_ref": "Frontiers in oncology · PMID:36505801"
+    },
+    "original_question": "Predicting patient responses to chemotherapy regimens is a major challenge in cancer treatment.",
+    "original_statement": "We then built a mathematical model to describe the dynamics of both chemosensitive and chemoresistant populations, where we determined which number of doses can produce the smallest tumor size based on parameters in the system.",
+    "location": "PMC9729937 · Mathematical model of chemosensitive and chemoresistant populations, Fig. 4A–D",
+    "scope": "총량 x≥0, Hill 지수 2 및 EC50=3.2 μM, 임의 양의 정수 분할과 유한 허용 집합, 혼합·단일·빈 집단과 동률, 독립 지수성장 및 내성군 불변, 실험과 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729937/",
+    "source_sha256": "9b70b091f1767f89467528d8051becff4bd415bb7280e98a550c531307fadd27",
+    "impact": {
+      "citations": 3,
+      "rcr": 0.3058345541239096,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36505801",
+      "provider": "NIH iCite",
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "original_api_sha256": "0d6babfd24a49da55c6ee98366cbeb5d554c49fdd214720bcf29f26757d7a0e7",
+    "analysis": "docs/TrackB73Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "임의의 두 정수 분할에 대한 비교 동치, 내성 비율 역전, 1회와 2회의 정확한 경계, 단위 반례와 최적 조건 함수의 도함수.",
+    "certificate_scope": "분할 지수의 도함수, 교차 다항식, 무한 분할의 극한, 분할과 무관하게 보존되는 내성 세포 수.",
+    "study_type": "원문의 세포배양 수리 모형에 대한 정수 최적화 해법과 그림·본문 단위 감사다. 실제 임상 투여 횟수와 독성의 최적화는 다루지 않는다.",
+    "reasoning": "표준 힐 생존곡선에서 최적 정수 횟수는 연속 최적점의 바로 양옆을 비교해 정한다. 혼합 집단에서 총세포 수가 줄면 내성 비율은 반드시 오른다. Fig. 4A의 단위로 두 번과 한 번의 교차점은 약 9.05 μM이다."
+  }
+}
