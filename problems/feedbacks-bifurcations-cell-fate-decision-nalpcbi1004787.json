@@ -1,0 +1,158 @@
+{
+  "id": "feedbacks-bifurcations-cell-fate-decision-nalpcbi1004787",
+  "title": "Feedbacks, Bifurcations, and Cell Fate Decision-Making in the p53 System",
+  "title_ko": "세포 사멸 신호에서 카스페이스 양과 두 안정 상태의 경계",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Hat B et al. (2016), Feedbacks, Bifurcations, and Cell Fate Decision-Making in the p53 System, PLoS computational biology",
+    "authors": [
+      "Hat B",
+      "Kochańczyk M",
+      "Bogdał MN",
+      "Lipniacki T"
+    ],
+    "year": 2016,
+    "doi": "10.1371/journal.pcbi.1004787",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1004787",
+    "target_ref": "PLoS computational biology · PMID:26928575 · PMC4771203 · Fig. 3C, S1 Text Table C p. 7, S1 Code complete and modular apoptotic models"
+  },
+  "biological_context": "The p53 transcription factor is a regulator of key cellular processes including DNA repair, cell cycle arrest, and apoptosis. In this theoretical study, we investigate how the complex circuitry of the p53 network allows for stochastic yet unambiguous cell fate decision-making.",
+  "biological_context_ko": "카스페이스 부분계의 모든 회귀 궤도가 놓이는 평면과 자유 Bax 고정 시 쌍안정성 경계를 구했다. 보충 표 C의 분해율 3×10⁻¹³과 두 MATLAB 파일의 3×10⁻⁴가 달라 총량이 10⁹배 차이 난다.",
+  "mathematical_statement": "In this theoretical study, we investigate how the complex circuitry of the p53 network allows for stochastic yet unambiguous cell fate decision-making. The proposed Markov chain model consists of the regulatory core and two subordinated bistable modules responsible for cell cycle arrest and apoptosis.",
+  "equations": [
+    "P′=s−gP−(u+bC²)P, C′=(u+bC²)P−gC, u=a₁Bax."
+  ],
+  "open_question": "By means of bifurcation analysis of the deterministic approximation we capture the recurrent solutions (i.e., steady states and limit cycles) that delineate temporal responses of the stochastic system.",
+  "open_question_ko": "p53 신호망의 정상 상태와 주기 운동은 확률적인 세포 생존·사멸 결정을 어떻게 제한하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "코드의 s=30, g=3×10⁻⁴에서는 총량 100000이 일정하지만 인쇄값으로는 증가한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CaspaseRecurrentGate.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CaspaseRecurrentGate.lean"
+    ],
+    "certificate_script": "certificates/feedbacks-bifurcations-cell-fate-decision-nalpcbi1004787/verify.py",
+    "certificate_json": "certificates/feedbacks-bifurcations-cell-fate-decision-nalpcbi1004787/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "By means of bifurcation analysis of the deterministic approximation we capture the recurrent solutions (i.e., steady states and limit cycles) that delineate temporal responses of the stochastic system.",
+      "label_ko": "p53 신호망의 정상 상태와 주기 운동은 확률적인 세포 생존·사멸 결정을 어떻게 제한하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB70Analysis_v1.0.0.md",
+      "note": "카스페이스 부분계의 모든 회귀 궤도가 놓이는 평면과 자유 Bax 고정 시 쌍안정성 경계를 구했다. 보충 표 C의 분해율 3×10⁻¹³과 두 MATLAB 파일의 3×10⁻⁴가 달라 총량이 10⁹배 차이 난다. Bax가 자율적으로 변하는 전체 조절망의 모든 평형·주기해, 세포주기 모듈 및 확률적 운명 결정을 연결하는 논증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Bax가 자율적으로 변하는 전체 조절망의 모든 평형·주기해, 세포주기 모듈 및 확률적 운명 결정을 연결하는 논증이 남는다."
+    },
+    {
+      "id": "formal70",
+      "parent": "root",
+      "label": "CaspaseRecurrentGate",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CaspaseRecurrentGate.lean",
+      "note": "전구체와 활성형의 총량 보존식, 두 수치의 불일치 사례, 정상 곡선의 동치식과 접힘에 필요한 날카로운 상계."
+    },
+    {
+      "id": "check70",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/feedbacks-bifurcations-cell-fate-decision-nalpcbi1004787/verify.py",
+      "note": "인쇄 표와 코드의 정상 총량, 접힘 미분, 극값과 무차원 자기활성 강도를 검산."
+    },
+    {
+      "id": "analysis70",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB70Analysis_v1.0.0.md",
+      "note": "카스페이스 부분계의 모든 회귀 궤도가 놓이는 평면과 자유 Bax 고정 시 쌍안정성 경계를 구했다. 보충 표 C의 분해율 3×10⁻¹³과 두 MATLAB 파일의 3×10⁻⁴가 달라 총량이 10⁹배 차이 난다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1004787",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1004787",
+    "note": "카스페이스 부분계의 모든 회귀 궤도가 놓이는 평면과 자유 Bax 고정 시 쌍안정성 경계를 구했다. 보충 표 C의 분해율 3×10⁻¹³과 두 MATLAB 파일의 3×10⁻⁴가 달라 총량이 10⁹배 차이 난다. docs/TrackB70Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Hat B et al. (2016), Feedbacks, Bifurcations, and Cell Fate Decision-Making in the p53 System, PLoS computational biology",
+      "authors": [
+        "Hat B",
+        "Kochańczyk M",
+        "Bogdał MN",
+        "Lipniacki T"
+      ],
+      "year": 2016,
+      "doi": "10.1371/journal.pcbi.1004787",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1004787",
+      "target_ref": "PLoS computational biology · PMID:26928575"
+    },
+    "original_question": "By means of bifurcation analysis of the deterministic approximation we capture the recurrent solutions (i.e., steady states and limit cycles) that delineate temporal responses of the stochastic system.",
+    "original_statement": "In this theoretical study, we investigate how the complex circuitry of the p53 network allows for stochastic yet unambiguous cell fate decision-making. The proposed Markov chain model consists of the regulatory core and two subordinated bistable modules responsible for cell cycle arrest and apoptosis.",
+    "location": "PMC4771203 · Fig. 3C, S1 Text Table C p. 7, S1 Code complete and modular apoptotic models",
+    "scope": "비음 분자수와 반응 속도, Bax와 활성 카스페이스 피드백, 정상상태 및 주기해와 확률 모형의 관계, 인쇄 표와 실행 모형 수치 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4771203/",
+    "source_sha256": "04b85e8e5ccc6cdc5d1d7c9e2e53981673a7767ea6606ff8b39989a7f79b5519",
+    "impact": {
+      "citations": 42,
+      "rcr": 1.2601674502491174,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=26928575"
+    },
+    "supplement": [
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4771203.1/pcbi.1004787.s001.pdf",
+        "sha256": "8dae53bfe3820530965d89bf6397d660ac0c6f98e1ed2bc5064b03960e2d6a50"
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4771203.1/pcbi.1004787.s007.zip",
+        "sha256": "ed985bbe63c52a0fe96765f78ab26baaab94d67dd46830d2bcd4935d00f3ec51"
+      }
+    ],
+    "analysis": "docs/TrackB70Analysis_v1.0.0.md",
+    "remaining": "Bax가 자율적으로 변하는 전체 조절망의 모든 평형·주기해, 세포주기 모듈 및 확률적 운명 결정을 연결하는 논증이 남는다.",
+    "formal_scope": "전구체와 활성형의 총량 보존식, 두 수치의 불일치 사례, 정상 곡선의 동치식과 접힘에 필요한 날카로운 상계.",
+    "certificate_scope": "인쇄 표와 코드의 정상 총량, 접힘 미분, 극값과 무차원 자기활성 강도를 검산.",
+    "study_type": "원문 표와 보충 코드 간 불일치 감사. 실제 실행 수치로 보정한 부분계의 분기 분석.",
+    "reasoning": "카스페이스 부분계의 모든 회귀 궤도가 놓이는 평면과 자유 Bax 고정 시 쌍안정성 경계를 구했다. 보충 표 C의 분해율 3×10⁻¹³과 두 MATLAB 파일의 3×10⁻⁴가 달라 총량이 10⁹배 차이 난다."
+  }
+}

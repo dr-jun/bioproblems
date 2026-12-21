@@ -1,0 +1,147 @@
+{
+  "id": "learning-dynamics-interactions-confine-pnas2016602118",
+  "title": "Learning the dynamics of cell-cell interactions in confined cell migration",
+  "title_ko": "유방암 세포 두 개가 부딪칠 때 거리와 상대속도의 효과 분리",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Brückner DB et al. (2021), Learning the dynamics of cell-cell interactions in confined cell migration, Proceedings of the National Academy of Sciences of the United States of America",
+    "authors": [
+      "Brückner DB",
+      "Arlt N",
+      "Fink A",
+      "Ronceray P",
+      "Rädler JO"
+    ],
+    "year": 2021,
+    "doi": "10.1073/pnas.2016602118",
+    "arxiv": null,
+    "url": "https://doi.org/10.1073/pnas.2016602118",
+    "target_ref": "Proceedings of the National Academy of Sciences of the United States of America · PMID:33579821 · PMC7896326 · Eq. 1, Figs. 3–5, Contact acceleration maps and Underdamped Langevin Inference"
+  },
+  "biological_context": "The migratory dynamics of cells in physiological processes, ranging from wound healing to cancer metastasis, rely on contact-mediated cell-cell interactions. These interactions play a key role in shaping the stochastic trajectories of migrating cells.",
+  "biological_context_ko": "거리 효과와 속도 효과를 분리하는 조건을 구했다. Methods의 기저 목록에는 Δx 항이 두 번 나온다. 두 번째를 Δv 항으로 바꾸면 식 1과 일치하고 두 항이 식별된다.",
+  "mathematical_statement": "These interactions play a key role in shaping the stochastic trajectories of migrating cells.",
+  "equations": [
+    "G(x,v)=xf(|x|)+vγ(|x|), x=Δx, v=Δv."
+  ],
+  "open_question": "While data-driven physical formalisms for the stochastic migration dynamics of single cells have been developed, such a framework for the behavioral dynamics of interacting cells still remains elusive.",
+  "open_question_ko": "좁은 공간에서 반복 충돌하는 두 세포의 움직임을 관측값에서 추정할 수 있는 확률 모형으로 어떻게 표현하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "거리 차 1에서 상대속도 0과 1에 대한 잔차 가속도 2와 5는 f=2, γ=3을 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ConfinedCellInference.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ConfinedCellInference.lean"
+    ],
+    "certificate_script": "certificates/learning-dynamics-interactions-confine-pnas2016602118/verify.py",
+    "certificate_json": "certificates/learning-dynamics-interactions-confine-pnas2016602118/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While data-driven physical formalisms for the stochastic migration dynamics of single cells have been developed, such a framework for the behavioral dynamics of interacting cells still remains elusive.",
+      "label_ko": "좁은 공간에서 반복 충돌하는 두 세포의 움직임을 관측값에서 추정할 수 있는 확률 모형으로 어떻게 표현하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB70Analysis_v1.0.0.md",
+      "note": "거리 효과와 속도 효과를 분리하는 조건을 구했다. Methods의 기저 목록에는 Δx 항이 두 번 나온다. 두 번째를 Δv 항으로 바꾸면 식 1과 일치하고 두 항이 식별된다. 실측 위치의 시간 간격 및 관측 오차를 반영한 전 과정 추정과 두 세포주의 장시간 충돌·상관 통계 재현은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 위치의 시간 간격 및 관측 오차를 반영한 전 과정 추정과 두 세포주의 장시간 충돌·상관 통계 재현은 남는다."
+    },
+    {
+      "id": "formal70",
+      "parent": "root",
+      "label": "ConfinedCellInference",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ConfinedCellInference.lean",
+      "note": "두 속도에서 두 효과를 정확히 복원하는 공식과 한 속도에서의 비식별성, 반복 기저 반례 및 상대 가속도 항등식."
+    },
+    {
+      "id": "check70",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/learning-dynamics-interactions-confine-pnas2016602118/verify.py",
+      "note": "계수 행렬과 그람 행렬의 행렬식, 두 해의 분자와 잘못된 기저의 잔차 검산."
+    },
+    {
+      "id": "analysis70",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB70Analysis_v1.0.0.md",
+      "note": "거리 효과와 속도 효과를 분리하는 조건을 구했다. Methods의 기저 목록에는 Δx 항이 두 번 나온다. 두 번째를 Δv 항으로 바꾸면 식 1과 일치하고 두 항이 식별된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1073/pnas.2016602118",
+    "upstream_url": "https://doi.org/10.1073/pnas.2016602118",
+    "note": "거리 효과와 속도 효과를 분리하는 조건을 구했다. Methods의 기저 목록에는 Δx 항이 두 번 나온다. 두 번째를 Δv 항으로 바꾸면 식 1과 일치하고 두 항이 식별된다. docs/TrackB70Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Brückner DB et al. (2021), Learning the dynamics of cell-cell interactions in confined cell migration, Proceedings of the National Academy of Sciences of the United States of America",
+      "authors": [
+        "Brückner DB",
+        "Arlt N",
+        "Fink A",
+        "Ronceray P",
+        "Rädler JO"
+      ],
+      "year": 2021,
+      "doi": "10.1073/pnas.2016602118",
+      "arxiv": null,
+      "url": "https://doi.org/10.1073/pnas.2016602118",
+      "target_ref": "Proceedings of the National Academy of Sciences of the United States of America · PMID:33579821"
+    },
+    "original_question": "While data-driven physical formalisms for the stochastic migration dynamics of single cells have been developed, such a framework for the behavioral dynamics of interacting cells still remains elusive.",
+    "original_statement": "These interactions play a key role in shaping the stochastic trajectories of migrating cells.",
+    "location": "PMC7896326 · Eq. 1, Figs. 3–5, Contact acceleration maps and Underdamped Langevin Inference",
+    "scope": "두 세포의 확률적 가속도, 위치·속도 및 단일세포 항의 미지성, 백색잡음, 관측 기반 상호작용 함수의 식별과 표본 한계를 구별.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7896326/",
+    "source_sha256": "c602a65e56b115df7fb1ac32c3ec0e62684bb2c9df32db03ab6de2e72a47b0c2",
+    "impact": {
+      "citations": 53,
+      "rcr": 3.11,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=33579821"
+    },
+    "analysis": "docs/TrackB70Analysis_v1.0.0.md",
+    "remaining": "실측 위치의 시간 간격 및 관측 오차를 반영한 전 과정 추정과 두 세포주의 장시간 충돌·상관 통계 재현은 남는다.",
+    "formal_scope": "두 속도에서 두 효과를 정확히 복원하는 공식과 한 속도에서의 비식별성, 반복 기저 반례 및 상대 가속도 항등식.",
+    "certificate_scope": "계수 행렬과 그람 행렬의 행렬식, 두 해의 분자와 잘못된 기저의 잔차 검산.",
+    "study_type": "관측 설계의 식별 조건과 방법 절의 기저 표기 보정.",
+    "reasoning": "거리 효과와 속도 효과를 분리하는 조건을 구했다. Methods의 기저 목록에는 Δx 항이 두 번 나온다. 두 번째를 Δv 항으로 바꾸면 식 1과 일치하고 두 항이 식별된다."
+  }
+}

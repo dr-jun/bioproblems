@@ -1,0 +1,149 @@
+{
+  "id": "understanding-voriconazole-metabolism-40262024014348",
+  "title": "Understanding Voriconazole Metabolism: A Middle-Out Physiologically-Based Pharmacokinetic Modelling Framework Integrating In Vitro and Clinical Insights",
+  "title_ko": "보리코나졸 대사 속도가 최대가 되는 농도와 예측 오차",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Ayatallah Saleh et al. (2024), Understanding Voriconazole Metabolism: A Middle-Out Physiologically-Based Pharmacokinetic Modelling Framework Integrating In Vitro and Clinical Insights, Clinical pharmacokinetics",
+    "authors": [
+      "Ayatallah Saleh",
+      "Josefine Schulz",
+      "Jan-Frederik Schlender",
+      "Linda B S Aulin",
+      "Amrei-Pauline Konrad"
+    ],
+    "year": 2024,
+    "doi": "10.1007/s40262-024-01434-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40262-024-01434-8",
+    "target_ref": "Clinical pharmacokinetics · PMID:39476315 · PMC11573852 · Eqs. 1–6, model performance metrics and sensitivity analysis"
+  },
+  "biological_context": "Voriconazole (VRC), a broad-spectrum antifungal drug, exhibits nonlinear pharmacokinetics (PK) due to saturable metabolic processes, autoinhibition and metabolite-mediated inhibition on their own formation. VRC PK is also characterised by high inter- and intraindividual variability, primarily associated with cytochrome P450 (CYP) 2C19 genetic polymorphism.",
+  "biological_context_ko": "대사산물을 고정하면 대사 속도의 최대점이 유일하다. 식 4–6은 평균을 내는 1/n이 빠졌고 식 6은 절댓값이 로그 안에 있어 양의 비에서 과대·과소 예측이 상쇄된다.",
+  "mathematical_statement": "This variability poses a significant risk of therapeutic failure or adverse events, which are major challenges in VRC therapy.",
+  "equations": [
+    "v=Vx/[(a+bx)(K(a+bx)+x)], x*=a√(K/(b(Kb+1)))."
+  ],
+  "open_question": "This variability poses a significant risk of therapeutic failure or adverse events, which are major challenges in VRC therapy.",
+  "open_question_ko": "보리코나졸 대사의 비선형성과 예측 오차를 어떻게 구분해 개인별 노출 변동을 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "K=b=1, a=2이면 x=1과 2에서 도함수의 부호가 바뀐다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VoriconazolePeakAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VoriconazolePeakAudit.lean"
+    ],
+    "certificate_script": "certificates/understanding-voriconazole-metabolism-40262024014348/verify.py",
+    "certificate_json": "certificates/understanding-voriconazole-metabolism-40262024014348/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This variability poses a significant risk of therapeutic failure or adverse events, which are major challenges in VRC therapy.",
+      "label_ko": "보리코나졸 대사의 비선형성과 예측 오차를 어떻게 구분해 개인별 노출 변동을 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB70Analysis_v1.0.0.md",
+      "note": "대사산물을 고정하면 대사 속도의 최대점이 유일하다. 식 4–6은 평균을 내는 1/n이 빠졌고 식 6은 절댓값이 로그 안에 있어 양의 비에서 과대·과소 예측이 상쇄된다. 환자별 시간에 따른 대사산물과 전체 생리 기반 약동학 모형의 노출 변동 및 예측 오차의 실측 재평가는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "환자별 시간에 따른 대사산물과 전체 생리 기반 약동학 모형의 노출 변동 및 예측 오차의 실측 재평가는 남는다."
+    },
+    {
+      "id": "formal70",
+      "parent": "root",
+      "label": "VoriconazolePeakAudit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VoriconazolePeakAudit.lean",
+      "note": "최대점 판별식과 단조성, 반복 측정 정규화 및 반대 방향 로그 오차의 반례와 절대 오차 상계."
+    },
+    {
+      "id": "check70",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/understanding-voriconazole-metabolism-40262024014348/verify.py",
+      "note": "대사 속도의 도함수와 최대점, 대사산물 영향의 부호, 평균 누락과 상쇄 예시 검산."
+    },
+    {
+      "id": "analysis70",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB70Analysis_v1.0.0.md",
+      "note": "대사산물을 고정하면 대사 속도의 최대점이 유일하다. 식 4–6은 평균을 내는 1/n이 빠졌고 식 6은 절댓값이 로그 안에 있어 양의 비에서 과대·과소 예측이 상쇄된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40262-024-01434-8",
+    "upstream_url": "https://doi.org/10.1007/s40262-024-01434-8",
+    "note": "대사산물을 고정하면 대사 속도의 최대점이 유일하다. 식 4–6은 평균을 내는 1/n이 빠졌고 식 6은 절댓값이 로그 안에 있어 양의 비에서 과대·과소 예측이 상쇄된다. docs/TrackB70Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ayatallah Saleh et al. (2024), Understanding Voriconazole Metabolism: A Middle-Out Physiologically-Based Pharmacokinetic Modelling Framework Integrating In Vitro and Clinical Insights, Clinical pharmacokinetics",
+      "authors": [
+        "Ayatallah Saleh",
+        "Josefine Schulz",
+        "Jan-Frederik Schlender",
+        "Linda B S Aulin",
+        "Amrei-Pauline Konrad"
+      ],
+      "year": 2024,
+      "doi": "10.1007/s40262-024-01434-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s40262-024-01434-8",
+      "target_ref": "Clinical pharmacokinetics · PMID:39476315"
+    },
+    "original_question": "This variability poses a significant risk of therapeutic failure or adverse events, which are major challenges in VRC therapy.",
+    "original_statement": "This variability poses a significant risk of therapeutic failure or adverse events, which are major challenges in VRC therapy.",
+    "location": "PMC11573852 · Eqs. 1–6, model performance metrics and sensitivity analysis",
+    "scope": "양의 상수, 비음 기질과 대사산물, 양의 예측·관측 비와 표본 수, 대사 모형과 환자별 약물 노출 변동을 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11573852/",
+    "source_sha256": "2d51ff50a6ccac41661ee0fda1774541c01b33192843f961742af2695b8b5749",
+    "impact": {
+      "citations": 9,
+      "rcr": 2.3021141398705676,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39476315"
+    },
+    "analysis": "docs/TrackB70Analysis_v1.0.0.md",
+    "remaining": "환자별 시간에 따른 대사산물과 전체 생리 기반 약동학 모형의 노출 변동 및 예측 오차의 실측 재평가는 남는다.",
+    "formal_scope": "최대점 판별식과 단조성, 반복 측정 정규화 및 반대 방향 로그 오차의 반례와 절대 오차 상계.",
+    "certificate_scope": "대사 속도의 도함수와 최대점, 대사산물 영향의 부호, 평균 누락과 상쇄 예시 검산.",
+    "study_type": "기존 속도식의 해석과 인쇄된 평가식의 보정. 논문 표 수치가 오식으로 계산됐다는 주장은 하지 않는다.",
+    "reasoning": "대사산물을 고정하면 대사 속도의 최대점이 유일하다. 식 4–6은 평균을 내는 1/n이 빠졌고 식 6은 절댓값이 로그 안에 있어 양의 비에서 과대·과소 예측이 상쇄된다."
+  }
+}
