@@ -1,0 +1,145 @@
+{
+  "id": "approximate-analytical-solution-bethe-41598017105540",
+  "title": "An approximate analytical solution of the Bethe equation for charged particles in the radiotherapeutic energy range",
+  "title_ko": "입자선 치료 모형의 정지 거리 적분",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "David Robert Grimes et al. (2017), An approximate analytical solution of the Bethe equation for charged particles in the radiotherapeutic energy range, Scientific reports",
+    "authors": [
+      "David Robert Grimes",
+      "Daniel R Warren",
+      "Mike Partridge"
+    ],
+    "year": 2017,
+    "doi": "10.1038/s41598-017-10554-0",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-017-10554-0",
+    "target_ref": "Scientific reports · PMID:28852130 · PMC5574894, Eqs 1–12, Figs 4 and 7"
+  },
+  "biological_context": "Charged particles such as protons and carbon ions are an increasingly important tool in radiotherapy. There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment optimization.",
+  "biological_context_ko": "식 8의 정지 거리 적분은 경로 안에 로그의 영점이 있어 보통의 이상적분으로는 발산한다. 식 9의 원시함수는 극점을 건너지 않는 구간에 쓸 수 있다.",
+  "mathematical_statement": "There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment optimization.",
+  "equations": [
+    "f(v)=v³/[A ln(Bv²)], v*=1/√B",
+    "lim (v−v*)f(v)=1/(2AB²)"
+  ],
+  "open_question": "There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment optimization.",
+  "open_question_ko": "입자선 에너지 손실식에서 정지 거리와 깊이별 에너지를 유한하게 계산할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A=B=1, v=2 gives 8/log 4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BetheRangePole.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BetheRangePole.lean"
+    ],
+    "certificate_script": "certificates/approximate-analytical-solution-bethe-41598017105540/verify.py",
+    "certificate_json": "certificates/approximate-analytical-solution-bethe-41598017105540/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment optimization.",
+      "label_ko": "입자선 에너지 손실식에서 정지 거리와 깊이별 에너지를 유한하게 계산할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB49Analysis_v1.0.0.md",
+      "note": "식 8의 정지 거리 적분은 경로 안에 로그의 영점이 있어 보통의 이상적분으로는 발산한다. 식 9의 원시함수는 극점을 건너지 않는 구간에 쓸 수 있다. 속도 감소에 따른 부호와 적분 경계를 함께 바꿔야 한다. 주값을 실제 유한 정지 거리로 해석할 수 없다. 남은 범위는 저속 종단 모형의 접합 및 비균일 조직에서의 실제 에너지 침적과 선량 추정."
+    },
+    {
+      "id": "proof49",
+      "parent": "root",
+      "label": "BetheRangePole proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BetheRangePole.lean",
+      "note": "무차원 속도 1 근방에서 역거리 하한과 구간 합의 항등식."
+    },
+    {
+      "id": "cert49",
+      "parent": "root",
+      "label": "BetheRangePole cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/approximate-analytical-solution-bethe-41598017105540/verify.py",
+      "note": "극점의 양의 잔차와 각 구간에서 지수적분 원시함수의 미분."
+    },
+    {
+      "id": "remaining49",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "저속 종단 모형의 접합 및 비균일 조직에서의 실제 에너지 침적과 선량 추정."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1038/s41598-017-10554-0",
+    "upstream_id": "Scientific reports · PMID:28852130",
+    "note": "식 8의 정지 거리 적분은 경로 안에 로그의 영점이 있어 보통의 이상적분으로는 발산한다. 식 9의 원시함수는 극점을 건너지 않는 구간에 쓸 수 있다. 속도 감소에 따른 부호와 적분 경계를 함께 바꿔야 한다. 주값을 실제 유한 정지 거리로 해석할 수 없다. 남은 범위는 저속 종단 모형의 접합 및 비균일 조직에서의 실제 에너지 침적과 선량 추정. docs/TrackB49Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment optimization.",
+    "original_statement": "There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment optimization.",
+    "original_source": {
+      "citation": "David Robert Grimes et al. (2017), An approximate analytical solution of the Bethe equation for charged particles in the radiotherapeutic energy range, Scientific reports",
+      "authors": [
+        "David Robert Grimes",
+        "Daniel R Warren",
+        "Mike Partridge"
+      ],
+      "year": 2017,
+      "doi": "10.1038/s41598-017-10554-0",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-017-10554-0",
+      "target_ref": "Scientific reports · PMID:28852130"
+    },
+    "required_scope": "Analytical range and dose for protons 50–350 MeV and carbon ions 100–600 MeV per atomic mass unit, stopping endpoint, relativistic transformation and heterogeneous media.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tissue, an essential aspect of treatment opt",
+        "label_ko": "[약리] 미해결 목표: There are however unresolved physics issues impeding optimal implementation, including estimation of dose deposition in non-homogeneous tiss",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1038/s41598-017-10554-0 (Scientific reports · PMID:28852130). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "defd5f27ae4a2617b7425de8dac3ed1f67ffee708f61c3b98c08804ace58a4aa",
+    "formal": "무차원 속도 1 근방에서 역거리 하한과 구간 합의 항등식.",
+    "certificate": "극점의 양의 잔차와 각 구간에서 지수적분 원시함수의 미분.",
+    "analysis": "식 8의 정지 거리 적분은 경로 안에 로그의 영점이 있어 보통의 이상적분으로는 발산한다. 식 9의 원시함수는 극점을 건너지 않는 구간에 쓸 수 있다.",
+    "source_audit": "속도 감소에 따른 부호와 적분 경계를 함께 바꿔야 한다. 주값을 실제 유한 정지 거리로 해석할 수 없다.",
+    "unresolved": "저속 종단 모형의 접합 및 비균일 조직에서의 실제 에너지 침적과 선량 추정.",
+    "analysis_file": "docs/TrackB49Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 11,
+      "rcr": 0.5637635428675415,
+      "pmid": "28852130",
+      "pmc": "PMC5574894"
+    }
+  }
+}

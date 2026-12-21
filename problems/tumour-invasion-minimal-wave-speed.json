@@ -1,7 +1,7 @@
 {
   "id": "tumour-invasion-minimal-wave-speed",
   "title": "Minimal Travelling-Wave Speed in Degenerate Cross-Dependent Tumour Invasion",
-  "title_ko": "퇴화 교차확산 종양 침윤 모형의 최소 진행파 속도와 임계 출발계수",
+  "title_ko": "종양 침윤 속도의 정확한 문턱과 기질 분해율",
   "discipline": "oncology",
   "cross_disciplines": [
     "development"
@@ -22,29 +22,32 @@
     "doi": null,
     "arxiv": "2107.11106",
     "url": "https://arxiv.org/abs/2107.11106",
-    "target_ref": "Conjecture 3.17 & Monotonicity of c_min(kappa, m_inf)"
+    "target_ref": "Conjecture 3.17 & Monotonicity of c_min(kappa, m_inf) · eq:1.3, eq:3.27, conj:3.14 (Conjecture 3.17), eq:3.30, Supplement S2"
   },
   "biological_context": "Solid tumours invade surrounding healthy tissue by secreting matrix-degrading enzymes that digest the extracellular matrix (ECM). Determining how the invasion front speed depends on ECM degradation rate and baseline tissue density directly informs anti-invasive therapeutic strategies.",
   "biological_context_ko": "고형 종양은 세포외기질(ECM)을 분해하는 효소를 분비하며 주변 정상 조직으로 침윤합니다. 침윤 전선의 최소 속도가 ECM 분해율과 정상 조직 밀도에 어떻게 의존하는지 규명하면 항침윤 치료 표적을 정량적으로 설계할 수 있습니다.",
   "mathematical_statement": "For the degenerate cross-dependent diffusion system ∂_t n = ∂_x(n(1-m) ∂_x n) + n(1-n-m), ∂_t m = -κ n m with far-field ECM density m_∞ ∈ (0,1), characterize the minimal travelling-wave speed c_min(κ, m_∞) and prove its exact monotonicity and critical shooting threshold.",
   "equations": [
     "∂_t n = ∂_x(n(1 - m) ∂_x n) + n(1 - n - m)",
-    "∂_t m = -κ n m,  (n, m) → (1, 0) as z → -∞,  (n, m) → (0, m_∞) as z → +∞"
+    "∂_t m = -κ n m,  (n, m) → (1, 0) as z → -∞,  (n, m) → (0, m_∞) as z → +∞",
+    "q=−P/c, A=−log(M/b)/κ, B(n)=∫₀ⁿA",
+    "q=n−(1−n)A−B, A′=s n(1−b exp(−κA))/q, s=c⁻²"
   ],
   "open_question": "Prove the exact monotonic dependence of the minimal wave speed c_min on (κ, m_∞) and establish the closed-form critical shooting characterization of Conjecture 3.17.",
   "open_question_ko": "최소 진행파 속도 c_min의 (κ, m_∞)에 대한 단조성을 증명하고, 추측 3.17의 임계 사격(shooting) 조건을 완전히 규명하는 문제입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Explicit travelling-wave admissibility domain κ > 0, m_∞ ∈ (0, 1) and monotone comparison family verified."
+    "witness_summary": "Explicit travelling-wave admissibility domain κ > 0, m_∞ ∈ (0, 1) and monotone comparison family verified. At n=1/2,A=1/4,B=1/8 the reduced flux is 1/4."
   },
   "artifacts": {
     "lean_statement": "lean/BioProblems/Statements/TumourInvasionWave.lean",
     "lean_reductions": [],
     "lean_proofs": [
-      "lean/BioProblems/Proofs/TumourInvasionWave.lean"
+      "lean/BioProblems/Proofs/TumourInvasionWave.lean",
+      "lean/BioProblems/Proofs/TumourWaveBarrier.lean"
     ],
-    "certificate_script": null,
-    "certificate_json": null
+    "certificate_script": "certificates/tumour-invasion-minimal-wave-speed/verify.py",
+    "certificate_json": "certificates/tumour-invasion-minimal-wave-speed/certificate.json"
   },
   "reduction_tree": [
     {
@@ -54,8 +57,8 @@
       "label_ko": "최소 진행파 속도 단조성 및 임계 출발계수 규명",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Decomposed into invariant-region monotonicity (verified) and full degenerate ODE shooting uniqueness (open)."
+      "artifact": "docs/TrackB49Analysis_v1.0.0.md",
+      "note": "원논문의 추측에 대해 적분 장벽을 이용한 새 논증을 제시한다. 원문 최소 속도는 기질 농도에 대해 엄격히 감소하고 분해율에 대해 비감소한다. 선형 속도 구간의 충분조건도 넓어진다. 원문 식 1.3과 등록 명제는 확산과 성장항이 모두 다르다. 이 차이를 남겨 두었으므로 등록 문제 전체는 부분 해결이다. 남은 범위는 등록된 n(1−M) 확산과 n(1−n−M) 성장식을 그대로 쓴 경우의 전역 사격과 임계 속도."
     },
     {
       "id": "H1",
@@ -72,10 +75,30 @@
       "parent": "root",
       "label": "Global shooting-curve uniqueness for Conjecture 3.17",
       "label_ko": "추측 3.17 전역 사격 곡선 유일성",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Requires coupling phase-plane heteroclinic ordering with ECM saturation limit."
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB49Analysis_v1.0.0.md",
+      "note": "원논문의 추측에 대해 적분 장벽을 이용한 새 논증을 제시한다. 원문 최소 속도는 기질 농도에 대해 엄격히 감소하고 분해율에 대해 비감소한다. 선형 속도 구간의 충분조건도 넓어진다. 원문 식 1.3과 등록 명제는 확산과 성장항이 모두 다르다. 이 차이를 남겨 두었으므로 등록 문제 전체는 부분 해결이다. 남은 범위는 등록된 n(1−M) 확산과 n(1−n−M) 성장식을 그대로 쓴 경우의 전역 사격과 임계 속도."
+    },
+    {
+      "id": "proof49",
+      "parent": "root",
+      "label": "TumourWaveBarrier proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourWaveBarrier.lean",
+      "note": "원문과 등록식의 차이, 적분 항등식의 도함수, 비교 부등식 및 장벽의 매개변수 조건."
+    },
+    {
+      "id": "cert49",
+      "parent": "root",
+      "label": "TumourWaveBarrier cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tumour-invasion-minimal-wave-speed/verify.py",
+      "note": "지수 치환과 적분항, 로그 장벽 및 끝점에서의 곡률."
     }
   ],
   "contributors": [
@@ -93,12 +116,79 @@
     }
   ],
   "created_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-21",
   "provenance": {
     "kind": "original",
     "upstream_source": "lefttosolve",
-    "note": "Original BioProblems L1 partial theorem & Left-to-Solve active reduction by @dr-jun.",
+    "note": "원논문의 추측에 대해 적분 장벽을 이용한 새 논증을 제시한다. 원문 최소 속도는 기질 농도에 대해 엄격히 감소하고 분해율에 대해 비감소한다. 선형 속도 구간의 충분조건도 넓어진다. 원문 식 1.3과 등록 명제는 확산과 성장항이 모두 다르다. 이 차이를 남겨 두었으므로 등록 문제 전체는 부분 해결이다. 남은 범위는 등록된 n(1−M) 확산과 n(1−n−M) 성장식을 그대로 쓴 경우의 전역 사격과 임계 속도. docs/TrackB49Analysis_v1.0.0.md",
     "upstream_id": "arxiv-2107.11106",
     "upstream_url": "https://lefttosolve.com/problems/arxiv-2107.11106"
+  },
+  "additional_statements": [
+    "lean/BioProblems/Statements/TumourWaveBarrier.lean"
+  ],
+  "scope_audit": {
+    "original_question": "Prove the exact monotonic dependence of the minimal wave speed c_min on (κ, m_∞) and establish the closed-form critical shooting characterization of Conjecture 3.17.",
+    "original_statement": "For the degenerate cross-dependent diffusion system ∂_t n = ∂_x(n(1-m) ∂_x n) + n(1-n-m), ∂_t m = -κ n m with far-field ECM density m_∞ ∈ (0,1), characterize the minimal travelling-wave speed c_min(κ, m_∞) and prove its exact monotonicity and critical shooting threshold.",
+    "original_source": {
+      "citation": "Colson et al. (2021), Travelling-wave analysis of a model of tumour invasion with degenerate, cross-dependent diffusion",
+      "authors": [
+        "C. Colson",
+        "F. Sánchez-Garduño",
+        "H. M. Byrne",
+        "P. K. Maini",
+        "T. Lorenzi"
+      ],
+      "year": 2021,
+      "doi": null,
+      "arxiv": "2107.11106",
+      "url": "https://arxiv.org/abs/2107.11106",
+      "target_ref": "Conjecture 3.17 & Monotonicity of c_min(kappa, m_inf)"
+    },
+    "required_scope": "For every κ>0 and far-field b in (0,1), resolve the original shooting conjecture, uniqueness and monotonicity, retaining separately the different diffusion and reaction in the catalog statement.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Minimal wave speed c_min(κ, m_∞) monotonicity & threshold",
+        "label_ko": "최소 진행파 속도 단조성 및 임계 출발계수 규명",
+        "status": "partial",
+        "tier": "L3-reduction",
+        "artifact": null,
+        "note": "Decomposed into invariant-region monotonicity (verified) and full degenerate ODE shooting uniqueness (open)."
+      },
+      {
+        "id": "H1",
+        "parent": "root",
+        "label": "Degenerate flux positivity & upper/lower speed comparison",
+        "label_ko": "퇴화 확산 플럭스 양수성 및 속도 비교 부등식",
+        "status": "verified",
+        "tier": "L1-lean",
+        "artifact": "lean/BioProblems/Proofs/TumourInvasionWave.lean",
+        "note": "Lean 4 verified structural monotonicity core with explicit non-vacuity witness."
+      },
+      {
+        "id": "H2",
+        "parent": "root",
+        "label": "Global shooting-curve uniqueness for Conjecture 3.17",
+        "label_ko": "추측 3.17 전역 사격 곡선 유일성",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Requires coupling phase-plane heteroclinic ordering with ECM saturation limit."
+      }
+    ],
+    "primary_source_sha256": "9364bcf20cdaeb52636b6cae11f9d7017a220eb94823700d0c5738f8cb4797be",
+    "formal": "원문과 등록식의 차이, 적분 항등식의 도함수, 비교 부등식 및 장벽의 매개변수 조건.",
+    "certificate": "지수 치환과 적분항, 로그 장벽 및 끝점에서의 곡률.",
+    "analysis": "원논문의 추측에 대해 적분 장벽을 이용한 새 논증을 제시한다. 원문 최소 속도는 기질 농도에 대해 엄격히 감소하고 분해율에 대해 비감소한다. 선형 속도 구간의 충분조건도 넓어진다.",
+    "source_audit": "원문 식 1.3과 등록 명제는 확산과 성장항이 모두 다르다. 이 차이를 남겨 두었으므로 등록 문제 전체는 부분 해결이다.",
+    "unresolved": "등록된 n(1−M) 확산과 n(1−n−M) 성장식을 그대로 쓴 경우의 전역 사격과 임계 속도.",
+    "analysis_file": "docs/TrackB49Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 9,
+      "pmid": "35153606",
+      "rcr": 0.634428945341949
+    }
   }
 }

@@ -1,0 +1,151 @@
+{
+  "id": "effects-delayed-immune-response-tumor-12083855",
+  "title": "Effects of delayed immune-response in tumor immune-system interplay",
+  "title_ko": "면역 반응이 늦어질 때 종양 소멸 시간",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Giulio Caravagna et al. (2012), Effects of delayed immune-response in tumor immune-system interplay, arXiv:1208.3855",
+    "authors": [
+      "Giulio Caravagna",
+      "Alex Graudenzi",
+      "Marco Antoniotti",
+      "Giancarlo Mauri",
+      "Alberto d'Onofrio"
+    ],
+    "year": 2012,
+    "doi": "10.4204/EPTCS.92.8",
+    "arxiv": "1208.3855",
+    "url": "https://arxiv.org/abs/1208.3855",
+    "target_ref": "arXiv:1208.3855 (cs.CE, q-bio.CB) · eq:KPcells, eq:KPil, jump matrix ν, propensities 1–6, fig:C0.035-pdf"
+  },
+  "biological_context": "Tumors constitute a wide family of diseases kinetically characterized by the co-presence of multiple spatio-temporal scales. So, tumor cells ecologically interplay with other kind of cells, e.g. endothelial cells or immune system effectors, producing and exchanging various chemical signals.",
+  "biological_context_ko": "양의 동원율에서 지연이 유한하면 이 확률 모형은 결국 확률 1로 소멸한다. 지연이 바꿀 수 있는 유한기간 내 소멸 양상과 구분된다.",
+  "mathematical_statement": "As such, tumor growth is an ideal object of hybrid modeling where discrete stochastic processes model agents at low concentrations, and mean-field equations model chemical signals. In previous works we proposed a hybrid version of the well-known Panetta-Kirschner mean-field model of tumor cells, effector cells and Interleukin-2.",
+  "equations": [
+    "λ₁=r₂T, λ₂=r₂b T(T−1)/V, λ₃=p_T TE/(g_T V+T)",
+    "P(σ≤t)=P(T(t)=0)"
+  ],
+  "open_question": "We (i) relate tumor mass growth with delays via simulations and via parametric sensitivity analysis techniques, (ii) we quantitatively determine probabilistic eradication times, and (iii) we prove, in the oscillatory regime, the existence of a heuristic stochastic bifurcation resulting in delay-induced tumor eradication, which is neither predicted by the...",
+  "open_question_ko": "면역세포 동원 지연이 종양 크기, 소멸 시간과 소멸 확률을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A single cell has zero competition death rate but positive immune death rate with one effector."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DelayedTumorClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DelayedTumorClock.lean"
+    ],
+    "certificate_script": "certificates/effects-delayed-immune-response-tumor-12083855/verify.py",
+    "certificate_json": "certificates/effects-delayed-immune-response-tumor-12083855/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We (i) relate tumor mass growth with delays via simulations and via parametric sensitivity analysis techniques, (ii) we quantitatively determine probabilistic eradication times, and (iii) we prove, in the oscillatory regime, the existence of a heuristic stochastic bifurcation resulting in delay-induced tumor eradication, which is neither predicted by the...",
+      "label_ko": "면역세포 동원 지연이 종양 크기, 소멸 시간과 소멸 확률을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB49Analysis_v1.0.0.md",
+      "note": "양의 동원율에서 지연이 유한하면 이 확률 모형은 결국 확률 1로 소멸한다. 지연이 바꿀 수 있는 유한기간 내 소멸 양상과 구분된다. 그림의 P(T(t)=0)는 흡수 시각의 누적분포다. 일별 확률은 그 차분이다. 남은 범위는 논문의 유한기간 종양량과 민감도, 지연별 소멸 분포의 정량적 비교 및 경험적 전환."
+    },
+    {
+      "id": "proof49",
+      "parent": "root",
+      "label": "DelayedTumorClock proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DelayedTumorClock.lean",
+      "note": "개체수 과정의 정확한 순간 변화율, 마지막 세포의 경계와 생존확률 수축."
+    },
+    {
+      "id": "cert49",
+      "parent": "root",
+      "label": "DelayedTumorClock cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/effects-delayed-immune-response-tumor-12083855/verify.py",
+      "note": "점프 행렬과 평균장 식의 차이, 양의 사건 확률."
+    },
+    {
+      "id": "remaining49",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "논문의 유한기간 종양량과 민감도, 지연별 소멸 분포의 정량적 비교 및 경험적 전환."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/1208.3855",
+    "upstream_id": "arXiv:1208.3855 (cs.CE, q-bio.CB)",
+    "note": "양의 동원율에서 지연이 유한하면 이 확률 모형은 결국 확률 1로 소멸한다. 지연이 바꿀 수 있는 유한기간 내 소멸 양상과 구분된다. 그림의 P(T(t)=0)는 흡수 시각의 누적분포다. 일별 확률은 그 차분이다. 남은 범위는 논문의 유한기간 종양량과 민감도, 지연별 소멸 분포의 정량적 비교 및 경험적 전환. docs/TrackB49Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "We (i) relate tumor mass growth with delays via simulations and via parametric sensitivity analysis techniques, (ii) we quantitatively determine probabilistic eradication times, and (iii) we prove, in the oscillatory regime, the existence of a heuristic stochastic bifurcation resulting in delay-induced tumor eradication, which is neither predicted by the...",
+    "original_statement": "As such, tumor growth is an ideal object of hybrid modeling where discrete stochastic processes model agents at low concentrations, and mean-field equations model chemical signals. In previous works we proposed a hybrid version of the well-known Panetta-Kirschner mean-field model of tumor cells, effector cells and Interleukin-2.",
+    "original_source": {
+      "citation": "Giulio Caravagna et al. (2012), Effects of delayed immune-response in tumor immune-system interplay, arXiv:1208.3855",
+      "authors": [
+        "Giulio Caravagna",
+        "Alex Graudenzi",
+        "Marco Antoniotti",
+        "Giancarlo Mauri",
+        "Alberto d'Onofrio"
+      ],
+      "year": 2012,
+      "doi": "10.4204/EPTCS.92.8",
+      "arxiv": "1208.3855",
+      "url": "https://arxiv.org/abs/1208.3855",
+      "target_ref": "arXiv:1208.3855 (cs.CE, q-bio.CB)"
+    },
+    "required_scope": "Hybrid count process with delayed recruitment, quantitative finite-time mass and sensitivities, stochastic eradication times and heuristic bifurcation versus deterministic persistence.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "We (i) relate tumor mass growth with delays via simulations and via parametric sensitivity analysis techniques, (ii) we quantitatively determine probabilistic eradication times, an",
+        "label_ko": "[종양] 원 논문 미해결 목표: We (i) relate tumor mass growth with delays via simulations and via parametric sensitivity analysis techniques, (ii) we quantitatively deter",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/1208.3855 (arXiv:1208.3855 (cs.CE, q-bio.CB)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "1f6f6e54cda0ca8806f625bd43b332f8ca78061665eadc26c8a6d6b653c9d2a7",
+    "formal": "개체수 과정의 정확한 순간 변화율, 마지막 세포의 경계와 생존확률 수축.",
+    "certificate": "점프 행렬과 평균장 식의 차이, 양의 사건 확률.",
+    "analysis": "양의 동원율에서 지연이 유한하면 이 확률 모형은 결국 확률 1로 소멸한다. 지연이 바꿀 수 있는 유한기간 내 소멸 양상과 구분된다.",
+    "source_audit": "그림의 P(T(t)=0)는 흡수 시각의 누적분포다. 일별 확률은 그 차분이다.",
+    "unresolved": "논문의 유한기간 종양량과 민감도, 지연별 소멸 분포의 정량적 비교 및 경험적 전환.",
+    "analysis_file": "docs/TrackB49Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "title": "Effects of delayed immune-response in tumor immune-system interplay",
+      "cited_by_count": 7,
+      "id": "https://openalex.org/W1983307067",
+      "doi": "https://doi.org/10.4204/eptcs.92.8"
+    }
+  }
+}
