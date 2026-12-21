@@ -1,0 +1,149 @@
+{
+  "id": "designing-experimental-conditions-use-lotka-220908402",
+  "title": "Designing experimental conditions to use the Lotka-Volterra model to infer tumor cell line interaction types",
+  "title_ko": "두 암세포 집단의 상호작용을 식별하는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Heyrim Cho et al. (2022), Designing experimental conditions to use the Lotka-Volterra model to infer tumor cell line interaction types, arXiv:2209.08402",
+    "authors": [
+      "Heyrim Cho",
+      "Allison L. Lewis",
+      "Kathleen M. Storey",
+      "Helen M. Byrne"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.jtbi.2022.111377",
+    "arxiv": "2209.08402",
+    "url": "https://arxiv.org/abs/2209.08402",
+    "target_ref": "arXiv:2209.08402 (q-bio.PE) · dSdt, dRdt, substitution and structural and practical identifiability sections"
+  },
+  "biological_context": "The Lotka-Volterra model is widely used to model interactions between two species. Here, we generate synthetic data mimicking competitive, mutualistic and antagonistic interactions between two tumor cell lines, and then use the Lotka-Volterra model to infer the interaction type.",
+  "biological_context_ko": "연속 관측의 식별 조건을 행렬 계수로 분류했다. 두 집단이 같은 양으로 움직이면 경쟁과 상호이익을 구분할 수 없는 경우가 있다.",
+  "mathematical_statement": "The Lotka-Volterra model is widely used to model interactions between two species. Here, we generate synthetic data mimicking competitive, mutualistic and antagonistic interactions between two tumor cell lines, and then use the Lotka-Volterra model to infer the interaction type.",
+  "equations": [
+    "S′/S=rS−aS−bR, R′/R=rR−cR−dS",
+    "a=rS/KS, b=aγR, c=rR/KR, d=cγS"
+  ],
+  "open_question": "Structural identifiability of the Lotka-Volterra model is confirmed, and practical identifiability is assessed for three experimental designs: (a) use of a single data set, with a mixture of both cell lines observed over time, (b) a sequential design where growth rates and carrying capacities are estimated using data from experiments in which each cell...",
+  "open_question_ko": "어떤 초기 혼합 비율과 관측 설계에서 두 암세포 집단의 상호작용을 식별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "On S=R=1/4, r=a=b=1 gives per-capita rate 1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorInteractionRank.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorInteractionRank.lean"
+    ],
+    "certificate_script": "certificates/designing-experimental-conditions-use-lotka-220908402/verify.py",
+    "certificate_json": "certificates/designing-experimental-conditions-use-lotka-220908402/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Structural identifiability of the Lotka-Volterra model is confirmed, and practical identifiability is assessed for three experimental designs: (a) use of a single data set, with a mixture of both cell lines observed over time, (b) a sequential design where growth rates and carrying capacities are estimated using data from experiments in which each cell...",
+      "label_ko": "어떤 초기 혼합 비율과 관측 설계에서 두 암세포 집단의 상호작용을 식별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB47Analysis_v1.0.0.md",
+      "note": "연속 관측의 식별 조건을 행렬 계수로 분류했다. 두 집단이 같은 양으로 움직이면 경쟁과 상호이익을 구분할 수 없는 경우가 있다. 원고의 미분값 나눗셈에는 분모 조건이 필요하다. 특수 초기값의 반례가 일반적인 식별성을 부정하지는 않는다. 남은 범위는 세 설계의 실제 사후분포 및 세포 자동자 자료에 대한 수치 추정의 재현과 총량만 관찰하는 일반 경우."
+    },
+    {
+      "id": "proof47",
+      "parent": "root",
+      "label": "TumorInteractionRank proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorInteractionRank.lean",
+      "note": "독립인 두 차분의 유일성, 부호가 달라도 같은 궤적이 되는 예와 5% 잡음 구간의 중첩."
+    },
+    {
+      "id": "cert47",
+      "parent": "root",
+      "label": "TumorInteractionRank cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/designing-experimental-conditions-use-lotka-220908402/verify.py",
+      "note": "순차 설계와 동시 설계의 행렬식, 대각선 궤적과 관측오차의 경계."
+    },
+    {
+      "id": "remaining47",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세 설계의 실제 사후분포 및 세포 자동자 자료에 대한 수치 추정의 재현과 총량만 관찰하는 일반 경우."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2209.08402",
+    "upstream_id": "arXiv:2209.08402 (q-bio.PE)",
+    "note": "연속 관측의 식별 조건을 행렬 계수로 분류했다. 두 집단이 같은 양으로 움직이면 경쟁과 상호이익을 구분할 수 없는 경우가 있다. 원고의 미분값 나눗셈에는 분모 조건이 필요하다. 특수 초기값의 반례가 일반적인 식별성을 부정하지는 않는다. 남은 범위는 세 설계의 실제 사후분포 및 세포 자동자 자료에 대한 수치 추정의 재현과 총량만 관찰하는 일반 경우. docs/TrackB47Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Structural identifiability of the Lotka-Volterra model is confirmed, and practical identifiability is assessed for three experimental designs: (a) use of a single data set, with a mixture of both cell lines observed over time, (b) a sequential design where growth rates and carrying capacities are estimated using data from experiments in which each cell...",
+    "original_statement": "The Lotka-Volterra model is widely used to model interactions between two species. Here, we generate synthetic data mimicking competitive, mutualistic and antagonistic interactions between two tumor cell lines, and then use the Lotka-Volterra model to infer the interaction type.",
+    "original_source": {
+      "citation": "Heyrim Cho et al. (2022), Designing experimental conditions to use the Lotka-Volterra model to infer tumor cell line interaction types, arXiv:2209.08402",
+      "authors": [
+        "Heyrim Cho",
+        "Allison L. Lewis",
+        "Kathleen M. Storey",
+        "Helen M. Byrne"
+      ],
+      "year": 2022,
+      "doi": "10.1016/j.jtbi.2022.111377",
+      "arxiv": "2209.08402",
+      "url": "https://arxiv.org/abs/2209.08402",
+      "target_ref": "arXiv:2209.08402 (q-bio.PE)"
+    },
+    "required_scope": "Original sign classes, component observations and total volume, known initial conditions, single, sequential and parallel designs, eight noisy sampling times and synthetic experiments.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Structural identifiability of the Lotka-Volterra model is confirmed, and practical identifiability is assessed for three experimental designs: (a) use of a single data set, with a ",
+        "label_ko": "[종양] 원 논문 미해결 목표: Structural identifiability of the Lotka-Volterra model is confirmed, and practical identifiability is assessed for three experimental design",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2209.08402 (arXiv:2209.08402 (q-bio.PE)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "2f07a26981d681184e0a797cc0a78053b0788fddc3fa2d318d3bceabbe7d5964",
+    "formal": "독립인 두 차분의 유일성, 부호가 달라도 같은 궤적이 되는 예와 5% 잡음 구간의 중첩.",
+    "certificate": "순차 설계와 동시 설계의 행렬식, 대각선 궤적과 관측오차의 경계.",
+    "analysis": "연속 관측의 식별 조건을 행렬 계수로 분류했다. 두 집단이 같은 양으로 움직이면 경쟁과 상호이익을 구분할 수 없는 경우가 있다.",
+    "source_audit": "원고의 미분값 나눗셈에는 분모 조건이 필요하다. 특수 초기값의 반례가 일반적인 식별성을 부정하지는 않는다.",
+    "unresolved": "세 설계의 실제 사후분포 및 세포 자동자 자료에 대한 수치 추정의 재현과 총량만 관찰하는 일반 경우.",
+    "analysis_file": "docs/TrackB47Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "title": "Designing experimental conditions to use the Lotka–Volterra model to infer tumor cell line interaction types",
+      "cited_by_count": 23,
+      "id": "https://openalex.org/W4310731266",
+      "doi": "https://doi.org/10.1016/j.jtbi.2022.111377"
+    }
+  }
+}

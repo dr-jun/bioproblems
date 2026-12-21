@@ -1,0 +1,149 @@
+{
+  "id": "fractional-killing-arises-variability-252msb20145584",
+  "title": "Fractional killing arises from cell‐to‐cell variability in overcoming a caspase activity threshold",
+  "title_ko": "같은 자극에도 세포마다 사멸이 갈리는 문턱",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jérémie Roux et al. (2015), Fractional killing arises from cell‐to‐cell variability in overcoming a caspase activity threshold, Molecular Systems Biology",
+    "authors": [
+      "Jérémie Roux",
+      "Marc A. Hafner",
+      "Samuel Bandara",
+      "Joshua J. Sims",
+      "Hannah Hudson"
+    ],
+    "year": 2015,
+    "doi": "10.15252/msb.20145584",
+    "arxiv": null,
+    "url": "https://doi.org/10.15252/msb.20145584",
+    "target_ref": "Molecular Systems Biology · PMID:25953765 · PMC4461398, EQ1–2, Fig 1D, Methods m1–m2"
+  },
+  "biological_context": "When cells are exposed to death ligands such as TRAIL, a fraction undergoes apoptosis and a fraction survives; if surviving cells are re-exposed to TRAIL, fractional killing is once again observed. Therapeutic antibodies directed against TRAIL receptors also cause fractional killing, even at saturating concentrations, limiting their effectiveness.",
+  "biological_context_ko": "사멸 판정 문턱을 하나의 값으로 강제하지 않고, 오차를 최소화하는 전체 구간을 순서통계량으로 구했다.",
+  "mathematical_statement": "Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation between life and death remains unclear.",
+  "equations": [
+    "x=2k max(τ−t₀,0)",
+    "E(θ)=Σlive(x−θ)₊+Σdead(θ−x)₊"
+  ],
+  "open_question": "Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation between life and death remains unclear.",
+  "open_question_ko": "세포 간 효소 활성의 차이가 사멸 여부를 가르는 문턱으로 어떻게 이어지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "k=1, lag 1 and peak time 4 give activity 6."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CaspaseThreshold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CaspaseThreshold.lean"
+    ],
+    "certificate_script": "certificates/fractional-killing-arises-variability-252msb20145584/verify.py",
+    "certificate_json": "certificates/fractional-killing-arises-variability-252msb20145584/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation between life and death remains unclear.",
+      "label_ko": "세포 간 효소 활성의 차이가 사멸 여부를 가르는 문턱으로 어떻게 이어지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB47Analysis_v1.0.0.md",
+      "note": "사멸 판정 문턱을 하나의 값으로 강제하지 않고, 오차를 최소화하는 전체 구간을 순서통계량으로 구했다. 분류 오차가 0이어도 동률에 대한 실제 판정 규칙은 별도로 필요하다. 남은 범위는 세포별 단백질 변동에서 사멸이 발생하는 생화학적 인과관계와 자극별 실제 예측력."
+    },
+    {
+      "id": "proof47",
+      "parent": "root",
+      "label": "CaspaseThreshold proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CaspaseThreshold.lean",
+      "note": "양의 문턱과 시간의 동치, 두 표본의 손실 0 조건과 꺾이는 점의 항등식."
+    },
+    {
+      "id": "cert47",
+      "parent": "root",
+      "label": "CaspaseThreshold cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/fractional-killing-arises-variability-252msb20145584/verify.py",
+      "note": "지연점에서의 연속 미분과 동률·단일 부류를 포함한 소형 자료의 최적 구간."
+    },
+    {
+      "id": "remaining47",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포별 단백질 변동에서 사멸이 발생하는 생화학적 인과관계와 자극별 실제 예측력."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.15252/msb.20145584",
+    "upstream_id": "Molecular Systems Biology · PMID:25953765",
+    "note": "사멸 판정 문턱을 하나의 값으로 강제하지 않고, 오차를 최소화하는 전체 구간을 순서통계량으로 구했다. 분류 오차가 0이어도 동률에 대한 실제 판정 규칙은 별도로 필요하다. 남은 범위는 세포별 단백질 변동에서 사멸이 발생하는 생화학적 인과관계와 자극별 실제 예측력. docs/TrackB47Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation between life and death remains unclear.",
+    "original_statement": "Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation between life and death remains unclear.",
+    "original_source": {
+      "citation": "Jérémie Roux et al. (2015), Fractional killing arises from cell‐to‐cell variability in overcoming a caspase activity threshold, Molecular Systems Biology",
+      "authors": [
+        "Jérémie Roux",
+        "Marc A. Hafner",
+        "Samuel Bandara",
+        "Joshua J. Sims",
+        "Hannah Hudson"
+      ],
+      "year": 2015,
+      "doi": "10.15252/msb.20145584",
+      "arxiv": null,
+      "url": "https://doi.org/10.15252/msb.20145584",
+      "target_ref": "Molecular Systems Biology · PMID:25953765"
+    },
+    "required_scope": "Peak caspase and timing, threshold fitting, equality and fractional response to perturbations. Keep the mechanistic question distinct from classifier error.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation between life and death remains unclear.",
+        "label_ko": "[약리] 미해결 목표: Fractional killing arises from cell-to-cell fluctuations in protein levels (extrinsic noise), but how this results in a clean bifurcation be",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.15252/msb.20145584 (Molecular Systems Biology · PMID:25953765). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "76e0be03d0232b5a176d0615779ef4053e97763a24dba6e54d68c94e25226a33",
+    "formal": "양의 문턱과 시간의 동치, 두 표본의 손실 0 조건과 꺾이는 점의 항등식.",
+    "certificate": "지연점에서의 연속 미분과 동률·단일 부류를 포함한 소형 자료의 최적 구간.",
+    "analysis": "사멸 판정 문턱을 하나의 값으로 강제하지 않고, 오차를 최소화하는 전체 구간을 순서통계량으로 구했다.",
+    "source_audit": "분류 오차가 0이어도 동률에 대한 실제 판정 규칙은 별도로 필요하다.",
+    "unresolved": "세포별 단백질 변동에서 사멸이 발생하는 생화학적 인과관계와 자극별 실제 예측력.",
+    "analysis_file": "docs/TrackB47Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 98,
+      "rcr": 2.3705421347918114,
+      "pmid": "25953765",
+      "pmc": "PMC4461398"
+    }
+  }
+}
