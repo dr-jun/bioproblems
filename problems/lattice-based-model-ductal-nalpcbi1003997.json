@@ -1,0 +1,147 @@
+{
+  "id": "lattice-based-model-ductal-nalpcbi1003997",
+  "title": "Lattice-based model of ductal carcinoma in situ suggests rules for breast cancer progression to an invasive state",
+  "title_ko": "유관 내 암의 조직 모양과 세포 복사 전이의 방향성",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Eline Boghaert et al. (2014), Lattice-based model of ductal carcinoma in situ suggests rules for breast cancer progression to an invasive state, PLoS computational biology",
+    "authors": [
+      "Eline Boghaert",
+      "Derek C Radisky",
+      "Celeste M Nelson"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pcbi.1003997",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1003997",
+    "target_ref": "PLoS computational biology · PMID:25473842 · PMC4256017 · Cellular Potts model, e001 and e002, Table 1"
+  },
+  "biological_context": "Ductal carcinoma in situ (DCIS) is a heterogeneous group of non-invasive lesions of the breast that result from abnormal proliferation of mammary epithelial cells. Pathologists characterize DCIS by four tissue morphologies (micropapillary, cribriform, solid, and comedo), but the underlying mechanisms that distinguish the development and progression of these morphologies are not well understood.",
+  "biological_context_ko": "세포 경계 복사가 항상 수용되는 에너지 조건을 구하고, 수용 확률의 대칭성만으로 역방향 전이 확률을 알 수 없는 이유를 밝혔다. 두 에너지식에서 오식은 찾지 못했다.",
+  "mathematical_statement": "Pathologists characterize DCIS by four tissue morphologies (micropapillary, cribriform, solid, and comedo), but the underlying mechanisms that distinguish the development and progression of these morphologies are not well understood.",
+  "equations": [
+    "ΔH=h+2L(v−u+1)+M[i(2e+i)+j(2f+j)]."
+  ],
+  "open_question": "Pathologists characterize DCIS by four tissue morphologies (micropapillary, cribriform, solid, and comedo), but the underlying mechanisms that distinguish the development and progression of these morphologies are not well understood.",
+  "open_question_ko": "유관 내 암에서 미세유두형·체모양·고형·면포형 조직이 생기고 진행하는 기전을 격자 모형으로 어떻게 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 세포가 목표 부피에 있고 다른 변화가 없으면 복사 후 벌점은 2L이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DuctalCopyEnergy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DuctalCopyEnergy.lean"
+    ],
+    "certificate_script": "certificates/lattice-based-model-ductal-nalpcbi1003997/verify.py",
+    "certificate_json": "certificates/lattice-based-model-ductal-nalpcbi1003997/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Pathologists characterize DCIS by four tissue morphologies (micropapillary, cribriform, solid, and comedo), but the underlying mechanisms that distinguish the development and progression of these morphologies are not well understood.",
+      "label_ko": "유관 내 암에서 미세유두형·체모양·고형·면포형 조직이 생기고 진행하는 기전을 격자 모형으로 어떻게 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB69Analysis_v1.0.0.md",
+      "note": "세포 경계 복사가 항상 수용되는 에너지 조건을 구하고, 수용 확률의 대칭성만으로 역방향 전이 확률을 알 수 없는 이유를 밝혔다. 두 에너지식에서 오식은 찾지 못했다. 부착·증식·사멸과 이웃 선택이 전체 조직의 네 형태별 발생 및 진행을 어떻게 바꾸는지 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "부착·증식·사멸과 이웃 선택이 전체 조직의 네 형태별 발생 및 진행을 어떻게 바꾸는지 남는다."
+    },
+    {
+      "id": "formal69",
+      "parent": "root",
+      "label": "DuctalCopyEnergy",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DuctalCopyEnergy.lean",
+      "note": "양쪽 세포의 부피·표면 변화가 만드는 정확한 수용 경계와 정반대 에너지 변화의 수용비."
+    },
+    {
+      "id": "check69",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/lattice-based-model-ductal-nalpcbi1003997/verify.py",
+      "note": "변화량과 역변화의 상쇄, 지수비, 제안 확률이 다른 사례를 검산."
+    },
+    {
+      "id": "analysis69",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB69Analysis_v1.0.0.md",
+      "note": "세포 경계 복사가 항상 수용되는 에너지 조건을 구하고, 수용 확률의 대칭성만으로 역방향 전이 확률을 알 수 없는 이유를 밝혔다. 두 에너지식에서 오식은 찾지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1003997",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1003997",
+    "note": "세포 경계 복사가 항상 수용되는 에너지 조건을 구하고, 수용 확률의 대칭성만으로 역방향 전이 확률을 알 수 없는 이유를 밝혔다. 두 에너지식에서 오식은 찾지 못했다. docs/TrackB69Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Eline Boghaert et al. (2014), Lattice-based model of ductal carcinoma in situ suggests rules for breast cancer progression to an invasive state, PLoS computational biology",
+      "authors": [
+        "Eline Boghaert",
+        "Derek C Radisky",
+        "Celeste M Nelson"
+      ],
+      "year": 2014,
+      "doi": "10.1371/journal.pcbi.1003997",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1003997",
+      "target_ref": "PLoS computational biology · PMID:25473842"
+    },
+    "original_question": "Pathologists characterize DCIS by four tissue morphologies (micropapillary, cribriform, solid, and comedo), but the underlying mechanisms that distinguish the development and progression of these morphologies are not well understood.",
+    "original_statement": "Pathologists characterize DCIS by four tissue morphologies (micropapillary, cribriform, solid, and comedo), but the underlying mechanisms that distinguish the development and progression of these morphologies are not well understood.",
+    "location": "PMC4256017 · Cellular Potts model, e001 and e002, Table 1",
+    "scope": "양의 온도, 격자 경계 복사, 접착 및 면적·둘레 벌점, 소멸과 복사 후보 선택. 네 조직 형태의 기전 전체를 보존.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4256017/",
+    "source_sha256": "b35f94142bc67fea83e8a3cbfac1074548a78346f65dae1b560369b16c10f34e",
+    "impact": {
+      "citations": 16,
+      "rcr": 0.49161559568381,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=25473842"
+    },
+    "graphic_sha256": {
+      "pcbi.1003997.e002.jpg": "2462256508fe381b9e9039e33bde1bb03259cb51901858f163efa1999d1ba5e6",
+      "pcbi.1003997.e001.jpg": "c4c53506859c551e5ece4c314ac445e7ed1216ef92212ec7fbd9ce662b6eb813"
+    },
+    "analysis": "docs/TrackB69Analysis_v1.0.0.md",
+    "remaining": "부착·증식·사멸과 이웃 선택이 전체 조직의 네 형태별 발생 및 진행을 어떻게 바꾸는지 남는다.",
+    "formal_scope": "양쪽 세포의 부피·표면 변화가 만드는 정확한 수용 경계와 정반대 에너지 변화의 수용비.",
+    "certificate_scope": "변화량과 역변화의 상쇄, 지수비, 제안 확률이 다른 사례를 검산.",
+    "study_type": "기존 전이 규칙의 필요충분조건과 역전이 제약 도출.",
+    "reasoning": "세포 경계 복사가 항상 수용되는 에너지 조건을 구하고, 수용 확률의 대칭성만으로 역방향 전이 확률을 알 수 없는 이유를 밝혔다. 두 에너지식에서 오식은 찾지 못했다."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "data-driven-modeling-core-41540024003660",
+  "title": "Data-driven modeling of core gene regulatory network underlying leukemogenesis in IDH mutant AML",
+  "title_ko": "급성골수성백혈병 유전자 조절망에서 상태 전환이 불가능한 조건",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Ataur Katebi et al. (2024), Data-driven modeling of core gene regulatory network underlying leukemogenesis in IDH mutant AML, NPJ systems biology and applications",
+    "authors": [
+      "Ataur Katebi",
+      "Xiaowen Chen",
+      "Daniel Ramirez",
+      "Sheng Li",
+      "Mingyang Lu"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41540-024-00366-0",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-024-00366-0",
+    "target_ref": "NPJ systems biology and applications · PMID:38594351 · PMC11003984 · Network selection Eq. 1, regulatory kinetics Eqs. 2–3, perturbation score Eq. 4"
+  },
+  "biological_context": "Acute myeloid leukemia (AML) is characterized by uncontrolled proliferation of poorly differentiated myeloid cells, with a heterogenous mutational landscape. Mutations in IDH1 and IDH2 are found in 20% of the AML cases.",
+  "biological_context_ko": "조절 강도와 협동성으로 여러 안정 상태가 불가능한 충분조건을 얻었다. 식 1의 기준 유전자 수와 정확히 같은 경우는 두 식의 공통값으로 보완했다.",
+  "mathematical_statement": "Although much effort has been made to identify genes associated with leukemogenesis, the regulatory mechanism of AML state transition is still not fully understood.",
+  "equations": [
+    "H=(1+λz)/(1+z), z=(X/X₀)ⁿ, |∂log H/∂log X|≤n|√λ−1|/(1+√λ)."
+  ],
+  "open_question": "Although much effort has been made to identify genes associated with leukemogenesis, the regulatory mechanism of AML state transition is still not fully understood.",
+  "open_question_ko": "급성골수성백혈병의 유전자 조절망이 서로 다른 발현 상태로 전환되는 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "√λ=2, z=1/2일 때 등호가 성립한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukemiaHillContraction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukemiaHillContraction.lean"
+    ],
+    "certificate_script": "certificates/data-driven-modeling-core-41540024003660/verify.py",
+    "certificate_json": "certificates/data-driven-modeling-core-41540024003660/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although much effort has been made to identify genes associated with leukemogenesis, the regulatory mechanism of AML state transition is still not fully understood.",
+      "label_ko": "급성골수성백혈병의 유전자 조절망이 서로 다른 발현 상태로 전환되는 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB69Analysis_v1.0.0.md",
+      "note": "조절 강도와 협동성으로 여러 안정 상태가 불가능한 충분조건을 얻었다. 식 1의 기준 유전자 수와 정확히 같은 경우는 두 식의 공통값으로 보완했다. 실제 백혈병 조절망과 변이별 모수가 이 영역에 속하는지, 영역 밖에서 전환이 언제 일어나는지 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 백혈병 조절망과 변이별 모수가 이 영역에 속하는지, 영역 밖에서 전환이 언제 일어나는지 남는다."
+    },
+    {
+      "id": "formal69",
+      "parent": "root",
+      "label": "LeukemiaHillContraction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukemiaHillContraction.lean",
+      "note": "로그 민감도 상계의 완전제곱과 등호 조건, 기준점 연장값."
+    },
+    {
+      "id": "check69",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/data-driven-modeling-core-41540024003660/verify.py",
+      "note": "힐 함수의 로그 미분과 최댓값 달성점, 식 1의 우극한 확인."
+    },
+    {
+      "id": "analysis69",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB69Analysis_v1.0.0.md",
+      "note": "조절 강도와 협동성으로 여러 안정 상태가 불가능한 충분조건을 얻었다. 식 1의 기준 유전자 수와 정확히 같은 경우는 두 식의 공통값으로 보완했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41540-024-00366-0",
+    "upstream_url": "https://doi.org/10.1038/s41540-024-00366-0",
+    "note": "조절 강도와 협동성으로 여러 안정 상태가 불가능한 충분조건을 얻었다. 식 1의 기준 유전자 수와 정확히 같은 경우는 두 식의 공통값으로 보완했다. docs/TrackB69Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ataur Katebi et al. (2024), Data-driven modeling of core gene regulatory network underlying leukemogenesis in IDH mutant AML, NPJ systems biology and applications",
+      "authors": [
+        "Ataur Katebi",
+        "Xiaowen Chen",
+        "Daniel Ramirez",
+        "Sheng Li",
+        "Mingyang Lu"
+      ],
+      "year": 2024,
+      "doi": "10.1038/s41540-024-00366-0",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-024-00366-0",
+      "target_ref": "NPJ systems biology and applications · PMID:38594351"
+    },
+    "original_question": "Although much effort has been made to identify genes associated with leukemogenesis, the regulatory mechanism of AML state transition is still not fully understood.",
+    "original_statement": "Although much effort has been made to identify genes associated with leukemogenesis, the regulatory mechanism of AML state transition is still not fully understood.",
+    "location": "PMC11003984 · Network selection Eq. 1, regulatory kinetics Eqs. 2–3, perturbation score Eq. 4",
+    "scope": "양의 속도와 문턱, 활성 및 억제, 비음수 발현량, 전환과 실제 조절망의 모수 불확실성을 보존.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11003984/",
+    "source_sha256": "66e523364b2d786189c11279a68e189cfb6c24986f0c38d67bc8badd3bcc3e9b",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.54,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=38594351"
+    },
+    "analysis": "docs/TrackB69Analysis_v1.0.0.md",
+    "remaining": "실제 백혈병 조절망과 변이별 모수가 이 영역에 속하는지, 영역 밖에서 전환이 언제 일어나는지 남는다.",
+    "formal_scope": "로그 민감도 상계의 완전제곱과 등호 조건, 기준점 연장값.",
+    "certificate_scope": "힐 함수의 로그 미분과 최댓값 달성점, 식 1의 우극한 확인.",
+    "study_type": "기존 조절식에 대한 전역 수렴 충분조건. 표본 선택식에서 빠진 경계를 연속 연장했다.",
+    "reasoning": "조절 강도와 협동성으로 여러 안정 상태가 불가능한 충분조건을 얻었다. 식 1의 기준 유전자 수와 정확히 같은 경우는 두 식의 공통값으로 보완했다."
+  }
+}
