@@ -1,0 +1,147 @@
+{
+  "id": "tacrolimus-population-pharmacokinetic-4026202501529w",
+  "title": "A Tacrolimus Population Pharmacokinetic Model for Adult Allogeneic Hematopoietic Cell Transplant Recipients Provides Clinical Opportunities for Precision Dosing",
+  "title_ko": "조혈모세포 이식 후 타크로리무스 노출과 체중 변화의 관계",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Tyler C Dunlap et al. (2025), A Tacrolimus Population Pharmacokinetic Model for Adult Allogeneic Hematopoietic Cell Transplant Recipients Provides Clinical Opportunities for Precision Dosing, Clinical pharmacokinetics",
+    "authors": [
+      "Tyler C Dunlap",
+      "Jing Zhu",
+      "Daniel L Weiner",
+      "Ryan M Kemper",
+      "Susanna C DeVane"
+    ],
+    "year": 2025,
+    "doi": "10.1007/s40262-025-01529-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40262-025-01529-w",
+    "target_ref": "Clinical pharmacokinetics · PMID:40794300 · PMC13093869 · Covariate and final model Eqs. 4–9, Model-Based Dosing Simulations"
+  },
+  "biological_context": "Tacrolimus is a cornerstone of acute graft-versus-host disease (aGVHD) prophylaxis in allogeneic hematopoietic cell transplant (allo-HCT) recipients. However, a narrow therapeutic index and high interindividual variability in pharmacokinetics (PK) make starting dose selection a major challenge in clinical practice.",
+  "biological_context_ko": "체중 배율의 네제곱근에 따라 두 분포·소실 시간은 함께 늘어나고 흡수 시간은 고정된다. 총노출을 맞춰도 최저 농도까지 같아지지 않는 이유를 보였다. 식 6의 짝이 없는 닫는 괄호는 곱으로 정리했다.",
+  "mathematical_statement": "However, a narrow therapeutic index and high interindividual variability in pharmacokinetics (PK) make starting dose selection a major challenge in clinical practice.",
+  "equations": [
+    "V₁,V₂∝W, CL,Q∝W^(3/4), AUC=D/(CL/F), MRT=1/kₐ+(V₁+V₂)/CL."
+  ],
+  "open_question": "However, a narrow therapeutic index and high interindividual variability in pharmacokinetics (PK) make starting dose selection a major challenge in clinical practice.",
+  "open_question_ko": "이식 환자 사이의 체중과 약동학 차이는 타크로리무스 초기 노출과 최저 농도 예측에 어떤 제약을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "체중 배율 16이면 용적은 16배, 청소율과 구획 간 이동 계수는 8배, 두 감쇠율은 절반이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TransplantWeightScaling.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TransplantWeightScaling.lean"
+    ],
+    "certificate_script": "certificates/tacrolimus-population-pharmacokinetic-4026202501529w/verify.py",
+    "certificate_json": "certificates/tacrolimus-population-pharmacokinetic-4026202501529w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, a narrow therapeutic index and high interindividual variability in pharmacokinetics (PK) make starting dose selection a major challenge in clinical practice.",
+      "label_ko": "이식 환자 사이의 체중과 약동학 차이는 타크로리무스 초기 노출과 최저 농도 예측에 어떤 제약을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB71Analysis_v1.0.0.md",
+      "note": "체중 배율의 네제곱근에 따라 두 분포·소실 시간은 함께 늘어나고 흡수 시간은 고정된다. 총노출을 맞춰도 최저 농도까지 같아지지 않는 이유를 보였다. 식 6의 짝이 없는 닫는 괄호는 곱으로 정리했다. 개인별 무작위 효과·공변량 불확실성을 포함한 원문 집단별 최저 농도 도달 확률과 초기 선택의 비교는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개인별 무작위 효과·공변량 불확실성을 포함한 원문 집단별 최저 농도 도달 확률과 초기 선택의 비교는 남는다."
+    },
+    {
+      "id": "formal71",
+      "parent": "root",
+      "label": "TransplantWeightScaling",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TransplantWeightScaling.lean",
+      "note": "2구획 행렬 대각합과 행렬식의 배율, 서로 다른 두 감쇠율, 시간 적분 수지 및 공변량 곱의 결합법칙."
+    },
+    {
+      "id": "check71",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tacrolimus-population-pharmacokinetic-4026202501529w/verify.py",
+      "note": "고유값 판별식, 전달함수의 원점값과 미분으로 총노출과 평균 체류시간 검산."
+    },
+    {
+      "id": "analysis71",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB71Analysis_v1.0.0.md",
+      "note": "체중 배율의 네제곱근에 따라 두 분포·소실 시간은 함께 늘어나고 흡수 시간은 고정된다. 총노출을 맞춰도 최저 농도까지 같아지지 않는 이유를 보였다. 식 6의 짝이 없는 닫는 괄호는 곱으로 정리했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40262-025-01529-w",
+    "upstream_url": "https://doi.org/10.1007/s40262-025-01529-w",
+    "note": "체중 배율의 네제곱근에 따라 두 분포·소실 시간은 함께 늘어나고 흡수 시간은 고정된다. 총노출을 맞춰도 최저 농도까지 같아지지 않는 이유를 보였다. 식 6의 짝이 없는 닫는 괄호는 곱으로 정리했다. docs/TrackB71Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Tyler C Dunlap et al. (2025), A Tacrolimus Population Pharmacokinetic Model for Adult Allogeneic Hematopoietic Cell Transplant Recipients Provides Clinical Opportunities for Precision Dosing, Clinical pharmacokinetics",
+      "authors": [
+        "Tyler C Dunlap",
+        "Jing Zhu",
+        "Daniel L Weiner",
+        "Ryan M Kemper",
+        "Susanna C DeVane"
+      ],
+      "year": 2025,
+      "doi": "10.1007/s40262-025-01529-w",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s40262-025-01529-w",
+      "target_ref": "Clinical pharmacokinetics · PMID:40794300"
+    },
+    "original_question": "However, a narrow therapeutic index and high interindividual variability in pharmacokinetics (PK) make starting dose selection a major challenge in clinical practice.",
+    "original_statement": "However, a narrow therapeutic index and high interindividual variability in pharmacokinetics (PK) make starting dose selection a major challenge in clinical practice.",
+    "location": "PMC13093869 · Covariate and final model Eqs. 4–9, Model-Based Dosing Simulations",
+    "scope": "양의 체중, 고정 공변량과 개인별 효과, 2구획 흡수·분포·소실, 평균 노출과 최저 농도 목표를 구분. 실제 투약 권고 제외.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13093869/",
+    "source_sha256": "43c46907d7cf5d9f1a8b15d171281ee1410275408ea60df876cab4c35df245f1",
+    "impact": {
+      "citations": 5,
+      "rcr": 1.7844027870500883,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40794300"
+    },
+    "analysis": "docs/TrackB71Analysis_v1.0.0.md",
+    "remaining": "개인별 무작위 효과·공변량 불확실성을 포함한 원문 집단별 최저 농도 도달 확률과 초기 선택의 비교는 남는다.",
+    "formal_scope": "2구획 행렬 대각합과 행렬식의 배율, 서로 다른 두 감쇠율, 시간 적분 수지 및 공변량 곱의 결합법칙.",
+    "certificate_scope": "고유값 판별식, 전달함수의 원점값과 미분으로 총노출과 평균 체류시간 검산.",
+    "study_type": "논문의 고정 이론 지수를 사용한 모형 검산. 투약 제안은 포함하지 않는다.",
+    "reasoning": "체중 배율의 네제곱근에 따라 두 분포·소실 시간은 함께 늘어나고 흡수 시간은 고정된다. 총노출을 맞춰도 최저 농도까지 같아지지 않는 이유를 보였다. 식 6의 짝이 없는 닫는 괄호는 곱으로 정리했다."
+  }
+}
