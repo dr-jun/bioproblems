@@ -1,0 +1,96 @@
+{
+  "id": "structural-requirements-discrimination-cell-di-11070900",
+  "title": "Structural requirements and discrimination of cell differentiation networks",
+  "title_ko": "세 가지 줄기세포 분화 상태를 유지하는 유전자 연결망의 필요충분조건",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "epidemiology",
+    "genomics"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Christian Breindl et al. (2011), Structural requirements and discrimination of cell differentiation networks, arXiv:1107.0900",
+    "authors": [
+      "Christian Breindl",
+      "Daniella Schittler",
+      "Steffen Waldherr",
+      "Frank Allgöwer"
+    ],
+    "year": 2011,
+    "doi": null,
+    "arxiv": "1107.0900",
+    "url": "https://arxiv.org/abs/1107.0900",
+    "target_ref": "arXiv:1107.0900 (q-bio.QM) · arXiv:1107.0900, Modeling framework, S1/S2, General observations, Structural properties, Observations 1–2 and building blocks figure · 0 · Crossref 10.3182/20110828-6-it-1002.00296"
+  },
+  "biological_context": "Mathematical models of stem cell differentiation are commonly based upon the concept of subsequent cell fate decisions, each controlled by a gene regulatory network. These networks exhibit a multistable behavior and cause the system to switch between qualitatively distinct stable steady states.",
+  "biological_context_ko": "줄기세포 분야 원논문(Christian Breindl et al. (2011), Structural requirements and discrimination of cell differentiation networks, arXiv:1107.0900)에서 다룬 생물학·임상 모델링 난제입니다. 원문 맥락: Mathematical models of stem cell differentiation are commonly based upon the concept of subsequent cell fate decisions, each controlled by a gene regulatory network. These networks exhibit a multistable behavior and cause the system to switch between qualitatively distinct stable steady states.",
+  "mathematical_statement": "Mathematical models of stem cell differentiation are commonly based upon the concept of subsequent cell fate decisions, each controlled by a gene regulatory network. These networks exhibit a multistable behavior and cause the system to switch between qualitatively distinct stable steady states.",
+  "equations": [
+    "ẋᵢ=−kᵢxᵢ+∏φᵢⱼ(xⱼ)",
+    "S1={100,010,001}, S2={000,110,101}"
+  ],
+  "open_question": "We reveal structural network properties which are necessary and sufficient to realize distinct steady state patterns required for cell differentiation.",
+  "open_question_ko": "원 논문에서 제기·정식화된 핵심 미해결 목표: We reveal structural network properties which are necessary and sufficient to realize distinct steady state patterns required for cell differentiation.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "StemBoxNetworks.nonvacuous · 경계면의 부등식 충돌, 각 입력의 논리 조건 변환, 둘째 도식이 첫 유형을 보장하지 않는 반례와 계수 산술을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemBoxNetworks.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemBoxNetworks.lean"
+    ],
+    "certificate_script": "certificates/structural-requirements-discrimination-cell-di-11070900/verify.py",
+    "certificate_json": "certificates/structural-requirements-discrimination-cell-di-11070900/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We reveal structural network properties which are necessary and sufficient to realize distinct steady state patterns required for cell differentiation.",
+      "label_ko": "세 가지 줄기세포 분화 상태를 유지하는 유전자 연결망의 필요충분조건",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB63Analysis_v1.0.0.md",
+      "note": "세 발현 구간을 각각 유지하는 데 필요한 연결과 충분한 연결을 양방향으로 분류했다. 약연결망 19,008개 중 첫 유형 206개, 둘째 유형 242개를 재현했다. Observation 2 첫 방향에 적힌 S1은 반례가 있어 S2로 고쳐야 한다. Observation 1은 두 문장이 같은 방향이어서 역방향을 경계면 비교로 별도 증명했다. "
+    },
+    {
+      "id": "B63math",
+      "parent": "root",
+      "label": "StemBoxNetworks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemBoxNetworks.lean",
+      "note": "경계면의 부등식 충돌, 각 입력의 논리 조건 변환, 둘째 도식이 첫 유형을 보장하지 않는 반례와 계수 산술을 증명했다."
+    },
+    {
+      "id": "B63sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/structural-requirements-discrimination-cell-di-11070900/verify.py",
+      "note": "각 행의 27가지 입력에서 경계 조건과 원문 그림의 동치를 검사하고, 19,683개 전체 연결행렬과 약연결 필터의 결과를 재현했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1107.0900",
+    "upstream_url": "https://arxiv.org/abs/1107.0900",
+    "note": "세 발현 구간을 각각 유지하는 데 필요한 연결과 충분한 연결을 양방향으로 분류했다. 약연결망 19,008개 중 첫 유형 206개, 둘째 유형 242개를 재현했다. Observation 2 첫 방향에 적힌 S1은 반례가 있어 S2로 고쳐야 한다. Observation 1은 두 문장이 같은 방향이어서 역방향을 경계면 비교로 별도 증명했다.  docs/TrackB63Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21"
+}

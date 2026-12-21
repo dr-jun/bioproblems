@@ -1,0 +1,107 @@
+{
+  "id": "modeling-cancer-drug-responses-4146702339122z",
+  "title": "Analysis and modeling of cancer drug responses using cell cycle phase-specific rate effects",
+  "title_ko": "암세포 주기별 약물 효과가 전체 증식과 사멸을 가르는 기준",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Sean M Gross et al. (2023), Analysis and modeling of cancer drug responses using cell cycle phase-specific rate effects, Nature communications",
+    "authors": [
+      "Sean M Gross",
+      "Farnaz Mohammadi",
+      "Crystal Sanchez-Aguila",
+      "Paulina J Zhan",
+      "Tiera A Liby"
+    ],
+    "year": 2023,
+    "doi": "10.1038/s41467-023-39122-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-023-39122-z",
+    "target_ref": "Nature communications · PMID:37301933 · PMC10257663, Fig. 1 and Methods Eqs. 1–12, 28-step chain · 43 · RCR 3.98"
+  },
+  "biological_context": "Identifying effective therapeutic treatment strategies is a major challenge to improving outcomes for patients with breast cancer. To gain a comprehensive understanding of how clinically relevant anti-cancer agents modulate cell cycle progression, here we use genetically engineered breast cancer cell lines to track drug-induced changes in cell number and cell cycle phase to reveal drug-specific cell cycle effects that vary across time.",
+  "biological_context_ko": "[약리] 원논문(Sean M Gross et al., 2023) 생물학·임상 맥락: Identifying effective therapeutic treatment strategies is a major challenge to improving outcomes for patients with breast cancer. To gain a comprehensive understanding of how clinically relevant anti-cancer agents modulate cell cycle progression, here we use genetically engineered breast cancer cell lines to track drug-induced changes in cell number and cell cycle phase to reveal drug-specific cell cycle effects that vary across time.",
+  "mathematical_statement": "Identifying effective therapeutic treatment strategies is a major challenge to improving outcomes for patients with breast cancer.",
+  "equations": [
+    "xᵢ′=rᵢ₋₁xᵢ₋₁−(rᵢ+dᵢ)xᵢ, x₁′=2r₂₈x₂₈−(r₁+d₁)x₁",
+    "K=2∏ᵢrᵢ/(rᵢ+dᵢ)"
+  ],
+  "open_question": "Identifying effective therapeutic treatment strategies is a major challenge to improving outcomes for patients with breast cancer.",
+  "open_question_ko": "원 논문 미해결 질문: Identifying effective therapeutic treatment strategies is a major challenge to improving outcomes for patients with breast cancer.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "PhaseChainGrowth.nonvacuous · 유한 단계의 총수 변화식, 두 단계 순환 이득 조건, 사멸률 첨자가 바뀌어 성장 부호가 뒤집히는 반례와 보정 수지를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhaseChainGrowth.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhaseChainGrowth.lean"
+    ],
+    "certificate_script": "certificates/modeling-cancer-drug-responses-4146702339122z/verify.py",
+    "certificate_json": "certificates/modeling-cancer-drug-responses-4146702339122z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Identifying effective therapeutic treatment strategies is a major challenge to improving outcomes for patients with breast cancer.",
+      "label_ko": "암세포 주기별 약물 효과가 전체 증식과 사멸을 가르는 기준",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB63Analysis_v1.0.0.md",
+      "note": "28단계 세포주기 전체에서 개체수가 장기적으로 증가하는지 가르는 정확한 기준을 구했다. 진행과 사멸을 같은 상수로 합치면 그 판정이 바뀔 수 있다. 식 5에서 i=2,3,4의 첫 단계 연결식이 빠져 직전 군 마지막 단계에서 βᵢ₋₁로 들어오게 보완했다. 식 8의 γ₁은 단계별 정의라면 γ₂다. α=β=1, γ₁=0, γ₂=2에서 인쇄식과 보정식의 성장 부호가 반대다. 시간에 따라 달라지는 약물 조합과 반응 이질성을 포함한 유방암 치료 전략의 비교는 남는다."
+    },
+    {
+      "id": "B63math",
+      "parent": "root",
+      "label": "PhaseChainGrowth",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhaseChainGrowth.lean",
+      "note": "유한 단계의 총수 변화식, 두 단계 순환 이득 조건, 사멸률 첨자가 바뀌어 성장 부호가 뒤집히는 반례와 보정 수지를 증명했다."
+    },
+    {
+      "id": "B63sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-cancer-drug-responses-4146702339122z/verify.py",
+      "note": "두 단계 특성식과 28단계 시험행렬의 특성다항식, 누락된 세 연결을 채운 모든 열의 합과 사멸률 반례를 확인했다."
+    },
+    {
+      "id": "B63gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "시간에 따라 달라지는 약물 조합과 반응 이질성을 포함한 유방암 치료 전략의 비교는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41467-023-39122-z",
+    "upstream_url": "https://doi.org/10.1038/s41467-023-39122-z",
+    "note": "28단계 세포주기 전체에서 개체수가 장기적으로 증가하는지 가르는 정확한 기준을 구했다. 진행과 사멸을 같은 상수로 합치면 그 판정이 바뀔 수 있다. 식 5에서 i=2,3,4의 첫 단계 연결식이 빠져 직전 군 마지막 단계에서 βᵢ₋₁로 들어오게 보완했다. 식 8의 γ₁은 단계별 정의라면 γ₂다. α=β=1, γ₁=0, γ₂=2에서 인쇄식과 보정식의 성장 부호가 반대다. 시간에 따라 달라지는 약물 조합과 반응 이질성을 포함한 유방암 치료 전략의 비교는 남는다. docs/TrackB63Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

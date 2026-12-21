@@ -1,0 +1,101 @@
+{
+  "id": "emergent-behaviors-cellular-automaton-nalpcbi1002314",
+  "title": "Emergent behaviors from a cellular automaton model for invasive tumor growth in heterogeneous microenvironments",
+  "title_ko": "침윤 가지의 길이 차이로 암세포 사슬과 종양의 결합을 알 수 있는가",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Yang Jiao & Salvatore Torquato (2011), Emergent behaviors from a cellular automaton model for invasive tumor growth in heterogeneous microenvironments, PLoS computational biology",
+    "authors": [
+      "Yang Jiao",
+      "Salvatore Torquato"
+    ],
+    "year": 2011,
+    "doi": "10.1371/journal.pcbi.1002314",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1002314",
+    "target_ref": "PLoS computational biology · PMID:22215996 · PMC3245298, Eqs. 1–2, Fig. 4c, Fig. 5c and Table 2 · 53 · RCR 1.15"
+  },
+  "biological_context": "Understanding tumor invasion and metastasis is of crucial importance for both fundamental cancer research and clinical practice. In vitro experiments have established that the invasive growth of malignant tumors is characterized by the dendritic invasive branches composed of chains of tumor cells emanating from the primary tumor mass.",
+  "biological_context_ko": "[종양] 원논문(Yang Jiao & Salvatore Torquato, 2011) 생물학·임상 맥락: Understanding tumor invasion and metastasis is of crucial importance for both fundamental cancer research and clinical practice. In vitro experiments have established that the invasive growth of malignant tumors is characterized by the dendritic invasive branches composed of chains of tumor cells emanating from the primary tumor mass.",
+  "mathematical_statement": "The formation of the invasive cell chains and their interactions with the primary tumor mass and host microenvironment are not well understood.",
+  "equations": [
+    "ψ=Σᵢ|ℓᵢ−ℓ̄|/(nℓ̄), ℓ̄=Σᵢℓᵢ/n",
+    "Aᵢₙᵥ/Aₜᵤₘ=(Rₑ/R)²−1"
+  ],
+  "open_question": "The formation of the invasive cell chains and their interactions with the primary tumor mass and host microenvironment are not well understood.",
+  "open_question_ko": "원 논문 미해결 질문: The formation of the invasive cell chains and their interactions with the primary tumor mass and host microenvironment are not well understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "InvasionSectorGeometry.nonvacuous · 정규화 길이의 평균 절대편차 상한, 비음수 반지름비의 유일성과 독립적인 두 일정 속도 반지름에서 면적비가 직선이 아닌 반례를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InvasionSectorGeometry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InvasionSectorGeometry.lean"
+    ],
+    "certificate_script": "certificates/emergent-behaviors-cellular-automaton-nalpcbi1002314/verify.py",
+    "certificate_json": "certificates/emergent-behaviors-cellular-automaton-nalpcbi1002314/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The formation of the invasive cell chains and their interactions with the primary tumor mass and host microenvironment are not well understood.",
+      "label_ko": "침윤 가지의 길이 차이로 암세포 사슬과 종양의 결합을 알 수 있는가",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB63Analysis_v1.0.0.md",
+      "note": "침윤 가지가 뻗는 방향의 불균등도에 정확한 상한을 주고, 면적비의 비선형성만으로 원발 종양과 침윤 가지의 동적 결합을 판정할 수 없음을 보였다. 그림 4a 전후의 직선성에 의한 결합 판정은 일반적으로 양방향 모두 성립하지 않는다. 식 2는 구역별 평균의 단순평균이라 가지 수 가중평균과 구분했다. 실제 세포자동자에서 국소 기질 변화와 세포 이동이 사슬의 생성·분기에 미치는 결합 효과는 남는다."
+    },
+    {
+      "id": "B63math",
+      "parent": "root",
+      "label": "InvasionSectorGeometry",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InvasionSectorGeometry.lean",
+      "note": "정규화 길이의 평균 절대편차 상한, 비음수 반지름비의 유일성과 독립적인 두 일정 속도 반지름에서 면적비가 직선이 아닌 반례를 증명했다."
+    },
+    {
+      "id": "B63sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/emergent-behaviors-cellular-automaton-nalpcbi1002314/verify.py",
+      "note": "한 구역 집중 시 상한, 면적비 곡률과 표 2의 0.17·0.19를 각각 만드는 서로 다른 구역 배열을 확인했다."
+    },
+    {
+      "id": "B63gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 세포자동자에서 국소 기질 변화와 세포 이동이 사슬의 생성·분기에 미치는 결합 효과는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1002314",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1002314",
+    "note": "침윤 가지가 뻗는 방향의 불균등도에 정확한 상한을 주고, 면적비의 비선형성만으로 원발 종양과 침윤 가지의 동적 결합을 판정할 수 없음을 보였다. 그림 4a 전후의 직선성에 의한 결합 판정은 일반적으로 양방향 모두 성립하지 않는다. 식 2는 구역별 평균의 단순평균이라 가지 수 가중평균과 구분했다. 실제 세포자동자에서 국소 기질 변화와 세포 이동이 사슬의 생성·분기에 미치는 결합 효과는 남는다. docs/TrackB63Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
