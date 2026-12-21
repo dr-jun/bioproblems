@@ -1,0 +1,153 @@
+{
+  "id": "systematic-quantitative-logic-model-01002psp412104",
+  "title": "Systematic Analysis of Quantitative Logic Model Ensembles Predicts Drug Combination Effects on Cell Signaling Networks",
+  "title_ko": "간암 억제제 조합의 효과를 예측하는 논리 모형",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "M K Morris et al. (2016), Systematic Analysis of Quantitative Logic Model Ensembles Predicts Drug Combination Effects on Cell Signaling Networks, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "M K Morris",
+      "D C Clarke",
+      "L C Osimiri",
+      "D A Lauffenburger"
+    ],
+    "year": 2016,
+    "doi": "10.1002/psp4.12104",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12104",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:27567007 · PMC5080650 · Methods and results, Figs. 4–5, Supplementary PSP4-5-544-s006 panels a,b gates 1–5"
+  },
+  "biological_context": "A major challenge in developing anticancer therapies is determining the efficacies of drugs and their combinations in physiologically relevant microenvironments. We describe here our application of \"constrained fuzzy logic\" (CFL) ensemble modeling of the intracellular signaling network for predicting inhibitor treatments that reduce the phospho-levels of key transcription factors downstream of growth factors and inflammatory cytokines representative of…",
+  "biological_context_ko": "혼합 논리 게이트를 통과하는 정확한 역치 조건을 구했다. 구성 모형의 입력부터 평균하면 각 모형의 출력을 모아 내린 판정과 달라질 수 있다.",
+  "mathematical_statement": "A major challenge in developing anticancer therapies is determining the efficacies of drugs and their combinations in physiologically relevant microenvironments.",
+  "equations": [
+    "y=|input|ⁿ, K=kⁿ, f=g(1+K)y/(y+K), max(min(A,B),C)≤t ⇔ (A≤t 또는 B≤t) 및 C≤t."
+  ],
+  "open_question": "A major challenge in developing anticancer therapies is determining the efficacies of drugs and their combinations in physiologically relevant microenvironments.",
+  "open_question_ko": "간암 세포가 놓인 환경에 따라 단독·병용 억제제가 신호를 줄이는 조건을 어떻게 판별하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "g=K=1, y=1/3일 때 f=1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LiverInhibitorGates.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LiverInhibitorGates.lean"
+    ],
+    "certificate_script": "certificates/systematic-quantitative-logic-model-01002psp412104/verify.py",
+    "certificate_json": "certificates/systematic-quantitative-logic-model-01002psp412104/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major challenge in developing anticancer therapies is determining the efficacies of drugs and their combinations in physiologically relevant microenvironments.",
+      "label_ko": "간암 세포가 놓인 환경에 따라 단독·병용 억제제가 신호를 줄이는 조건을 어떻게 판별하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB72Analysis_v1.0.0.md",
+      "note": "혼합 논리 게이트를 통과하는 정확한 역치 조건을 구했다. 구성 모형의 입력부터 평균하면 각 모형의 출력을 모아 내린 판정과 달라질 수 있다. 피드백이 있는 전체 연결망에서 120개 모형의 환경별 출력을 재구성하고 관측과 대조하는 문제는 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "피드백이 있는 전체 연결망에서 120개 모형의 환경별 출력을 재구성하고 관측과 대조하는 문제는 남아 있다."
+    },
+    {
+      "id": "formal72",
+      "parent": "root",
+      "label": "LiverInhibitorGates",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LiverInhibitorGates.lean",
+      "note": "정규화 신호의 범위와 역산, 혼합 논리의 필요충분조건, 전체 모형 평균의 충분조건, 평균 순서에 따른 반례."
+    },
+    {
+      "id": "check72",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/systematic-quantitative-logic-model-01002psp412104/verify.py",
+      "note": "양·음의 입력에 대한 끝점과 도함수, 역함수, 평균의 비와 비의 평균이 역치에서 갈리는 사례."
+    },
+    {
+      "id": "analysis72",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB72Analysis_v1.0.0.md",
+      "note": "혼합 논리 게이트를 통과하는 정확한 역치 조건을 구했다. 구성 모형의 입력부터 평균하면 각 모형의 출력을 모아 내린 판정과 달라질 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.12104",
+    "upstream_url": "https://doi.org/10.1002/psp4.12104",
+    "note": "혼합 논리 게이트를 통과하는 정확한 역치 조건을 구했다. 구성 모형의 입력부터 평균하면 각 모형의 출력을 모아 내린 판정과 달라질 수 있다. docs/TrackB72Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "M K Morris et al. (2016), Systematic Analysis of Quantitative Logic Model Ensembles Predicts Drug Combination Effects on Cell Signaling Networks, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "M K Morris",
+        "D C Clarke",
+        "L C Osimiri",
+        "D A Lauffenburger"
+      ],
+      "year": 2016,
+      "doi": "10.1002/psp4.12104",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.12104",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:27567007"
+    },
+    "original_question": "A major challenge in developing anticancer therapies is determining the efficacies of drugs and their combinations in physiologically relevant microenvironments.",
+    "original_statement": "A major challenge in developing anticancer therapies is determining the efficacies of drugs and their combinations in physiologically relevant microenvironments.",
+    "location": "PMC5080650 · Methods and results, Figs. 4–5, Supplementary PSP4-5-544-s006 panels a,b gates 1–5",
+    "scope": "정규화된 부호 입력, 양의 지수와 반포화 상수, 비음 이득과 영 이득, AND·OR 혼합 게이트, 모형 120개 평균의 50% 및 관측 40% 감소와 전체 환경별 효능 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5080650/",
+    "source_sha256": "1a7ae414b86d71da207359b3bf1bd362ca5455909b1a763cdfdcc82d51a9f103",
+    "impact": {
+      "citations": 27,
+      "rcr": 0.8211233503326248,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=27567007",
+      "provider": "NIH iCite",
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "original_api_sha256": "05305a96f0f1c1b744be26e0f09be4143bf20f3015a61836ec6caf22705efe52",
+    "supplement": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5080650.1/PSP4-5-544-s006.pdf",
+      "sha256": "d9cefdc54a6bd0d975c5fc55678ef1343114082377673c170e8c5c96e113f657"
+    },
+    "analysis": "docs/TrackB72Analysis_v1.0.0.md",
+    "remaining": "피드백이 있는 전체 연결망에서 120개 모형의 환경별 출력을 재구성하고 관측과 대조하는 문제는 남아 있다.",
+    "formal_scope": "정규화 신호의 범위와 역산, 혼합 논리의 필요충분조건, 전체 모형 평균의 충분조건, 평균 순서에 따른 반례.",
+    "certificate_scope": "양·음의 입력에 대한 끝점과 도함수, 역함수, 평균의 비와 비의 평균이 역치에서 갈리는 사례.",
+    "study_type": "기존 억제 게이트의 재검증과 모형 평균의 한계 분석이다. 원문 식 자체에서 확인된 부호 오식은 없다.",
+    "reasoning": "혼합 논리 게이트를 통과하는 정확한 역치 조건을 구했다. 구성 모형의 입력부터 평균하면 각 모형의 출력을 모아 내린 판정과 달라질 수 있다."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "single-reaction-diffusion-equation-nalpcbi1007590",
+  "title": "A single reaction-diffusion equation for the multifarious eruptions of urticaria",
+  "title_ko": "두드러기 팽진의 확산 반경과 히스타민 저장량",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Sungrim Seirin-Lee et al. (2020), A single reaction-diffusion equation for the multifarious eruptions of urticaria, PLoS computational biology",
+    "authors": [
+      "Sungrim Seirin-Lee",
+      "Yuhki Yanase",
+      "Shunsuke Takahagi",
+      "Michihiro Hide"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pcbi.1007590",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1007590",
+    "target_ref": "PLoS computational biology · PMID:31940345 · PMC6961880 · Eq. 1, Methods mast-cell release, quantitative analysis Eqs. 2–5 and S2 Fig"
+  },
+  "biological_context": "Urticaria is a common skin disorder characterized by the rapid appearance and disappearance of local skin edema and flares with itching. It is characterized by various macroscopic skin eruptions unique to patients and/or subtypes of urticaria with respect to shape, size, color, and/or duration of eruptions.",
+  "biological_context_ko": "점원 확산에서 팽진 반경이 최대가 되는 시각과 크기를 정확히 구했다. 원문 방출식의 세포 내 농도 항에 빠진 시간 미분을 앞선 차분식으로 복원했다.",
+  "mathematical_statement": "To explain the multifarious eruptions of urticaria, we developed a single reaction-diffusion model suggesting the self-activation and self-inhibition regulation of histamine release from mast cells.",
+  "equations": [
+    "A=M/(4πDuᵣ), (r−r₀)²=4Dt log(A/t), 0<t≤A. −du_cell/dt=γu (고갈 전 방출 성분)."
+  ],
+  "open_question": "Nevertheless, the mechanism underlying multifarious eruptions in urticaria is largely unknown.",
+  "open_question_ko": "두드러기 팽진의 확산과 다양한 모양은 히스타민의 방출·고갈·억제로 어떻게 설명되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "D=1,A=2,t=1에서 반경 증가분은 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WhealReservoirFront.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WhealReservoirFront.lean"
+    ],
+    "certificate_script": "certificates/single-reaction-diffusion-equation-nalpcbi1007590/verify.py",
+    "certificate_json": "certificates/single-reaction-diffusion-equation-nalpcbi1007590/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Nevertheless, the mechanism underlying multifarious eruptions in urticaria is largely unknown.",
+      "label_ko": "두드러기 팽진의 확산과 다양한 모양은 히스타민의 방출·고갈·억제로 어떻게 설명되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB72Analysis_v1.0.0.md",
+      "note": "점원 확산에서 팽진 반경이 최대가 되는 시각과 크기를 정확히 구했다. 원문 방출식의 세포 내 농도 항에 빠진 시간 미분을 앞선 차분식으로 복원했다. 유한 영역의 활성화·억제와 고갈을 포함한 식 1에서 고리·다형 발진의 전체 유형과 매개변수 대응은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "유한 영역의 활성화·억제와 고갈을 포함한 식 1에서 고리·다형 발진의 전체 유형과 매개변수 대응은 남아 있다."
+    },
+    {
+      "id": "formal72",
+      "parent": "root",
+      "label": "WhealReservoirFront",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WhealReservoirFront.lean",
+      "note": "로그 부등식으로 전역 최대 상한과 달성 시각, 저장량 차분의 부호, 미분을 생략했을 때의 반례를 증명했다."
+    },
+    {
+      "id": "check72",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/single-reaction-diffusion-equation-nalpcbi1007590/verify.py",
+      "note": "2차원 열방정식과 질량 보존, 역치 등위선, 반경 제곱의 기울기·곡률·최댓값과 고갈 전 유량."
+    },
+    {
+      "id": "analysis72",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB72Analysis_v1.0.0.md",
+      "note": "점원 확산에서 팽진 반경이 최대가 되는 시각과 크기를 정확히 구했다. 원문 방출식의 세포 내 농도 항에 빠진 시간 미분을 앞선 차분식으로 복원했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1007590",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1007590",
+    "note": "점원 확산에서 팽진 반경이 최대가 되는 시각과 크기를 정확히 구했다. 원문 방출식의 세포 내 농도 항에 빠진 시간 미분을 앞선 차분식으로 복원했다. docs/TrackB72Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sungrim Seirin-Lee et al. (2020), A single reaction-diffusion equation for the multifarious eruptions of urticaria, PLoS computational biology",
+      "authors": [
+        "Sungrim Seirin-Lee",
+        "Yuhki Yanase",
+        "Shunsuke Takahagi",
+        "Michihiro Hide"
+      ],
+      "year": 2020,
+      "doi": "10.1371/journal.pcbi.1007590",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1007590",
+      "target_ref": "PLoS computational biology · PMID:31940345"
+    },
+    "original_question": "Nevertheless, the mechanism underlying multifarious eruptions in urticaria is largely unknown.",
+    "original_statement": "To explain the multifarious eruptions of urticaria, we developed a single reaction-diffusion model suggesting the self-activation and self-inhibition regulation of histamine release from mast cells.",
+    "location": "PMC6961880 · Eq. 1, Methods mast-cell release, quantitative analysis Eqs. 2–5 and S2 Fig",
+    "scope": "비음 방출, 고갈 전·경계·이후, 양의 확산과 역치, 2차원 점원 주입의 전 시간 및 관측 속도 기준, 활성화·억제 비선형 피부 발진 전체 형태 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6961880/",
+    "source_sha256": "be4acbaa75a594a4a983b34213b6e2fcb0f0c49b63cca7a872607e8bb6065b70",
+    "impact": {
+      "citations": 11,
+      "rcr": 0.8257413878785338,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=31940345",
+      "provider": "NIH iCite",
+      "accessed": "2026-12-21"
+    },
+    "bucket": "skin_derm",
+    "original_api_sha256": "8e4615978dd2483dcaa4d26933addcb0c52f4ce90ba75b263223218612d47963",
+    "analysis": "docs/TrackB72Analysis_v1.0.0.md",
+    "remaining": "유한 영역의 활성화·억제와 고갈을 포함한 식 1에서 고리·다형 발진의 전체 유형과 매개변수 대응은 남아 있다.",
+    "formal_scope": "로그 부등식으로 전역 최대 상한과 달성 시각, 저장량 차분의 부호, 미분을 생략했을 때의 반례를 증명했다.",
+    "certificate_scope": "2차원 열방정식과 질량 보존, 역치 등위선, 반경 제곱의 기울기·곡률·최댓값과 고갈 전 유량.",
+    "study_type": "원문 확산해의 재검증과 방법 절 기호 보정이다. 새 환자 진단 기준은 아니다.",
+    "reasoning": "점원 확산에서 팽진 반경이 최대가 되는 시각과 크기를 정확히 구했다. 원문 방출식의 세포 내 농도 항에 빠진 시간 미분을 앞선 차분식으로 복원했다."
+  }
+}

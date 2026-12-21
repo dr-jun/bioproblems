@@ -1,0 +1,140 @@
+{
+  "id": "inference-clonal-selection-cancer-ormaticsbtz392",
+  "title": "Inference of clonal selection in cancer populations using single-cell sequencing data",
+  "title_ko": "종양의 계통수에서 후속 분열을 고려한 상대 증식률 복원",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology",
+    "evolution"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Pavel Skums et al. (2019), Inference of clonal selection in cancer populations using single-cell sequencing data, Bioinformatics (Oxford, England)",
+    "authors": [
+      "Pavel Skums",
+      "Viachaslau Tsyvina",
+      "Alex Zelikovsky"
+    ],
+    "year": 2019,
+    "doi": "10.1093/bioinformatics/btz392",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btz392",
+    "target_ref": "Bioinformatics (Oxford, England) · PMID:31510696 · PMC6612866 · Sections 2.1–2.3, Eqs. 1–13, Proposition 1"
+  },
+  "biological_context": "Intra-tumor heterogeneity is one of the major factors influencing cancer progression and treatment outcome. However, evolutionary dynamics of cancer clone populations remain poorly understood.",
+  "biological_context_ko": "후속 분열 때 부모와 자식의 잔존 비율이 다르면 식 8의 근삿값은 정확한 최적값이 아니다. 잔존 비율 보정식을 구하고, 원문의 결합 우도에 대해 유한한 순서·간격 비교와 볼록 최적화로 최댓값과 비달성 조건을 구분했다.",
+  "mathematical_statement": "However, evolutionary dynamics of cancer clone populations remain poorly understood.",
+  "equations": [
+    "xᵢ(T)/xₚ(T)=[ε/(1−ε)] exp((fᵢ−fₚ)(T−tᵢ)) Cᵢ/Cₚ."
+  ],
+  "open_question": "However, evolutionary dynamics of cancer clone populations remain poorly understood.",
+  "open_question_ko": "단일세포 표본과 종양 계통수에서 사건 순서와 클론별 상대 증식률을 어떤 조건에서 최대로 그럴듯하게 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ε=1/100에서 후속 분열로 부모가 99/100만 남으면 무보정 비는 100/99, 보정 후에는 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CloneOddsAfterSplits.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CloneOddsAfterSplits.lean"
+    ],
+    "certificate_script": "certificates/inference-clonal-selection-cancer-ormaticsbtz392/verify.py",
+    "certificate_json": "certificates/inference-clonal-selection-cancer-ormaticsbtz392/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, evolutionary dynamics of cancer clone populations remain poorly understood.",
+      "label_ko": "단일세포 표본과 종양 계통수에서 사건 순서와 클론별 상대 증식률을 어떤 조건에서 최대로 그럴듯하게 복원할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB72Analysis_v1.0.0.md",
+      "note": "후속 분열 때 부모와 자식의 잔존 비율이 다르면 식 8의 근삿값은 정확한 최적값이 아니다. 잔존 비율 보정식을 구하고, 원문의 결합 우도에 대해 유한한 순서·간격 비교와 볼록 최적화로 최댓값과 비달성 조건을 구분했다. "
+    },
+    {
+      "id": "formal72",
+      "parent": "root",
+      "label": "CloneOddsAfterSplits",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CloneOddsAfterSplits.lean",
+      "note": "상대비의 변화율, 분열 시 질량 보존, 잔존율 역산의 필요충분조건, 형제 클론 반례, 정수 간격 반례와 정보행렬의 분산 항등식."
+    },
+    {
+      "id": "check72",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/inference-clonal-selection-cancer-ormaticsbtz392/verify.py",
+      "note": "형제 두 개의 표본 우도 개선, 연속 구간 비율, 보정식, 사건률 최적화의 삼차식과 포아송 질량비."
+    },
+    {
+      "id": "analysis72",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB72Analysis_v1.0.0.md",
+      "note": "후속 분열 때 부모와 자식의 잔존 비율이 다르면 식 8의 근삿값은 정확한 최적값이 아니다. 잔존 비율 보정식을 구하고, 원문의 결합 우도에 대해 유한한 순서·간격 비교와 볼록 최적화로 최댓값과 비달성 조건을 구분했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1093/bioinformatics/btz392",
+    "upstream_url": "https://doi.org/10.1093/bioinformatics/btz392",
+    "note": "후속 분열 때 부모와 자식의 잔존 비율이 다르면 식 8의 근삿값은 정확한 최적값이 아니다. 잔존 비율 보정식을 구하고, 원문의 결합 우도에 대해 유한한 순서·간격 비교와 볼록 최적화로 최댓값과 비달성 조건을 구분했다. docs/TrackB72Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Pavel Skums et al. (2019), Inference of clonal selection in cancer populations using single-cell sequencing data, Bioinformatics (Oxford, England)",
+      "authors": [
+        "Pavel Skums",
+        "Viachaslau Tsyvina",
+        "Alex Zelikovsky"
+      ],
+      "year": 2019,
+      "doi": "10.1093/bioinformatics/btz392",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/bioinformatics/btz392",
+      "target_ref": "Bioinformatics (Oxford, England) · PMID:31510696"
+    },
+    "original_question": "However, evolutionary dynamics of cancer clone populations remain poorly understood.",
+    "original_statement": "However, evolutionary dynamics of cancer clone populations remain poorly understood.",
+    "location": "PMC6612866 · Sections 2.1–2.3, Eqs. 1–13, Proposition 1",
+    "scope": "유한 계통수, 0<ε<1, 순서·양의 시간 간격, 양수 및 0 관측, 사건별 분배와 연속 동역학, 식 6의 축약 우도와 전체 식 5를 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6612866/",
+    "source_sha256": "65915a40a17e4e89b60d8622ce0fcc87b4c7909afd59c4c3fab6cbaeece79820",
+    "impact": {
+      "citations": 16,
+      "rcr": 0.47442199580737776,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=31510696",
+      "provider": "NIH iCite",
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "original_api_sha256": "6e74f6a38e131240a1dbabedf2990c8654746b254102f0f9cbab44d20d05688a",
+    "analysis": "docs/TrackB72Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "상대비의 변화율, 분열 시 질량 보존, 잔존율 역산의 필요충분조건, 형제 클론 반례, 정수 간격 반례와 정보행렬의 분산 항등식.",
+    "certificate_scope": "형제 두 개의 표본 우도 개선, 연속 구간 비율, 보정식, 사건률 최적화의 삼차식과 포아송 질량비.",
+    "study_type": "원문 명제 1이 설명한 근사를 감사하고 식 5의 결합 최대우도 문제에 대한 별도 해법을 제시했다. 환자의 진짜 사건 순서를 유일하게 알아낸다는 주장이 아니다.",
+    "reasoning": "후속 분열 때 부모와 자식의 잔존 비율이 다르면 식 8의 근삿값은 정확한 최적값이 아니다. 잔존 비율 보정식을 구하고, 원문의 결합 우도에 대해 유한한 순서·간격 비교와 볼록 최적화로 최댓값과 비달성 조건을 구분했다."
+  }
+}
