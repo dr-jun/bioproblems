@@ -1,0 +1,144 @@
+{
+  "id": "evolution-resistance-targeted-anti-cancer-nalpcbi1000557",
+  "title": "Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies",
+  "title_ko": "암세포의 약제 내성 발생과 치료 중단 구간의 영향",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology",
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Foo J & Michor F (2009), Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies, PLoS computational biology",
+    "authors": [
+      "Foo J",
+      "Michor F"
+    ],
+    "year": 2009,
+    "doi": "10.1371/journal.pcbi.1000557",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1000557",
+    "target_ref": "PLoS computational biology · PMID:19893626 · PMC2766072 · Stochastic process, Eqs. 1–19 and Figs. 6–10"
+  },
+  "biological_context": "The discovery of small molecules targeted to specific oncogenic pathways has revolutionized anti-cancer therapy. However, such therapy often fails due to the evolution of acquired resistance.",
+  "biological_context_ko": "내성 세포의 출생률과 사멸률을 바꾸어 쓴 식 13 직전의 소멸 확률을 보정했다. 원문의 포아송 근사와 별도로 첫 사건에서 출발해 일정별 확률을 계산하는 방법을 얻었다.",
+  "mathematical_statement": "One long-standing question in clinical cancer research is the identification of optimum therapeutic administration strategies so that the risk of resistance is minimized. In this paper, we investigate optimal drug dosing schedules to prevent, or at least delay, the emergence of resistance.",
+  "equations": [
+    "F(z)=d+b[(1−u)z²+ue z]−(b+d)z, P=1−zᴹeᴶ."
+  ],
+  "open_question": "One long-standing question in clinical cancer research is the identification of optimum therapeutic administration strategies so that the risk of resistance is minimized.",
+  "open_question_ko": "연속 또는 주기적으로 약물을 투입하는 분지 모형에서 내성 계통의 생존 위험을 최소화하는 일정과 조건부 크기를 줄이는 일정은 어떻게 다른가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "b=2, d=3, u=1/2, e=0이면 z=(5−√13)/2가 0과 1 사이의 근이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerBranchingExtinction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerBranchingExtinction.lean"
+    ],
+    "certificate_script": "certificates/evolution-resistance-targeted-anti-cancer-nalpcbi1000557/verify.py",
+    "certificate_json": "certificates/evolution-resistance-targeted-anti-cancer-nalpcbi1000557/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "One long-standing question in clinical cancer research is the identification of optimum therapeutic administration strategies so that the risk of resistance is minimized.",
+      "label_ko": "연속 또는 주기적으로 약물을 투입하는 분지 모형에서 내성 계통의 생존 위험을 최소화하는 일정과 조건부 크기를 줄이는 일정은 어떻게 다른가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB74Analysis_v1.0.0.md",
+      "note": "내성 세포의 출생률과 사멸률을 바꾸어 쓴 식 13 직전의 소멸 확률을 보정했다. 원문의 포아송 근사와 별도로 첫 사건에서 출발해 일정별 확률을 계산하는 방법을 얻었다. 원문의 모든 연속 독성 제약 곡선에 대한 전역 최소점, 부분 내성에서의 조건부 성장과 검출 지연의 최적화는 미결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 모든 연속 독성 제약 곡선에 대한 전역 최소점, 부분 내성에서의 조건부 성장과 검출 지연의 최적화는 미결이다."
+    },
+    {
+      "id": "formal74",
+      "parent": "root",
+      "label": "CancerBranchingExtinction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CancerBranchingExtinction.lean",
+      "note": "분지 과정의 고정점과 유일성, 소멸 확률의 임계 분기·인쇄식 반례·초기 내성 보정, 주기식과 두 일정의 순위 판정."
+    },
+    {
+      "id": "check74",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/evolution-resistance-targeted-anti-cancer-nalpcbi1000557/verify.py",
+      "note": "첫 사건 다항식과 행렬 전달식, 임계 구간 극한, 주기 합과 조건부 위험의 비교에 쓰이는 항등식."
+    },
+    {
+      "id": "analysis74",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB74Analysis_v1.0.0.md",
+      "note": "내성 세포의 출생률과 사멸률을 바꾸어 쓴 식 13 직전의 소멸 확률을 보정했다. 원문의 포아송 근사와 별도로 첫 사건에서 출발해 일정별 확률을 계산하는 방법을 얻었다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1000557",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1000557",
+    "note": "내성 세포의 출생률과 사멸률을 바꾸어 쓴 식 13 직전의 소멸 확률을 보정했다. 원문의 포아송 근사와 별도로 첫 사건에서 출발해 일정별 확률을 계산하는 방법을 얻었다. docs/TrackB74Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Foo J & Michor F (2009), Evolution of resistance to targeted anti-cancer therapies during continuous and pulsed administration strategies, PLoS computational biology",
+      "authors": [
+        "Foo J",
+        "Michor F"
+      ],
+      "year": 2009,
+      "doi": "10.1371/journal.pcbi.1000557",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1000557",
+      "target_ref": "PLoS computational biology · PMID:19893626"
+    },
+    "original_question": "One long-standing question in clinical cancer research is the identification of optimum therapeutic administration strategies so that the risk of resistance is minimized.",
+    "original_statement": "One long-standing question in clinical cancer research is the identification of optimum therapeutic administration strategies so that the risk of resistance is minimized. In this paper, we investigate optimal drug dosing schedules to prevent, or at least delay, the emergence of resistance.",
+    "location": "PMC2766072 · Stochastic process, Eqs. 1–19 and Figs. 6–10",
+    "scope": "민감군 M개와 초기 내성군, 돌연변이 확률 0≤u≤1, 음이 아닌 구간별 출생·사멸률, 연속·휴약·주기 치료, 최초 출현·관찰 시점의 내성·조건부 크기·독성 제약별 최적화 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2766072/",
+    "source_sha256": "3c2fece974f5efadbb70867ac78b62930901703708d1d9f8e04ba2de8e3fcde2",
+    "impact": {
+      "citations": 96,
+      "rcr": 1.9248756746230284,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=19893626"
+    },
+    "analysis": "docs/TrackB74Analysis_v1.0.0.md",
+    "remaining": "원문의 모든 연속 독성 제약 곡선에 대한 전역 최소점, 부분 내성에서의 조건부 성장과 검출 지연의 최적화는 미결이다.",
+    "formal_scope": "분지 과정의 고정점과 유일성, 소멸 확률의 임계 분기·인쇄식 반례·초기 내성 보정, 주기식과 두 일정의 순위 판정.",
+    "certificate_scope": "첫 사건 다항식과 행렬 전달식, 임계 구간 극한, 주기 합과 조건부 위험의 비교에 쓰이는 항등식.",
+    "study_type": "기존 내성군의 소멸 확률은 원식에 대한 반례와 보정이다. 구간별 확률생성함수 계산은 논문의 기대 분열 수 근사와 구별한다.",
+    "reasoning": "내성 세포의 출생률과 사멸률을 바꾸어 쓴 식 13 직전의 소멸 확률을 보정했다. 원문의 포아송 근사와 별도로 첫 사건에서 출발해 일정별 확률을 계산하는 방법을 얻었다."
+  }
+}

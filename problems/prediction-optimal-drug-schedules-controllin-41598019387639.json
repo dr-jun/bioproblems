@@ -1,0 +1,151 @@
+{
+  "id": "prediction-optimal-drug-schedules-controllin-41598019387639",
+  "title": "Prediction of Optimal Drug Schedules for Controlling Autophagy",
+  "title_ko": "세포의 자가포식 목표를 유지할 수 있는 약물 조합의 한계",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Shirin A et al. (2019), Prediction of Optimal Drug Schedules for Controlling Autophagy, Scientific reports",
+    "authors": [
+      "Shirin A",
+      "Klickstein IS",
+      "Feng S",
+      "Lin YT",
+      "Hlavacek WS",
+      "Sorrentino F"
+    ],
+    "year": 2019,
+    "doi": "10.1038/s41598-019-38763-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-019-38763-9",
+    "target_ref": "Scientific reports · PMID:30723233 · PMC6363771 · Eqs. 1a–f, 2–6, Figs. 3–5"
+  },
+  "biological_context": "The effects of molecularly targeted drug perturbations on cellular activities and fates are difficult to predict using intuition alone because of the complex behaviors of cellular regulatory networks. An approach to overcoming this problem is to develop mathematical models for predicting drug effects.",
+  "biological_context_ko": "표적 궤적에서 필요한 신호 크기를 역산하고 약물 조합과 무관하게 불가능한 목표 범위를 분리했다. 식 10의 평가점과 식 11의 비용 함수 표기를 식 8에 맞추어 보정했다.",
+  "mathematical_statement": "The effects of molecularly targeted drug perturbations on cellular activities and fates are difficult to predict using intuition alone because of the complex behaviors of cellular regulatory networks. An approach to overcoming this problem is to develop mathematical models for predicting drug effects.",
+  "equations": [
+    "g=[T²y″+T(k₂+k₄)y′+k₂k₄y]/[k₃−Ty′−k₄y], y=x₅, g=h₄₂(x₂)H(w₂)H(w₆)."
+  ],
+  "open_question": "Using a nonlinear ordinary differential equation (ODE) model that accounts for activating and inhibiting influences among protein and lipid kinases that regulate autophagy (MTORC1, ULK1, AMPK and VPS34) and methods guaranteed to find locally optimal control strategies, we find optimal drug dosing schedules (open-loop controllers) for each of six classes...",
+  "open_question_ko": "자가포식 소포의 개수를 목표 범위 안에 유지하려면 어떤 약물과 시간별 입력이 가능하며 총투입을 어떻게 최소화할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "T=δ=1이고 최종 농도 1, 농도 적분 2이면 총입력은 3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AutophagyScheduleBounds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AutophagyScheduleBounds.lean"
+    ],
+    "certificate_script": "certificates/prediction-optimal-drug-schedules-controllin-41598019387639/verify.py",
+    "certificate_json": "certificates/prediction-optimal-drug-schedules-controllin-41598019387639/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using a nonlinear ordinary differential equation (ODE) model that accounts for activating and inhibiting influences among protein and lipid kinases that regulate autophagy (MTORC1, ULK1, AMPK and VPS34) and methods guaranteed to find locally optimal control strategies, we find optimal drug dosing schedules (open-loop controllers) for each of six classes...",
+      "label_ko": "자가포식 소포의 개수를 목표 범위 안에 유지하려면 어떤 약물과 시간별 입력이 가능하며 총투입을 어떻게 최소화할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB74Analysis_v1.0.0.md",
+      "note": "표적 궤적에서 필요한 신호 크기를 역산하고 약물 조합과 무관하게 불가능한 목표 범위를 분리했다. 식 10의 평가점과 식 11의 비용 함수 표기를 식 8에 맞추어 보정했다. 원문 각 단독·병용 약물에서 역산한 신호를 실제 상류 조절망이 만들 수 있는지와 상태 제약 아래 총비용 전역 최적성은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문 각 단독·병용 약물에서 역산한 신호를 실제 상류 조절망이 만들 수 있는지와 상태 제약 아래 총비용 전역 최적성은 남아 있다."
+    },
+    {
+      "id": "formal74",
+      "parent": "root",
+      "label": "AutophagyScheduleBounds",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AutophagyScheduleBounds.lean",
+      "note": "목표 띠의 적분 상하한, 신호 역산식과 곱 상한, 노출·잔량별 비용, 상수 상태 반례와 선형 보간."
+    },
+    {
+      "id": "check74",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/prediction-optimal-drug-schedules-controllin-41598019387639/verify.py",
+      "note": "역산과 정상값, 일정 입력의 농도 전달식, 제거량 보존 및 두 절점에서의 미분·적분식."
+    },
+    {
+      "id": "analysis74",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB74Analysis_v1.0.0.md",
+      "note": "표적 궤적에서 필요한 신호 크기를 역산하고 약물 조합과 무관하게 불가능한 목표 범위를 분리했다. 식 10의 평가점과 식 11의 비용 함수 표기를 식 8에 맞추어 보정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-019-38763-9",
+    "upstream_url": "https://doi.org/10.1038/s41598-019-38763-9",
+    "note": "표적 궤적에서 필요한 신호 크기를 역산하고 약물 조합과 무관하게 불가능한 목표 범위를 분리했다. 식 10의 평가점과 식 11의 비용 함수 표기를 식 8에 맞추어 보정했다. docs/TrackB74Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Shirin A et al. (2019), Prediction of Optimal Drug Schedules for Controlling Autophagy, Scientific reports",
+      "authors": [
+        "Shirin A",
+        "Klickstein IS",
+        "Feng S",
+        "Lin YT",
+        "Hlavacek WS",
+        "Sorrentino F"
+      ],
+      "year": 2019,
+      "doi": "10.1038/s41598-019-38763-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-019-38763-9",
+      "target_ref": "Scientific reports · PMID:30723233"
+    },
+    "original_question": "Using a nonlinear ordinary differential equation (ODE) model that accounts for activating and inhibiting influences among protein and lipid kinases that regulate autophagy (MTORC1, ULK1, AMPK and VPS34) and methods guaranteed to find locally optimal control strategies, we find optimal drug dosing schedules (open-loop controllers) for each of six classes...",
+    "original_statement": "The effects of molecularly targeted drug perturbations on cellular activities and fates are difficult to predict using intuition alone because of the complex behaviors of cellular regulatory networks. An approach to overcoming this problem is to develop mathematical models for predicting drug effects.",
+    "location": "PMC6363771 · Eqs. 1a–f, 2–6, Figs. 3–5",
+    "scope": "약물 6개 중 단독·쌍과 모든 부분집합, 비음 입력·농도 상한, 활성 비율 0–1, 목표 띠와 시간 제약, 총투입 최소화와 국소해·전역해 구분.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363771/",
+    "source_sha256": "a1815151a624a922111216b30bc9502ee63ebdcade4f1b70bf8e76209efcd4cf",
+    "impact": {
+      "citations": 18,
+      "rcr": 0.7308509340400605,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30723233"
+    },
+    "analysis": "docs/TrackB74Analysis_v1.0.0.md",
+    "remaining": "원문 각 단독·병용 약물에서 역산한 신호를 실제 상류 조절망이 만들 수 있는지와 상태 제약 아래 총비용 전역 최적성은 남아 있다.",
+    "formal_scope": "목표 띠의 적분 상하한, 신호 역산식과 곱 상한, 노출·잔량별 비용, 상수 상태 반례와 선형 보간.",
+    "certificate_scope": "역산과 정상값, 일정 입력의 농도 전달식, 제거량 보존 및 두 절점에서의 미분·적분식.",
+    "study_type": "원논문은 국소 최적 전략을 구한다. 여기서는 그 해를 비교하기 위한 필요조건을 도출하고 이산화 표기의 일관성을 감사했다.",
+    "reasoning": "표적 궤적에서 필요한 신호 크기를 역산하고 약물 조합과 무관하게 불가능한 목표 범위를 분리했다. 식 10의 평가점과 식 11의 비용 함수 표기를 식 8에 맞추어 보정했다."
+  }
+}

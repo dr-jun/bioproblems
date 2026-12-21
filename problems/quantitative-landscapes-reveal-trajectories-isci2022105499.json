@@ -1,0 +1,148 @@
+{
+  "id": "quantitative-landscapes-reveal-trajectories-isci2022105499",
+  "title": "Quantitative landscapes reveal trajectories of cell-state transitions associated with drug resistance in melanoma",
+  "title_ko": "흑색종 세포가 약물에 견디는 상태로 옮겨갈 확률",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Pillai M et al. (2022), Quantitative landscapes reveal trajectories of cell-state transitions associated with drug resistance in melanoma, iScience",
+    "authors": [
+      "Pillai M",
+      "Chen Z",
+      "Jolly MK",
+      "Li C"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.isci.2022.105499",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2022.105499",
+    "target_ref": "iScience · PMID:36425754 · PMC9678737 · Fig. 1C–F, STAR Methods Eqs. 1–3, transition action and probability"
+  },
+  "biological_context": "Drug resistance and tumor relapse in patients with melanoma is attributed to a combination of genetic and non-genetic mechanisms. Dedifferentiation, a common mechanism of non-genetic resistance in melanoma is characterized by the loss of melanocytic markers.",
+  "biological_context_ko": "표 2에서 첫 이동은 전이형 T가 가장 흔하다. 세 번 만에 U에 처음 도착하는 경로 중에는 M→T→N→U가 가장 유력하다. 횟수 제한을 풀고 개별 경로를 비교하면 M→U 직행이 더 크다.",
+  "mathematical_statement": "While various molecular attributes of de-differentiation have been identified, the transition dynamics remain poorly understood. Here, we construct cell-state transition landscapes, to quantify the stochastic dynamics driving phenotypic switching in melanoma based on its underlying regulatory network.",
+  "equations": [
+    "Pᵢⱼ=exp(−Sᵢⱼ)/Σₖ exp(−Sᵢₖ), Pr(τᵤ=n)=eᴹ Qⁿ⁻¹P_{·U}, Q=P_{비U,비U}."
+  ],
+  "open_question": "While various molecular attributes of de-differentiation have been identified, the transition dynamics remain poorly understood.",
+  "open_question_ko": "흑색종의 네 상태 전이행렬에서 멜라닌세포형 M이 미분화형 U에 도달할 때 어떤 경로가 가장 유력한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "작용값 0의 가중치는 작용값 1의 가중치보다 크다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MelanomaSwitchActions.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MelanomaSwitchActions.lean"
+    ],
+    "certificate_script": "certificates/quantitative-landscapes-reveal-trajectories-isci2022105499/verify.py",
+    "certificate_json": "certificates/quantitative-landscapes-reveal-trajectories-isci2022105499/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While various molecular attributes of de-differentiation have been identified, the transition dynamics remain poorly understood.",
+      "label_ko": "흑색종의 네 상태 전이행렬에서 멜라닌세포형 M이 미분화형 U에 도달할 때 어떤 경로가 가장 유력한가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB74Analysis_v1.0.0.md",
+      "note": "표 2에서 첫 이동은 전이형 T가 가장 흔하다. 세 번 만에 U에 처음 도착하는 경로 중에는 M→T→N→U가 가장 유력하다. 횟수 제한을 풀고 개별 경로를 비교하면 M→U 직행이 더 크다. 전체 유전자 조절망에서 각 작용을 다시 최소화하는 일과 다른 매개변수 집합·대체 내성 경로에서 동일한 순위가 유지되는지는 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 유전자 조절망에서 각 작용을 다시 최소화하는 일과 다른 매개변수 집합·대체 내성 경로에서 동일한 순위가 유지되는지는 남아 있다."
+    },
+    {
+      "id": "formal74",
+      "parent": "root",
+      "label": "MelanomaSwitchActions",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MelanomaSwitchActions.lean",
+      "note": "작용값의 행 정규화와 순서, 네 상태의 선도달 확률 연립식, 표 2의 다섯 단순 경로와 세 단계 내 되돌아오는 경로 비교."
+    },
+    {
+      "id": "check74",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-landscapes-reveal-trajectories-isci2022105499/verify.py",
+      "note": "인쇄 행렬의 확률 합, 단순 경로 전수 순위, 첫 도달 분포·평균, 잡음이 독립이어도 공분산이 생기는 선형 예."
+    },
+    {
+      "id": "analysis74",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB74Analysis_v1.0.0.md",
+      "note": "표 2에서 첫 이동은 전이형 T가 가장 흔하다. 세 번 만에 U에 처음 도착하는 경로 중에는 M→T→N→U가 가장 유력하다. 횟수 제한을 풀고 개별 경로를 비교하면 M→U 직행이 더 크다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.isci.2022.105499",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2022.105499",
+    "note": "표 2에서 첫 이동은 전이형 T가 가장 흔하다. 세 번 만에 U에 처음 도착하는 경로 중에는 M→T→N→U가 가장 유력하다. 횟수 제한을 풀고 개별 경로를 비교하면 M→U 직행이 더 크다. docs/TrackB74Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Pillai M et al. (2022), Quantitative landscapes reveal trajectories of cell-state transitions associated with drug resistance in melanoma, iScience",
+      "authors": [
+        "Pillai M",
+        "Chen Z",
+        "Jolly MK",
+        "Li C"
+      ],
+      "year": 2022,
+      "doi": "10.1016/j.isci.2022.105499",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.isci.2022.105499",
+      "target_ref": "iScience · PMID:36425754"
+    },
+    "original_question": "While various molecular attributes of de-differentiation have been identified, the transition dynamics remain poorly understood.",
+    "original_statement": "While various molecular attributes of de-differentiation have been identified, the transition dynamics remain poorly understood. Here, we construct cell-state transition landscapes, to quantify the stochastic dynamics driving phenotypic switching in melanoma based on its underlying regulatory network.",
+    "location": "PMC9678737 · Fig. 1C–F, STAR Methods Eqs. 1–3, transition action and probability",
+    "scope": "네 표현형과 방법에 언급된 다섯 상태, 유한 작용과 전이 가능성, 초기 분포와 장기 거동, 잡음·준위·경로 및 원래 조절망의 자료 의존성.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9678737/",
+    "source_sha256": "badefb3e0ef3f822f9145c84bb2b96f3d00771aa61cc1d08be9096e5fd5b9ead",
+    "impact": {
+      "citations": 22,
+      "rcr": 1.3785555176830564,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36425754"
+    },
+    "analysis": "docs/TrackB74Analysis_v1.0.0.md",
+    "remaining": "전체 유전자 조절망에서 각 작용을 다시 최소화하는 일과 다른 매개변수 집합·대체 내성 경로에서 동일한 순위가 유지되는지는 남아 있다.",
+    "formal_scope": "작용값의 행 정규화와 순서, 네 상태의 선도달 확률 연립식, 표 2의 다섯 단순 경로와 세 단계 내 되돌아오는 경로 비교.",
+    "certificate_scope": "인쇄 행렬의 확률 합, 단순 경로 전수 순위, 첫 도달 분포·평균, 잡음이 독립이어도 공분산이 생기는 선형 예.",
+    "study_type": "표 2가 주는 이산 전이 확률의 재검증이다. 작용 최소 경로, 정해진 단계의 첫 도달, 길이 자유인 개별 이산 경로를 분리했다.",
+    "reasoning": "표 2에서 첫 이동은 전이형 T가 가장 흔하다. 세 번 만에 U에 처음 도착하는 경로 중에는 M→T→N→U가 가장 유력하다. 횟수 제한을 풀고 개별 경로를 비교하면 M→U 직행이 더 크다."
+  }
+}
