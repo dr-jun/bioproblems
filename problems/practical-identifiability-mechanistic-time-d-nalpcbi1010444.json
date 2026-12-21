@@ -1,0 +1,110 @@
+{
+  "id": "practical-identifiability-mechanistic-time-d-nalpcbi1010444",
+  "title": "Practical identifiability analysis of a mechanistic model for the time to distant metastatic relapse and its application to renal cell carcinoma",
+  "title_ko": "전이 재발시간 분포에서 성장률과 전파율을 구분하는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Álvarez-Arenas A et al. (2022), Practical identifiability analysis of a mechanistic model for the time to distant metastatic relapse and its application to renal cell carcinoma, PLoS computational biology",
+    "authors": [
+      "Álvarez-Arenas A",
+      "Souleyreau W",
+      "Emanuelli A",
+      "Cooley LS",
+      "Bernhard JC",
+      "Bikfalvi A",
+      "Benzekry S"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1010444",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1010444",
+    "target_ref": "PLoS computational biology · PMID:36007057 · PMC9451098, Eqs. 1, 2 and 10, TTR definition and Fig. 2 · 5 · RCR 0.31"
+  },
+  "biological_context": "Distant metastasis-free survival (DMFS) curves are widely used in oncology. They are classically analyzed using the Kaplan-Meier estimator or agnostic statistical models from survival analysis.",
+  "biological_context_ko": "종양 분야 원논문(Álvarez-Arenas A et al. (2022), Practical identifiability analysis of a mechanistic model for the time to distant metastatic relapse and its application to renal cell carcinoma, PLoS computational biology)에서 다룬 생물학·임상 모델링 난제입니다. 원문 맥락: Distant metastasis-free survival (DMFS) curves are widely used in oncology. They are classically analyzed using the Kaplan-Meier estimator or agnostic statistical models from survival analysis.",
+  "mathematical_statement": "They are classically analyzed using the Kaplan-Meier estimator or agnostic statistical models from survival analysis. Here we report on a method to extract more information from DMFS curves using a mathematical model of primary tumor growth and metastatic dissemination.",
+  "equations": [
+    "K=10¹², β=α/log K",
+    "N(t)=(μ/α)G(αt)",
+    "B=log μ−log α"
+  ],
+  "open_question": "We studied the practical identifiability of these parameters and found that including the percentage of patients with metastasis at diagnosis was critical to ensure robust estimation.",
+  "open_question_ko": "원 논문에서 제기·정식화된 핵심 미해결 목표: We studied the practical identifiability of these parameters and found that including the percentage of patients with metastasis at diagnosis was critical to ensure robust estimation.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "RelapseAtomRecovery.nonvacuous · 지연시간이 0이 되는 필요충분조건, 검출 문턱 반례와 조건부 생존확률의 정규화, 두 집단을 이용한 선형 복원의 유일성을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RelapseAtomRecovery.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RelapseAtomRecovery.lean"
+    ],
+    "certificate_script": "certificates/practical-identifiability-mechanistic-time-d-nalpcbi1010444/verify.py",
+    "certificate_json": "certificates/practical-identifiability-mechanistic-time-d-nalpcbi1010444/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We studied the practical identifiability of these parameters and found that including the percentage of patients with metastasis at diagnosis was critical to ensure robust estimati",
+      "label_ko": "전이 재발시간 분포에서 성장률과 전파율을 구분하는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB64Analysis_v1.0.0.md",
+      "note": "두 개의 진단 부피 집단에서 재발시간 전체 분포를 알면 성장과 전파의 로그정규 모수 네 개를 복원할 수 있다. 진단 시점과 무한 시간의 확률질량을 분리했다. 식 2의 무조건 생존함수는 S(0)=1−Pr(T=0)이다. 진단 당시 전이가 없는 집단에 조건을 걸어야 1이 된다. 기대 개수 1/2는 양수이나 최초 검출 문턱 1 미만이므로 식 10 앞의 >0과 ≥1 기준을 구별했다. 유한 표본과 추적 중단 아래의 추정 오차 및 원논문의 실제 추정 안정성 비교는 남는다. 식별가능성 결과는 두 집단과 전체 분포를 가정한다."
+    },
+    {
+      "id": "B64math",
+      "parent": "root",
+      "label": "RelapseAtomRecovery",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RelapseAtomRecovery.lean",
+      "note": "지연시간이 0이 되는 필요충분조건, 검출 문턱 반례와 조건부 생존확률의 정규화, 두 집단을 이용한 선형 복원의 유일성을 증명했다."
+    },
+    {
+      "id": "B64sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/practical-identifiability-mechanistic-time-d-nalpcbi1010444/verify.py",
+      "note": "성장곡선 시간 변환과 역함수, 두 집단 복원식 및 로그분산 분해를 대조했다."
+    },
+    {
+      "id": "B64gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "유한 표본과 추적 중단 아래의 추정 오차 및 원논문의 실제 추정 안정성 비교는 남는다. 식별가능성 결과는 두 집단과 전체 분포를 가정한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1010444",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1010444",
+    "note": "두 개의 진단 부피 집단에서 재발시간 전체 분포를 알면 성장과 전파의 로그정규 모수 네 개를 복원할 수 있다. 진단 시점과 무한 시간의 확률질량을 분리했다. 식 2의 무조건 생존함수는 S(0)=1−Pr(T=0)이다. 진단 당시 전이가 없는 집단에 조건을 걸어야 1이 된다. 기대 개수 1/2는 양수이나 최초 검출 문턱 1 미만이므로 식 10 앞의 >0과 ≥1 기준을 구별했다. 유한 표본과 추적 중단 아래의 추정 오차 및 원논문의 실제 추정 안정성 비교는 남는다. 식별가능성 결과는 두 집단과 전체 분포를 가정한다. docs/TrackB64Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21"
+}

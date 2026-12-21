@@ -1,0 +1,106 @@
+{
+  "id": "simulation-protein-shedding-kinetics-04137cins35374",
+  "title": "Simulation of the Protein-Shedding Kinetics of a Fully Vascularized Tumor",
+  "title_ko": "종양에서 나온 단백질이 혈관으로 이동할 때의 질량 보존",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Hermann B Frieboes et al. (2015), Simulation of the Protein-Shedding Kinetics of a Fully Vascularized Tumor, Cancer informatics",
+    "authors": [
+      "Hermann B Frieboes",
+      "Louis T Curtis",
+      "Min Wu",
+      "Kian Kani",
+      "Parag Mallick"
+    ],
+    "year": 2015,
+    "doi": "10.4137/CIN.S35374",
+    "arxiv": null,
+    "url": "https://doi.org/10.4137/CIN.S35374",
+    "target_ref": "Cancer informatics · PMID:26715830 · PMC4687979, protein steady-state equation after Eq. 5 and zero Neumann boundary · 8 · RCR 0.23"
+  },
+  "biological_context": "Circulating biomarkers are of significant interest for cancer detection and treatment personalization. However, the biophysical processes that determine how proteins are shed from cancer cells or their microenvironment, diffuse through tissue, enter blood vasculature, and persist in circulation remain poorly understood.",
+  "biological_context_ko": "[종양] 원논문(Hermann B Frieboes et al., 2015) 생물학·임상 맥락: Circulating biomarkers are of significant interest for cancer detection and treatment personalization. However, the biophysical processes that determine how proteins are shed from cancer cells or their microenvironment, diffuse through tissue, enter blood vasculature, and persist in circulation remain poorly understood.",
+  "mathematical_statement": "However, the biophysical processes that determine how proteins are shed from cancer cells or their microenvironment, diffuse through tissue, enter blood vasculature, and persist in circulation remain poorly understood.",
+  "equations": [
+    "0=div(D∇P)+a(1−P)1Ω−b1ᵥ−dP",
+    "∂ₙP=0"
+  ],
+  "open_question": "However, the biophysical processes that determine how proteins are shed from cancer cells or their microenvironment, diffuse through tissue, enter blood vasculature, and persist in circulation remain poorly understood.",
+  "open_question_ko": "원 논문 미해결 질문: However, the biophysical processes that determine how proteins are shed from cancer cells or their microenvironment, diffuse through tissue, enter blood vasculature, and persist in circulation remain poorly understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "VesselSinkBalance.nonvacuous · 인쇄식의 음수 반례, 균일한 조건에서의 정확한 평형, 비례 제거식의 수지와 0–1 경계를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VesselSinkBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VesselSinkBalance.lean"
+    ],
+    "certificate_script": "certificates/simulation-protein-shedding-kinetics-04137cins35374/verify.py",
+    "certificate_json": "certificates/simulation-protein-shedding-kinetics-04137cins35374/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the biophysical processes that determine how proteins are shed from cancer cells or their microenvironment, diffuse through tissue, enter blood vasculature, and persist in",
+      "label_ko": "종양에서 나온 단백질이 혈관으로 이동할 때의 질량 보존",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB64Analysis_v1.0.0.md",
+      "note": "인쇄된 혈관 유입항이 일정량을 빼면 음의 단백질 농도가 생길 수 있다. 비음수 해에 필요한 조건과 농도에 비례해 제거하는 보정식의 범위를 구했다. 식 5 뒤 단백질 수지에서 순환항의 농도 인자가 없는 표기를 그대로 감사했다. 비례 제거는 물리적 대안이며 저자의 구현이나 의도라고 단정하지 않는다. 시간에 따라 바뀌는 혈관망과 조직 내 방출, 실제 혈중 잔류시간의 결합은 남는다."
+    },
+    {
+      "id": "B64math",
+      "parent": "root",
+      "label": "VesselSinkBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VesselSinkBalance.lean",
+      "note": "인쇄식의 음수 반례, 균일한 조건에서의 정확한 평형, 비례 제거식의 수지와 0–1 경계를 증명했다."
+    },
+    {
+      "id": "B64sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simulation-protein-shedding-kinetics-04137cins35374/verify.py",
+      "note": "두 식의 잔차, 음의 상수 해와 보정식에서 혈관 유입량이 증가하는 미분식을 확인했다."
+    },
+    {
+      "id": "B64gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "시간에 따라 바뀌는 혈관망과 조직 내 방출, 실제 혈중 잔류시간의 결합은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.4137/CIN.S35374",
+    "upstream_url": "https://doi.org/10.4137/CIN.S35374",
+    "note": "인쇄된 혈관 유입항이 일정량을 빼면 음의 단백질 농도가 생길 수 있다. 비음수 해에 필요한 조건과 농도에 비례해 제거하는 보정식의 범위를 구했다. 식 5 뒤 단백질 수지에서 순환항의 농도 인자가 없는 표기를 그대로 감사했다. 비례 제거는 물리적 대안이며 저자의 구현이나 의도라고 단정하지 않는다. 시간에 따라 바뀌는 혈관망과 조직 내 방출, 실제 혈중 잔류시간의 결합은 남는다. docs/TrackB64Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

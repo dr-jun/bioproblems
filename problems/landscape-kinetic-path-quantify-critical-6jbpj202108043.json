@@ -1,0 +1,105 @@
+{
+  "id": "landscape-kinetic-path-quantify-critical-6jbpj202108043",
+  "title": "Landscape and kinetic path quantify critical transitions in epithelial-mesenchymal transition",
+  "title_ko": "암세포가 상피 상태에서 벗어날 때 전이 경로와 조기 신호",
+  "discipline": "development",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Lang J et al. (2021), Landscape and kinetic path quantify critical transitions in epithelial-mesenchymal transition, Biophysical journal",
+    "authors": [
+      "Lang J",
+      "Nie Q",
+      "Li C"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.bpj.2021.08.043",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.bpj.2021.08.043",
+    "target_ref": "Biophysical journal · PMID:34480928 · PMC8553640, Eqs. 1–3, 6–11 and the 16-component EMT network · 32 · RCR 1.64"
+  },
+  "biological_context": "Epithelial-mesenchymal transition (EMT), a basic developmental process that might promote cancer metastasis, has been studied from various perspectives. Recently, the early warning theory has been used to anticipate critical transitions in EMT from mathematical modeling.",
+  "biological_context_ko": "발달 분야 원논문(Lang J et al. (2021), Landscape and kinetic path quantify critical transitions in epithelial-mesenchymal transition, Biophysical journal)에서 다룬 생물학·임상 모델링 난제입니다. 원문 맥락: Epithelial-mesenchymal transition (EMT), a basic developmental process that might promote cancer metastasis, has been studied from various perspectives. Recently, the early warning theory has been used to anticipate critical transitions in EMT from mathematical modeling.",
+  "mathematical_statement": "Recently, the early warning theory has been used to anticipate critical transitions in EMT from mathematical modeling. However, the underlying mechanisms of EMT involving complex molecular networks remain to be clarified.",
+  "equations": [
+    "C′=AC+CAᵀ+2DI",
+    "L=‖ẋ−F‖²/(4D)+div F/2",
+    "V=‖F‖²/(4D)+div F/2"
+  ],
+  "open_question": "Especially, how to quantify the global stability and stochastic transition dynamics of EMT and what the underlying mechanism for early warning theory in EMT is remain to be fully clarified.",
+  "open_question_ko": "원 논문에서 제기·정식화된 핵심 미해결 목표: Especially, how to quantify the global stability and stochastic transition dynamics of EMT and what the underlying mechanism for early warning theory in EMT is remain to be fully clarified.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "EmtPotentialTrace.nonvacuous · 16차원 선형장의 발산항 반례, 라그랑지안 전개와 에너지 공식, 회전항이 공분산 균형에서 소거되는 항등식을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EmtPotentialTrace.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EmtPotentialTrace.lean"
+    ],
+    "certificate_script": "certificates/landscape-kinetic-path-quantify-critical-6jbpj202108043/verify.py",
+    "certificate_json": "certificates/landscape-kinetic-path-quantify-critical-6jbpj202108043/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Especially, how to quantify the global stability and stochastic transition dynamics of EMT and what the underlying mechanism for early warning theory in EMT is remain to be fully c",
+      "label_ko": "암세포가 상피 상태에서 벗어날 때 전이 경로와 조기 신호",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB64Analysis_v1.0.0.md",
+      "note": "같은 분포와 같은 분산을 가진 두 전이 모형도 시간 상관은 달라질 수 있다. 16개 유전자의 작용 계산에서 발산항이 중복되는 표기를 바로잡았다. 식 11의 V는 각 좌표의 제곱항을 합하고 발산을 한 번 더해야 식 6–7과 일치한다. 공개 구현이 같은 오류를 갖는지는 판정하지 않았다. 실제 비선형 16유전자 망의 모든 준안정 상태와 전이 경로에서 조기경보 지표가 언제 유효한지는 남는다."
+    },
+    {
+      "id": "B64math",
+      "parent": "root",
+      "label": "EmtPotentialTrace",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EmtPotentialTrace.lean",
+      "note": "16차원 선형장의 발산항 반례, 라그랑지안 전개와 에너지 공식, 회전항이 공분산 균형에서 소거되는 항등식을 증명했다."
+    },
+    {
+      "id": "B64sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/landscape-kinetic-path-quantify-critical-6jbpj202108043/verify.py",
+      "note": "르장드르 변환, 16배 중복, 정상 공분산과 시차 공분산의 초기 변화율을 확인했다."
+    },
+    {
+      "id": "B64gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 비선형 16유전자 망의 모든 준안정 상태와 전이 경로에서 조기경보 지표가 언제 유효한지는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.bpj.2021.08.043",
+    "upstream_url": "https://doi.org/10.1016/j.bpj.2021.08.043",
+    "note": "같은 분포와 같은 분산을 가진 두 전이 모형도 시간 상관은 달라질 수 있다. 16개 유전자의 작용 계산에서 발산항이 중복되는 표기를 바로잡았다. 식 11의 V는 각 좌표의 제곱항을 합하고 발산을 한 번 더해야 식 6–7과 일치한다. 공개 구현이 같은 오류를 갖는지는 판정하지 않았다. 실제 비선형 16유전자 망의 모든 준안정 상태와 전이 경로에서 조기경보 지표가 언제 유효한지는 남는다. docs/TrackB64Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21"
+}

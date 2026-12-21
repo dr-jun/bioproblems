@@ -1,0 +1,104 @@
+{
+  "id": "scale-biophysical-determinants-competi-7554elife61011",
+  "title": "Cell-scale biophysical determinants of cell competition in epithelia",
+  "title_ko": "상피 세포의 접촉면이 같아도 세포 사멸률이 달라지는 조건",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Daniel Gradeci et al. (2021), Cell-scale biophysical determinants of cell competition in epithelia, eLife",
+    "authors": [
+      "Daniel Gradeci",
+      "Anna Bove",
+      "Giulia Vallardi",
+      "Alan R Lowe",
+      "Shiladitya Banerjee"
+    ],
+    "year": 2021,
+    "doi": "10.7554/eLife.61011",
+    "arxiv": null,
+    "url": "https://doi.org/10.7554/eLife.61011",
+    "target_ref": "eLife · PMID:34014166 · PMC8137148, Fig. 1 supplement 5, Fig. 6 and Methods on biochemical competition, n=3 · 42 · RCR 2.03"
+  },
+  "biological_context": "How cells with different genetic makeups compete in tissues is an outstanding question in developmental biology and cancer research. Studies in recent years have revealed that cell competition can either be driven by short-range biochemical signalling or by long-range mechanical stresses in the tissue.",
+  "biological_context_ko": "[생화학] 원논문(Daniel Gradeci et al., 2021) 생물학·임상 맥락: How cells with different genetic makeups compete in tissues is an outstanding question in developmental biology and cancer research. Studies in recent years have revealed that cell competition can either be driven by short-range biochemical signalling or by long-range mechanical stresses in the tissue.",
+  "mathematical_statement": "In contrast, the outcome and kinetics of biochemical competition is strongly influenced by local tissue organisation.",
+  "equations": [
+    "pₐₚₒ(p)=pₘₐₓ·p³/(S³+p³)",
+    "0≤p≤1"
+  ],
+  "open_question": "To date, cell competition has generally been characterised at the population scale, leaving the single-cell-level mechanisms of competition elusive.",
+  "open_question_ko": "원 논문 미해결 질문: To date, cell competition has generally been characterised at the population scale, leaving the single-cell-level mechanisms of competition elusive.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ContactEnvelope.nonvacuous · 평균이 같은 접촉분포에서 부호가 뒤집히는 두 예, 원점을 지나는 상한 직선과 하한의 접선 조건을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ContactEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ContactEnvelope.lean"
+    ],
+    "certificate_script": "certificates/scale-biophysical-determinants-competi-7554elife61011/verify.py",
+    "certificate_json": "certificates/scale-biophysical-determinants-competi-7554elife61011/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "To date, cell competition has generally been characterised at the population scale, leaving the single-cell-level mechanisms of competition elusive.",
+      "label_ko": "상피 세포의 접촉면이 같아도 세포 사멸률이 달라지는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB64Analysis_v1.0.0.md",
+      "note": "같은 평균 접촉면에서도 배치만 바꾸면 사멸률이 높아지거나 낮아진다. 평균만 알 때 가능한 사멸률의 상한과 하한을 구했다. 식은 S가 반높이 위치이고 n=3이 지수임을 뜻한다. p가 1로 제한되면 pₘₐₓ는 일반적으로 달성되는 최댓값이 아니다. 접촉면과 세포 수가 함께 변하는 공간 모형에서 클론 소멸시간과 장기 공존 확률을 구하는 문제는 남는다."
+    },
+    {
+      "id": "B64math",
+      "parent": "root",
+      "label": "ContactEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ContactEnvelope.lean",
+      "note": "평균이 같은 접촉분포에서 부호가 뒤집히는 두 예, 원점을 지나는 상한 직선과 하한의 접선 조건을 증명했다."
+    },
+    {
+      "id": "B64sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/scale-biophysical-determinants-competi-7554elife61011/verify.py",
+      "note": "접촉 반응의 곡률, 두 접점과 하한 접점의 유일성, 평균 0.1과 0.8에서의 역전을 확인했다."
+    },
+    {
+      "id": "B64gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "접촉면과 세포 수가 함께 변하는 공간 모형에서 클론 소멸시간과 장기 공존 확률을 구하는 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7554/eLife.61011",
+    "upstream_url": "https://doi.org/10.7554/eLife.61011",
+    "note": "같은 평균 접촉면에서도 배치만 바꾸면 사멸률이 높아지거나 낮아진다. 평균만 알 때 가능한 사멸률의 상한과 하한을 구했다. 식은 S가 반높이 위치이고 n=3이 지수임을 뜻한다. p가 1로 제한되면 pₘₐₓ는 일반적으로 달성되는 최댓값이 아니다. 접촉면과 세포 수가 함께 변하는 공간 모형에서 클론 소멸시간과 장기 공존 확률을 구하는 문제는 남는다. docs/TrackB64Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

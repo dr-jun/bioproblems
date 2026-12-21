@@ -1,0 +1,107 @@
+{
+  "id": "computational-modelling-metastasis-dev-nalpcbi1004626",
+  "title": "Computational Modelling of Metastasis Development in Renal Cell Carcinoma",
+  "title_ko": "신장암 전이 병변이 각각 자랄 때 가능한 최대 부피",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Etienne Baratchart et al. (2015), Computational Modelling of Metastasis Development in Renal Cell Carcinoma, PLoS computational biology",
+    "authors": [
+      "Etienne Baratchart",
+      "Sébastien Benzekry",
+      "Andreas Bikfalvi",
+      "Thierry Colin",
+      "Lindsay S Cooley"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pcbi.1004626",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1004626",
+    "target_ref": "PLoS computational biology · PMID:26599078 · PMC4658171, Eqs. 1–3, Fig. 3 and Table 1, Gomp-Exp growth · 20 · RCR 0.54"
+  },
+  "biological_context": "The biology of the metastatic colonization process remains a poorly understood phenomenon. To improve our knowledge of its dynamics, we conducted a modelling study based on multi-modal data from an orthotopic murine experimental system of metastatic renal cell carcinoma.",
+  "biological_context_ko": "[종양] 원논문(Etienne Baratchart et al., 2015) 생물학·임상 맥락: The biology of the metastatic colonization process remains a poorly understood phenomenon. To improve our knowledge of its dynamics, we conducted a modelling study based on multi-modal data from an orthotopic murine experimental system of metastatic renal cell carcinoma.",
+  "mathematical_statement": "Using a mathematical model that translates this assumption into equations, we challenged this theory against our data that included: 1) dynamics of primary tumour cells in the kidney and metastatic cells in the lungs, retrieved by green fluorescent protein tracking, and 2) magnetic resonance images (MRI) informing on the number and size of macroscopic lesion",
+  "equations": [
+    "g(V)=V min(λ,α−βlog V)",
+    "g(V₀)ρ(t,V₀)=μVₚ(t)^γ",
+    "M(t)=∫vρ(t,v)dv"
+  ],
+  "open_question": "The biology of the metastatic colonization process remains a poorly understood phenomenon.",
+  "open_question_ko": "원 논문 미해결 질문: The biology of the metastatic colonization process remains a poorly understood phenomenon.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "RenalMetastasisClock.nonvacuous · 로그 성장률 상한, 5일 부피 상한에서의 정수 하계와 두 성장 구간의 접합식을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RenalMetastasisClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RenalMetastasisClock.lean"
+    ],
+    "certificate_script": "certificates/computational-modelling-metastasis-dev-nalpcbi1004626/verify.py",
+    "certificate_json": "certificates/computational-modelling-metastasis-dev-nalpcbi1004626/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The biology of the metastatic colonization process remains a poorly understood phenomenon.",
+      "label_ko": "신장암 전이 병변이 각각 자랄 때 가능한 최대 부피",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB64Analysis_v1.0.0.md",
+      "note": "주어진 시간에 한 세포에서 자랄 수 있는 최대 크기를 구했다. 5일과 논문의 속도 상한을 쓰면 0.022 mm³에 닿으려면 초기 세포가 최소 734개 필요하다. 식 1–3의 부호는 일치한다. 고정 상한과 혼합효과 추정치의 평균을 구별했다. 논문 그림의 집단 평균만으로 단일 개체에서의 불가능성을 주장하지 않았다. 공간적 병합과 시간에 따른 전파율 변화가 실제 관측과 어느 정도 양립하는지에 대한 전체 자료 비교는 남는다."
+    },
+    {
+      "id": "B64math",
+      "parent": "root",
+      "label": "RenalMetastasisClock",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RenalMetastasisClock.lean",
+      "note": "로그 성장률 상한, 5일 부피 상한에서의 정수 하계와 두 성장 구간의 접합식을 증명했다."
+    },
+    {
+      "id": "B64sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-modelling-metastasis-dev-nalpcbi1004626/verify.py",
+      "note": "접합값과 미분식, 지수함수의 유리수 테일러 상계 및 동일 총량이 병변 수를 정하지 못하는 예를 확인했다."
+    },
+    {
+      "id": "B64gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "공간적 병합과 시간에 따른 전파율 변화가 실제 관측과 어느 정도 양립하는지에 대한 전체 자료 비교는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1004626",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1004626",
+    "note": "주어진 시간에 한 세포에서 자랄 수 있는 최대 크기를 구했다. 5일과 논문의 속도 상한을 쓰면 0.022 mm³에 닿으려면 초기 세포가 최소 734개 필요하다. 식 1–3의 부호는 일치한다. 고정 상한과 혼합효과 추정치의 평균을 구별했다. 논문 그림의 집단 평균만으로 단일 개체에서의 불가능성을 주장하지 않았다. 공간적 병합과 시간에 따른 전파율 변화가 실제 관측과 어느 정도 양립하는지에 대한 전체 자료 비교는 남는다. docs/TrackB64Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
