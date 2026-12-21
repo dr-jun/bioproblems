@@ -1,0 +1,95 @@
+{
+  "id": "mathematical-modeling-erythrocyte-chim-101002ajh24449",
+  "title": "Mathematical modeling of erythrocyte chimerism informs genetic intervention strategies for sickle cell disease",
+  "title_ko": "두 적혈구 집단의 수명 차이로 조혈줄기세포와 혈액의 혼합비를 환산하는 법",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Philipp M Altrock et al. (2016), Mathematical modeling of erythrocyte chimerism informs genetic intervention strategies for sickle cell disease, American journal of hematology",
+    "authors": [
+      "Philipp M Altrock",
+      "Christian Brendel",
+      "Raffaele Renella",
+      "Stuart H Orkin",
+      "David A Williams"
+    ],
+    "year": 2016,
+    "doi": "10.1002/ajh.24449",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/ajh.24449",
+    "target_ref": "American journal of hematology · PMID:27299299 · PMC5093908, Eqs. 1–4, Differential survival in S and non-S RBCs and Figs. S1–S2 · 26 · RCR 0.74"
+  },
+  "biological_context": "Recent advances in gene therapy and genome-engineering technologies offer the opportunity to correct sickle cell disease (SCD), a heritable disorder caused by a point mutation in the β-globin gene. The developmental switch from fetal γ-globin to adult β-globin is governed in part by the transcription factor (TF) BCL11A.",
+  "biological_context_ko": "[임상] 원논문(Philipp M Altrock et al., 2016) 생물학·임상 맥락: Recent advances in gene therapy and genome-engineering technologies offer the opportunity to correct sickle cell disease (SCD), a heritable disorder caused by a point mutation in the β-globin gene. The developmental switch from fetal γ-globin to adult β-globin is governed in part by the transcription factor (TF) BCL11A.",
+  "mathematical_statement": "To address this issue, we developed a mathematical model describing aging and survival of sickle-susceptible and normal RBCs; the former can have a selective survival advantage leading to their overrepresentation.",
+  "equations": [
+    "rz₀=aX, zᵢ₊₁=(1−δᵢ)zᵢ",
+    "y=x/[x+ρ(1−x)]",
+    "x*=ρy/(1−y+ρy)"
+  ],
+  "open_question": "To reverse the sickling phenotype, a certain proportion of corrected RBCs is necessary; the degree of HSC alteration required to achieve a desired fraction of corrected RBCs remains unknown.",
+  "open_question_ko": "원 논문 미해결 질문: To reverse the sickling phenotype, a certain proportion of corrected RBCs is necessary; the degree of HSC alteration required to achieve a desired fraction of corrected RBCs remains unknown.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ErythroidAgeInverse.nonvacuous · 임의 연령의 생존곱, 양의 ρ와 닫힌 구간 전체에서 등식 및 부등식의 양방향 역변환, 끝점, 속도 인자 누락과 지수 부호에 대한 반례 및 수정식."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ErythroidAgeInverse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ErythroidAgeInverse.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-erythrocyte-chim-101002ajh24449/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-erythrocyte-chim-101002ajh24449/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "To reverse the sickling phenotype, a certain proportion of corrected RBCs is necessary; the degree of HSC alteration required to achieve a desired fraction of corrected RBCs remain",
+      "label_ko": "두 적혈구 집단의 수명 차이로 조혈줄기세포와 혈액의 혼합비를 환산하는 법",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB65Analysis_v1.0.0.md",
+      "note": "기존 식 3을 양 끝점까지 역으로 풀었다. 두 집단의 정상상태 생존합 비율을 알면 목표 적혈구 비율에 필요한 조혈줄기세포 비율이 유일하게 결정된다. 첫 연령의 정상상태에 r로 나누기가 필요하다. r=2, aX=1에서 1 대신 1/2이다. 식 4의 A/B는 B/A로 고쳐야 한다. A=2, B=4에서 인쇄식 1/6과 직접 합 2/3이 갈린다. "
+    },
+    {
+      "id": "B65math",
+      "parent": "root",
+      "label": "ErythroidAgeInverse",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ErythroidAgeInverse.lean",
+      "note": "임의 연령의 생존곱, 양의 ρ와 닫힌 구간 전체에서 등식 및 부등식의 양방향 역변환, 끝점, 속도 인자 누락과 지수 부호에 대한 반례 및 수정식."
+    },
+    {
+      "id": "B65sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-erythrocyte-chim-101002ajh24449/verify.py",
+      "note": "목표 0, 30, 50, 70, 100%와 지수형·로그로지스틱형 합산 규약별 예측을 검사했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/ajh.24449",
+    "upstream_url": "https://doi.org/10.1002/ajh.24449",
+    "note": "기존 식 3을 양 끝점까지 역으로 풀었다. 두 집단의 정상상태 생존합 비율을 알면 목표 적혈구 비율에 필요한 조혈줄기세포 비율이 유일하게 결정된다. 첫 연령의 정상상태에 r로 나누기가 필요하다. r=2, aX=1에서 1 대신 1/2이다. 식 4의 A/B는 B/A로 고쳐야 한다. A=2, B=4에서 인쇄식 1/6과 직접 합 2/3이 갈린다.  docs/TrackB65Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "integrative-phenotype-structured-parti-41540025005024",
+  "title": "An integrative phenotype-structured partial differential equation model for the population dynamics of epithelial-mesenchymal transition",
+  "title_ko": "암세포 표현형의 다양성을 변화시키는 이동과 선택의 기여도",
+  "discipline": "development",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Guilberteau J et al. (2025), An integrative phenotype-structured partial differential equation model for the population dynamics of epithelial-mesenchymal transition, NPJ systems biology and applications",
+    "authors": [
+      "Guilberteau J",
+      "Jain P",
+      "Jolly MK",
+      "Pouchol C",
+      "Pouradier Duteil N"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41540-025-00502-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-025-00502-4",
+    "target_ref": "NPJ systems biology and applications · PMID:40050291 · PMC11885588, population balance derivation and E, H, M subpopulation integrals · 7 · RCR 2.43"
+  },
+  "biological_context": "Phenotypic heterogeneity along the epithelial-mesenchymal (E-M) axis contributes to cancer metastasis and drug resistance. Recent experimental efforts have collated detailed time-course data on the emergence and dynamics of E-M heterogeneity in a cell population.",
+  "biological_context_ko": "[발달] 원논문(Guilberteau J et al., 2025) 생물학·임상 맥락: Phenotypic heterogeneity along the epithelial-mesenchymal (E-M) axis contributes to cancer metastasis and drug resistance. Recent experimental efforts have collated detailed time-course data on the emergence and dynamics of E-M heterogeneity in a cell population.",
+  "mathematical_statement": "Here, using Cell Population Balance model, we capture the dynamics of cell density along E-M phenotypic axis resulting from interplay between-(a) intracellular regulatory interaction among biomolecules, (b) cell division and death and (c) stochastic cell-state transition.",
+  "equations": [
+    "∂t u+div(fu)=gu+∫[M(y,z)u(z)−M(z,y)u(y)]dz",
+    "g=r−dρ",
+    "p′=p(1−p)(r−s)−ap+b(1−p)"
+  ],
+  "open_question": "However, it remains unclear how different intra- and inter-cellular processes shape the dynamics of E-M heterogeneity.",
+  "open_question_ko": "원 논문 미해결 질문: However, it remains unclear how different intra- and inter-cellular processes shape the dynamics of E-M heterogeneity.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "PhenotypeVarianceBalance.nonvacuous · 정규화 항등식, 점프에 의한 제곱편차 변화량, 두 상태의 분산과 동일한 구성비 변화를 주는 연속 모수족."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhenotypeVarianceBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhenotypeVarianceBalance.lean"
+    ],
+    "certificate_script": "certificates/integrative-phenotype-structured-parti-41540025005024/verify.py",
+    "certificate_json": "certificates/integrative-phenotype-structured-parti-41540025005024/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains unclear how different intra- and inter-cellular processes shape the dynamics of E-M heterogeneity.",
+      "label_ko": "암세포 표현형의 다양성을 변화시키는 이동과 선택의 기여도",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB65Analysis_v1.0.0.md",
+      "note": "표현형 분산의 변화를 이동·선택·상태 전환으로 분리했다. 한 시점의 구성비와 변화율로는 선택과 전환을 구별할 수 없다. 점프 길이의 제곱 외에 현재 평균에 대한 교차항이 필요하다. 원문의 기호 오식은 확인되지 않았다. 연속 표현형 분포 전체와 세 아집단의 시간 경로를 설명하는 모수 분해 및 실제 기전의 구별이 남는다."
+    },
+    {
+      "id": "B65math",
+      "parent": "root",
+      "label": "PhenotypeVarianceBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhenotypeVarianceBalance.lean",
+      "note": "정규화 항등식, 점프에 의한 제곱편차 변화량, 두 상태의 분산과 동일한 구성비 변화를 주는 연속 모수족."
+    },
+    {
+      "id": "B65sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/integrative-phenotype-structured-parti-41540025005024/verify.py",
+      "note": "재분배 질량 보존, 분산의 시간 미분과 두 기전의 상쇄를 대조했다."
+    },
+    {
+      "id": "B65gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "연속 표현형 분포 전체와 세 아집단의 시간 경로를 설명하는 모수 분해 및 실제 기전의 구별이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41540-025-00502-4",
+    "upstream_url": "https://doi.org/10.1038/s41540-025-00502-4",
+    "note": "표현형 분산의 변화를 이동·선택·상태 전환으로 분리했다. 한 시점의 구성비와 변화율로는 선택과 전환을 구별할 수 없다. 점프 길이의 제곱 외에 현재 평균에 대한 교차항이 필요하다. 원문의 기호 오식은 확인되지 않았다. 연속 표현형 분포 전체와 세 아집단의 시간 경로를 설명하는 모수 분해 및 실제 기전의 구별이 남는다. docs/TrackB65Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

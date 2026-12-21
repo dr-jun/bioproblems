@@ -1,0 +1,108 @@
+{
+  "id": "multiscale-model-immune-surveillance-4154002400472z",
+  "title": "A multiscale model of immune surveillance in micrometastases gives insights on cancer patient digital twins",
+  "title_ko": "미세전이 모형의 압력과 면역세포 유입 신호를 구별하는 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Heber L Rocha et al. (2024), A multiscale model of immune surveillance in micrometastases gives insights on cancer patient digital twins, NPJ systems biology and applications",
+    "authors": [
+      "Heber L Rocha",
+      "Boris Aguilar",
+      "Michael Getz",
+      "Ilya Shmulevich",
+      "Paul Macklin"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41540-024-00472-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-024-00472-z",
+    "target_ref": "NPJ systems biology and applications · PMID:39627216 · PMC11614875, multiscale model, pressure-dependent S transition, velocity and recruitment equations · 22 · RCR 2.53"
+  },
+  "biological_context": "Metastasis is the leading cause of death in patients with cancer, driving considerable scientific and clinical interest in immunosurveillance of micrometastases. We investigated this process by creating a multiscale mathematical model to study the interactions between the immune system and the progression of micrometastases in general epithelial tissue.",
+  "biological_context_ko": "[임상] 원논문(Heber L Rocha et al., 2024) 생물학·임상 맥락: Metastasis is the leading cause of death in patients with cancer, driving considerable scientific and clinical interest in immunosurveillance of micrometastases. We investigated this process by creating a multiscale mathematical model to study the interactions between the immune system and the progression of micrometastases in general epithelial tissue.",
+  "mathematical_statement": "We investigated this process by creating a multiscale mathematical model to study the interactions between the immune system and the progression of micrometastases in general epithelial tissue.",
+  "equations": [
+    "P=rΔt max(0,1−p/pmax)",
+    "q=clip((ρ−ρmin)/(ρsat−ρmin))",
+    "v=s((1−b)ξ+bB)/‖(1−b)ξ+bB‖"
+  ],
+  "open_question": "While CPDTs could enable clinicians to systematically dissect the complexity of cancer in each individual patient and inform treatment choices, our work shows that key challenges remain before we can reach this vision.",
+  "open_question_ko": "원 논문 미해결 질문: While CPDTs could enable clinicians to systematically dissect the complexity of cancer in each individual patient and inform treatment choices, our work shows that key challenges remain before we can reach this vision.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "PressureRecruitment.nonvacuous · 포화 함수의 범위와 다른 두 입력장의 같은 합, 혼합 벡터 노름의 하한과 진입 확률에 대한 시간 부등식."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PressureRecruitment.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PressureRecruitment.lean"
+    ],
+    "certificate_script": "certificates/multiscale-model-immune-surveillance-4154002400472z/verify.py",
+    "certificate_json": "certificates/multiscale-model-immune-surveillance-4154002400472z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While CPDTs could enable clinicians to systematically dissect the complexity of cancer in each individual patient and inform treatment choices, our work shows that key challenges r",
+      "label_ko": "미세전이 모형의 압력과 면역세포 유입 신호를 구별하는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB65Analysis_v1.0.0.md",
+      "note": "압력에 따른 세포주기 진입 확률의 허용 시간 간격과 이동 방향이 사라지는 조건을 구했다. 면역세포 유입 총량만으로 국소 신호장을 구별할 수 없다. 정규화 분모가 0인 경우와 시간 간격의 제약을 분리했다. 구현에서의 처리 여부는 미확정이다. 공간별 종양·면역 상호작용과 시간 자료를 결합했을 때의 개별 모수 식별 및 예측 성능이 남는다."
+    },
+    {
+      "id": "B65math",
+      "parent": "root",
+      "label": "PressureRecruitment",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PressureRecruitment.lean",
+      "note": "포화 함수의 범위와 다른 두 입력장의 같은 합, 혼합 벡터 노름의 하한과 진입 확률에 대한 시간 부등식."
+    },
+    {
+      "id": "B65sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multiscale-model-immune-surveillance-4154002400472z/verify.py",
+      "note": "반대 방향의 상쇄, 시간 원점에서 연속 위험률과 이산 확률의 기울기, 두 구획의 적분 일치를 계산했다."
+    },
+    {
+      "id": "B65gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "공간별 종양·면역 상호작용과 시간 자료를 결합했을 때의 개별 모수 식별 및 예측 성능이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41540-024-00472-z",
+    "upstream_url": "https://doi.org/10.1038/s41540-024-00472-z",
+    "note": "압력에 따른 세포주기 진입 확률의 허용 시간 간격과 이동 방향이 사라지는 조건을 구했다. 면역세포 유입 총량만으로 국소 신호장을 구별할 수 없다. 정규화 분모가 0인 경우와 시간 간격의 제약을 분리했다. 구현에서의 처리 여부는 미확정이다. 공간별 종양·면역 상호작용과 시간 자료를 결합했을 때의 개별 모수 식별 및 예측 성능이 남는다. docs/TrackB65Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "kinetic-model-describing-spring-eutics18101334",
+  "title": "Kinetic Model for Describing the Spring Effect and Incomplete Dissolution in Low-Solubility Drug Formulations Based on the Quality-by-Design (QbD) Approach",
+  "title_ko": "약물 용출 농도가 한 번 정점을 찍고 감소하는 정확한 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "László István Orosz et al. (2026), Kinetic Model for Describing the Spring Effect and Incomplete Dissolution in Low-Solubility Drug Formulations Based on the Quality-by-Design (QbD) Approach, Pharmaceutics",
+    "authors": [
+      "László István Orosz",
+      "István Fábián",
+      "József Kalmár"
+    ],
+    "year": 2026,
+    "doi": "10.3390/pharmaceutics18101334",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics18101334",
+    "target_ref": "Pharmaceutics · PMID:42942863 · PMC13708321, Eqs. 1–9, intact formulation and model validity §4.1 · 0 · 최근 원고, RCR 미제공"
+  },
+  "biological_context": "Background/Objectives: Enhancing the bioavailability of active pharmaceutical ingredients (APIs) with low solubility -classified under the Biopharmaceutics Classification System (BCS) as class II and class IV -is a major challenge in pharmaceuticals development. Stabilizing APIs in amorphous form significantly increases their apparent solubility but results in complex dissolution profiles characterized by the \"spring effect,\" a temporal high…",
+  "biological_context_ko": "[약리] 원논문(László István Orosz et al., 2026) 생물학·임상 맥락: Background/Objectives: Enhancing the bioavailability of active pharmaceutical ingredients (APIs) with low solubility -classified under the Biopharmaceutics Classification System (BCS) as class II and class IV -is a major challenge in pharmaceuticals development. Stabilizing APIs in amorphous form significantly increases their apparent solubility but results in complex dissolution profiles characterized by the \"spring effect,\" a temporal high…",
+  "mathematical_statement": "Background/Objectives: Enhancing the bioavailability of active pharmaceutical ingredients (APIs) with low solubility -classified under the Biopharmaceutics Classification System (BCS) as class II and class IV -is a major challenge in pharmaceuticals development.",
+  "equations": [
+    "T′=−aT, I′=aT−bI",
+    "X′=bI−cX+dC, C′=cX−dC",
+    "h′+(c+d)h=J′+dJ, h=X′, J=bI"
+  ],
+  "open_question": "Background/Objectives: Enhancing the bioavailability of active pharmaceutical ingredients (APIs) with low solubility -classified under the Biopharmaceutics Classification System (BCS) as class II and class IV -is a major challenge in pharmaceuticals development.",
+  "open_question_ko": "원 논문 미해결 질문: Background/Objectives: Enhancing the bioavailability of active pharmaceutical ingredients (APIs) with low solubility -classified under the Biopharmaceutics Classification System (BCS) as class II and class IV -is a major challenge in pharmaceuticals development.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "DissolutionSinglePeak.nonvacuous · 총량 보존, 도함수 방정식으로의 소거, 완만한 결정화만으로는 부족한 반례의 부호와 같은 속도 사례의 양의 정지점 유일성."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DissolutionSinglePeak.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DissolutionSinglePeak.lean"
+    ],
+    "certificate_script": "certificates/kinetic-model-describing-spring-eutics18101334/verify.py",
+    "certificate_json": "certificates/kinetic-model-describing-spring-eutics18101334/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Background/Objectives: Enhancing the bioavailability of active pharmaceutical ingredients (APIs) with low solubility -classified under the Biopharmaceutics Classification System (B",
+      "label_ko": "약물 용출 농도가 한 번 정점을 찍고 감소하는 정확한 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB65Analysis_v1.0.0.md",
+      "note": "초기에 모두 온전한 제형에 있을 때 방출률 a,b>0에서 용출량이 유한 시점에 유일한 정점을 갖는 필요충분조건은 c>0과 d<min(a,b)이다. 느린 결정화라는 서술을 충분조건으로 읽으면 a=b=1,c=1/2,d=2에서 강제항이 (1+t)exp(−t)>0이라 반례다. 보정 조건은 위와 같다. a=b=1,c=d=1/2라면 h=exp(−t)(t−t²/4)로 정점은 t=4이다. 초기 성분이 섞인 일반 제형과 용출에서 실제 생체이용률로 이어지는 문제는 남는다."
+    },
+    {
+      "id": "B65math",
+      "parent": "root",
+      "label": "DissolutionSinglePeak",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DissolutionSinglePeak.lean",
+      "note": "총량 보존, 도함수 방정식으로의 소거, 완만한 결정화만으로는 부족한 반례의 부호와 같은 속도 사례의 양의 정지점 유일성."
+    },
+    {
+      "id": "B65sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/kinetic-model-describing-spring-eutics18101334/verify.py",
+      "note": "행렬 역변환으로 전달함수와 a,b 교환 대칭, 같은 속도의 도함수와 단조 반례의 강제항을 확인했다."
+    },
+    {
+      "id": "B65gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "초기 성분이 섞인 일반 제형과 용출에서 실제 생체이용률로 이어지는 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/pharmaceutics18101334",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics18101334",
+    "note": "초기에 모두 온전한 제형에 있을 때 방출률 a,b>0에서 용출량이 유한 시점에 유일한 정점을 갖는 필요충분조건은 c>0과 d<min(a,b)이다. 느린 결정화라는 서술을 충분조건으로 읽으면 a=b=1,c=1/2,d=2에서 강제항이 (1+t)exp(−t)>0이라 반례다. 보정 조건은 위와 같다. a=b=1,c=d=1/2라면 h=exp(−t)(t−t²/4)로 정점은 t=4이다. 초기 성분이 섞인 일반 제형과 용출에서 실제 생체이용률로 이어지는 문제는 남는다. docs/TrackB65Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

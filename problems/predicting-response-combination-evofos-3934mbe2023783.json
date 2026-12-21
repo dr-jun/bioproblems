@@ -1,0 +1,105 @@
+{
+  "id": "predicting-response-combination-evofos-3934mbe2023783",
+  "title": "Predicting response to combination evofosfamide and immunotherapy under hypoxic conditions in murine models of colon cancer",
+  "title_ko": "저산소 종양 모형에서 일시적 반응과 장기 소멸을 가르는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Ernesto A B F Lima et al. (2023), Predicting response to combination evofosfamide and immunotherapy under hypoxic conditions in murine models of colon cancer, Mathematical biosciences and engineering : MBE",
+    "authors": [
+      "Ernesto A B F Lima",
+      "Patrick N Song",
+      "Kirsten Reeves",
+      "Benjamin Larimer",
+      "Anna G Sorace"
+    ],
+    "year": 2023,
+    "doi": "10.3934/mbe.2023783",
+    "arxiv": null,
+    "url": "https://doi.org/10.3934/mbe.2023783",
+    "target_ref": "Mathematical biosciences and engineering : MBE · PMID:38052529 · PMC10703000, Eqs. 2.1–2.2, hypoxia and combination treatment model · 3 · RCR 0.34"
+  },
+  "biological_context": "The goal of this study is to develop a mathematical model that captures the interaction between evofosfamide, immunotherapy, and the hypoxic landscape of the tumor in the treatment of tumors. Recently, we showed that evofosfamide, a hypoxia-activated prodrug, can synergistically improve treatment outcomes when combined with immunotherapy, while evofosfamide alone showed no effects in an in vivo syngeneic model of colorectal cancer.",
+  "biological_context_ko": "[종양] 원논문(Ernesto A B F Lima et al., 2023) 생물학·임상 맥락: The goal of this study is to develop a mathematical model that captures the interaction between evofosfamide, immunotherapy, and the hypoxic landscape of the tumor in the treatment of tumors. Recently, we showed that evofosfamide, a hypoxia-activated prodrug, can synergistically improve treatment outcomes when combined with immunotherapy, while evofosfamide alone showed no effects in an in vivo syngeneic model of colorectal cancer.",
+  "mathematical_statement": "The goal of this study is to develop a mathematical model that captures the interaction between evofosfamide, immunotherapy, and the hypoxic landscape of the tumor in the treatment of tumors.",
+  "equations": [
+    "T′=T(k−B(t)V)",
+    "V′=A(t)(1−V)−mTV",
+    "(T*,V*)=(a(b−k)/(mk),k/b)"
+  ],
+  "open_question": "However, the mechanisms behind the interaction between the tumor microenvironment in the context of oxygenation (hypoxic, normoxic), immunotherapy, and tumor cells are not fully understood.",
+  "open_question_ko": "원 논문 미해결 질문: However, the mechanisms behind the interaction between the tumor microenvironment in the context of oxygenation (hypoxic, normoxic), immunotherapy, and tumor cells are not fully understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "OxygenTumourThreshold.nonvacuous · 극한 양의 평형과 음의 행렬식, 감쇠항을 포함한 정지점 곡률식과 두 종양량 비의 로그 미분 부호."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OxygenTumourThreshold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OxygenTumourThreshold.lean"
+    ],
+    "certificate_script": "certificates/predicting-response-combination-evofos-3934mbe2023783/verify.py",
+    "certificate_json": "certificates/predicting-response-combination-evofos-3934mbe2023783/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanisms behind the interaction between the tumor microenvironment in the context of oxygenation (hypoxic, normoxic), immunotherapy, and tumor cells are not fully un",
+      "label_ko": "저산소 종양 모형에서 일시적 반응과 장기 소멸을 가르는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB65Analysis_v1.0.0.md",
+      "note": "유한 횟수의 지수 감쇠 자극에서 장기 거동을 분류했다. k<b이면 초기 산소 상태마다 소멸과 무한 성장을 가르는 초기 종양량이 유일하다. 자극이 남은 동안에는 B′항이 포함된다. 장기 경계를 유한 시점 반응으로 곧바로 해석할 수 없다. 원식 오식은 확인되지 않았다. 관측되는 유한 시간의 산소화·면역 상호작용을 유일하게 설명할 수 있는지와 기전의 실증 문제가 남는다."
+    },
+    {
+      "id": "B65math",
+      "parent": "root",
+      "label": "OxygenTumourThreshold",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OxygenTumourThreshold.lean",
+      "note": "극한 양의 평형과 음의 행렬식, 감쇠항을 포함한 정지점 곡률식과 두 종양량 비의 로그 미분 부호."
+    },
+    {
+      "id": "B65sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predicting-response-combination-evofos-3934mbe2023783/verify.py",
+      "note": "야코비 행렬식, 경계 방향, 정지점과 순서 비교식을 독립적으로 계산했다."
+    },
+    {
+      "id": "B65gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "관측되는 유한 시간의 산소화·면역 상호작용을 유일하게 설명할 수 있는지와 기전의 실증 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3934/mbe.2023783",
+    "upstream_url": "https://doi.org/10.3934/mbe.2023783",
+    "note": "유한 횟수의 지수 감쇠 자극에서 장기 거동을 분류했다. k<b이면 초기 산소 상태마다 소멸과 무한 성장을 가르는 초기 종양량이 유일하다. 자극이 남은 동안에는 B′항이 포함된다. 장기 경계를 유한 시점 반응으로 곧바로 해석할 수 없다. 원식 오식은 확인되지 않았다. 관측되는 유한 시간의 산소화·면역 상호작용을 유일하게 설명할 수 있는지와 기전의 실증 문제가 남는다. docs/TrackB65Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

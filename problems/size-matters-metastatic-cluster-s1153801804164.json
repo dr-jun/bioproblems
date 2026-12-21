@@ -1,0 +1,106 @@
+{
+  "id": "size-matters-metastatic-cluster-s1153801804164",
+  "title": "Size Matters: Metastatic Cluster Size and Stromal Recruitment in the Establishment of Successful Prostate Cancer to Bone Metastases",
+  "title_ko": "전립선암 골전이 모형에서 세포 반응 확률이 유효한 범위",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Arturo Araujo et al. (2018), Size Matters: Metastatic Cluster Size and Stromal Recruitment in the Establishment of Successful Prostate Cancer to Bone Metastases, Bulletin of mathematical biology",
+    "authors": [
+      "Arturo Araujo",
+      "Leah M Cook",
+      "Conor C Lynch",
+      "David Basanta"
+    ],
+    "year": 2018,
+    "doi": "10.1007/s11538-018-0416-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11538-018-0416-4",
+    "target_ref": "Bulletin of mathematical biology · PMID:29600344 · PMC6482048, HCA methods, three probability functions after the TGFβ, RANKL and BDF equations · 11 · RCR 0.38"
+  },
+  "biological_context": "Prostate cancer (PCa) impacts over 180,000 men every year in the USA alone, with 26,000 patients expected to succumb to the disease ( cancer.gov ). The primary cause of death is metastasis, with secondary lesions most commonly occurring in the skeleton.",
+  "biological_context_ko": "[종양] 원논문(Arturo Araujo et al., 2018) 생물학·임상 맥락: Prostate cancer (PCa) impacts over 180,000 men every year in the USA alone, with 26,000 patients expected to succumb to the disease ( cancer.gov ). The primary cause of death is metastasis, with secondary lesions most commonly occurring in the skeleton.",
+  "mathematical_statement": "Prostate cancer to bone metastasis is an important, yet poorly understood, process that is difficult to explore with experimental techniques alone.",
+  "equations": [
+    "w=−Log x",
+    "pdiv=D(1−10/w)",
+    "psurv=S·10/w"
+  ],
+  "open_question": "Prostate cancer to bone metastasis is an important, yet poorly understood, process that is difficult to explore with experimental techniques alone.",
+  "open_question_ko": "원 논문 미해결 질문: Prostate cancer to bone metastasis is an important, yet poorly understood, process that is difficult to explore with experimental techniques alone.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "BoneLogProbabilities.nonvacuous · 분열과 생존 계수의 경계, w=1 반례, 포화 보정이 여사건 관계를 보존한다는 정리."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BoneLogProbabilities.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BoneLogProbabilities.lean"
+    ],
+    "certificate_script": "certificates/size-matters-metastatic-cluster-s1153801804164/verify.py",
+    "certificate_json": "certificates/size-matters-metastatic-cluster-s1153801804164/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Prostate cancer to bone metastasis is an important, yet poorly understood, process that is difficult to explore with experimental techniques alone.",
+      "label_ko": "전립선암 골전이 모형에서 세포 반응 확률이 유효한 범위",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB65Analysis_v1.0.0.md",
+      "note": "두 분열식과 생존식의 확률 허용 범위를 구했다. 입력이 0과 1 사이라는 가정만으로는 확률이 성립하지 않는다. 인쇄된 계수는 w=1에서 −9와 10이다. 유효 영역을 제한하거나 포화시키면 이 문제가 해소된다. 실제 모의실험에서 이 입력에 도달했다는 증거는 없다. 골전이 미세환경의 상호작용으로부터 공간 패턴이 생기는 기전과 허용 영역의 동역학적 불변성이 남는다."
+    },
+    {
+      "id": "B65math",
+      "parent": "root",
+      "label": "BoneLogProbabilities",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BoneLogProbabilities.lean",
+      "note": "분열과 생존 계수의 경계, w=1 반례, 포화 보정이 여사건 관계를 보존한다는 정리."
+    },
+    {
+      "id": "B65sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/size-matters-metastatic-cluster-s1153801804164/verify.py",
+      "note": "합이 1인 계수와 w=1,10,20에서의 보정값, 생존 기준의 정확한 차이."
+    },
+    {
+      "id": "B65gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "골전이 미세환경의 상호작용으로부터 공간 패턴이 생기는 기전과 허용 영역의 동역학적 불변성이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s11538-018-0416-4",
+    "upstream_url": "https://doi.org/10.1007/s11538-018-0416-4",
+    "note": "두 분열식과 생존식의 확률 허용 범위를 구했다. 입력이 0과 1 사이라는 가정만으로는 확률이 성립하지 않는다. 인쇄된 계수는 w=1에서 −9와 10이다. 유효 영역을 제한하거나 포화시키면 이 문제가 해소된다. 실제 모의실험에서 이 입력에 도달했다는 증거는 없다. 골전이 미세환경의 상호작용으로부터 공간 패턴이 생기는 기전과 허용 영역의 동역학적 불변성이 남는다. docs/TrackB65Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
