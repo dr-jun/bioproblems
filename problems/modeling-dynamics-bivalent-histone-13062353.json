@@ -1,0 +1,141 @@
+{
+  "id": "modeling-dynamics-bivalent-histone-13062353",
+  "title": "Modeling the dynamics of bivalent histone modifications",
+  "title_ko": "줄기세포에서 이중 히스톤 표지가 유지되는 조건",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Wai Lim Ku et al. (2013), Modeling the dynamics of bivalent histone modifications, arXiv (q-bio.GN)",
+    "authors": [
+      "Wai Lim Ku",
+      "Michelle Girvan",
+      "Guo-Cheng Yuan",
+      "Francesco Sorrentino",
+      "Edward Ott"
+    ],
+    "year": 2013,
+    "doi": null,
+    "arxiv": "1306.2353",
+    "url": "https://arxiv.org/abs/1306.2353",
+    "target_ref": "arXiv:1306.2353 (q-bio.GN) · Model Dynamics, Figures 4–6, Results 4.1–4.4 and Discussion"
+  },
+  "biological_context": "Epigenetic modifications to histones may promote either activation or repression of the transcription of nearby genes. Recent experimental studies show that the promoters of many lineage-control genes in stem cells have \"bivalent domains\" in which the nucleosomes contain both active (H3K4me3) and repressive (H3K27me3) marks.",
+  "biological_context_ko": "유한 모형의 모든 시점 분포와 유일한 주기 정상분포를 구했다. 새 표지가 저절로 생기지 않으면 어떤 초기 개수도 장기 유지를 보장하지 못한다.",
+  "mathematical_statement": "Here we formulate a mathematical model to investigate the dynamic properties of histone modification patterns.",
+  "equations": [
+    "P=K^τ R, R=⊗ᵢ(I+1δ_U)/2",
+    "P=ε1δ₀+(1−ε)Q, ε=2^(−N)",
+    "π=ε Σ_{j≥0}(1−ε)^j δ₀ Q^j"
+  ],
+  "open_question": "It is generally agreed that bivalent domains play an important role in stem cell differentiation, but the underlying mechanisms remain unclear.",
+  "open_question_ko": "유한한 격자에서 이중 표지가 생기고 사라지거나 특정 자리에 남는 확률은 어떻게 결정되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "N=80, l=2, τ=360, positive recruitment of both marks and independent fair replacement."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HistoneLoss.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HistoneLoss.lean"
+    ],
+    "certificate_script": "certificates/modeling-dynamics-bivalent-histone-13062353/verify.py",
+    "certificate_json": "certificates/modeling-dynamics-bivalent-histone-13062353/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It is generally agreed that bivalent domains play an important role in stem cell differentiation, but the underlying mechanisms remain unclear.",
+      "label_ko": "유한한 격자에서 이중 표지가 생기고 사라지거나 특정 자리에 남는 확률은 어떻게 결정되는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB51Analysis_v1.0.0.md",
+      "note": "유한 모형의 모든 시점 분포와 유일한 주기 정상분포를 구했다. 새 표지가 저절로 생기지 않으면 어떤 초기 개수도 장기 유지를 보장하지 못한다. Fig. 5의 4개 이후 평탄화는 유한 모의실험 결과다. Discussion의 보장 표현을 확률 1로 해석하면 거짓이며, 왼쪽 무패딩 경계도 l+1이다."
+    },
+    {
+      "id": "proof51",
+      "parent": "root",
+      "label": "HistoneLoss proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HistoneLoss.lean",
+      "note": "경계 반례와 올바른 구간, 전체 초기화 확률의 양수성, 매 회차 생존확률의 기하 상한을 증명했다."
+    },
+    {
+      "id": "cert51",
+      "parent": "root",
+      "label": "HistoneLoss cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-dynamics-bivalent-histone-13062353/verify.py",
+      "note": "국소 전이행렬의 합, 무표지 흡수 상태, 두 자리 복제와 경계식을 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/1306.2353",
+    "upstream_id": "arXiv:1306.2353 (q-bio.GN)",
+    "note": "유한 모형의 모든 시점 분포와 유일한 주기 정상분포를 구했다. 새 표지가 저절로 생기지 않으면 어떤 초기 개수도 장기 유지를 보장하지 못한다. Fig. 5의 4개 이후 평탄화는 유한 모의실험 결과다. Discussion의 보장 표현을 확률 1로 해석하면 거짓이며, 왼쪽 무패딩 경계도 l+1이다. docs/TrackB51Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "It is generally agreed that bivalent domains play an important role in stem cell differentiation, but the underlying mechanisms remain unclear.",
+    "original_statement": "Here we formulate a mathematical model to investigate the dynamic properties of histone modification patterns.",
+    "original_source": {
+      "citation": "Wai Lim Ku et al. (2013), Modeling the dynamics of bivalent histone modifications, arXiv (q-bio.GN)",
+      "authors": [
+        "Wai Lim Ku",
+        "Michelle Girvan",
+        "Guo-Cheng Yuan",
+        "Francesco Sorrentino",
+        "Edward Ott"
+      ],
+      "year": 2013,
+      "doi": null,
+      "arxiv": "1306.2353",
+      "url": "https://arxiv.org/abs/1306.2353",
+      "target_ref": "arXiv:1306.2353 (q-bio.GN)"
+    },
+    "required_scope": "Four-state synchronous finite lattice, phantom UU boundaries, periodic half replacement, zero or positive nucleation. Test whether any finite initial seed guarantees bivalent-domain establishment and characterize formation, loss, restoration and localization in this model.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "It is generally agreed that bivalent domains play an important role in stem cell differentiation, but the underlying mechanisms remain unclear.",
+        "label_ko": "[유전체] 미해결 목표: It is generally agreed that bivalent domains play an important role in stem cell differentiation, but the underlying mechanisms remain uncle",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/1306.2353 (arXiv:1306.2353 (q-bio.GN)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "821dfb33d7d60cbf16ede1d21f595d40dbfa210ab0657d9d9726746cfd5f1b4b",
+    "formal": "경계 반례와 올바른 구간, 전체 초기화 확률의 양수성, 매 회차 생존확률의 기하 상한을 증명했다.",
+    "certificate": "국소 전이행렬의 합, 무표지 흡수 상태, 두 자리 복제와 경계식을 확인했다.",
+    "analysis": "유한 모형의 모든 시점 분포와 유일한 주기 정상분포를 구했다. 새 표지가 저절로 생기지 않으면 어떤 초기 개수도 장기 유지를 보장하지 못한다.",
+    "source_audit": "Fig. 5의 4개 이후 평탄화는 유한 모의실험 결과다. Discussion의 보장 표현을 확률 1로 해석하면 거짓이며, 왼쪽 무패딩 경계도 l+1이다.",
+    "unresolved": "",
+    "analysis_file": "docs/TrackB51Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 10,
+      "pmid": "24223747",
+      "rcr": 0.18249269975975183
+    }
+  }
+}

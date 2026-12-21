@@ -1,0 +1,153 @@
+{
+  "id": "mathematical-modeling-identifies-optim-79764crc230257",
+  "title": "Mathematical Modeling Identifies Optimum Palbociclib-fulvestrant Dose Administration Schedules for the Treatment of Patients with Estrogen Receptor-positive Breast Cancer",
+  "title_ko": "유방암 두 약물의 상호작용과 투여 순서",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Cheng YC et al. (2023), Mathematical Modeling Identifies Optimum Palbociclib-fulvestrant Dose Administration Schedules for the Treatment of Patients with Estrogen Receptor-positive Breast Cancer, Cancer research communications",
+    "authors": [
+      "Cheng YC",
+      "Stein S",
+      "Nardone A",
+      "Liu W",
+      "Ma W"
+    ],
+    "year": 2023,
+    "doi": "10.1158/2767-9764.crc-23-0257",
+    "arxiv": null,
+    "url": "https://doi.org/10.1158/2767-9764.crc-23-0257",
+    "target_ref": "Cancer research communications · PMID:37921419 · PMC10652811, Eqs 1–8 and dose scheduling section"
+  },
+  "biological_context": "Cyclin-dependent kinases 4/6 (CDK4/6) inhibitors such as palbociclib are approved for the treatment of metastatic estrogen receptor-positive (ER+) breast cancer in combination with endocrine therapies and significantly improve outcomes in patients with this disease. However, given the large number of possible pairwise drug combinations and administration schedules, it remains unclear which clinical strategy would lead to best survival.",
+  "biological_context_ko": "양방향 유효 농도의 유일해, 일정 농도의 장기 성장 지수, 투여 순서를 바꿀 때 생기는 차이를 유도했다.",
+  "mathematical_statement": "This pharmacodynamic model was parameterized, in a Bayesian statistical inference approach, using in vitro data from cells with wild-type estrogen receptor (WT-ER) and cells expressing the activating missense ER mutation, Y537S, which confers resistance to fulvestrant.",
+  "equations": [
+    "x=f(1+A y)/(1+y), y=p(1+B x)/(1+x)",
+    "λ*=k+(λ−k)r_F r_P",
+    "∏ᵢ(1+s/λᵢ)=2"
+  ],
+  "open_question": "However, given the large number of possible pairwise drug combinations and administration schedules, it remains unclear which clinical strategy would lead to best survival.",
+  "open_question_ko": "두 약물을 함께 쓰거나 순차 투여할 때 세포주기와 성장률은 어떻게 변하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit scaled doses with A=2 and B=1 yield x=3/2 and y=1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinedTransition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinedTransition.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-identifies-optim-79764crc230257/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-identifies-optim-79764crc230257/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, given the large number of possible pairwise drug combinations and administration schedules, it remains unclear which clinical strategy would lead to best survival.",
+      "label_ko": "두 약물을 함께 쓰거나 순차 투여할 때 세포주기와 성장률은 어떻게 변하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB51Analysis_v1.0.0.md",
+      "note": "양방향 유효 농도의 유일해, 일정 농도의 장기 성장 지수, 투여 순서를 바꿀 때 생기는 차이를 유도했다. 양의 상호작용 계수가 길항이라는 설명은 감소형 전이율의 Bliss 잔여율 기준과 방향이 반대다. 남은 범위는 WT-ER와 Y537S의 자료 기반 불확실성, 허용 일정 전체의 최적화와 실제 생존 결과."
+    },
+    {
+      "id": "proof51",
+      "parent": "root",
+      "label": "CombinedTransition proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinedTransition.lean",
+      "note": "연립식의 이차식 소거와 비음수 해의 유일성, 상호작용 부호의 반례와 감소 방향을 증명했다."
+    },
+    {
+      "id": "cert51",
+      "parent": "root",
+      "label": "CombinedTransition cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-identifies-optim-79764crc230257/verify.py",
+      "note": "단방향 환원과 부호, 순환 연쇄의 특수 행렬식과 순서 교환 차이를 확인했다."
+    },
+    {
+      "id": "remaining51",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "WT-ER와 Y537S의 자료 기반 불확실성, 허용 일정 전체의 최적화와 실제 생존 결과."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1158/2767-9764.crc-23-0257",
+    "upstream_id": "Cancer research communications · PMID:37921419",
+    "note": "양방향 유효 농도의 유일해, 일정 농도의 장기 성장 지수, 투여 순서를 바꿀 때 생기는 차이를 유도했다. 양의 상호작용 계수가 길항이라는 설명은 감소형 전이율의 Bliss 잔여율 기준과 방향이 반대다. 남은 범위는 WT-ER와 Y537S의 자료 기반 불확실성, 허용 일정 전체의 최적화와 실제 생존 결과. docs/TrackB51Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, given the large number of possible pairwise drug combinations and administration schedules, it remains unclear which clinical strategy would lead to best survival.",
+    "original_statement": "This pharmacodynamic model was parameterized, in a Bayesian statistical inference approach, using in vitro data from cells with wild-type estrogen receptor (WT-ER) and cells expressing the activating missense ER mutation, Y537S, which confers resistance to fulvestrant.",
+    "original_source": {
+      "citation": "Cheng YC et al. (2023), Mathematical Modeling Identifies Optimum Palbociclib-fulvestrant Dose Administration Schedules for the Treatment of Patients with Estrogen Receptor-positive Breast Cancer, Cancer research communications",
+      "authors": [
+        "Cheng YC",
+        "Stein S",
+        "Nardone A",
+        "Liu W",
+        "Ma W"
+      ],
+      "year": 2023,
+      "doi": "10.1158/2767-9764.crc-23-0257",
+      "arxiv": null,
+      "url": "https://doi.org/10.1158/2767-9764.crc-23-0257",
+      "target_ref": "Cancer research communications · PMID:37921419"
+    },
+    "required_scope": "Original simultaneous interaction, reduced model with aPF=0, all phase subcompartments, WT-ER and Y537S comparison and schedule optimization.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, given the large number of possible pairwise drug combinations and administration schedules, it remains unclear which clinical strategy would lead to best survival.",
+        "label_ko": "[임상] 미해결 목표: However, given the large number of possible pairwise drug combinations and administration schedules, it remains unclear which clinical strat",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1158/2767-9764.crc-23-0257 (Cancer research communications · PMID:37921419). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "3cff2a311f9a04668a268bd6dd9e4a0fa5dd2778b446bee0950bbe848f2f6a0c",
+    "formal": "연립식의 이차식 소거와 비음수 해의 유일성, 상호작용 부호의 반례와 감소 방향을 증명했다.",
+    "certificate": "단방향 환원과 부호, 순환 연쇄의 특수 행렬식과 순서 교환 차이를 확인했다.",
+    "analysis": "양방향 유효 농도의 유일해, 일정 농도의 장기 성장 지수, 투여 순서를 바꿀 때 생기는 차이를 유도했다.",
+    "source_audit": "양의 상호작용 계수가 길항이라는 설명은 감소형 전이율의 Bliss 잔여율 기준과 방향이 반대다.",
+    "unresolved": "WT-ER와 Y537S의 자료 기반 불확실성, 허용 일정 전체의 최적화와 실제 생존 결과.",
+    "analysis_file": "docs/TrackB51Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 9,
+      "rcr": 0.6888245799063658,
+      "pmid": "37921419",
+      "pmc": "PMC10652811"
+    }
+  }
+}

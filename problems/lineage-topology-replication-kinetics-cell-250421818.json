@@ -1,0 +1,161 @@
+{
+  "id": "lineage-topology-replication-kinetics-cell-250421818",
+  "title": "Lineage topology, replication kinetics and cell cycle synchronization reveal regulated growth dynamics in human bone marrow stromal cell colonies",
+  "title_ko": "골수 기질세포의 분열 시간과 자매세포 동기화",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Alessandro Allegrezza et al. (2025), Lineage topology, replication kinetics and cell cycle synchronization reveal regulated growth dynamics in human bone marrow stromal cell colonies, arXiv:2504.21818",
+    "authors": [
+      "Alessandro Allegrezza",
+      "Riccardo Beschi",
+      "Domenico Caudo",
+      "Andrea Cavagna",
+      "Alessandro Corsi",
+      "Antonio Culla",
+      "Samantha Donsante",
+      "Giuseppe Giannicola",
+      "Irene Giardina",
+      "Giorgio Gosti"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2504.21818",
+    "url": "https://arxiv.org/abs/2504.21818",
+    "target_ref": "arXiv:2504.21818 (q-bio.CB, cond-mat.stat-mech) · eqs tonga, cip, zumpa and dinamite, Branching process models and correlations"
+  },
+  "biological_context": "Bone marrow stromal cells (BMSC) -- which include skeletal stem cells -- are a promising tool in regenerative medicine. However, their heterogeneous and unpredictable in vivo behaviour remains a critical barrier preventing the development of standardized therapeutic approaches for skeletal tissue regeneration.",
+  "biological_context_ko": "임계점에서도 유효한 세포 수 기댓값을 유도했다. 유한 관측의 동시 분열만으로 상관이 논리적으로 강제되지는 않는다.",
+  "mathematical_statement": "Interestingly, topology and kinetics result strongly correlated, suggesting the existence of regulatory factors linking the non-dividing/apoptotic subpopulations with proliferating cells. By employing a non-interacting population growth model, we demonstrate that the observed synchronisation cannot be explained by an uncorrelated branching process; instead, cell-to-cell correlation of division times must exist.",
+  "equations": [
+    "m=2(1−p₀), y=aγ exp(−sτmin)/(s+γ)",
+    "s n(s)=(1−y)/(1−my)",
+    "E(Δt²)=2σ²(1−ρ)"
+  ],
+  "open_question": "Several studies have attempted to identify in vitro features that could correlate with the in vivo differentiation properties, yet the mechanisms ruling BMSC heterogeneity remain poorly understood.",
+  "open_question_ko": "골수 기질세포의 분열 동기화가 자매세포 간 상관을 필연적으로 뜻하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "m=2, a=1/2 gives the critical case with finite mean at finite time."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StromalSynchrony.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StromalSynchrony.lean"
+    ],
+    "certificate_script": "certificates/lineage-topology-replication-kinetics-cell-250421818/verify.py",
+    "certificate_json": "certificates/lineage-topology-replication-kinetics-cell-250421818/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Several studies have attempted to identify in vitro features that could correlate with the in vivo differentiation properties, yet the mechanisms ruling BMSC heterogeneity remain poorly understood.",
+      "label_ko": "골수 기질세포의 분열 동기화가 자매세포 간 상관을 필연적으로 뜻하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB51Analysis_v1.0.0.md",
+      "note": "임계점에서도 유효한 세포 수 기댓값을 유도했다. 유한 관측의 동시 분열만으로 상관이 논리적으로 강제되지는 않는다. ma=1에서는 인쇄된 단순 극점 합의 분모가 0이 된다. 유한 시간 합은 이 경우에도 정의된다. 남은 범위는 관측한 계보·분열 시간의 결합분포와 변동을 이용한 통계적 기각 여부."
+    },
+    {
+      "id": "proof51",
+      "parent": "root",
+      "label": "StromalSynchrony proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StromalSynchrony.lean",
+      "note": "갱신식의 변환, 특이점 반례와 임계 해의 항등식, 분산 관계를 증명했다."
+    },
+    {
+      "id": "cert51",
+      "parent": "root",
+      "label": "StromalSynchrony cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/lineage-topology-replication-kinetics-cell-250421818/verify.py",
+      "note": "지수분포 합의 분포함수 계수와 휴지기·사망이 포함된 변환을 점검했다."
+    },
+    {
+      "id": "remaining51",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "관측한 계보·분열 시간의 결합분포와 변동을 이용한 통계적 기각 여부."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2504.21818",
+    "upstream_id": "arXiv:2504.21818 (q-bio.CB, cond-mat.stat-mech)",
+    "note": "임계점에서도 유효한 세포 수 기댓값을 유도했다. 유한 관측의 동시 분열만으로 상관이 논리적으로 강제되지는 않는다. ma=1에서는 인쇄된 단순 극점 합의 분모가 0이 된다. 유한 시간 합은 이 경우에도 정의된다. 남은 범위는 관측한 계보·분열 시간의 결합분포와 변동을 이용한 통계적 기각 여부. docs/TrackB51Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Several studies have attempted to identify in vitro features that could correlate with the in vivo differentiation properties, yet the mechanisms ruling BMSC heterogeneity remain poorly understood.",
+    "original_statement": "Interestingly, topology and kinetics result strongly correlated, suggesting the existence of regulatory factors linking the non-dividing/apoptotic subpopulations with proliferating cells. By employing a non-interacting population growth model, we demonstrate that the observed synchronisation cannot be explained by an uncorrelated branching process; instead, cell-to-cell correlation of division times must exist.",
+    "original_source": {
+      "citation": "Alessandro Allegrezza et al. (2025), Lineage topology, replication kinetics and cell cycle synchronization reveal regulated growth dynamics in human bone marrow stromal cell colonies, arXiv:2504.21818",
+      "authors": [
+        "Alessandro Allegrezza",
+        "Riccardo Beschi",
+        "Domenico Caudo",
+        "Andrea Cavagna",
+        "Alessandro Corsi",
+        "Antonio Culla",
+        "Samantha Donsante",
+        "Giuseppe Giannicola",
+        "Irene Giardina",
+        "Giorgio Gosti"
+      ],
+      "year": 2025,
+      "doi": null,
+      "arxiv": "2504.21818",
+      "url": "https://arxiv.org/abs/2504.21818",
+      "target_ref": "arXiv:2504.21818 (q-bio.CB, cond-mat.stat-mech)"
+    },
+    "required_scope": "Shifted exponential null, observed lineage topology, mean and fluctuations of colony sizes, sister correlations and interpretation of observed synchrony.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Several studies have attempted to identify in vitro features that could correlate with the in vivo differentiation properties, yet the mechanisms ruling BMSC heterogeneity remain p",
+        "label_ko": "[줄기세포] 원 논문 미해결 목표: Several studies have attempted to identify in vitro features that could correlate with the in vivo differentiation properties, yet the mecha",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2504.21818 (arXiv:2504.21818 (q-bio.CB, cond-mat.stat-mech)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "2cd06b65452da7ceab64d8ea790cfcebced88f304a997961c4409998df29c18f",
+    "formal": "갱신식의 변환, 특이점 반례와 임계 해의 항등식, 분산 관계를 증명했다.",
+    "certificate": "지수분포 합의 분포함수 계수와 휴지기·사망이 포함된 변환을 점검했다.",
+    "analysis": "임계점에서도 유효한 세포 수 기댓값을 유도했다. 유한 관측의 동시 분열만으로 상관이 논리적으로 강제되지는 않는다.",
+    "source_audit": "ma=1에서는 인쇄된 단순 극점 합의 분모가 0이 된다. 유한 시간 합은 이 경우에도 정의된다.",
+    "unresolved": "관측한 계보·분열 시간의 결합분포와 변동을 이용한 통계적 기각 여부.",
+    "analysis_file": "docs/TrackB51Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 1,
+      "pmid": "42236506",
+      "rcr": null
+    }
+  }
+}
