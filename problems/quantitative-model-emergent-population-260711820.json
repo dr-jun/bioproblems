@@ -1,0 +1,148 @@
+{
+  "id": "quantitative-model-emergent-population-260711820",
+  "title": "A quantitative model for the emergent population dynamics of the melanoma MITF rheostat",
+  "title_ko": "흑색종의 MITF 발현 변동과 세포 상태 전환",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Keith L. Chambers et al. (2026), A quantitative model for the emergent population dynamics of the melanoma MITF rheostat, arXiv (q-bio.CB)",
+    "authors": [
+      "Keith L. Chambers",
+      "Richard M. White",
+      "Colin R. Goding",
+      "Helen M. Byrne"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2607.11820",
+    "url": "https://arxiv.org/abs/2607.11820",
+    "target_ref": "arXiv:2607.11820 (q-bio.CB) · eqn: rhat, eqn: phat, eqn: pi, eqn: <r^2>, eqn: L1, phenotype effective and gaussian"
+  },
+  "biological_context": "Cancer progression is driven by the ability of cells with identical driver mutations to adopt biologically distinct adaptive phenotypes. Yet the population dynamics implied by intratumour phenotypic heterogeneity is poorly understood.",
+  "biological_context_ko": "정상 RNA 분포의 이차 모멘트가 유한한 범위를 분류했습니다. q=5/2에서 분산이 발산해 모든 양의 q에서 연속이라는 주장이 깨집니다.",
+  "mathematical_statement": "Here we develop a multiscale phenotype-structured partial differential equation model for epidermal melanoma cell populations, first considering subcellular MITF and then spatially uniform and spatially heterogeneous populations.",
+  "equations": [
+    "(r^q f)′=b(a−r)f, b=λr/θ",
+    "L₁ψ=∂φ[γ(p−φ)ψ]",
+    "D̂=εγ² Var(r)/λr"
+  ],
+  "open_question": "Yet the population dynamics implied by intratumour phenotypic heterogeneity is poorly understood.",
+  "open_question_ko": "세포 내 MITF 발현 잡음은 어떤 조건에서 흑색종의 표현형 분포와 공간 거동을 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "q=5/2 with a=b=1 gives a normalizable density and infinite second moment."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MelanomaNoiseTail.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MelanomaNoiseTail.lean"
+    ],
+    "certificate_script": "certificates/quantitative-model-emergent-population-260711820/verify.py",
+    "certificate_json": "certificates/quantitative-model-emergent-population-260711820/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Yet the population dynamics implied by intratumour phenotypic heterogeneity is poorly understood.",
+      "label_ko": "세포 내 MITF 발현 잡음은 어떤 조건에서 흑색종의 표현형 분포와 공간 거동을 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB54Analysis_v1.0.0.md",
+      "note": "정상 RNA 분포의 이차 모멘트가 유한한 범위를 분류했습니다. q=5/2에서 분산이 발산해 모든 양의 q에서 연속이라는 주장이 깨집니다. L₁에서 밀도 ψ가 빠지면 영함수에 −γ를 반환합니다. 밀도를 곱해 보정하고 유한 분산 구간의 확산계수를 독립적으로 유도했습니다. 남은 범위는 느린 시간 근사의 오차, 전체 집단의 끌개와 공간 진행파 검증."
+    },
+    {
+      "id": "proof54",
+      "parent": "root",
+      "label": "MelanomaNoiseTail proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MelanomaNoiseTail.lean",
+      "note": "꼬리 지수 판정과 반례, 역감마 분포의 필요조건, 영함수 반례와 보정된 선형 흐름, 공분산 계수."
+    },
+    {
+      "id": "cert54",
+      "parent": "root",
+      "label": "MelanomaNoiseTail cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-model-emergent-population-260711820/verify.py",
+      "note": "정상 확률 흐름, 특이 지수의 해, 발산 적분과 누락된 밀도 인자."
+    },
+    {
+      "id": "remaining54",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "느린 시간 근사의 오차, 전체 집단의 끌개와 공간 진행파 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2607.11820",
+    "upstream_id": "arXiv:2607.11820 (q-bio.CB)",
+    "note": "정상 RNA 분포의 이차 모멘트가 유한한 범위를 분류했습니다. q=5/2에서 분산이 발산해 모든 양의 q에서 연속이라는 주장이 깨집니다. L₁에서 밀도 ψ가 빠지면 영함수에 −γ를 반환합니다. 밀도를 곱해 보정하고 유한 분산 구간의 확산계수를 독립적으로 유도했습니다. 남은 범위는 느린 시간 근사의 오차, 전체 집단의 끌개와 공간 진행파 검증. docs/TrackB54Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Yet the population dynamics implied by intratumour phenotypic heterogeneity is poorly understood.",
+    "original_statement": "Here we develop a multiscale phenotype-structured partial differential equation model for epidermal melanoma cell populations, first considering subcellular MITF and then spatially uniform and spatially heterogeneous populations.",
+    "original_source": {
+      "citation": "Keith L. Chambers et al. (2026), A quantitative model for the emergent population dynamics of the melanoma MITF rheostat, arXiv (q-bio.CB)",
+      "authors": [
+        "Keith L. Chambers",
+        "Richard M. White",
+        "Colin R. Goding",
+        "Helen M. Byrne"
+      ],
+      "year": 2026,
+      "doi": null,
+      "arxiv": "2607.11820",
+      "url": "https://arxiv.org/abs/2607.11820",
+      "target_ref": "arXiv:2607.11820 (q-bio.CB)"
+    },
+    "required_scope": "Stationary moments over all q>0 as claimed, slow phenotype flux, homogeneous attractors and spatial waves.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Yet the population dynamics implied by intratumour phenotypic heterogeneity is poorly understood.",
+        "label_ko": "[종양] 미해결 목표: Yet the population dynamics implied by intratumour phenotypic heterogeneity is poorly understood.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2607.11820 (arXiv:2607.11820 (q-bio.CB)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "68e4f4dea61814cf6a7d5880ac810a717e2fe486e38c6820e263b822959ee094",
+    "formal": "꼬리 지수 판정과 반례, 역감마 분포의 필요조건, 영함수 반례와 보정된 선형 흐름, 공분산 계수.",
+    "certificate": "정상 확률 흐름, 특이 지수의 해, 발산 적분과 누락된 밀도 인자.",
+    "analysis": "정상 RNA 분포의 이차 모멘트가 유한한 범위를 분류했습니다. q=5/2에서 분산이 발산해 모든 양의 q에서 연속이라는 주장이 깨집니다.",
+    "source_audit": "L₁에서 밀도 ψ가 빠지면 영함수에 −γ를 반환합니다. 밀도를 곱해 보정하고 유한 분산 구간의 확산계수를 독립적으로 유도했습니다.",
+    "unresolved": "느린 시간 근사의 오차, 전체 집단의 끌개와 공간 진행파 검증.",
+    "analysis_file": "docs/TrackB54Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "id": "https://openalex.org/W7168273392",
+      "title": "A quantitative model for the emergent population dynamics of the melanoma MITF rheostat",
+      "cited_by_count": 1,
+      "doi": "https://doi.org/10.48550/arxiv.2607.11820"
+    }
+  }
+}

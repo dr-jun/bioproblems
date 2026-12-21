@@ -1,0 +1,150 @@
+{
+  "id": "cellular-automata-modelling-leukaemic-1098rsos241202",
+  "title": "Cellular automata modelling of leukaemic stem cell dynamics in acute myeloid leukaemia: insights into predictive outcomes and targeted therapies",
+  "title_ko": "잔존 백혈병 줄기세포 수와 재발 예측의 한계",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Yutaka Saikawa et al. (2025), Cellular automata modelling of leukaemic stem cell dynamics in acute myeloid leukaemia: insights into predictive outcomes and targeted therapies, Royal Society open science",
+    "authors": [
+      "Yutaka Saikawa",
+      "Toshihiko Komatsuzaki",
+      "Nobuaki Nishiyama",
+      "Toshihisa Hatta"
+    ],
+    "year": 2025,
+    "doi": "10.1098/rsos.241202",
+    "arxiv": null,
+    "url": "https://doi.org/10.1098/rsos.241202",
+    "target_ref": "Royal Society open science · PMID:39816742 · PMC11734627, Eqs 2.1–2.2, Table 1, Figs. 7–8"
+  },
+  "biological_context": "Acute myeloid leukaemia (AML) is a haematologic malignancy with high relapse rates in both adults and children. Leukaemic stem cells (LSCs) are central to leukaemopoiesis, treatment response and relapse and frequently associated with measurable residual disease (MRD).",
+  "biological_context_ko": "표 1의 109회 모의실험에서 50회 재발했습니다. 초기 세포 수만 쓰는 결정 규칙은 최소 38회 틀리며 그 하한이 달성됩니다.",
+  "mathematical_statement": "Our study revealed: (i) a correlation between LSC persistence post-induction chemotherapy and risk of AML relapse; (ii) MRD negativity based on LSC count may not reliably predict outcomes, supporting clinical evidence that patients with MRD-negative status can still be at risk of relapse; (iii) prolonged persistence of LSCs post-chemotherapy without disrupti",
+  "equations": [
+    "Xcent=Σ Tdi Xi / Σ Tdi",
+    "Dcos=1−X·Y/(‖X‖₂‖Y‖₂)",
+    "N=(29,40,40), relapses=(4,20,26)"
+  ],
+  "open_question": "However, the dynamics of LSCs within the AML microenvironment is not fully understood.",
+  "open_question_ko": "유도치료 후 남은 백혈병 줄기세포 수로 재발과 세포 간 공간 경쟁을 얼마나 판별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "The classifier predicting relapse only for the third initial state makes 38 errors."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukaemiaPersistence.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukaemiaPersistence.lean"
+    ],
+    "certificate_script": "certificates/cellular-automata-modelling-leukaemic-1098rsos241202/verify.py",
+    "certificate_json": "certificates/cellular-automata-modelling-leukaemic-1098rsos241202/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the dynamics of LSCs within the AML microenvironment is not fully understood.",
+      "label_ko": "유도치료 후 남은 백혈병 줄기세포 수로 재발과 세포 간 공간 경쟁을 얼마나 판별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB54Analysis_v1.0.0.md",
+      "note": "표 1의 109회 모의실험에서 50회 재발했습니다. 초기 세포 수만 쓰는 결정 규칙은 최소 38회 틀리며 그 하한이 달성됩니다. 식 2.1은 체류시간 가중평균입니다. 체류시간이 1 대 3이고 위치가 0과 2면 중심은 1.5로 단순 평균 1과 다릅니다. 남은 범위는 원래 시간별 세포 궤적으로부터의 지속성, 경쟁 기전과 공간적 인과 가설 검증."
+    },
+    {
+      "id": "proof54",
+      "parent": "root",
+      "label": "LeukaemiaPersistence proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LeukaemiaPersistence.lean",
+      "note": "가능한 8개 결정 규칙 전체의 최적 오차, 재발 비율 순서와 비, 가중 중심과 산술 중심의 차."
+    },
+    {
+      "id": "cert54",
+      "parent": "root",
+      "label": "LeukaemiaPersistence cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cellular-automata-modelling-leukaemic-1098rsos241202/verify.py",
+      "note": "표 1의 정확한 빈도와 위험비, 코사인 거리의 비식별성."
+    },
+    {
+      "id": "remaining54",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 시간별 세포 궤적으로부터의 지속성, 경쟁 기전과 공간적 인과 가설 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1098/rsos.241202",
+    "upstream_id": "Royal Society open science · PMID:39816742",
+    "note": "표 1의 109회 모의실험에서 50회 재발했습니다. 초기 세포 수만 쓰는 결정 규칙은 최소 38회 틀리며 그 하한이 달성됩니다. 식 2.1은 체류시간 가중평균입니다. 체류시간이 1 대 3이고 위치가 0과 2면 중심은 1.5로 단순 평균 1과 다릅니다. 남은 범위는 원래 시간별 세포 궤적으로부터의 지속성, 경쟁 기전과 공간적 인과 가설 검증. docs/TrackB54Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, the dynamics of LSCs within the AML microenvironment is not fully understood.",
+    "original_statement": "Our study revealed: (i) a correlation between LSC persistence post-induction chemotherapy and risk of AML relapse; (ii) MRD negativity based on LSC count may not reliably predict outcomes, supporting clinical evidence that patients with MRD-negative status can still be at risk of relapse; (iii) prolonged persistence of LSCs post-chemotherapy without disrupti",
+    "original_source": {
+      "citation": "Yutaka Saikawa et al. (2025), Cellular automata modelling of leukaemic stem cell dynamics in acute myeloid leukaemia: insights into predictive outcomes and targeted therapies, Royal Society open science",
+      "authors": [
+        "Yutaka Saikawa",
+        "Toshihiko Komatsuzaki",
+        "Nobuaki Nishiyama",
+        "Toshihisa Hatta"
+      ],
+      "year": 2025,
+      "doi": "10.1098/rsos.241202",
+      "arxiv": null,
+      "url": "https://doi.org/10.1098/rsos.241202",
+      "target_ref": "Royal Society open science · PMID:39816742"
+    },
+    "required_scope": "Post-induction cell counts and relapse, detection thresholds, persistence, spatial competition and dwell-time summaries across all reported simulation files.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, the dynamics of LSCs within the AML microenvironment is not fully understood.",
+        "label_ko": "[임상] 미해결 목표: However, the dynamics of LSCs within the AML microenvironment is not fully understood.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1098/rsos.241202 (Royal Society open science · PMID:39816742). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "fa5d5aa690c9312bde7545278d1a478a7e3b2fb2f683b7cc585a532a97188d6d",
+    "formal": "가능한 8개 결정 규칙 전체의 최적 오차, 재발 비율 순서와 비, 가중 중심과 산술 중심의 차.",
+    "certificate": "표 1의 정확한 빈도와 위험비, 코사인 거리의 비식별성.",
+    "analysis": "표 1의 109회 모의실험에서 50회 재발했습니다. 초기 세포 수만 쓰는 결정 규칙은 최소 38회 틀리며 그 하한이 달성됩니다.",
+    "source_audit": "식 2.1은 체류시간 가중평균입니다. 체류시간이 1 대 3이고 위치가 0과 2면 중심은 1.5로 단순 평균 1과 다릅니다.",
+    "unresolved": "원래 시간별 세포 궤적으로부터의 지속성, 경쟁 기전과 공간적 인과 가설 검증.",
+    "analysis_file": "docs/TrackB54Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 2,
+      "rcr": 0.5626552165233265,
+      "pmid": "39816742",
+      "pmc": "PMC11734627"
+    }
+  }
+}

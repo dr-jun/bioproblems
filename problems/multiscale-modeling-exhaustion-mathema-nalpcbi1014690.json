@@ -1,0 +1,149 @@
+{
+  "id": "multiscale-modeling-exhaustion-mathema-nalpcbi1014690",
+  "title": "Multiscale modeling of T cell exhaustion: A mathematical framework integrating continuous dynamics with spatial heterogeneity",
+  "title_ko": "종양 면역세포의 탈진과 누적 살상 효과",
+  "discipline": "immunology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Chenghang Li et al. (2026), Multiscale modeling of T cell exhaustion: A mathematical framework integrating continuous dynamics with spatial heterogeneity, PLoS computational biology",
+    "authors": [
+      "Chenghang Li",
+      "Yuhong Zhang",
+      "Xue Liu",
+      "Yipu Qu",
+      "Xiulan Lai"
+    ],
+    "year": 2026,
+    "doi": "10.1371/journal.pcbi.1014690",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1014690",
+    "target_ref": "PLoS computational biology · PMID:42647568 · PMC13541251, Eqs 1–9 and spatial response analysis"
+  },
+  "biological_context": "Continuous antigen exposure drives T cells into a progressive state of dysfunction known as exhaustion, enabling tumors to evade immune surveillance and promoting disease progression. Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+  "biological_context_ko": "지연 이력을 보존한 채 주어진 면역 경로에서 종양 소멸의 필요충분조건을 얻었습니다. 순성장률이 0이어도 포화항으로 대수적 소멸이 가능합니다.",
+  "mathematical_statement": "Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+  "equations": [
+    "C′=(a(t)−kC)C, k=α_C/K_C, a=α_C−d_C−ΣηᵢTᵢ",
+    "C=C₀exp(A)/(1+kC₀∫₀ᵗ exp(A(s))ds), A(t)=∫₀ᵗa"
+  ],
+  "open_question": "Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+  "open_question_ko": "지연된 T세포 탈진과 누적 면역 살상이 종양량에 어떻게 작용하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "C₀=1, exp(A)=2, k=1 and integral 1 give burden 1."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ExhaustionBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExhaustionBalance.lean"
+    ],
+    "certificate_script": "certificates/multiscale-modeling-exhaustion-mathema-nalpcbi1014690/verify.py",
+    "certificate_json": "certificates/multiscale-modeling-exhaustion-mathema-nalpcbi1014690/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+      "label_ko": "지연된 T세포 탈진과 누적 면역 살상이 종양량에 어떻게 작용하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB54Analysis_v1.0.0.md",
+      "note": "지연 이력을 보존한 채 주어진 면역 경로에서 종양 소멸의 필요충분조건을 얻었습니다. 순성장률이 0이어도 포화항으로 대수적 소멸이 가능합니다. 탈진은 세포의 총수 방정식에서 직접 상쇄되지만 유형별 살상률이 서로 달라 살상 효과는 상쇄되지 않습니다. 남은 범위는 면역계와 결합한 지연계의 장기 경로 선택, 공간 이질성과 복합 개입의 전체 비교."
+    },
+    {
+      "id": "proof54",
+      "parent": "root",
+      "label": "ExhaustionBalance proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExhaustionBalance.lean",
+      "note": "탈진 단계 전이 상쇄, 역수 표현, 감소의 필요충분조건과 양성."
+    },
+    {
+      "id": "cert54",
+      "parent": "root",
+      "label": "ExhaustionBalance cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multiscale-modeling-exhaustion-mathema-nalpcbi1014690/verify.py",
+      "note": "지연 전이 상쇄, 상수 계수 해와 순성장률 영점의 극한."
+    },
+    {
+      "id": "remaining54",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "면역계와 결합한 지연계의 장기 경로 선택, 공간 이질성과 복합 개입의 전체 비교."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1014690",
+    "upstream_id": "PLoS computational biology · PMID:42647568",
+    "note": "지연 이력을 보존한 채 주어진 면역 경로에서 종양 소멸의 필요충분조건을 얻었습니다. 순성장률이 0이어도 포화항으로 대수적 소멸이 가능합니다. 탈진은 세포의 총수 방정식에서 직접 상쇄되지만 유형별 살상률이 서로 달라 살상 효과는 상쇄되지 않습니다. 남은 범위는 면역계와 결합한 지연계의 장기 경로 선택, 공간 이질성과 복합 개입의 전체 비교. docs/TrackB54Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+    "original_statement": "Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+    "original_source": {
+      "citation": "Chenghang Li et al. (2026), Multiscale modeling of T cell exhaustion: A mathematical framework integrating continuous dynamics with spatial heterogeneity, PLoS computational biology",
+      "authors": [
+        "Chenghang Li",
+        "Yuhong Zhang",
+        "Xue Liu",
+        "Yipu Qu",
+        "Xiulan Lai"
+      ],
+      "year": 2026,
+      "doi": "10.1371/journal.pcbi.1014690",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1014690",
+      "target_ref": "PLoS computational biology · PMID:42647568"
+    },
+    "required_scope": "Delayed antigen windows, functional, progenitor, terminal, helper and regulatory pools, cancer burden, spatial heterogeneity and combined interventions.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+        "label_ko": "[면역] 미해결 목표: Despite its importance, predictive modeling of T cell exhaustion remains a major challenge due to the complexity of its regulatory dynamics.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pcbi.1014690 (PLoS computational biology · PMID:42647568). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "bc241b9d643e2f943cf26aa6c69d752cfd4a04c809bd8e8bd8662126e2271d05",
+    "formal": "탈진 단계 전이 상쇄, 역수 표현, 감소의 필요충분조건과 양성.",
+    "certificate": "지연 전이 상쇄, 상수 계수 해와 순성장률 영점의 극한.",
+    "analysis": "지연 이력을 보존한 채 주어진 면역 경로에서 종양 소멸의 필요충분조건을 얻었습니다. 순성장률이 0이어도 포화항으로 대수적 소멸이 가능합니다.",
+    "source_audit": "탈진은 세포의 총수 방정식에서 직접 상쇄되지만 유형별 살상률이 서로 달라 살상 효과는 상쇄되지 않습니다.",
+    "unresolved": "면역계와 결합한 지연계의 장기 경로 선택, 공간 이질성과 복합 개입의 전체 비교.",
+    "analysis_file": "docs/TrackB54Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 0,
+      "rcr": 0,
+      "pmid": "42647568",
+      "pmc": "PMC13541251"
+    }
+  }
+}
