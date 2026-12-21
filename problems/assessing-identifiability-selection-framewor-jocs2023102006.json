@@ -1,0 +1,153 @@
+{
+  "id": "assessing-identifiability-selection-framewor-jocs2023102006",
+  "title": "Assessing the identifiability of model selection frameworks for the prediction of patient outcomes in the clinical breast cancer setting",
+  "title_ko": "유방암 영상에서 치료 반응 계수를 복원하는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Phillips CM et al. (2023), Assessing the identifiability of model selection frameworks for the prediction of patient outcomes in the clinical breast cancer setting, Journal of computational science",
+    "authors": [
+      "Phillips CM",
+      "Lima EABF",
+      "Wu C",
+      "Jarrett AM",
+      "Zhou Z",
+      "Elshafeey N",
+      "Ma J",
+      "Rauch GM",
+      "Yankeelov TE"
+    ],
+    "year": 2023,
+    "doi": "10.1016/j.jocs.2023.102006",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jocs.2023.102006",
+    "target_ref": "Journal of computational science · PMID:40777981 · Eqs. (3)–(7), (13)–(19), Analysis 1, Table 2 and Fig. 2"
+  },
+  "biological_context": "We develop a family of mathematical models to predict patient-specific response to neoadjuvant therapy in breast cancer. The models capture key features of tumor growth, therapeutic response, and tissue mechanics that are informed by diffusion weighted and dynamic contrast-enhanced magnetic resonance imaging.",
+  "biological_context_ko": "인쇄식 (18)은 오차가 클수록 우도가 커진다. 부호 보정과 네 모형이 같은 영상을 만드는 퇴화 조건을 구분했다.",
+  "mathematical_statement": "We develop a family of mathematical models to predict patient-specific response to neoadjuvant therapy in breast cancer. The models capture key features of tumor growth, therapeutic response, and tissue mechanics that are informed by diffusion weighted and dynamic contrast-enhanced magnetic resonance imaging.",
+  "equations": [
+    "L ∝ exp(−D/(2σ²)) for common fixed Gaussian scale; D = integrated squared error"
+  ],
+  "open_question": "First, we test the identifiability of each model; that is, given synthetic data with the same level of noise as that seen in the clinical setting, are we able to accurately recover parameter values employed to generate the data?",
+  "open_question_ko": "실제 영상 수준의 잡음을 넣은 합성 자료에서 생성에 사용한 각 모형의 모수를 얼마나 정확히 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "σ=0.1, D=0 and 1 give opposite rankings"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TherapyInverseLikelihood.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TherapyInverseLikelihood.lean"
+    ],
+    "certificate_script": "certificates/assessing-identifiability-selection-framewor-jocs2023102006/verify.py",
+    "certificate_json": "certificates/assessing-identifiability-selection-framewor-jocs2023102006/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "First, we test the identifiability of each model; that is, given synthetic data with the same level of noise as that seen in the clinical setting, are we able to accurately recover parameter values employed to generate the data?",
+      "label_ko": "실제 영상 수준의 잡음을 넣은 합성 자료에서 생성에 사용한 각 모형의 모수를 얼마나 정확히 복원할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB37Analysis_v1.0.0.md",
+      "note": "인쇄식 (18)은 오차가 클수록 우도가 커진다. 부호 보정과 네 모형이 같은 영상을 만드는 퇴화 조건을 구분했다. 원문 초기 영상과 투약 지도를 사용한 네 모형 240개 합성 자료의 실제 복원 오차 대조가 남았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "원문 초기 영상과 투약 지도를 사용한 네 모형 240개 합성 자료의 실제 복원 오차 대조가 남았다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문 초기 영상과 투약 지도를 사용한 네 모형 240개 합성 자료의 실제 복원 오차 대조가 남았다."
+    },
+    {
+      "id": "formal37",
+      "parent": "root",
+      "label": "TherapyInverseLikelihood",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TherapyInverseLikelihood.lean",
+      "note": "두 우도의 순서 반전과 오차 하한, 균일 영상의 확산계수 소거"
+    },
+    {
+      "id": "check37",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/assessing-identifiability-selection-framewor-jocs2023102006/verify.py",
+      "note": "등분산·상대잡음 우도와 세 잡음 수준 검산"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1016/j.jocs.2023.102006",
+    "upstream_id": "Journal of computational science · PMID:40777981",
+    "note": "인쇄식 (18)은 오차가 클수록 우도가 커진다. 부호 보정과 네 모형이 같은 영상을 만드는 퇴화 조건을 구분했다. docs/TrackB37Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "First, we test the identifiability of each model; that is, given synthetic data with the same level of noise as that seen in the clinical setting, are we able to accurately recover parameter values employed to generate the data?",
+    "original_statement": "We develop a family of mathematical models to predict patient-specific response to neoadjuvant therapy in breast cancer. The models capture key features of tumor growth, therapeutic response, and tissue mechanics that are informed by diffusion weighted and dynamic contrast-enhanced magnetic resonance imaging.",
+    "original_source": {
+      "citation": "Phillips CM et al. (2023), Assessing the identifiability of model selection frameworks for the prediction of patient outcomes in the clinical breast cancer setting, Journal of computational science",
+      "authors": [
+        "Phillips CM",
+        "Lima EABF",
+        "Wu C",
+        "Jarrett AM",
+        "Zhou Z",
+        "Elshafeey N",
+        "Ma J",
+        "Rauch GM",
+        "Yankeelov TE"
+      ],
+      "year": 2023,
+      "doi": "10.1016/j.jocs.2023.102006",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jocs.2023.102006",
+      "target_ref": "Journal of computational science · PMID:40777981"
+    },
+    "location": "Eqs. (3)–(7), (13)–(19), Analysis 1, Table 2 and Fig. 2",
+    "scope": "네 가지 역학 결합 방식에서 실제 초기 영상과 약물 분포를 사용한 세 변수의 복원 정확도. 각 20개 모수 조합과 복셀별 5·10·15% 잡음을 보존한다.",
+    "original_api_sha256": "9495c15277617e0a9a949c9b2a47ad69b953c7f0b3dc9807e8f825a0a5191e58",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12330887.1/PMC12330887.1.xml",
+    "source_sha256": "9fbba262868adb5ebe18fb15e3d01fdbeda176eb2fc6c2b4b54ffae5e831f076",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40777981",
+      "citations": 6,
+      "relative_citation_ratio": 0.8366132900835119,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-21T11:04:58.334231+00:00",
+    "analysis": "docs/TrackB37Analysis_v1.0.0.md",
+    "remaining": "원문 초기 영상과 투약 지도를 사용한 네 모형 240개 합성 자료의 실제 복원 오차 대조가 남았다.",
+    "formal_scope": "두 우도의 순서 반전과 오차 하한, 균일 영상의 확산계수 소거",
+    "certificate_scope": "등분산·상대잡음 우도와 세 잡음 수준 검산",
+    "study_type": "partial audit with corrected model implications",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 인쇄식 (18)은 오차가 클수록 우도가 커진다. 부호 보정과 네 모형이 같은 영상을 만드는 퇴화 조건을 구분했다."
+  }
+}
