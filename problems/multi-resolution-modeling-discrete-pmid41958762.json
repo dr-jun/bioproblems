@@ -1,0 +1,149 @@
+{
+  "id": "multi-resolution-modeling-discrete-pmid41958762",
+  "title": "Multi-resolution modeling of a discrete stochastic process identifies causes of cancer",
+  "title_ko": "암 돌연변이 수를 합칠 때의 분산과 감마분포 척도",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Adam Yaari et al. (2021), Multi-resolution modeling of a discrete stochastic process identifies causes of cancer, ... International Conference on Learning Representations",
+    "authors": [
+      "Adam Yaari",
+      "Maxwell Sherman",
+      "Oliver Priebe",
+      "Po-Ru Loh",
+      "Boris Katz"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41958762/",
+    "target_ref": "... International Conference on Learning Representations · PMID:41958762 · PMC13058938 · SPG process, Eqs. 3–8 and derivation after Eq. 11"
+  },
+  "biological_context": "Detection of cancer-causing mutations within the vast and mostly unexplored human genome is a major challenge. Doing so requires modeling the background mutation rate, a highly non-stationary stochastic process, across regions of interest varying in size from one to millions of positions.",
+  "biological_context_ko": "원문이 척도로 정의한 θ에 식 8의 율을 넣으면 평균이 달라진다. 평균 2, 분산 8일 때 1/8이 된다. 올바른 척도와 여러 영역의 합이 같은 분포족을 벗어나는 조건을 증명했다.",
+  "mathematical_statement": "Doing so requires modeling the background mutation rate, a highly non-stationary stochastic process, across regions of interest varying in size from one to millions of positions.",
+  "equations": [
+    "α=μ²/v, θ=v/μ, Var(M)=pμ+p²v"
+  ],
+  "open_question": "Detection of cancer-causing mutations within the vast and mostly unexplored human genome is a major challenge.",
+  "open_question_ko": "길이가 다른 영역에서 암 유발 돌연변이를 탐지할 때 배경 변이 수의 분포를 어떻게 계산하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "평균 2, 분산 8에 형상 1/2와 척도 4가 맞는다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MutationSplitDispersion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MutationSplitDispersion.lean"
+    ],
+    "certificate_script": "certificates/multi-resolution-modeling-discrete-pmid41958762/verify.py",
+    "certificate_json": "certificates/multi-resolution-modeling-discrete-pmid41958762/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Detection of cancer-causing mutations within the vast and mostly unexplored human genome is a major challenge.",
+      "label_ko": "길이가 다른 영역에서 암 유발 돌연변이를 탐지할 때 배경 변이 수의 분포를 어떻게 계산하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB67Analysis_v1.0.0.md",
+      "note": "원문이 척도로 정의한 θ에 식 8의 율을 넣으면 평균이 달라진다. 평균 2, 분산 8일 때 1/8이 된다. 올바른 척도와 여러 영역의 합이 같은 분포족을 벗어나는 조건을 증명했다. 실제 비정상 배경률의 추정 오차와 암 유발 변이 탐지 성능까지는 증명되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 비정상 배경률의 추정 오차와 암 유발 변이 탐지 성능까지는 증명되지 않았다."
+    },
+    {
+      "id": "formal67",
+      "parent": "root",
+      "label": "MutationSplitDispersion",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MutationSplitDispersion.lean",
+      "note": "식 8의 반례와 보정된 두 모수의 필요충분조건, 중첩 공분산과 합산 장애 항등식."
+    },
+    {
+      "id": "check67",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-resolution-modeling-discrete-pmid41958762/verify.py",
+      "note": "생성함수의 도함수로 계산한 평균과 분산, 서로 다른 두 척도에서의 고차 누적량 차이."
+    },
+    {
+      "id": "analysis67",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB67Analysis_v1.0.0.md",
+      "note": "원문이 척도로 정의한 θ에 식 8의 율을 넣으면 평균이 달라진다. 평균 2, 분산 8일 때 1/8이 된다. 올바른 척도와 여러 영역의 합이 같은 분포족을 벗어나는 조건을 증명했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "PMID:41958762",
+    "upstream_url": "https://pubmed.ncbi.nlm.nih.gov/41958762/",
+    "note": "원문이 척도로 정의한 θ에 식 8의 율을 넣으면 평균이 달라진다. 평균 2, 분산 8일 때 1/8이 된다. 올바른 척도와 여러 영역의 합이 같은 분포족을 벗어나는 조건을 증명했다. docs/TrackB67Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Adam Yaari et al. (2021), Multi-resolution modeling of a discrete stochastic process identifies causes of cancer, ... International Conference on Learning Representations",
+      "authors": [
+        "Adam Yaari",
+        "Maxwell Sherman",
+        "Oliver Priebe",
+        "Po-Ru Loh",
+        "Boris Katz"
+      ],
+      "year": 2021,
+      "doi": null,
+      "arxiv": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41958762/",
+      "target_ref": "... International Conference on Learning Representations · PMID:41958762"
+    },
+    "original_question": "Detection of cancer-causing mutations within the vast and mostly unexplored human genome is a major challenge.",
+    "original_statement": "Doing so requires modeling the background mutation rate, a highly non-stationary stochastic process, across regions of interest varying in size from one to millions of positions.",
+    "location": "PMC13058938 · SPG process, Eqs. 3–8 and derivation after Eq. 11",
+    "scope": "양의 평균·분산과 결정론적 극한, 유한 영역 내 상호배타 배정과 중첩, 독립 영역 합산 및 암 유발 돌연변이 탐지 질문.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13058938/",
+    "source_sha256": "845aaf7bd50b755bd488db9a6b951c92eb6b9097438ddd3fd043dc32319d149d",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.0623305563935826,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=41958762"
+    },
+    "analysis": "docs/TrackB67Analysis_v1.0.0.md",
+    "remaining": "실제 비정상 배경률의 추정 오차와 암 유발 변이 탐지 성능까지는 증명되지 않았다.",
+    "formal_scope": "식 8의 반례와 보정된 두 모수의 필요충분조건, 중첩 공분산과 합산 장애 항등식.",
+    "certificate_scope": "생성함수의 도함수로 계산한 평균과 분산, 서로 다른 두 척도에서의 고차 누적량 차이.",
+    "study_type": "원문 모수 표기 보정과 집계 조건 확장",
+    "reasoning": "원문이 척도로 정의한 θ에 식 8의 율을 넣으면 평균이 달라진다. 평균 2, 분산 8일 때 1/8이 된다. 올바른 척도와 여러 영역의 합이 같은 분포족을 벗어나는 조건을 증명했다."
+  }
+}
