@@ -286,4 +286,23 @@ theorem solution_stability_boundary_monotonicity_and_audit :
     unfold mCurve
     exact div_neg_of_pos_of_neg (mul_pos hw hf) hg
 
+/- (2.1)–(2.8), Sections 3–5, 4.10, Lemma 5.5, Discussion, original H3
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC6598990.1/PMC6598990.1.xml -/
+
+theorem solution_transversality (t : ℝ) (ht : 0 < t) : 0 < crossingReal t := by
+  unfold crossingReal
+  positivity
+
+theorem solution_cubic_reversal (t c : ℝ) (ht : 0 < t) :
+    ∃ a b : ℝ, c-3*a*crossingReal t < 0 ∧ 0 < c-3*b*crossingReal t := by
+  have hv := solution_transversality t ht
+  refine ⟨(c+1)/(3*crossingReal t),(c-1)/(3*crossingReal t),?_⟩
+  constructor <;> field_simp <;> linarith
+
+theorem solution_nonseparable (a b x y h k : ℝ) (ha : 0<a) (hb : 0<b)
+    (hx : x<y) (hh : h<k) :
+    (a+b*x*h)*(a+b*y*k) > (a+b*x*k)*(a+b*y*h) := by
+  have hv := mul_pos (mul_pos ha hb) (mul_pos (sub_pos.mpr hx) (sub_pos.mpr hh))
+  nlinarith
+
 end BioProblems.Proofs.StateDependentCellMaturationDDE

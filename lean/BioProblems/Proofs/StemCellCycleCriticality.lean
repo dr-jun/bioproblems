@@ -365,4 +365,22 @@ theorem solution_two_compartment_hopf_instability_audit :
         rw [div_lt_iff₀ hden]
         nlinarith
 
+/- Equations (2)–(7), (17)–(21), mutant rejection and two-compartment feedback, original H3
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC12864836.1/PMC12864836.1.xml -/
+
+theorem solution_rescale (N T t g D : ℝ) (hT : 0<T) (ht : t<1) :
+    (N/T*t)/((1-t)/T)=N*(t/(1-t)) ∧
+    (N/T*(1-t)-g*D)/((1-t)/T)=N-g*D*T/(1-t) := by
+  have hs := sub_pos.mpr ht
+  constructor <;> field_simp
+
+theorem solution_energy (N f H : ℝ) (h : 0<N) :
+    (1-1/N)*cycleForce N f-f*(N-H)=f*(H-1) := by
+  unfold cycleForce
+  field_simp
+  ring
+
+theorem solution_offspring_timing (p a b : ℝ) (hp : 0 < p) (h : a < b) :
+    2*p*a < 2*p*b := mul_lt_mul_of_pos_left h (by positivity)
+
 end BioProblems.Proofs.StemCellCycleCriticality

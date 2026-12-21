@@ -186,4 +186,9 @@ theorem nonvacuous :
   dsimp only
   norm_num
 
+/- Equations (2)–(7), (17)–(21), mutant rejection and two-compartment feedback, original H3
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC12864836.1/PMC12864836.1.xml -/
+
+noncomputable def cycleForce (N f : ℝ) := N*f
+
 end BioProblems.Statements.StemCellCycleCriticality

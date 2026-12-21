@@ -10,6 +10,24 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    g,d,l,u,z,v,w,a,t,h,k,b=s.symbols("g d l u z v w a t h k b",positive=True)
+    Y=g*u+v*w*z
+    check("flux linearization",s.cancel((d-l)*Y/g+(b*w-(d-l)*v*w/g)*z-((d-l)*u+b*w*z))==0)
+    check("resonant root",s.simplify(-1+s.I+s.sqrt(2)*s.expand_complex(s.exp(-s.I*s.pi/4)))==0)
+    der=-(1-s.I)/s.sqrt(2)/(1+2*s.I-t*(1-s.I))
+    check("positive crossing",s.simplify(s.re(der)-(1+2*t)/(s.sqrt(2)*((1-t)**2+(2+t)**2)))==0)
+    check("cubic resonance",s.expand((u+1/u)**3).coeff(u,1)==3)
+    check("mixed coefficient determinant",s.expand((a+b*u*h)*(a+b*v*k)-(a+b*u*k)*(a+b*v*h)-a*b*(v-u)*(k-h))==0)
+    return names
+
+
 def main() -> None:
     # 1. Transcritical threshold & regulated-division reduction (Lemma 4.5(d)->(e), Eq. 4.10)
     a, p, kp, muw, v = sp.symbols("a p kp muw v", positive=True)
@@ -103,6 +121,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

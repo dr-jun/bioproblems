@@ -11,6 +11,22 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    N,D,T,f,g,y,l,b,z,m,xi,mu=s.symbols("N D T f g y l b z m xi mu",positive=True)
+    check("time reparametrization",s.cancel((N*(1-y)/T-g*D)/((1-y)/T)-N+g*D*T/(1-y))==0)
+    check("first integral rate",s.cancel((1-1/N)*N*f-f*(N-l)-f*(l-1))==0)
+    check("feedback oscillator determinant",s.Matrix([[0,-b],[1,-l]]).det()==b)
+    check("same mean variable clock",((m/2+3*m/2)/2).expand()==m)
+    check("Airy time scaling",s.simplify((z**s.Rational(3,2)*xi)**(-s.Rational(2,3))-xi**(-s.Rational(2,3))/z)==0 and s.simplify(z**2*mu/(z**s.Rational(3,2)*xi)**s.Rational(4,3)-mu/xi**s.Rational(4,3))==0)
+    return names
+
+
 def main() -> None:
     # 1. Saddle-node normal form dx/dt = x^2 + mu, passage time T(mu) = pi / sqrt(mu), sensitivity
     mu, t = sp.symbols("mu t", positive=True)
@@ -102,6 +118,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

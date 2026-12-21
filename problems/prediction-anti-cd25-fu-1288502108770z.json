@@ -1,0 +1,144 @@
+{
+  "id": "prediction-anti-cd25-fu-1288502108770z",
+  "title": "Prediction of anti-CD25 and 5-FU treatments efficacy for pancreatic cancer using a mathematical model",
+  "title_ko": "췌장암 모형에서 종양 소멸과 비음수 경계",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Sajad Shafiekhani et al. (2021), Prediction of anti-CD25 and 5-FU treatments efficacy for pancreatic cancer using a mathematical model, BMC cancer",
+    "authors": [
+      "Sajad Shafiekhani",
+      "Hojat Dehghanbanadaki",
+      "Azam Sadat Fatemi",
+      "Sara Rahbar",
+      "Jamshid Hadjati"
+    ],
+    "year": 2021,
+    "doi": "10.1186/s12885-021-08770-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12885-021-08770-z",
+    "target_ref": "BMC cancer · PMID:34781899 · Eqs. (1)–(12), reduced system (13)–(18), treatment effects and sensitivity analysis"
+  },
+  "biological_context": "Pancreatic ductal adenocarcinoma (PDAC) is a highly lethal disease with rising incidence and with 5-years overall survival of less than 8%. PDAC creates an immune-suppressive tumor microenvironment to escape immune-mediated eradication.",
+  "biological_context_ko": "누적 노출 항 때문에 0에서 종양량이 음수로 나갈 수 있다. 지속 노출 구간의 도달 조건과 첫 소멸에서 멈추는 보정을 제시했다.",
+  "mathematical_statement": "In a mathematical model, we combine distinct treatment modalities for PDAC, including 5-FU chemotherapy and anti- CD25 immunotherapy to improve clinical outcome and therapeutic efficacy.",
+  "equations": [
+    "C′(0,Z)=−h₁ log(1+k₁Z) for an active exposure"
+  ],
+  "open_question": "Shifting from tumor escape or tolerance to elimination is the major challenge in the treatment of PDAC.",
+  "open_question_ko": "췌장암 모형에서 단독 또는 병용 치료에 따라 종양의 유지와 소멸이 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive unit exposure, memory and scale give a strictly negative boundary derivative."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PancreaticMemoryBoundary.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PancreaticMemoryBoundary.lean"
+    ],
+    "certificate_script": "certificates/prediction-anti-cd25-fu-1288502108770z/verify.py",
+    "certificate_json": "certificates/prediction-anti-cd25-fu-1288502108770z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Shifting from tumor escape or tolerance to elimination is the major challenge in the treatment of PDAC.",
+      "label_ko": "췌장암 모형에서 단독 또는 병용 치료에 따라 종양의 유지와 소멸이 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB41Analysis_v1.0.0.md",
+      "note": "누적 노출 항 때문에 0에서 종양량이 음수로 나갈 수 있다. 지속 노출 구간의 도달 조건과 첫 소멸에서 멈추는 보정을 제시했다. 간헐적 단독·병합 노출의 전체 재성장 곡선과 관측 자료 비교가 남았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "간헐적 단독·병합 노출의 전체 재성장 곡선과 관측 자료 비교가 남았다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "간헐적 단독·병합 노출의 전체 재성장 곡선과 관측 자료 비교가 남았다."
+    },
+    {
+      "id": "formal41",
+      "parent": "root",
+      "label": "PancreaticMemoryBoundary",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PancreaticMemoryBoundary.lean",
+      "note": "누적 항의 음의 부호, 흡수 경계와 유한 시간 도달 비교"
+    },
+    {
+      "id": "check41",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/prediction-anti-cd25-fu-1288502108770z/verify.py",
+      "note": "Gompertz 성장의 영점과 극값 및 기억항의 부호"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "PMC",
+    "upstream_url": "https://doi.org/10.1186/s12885-021-08770-z",
+    "upstream_id": "BMC cancer · PMID:34781899",
+    "note": "누적 노출 항 때문에 0에서 종양량이 음수로 나갈 수 있다. 지속 노출 구간의 도달 조건과 첫 소멸에서 멈추는 보정을 제시했다. docs/TrackB41Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Shifting from tumor escape or tolerance to elimination is the major challenge in the treatment of PDAC.",
+    "original_statement": "In a mathematical model, we combine distinct treatment modalities for PDAC, including 5-FU chemotherapy and anti- CD25 immunotherapy to improve clinical outcome and therapeutic efficacy.",
+    "original_source": {
+      "citation": "Sajad Shafiekhani et al. (2021), Prediction of anti-CD25 and 5-FU treatments efficacy for pancreatic cancer using a mathematical model, BMC cancer",
+      "authors": [
+        "Sajad Shafiekhani",
+        "Hojat Dehghanbanadaki",
+        "Azam Sadat Fatemi",
+        "Sara Rahbar",
+        "Jamshid Hadjati"
+      ],
+      "year": 2021,
+      "doi": "10.1186/s12885-021-08770-z",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12885-021-08770-z",
+      "target_ref": "BMC cancer · PMID:34781899"
+    },
+    "location": "Eqs. (1)–(12), reduced system (13)–(18), treatment effects and sensitivity analysis",
+    "scope": "단독·병합 노출에서 종양 부피 0의 경계와 소멸, 누적 면역치료 항, 실험 곡선과 장기 거동을 구분한다.",
+    "original_api_sha256": "66e988da1266c6143e16764bbb4f9caeb95cf094dacc8d32a6fea0a3b83af5c0",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8594222.1/PMC8594222.1.xml",
+    "source_sha256": "09b36b4c12cb3c3c5c9e3ea6bab4a0a1481ba4a323bb89ed9258313787180182",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34781899",
+      "citations": 5,
+      "relative_citation_ratio": 0.2261206634640872,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-21T15:45:34.436823+00:00",
+    "analysis": "docs/TrackB41Analysis_v1.0.0.md",
+    "remaining": "간헐적 단독·병합 노출의 전체 재성장 곡선과 관측 자료 비교가 남았다.",
+    "formal_scope": "누적 항의 음의 부호, 흡수 경계와 유한 시간 도달 비교",
+    "certificate_scope": "Gompertz 성장의 영점과 극값 및 기억항의 부호",
+    "study_type": "partial model analysis",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 누적 노출 항 때문에 0에서 종양량이 음수로 나갈 수 있다. 지속 노출 구간의 도달 조건과 첫 소멸에서 멈추는 보정을 제시했다."
+  }
+}

@@ -159,4 +159,9 @@ theorem nonvacuous :
     rw [Real.sin_pi_div_two, Real.cos_pi_div_two]
     linarith [Real.pi_pos]
 
+/- (2.1)–(2.8), Sections 3–5, 4.10, Lemma 5.5, Discussion, original H3
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC6598990.1/PMC6598990.1.xml -/
+
+noncomputable def crossingReal (t : ℝ) := (1+2*t)/((1-t)^2+(2+t)^2)
+
 end BioProblems.Statements.StateDependentCellMaturationDDE
