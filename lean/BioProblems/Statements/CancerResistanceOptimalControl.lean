@@ -252,4 +252,10 @@ theorem nonvacuous :
   · unfold coeffA coeffB coeffC; norm_num
   · unfold lgGammaOnL detFG driftF ctrlG kappa; norm_num
 
+/- Eqs. (1)–(7), (19)–(20), (28)–(39), (48), (52), (61)–(64), discussion and Fig. 19, original H3
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC7325889.1/PMC7325889.1.xml -/
+
+noncomputable def safePrefix {X : Type*} (v : X → ℝ → ℝ) (c t : ℝ) : Set X :=
+  {u | ∀ s : ℝ, 0 ≤ s → s ≤ t → v u s ≤ c}
+
 end BioProblems.Statements.CancerResistanceOptimalControl

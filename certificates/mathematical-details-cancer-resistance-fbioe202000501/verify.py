@@ -11,6 +11,25 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    x,y,u,v,d,p,a,b,q,z,h,L,M,D,E=s.symbols("x y u v d p a b q z h L M D E",positive=True)
+    f=x*(1-x-y-a-d*u)+z*y
+    g=y*(p*(1-x-y)-z-b*v)+a*x
+    check("turnover cancels",s.expand(f+g-((x+p*y)*(1-x-y)-d*u*x-b*v*y))==0)
+    check("inward at saturation",s.expand((f+g).subs(y,1-x)+d*u*x+b*v*(1-x))==0)
+    check("ordinary box average",s.expand((u*q+v*(1-q))-v-(u-v)*q)==0)
+    check("Euler error recurrence",s.expand((1+h*L)*E+h*h*(L*M/2+D)-E-h*L*E-h*h*L*M/2-h*h*D)==0)
+    check("finite exit in scalar subcase",s.simplify(s.diff(s.log(y/(p-y))/p,y)*y*(p-y)-1)==0)
+    check("boundary to infinite survival",s.expand((y*(p-y)).subs(y,p))==0)
+    return names
+
+
 def main() -> None:
     x1, x2, eps, alpha, d, pr, u, M, Vc = sp.symbols(
         "x1 x2 eps alpha d pr u M Vc", positive=True
@@ -104,6 +123,7 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

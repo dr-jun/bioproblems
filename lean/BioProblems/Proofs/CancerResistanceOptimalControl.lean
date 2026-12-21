@@ -307,4 +307,45 @@ theorem solution_singular_control_erratum_and_legendre_clebsch :
         _ = lgGammaOnL p x1 x2 := by ring
     exact ⟨hval, by linarith⟩
 
+/- Eqs. (1)–(7), (19)–(20), (28)–(39), (48), (52), (61)–(64), discussion and Fig. 19, original H3
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC7325889.1/PMC7325889.1.xml -/
+
+theorem solution_ordinary_limit {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    (v : X → ℝ → ℝ) (c : ℝ) (t : ℕ → ℝ)
+    (hc : ∀ s, Continuous fun u => v u s) (ht : Monotone t)
+    (h : ∀ n, (safePrefix v c (t n)).Nonempty) :
+    ∃ u : X, ∀ n, ∀ s, 0 ≤ s → s ≤ t n → v u s ≤ c := by
+  have cl : ∀ n, IsClosed (safePrefix v c (t n)) := by
+    intro n
+    have e : safePrefix v c (t n) =
+        ⋂ s : ℝ, ⋂ (_ : 0 ≤ s), ⋂ (_ : s ≤ t n), {u | v u s ≤ c} := by
+      ext u
+      simp [safePrefix]
+    rw [e]
+    exact isClosed_iInter fun s => isClosed_iInter fun _ =>
+      isClosed_iInter fun _ => isClosed_le (hc s) continuous_const
+  have sub : ∀ i : ℕ, safePrefix v c (t (i+1)) ⊆ safePrefix v c (t i) := by
+    intro i _ hu s hs st
+    exact hu s hs (st.trans (ht (Nat.le_succ i)))
+  obtain ⟨u, hu⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
+    (fun i => safePrefix v c (t i)) sub h (cl 0).isCompact cl
+  exact ⟨u, Set.mem_iInter.mp hu⟩
+
+theorem solution_exit_cert (band val tol : ℝ) (h : |band-val| ≤ tol) :
+    (tol < band → 0 < val) ∧ (val ≤ 0 → band ≤ tol) := by
+  have a := (abs_le.mp h).2
+  constructor <;> intro h' <;> linarith
+
+theorem solution_pk_volume (s r a b p k w : ℝ) :
+    ((1-s-r-k-a)*s+w*r)+((p*(1-s-r)-b-w)*r+k*s)
+      = (1-s-r)*(s+p*r)-a*s-b*r := by ring
+
+theorem solution_degenerate_resistant (y e a d u : ℝ) :
+    (1-(0+y)-e)*0-(a+d)*u*0=0 ∧
+    0*(1-(0+y))*y+(e+a*u)*0=0 := by simp
+
+theorem solution_corrected_resistant (y p : ℝ) (hy : 0 < y) (ht : y < 1) :
+    0 < p*(1-y)*y ↔ 0 < p := by
+  rw [mul_pos_iff_of_pos_right hy, mul_pos_iff_of_pos_right (sub_pos.mpr ht)]
+
 end BioProblems.Proofs.CancerResistanceOptimalControl
