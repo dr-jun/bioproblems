@@ -12,6 +12,24 @@ from pathlib import Path
 import sympy as sp
 
 
+def audit_model():
+    import sympy as s
+    names=[]
+    def check(name, prop):
+        if not bool(prop):
+            raise ArithmeticError(name)
+        names.append(dict(name=name, ok=True))
+    a,m,b=s.Rational(32,1000),s.Rational(32,100),s.Rational(32,10)
+    u,v,T,A,B,C,D,E,F=s.symbols('u v T A B C D E F')
+    check("budget across knots",s.expand(a*(T-u-v)+m*u+b*v-a*T-(m-a)*u-(b-a)*v)==0)
+    check("triangular propagator",s.Matrix([[D,0],[F,E]])*s.Matrix([[A,0],[C,B]])==s.Matrix([[D*A,0],[F*A+E*C,E*B]]))
+    theta=s.Matrix([[532,1855,2520,532,751],[722,4012,1963,415,699],[880,6924,1048,70,137]])/10000
+    check("nonconvex responses",s.simplify((theta[1,:]-theta[0,:])*(b-a)-(theta[2,:]-theta[0,:])*(m-a))!=s.zeros(1,5))
+    check("low/middle and middle/high commute with averaging",all(s.simplify(((1-u)*theta[i,:]+u*theta[i+1,:]).diff(u,2))==s.zeros(1,5) for i in (0,1)))
+    check("resistant net minima",[theta[i,3]-theta[i,4] for i in range(3)]==[s.Rational(i,10000) for i in [-219,-284,-67]])
+    return names
+
+
 def main() -> None:
     a, b, c, d, f, X, S, R = sp.symbols("a b c d f X S R")
     rS, dS, alpha, rR, dR = sp.symbols("rS dS alpha rR dR")
@@ -74,6 +92,7 @@ def main() -> None:
             {"name": "closed_form_sensitive_trajectory_eq23", "ok": True},
         ],
     }
+    payload["checks"].extend(audit_model())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
 

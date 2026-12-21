@@ -201,4 +201,47 @@ theorem solution_no_delay_unidentifiability :
     unfold sensNoDelay
     rw [hab]
 
+/- Table 1, Eqs. (10)–(25), Optimal control problem, Fig. 8
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC11982405.1/PMC11982405.1.xml -/
+
+
+theorem solution_budget_relaxation (a m b t u v : ℝ)
+    (ham : a < m) (hmb : m < b) (hu : 0 ≤ u) (hv : 0 ≤ v) :
+    a*t ≤ budgetCost a m b t u v ∧
+    (budgetCost a m b t u v = a*t ↔ u=0 ∧ v=0) := by
+  unfold budgetCost
+  have hx := mul_nonneg (sub_nonneg.mpr ham.le) hu
+  have hy := mul_nonneg (sub_nonneg.mpr (ham.trans hmb).le) hv
+  refine ⟨by linarith, ?_⟩
+  constructor
+  · intro h
+    have x : (m-a)*u = 0 := by linarith
+    have y : (b-a)*v = 0 := by linarith
+    exact ⟨(mul_eq_zero.mp x).resolve_left (sub_ne_zero.mpr ham.ne'),
+      (mul_eq_zero.mp y).resolve_left (sub_ne_zero.mpr (ham.trans hmb).ne')⟩
+  · rintro ⟨rfl,rfl⟩
+    ring
+
+theorem solution_flow_composition (s r a b c d e f : ℝ) :
+    propagate (propagate s r a b c).1 (propagate s r a b c).2 d e f =
+      propagate s r (d*a) (e*b) (f*a+e*c) := by
+  simp only [propagate, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem solution_global_sandwich (cost : ℝ) (lower : ℕ → ℝ)
+    (err : ℕ → ℝ) (he : Filter.Tendsto err Filter.atTop (nhds 0))
+    (other : ℝ) (hb : ∀ n, cost ≤ lower n)
+    (ha : ∀ n, lower n ≤ other + err n) : cost ≤ other := by
+  have hlim := he.const_add other
+  rw [add_zero] at hlim
+  exact ge_of_tendsto hlim (Filter.Eventually.of_forall fun n => (hb n).trans (ha n))
+
+theorem solution_segment_dose (a b : ℝ) :
+    2 * Real.exp ((a+b)/2) ≤ Real.exp a + Real.exp b := by
+  have h := sq_nonneg (Real.exp (a/2) - Real.exp (b/2))
+  rw [sub_sq, sq, sq, ← Real.exp_add, ← Real.exp_add, mul_assoc,
+      ← Real.exp_add, show a/2+a/2 = a by ring, show b/2+b/2 = b by ring,
+      show a/2+b/2 = (a+b)/2 by ring] at h
+  linarith
+
 end BioProblems.Proofs.DrugInducedTherapeuticTolerance

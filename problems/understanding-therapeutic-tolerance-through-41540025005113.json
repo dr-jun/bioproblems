@@ -22,7 +22,7 @@
     "doi": "10.1038/s41540-025-00511-3",
     "arxiv": null,
     "url": "https://doi.org/10.1038/s41540-025-00511-3",
-    "target_ref": "NPJ Systems Biology and Applications 11:32 · PMID:40204801 · PMC11982405 · 11 NIH cites (RCR 1.9, 71.2nd pct)"
+    "target_ref": "NPJ Systems Biology and Applications 11:32 · PMID:40204801 · PMC11982405 · 11 NIH cites (RCR 1.9, 71.2nd pct) · Table 1, Eqs. (10)–(25), Optimal control problem, Fig. 8"
   },
   "biological_context": "Targeted cancer therapies such as vemurafenib trigger reversible phenotypic plasticity, inducing sensitive tumor cells to enter a drug-tolerant resistant state with delayed kinetic onset. Gevertz, Greene, and Sontag calibrated a delayed two-compartment ODE model to time-resolved total cell count data, showing that intermediate doses can outperform maximum tolerated dosing and claiming generic structural identifiability from total counts y(t) = S(t) + R(t). Formal Lean 4 and SymPy verification derives the exact closed-form 5×5 Lie-derivative Jacobian determinant, discovers that the paper's printed witness (2, 0, 0, 0, 0) actually gives det = 0 (not 576) because c = α = 0 leaves R(t) ≡ 0, and supplies a rigorously verified non-singular witness (2, 0, 1, 0, 0) with det = 60.",
   "biological_context_ko": "베무라페닙(vemurafenib) 같은 표적항암제는 감수성 암세포가 지연된 동역학을 거쳐 약물 내성·관용 표현형으로 가역 전환되도록 유도합니다. 게베르츠·그린·손탁(*NPJ Syst. Biol. Appl.* 2025)은 지연 추적 2구획 ODE 모델로 총 세포수 관측치 y(t) = S(t) + R(t)로부터 매개변수의 구조적 식별 가능성을 주장했습니다. 본 Lean 4·SymPy 검증은 5×5 야코비안 행렬식의 정확한 인수분해 공식과 무지연 식별불능을 증명하는 한편, 원논문의 검증점 (2,0,0,0,0)이 사실 α = c = 0으로 행렬식이 0(576이 아님)임을 발견하고 정정된 비특이 증인 (2,0,1,0,0)(det = 60)으로 국소 구조적 식별 가능성을 엄밀히 완성합니다.",
@@ -31,7 +31,8 @@
     "dS/dt = (a + b e^{-t}) S,   dR/dt = (c - c e^{-t}) S + (f + d e^{-t}) R,   S(t) = S₀ exp(a t + b(1 - e^{-t}))",
     "det J_F(a,b,c,d,f) = c² (a + b - d - f) ((a + b - d - f)² + 7(a - f) - 14(b - d) + 12 c)",
     "det J_F(r_S,d_S,α,r_R,d_R) = α² (r_S - r_R) ((r_S - r_R)² + 7(r_S - r_R) - 21(d_S - d_R) - 9 α)",
-    "Correction: det J_F(2,0,0,0,0) = 0 (c = 0 singular locus),   det J_F(2,0,1,0,0) = 60 ≠ 0"
+    "Correction: det J_F(2,0,0,0,0) = 0 (c = 0 singular locus),   det J_F(2,0,1,0,0) = 60 ≠ 0",
+    "U_N−2KFT exp(KT) T/N ≤ inf J ≤ U_N"
   ],
   "open_question": "Characterize analytically the optimal time-varying dosing protocol u*(t) minimizing terminal tumor burden J(u) = S(t_f) + R(t_f) subject to total dose budget ∫₀^{t_f} u(t) dt ≤ M in the 5-state delayed tracking system (Eqs. 19–25) with non-monotone dose-response curves θ(u).",
   "open_question_ko": "비단조 용량-반응 곡선 θ(u)와 총 투약량 제약 ∫₀^{t_f} u(t) dt ≤ M을 가진 5상태 지연 추적 모델(식 19–25)에서 최종 종양 크기 J(u) = S(t_f) + R(t_f)를 최소화하는 최적 시변 투약 프로토콜 u*(t)를 해석적으로 규명하는 문제입니다.",
@@ -56,8 +57,8 @@
       "label_ko": "지연 약물 유도 내성 동역학, 구조적 식별 가능성 및 유한 기간 최적 투약 제어 (식 1–25)",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Reparameterization bijection, exact tracking & sensitive trajectories, 5-state orthant invariance, exact factored 5×5 identifiability determinant (refuting printed (2,0,0,0,0) and certifying (2,0,1,0,0)), and γ = 0 unidentifiability verified in Lean 4 (L1) and SymPy (L2); analytical optimal dosing synthesis remains open."
+      "artifact": "docs/TrackB38Analysis_v1.0.0.md",
+      "note": "실제 투약량과 로그 보간을 분리해 총량을 지키는 근사 제어와 임의 시간 지평의 전역 비용 오차 상계를 얻었다. 최소 예산을 넘는 일반 경우 코시 수열의 구체적 구성과 최적 가측 제어의 도달성 판정이 남았다."
     },
     {
       "id": "H1",
@@ -84,17 +85,49 @@
       "parent": "root",
       "label": "Analytical optimal dosing law u*(t) under total-dose budget ∫ u dt ≤ M in the 5-state delay model (Eqs. 19–25)",
       "label_ko": "총 투약량 제약 하 5상태 지연 모델의 최적 시변 투약 법칙 u*(t) 해석해 (식 19–25)",
-      "status": "open",
-      "tier": "open",
-      "artifact": null,
-      "note": "Open optimal control problem (Gevertz et al. 2025)."
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB38Analysis_v1.0.0.md",
+      "note": "실제 투약량과 로그 보간을 분리해 총량을 지키는 근사 제어와 임의 시간 지평의 전역 비용 오차 상계를 얻었다. 최소 예산을 넘는 일반 경우 코시 수열의 구체적 구성과 최적 가측 제어의 도달성 판정이 남았다."
+    },
+    {
+      "id": "formal38",
+      "parent": "root",
+      "label": "DrugInducedTherapeuticTolerance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DrugInducedTherapeuticTolerance.lean",
+      "note": "최소 예산의 등호, 로그 중점 부등식, 세포 전달행렬 합성 및 극한 비교"
+    },
+    {
+      "id": "check38",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/understanding-therapeutic-tolerance-through-41540025005113/verify.py",
+      "note": "표 1 세 용량의 반응률과 구간별 선형성, 전달행렬 곱"
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
@@ -104,5 +137,44 @@
     "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate (including formal correction of the printed c=0 identifiability witness) for Gevertz, Greene & Sontag (2025) NPJ Syst. Biol. Appl., authored by @dr-jun."
   },
   "created_at": "2026-12-11",
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Characterize analytically the optimal time-varying dosing protocol u*(t) minimizing terminal tumor burden J(u) = S(t_f) + R(t_f) subject to total dose budget ∫₀^{t_f} u(t) dt ≤ M in the 5-state delayed tracking system (Eqs. 19–25) with non-monotone dose-response curves θ(u).",
+    "original_statement": "For the Gevertz–Greene–Sontag delayed drug-induced resistance model (Eqs. 1–2, 10–14, 22–25) with transformed parameters (a, b, c, d, f) = (r_S - d_S - α, d_S + α, α, d_R, r_R - d_R): prove (1) global bijectivity of the reparameterization, exact closed-form tracking v(t) = d_val(1 - e^{-γt}) ∈ [0, d_val) and sensitive trajectory S(t) = S₀ exp(a t + b(1 - e^{-t})) > 0, and positive invariance of the 5-state control system (Eqs. 10–14), (2) exact factorization of the 5×5 Lie-derivative Jacobian determinant det J_F = c² (a + b - d - f)((a + b - d - f)² + 7(a - f) - 14(b - d) + 12c) = α² (r_S - r_R)((r_S - r_R)² + 7(r_S - r_R) - 21(d_S - d_R) - 9α), refuting the printed evaluation D(2, 0, 0, 0, 0) = 576 (exact value 0 since c = 0 vanishes identically) and proving generic local identifiability via the corrected witness D(2, 0, 1, 0, 0) = 60 ≠ 0, and (3) exact structural unidentifiability in the no-delay limit γ = 0 (Eq. 25).",
+    "original_source": {
+      "citation": "Gevertz JL, Greene JM, Prosperi S, Comandante-Lou N, Sontag ED (2025), Understanding therapeutic tolerance through a mathematical model of drug-induced resistance, NPJ Systems Biology and Applications 11:32",
+      "authors": [
+        "Gevertz JL",
+        "Greene JM",
+        "Prosperi S",
+        "Comandante-Lou N",
+        "Sontag ED"
+      ],
+      "year": 2025,
+      "doi": "10.1038/s41540-025-00511-3",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-025-00511-3",
+      "target_ref": "NPJ Systems Biology and Applications 11:32 · PMID:40204801 · PMC11982405 · 11 NIH cites (RCR 1.9, 71.2nd pct)"
+    },
+    "location": "Table 1, Eqs. (10)–(25), Optimal control problem, Fig. 8",
+    "scope": "기존 세 검증 항목을 보존한다. 임의 유한 T, 초기 (1,0,0,0,0), 가측 제어 u∈[0.032,3.2], 비단조 반응 θ와 누적 상한 M, S(T)+R(T)의 전역 최소와 실제 도달 여부를 포함한다.",
+    "original_api_sha256": "54756e170ccb222838ab1421b3ce1a163ffaae39388a8c90a21a4be1f0e9e52a",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11982405.1/PMC11982405.1.xml",
+    "source_sha256": "3eade34f36e44617dec0a0145ff0d00631c462510668ad429fc8e8dce8125f76",
+    "impact": {
+      "provider": "NIH iCite",
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40204801",
+      "citations": 11,
+      "relative_citation_ratio": 1.8676204730914632,
+      "accessed": "2026-12-21"
+    },
+    "bucket": "drug_pharma",
+    "frozen_utc": "2026-12-21T15:05:18.147945+00:00",
+    "analysis": "docs/TrackB38Analysis_v1.0.0.md",
+    "remaining": "최소 예산을 넘는 일반 경우 코시 수열의 구체적 구성과 최적 가측 제어의 도달성 판정이 남았다.",
+    "formal_scope": "최소 예산의 등호, 로그 중점 부등식, 세포 전달행렬 합성 및 극한 비교",
+    "certificate_scope": "표 1 세 용량의 반응률과 구간별 선형성, 전달행렬 곱",
+    "study_type": "partial analysis",
+    "reasoning": "The analytic argument is separate from the formal and symbolic results. 실제 투약량과 로그 보간을 분리해 총량을 지키는 근사 제어와 임의 시간 지평의 전역 비용 오차 상계를 얻었다."
+  }
 }

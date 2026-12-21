@@ -198,4 +198,12 @@ theorem nonvacuous :
   unfold toTransformed
   norm_num
 
+/- Table 1, Eqs. (10)–(25), Optimal control problem, Fig. 8
+   https://pmc-oa-opendata.s3.amazonaws.com/PMC11982405.1/PMC11982405.1.xml -/
+
+noncomputable def budgetCost (a m b t u v : ℝ) := a*(t-u-v)+m*u+b*v
+
+noncomputable def propagate (s r growthS growthR transfer : ℝ) : ℝ × ℝ :=
+  (growthS*s,transfer*s+growthR*r)
+
 end BioProblems.Statements.DrugInducedTherapeuticTolerance
