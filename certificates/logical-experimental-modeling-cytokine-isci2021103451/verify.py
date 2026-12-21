@@ -196,12 +196,77 @@ def main() -> None:
     assert prkaca_off_count == 320
     assert pathological_count == 72
 
+    # Extended audit
+    # Infer all essential dependencies from the source rule expressions.
+    import ast, inspect
+    rules=ast.parse(inspect.getsource(step_88)).body[0].body[-1].value
+    parents={key.value:{t.slice.value for t in ast.walk(val) if isinstance(t,ast.Subscript)} for key,val in zip(rules.keys,rules.values)}
+    assert len(parents)==88 and not any('FLG' in v for v in parents.values())
+    core=('IKBKB','NFKBIA','NFKB','TNFAIP3')
+    def peel(done):
+        while True:
+            extra={k for k,v in parents.items() if v<=done}-done
+            if not extra:return done
+            done=done|extra
+    u=peel(set(INPUTS))
+    assert not u.intersection(core)
+    assert peel(u|set(core))==set(parents)
+    assert set.union(*(parents[x] for x in core))<=u|set(core)
+    bits4=list(itertools.product((0,1),repeat=4))
+    for tr,vit,pk in itertools.product((0,1),repeat=3):
+        def changes(s):
+            i,b,n,a=s
+            z=(int(tr or not a),int(vit or (n and not i)),int(pk and i and not b),n)
+            return [s[:j]+(x,)+s[j+1:] for j,x in enumerate(z)]
+        reach={s:set(changes(s))|{s} for s in bits4}
+        for m in bits4:
+            for s in bits4:
+                if m in reach[s]:reach[s]|=reach[m]
+        sinks=sorted(set.intersection(*reach.values()))
+        assert len(sinks)==(10 if (tr,vit,pk)==(0,0,1) else 1)
+        assert all(reach[s]==set(sinks) for s in sinks)
+        if len(sinks)>1:
+            Q=sp.zeros(10)
+            for k,s in enumerate(sinks):
+                for z in changes(s):
+                    Q[k,sinks.index(z)]+=1
+                    Q[k,k]-=1
+            v=sp.Matrix([7,6,4,1,2,4,8,8,8,1])/49
+            assert Q.T*v==sp.zeros(10,1) and Q.rank()==9 and sum(v)==1
+            assert [''.join(map(str,s)) for s in sinks]==['0000','0001','0011','0100','0101','0111','1000','1010','1011','1100']
+    count=0
+    for row in itertools.product((False,True),repeat=9):
+        inp=dict(zip(INPUTS,row))
+        fp=eval_candidate(inp,False)
+        tr=inp['IL17R'] or inp['TNFRSF1A']
+        for i,b,n,a in bits4:
+            st={**fp,**dict(zip(core,(i,b,n,a)))}
+            nxt=step_88(st)
+            assert nxt['IKBKB']==(tr or not a)
+            assert nxt['NFKBIA']==(inp['VDR'] or (n and not i))
+            assert nxt['NFKB']==(fp['PRKACA'] and i and not b)
+            assert nxt['TNFAIP3']==n
+        quiet=not any(inp[k] for k in ('IL17R','IL22R','IFNGR','TNFRSF1A'))
+        if inp['VDR'] and quiet:
+            assert step_88(fp)==fp and not fp['STAT1'] and not fp['ERK1_2'] and fp['P38']
+            count+=1
+    assert count==16
+    for row in itertools.product((False,True),repeat=7):
+        v,s,e,p,t,i,j=row
+        old=(not p and not e and s and not t and v)
+        repaired=old or (v and not t and not i and not j and not s and not e)
+        assert not t or old==repaired
+
     payload = {
         "problem_id": "logical-experimental-modeling-cytokine-isci2021103451",
         "tier": "L2-certified",
         "tool": f"sympy-{sp.__version__}",
         "verified": True,
         "checks": [
+            {'name': 'Full rule graph decomposition and 512 input reductions', 'ok': True},
+            {'name': 'Terminal reachability for every four-bit state and stationary probability vector', 'ok': True},
+            {'name': 'Sixteen homeostatic receptor settings and all IL22R-on validation contexts', 'ok': True},
+
             {
                 "name": "full_88_node_512_input_fixed_point_census",
                 "total_nodes": 88,

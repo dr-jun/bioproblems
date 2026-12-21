@@ -1,0 +1,161 @@
+{
+  "id": "systems-biology-approach-dynamic-inter-18617520509566",
+  "title": "A systems biology approach to dynamic modeling and inter-subject variability of statin pharmacokinetics in human hepatocytes",
+  "title_ko": "간세포의 스타틴 약물 수송과 수동 확산의 구별",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Bucher J et al. (2011), A systems biology approach to dynamic modeling and inter-subject variability of statin pharmacokinetics in human hepatocytes, BMC systems biology",
+    "authors": [
+      "Bucher J",
+      "Riedmaier S",
+      "Schnabel A",
+      "Marcus K",
+      "Vacun G",
+      "Weiss TS",
+      "Thasler WE",
+      "Nüssler AK",
+      "Zanger UM",
+      "Reuss M"
+    ],
+    "year": 2011,
+    "doi": "10.1186/1752-0509-5-66",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1752-0509-5-66",
+    "target_ref": "BMC systems biology · PMID:21548957 · PMC3117731, Eqs 1–13, Fig 3, additional file 7"
+  },
+  "biological_context": "Background The individual character of pharmacokinetics is of great importance in the risk assessment of new drug leads in pharmacological research. Amongst others, it is severely influenced by the properties and inter-individual variability of the enzymes and transporters of the drug detoxification system of the liver.",
+  "biological_context_ko": "선형 수송에서는 능동 유입·유출과 수동 확산을 나눠 추정할 수 없는 범위를 정확히 구했습니다. 기질 억제식은 서로 다른 양의 농도 세 곳에서 속도를 알면 식별됩니다.",
+  "mathematical_statement": "Predicting individual drug biotransformation capacity requires quantitative and detailed models. Results In this contribution we present the de novo deterministic modeling of atorvastatin biotransformation based on comprehensive published knowledge on involved metabolic and transport pathways as well as physicochemical properties.",
+  "equations": [
+    "J=(i+p)x−(e+p)y",
+    "r=Vx/(K+x+x²/I)"
+  ],
+  "open_question": "The model was evaluated on primary human hepatocytes and parameter identifiability analysis was performed under multiple experimental constraints.",
+  "open_question_ko": "약물의 수송과 대사 속도를 간세포 실험에서 각각 추정해 개인별 차이를 예측할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive import, export and diffusivity all equal to one at concentrations two and one give net flux two."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StatinTransportGauge.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StatinTransportGauge.lean"
+    ],
+    "certificate_script": "certificates/systems-biology-approach-dynamic-inter-18617520509566/verify.py",
+    "certificate_json": "certificates/systems-biology-approach-dynamic-inter-18617520509566/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The model was evaluated on primary human hepatocytes and parameter identifiability analysis was performed under multiple experimental constraints.",
+      "label_ko": "약물의 수송과 대사 속도를 간세포 실험에서 각각 추정해 개인별 차이를 예측할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB56Analysis_v1.0.0.md",
+      "note": "선형 수송에서는 능동 유입·유출과 수동 확산을 나눠 추정할 수 없는 범위를 정확히 구했습니다. 기질 억제식은 서로 다른 양의 농도 세 곳에서 속도를 알면 식별됩니다. 식 12–13의 겉보기 계수에는 확산이 포함됩니다. 식 7의 포화 수송에는 같은 비식별성을 바로 적용할 수 없습니다. 남은 범위는 여러 실험을 합친 비선형 수송·대사 계의 식별성과 개인별 농도 예측."
+    },
+    {
+      "id": "proof56",
+      "parent": "root",
+      "label": "StatinTransportGauge proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StatinTransportGauge.lean",
+      "note": "순수송량 보존 변환의 필요충분조건 및 세 계수가 음수가 되지 않는 전체 구간."
+    },
+    {
+      "id": "cert56",
+      "parent": "root",
+      "label": "StatinTransportGauge cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/systems-biology-approach-dynamic-inter-18617520509566/verify.py",
+      "note": "수송 관측 행렬의 영공간과 두 점의 행렬식, 기질 억제 속도의 극값과 역수 변환."
+    },
+    {
+      "id": "remaining56",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "여러 실험을 합친 비선형 수송·대사 계의 식별성과 개인별 농도 예측."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1186/1752-0509-5-66",
+    "upstream_id": "BMC systems biology · PMID:21548957",
+    "note": "선형 수송에서는 능동 유입·유출과 수동 확산을 나눠 추정할 수 없는 범위를 정확히 구했습니다. 기질 억제식은 서로 다른 양의 농도 세 곳에서 속도를 알면 식별됩니다. 식 12–13의 겉보기 계수에는 확산이 포함됩니다. 식 7의 포화 수송에는 같은 비식별성을 바로 적용할 수 없습니다. 남은 범위는 여러 실험을 합친 비선형 수송·대사 계의 식별성과 개인별 농도 예측. docs/TrackB56Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "The model was evaluated on primary human hepatocytes and parameter identifiability analysis was performed under multiple experimental constraints.",
+    "original_statement": "Predicting individual drug biotransformation capacity requires quantitative and detailed models. Results In this contribution we present the de novo deterministic modeling of atorvastatin biotransformation based on comprehensive published knowledge on involved metabolic and transport pathways as well as physicochemical properties.",
+    "original_source": {
+      "citation": "Bucher J et al. (2011), A systems biology approach to dynamic modeling and inter-subject variability of statin pharmacokinetics in human hepatocytes, BMC systems biology",
+      "authors": [
+        "Bucher J",
+        "Riedmaier S",
+        "Schnabel A",
+        "Marcus K",
+        "Vacun G",
+        "Weiss TS",
+        "Thasler WE",
+        "Nüssler AK",
+        "Zanger UM",
+        "Reuss M"
+      ],
+      "year": 2011,
+      "doi": "10.1186/1752-0509-5-66",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/1752-0509-5-66",
+      "target_ref": "BMC systems biology · PMID:21548957"
+    },
+    "required_scope": "Atorvastatin parent and metabolites, mass and kinetics, identification under multiple conditions and interindividual prediction.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "The model was evaluated on primary human hepatocytes and parameter identifiability analysis was performed under multiple experimental constraints.",
+        "label_ko": "[생화학] 원 논문 미해결 목표: The model was evaluated on primary human hepatocytes and parameter identifiability analysis was performed under multiple experimental constr",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1186/1752-0509-5-66 (BMC systems biology · PMID:21548957). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "14069d8ad880d89eb52876007a128f401886ef54153a3d82b7c40e7714cd398f",
+    "formal": "순수송량 보존 변환의 필요충분조건 및 세 계수가 음수가 되지 않는 전체 구간.",
+    "certificate": "수송 관측 행렬의 영공간과 두 점의 행렬식, 기질 억제 속도의 극값과 역수 변환.",
+    "analysis": "선형 수송에서는 능동 유입·유출과 수동 확산을 나눠 추정할 수 없는 범위를 정확히 구했습니다. 기질 억제식은 서로 다른 양의 농도 세 곳에서 속도를 알면 식별됩니다.",
+    "source_audit": "식 12–13의 겉보기 계수에는 확산이 포함됩니다. 식 7의 포화 수송에는 같은 비식별성을 바로 적용할 수 없습니다.",
+    "unresolved": "여러 실험을 합친 비선형 수송·대사 계의 식별성과 개인별 농도 예측.",
+    "analysis_file": "docs/TrackB56Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 16,
+      "rcr": 0.5302883424464611,
+      "pmid": "21548957",
+      "pmc": "PMC3117731"
+    }
+  }
+}

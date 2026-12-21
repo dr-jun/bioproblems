@@ -1,0 +1,147 @@
+{
+  "id": "optimal-control-cancer-chemotherapy-hybrid-260911197",
+  "title": "Optimal Control for Cancer Chemotherapy Using Hybrid Quantum Particle Swarm Optimization",
+  "title_ko": "내성 암세포에 대한 단일·병합 약물 최적제어",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Bereket Sitotaw Kidane et al. (2026), Optimal Control for Cancer Chemotherapy Using Hybrid Quantum Particle Swarm Optimization, arXiv:2609.11197",
+    "authors": [
+      "Bereket Sitotaw Kidane",
+      "Md Samiul Haque Motayed",
+      "Shuo Wang"
+    ],
+    "year": 2026,
+    "doi": "10.1109/CDC57313.2025.11312610",
+    "arxiv": "2609.11197",
+    "url": "https://arxiv.org/abs/2609.11197",
+    "target_ref": "arXiv:2609.11197 (math.OC, eess.SY) · arXiv 2609.11197, state and cost equations, mutation matrix, Algorithms 1–2, Hamiltonian verification and numerical examples"
+  },
+  "biological_context": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness. Traditional methods, such as Pontryagin's maximum principle (PMP), are often hindered by their reliance on an initial guess for the costate equation, affecting accuracy and convergence.",
+  "biological_context_ko": "시점별 해밀토니안의 전체 최소점을 단일 제어의 닫힌 식과 병합 제어의 유한 후보 비교로 구했습니다.",
+  "mathematical_statement": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness. Traditional methods, such as Pontryagin's maximum principle (PMP), are often hindered by their reliance on an initial guess for the costate equation, affecting accuracy and convergence.",
+  "equations": [
+    "F(u)=gu−Au/(1+u), 0≤u≤U",
+    "H=gx/(1−x)+hy/(1−y)−Ax−By+Cxy, x=u₁/(1+u₁), y=u₂/(1+u₂)"
+  ],
+  "open_question": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness.",
+  "open_question_ko": "내성과 돌연변이가 있을 때 단일·병합 제어의 전체 비용을 최소화하는 경로는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Unit cost and benefit give zero cost at zero control."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerHamiltonianBox.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerHamiltonianBox.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-cancer-chemotherapy-hybrid-260911197/verify.py",
+    "certificate_json": "certificates/optimal-control-cancer-chemotherapy-hybrid-260911197/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness.",
+      "label_ko": "내성과 돌연변이가 있을 때 단일·병합 제어의 전체 비용을 최소화하는 경로는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB56Analysis_v1.0.0.md",
+      "note": "시점별 해밀토니안의 전체 최소점을 단일 제어의 닫힌 식과 병합 제어의 유한 후보 비교로 구했습니다. 제약 경계에서는 미분값이 0일 필요가 없습니다. 연속 확률밀도를 유한 격자에 그대로 대입하면 변이로 인한 총량도 보존되지 않습니다. 남은 범위는 변이 유무에 따른 전체 시간 경로의 전역 최적성, 상태와 수반변수의 결합, 반복 알고리즘 수렴."
+    },
+    {
+      "id": "proof56",
+      "parent": "root",
+      "label": "CancerHamiltonianBox proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CancerHamiltonianBox.lean",
+      "note": "단일 제어 비용 차이와 내부 최소점, 경계 반례, 변이 행렬의 열 합 보존 조건."
+    },
+    {
+      "id": "cert56",
+      "parent": "root",
+      "label": "CancerHamiltonianBox cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-cancer-chemotherapy-hybrid-260911197/verify.py",
+      "note": "두 제어의 편미분과 헤세 행렬식, 내부 해를 찾는 5차 이하 다항식과 경계 반례."
+    },
+    {
+      "id": "remaining56",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "변이 유무에 따른 전체 시간 경로의 전역 최적성, 상태와 수반변수의 결합, 반복 알고리즘 수렴."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2609.11197",
+    "upstream_id": "arXiv:2609.11197 (math.OC, eess.SY)",
+    "note": "시점별 해밀토니안의 전체 최소점을 단일 제어의 닫힌 식과 병합 제어의 유한 후보 비교로 구했습니다. 제약 경계에서는 미분값이 0일 필요가 없습니다. 연속 확률밀도를 유한 격자에 그대로 대입하면 변이로 인한 총량도 보존되지 않습니다. 남은 범위는 변이 유무에 따른 전체 시간 경로의 전역 최적성, 상태와 수반변수의 결합, 반복 알고리즘 수렴. docs/TrackB56Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness.",
+    "original_statement": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness. Traditional methods, such as Pontryagin's maximum principle (PMP), are often hindered by their reliance on an initial guess for the costate equation, affecting accuracy and convergence.",
+    "original_source": {
+      "citation": "Bereket Sitotaw Kidane et al. (2026), Optimal Control for Cancer Chemotherapy Using Hybrid Quantum Particle Swarm Optimization, arXiv:2609.11197",
+      "authors": [
+        "Bereket Sitotaw Kidane",
+        "Md Samiul Haque Motayed",
+        "Shuo Wang"
+      ],
+      "year": 2026,
+      "doi": "10.1109/CDC57313.2025.11312610",
+      "arxiv": "2609.11197",
+      "url": "https://arxiv.org/abs/2609.11197",
+      "target_ref": "arXiv:2609.11197 (math.OC, eess.SY)"
+    },
+    "required_scope": "Trait mixture with and without mutations, bounded single and double control with interactions, full trajectory cost, convergence and optimality.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness.",
+        "label_ko": "[종양] 원 논문 미해결 목표: Optimal control in cancer chemotherapy is challenged by tumor heterogeneity and mutations, which complicate treatment effectiveness.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2609.11197 (arXiv:2609.11197 (math.OC, eess.SY)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "e1dbab981d27d914a5be17f7b2b68814db0129db75adbfcc8b4d86a6e225bc2a",
+    "formal": "단일 제어 비용 차이와 내부 최소점, 경계 반례, 변이 행렬의 열 합 보존 조건.",
+    "certificate": "두 제어의 편미분과 헤세 행렬식, 내부 해를 찾는 5차 이하 다항식과 경계 반례.",
+    "analysis": "시점별 해밀토니안의 전체 최소점을 단일 제어의 닫힌 식과 병합 제어의 유한 후보 비교로 구했습니다.",
+    "source_audit": "제약 경계에서는 미분값이 0일 필요가 없습니다. 연속 확률밀도를 유한 격자에 그대로 대입하면 변이로 인한 총량도 보존되지 않습니다.",
+    "unresolved": "변이 유무에 따른 전체 시간 경로의 전역 최적성, 상태와 수반변수의 결합, 반복 알고리즘 수렴.",
+    "analysis_file": "docs/TrackB56Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "id": "https://openalex.org/W7123350714",
+      "title": "Optimal Control for Cancer Chemotherapy Using Hybrid Quantum Particle Swarm Optimization",
+      "cited_by_count": 2,
+      "doi": "https://doi.org/10.1109/cdc57313.2025.11312610"
+    }
+  }
+}

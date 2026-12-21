@@ -1,0 +1,153 @@
+{
+  "id": "mathematical-modeling-links-wnt-252msb20167386",
+  "title": "Mathematical modeling links Wnt signaling to emergent patterns of metabolism in colon cancer",
+  "title_ko": "대장암에서 Wnt 신호와 해당작용이 공간적으로 갈라지는 조건",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Mary Lee et al. (2017), Mathematical modeling links Wnt signaling to emergent patterns of metabolism in colon cancer, Molecular systems biology",
+    "authors": [
+      "Mary Lee",
+      "George T Chen",
+      "Eric Puttock",
+      "Kehui Wang",
+      "Robert A Edwards"
+    ],
+    "year": 2017,
+    "doi": "10.15252/msb.20167386",
+    "arxiv": null,
+    "url": "https://doi.org/10.15252/msb.20167386",
+    "target_ref": "Molecular systems biology · PMID:28183841 · PMC5327728, Fig 2A–D and reaction diffusion model"
+  },
+  "biological_context": "Cell-intrinsic metabolic reprogramming is a hallmark of cancer that provides anabolic support to cell proliferation. How reprogramming influences tumor heterogeneity or drug sensitivities is not well understood.",
+  "biological_context_ko": "영양분과 세포 밀도가 고정된 Wnt·억제인자 계에서 공간 무늬가 자랄 수 있는 파수 구간을 정확히 구했습니다.",
+  "mathematical_statement": "To understand this pattern, we developed a reaction-diffusion model that incorporates Wnt signaling, a pathway known to upregulate PDK1 and Warburg metabolism.",
+  "equations": [
+    "W_t=Dw ΔW+κ N W² Pg/(a+b WI)+Sw(Po+Pg)−μW",
+    "WI_t=Di ΔWI+κi N W²(Po+Pg)−μi WI",
+    "det=bc−ad−(aDi−dDw)s+Dw Di s² for local Jacobian [[a,−b],[c,−d]]"
+  ],
+  "open_question": "How reprogramming influences tumor heterogeneity or drug sensitivities is not well understood.",
+  "open_question_ko": "대장암에서 Wnt 신호와 대사 전환이 어떤 공간 무늬와 약물 감수성 차이를 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Positive constant term 1 with H=4,k=1 gives negative determinant at s=2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WntPatternBand.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WntPatternBand.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-links-wnt-252msb20167386/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-links-wnt-252msb20167386/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "How reprogramming influences tumor heterogeneity or drug sensitivities is not well understood.",
+      "label_ko": "대장암에서 Wnt 신호와 대사 전환이 어떤 공간 무늬와 약물 감수성 차이를 만드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB56Analysis_v1.0.0.md",
+      "note": "영양분과 세포 밀도가 고정된 Wnt·억제인자 계에서 공간 무늬가 자랄 수 있는 파수 구간을 정확히 구했습니다. 그림 2의 신호 항은 해당작용 세포에, 억제인자 항은 두 세포의 합에 비례합니다. 이 차이를 유지했습니다. 남은 범위는 세포 밀도와 영양분이 바뀌는 전체 계의 안정성, 비선형 무늬와 약물별 반응."
+    },
+    {
+      "id": "proof56",
+      "parent": "root",
+      "label": "WntPatternBand proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WntPatternBand.lean",
+      "note": "확산 불안정이 발생하는 연속 모드 구간과 존재의 필요충분조건, 대사 전환 항 상쇄."
+    },
+    {
+      "id": "cert56",
+      "parent": "root",
+      "label": "WntPatternBand cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-links-wnt-252msb20167386/verify.py",
+      "note": "야코비 행렬식, 대각합, 완전제곱과 두 세포 상태의 보존."
+    },
+    {
+      "id": "remaining56",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포 밀도와 영양분이 바뀌는 전체 계의 안정성, 비선형 무늬와 약물별 반응."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.15252/msb.20167386",
+    "upstream_id": "Molecular systems biology · PMID:28183841",
+    "note": "영양분과 세포 밀도가 고정된 Wnt·억제인자 계에서 공간 무늬가 자랄 수 있는 파수 구간을 정확히 구했습니다. 그림 2의 신호 항은 해당작용 세포에, 억제인자 항은 두 세포의 합에 비례합니다. 이 차이를 유지했습니다. 남은 범위는 세포 밀도와 영양분이 바뀌는 전체 계의 안정성, 비선형 무늬와 약물별 반응. docs/TrackB56Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "How reprogramming influences tumor heterogeneity or drug sensitivities is not well understood.",
+    "original_statement": "To understand this pattern, we developed a reaction-diffusion model that incorporates Wnt signaling, a pathway known to upregulate PDK1 and Warburg metabolism.",
+    "original_source": {
+      "citation": "Mary Lee et al. (2017), Mathematical modeling links Wnt signaling to emergent patterns of metabolism in colon cancer, Molecular systems biology",
+      "authors": [
+        "Mary Lee",
+        "George T Chen",
+        "Eric Puttock",
+        "Kehui Wang",
+        "Robert A Edwards"
+      ],
+      "year": 2017,
+      "doi": "10.15252/msb.20167386",
+      "arxiv": null,
+      "url": "https://doi.org/10.15252/msb.20167386",
+      "target_ref": "Molecular systems biology · PMID:28183841"
+    },
+    "required_scope": "Full two metabolic populations, Wnt, inhibitor, nutrient, dead cells and drug-response heterogeneity, spatial and temporal regimes.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "How reprogramming influences tumor heterogeneity or drug sensitivities is not well understood.",
+        "label_ko": "[생화학] 미해결 목표: How reprogramming influences tumor heterogeneity or drug sensitivities is not well understood.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.15252/msb.20167386 (Molecular systems biology · PMID:28183841). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "8266256deeddb23dbf6c03b06df9a785157c68e1ea14911bdaf1ec9a3bf532ee",
+    "formal": "확산 불안정이 발생하는 연속 모드 구간과 존재의 필요충분조건, 대사 전환 항 상쇄.",
+    "certificate": "야코비 행렬식, 대각합, 완전제곱과 두 세포 상태의 보존.",
+    "analysis": "영양분과 세포 밀도가 고정된 Wnt·억제인자 계에서 공간 무늬가 자랄 수 있는 파수 구간을 정확히 구했습니다.",
+    "source_audit": "그림 2의 신호 항은 해당작용 세포에, 억제인자 항은 두 세포의 합에 비례합니다. 이 차이를 유지했습니다.",
+    "unresolved": "세포 밀도와 영양분이 바뀌는 전체 계의 안정성, 비선형 무늬와 약물별 반응.",
+    "analysis_file": "docs/TrackB56Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 35,
+      "rcr": 1.1140934912665592,
+      "pmid": "28183841",
+      "pmc": "PMC5327728"
+    }
+  }
+}

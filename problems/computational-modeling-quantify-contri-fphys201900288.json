@@ -1,0 +1,143 @@
+{
+  "id": "computational-modeling-quantify-contri-fphys201900288",
+  "title": "Computational Modeling to Quantify the Contributions of VEGFR1, VEGFR2, and Lateral Inhibition in Sprouting Angiogenesis",
+  "title_ko": "종양 혈관의 두 VEGF 수용체와 가지 형성",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Clemens Kühn & Sara Checa (2019), Computational Modeling to Quantify the Contributions of VEGFR1, VEGFR2, and Lateral Inhibition in Sprouting Angiogenesis, Frontiers in physiology",
+    "authors": [
+      "Clemens Kühn",
+      "Sara Checa"
+    ],
+    "year": 2019,
+    "doi": "10.3389/fphys.2019.00288",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphys.2019.00288",
+    "target_ref": "Frontiers in physiology · PMID:30971939 · PMC6445957, Eq 1, Figs 4–5, Dll4 threshold and receptor transcription"
+  },
+  "biological_context": "Sprouting angiogenesis is a necessary process in regeneration and development as well as in tumorigenesis. VEGF-A is the main pro-angiogenic chemoattractant and it can bind to the decoy receptor VEGFR1 or to VEGFR2 to induce sprouting.",
+  "biological_context_ko": "기저 발현을 반영해 조절인자 농도가 전사 반응의 임계값을 넘는 정확한 조건을 구했습니다.",
+  "mathematical_statement": "It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrelationship of the receptors and their interrelated balances, also with relation to Dll4-Notch1 signaling, remains yet largely unknown.",
+  "equations": [
+    "r=(1/a+x)/(1+x), x=(mod/M₀)^h",
+    "r=1/2 iff x=1−2/a"
+  ],
+  "open_question": "It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrelationship of the receptors and their interrelated balances, also with relation to Dll4-Notch1 signaling, remains yet largely unknown.",
+  "open_question_ko": "두 혈관내피 성장인자 수용체의 조절이 가지를 만들 세포의 선택과 혈관 모양을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At a=2 and no modulator the response is one half."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VascularHillBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VascularHillBalance.lean"
+    ],
+    "certificate_script": "certificates/computational-modeling-quantify-contri-fphys201900288/verify.py",
+    "certificate_json": "certificates/computational-modeling-quantify-contri-fphys201900288/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrelationship of the receptors and their interrelated balances, also with relation to Dll4-Notch1 signaling, remains yet largely unknown.",
+      "label_ko": "두 혈관내피 성장인자 수용체의 조절이 가지를 만들 세포의 선택과 혈관 모양을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB56Analysis_v1.0.0.md",
+      "note": "기저 발현을 반영해 조절인자 농도가 전사 반응의 임계값을 넘는 정확한 조건을 구했습니다. 식 1에서 M₀는 기저와 포화 사이의 중점입니다. a=2일 때 이 지점의 정규화 반응은 3/4로 절대 절반과 다릅니다. 남은 범위는 두 수용체와 이웃 세포의 억제 신호를 결합한 Dll4 축적, 선단 세포 선택과 혈관망의 시간 변화."
+    },
+    {
+      "id": "proof56",
+      "parent": "root",
+      "label": "VascularHillBalance proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VascularHillBalance.lean",
+      "note": "반최대 표기의 반례와 보정 중점, 절대 절반 조건 및 임계값 부등식."
+    },
+    {
+      "id": "cert56",
+      "parent": "root",
+      "label": "VascularHillBalance cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-modeling-quantify-contri-fphys201900288/verify.py",
+      "note": "기저 반응을 포함한 중간값·기울기와 역함수."
+    },
+    {
+      "id": "remaining56",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 수용체와 이웃 세포의 억제 신호를 결합한 Dll4 축적, 선단 세포 선택과 혈관망의 시간 변화."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.3389/fphys.2019.00288",
+    "upstream_id": "Frontiers in physiology · PMID:30971939",
+    "note": "기저 발현을 반영해 조절인자 농도가 전사 반응의 임계값을 넘는 정확한 조건을 구했습니다. 식 1에서 M₀는 기저와 포화 사이의 중점입니다. a=2일 때 이 지점의 정규화 반응은 3/4로 절대 절반과 다릅니다. 남은 범위는 두 수용체와 이웃 세포의 억제 신호를 결합한 Dll4 축적, 선단 세포 선택과 혈관망의 시간 변화. docs/TrackB56Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrelationship of the receptors and their interrelated balances, also with relation to Dll4-Notch1 signaling, remains yet largely unknown.",
+    "original_statement": "It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrelationship of the receptors and their interrelated balances, also with relation to Dll4-Notch1 signaling, remains yet largely unknown.",
+    "original_source": {
+      "citation": "Clemens Kühn & Sara Checa (2019), Computational Modeling to Quantify the Contributions of VEGFR1, VEGFR2, and Lateral Inhibition in Sprouting Angiogenesis, Frontiers in physiology",
+      "authors": [
+        "Clemens Kühn",
+        "Sara Checa"
+      ],
+      "year": 2019,
+      "doi": "10.3389/fphys.2019.00288",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphys.2019.00288",
+      "target_ref": "Frontiers in physiology · PMID:30971939"
+    },
+    "required_scope": "Joint VEGFR1/2 and lateral inhibition, quantitative tip selection, network architecture and sprouting over time.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrelationship of the receptors and their inte",
+        "label_ko": "[종양] 미해결 목표: It is known that the balance between VEGFR2 and VEGFR1 determines tip selection and network architecture, however the quantitative interrela",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.3389/fphys.2019.00288 (Frontiers in physiology · PMID:30971939). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "f057fe580cc70c2c7e5804c593006d254cc2be0987a13a455eb754bfdc7b7d44",
+    "formal": "반최대 표기의 반례와 보정 중점, 절대 절반 조건 및 임계값 부등식.",
+    "certificate": "기저 반응을 포함한 중간값·기울기와 역함수.",
+    "analysis": "기저 발현을 반영해 조절인자 농도가 전사 반응의 임계값을 넘는 정확한 조건을 구했습니다.",
+    "source_audit": "식 1에서 M₀는 기저와 포화 사이의 중점입니다. a=2일 때 이 지점의 정규화 반응은 3/4로 절대 절반과 다릅니다.",
+    "unresolved": "두 수용체와 이웃 세포의 억제 신호를 결합한 Dll4 축적, 선단 세포 선택과 혈관망의 시간 변화.",
+    "analysis_file": "docs/TrackB56Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 14,
+      "rcr": 0.6931841389966117,
+      "pmid": "30971939",
+      "pmc": "PMC6445957"
+    }
+  }
+}

@@ -108,12 +108,25 @@ def main() -> None:
     assert len(qA_crit) == 1 and sp.simplify(qA_crit[0] - QA_sol) == 0
     assert sp.simplify(sp.diff(P_visc, qA, 2) - 2 * (RA + RB)) == 0
 
+    # Extended audit
+    u,v,q,x,y,f=sp.symbols('u v q x y f',positive=True)
+    s=sp.cancel(u*v/(u+v))
+    assert sp.cancel(sp.diff(s,u)-(v/(u+v))**2)==0
+    assert sp.cancel(q*v/(u+v)*u-s*q)==0
+    r=sp.symbols('r',positive=True)
+    assert sp.simplify(sp.diff((r-f)**(-4),f)-4*(r-f)**(-5))==0
+    assert sp.cancel((x*y/(x+y))*(1/x+1/y))==1
+    assert sp.simplify(sp.diff(q**2*s,q)-2*q*s)==0
+
     payload = {
         "problem_id": "microfluidic-platform-integrating-functional-41467024457104",
         "tier": "L2-certified",
         "tool": f"sympy-{sp.__version__}",
         "verified": True,
         "checks": [
+            {'name': 'Parallel stage and series sensitivity', 'ok': True},
+            {'name': 'Fourth-power film response and power', 'ok': True},
+
             {
                 "name": "continuity_inverse_area_and_poiseuille_flux",
                 "area_elasticity": -1,

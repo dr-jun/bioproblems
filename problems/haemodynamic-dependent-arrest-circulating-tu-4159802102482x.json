@@ -1,0 +1,161 @@
+{
+  "id": "haemodynamic-dependent-arrest-circulating-tu-4159802102482x",
+  "title": "Haemodynamic-dependent arrest of circulating tumour cells at large blood vessel bifurcations as new model for metastasis",
+  "title_ko": "순환 종양세포가 혈관 갈림길에서 정지하는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Casas-Arozamena C et al. (2021), Haemodynamic-dependent arrest of circulating tumour cells at large blood vessel bifurcations as new model for metastasis, Scientific reports",
+    "authors": [
+      "Casas-Arozamena C",
+      "Otero-Cacho A",
+      "Carnero B",
+      "Almenglo C",
+      "Aymerich M",
+      "Alonso-Alconada L",
+      "Ferreiros A",
+      "Abalo A",
+      "Bao-Varela C",
+      "Flores-Arias MT"
+    ],
+    "year": 2021,
+    "doi": "10.1038/s41598-021-02482-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-021-02482-x",
+    "target_ref": "Scientific reports · PMID:34853364 · PMC8636484, Eqs 1–6, Fig 1–2, simulation geometry"
+  },
+  "biological_context": "Homing of circulating tumour cells (CTC) at distant sites represents a critical event in metastasis dissemination. In addition to physical entrapment, probably responsible of the majority of the homing events, the vascular system provides with geometrical factors that govern the flow biomechanics and impact on the fate of the CTC.",
+  "biological_context_ko": "비압축 조건의 연산자 오식을 양방향 반례로 확인했습니다. 균일한 흐름에서 음이 아닌 일정한 힘과 균형을 이루는 상대 속도는 유일합니다.",
+  "mathematical_statement": "Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel and characterized an area of low-velocity at the carina of bifurcation that favours the residence of CTC. In addition to this fluid physics effect, the adhesive capabilities of the CTC provide with a biological competitive advantage resulting in a marginal but systematic arrest as evidenced by dynamic in vitro recirculation in Y-microchannels and by perfusion in in vivo mice models.",
+  "equations": [
+    "∇·v=0, ρ(v·∇)v=−∇p+μΔv",
+    "F(u)=3πμDu(1+0.15(ρDu/μ)^0.687)"
+  ],
+  "open_question": "Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel and characterized an area of low-velocity at the carina of bifurcation that favours the residence of CTC.",
+  "open_question_ko": "혈管 갈림길의 유동과 입자 이동이 순환 종양세포의 정지를 어떻게 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "At unit radius and coefficient the axial field has centerline speed one."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourBifurcationFlow.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourBifurcationFlow.lean"
+    ],
+    "certificate_script": "certificates/haemodynamic-dependent-arrest-circulating-tu-4159802102482x/verify.py",
+    "certificate_json": "certificates/haemodynamic-dependent-arrest-circulating-tu-4159802102482x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel and characterized an area of low-velocity at the carina of bifurcation that favours the residence of CTC.",
+      "label_ko": "혈管 갈림길의 유동과 입자 이동이 순환 종양세포의 정지를 어떻게 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB56Analysis_v1.0.0.md",
+      "note": "비압축 조건의 연산자 오식을 양방향 반례로 확인했습니다. 균일한 흐름에서 음이 아닌 일정한 힘과 균형을 이루는 상대 속도는 유일합니다. 식 1의 벡터 라플라시안이 0이라는 조건은 속도의 발산이 0이라는 비압축 조건과 다릅니다. 실제 계산 코드가 잘못됐다고 단정하지 않습니다. 남은 범위는 30·45·90도 분기에서 저속 영역, 세포의 관성 궤적 및 부착에 따른 정지율."
+    },
+    {
+      "id": "proof56",
+      "parent": "root",
+      "label": "TumourBifurcationFlow proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourBifurcationFlow.lean",
+      "note": "조화 조건과 비압축 조건을 구분하는 두 반례의 도함수 및 보정 항력의 엄격한 증가."
+    },
+    {
+      "id": "cert56",
+      "parent": "root",
+      "label": "TumourBifurcationFlow cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/haemodynamic-dependent-arrest-circulating-tu-4159802102482x/verify.py",
+      "note": "두 유속장의 압력·운동량 방정식 및 입자 항력식의 소거."
+    },
+    {
+      "id": "remaining56",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "30·45·90도 분기에서 저속 영역, 세포의 관성 궤적 및 부착에 따른 정지율."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1038/s41598-021-02482-x",
+    "upstream_id": "Scientific reports · PMID:34853364",
+    "note": "비압축 조건의 연산자 오식을 양방향 반례로 확인했습니다. 균일한 흐름에서 음이 아닌 일정한 힘과 균형을 이루는 상대 속도는 유일합니다. 식 1의 벡터 라플라시안이 0이라는 조건은 속도의 발산이 0이라는 비압축 조건과 다릅니다. 실제 계산 코드가 잘못됐다고 단정하지 않습니다. 남은 범위는 30·45·90도 분기에서 저속 영역, 세포의 관성 궤적 및 부착에 따른 정지율. docs/TrackB56Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel and characterized an area of low-velocity at the carina of bifurcation that favours the residence of CTC.",
+    "original_statement": "Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel and characterized an area of low-velocity at the carina of bifurcation that favours the residence of CTC. In addition to this fluid physics effect, the adhesive capabilities of the CTC provide with a biological competitive advantage resulting in a marginal but systematic arrest as evidenced by dynamic in vitro recirculation in Y-microchannels and by perfusion in in vivo mice models.",
+    "original_source": {
+      "citation": "Casas-Arozamena C et al. (2021), Haemodynamic-dependent arrest of circulating tumour cells at large blood vessel bifurcations as new model for metastasis, Scientific reports",
+      "authors": [
+        "Casas-Arozamena C",
+        "Otero-Cacho A",
+        "Carnero B",
+        "Almenglo C",
+        "Aymerich M",
+        "Alonso-Alconada L",
+        "Ferreiros A",
+        "Abalo A",
+        "Bao-Varela C",
+        "Flores-Arias MT"
+      ],
+      "year": 2021,
+      "doi": "10.1038/s41598-021-02482-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-021-02482-x",
+      "target_ref": "Scientific reports · PMID:34853364"
+    },
+    "required_scope": "Incompressible bifurcation flow, 30/45/90 degree geometries, inertial trajectories, gravity and adhesion-dependent arrest.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel and characterized an area of low-velocity",
+        "label_ko": "[종양] 원 논문 미해결 목표: Here we mathematically explored the distribution of velocities and the corresponding streamlines at the bifurcations of large blood vessel a",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1038/s41598-021-02482-x (Scientific reports · PMID:34853364). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "3558876136357de838bd0b391e17cf772a3071e480de7951b413b82a9f99fb82",
+    "formal": "조화 조건과 비압축 조건을 구분하는 두 반례의 도함수 및 보정 항력의 엄격한 증가.",
+    "certificate": "두 유속장의 압력·운동량 방정식 및 입자 항력식의 소거.",
+    "analysis": "비압축 조건의 연산자 오식을 양방향 반례로 확인했습니다. 균일한 흐름에서 음이 아닌 일정한 힘과 균형을 이루는 상대 속도는 유일합니다.",
+    "source_audit": "식 1의 벡터 라플라시안이 0이라는 조건은 속도의 발산이 0이라는 비압축 조건과 다릅니다. 실제 계산 코드가 잘못됐다고 단정하지 않습니다.",
+    "unresolved": "30·45·90도 분기에서 저속 영역, 세포의 관성 궤적 및 부착에 따른 정지율.",
+    "analysis_file": "docs/TrackB56Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 15,
+      "rcr": 0.8161337126817594,
+      "pmid": "34853364",
+      "pmc": "PMC8636484"
+    }
+  }
+}
