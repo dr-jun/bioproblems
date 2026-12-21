@@ -47,12 +47,30 @@ def main() -> None:
     phi = -a * x**2 - b * x
     assert sp.simplify(sp.diff(phi, x, 2) + 2 * a) == 0
 
+    # Extended audit
+    r,b,g,c,F,H,m,v,C,y=sp.symbols('r b g c F H m v C y')
+    J=sp.Matrix([[-m-r**2*b,-v+r**3*H*C,r+r**3*F],[-m,-v+r**2*c*g*(1-2*m),r-r**2*g],[m,v,-r]])
+    J=J.subs({v:r*c*(1-m),C:c*m*(1-m)})
+    _,T1,T2,T3=J.charpoly().all_coeffs()
+    phi=c*(1-m)*(b-m*F)
+    assert sp.expand(T3+g*m*r**5*(sp.diff(phi,m)+H*sp.diff(phi,F)))==0
+    J0=J.subs(m,0)
+    assert sp.expand(T2.subs(m,0)-b*r**3*(1+c-r*c*g))==0
+    D=sp.cancel(((T1*T2-T3).subs(m,r*b*y))/(b*r**4))
+    assert sp.denom(D)==1 and sp.expand(D.subs({b:0,r:0})-(1+c)*(1+c-c*g*y))==0
+    assert sp.expand((sp.diff(D,y).subs({b:0,r:0}))+c*g*(1+c))==0
+    assert sp.diff(V,x,2).subs(x,sp.Rational(3,4))==-sp.Rational(1,2)
+
     payload = {
         "problem_id": "tumour-immune-singular-bt-unfolding",
         "tier": "L2-certified",
         "tool": f"sympy-{sp.__version__}",
         "verified": True,
         "checks": [
+            {'name': 'Full system characteristic polynomial and branch derivative', 'ok': True},
+            {'name': 'Uniform joint limit of the spectral crossing equation', 'ok': True},
+            {'name': 'Convexity counterexample for the earlier auxiliary potential', 'ok': True},
+
             {"name": "potential_factorization", "expr": str(sp.factor(V_prime)), "ok": True},
             {"name": "homoclinic_energy_level", "value": str(E_hom), "ok": True},
             {"name": "slow_manifold_jet_origin_invariance", "y1_at_0": "0", "y2_at_0": "0", "ok": True},

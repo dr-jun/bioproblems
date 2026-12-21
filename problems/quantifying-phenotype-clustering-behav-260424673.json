@@ -1,0 +1,148 @@
+{
+  "id": "quantifying-phenotype-clustering-behav-260424673",
+  "title": "Quantifying the effect of phenotype on clustering behaviour in melanoma: from monoculture to co-culture",
+  "title_ko": "흑색종 세포가 모이고 떨어지는 속도의 구분",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Nathan Schofield et al. (2026), Quantifying the effect of phenotype on clustering behaviour in melanoma: from monoculture to co-culture, arXiv (q-bio.CB)",
+    "authors": [
+      "Nathan Schofield",
+      "Richard White",
+      "Ruth Baker",
+      "Helen Byrne"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2604.24673",
+    "url": "https://arxiv.org/abs/2604.24673",
+    "target_ref": "arXiv:2604.24673 (q-bio.CB) · eqn:generalode, eqn:IC, eqn:total_cells_final and Parameter estimation"
+  },
+  "biological_context": "Melanoma is an aggressive form of skin cancer. Survival rates are excellent if it is detected early but fall markedly if it metastasises.",
+  "biological_context_ko": "16개 단일 표현형 모형에서 실제 작동하는 속도 계수를 세 초기 미분값으로 복원하고, 다른 크기 법칙까지 구별할 조건을 얻었다.",
+  "mathematical_statement": "Using Bayesian inference, we fit this model to in vitro time-lapse microscopy data from two melanoma phenotypes-proliferative and invasive-to uncover the predominant mechanisms driving cluster formation and how these differ between phenotypes.",
+  "equations": [
+    "C=S₀, M=C S₁, n=C(0)",
+    "C′(0)=−bn²/2, M′(0)=pn",
+    "C″(0)=b²n³/2+q f₂^β(bn²/2+pn)"
+  ],
+  "open_question": "However, the mechanisms driving cell clustering, and the role of phenotypic heterogeneity in the dynamics of these clusters, remain poorly understood.",
+  "open_question_ko": "흑색종 세포 군집의 합체·증식·분리 속도를 관측값에서 각각 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "n=1, b=2, p=1 and q f₂=1 give derivatives −1, 1, 4."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ClusterMomentJets.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ClusterMomentJets.lean"
+    ],
+    "certificate_script": "certificates/quantifying-phenotype-clustering-behav-260424673/verify.py",
+    "certificate_json": "certificates/quantifying-phenotype-clustering-behav-260424673/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanisms driving cell clustering, and the role of phenotypic heterogeneity in the dynamics of these clusters, remain poorly understood.",
+      "label_ko": "흑색종 세포 군집의 합체·증식·분리 속도를 관측값에서 각각 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB53Analysis_v1.0.0.md",
+      "note": "16개 단일 표현형 모형에서 실제 작동하는 속도 계수를 세 초기 미분값으로 복원하고, 다른 크기 법칙까지 구별할 조건을 얻었다. 합체와 증식이 모두 없으면 분리 속도를 알 수 없다. 모형 안의 식별 가능성과 자료에서 모형을 고르는 문제는 구분했다. 남은 범위는 실제 혼합배양의 표현형별 추정과 모형 선택, 관측 잡음에 따른 불확실성."
+    },
+    {
+      "id": "proof53",
+      "parent": "root",
+      "label": "ClusterMomentJets proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ClusterMomentJets.lean",
+      "note": "초기 미분값에서 세 유효 계수의 유일성과 군집이 생기지 않는 퇴화 반례를 증명했다."
+    },
+    {
+      "id": "cert53",
+      "parent": "root",
+      "label": "ClusterMomentJets cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantifying-phenotype-clustering-behav-260424673/verify.py",
+      "note": "단량체에서 시작한 두 모멘트의 미분과 이량체·삼량체의 첫 출현 항을 검산했다."
+    },
+    {
+      "id": "remaining53",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 혼합배양의 표현형별 추정과 모형 선택, 관측 잡음에 따른 불확실성."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arXiv",
+    "upstream_url": "https://arxiv.org/abs/2604.24673",
+    "upstream_id": "arXiv:2604.24673 (q-bio.CB)",
+    "note": "16개 단일 표현형 모형에서 실제 작동하는 속도 계수를 세 초기 미분값으로 복원하고, 다른 크기 법칙까지 구별할 조건을 얻었다. 합체와 증식이 모두 없으면 분리 속도를 알 수 없다. 모형 안의 식별 가능성과 자료에서 모형을 고르는 문제는 구분했다. 남은 범위는 실제 혼합배양의 표현형별 추정과 모형 선택, 관측 잡음에 따른 불확실성. docs/TrackB53Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, the mechanisms driving cell clustering, and the role of phenotypic heterogeneity in the dynamics of these clusters, remain poorly understood.",
+    "original_statement": "Using Bayesian inference, we fit this model to in vitro time-lapse microscopy data from two melanoma phenotypes-proliferative and invasive-to uncover the predominant mechanisms driving cluster formation and how these differ between phenotypes.",
+    "original_source": {
+      "citation": "Nathan Schofield et al. (2026), Quantifying the effect of phenotype on clustering behaviour in melanoma: from monoculture to co-culture, arXiv (q-bio.CB)",
+      "authors": [
+        "Nathan Schofield",
+        "Richard White",
+        "Ruth Baker",
+        "Helen Byrne"
+      ],
+      "year": 2026,
+      "doi": null,
+      "arxiv": "2604.24673",
+      "url": "https://arxiv.org/abs/2604.24673",
+      "target_ref": "arXiv:2604.24673 (q-bio.CB)"
+    },
+    "required_scope": "All 16 single-phenotype variants, observable S0 S1 S2, reported truncations, co-cultures and the inferred mechanisms for invasive and proliferative phenotypes.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, the mechanisms driving cell clustering, and the role of phenotypic heterogeneity in the dynamics of these clusters, remain poorly understood.",
+        "label_ko": "[종양] 미해결 목표: However, the mechanisms driving cell clustering, and the role of phenotypic heterogeneity in the dynamics of these clusters, remain poorly u",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2604.24673 (arXiv:2604.24673 (q-bio.CB)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "1b1718ff6290b39f4b885253cebef889dd580ccd8f4b62dae8b26c3d48cb2201",
+    "formal": "초기 미분값에서 세 유효 계수의 유일성과 군집이 생기지 않는 퇴화 반례를 증명했다.",
+    "certificate": "단량체에서 시작한 두 모멘트의 미분과 이량체·삼량체의 첫 출현 항을 검산했다.",
+    "analysis": "16개 단일 표현형 모형에서 실제 작동하는 속도 계수를 세 초기 미분값으로 복원하고, 다른 크기 법칙까지 구별할 조건을 얻었다.",
+    "source_audit": "합체와 증식이 모두 없으면 분리 속도를 알 수 없다. 모형 안의 식별 가능성과 자료에서 모형을 고르는 문제는 구분했다.",
+    "unresolved": "실제 혼합배양의 표현형별 추정과 모형 선택, 관측 잡음에 따른 불확실성.",
+    "analysis_file": "docs/TrackB53Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "id": "https://openalex.org/W7156797383",
+      "title": "Quantifying the Effect of Phenotype on Clustering Behaviour in Melanoma: From Monoculture to Co-culture",
+      "cited_by_count": 0,
+      "doi": "https://doi.org/10.1007/s11538-026-01767-4"
+    }
+  }
+}

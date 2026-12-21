@@ -1,0 +1,152 @@
+{
+  "id": "modeling-resistance-recurrence-pattern-85472can193883",
+  "title": "Modeling Resistance and Recurrence Patterns of Combined Targeted-Chemoradiotherapy Predicts Benefit of Shorter Induction Period",
+  "title_ko": "폐암 표적치료 기간과 내성세포의 증가",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "David M McClatchy et al. (2020), Modeling Resistance and Recurrence Patterns of Combined Targeted-Chemoradiotherapy Predicts Benefit of Shorter Induction Period, Cancer research",
+    "authors": [
+      "David M McClatchy",
+      "Henning Willers",
+      "Aaron N Hata",
+      "Zofia Piotrowska",
+      "Lecia V Sequist"
+    ],
+    "year": 2020,
+    "doi": "10.1158/0008-5472.CAN-19-3883",
+    "arxiv": null,
+    "url": "https://doi.org/10.1158/0008-5472.CAN-19-3883",
+    "target_ref": "Cancer research · PMID:32907839 · PMC7669719, Methods Eqs 1–14 and authors' Dynamic_resistancelib"
+  },
+  "biological_context": "Optimal integration of molecularly targeted therapies, such as tyrosine kinase inhibitors (TKI), with concurrent chemotherapy and radiation (CRT) to improve outcomes in genotype-defined cancers remains a current challenge in clinical settings. Important questions regarding optimal scheduling and length of induction period for neoadjuvant use of targeted agents remain unsolved and vary among clinical trial protocols.",
+  "biological_context_ko": "내성세포가 없는 초기 상태에서도 유효한 연속 모형의 전환식을 구하고 인쇄된 이산식과 공개 구현을 구분했다.",
+  "mathematical_statement": "We thus demonstrate that such stochastic biological simulations have the potential to quantitatively inform the design of multimodality clinical trials in genotype-defined cancers.",
+  "equations": [
+    "u=∫ log(K/N(t))dt",
+    "P′=(1−μ)ρ_P P, R′=ρR+μρ_P P in u",
+    "R(u)=R₀e^(Au)+kP₀(e^(Au)−e^(Bu))/(A−B)"
+  ],
+  "open_question": "Important questions regarding optimal scheduling and length of induction period for neoadjuvant use of targeted agents remain unsolved and vary among clinical trial protocols.",
+  "open_question_ko": "폐암 표적치료를 먼저 시행하는 기간이 내성세포와 재발에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "With R₀=0, P₀=1 and positive transfer the continuous model immediately produces a resistant component at N<K."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InductionTransfer.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InductionTransfer.lean"
+    ],
+    "certificate_script": "certificates/modeling-resistance-recurrence-pattern-85472can193883/verify.py",
+    "certificate_json": "certificates/modeling-resistance-recurrence-pattern-85472can193883/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Important questions regarding optimal scheduling and length of induction period for neoadjuvant use of targeted agents remain unsolved and vary among clinical trial protocols.",
+      "label_ko": "폐암 표적치료를 먼저 시행하는 기간이 내성세포와 재발에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB53Analysis_v1.0.0.md",
+      "note": "내성세포가 없는 초기 상태에서도 유효한 연속 모형의 전환식을 구하고 인쇄된 이산식과 공개 구현을 구분했다. 식 7·10의 내성세포 수 분모는 0에서 정의되지 않는다. 저자의 공개 연속시간 함수는 이 경우도 처리한다. 남은 범위는 실제 분포·방사선 일정·유지요법과 국소 및 원격 재발을 함께 고려한 유도 기간 최적화."
+    },
+    {
+      "id": "proof53",
+      "parent": "root",
+      "label": "InductionTransfer proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InductionTransfer.lean",
+      "note": "변환 항의 보존, 초기 내성세포 수가 0인 경우의 식과 지수식의 특이성을 증명했다."
+    },
+    {
+      "id": "cert53",
+      "parent": "root",
+      "label": "InductionTransfer cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-resistance-recurrence-pattern-85472can193883/verify.py",
+      "note": "독립변수 변환 후 해와 중복 지수 극한, 인쇄식의 일차 일치와 영점 발산을 확인했다."
+    },
+    {
+      "id": "remaining53",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 분포·방사선 일정·유지요법과 국소 및 원격 재발을 함께 고려한 유도 기간 최적화."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1158/0008-5472.CAN-19-3883",
+    "upstream_id": "Cancer research · PMID:32907839",
+    "note": "내성세포가 없는 초기 상태에서도 유효한 연속 모형의 전환식을 구하고 인쇄된 이산식과 공개 구현을 구분했다. 식 7·10의 내성세포 수 분모는 0에서 정의되지 않는다. 저자의 공개 연속시간 함수는 이 경우도 처리한다. 남은 범위는 실제 분포·방사선 일정·유지요법과 국소 및 원격 재발을 함께 고려한 유도 기간 최적화. docs/TrackB53Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Important questions regarding optimal scheduling and length of induction period for neoadjuvant use of targeted agents remain unsolved and vary among clinical trial protocols.",
+    "original_statement": "We thus demonstrate that such stochastic biological simulations have the potential to quantitatively inform the design of multimodality clinical trials in genotype-defined cancers.",
+    "original_source": {
+      "citation": "David M McClatchy et al. (2020), Modeling Resistance and Recurrence Patterns of Combined Targeted-Chemoradiotherapy Predicts Benefit of Shorter Induction Period, Cancer research",
+      "authors": [
+        "David M McClatchy",
+        "Henning Willers",
+        "Aaron N Hata",
+        "Zofia Piotrowska",
+        "Lecia V Sequist"
+      ],
+      "year": 2020,
+      "doi": "10.1158/0008-5472.CAN-19-3883",
+      "arxiv": null,
+      "url": "https://doi.org/10.1158/0008-5472.CAN-19-3883",
+      "target_ref": "Cancer research · PMID:32907839"
+    },
+    "required_scope": "Local and distant Gompertz compositions, mutation from persisters, chemotherapy and radiation, induction length and population recurrence endpoints.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Important questions regarding optimal scheduling and length of induction period for neoadjuvant use of targeted agents remain unsolved and vary among clinical trial protocols.",
+        "label_ko": "[종양] 미해결 목표: Important questions regarding optimal scheduling and length of induction period for neoadjuvant use of targeted agents remain unsolved and v",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1158/0008-5472.CAN-19-3883 (Cancer research · PMID:32907839). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "ed7e1fd7adaf01b4b8b0994e60f10935288219e61c16f711e53076e39fbfb022",
+    "formal": "변환 항의 보존, 초기 내성세포 수가 0인 경우의 식과 지수식의 특이성을 증명했다.",
+    "certificate": "독립변수 변환 후 해와 중복 지수 극한, 인쇄식의 일차 일치와 영점 발산을 확인했다.",
+    "analysis": "내성세포가 없는 초기 상태에서도 유효한 연속 모형의 전환식을 구하고 인쇄된 이산식과 공개 구현을 구분했다.",
+    "source_audit": "식 7·10의 내성세포 수 분모는 0에서 정의되지 않는다. 저자의 공개 연속시간 함수는 이 경우도 처리한다.",
+    "unresolved": "실제 분포·방사선 일정·유지요법과 국소 및 원격 재발을 함께 고려한 유도 기간 최적화.",
+    "analysis_file": "docs/TrackB53Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 9,
+      "rcr": 0.364105099466282,
+      "pmid": "32907839",
+      "pmc": "PMC7669719"
+    }
+  }
+}

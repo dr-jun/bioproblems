@@ -1,13 +1,13 @@
 {
   "id": "tumour-immune-singular-bt-unfolding",
   "title": "Singular Transcritical Bogdanov-Takens Unfolding in Tumour Dormancy and Relapse",
-  "title_ko": "종양 휴면·진동 재발 모형의 특이 초임계 Bogdanov-Takens 전개 추측",
+  "title_ko": "종양 휴면과 재발 사이 주기궤도의 충돌",
   "discipline": "oncology",
   "cross_disciplines": [
     "immunology"
   ],
   "status": "partial",
-  "verification_tier": "L2-certified",
+  "verification_tier": "L1-lean",
   "difficulty": 84,
   "source": {
     "citation": "arXiv:2609.26327 (2026), Escape, Oscillatory Relapse or Elimination: A Geometric Blow-up Analysis of a Tumour Model with Singular Bifurcations",
@@ -19,25 +19,30 @@
     "doi": null,
     "arxiv": "2609.26327",
     "url": "https://arxiv.org/abs/2609.26327",
-    "target_ref": "Section 6.2.1 Singular Transcritical Bogdanov-Takens Conjecture"
+    "target_ref": "Section 6.2.1 Singular Transcritical Bogdanov-Takens Conjecture · full_single_epsilon, scalingC_reduced_again and Sec. 6.2.1"
   },
   "biological_context": "Clinically dormant tumours can remain undetectable for years before abruptly relapsing or oscillating against effector immune cells ('sneaking through'). Classifying the singular organizing centre separates elimination, dormancy, and oscillatory relapse regimes.",
   "biological_context_ko": "임상적으로 휴면 상태에 머물던 종양이 수년 뒤 갑자기 재발하거나 면역세포와 주기적으로 진동하는 현상을 설명하는 Kuznetsov-Osojnik 5구획 모형에서, 소멸·휴면·진동 재발을 가르는 특이 분기 중심을 분류하는 문제입니다.",
   "mathematical_statement": "Determine the complete three-parameter unfolding of the singular transcritical Bogdanov-Takens organizing centre in the slow-fast tumour-immune system, including saddle-node of periodic orbits (SNPO) curves and the distinguished limits h → 0, h → ∞, and ε/β₁ → {0, ∞}.",
   "equations": [
     "dx/dt = f_slow(x, y; ε, β_1, h),  ε dy/dt = g_fast(x, y; β_1, h)",
-    "M(E) = ∮_{Γ_E} (div F) dt  (Melnikov period-function stability sign)"
+    "M(E) = ∮_{Γ_E} (div F) dt  (Melnikov period-function stability sign)",
+    "r=ε, b=β₁, g=γ₂, c=β₂/g, F(m)=α₂/(m+δ)−γ₁",
+    "E=rc(1−m), C=cm(1−m), α₁=c(1−m)(b−mF(m))",
+    "m_cross/(rb)→(1+c)/(cg)"
   ],
   "open_question": "Prove or refute whether the collision of singular fold and transcritical curves produces a unique SNPO curve across the full three-parameter unfolding (ε, β₁, h).",
   "open_question_ko": "전체 3모수 공간 (ε, β₁, h)에서 특이 접힘·초임계 분기의 충돌이 유일한 주기궤도 안장-마디 분기(SNPO) 곡선을 형성하는지 완전히 분류하는 문제입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Fixed positive-level ray reduction verified via exact symbolic Melnikov/log-concavity certificate."
+    "witness_summary": "r,b,c,g positive and small r,b with α₂/δ>γ₁ as in the paper."
   },
   "artifacts": {
-    "lean_statement": null,
+    "lean_statement": "lean/BioProblems/Statements/TumourCollisionBranch.lean",
     "lean_reductions": [],
-    "lean_proofs": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourCollisionBranch.lean"
+    ],
     "certificate_script": "certificates/tumour-immune-singular-bt-unfolding/verify.py",
     "certificate_json": "certificates/tumour-immune-singular-bt-unfolding/certificate.json"
   },
@@ -48,19 +53,19 @@
       "label": "Full 3-parameter singular transcritical BT unfolding",
       "label_ko": "전체 3모수 특이 초임계 BT 전개 완전 분류",
       "status": "partial",
-      "tier": "L2-certified",
-      "artifact": null,
-      "note": "Fixed-ray Melnikov monotonicity certified; distinguished boundary limits remain open."
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB53Analysis_v1.0.0.md",
+      "note": "원래 3차원 모형에서 ε/β₁이 0 또는 무한대로 가는 경로도 포함해 원점 근처의 허수 고유값 교차가 하나임을 보였다. 기존 인증서는 보조 다항식 항등식만 확인했다. 주기궤도 선택의 유일성을 증명했다는 표시는 부분 해결로 바로잡았다. 남은 범위는 실제 계에서의 고정 비율 주기궤도 선택과 전역 귀환, h의 양 극한을 포함한 주기궤도 안장마디 곡선의 개수."
     },
     {
       "id": "R1",
       "parent": "root",
       "label": "Fixed-ratio ray slow-manifold jet & Melnikov energy selection",
       "label_ko": "고정비율 광선 느린 다양체 2차 제트 및 멜니코프 에너지 선택",
-      "status": "verified",
+      "status": "partial",
       "tier": "L2-certified",
       "artifact": "certificates/tumour-immune-singular-bt-unfolding/verify.py",
-      "note": "Exact SymPy symbolic verification of 2nd-order jet and sign uniqueness."
+      "note": "The previous certificate only checked a few identities in an auxiliary polynomial model. The actual-system crossing is established separately. Global return and fixed-ray selection are still open."
     },
     {
       "id": "R2",
@@ -70,7 +75,27 @@
       "status": "open",
       "tier": "open",
       "artifact": null,
-      "note": "Open blow-up matching across multiple singular charts."
+      "note": "실제 계에서의 고정 비율 주기궤도 선택과 전역 귀환, h의 양 극한을 포함한 주기궤도 안장마디 곡선의 개수."
+    },
+    {
+      "id": "proof53",
+      "parent": "root",
+      "label": "TumourCollisionBranch proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourCollisionBranch.lean",
+      "note": "양의 평형을 원래 식에 대입하고 단순 영근의 계수, 허수근 조건과 극한식의 유일근, 이전 볼록성 주장에 대한 반례를 증명했다."
+    },
+    {
+      "id": "cert53",
+      "parent": "root",
+      "label": "TumourCollisionBranch cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tumour-immune-singular-bt-unfolding/verify.py",
+      "note": "원래 3차원 계의 특성다항식과 평형 기울기, 두 작은 모수의 비율에 무관한 극한 및 기존 보조식의 반례를 검산했다."
     }
   ],
   "contributors": [
@@ -84,12 +109,74 @@
     }
   ],
   "created_at": "2026-12-10",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-21",
   "provenance": {
     "kind": "original",
     "upstream_source": "lefttosolve",
-    "note": "Original L2 symbolic normal-form certificate & open proposal by @dr-jun.",
+    "note": "원래 3차원 모형에서 ε/β₁이 0 또는 무한대로 가는 경로도 포함해 원점 근처의 허수 고유값 교차가 하나임을 보였다. 기존 인증서는 보조 다항식 항등식만 확인했다. 주기궤도 선택의 유일성을 증명했다는 표시는 부분 해결로 바로잡았다. 남은 범위는 실제 계에서의 고정 비율 주기궤도 선택과 전역 귀환, h의 양 극한을 포함한 주기궤도 안장마디 곡선의 개수. docs/TrackB53Analysis_v1.0.0.md",
     "upstream_id": "arxiv-2609.26327",
     "upstream_url": "https://lefttosolve.com/problems/arxiv-2609.26327"
+  },
+  "scope_audit": {
+    "original_question": "Prove or refute whether the collision of singular fold and transcritical curves produces a unique SNPO curve across the full three-parameter unfolding (ε, β₁, h).",
+    "original_statement": "Determine the complete three-parameter unfolding of the singular transcritical Bogdanov-Takens organizing centre in the slow-fast tumour-immune system, including saddle-node of periodic orbits (SNPO) curves and the distinguished limits h → 0, h → ∞, and ε/β₁ → {0, ∞}.",
+    "original_source": {
+      "citation": "arXiv:2609.26327 (2026), Escape, Oscillatory Relapse or Elimination: A Geometric Blow-up Analysis of a Tumour Model with Singular Bifurcations",
+      "authors": [
+        "Timothy Earl Figueroa Lapuz",
+        "Martin Wechselberger"
+      ],
+      "year": 2026,
+      "doi": null,
+      "arxiv": "2609.26327",
+      "url": "https://arxiv.org/abs/2609.26327",
+      "target_ref": "Section 6.2.1 Singular Transcritical Bogdanov-Takens Conjecture"
+    },
+    "required_scope": "Keep all three parameters, global SNPO count, fixed-ray selection, h→0 and ∞ and both extreme ratios ε/β₁. Distinguish actual positive ε from the singular limit.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Full 3-parameter singular transcritical BT unfolding",
+        "label_ko": "전체 3모수 특이 초임계 BT 전개 완전 분류",
+        "status": "partial",
+        "tier": "L2-certified",
+        "artifact": null,
+        "note": "Fixed-ray Melnikov monotonicity certified; distinguished boundary limits remain open."
+      },
+      {
+        "id": "R1",
+        "parent": "root",
+        "label": "Fixed-ratio ray slow-manifold jet & Melnikov energy selection",
+        "label_ko": "고정비율 광선 느린 다양체 2차 제트 및 멜니코프 에너지 선택",
+        "status": "verified",
+        "tier": "L2-certified",
+        "artifact": "certificates/tumour-immune-singular-bt-unfolding/verify.py",
+        "note": "Exact SymPy symbolic verification of 2nd-order jet and sign uniqueness."
+      },
+      {
+        "id": "R2",
+        "parent": "root",
+        "label": "Distinguished limits h → 0, ∞ and global SNPO curve count",
+        "label_ko": "극한 경로 h → 0, ∞ 및 전역 SNPO 곡선 개수 판정",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Open blow-up matching across multiple singular charts."
+      }
+    ],
+    "primary_source_sha256": "18bf2c763d50954ebd4a81cd0293a4367248f29518f47571ded4fd71057b62ef",
+    "formal": "양의 평형을 원래 식에 대입하고 단순 영근의 계수, 허수근 조건과 극한식의 유일근, 이전 볼록성 주장에 대한 반례를 증명했다.",
+    "certificate": "원래 3차원 계의 특성다항식과 평형 기울기, 두 작은 모수의 비율에 무관한 극한 및 기존 보조식의 반례를 검산했다.",
+    "analysis": "원래 3차원 모형에서 ε/β₁이 0 또는 무한대로 가는 경로도 포함해 원점 근처의 허수 고유값 교차가 하나임을 보였다.",
+    "source_audit": "기존 인증서는 보조 다항식 항등식만 확인했다. 주기궤도 선택의 유일성을 증명했다는 표시는 부분 해결로 바로잡았다.",
+    "unresolved": "실제 계에서의 고정 비율 주기궤도 선택과 전역 귀환, h의 양 극한을 포함한 주기궤도 안장마디 곡선의 개수.",
+    "analysis_file": "docs/TrackB53Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "id": "https://openalex.org/W7214113579",
+      "title": "Escape, Oscillatory Relapse or Elimination: A Geometric Blow-up Analysis of a Tumour Model with Singular Bifurcations",
+      "cited_by_count": 0,
+      "doi": "https://doi.org/10.48550/arxiv.2609.26327"
+    }
   }
 }

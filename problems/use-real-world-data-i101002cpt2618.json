@@ -1,0 +1,150 @@
+{
+  "id": "use-real-world-data-i101002cpt2618",
+  "title": "Use of Real-World Data and Physiologically-Based Pharmacokinetic Modeling to Characterize Enoxaparin Disposition in Children With Obesity",
+  "title_ko": "소아의 체격에 따른 항응고제 노출 차이",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Jacqueline G Gerhart et al. (2022), Use of Real-World Data and Physiologically-Based Pharmacokinetic Modeling to Characterize Enoxaparin Disposition in Children With Obesity, Clinical pharmacology and therapeutics",
+    "authors": [
+      "Jacqueline G Gerhart",
+      "Fernando O Carreño",
+      "Matthew Shane Loop",
+      "Craig R Lee",
+      "Andrea N Edginton"
+    ],
+    "year": 2022,
+    "doi": "10.1002/cpt.2618",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/cpt.2618",
+    "target_ref": "Clinical pharmacology and therapeutics · PMID:35451072 · PMC9504927, Eqs 1–6b, Table 4"
+  },
+  "biological_context": "Dosing guidance for children with obesity is often unknown despite the fact that nearly 20% of US children are classified as obese. Enoxaparin, a commonly prescribed low-molecular-weight heparin, is dosed based on body weight irrespective of obesity status to achieve maximum concentration within a narrow therapeutic or prophylactic target range.",
+  "biological_context_ko": "모의실험의 4시간 항응고 활성 중앙값 차이는 제지방량 기준에서 여섯 비교 모두 작아졌다.",
+  "mathematical_statement": "However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+  "equations": [
+    "CL_GFR,c/CL_GFR,a=(GFR_c/GFR_a)(fu,c/fu,a)",
+    "FFM/W=C(age)/(a+b BMI)",
+    "relative median difference=abs(ratio−1)"
+  ],
+  "open_question": "However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+  "open_question_ko": "체격별 항응고제 노출은 총체중과 제지방량 기준에서 얼마나 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Table 4 first age group treatment medians are 0.52 and 0.60 under total-weight scaling."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ExposureEquivalence.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExposureEquivalence.lean"
+    ],
+    "certificate_script": "certificates/use-real-world-data-i101002cpt2618/verify.py",
+    "certificate_json": "certificates/use-real-world-data-i101002cpt2618/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+      "label_ko": "체격별 항응고제 노출은 총체중과 제지방량 기준에서 얼마나 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB53Analysis_v1.0.0.md",
+      "note": "모의실험의 4시간 항응고 활성 중앙값 차이는 제지방량 기준에서 여섯 비교 모두 작아졌다. 표 4는 모의실험의 중앙값과 사분위 범위다. 임상 동등성 한계나 개별 환자의 투여 지침으로 해석하지 않았다. 남은 범위는 실측 노출 분포 전체의 동등성 및 생리기반 모형의 개인별 불확실성."
+    },
+    {
+      "id": "proof53",
+      "parent": "root",
+      "label": "ExposureEquivalence proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExposureEquivalence.lean",
+      "note": "세 연령층과 두 목적 모두에서 중앙값 비율의 편차가 줄어드는 부등식과 제지방률의 체질량지수 의존성을 증명했다."
+    },
+    {
+      "id": "cert53",
+      "parent": "root",
+      "label": "ExposureEquivalence cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/use-real-world-data-i101002cpt2618/verify.py",
+      "note": "표 4의 열두 쌍을 유리수로 비교하고 체격 보정식을 점검했다."
+    },
+    {
+      "id": "remaining53",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 노출 분포 전체의 동등성 및 생리기반 모형의 개인별 불확실성."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1002/cpt.2618",
+    "upstream_id": "Clinical pharmacology and therapeutics · PMID:35451072",
+    "note": "모의실험의 4시간 항응고 활성 중앙값 차이는 제지방량 기준에서 여섯 비교 모두 작아졌다. 표 4는 모의실험의 중앙값과 사분위 범위다. 임상 동등성 한계나 개별 환자의 투여 지침으로 해석하지 않았다. 남은 범위는 실측 노출 분포 전체의 동등성 및 생리기반 모형의 개인별 불확실성. docs/TrackB53Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+    "original_statement": "However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+    "original_source": {
+      "citation": "Jacqueline G Gerhart et al. (2022), Use of Real-World Data and Physiologically-Based Pharmacokinetic Modeling to Characterize Enoxaparin Disposition in Children With Obesity, Clinical pharmacology and therapeutics",
+      "authors": [
+        "Jacqueline G Gerhart",
+        "Fernando O Carreño",
+        "Matthew Shane Loop",
+        "Craig R Lee",
+        "Andrea N Edginton"
+      ],
+      "year": 2022,
+      "doi": "10.1002/cpt.2618",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/cpt.2618",
+      "target_ref": "Clinical pharmacology and therapeutics · PMID:35451072"
+    },
+    "required_scope": "Age-stratified enoxaparin anti-Xa exposure, total and fat-free mass scaling, treatment and prophylaxis, simulated versus observed exposure.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+        "label_ko": "[약리] 미해결 목표: However, whether children with and without obesity experience equivalent enoxaparin exposure remains unclear.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1002/cpt.2618 (Clinical pharmacology and therapeutics · PMID:35451072). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "58da7b88d1acfee4b51a0ea9bf2615f43d877cfcbea6a35cdd995ac5731b4c4f",
+    "formal": "세 연령층과 두 목적 모두에서 중앙값 비율의 편차가 줄어드는 부등식과 제지방률의 체질량지수 의존성을 증명했다.",
+    "certificate": "표 4의 열두 쌍을 유리수로 비교하고 체격 보정식을 점검했다.",
+    "analysis": "모의실험의 4시간 항응고 활성 중앙값 차이는 제지방량 기준에서 여섯 비교 모두 작아졌다.",
+    "source_audit": "표 4는 모의실험의 중앙값과 사분위 범위다. 임상 동등성 한계나 개별 환자의 투여 지침으로 해석하지 않았다.",
+    "unresolved": "실측 노출 분포 전체의 동등성 및 생리기반 모형의 개인별 불확실성.",
+    "analysis_file": "docs/TrackB53Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 27,
+      "rcr": 3.1084659885225956,
+      "pmid": "35451072",
+      "pmc": "PMC9504927"
+    }
+  }
+}

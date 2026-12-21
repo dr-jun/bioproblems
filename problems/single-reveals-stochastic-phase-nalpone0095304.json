@@ -1,0 +1,151 @@
+{
+  "id": "single-reveals-stochastic-phase-nalpone0095304",
+  "title": "Single Cell Analysis Reveals the Stochastic Phase of Reprogramming to Pluripotency Is an Ordered Probabilistic Process",
+  "title_ko": "다능성 회복 과정의 유전자 전환 순서",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Kyung-Min Chung et al. (2014), Single Cell Analysis Reveals the Stochastic Phase of Reprogramming to Pluripotency Is an Ordered Probabilistic Process, PLoS ONE",
+    "authors": [
+      "Kyung-Min Chung",
+      "Frederick W. Kolling",
+      "Matthew D. Gajdosik",
+      "Steven Burger",
+      "Alexander C. Russell"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0095304",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0095304",
+    "target_ref": "PLoS ONE · PMID:24743916 · PMC3990627, Figures 4–5 and Methods dNormal and AICc"
+  },
+  "biological_context": "Despite years of research, the reprogramming of human somatic cells to pluripotency remains a slow, inefficient process, and a detailed mechanistic understanding of reprogramming remains elusive. Current models suggest reprogramming to pluripotency occurs in two-phases: a prolonged stochastic phase followed by a rapid deterministic phase.",
+  "biological_context_ko": "각 전환 곡선을 정확히 알아도 세포 안에서 유전자들이 독립적으로 바뀌는지 정할 수 없다. 이상적 자료에서 곡선의 구성 성분을 복원할 조건을 구했다.",
+  "mathematical_statement": "Current models suggest reprogramming to pluripotency occurs in two-phases: a prolonged stochastic phase followed by a rapid deterministic phase.",
+  "equations": [
+    "dNormal(t)=B+Σ aᵢ Φ((t−μᵢ)/σᵢ)",
+    "AICc=n log MSE+2nk/(n−k−1)"
+  ],
+  "open_question": "Despite years of research, the reprogramming of human somatic cells to pluripotency remains a slow, inefficient process, and a detailed mechanistic understanding of reprogramming remains elusive.",
+  "open_question_ko": "다능성 회복 과정에서 유전자가 전환되는 순서와 서로의 의존성을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Two genes can both have probability 1/2 with joint activation anywhere from 0 to 1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ReprogramOrderLaw.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ReprogramOrderLaw.lean"
+    ],
+    "certificate_script": "certificates/single-reveals-stochastic-phase-nalpone0095304/verify.py",
+    "certificate_json": "certificates/single-reveals-stochastic-phase-nalpone0095304/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite years of research, the reprogramming of human somatic cells to pluripotency remains a slow, inefficient process, and a detailed mechanistic understanding of reprogramming remains elusive.",
+      "label_ko": "다능성 회복 과정에서 유전자가 전환되는 순서와 서로의 의존성을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB53Analysis_v1.0.0.md",
+      "note": "각 전환 곡선을 정확히 알아도 세포 안에서 유전자들이 독립적으로 바뀌는지 정할 수 없다. 이상적 자료에서 곡선의 구성 성분을 복원할 조건을 구했다. 가우스 분포의 평균 순서만으로 개별 세포의 전환 순서를 확정할 수 없다. 남은 범위는 실제 중첩 관측 구간과 측정 오차를 반영한 유전자별 모형 선택, 두 단계 기전의 검증."
+    },
+    {
+      "id": "proof53",
+      "parent": "root",
+      "label": "ReprogramOrderLaw proof",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ReprogramOrderLaw.lean",
+      "note": "주변확률을 고정한 결합확률의 정확한 상하한과 모형 복잡도 보정항의 차이를 증명했다."
+    },
+    {
+      "id": "cert53",
+      "parent": "root",
+      "label": "ReprogramOrderLaw cert",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/single-reveals-stochastic-phase-nalpone0095304/verify.py",
+      "note": "서로 다른 결합분포가 같은 유전자별 빈도를 주는 반례와 보정항 차이를 확인했다."
+    },
+    {
+      "id": "remaining53",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 중첩 관측 구간과 측정 오차를 반영한 유전자별 모형 선택, 두 단계 기전의 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pmc",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0095304",
+    "upstream_id": "PLoS ONE · PMID:24743916",
+    "note": "각 전환 곡선을 정확히 알아도 세포 안에서 유전자들이 독립적으로 바뀌는지 정할 수 없다. 이상적 자료에서 곡선의 구성 성분을 복원할 조건을 구했다. 가우스 분포의 평균 순서만으로 개별 세포의 전환 순서를 확정할 수 없다. 남은 범위는 실제 중첩 관측 구간과 측정 오차를 반영한 유전자별 모형 선택, 두 단계 기전의 검증. docs/TrackB53Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_question": "Despite years of research, the reprogramming of human somatic cells to pluripotency remains a slow, inefficient process, and a detailed mechanistic understanding of reprogramming remains elusive.",
+    "original_statement": "Current models suggest reprogramming to pluripotency occurs in two-phases: a prolonged stochastic phase followed by a rapid deterministic phase.",
+    "original_source": {
+      "citation": "Kyung-Min Chung et al. (2014), Single Cell Analysis Reveals the Stochastic Phase of Reprogramming to Pluripotency Is an Ordered Probabilistic Process, PLoS ONE",
+      "authors": [
+        "Kyung-Min Chung",
+        "Frederick W. Kolling",
+        "Matthew D. Gajdosik",
+        "Steven Burger",
+        "Alexander C. Russell"
+      ],
+      "year": 2014,
+      "doi": "10.1371/journal.pone.0095304",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0095304",
+      "target_ref": "PLoS ONE · PMID:24743916"
+    },
+    "required_scope": "Uniform and one or more Gaussian event distributions, inferred productive trajectory, activation and inactivation order, gene dependence and finite-sample comparison.",
+    "original_reduction_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Despite years of research, the reprogramming of human somatic cells to pluripotency remains a slow, inefficient process, and a detailed mechanistic understanding of reprogramming r",
+        "label_ko": "[줄기세포] 미해결 목표: Despite years of research, the reprogramming of human somatic cells to pluripotency remains a slow, inefficient process, and a detailed mech",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pone.0095304 (PLoS ONE · PMID:24743916). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "primary_source_sha256": "e720375aafcbae4e935bffbf2009f976cf4a590609bac2f3a42738ad9a630279",
+    "formal": "주변확률을 고정한 결합확률의 정확한 상하한과 모형 복잡도 보정항의 차이를 증명했다.",
+    "certificate": "서로 다른 결합분포가 같은 유전자별 빈도를 주는 반례와 보정항 차이를 확인했다.",
+    "analysis": "각 전환 곡선을 정확히 알아도 세포 안에서 유전자들이 독립적으로 바뀌는지 정할 수 없다. 이상적 자료에서 곡선의 구성 성분을 복원할 조건을 구했다.",
+    "source_audit": "가우스 분포의 평균 순서만으로 개별 세포의 전환 순서를 확정할 수 없다.",
+    "unresolved": "실제 중첩 관측 구간과 측정 오차를 반영한 유전자별 모형 선택, 두 단계 기전의 검증.",
+    "analysis_file": "docs/TrackB53Analysis_v1.0.0.md",
+    "impact_openalex": {
+      "cites": 16,
+      "rcr": 0.38515137928263155,
+      "pmid": "24743916",
+      "pmc": "PMC3990627"
+    }
+  }
+}
