@@ -1,0 +1,104 @@
+{
+  "id": "improvements-escalation-overdose-contr-i101002pst1955",
+  "title": "Improvements to the Escalation with Overdose Control design and a comparison with the restricted Continual Reassessment Method",
+  "title_ko": "초기 임상시험에서 최상위 용량이 통계적으로 배제되는 이유",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Lingyun Ji et al. (2019), Improvements to the Escalation with Overdose Control design and a comparison with the restricted Continual Reassessment Method, Pharmaceutical statistics",
+    "authors": [
+      "Lingyun Ji",
+      "Juan Pablo Lewinger",
+      "Mark Krailo",
+      "Susan Groshen",
+      "David V Conti"
+    ],
+    "year": 2019,
+    "doi": "10.1002/pst.1955",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/pst.1955",
+    "target_ref": "Pharmaceutical statistics · PMID:31237419 · PMC8932137, Design methods 1, 2, 5 and 6, discussion of uniform support · 0 · 임상시험 설계의 경계 명제"
+  },
+  "biological_context": "The Escalation with Overdose Control (EWOC) design for cancer dose finding clinical trials is a variation of the Continual Reassessment Method (CRM) that was proposed to overcome the limitation of the original CRM of exposing patients to high toxic doses. The properties of EWOC have been studied to some extent, but some aspects of the design are not well studied, and its performance is not fully understood.",
+  "biological_context_ko": "[임상] 원논문(Lingyun Ji et al., 2019) 생물학·임상 맥락: The Escalation with Overdose Control (EWOC) design for cancer dose finding clinical trials is a variation of the Continual Reassessment Method (CRM) that was proposed to overcome the limitation of the original CRM of exposing patients to high toxic doses. The properties of EWOC have been studied to some extent, but some aspects of the design are not well studied, and its performance is not fully understood.",
+  "mathematical_statement": "The properties of EWOC have been studied to some extent, but some aspects of the design are not well studied, and its performance is not fully understood.",
+  "equations": [
+    "Π(x)=Pr(γ≤x∣data), γ∼Uniform(l,u), ρ₀∼Uniform(0,θ)",
+    "x admitted when Π(x)<α"
+  ],
+  "open_question": "The properties of EWOC have been studied to some extent, but some aspects of the design are not well studied, and its performance is not fully understood.",
+  "open_question_ko": "원 논문 미해결 질문: The properties of EWOC have been studied to some extent, but some aspects of the design are not well studied, and its performance is not fully understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "DoseGridEndpoint.nonvacuous · 상한에서의 배제, 두 영역의 사후확률 이동 방향, 공통 가능도 소거, 균일분포의 첫 격자 간격 조건을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DoseGridEndpoint.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DoseGridEndpoint.lean"
+    ],
+    "certificate_script": "certificates/improvements-escalation-overdose-contr-i101002pst1955/verify.py",
+    "certificate_json": "certificates/improvements-escalation-overdose-contr-i101002pst1955/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The properties of EWOC have been studied to some extent, but some aspects of the design are not well studied, and its performance is not fully understood.",
+      "label_ko": "초기 임상시험에서 최상위 용량이 통계적으로 배제되는 이유",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB61Analysis_v1.0.0.md",
+      "note": "최상위 용량이 제외되는 정확한 이유와, 최저 단계의 관측을 아무리 늘려도 추정치가 바뀌지 않는 경우를 규명했다. 균일 사전분포에서 최상점의 배제는 아래로 내림한 최종 추정에 해당한다. 가장 가까운 점으로 반올림하거나 별도 앞보기 규칙을 적용한 중간 배정에는 그대로 적용되지 않는다. 원문에서 비교한 여섯 설계와 모든 반응 곡선에서의 유한 표본 오차, 배정 효율의 전체 순위는 남는다."
+    },
+    {
+      "id": "B61math",
+      "parent": "root",
+      "label": "DoseGridEndpoint",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DoseGridEndpoint.lean",
+      "note": "상한에서의 배제, 두 영역의 사후확률 이동 방향, 공통 가능도 소거, 균일분포의 첫 격자 간격 조건을 증명했다."
+    },
+    {
+      "id": "B61sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/improvements-escalation-overdose-contr-i101002pst1955/verify.py",
+      "note": "정규화 가능한 예시 밀도에서 분위수와 평균, 격자 반올림 차이, 갱신식의 부호를 확인했다."
+    },
+    {
+      "id": "B61gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문에서 비교한 여섯 설계와 모든 반응 곡선에서의 유한 표본 오차, 배정 효율의 전체 순위는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/pst.1955",
+    "upstream_url": "https://doi.org/10.1002/pst.1955",
+    "note": "최상위 용량이 제외되는 정확한 이유와, 최저 단계의 관측을 아무리 늘려도 추정치가 바뀌지 않는 경우를 규명했다. 균일 사전분포에서 최상점의 배제는 아래로 내림한 최종 추정에 해당한다. 가장 가까운 점으로 반올림하거나 별도 앞보기 규칙을 적용한 중간 배정에는 그대로 적용되지 않는다. 원문에서 비교한 여섯 설계와 모든 반응 곡선에서의 유한 표본 오차, 배정 효율의 전체 순위는 남는다. docs/TrackB61Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

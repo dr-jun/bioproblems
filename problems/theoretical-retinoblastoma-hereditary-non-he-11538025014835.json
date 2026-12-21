@@ -1,0 +1,96 @@
+{
+  "id": "theoretical-retinoblastoma-hereditary-non-he-11538025014835",
+  "title": "Theoretical Study of Retinoblastoma in the Hereditary and Non-hereditary Processes Including the Cancer Growth",
+  "title_ko": "망막모세포종에서 한쪽 눈과 양쪽 눈의 발생률 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Toki H et al. (2025), Theoretical Study of Retinoblastoma in the Hereditary and Non-hereditary Processes Including the Cancer Growth, Bulletin of mathematical biology",
+    "authors": [
+      "Toki H",
+      "Yonekura Y",
+      "Tsunoyama Y",
+      "Bando M"
+    ],
+    "year": 2025,
+    "doi": "10.1007/s11538-025-01483-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11538-025-01483-5",
+    "target_ref": "Bulletin of mathematical biology · PMID:40569505 · PMC12202645, Eqs. 1–7, Figs. 3–8 and Table 1 · 1 · RCR 0.50"
+  },
+  "biological_context": "The two-hit model proposed by Knudson for retinoblastoma has been widely recognized as a standard model for cancer incidence. It successfully predicted the existence of the tumor suppressor gene known as \"Rb1\" by effectively demonstrating the overall patterns observed in clinical data covering both bilateral and unilateral retinoblastoma cases.",
+  "biological_context_ko": "종양 분야 원논문(Toki H et al. (2025), Theoretical Study of Retinoblastoma in the Hereditary and Non-hereditary Processes Including the Cancer Growth, Bulletin of mathematical biology)에서 다룬 생물학·임상 모델링 난제입니다. 원문 맥락: The two-hit model proposed by Knudson for retinoblastoma has been widely recognized as a standard model for cancer incidence. It successfully predicted the existence of the tumor suppressor gene known as \"Rb1\" by effectively demonstrating the overall patterns observed in clinical data covering both bilateral and unilateral retinoblastoma cases.",
+  "mathematical_statement": "The two-hit model proposed by Knudson for retinoblastoma has been widely recognized as a standard model for cancer incidence. It successfully predicted the existence of the tumor suppressor gene known as \"Rb1\" by effectively demonstrating the overall patterns observed in clinical data covering both bilateral and unilateral retinoblastoma cases.",
+  "equations": [
+    "u(t)=∫₀ᵗ(1−N/K)ds=log(N/Ninit)/λ",
+    "N₂/N=1−(1+au)exp(−au) [nonhereditary]",
+    "M₁′=−a₀M₁, M₂′=a₀M₁−b₀M₂"
+  ],
+  "open_question": "Regrettably, this disparity has remained unresolved.",
+  "open_question_ko": "원 논문에서 제기·정식화된 핵심 미해결 목표: Regrettably, this disparity has remained unresolved.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "RetinalTwoHitClock.nonvacuous · 두 번째 변이 비율의 상계, log(10⁶)<18, 양안 목표를 만족할 때 단안 발생률의 모형 상계와 평균이 같은 두 확률의 차이를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RetinalTwoHitClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RetinalTwoHitClock.lean"
+    ],
+    "certificate_script": "certificates/theoretical-retinoblastoma-hereditary-non-he-11538025014835/verify.py",
+    "certificate_json": "certificates/theoretical-retinoblastoma-hereditary-non-he-11538025014835/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Regrettably, this disparity has remained unresolved.",
+      "label_ko": "망막모세포종에서 한쪽 눈과 양쪽 눈의 발생률 차이",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB61Analysis_v1.0.0.md",
+      "note": "논문이 제시한 성장기 두 번의 변이만으로 양안과 단안 발생률을 동시에 맞출 수 없다는 결론을 해석적 상계로 재검증했다. Fig. 3의 평균 0.89를 사건 확률과 동일시하려면 가정이 더 필요하다. 1개를 확률 0.89로 갖는 분포와 2개를 확률 0.445로 갖는 분포는 나머지가 0이면 평균은 같고 사건 확률은 다르다. 위 상계에는 이 등치를 사용하지 않았다. "
+    },
+    {
+      "id": "B61math",
+      "parent": "root",
+      "label": "RetinalTwoHitClock",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RetinalTwoHitClock.lean",
+      "note": "두 번째 변이 비율의 상계, log(10⁶)<18, 양안 목표를 만족할 때 단안 발생률의 모형 상계와 평균이 같은 두 확률의 차이를 증명했다."
+    },
+    {
+      "id": "B61sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/theoretical-retinoblastoma-hereditary-non-he-11538025014835/verify.py",
+      "note": "자체 성장 시간으로 바꾼 세 방정식, 성숙기 두 속도가 같은 경우와 다른 경우, 양안·단안 계산을 대조했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s11538-025-01483-5",
+    "upstream_url": "https://doi.org/10.1007/s11538-025-01483-5",
+    "note": "논문이 제시한 성장기 두 번의 변이만으로 양안과 단안 발생률을 동시에 맞출 수 없다는 결론을 해석적 상계로 재검증했다. Fig. 3의 평균 0.89를 사건 확률과 동일시하려면 가정이 더 필요하다. 1개를 확률 0.89로 갖는 분포와 2개를 확률 0.445로 갖는 분포는 나머지가 0이면 평균은 같고 사건 확률은 다르다. 위 상계에는 이 등치를 사용하지 않았다.  docs/TrackB61Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21"
+}

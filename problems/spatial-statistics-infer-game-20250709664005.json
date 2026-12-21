@@ -1,0 +1,103 @@
+{
+  "id": "spatial-statistics-infer-game-20250709664005",
+  "title": "Using spatial statistics to infer game-theoretic interactions in an agent-based model of cancer cells",
+  "title_ko": "종양 한 장의 영상으로 내성세포의 경쟁 관계를 구별하는 한계",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Sydney Leither et al. (2025), Using spatial statistics to infer game-theoretic interactions in an agent-based model of cancer cells, bioRxiv : the preprint server for biology",
+    "authors": [
+      "Sydney Leither",
+      "Maximilian A R Strobl",
+      "Jacob G Scott",
+      "Emily Dolson"
+    ],
+    "year": 2025,
+    "doi": "10.1101/2025.07.09.664005",
+    "arxiv": null,
+    "url": "https://doi.org/10.1101/2025.07.09.664005",
+    "target_ref": "bioRxiv : the preprint server for biology · PMID:40791473 · PMC12338505, Eq. 1, Fig. 1b, Agent-based model and data acquisition · 0 · bioRxiv 사전 공개본"
+  },
+  "biological_context": "Drug resistance in cancer is shaped not only by evolutionary processes but also by eco-evolutionary interactions between tumor subpopulations. These interactions can support the persistence of resistant cells even in the absence of treatment, undermining standard aggressive therapies and motivating drug holiday-based approaches that leverage ecological dynamics.",
+  "biological_context_ko": "[종양] 원논문(Sydney Leither et al., 2025) 생물학·임상 맥락: Drug resistance in cancer is shaped not only by evolutionary processes but also by eco-evolutionary interactions between tumor subpopulations. These interactions can support the persistence of resistant cells even in the absence of treatment, undermining standard aggressive therapies and motivating drug holiday-based approaches that leverage ecological dynamics.",
+  "mathematical_statement": "A key challenge in implementing such strategies is efficiently identifying interaction between drug-sensitive and drug-resistant subpopulations.",
+  "equations": [
+    "P=((A,B),(C,D)), Δ(x)=(1−x)(B−D)−x(C−A)",
+    "per update death=0.009, birth≤0.1"
+  ],
+  "open_question": "A key challenge in implementing such strategies is efficiently identifying interaction between drug-sensitive and drug-resistant subpopulations.",
+  "open_question_ko": "원 논문 미해결 질문: A key challenge in implementing such strategies is efficiently identifying interaction between drug-sensitive and drug-resistant subpopulations.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ResistanceGameOverlap.nonvacuous · 증식률의 차이, 무변화 확률 하한, 공통 영상에 의한 평균 오분류 하한과 단일 내성세포 소실 가능성을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ResistanceGameOverlap.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ResistanceGameOverlap.lean"
+    ],
+    "certificate_script": "certificates/spatial-statistics-infer-game-20250709664005/verify.py",
+    "certificate_json": "certificates/spatial-statistics-infer-game-20250709664005/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A key challenge in implementing such strategies is efficiently identifying interaction between drug-sensitive and drug-resistant subpopulations.",
+      "label_ko": "종양 한 장의 영상으로 내성세포의 경쟁 관계를 구별하는 한계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB61Analysis_v1.0.0.md",
+      "note": "서로 반대되는 두 경쟁 관계에서도 200단계 뒤 똑같은 종양 영상이 관측될 확률은 양수다. 완벽한 단일 영상 분류에는 수학적 한계가 있다. 본문 침입 이득의 부호를 유한 격자에서 반드시 정착한다는 뜻으로 해석하면 사망 사건이 반례다. 독립적인 순차 시행 예에서 번식하지 않고 사망할 확률은 (1−p_birth)·0.009>0이다. 기대 성장 차이와 정착 확률을 구별했다. 실제 표본 분포에서 효율적으로 도달할 수 있는 오차와 서로 다른 갱신 규칙에서의 정보 손실은 남는다."
+    },
+    {
+      "id": "B61math",
+      "parent": "root",
+      "label": "ResistanceGameOverlap",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ResistanceGameOverlap.lean",
+      "note": "증식률의 차이, 무변화 확률 하한, 공통 영상에 의한 평균 오분류 하한과 단일 내성세포 소실 가능성을 증명했다."
+    },
+    {
+      "id": "B61sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/spatial-statistics-infer-game-20250709664005/verify.py",
+      "note": "혼합 균형점과 상반된 두 보상 행렬, 세포가 변하지 않을 확률과 소실 예를 확인했다."
+    },
+    {
+      "id": "B61gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 표본 분포에서 효율적으로 도달할 수 있는 오차와 서로 다른 갱신 규칙에서의 정보 손실은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1101/2025.07.09.664005",
+    "upstream_url": "https://doi.org/10.1101/2025.07.09.664005",
+    "note": "서로 반대되는 두 경쟁 관계에서도 200단계 뒤 똑같은 종양 영상이 관측될 확률은 양수다. 완벽한 단일 영상 분류에는 수학적 한계가 있다. 본문 침입 이득의 부호를 유한 격자에서 반드시 정착한다는 뜻으로 해석하면 사망 사건이 반례다. 독립적인 순차 시행 예에서 번식하지 않고 사망할 확률은 (1−p_birth)·0.009>0이다. 기대 성장 차이와 정착 확률을 구별했다. 실제 표본 분포에서 효율적으로 도달할 수 있는 오차와 서로 다른 갱신 규칙에서의 정보 손실은 남는다. docs/TrackB61Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

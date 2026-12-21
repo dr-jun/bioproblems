@@ -1,0 +1,104 @@
+{
+  "id": "interplay-extracellular-signalling-dyn-242bio20148409",
+  "title": "An interplay between extracellular signalling and the dynamics of the exit from pluripotency drives cell fate decisions in mouse ES cells",
+  "title_ko": "배아줄기세포가 분화 경로를 선택하는 시점과 비율",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "David A Turner et al. (2014), An interplay between extracellular signalling and the dynamics of the exit from pluripotency drives cell fate decisions in mouse ES cells, Biology open",
+    "authors": [
+      "David A Turner",
+      "Jamie Trott",
+      "Penelope Hayward",
+      "Pau Rué",
+      "Alfonso Martinez Arias"
+    ],
+    "year": 2014,
+    "doi": "10.1242/bio.20148409",
+    "arxiv": null,
+    "url": "https://doi.org/10.1242/bio.20148409",
+    "target_ref": "Biology open · PMID:24950969 · PMC4154298, Mathematical modelling of cell-fate adoption dynamics and Supplementary Fig. S5A–E · 46 · RCR 1.03"
+  },
+  "biological_context": "Embryonic Stem cells derived from the epiblast tissue of the mammalian blastocyst retain the capability to differentiate into any adult cell type and are able to self-renew indefinitely under appropriate culture conditions. Despite the large amount of knowledge that we have accumulated to date about the regulation and control of self-renewal, efficient directed differentiation into specific tissues remains elusive.",
+  "biological_context_ko": "[줄기세포] 원논문(David A Turner et al., 2014) 생물학·임상 맥락: Embryonic Stem cells derived from the epiblast tissue of the mammalian blastocyst retain the capability to differentiate into any adult cell type and are able to self-renew indefinitely under appropriate culture conditions. Despite the large amount of knowledge that we have accumulated to date about the regulation and control of self-renewal, efficient directed differentiation into specific tissues remains elusive.",
+  "mathematical_statement": "Despite the large amount of knowledge that we have accumulated to date about the regulation and control of self-renewal, efficient directed differentiation into specific tissues remains elusive.",
+  "equations": [
+    "P′=−aP, D′=aP−bD, N′=nD, M′=mD, b=n+m",
+    "s′=αₛ, m=λM₀ Heav(s−s₀)"
+  ],
+  "open_question": "Despite the large amount of knowledge that we have accumulated to date about the regulation and control of self-renewal, efficient directed differentiation into specific tissues remains elusive.",
+  "open_question_ko": "원 논문 미해결 질문: Despite the large amount of knowledge that we have accumulated to date about the regulation and control of self-renewal, efficient directed differentiation into specific tissues remains elusive.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "StemFateRace.nonvacuous · 두 속도가 같을 때 해의 도함수, 다를 때 계수 관계, 최종 두 분기의 합, 인쇄식의 수치 반례와 지연에 따른 기울기 부호를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemFateRace.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemFateRace.lean"
+    ],
+    "certificate_script": "certificates/interplay-extracellular-signalling-dyn-242bio20148409/verify.py",
+    "certificate_json": "certificates/interplay-extracellular-signalling-dyn-242bio20148409/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite the large amount of knowledge that we have accumulated to date about the regulation and control of self-renewal, efficient directed differentiation into specific tissues re",
+      "label_ko": "배아줄기세포가 분화 경로를 선택하는 시점과 비율",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB61Analysis_v1.0.0.md",
+      "note": "보충 그림의 구간별 해에서 초기값과 질량 보존을 깨는 항을 찾아 고쳤다. 전환이 늦어질수록 원시선 계통으로 갈 수 있는 비율이 작아지는 조건을 구했다. Fig. S5B에서 공명해에 붙은 1/2는 초기 도함수를 절반으로 만든다. 비공명해의 두 번째 지수도 −bt여야 한다. a=1,b=2,P₀=1,D₀=0이면 인쇄식은 0이고 실제로는 exp(−t)−exp(−2t)>0이다. N,M의 이동량 계수도 −n/(b−a),−m/(b−a) 대신 n/b,m/b이다. 논문이 두 계통 외의 특정 조직을 효율적으로 만드는 일반 조건까지 확정한 것은 아니다. 실제 신호와 전환율의 정량 연결이 남는다."
+    },
+    {
+      "id": "B61math",
+      "parent": "root",
+      "label": "StemFateRace",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemFateRace.lean",
+      "note": "두 속도가 같을 때 해의 도함수, 다를 때 계수 관계, 최종 두 분기의 합, 인쇄식의 수치 반례와 지연에 따른 기울기 부호를 증명했다."
+    },
+    {
+      "id": "B61sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/interplay-extracellular-signalling-dyn-242bio20148409/verify.py",
+      "note": "두 속도 경우 모두 초기값과 미분방정식 잔차, 전환 유량 및 잘못된 계수를 대조했다."
+    },
+    {
+      "id": "B61gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "논문이 두 계통 외의 특정 조직을 효율적으로 만드는 일반 조건까지 확정한 것은 아니다. 실제 신호와 전환율의 정량 연결이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1242/bio.20148409",
+    "upstream_url": "https://doi.org/10.1242/bio.20148409",
+    "note": "보충 그림의 구간별 해에서 초기값과 질량 보존을 깨는 항을 찾아 고쳤다. 전환이 늦어질수록 원시선 계통으로 갈 수 있는 비율이 작아지는 조건을 구했다. Fig. S5B에서 공명해에 붙은 1/2는 초기 도함수를 절반으로 만든다. 비공명해의 두 번째 지수도 −bt여야 한다. a=1,b=2,P₀=1,D₀=0이면 인쇄식은 0이고 실제로는 exp(−t)−exp(−2t)>0이다. N,M의 이동량 계수도 −n/(b−a),−m/(b−a) 대신 n/b,m/b이다. 논문이 두 계통 외의 특정 조직을 효율적으로 만드는 일반 조건까지 확정한 것은 아니다. 실제 신호와 전환율의 정량 연결이 남는다. docs/TrackB61Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
