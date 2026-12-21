@@ -1,0 +1,104 @@
+{
+  "id": "quantitative-mechanistic-pk-pd-1039c6sc03306g",
+  "title": "A quantitative mechanistic PK/PD model directly connects Btk target engagement and in vivo efficacy",
+  "title_ko": "BTK 표적 점유율로 염증 변화량을 결정하는 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Fereidoon Daryaee et al. (2017), A quantitative mechanistic PK/PD model directly connects Btk target engagement and in vivo efficacy, Chemical science",
+    "authors": [
+      "Fereidoon Daryaee",
+      "Zhuo Zhang",
+      "Kayla R Gogarty",
+      "Yong Li",
+      "Jonathan Merino"
+    ],
+    "year": 2017,
+    "doi": "10.1039/c6sc03306g",
+    "arxiv": null,
+    "url": "https://doi.org/10.1039/c6sc03306g",
+    "target_ref": "Chemical science · PMID:28507715 · PMC5417014, Eqs. 1–4, Modeling target occupancy and efficacy · 32"
+  },
+  "biological_context": "Correlating target engagement with in vivo drug activity remains a central challenge in efforts to improve the efficiency of drug discovery. Previously we described a mechanistic pharmacokinetic-pharmacodynamic (PK/PD) model that used drug-target binding kinetics to successfully predict the in vivo efficacy of antibacterial compounds in models of Pseudomonas aeruginosa and Staphylococcus aureus infection.",
+  "biological_context_ko": "[약리] 원논문(Fereidoon Daryaee et al., 2017) 생물학·임상 맥락: Correlating target engagement with in vivo drug activity remains a central challenge in efforts to improve the efficiency of drug discovery. Previously we described a mechanistic pharmacokinetic-pharmacodynamic (PK/PD) model that used drug-target binding kinetics to successfully predict the in vivo efficacy of antibacterial compounds in models of Pseudomonas aeruginosa and Staphylococcus aureus infection.",
+  "mathematical_statement": "Previously we described a mechanistic pharmacokinetic-pharmacodynamic (PK/PD) model that used drug-target binding kinetics to successfully predict the in vivo efficacy of antibacterial compounds in models of Pseudomonas aeruginosa and Staphylococcus aureus infection.",
+  "equations": [
+    "Y=AD−AD₀, Y′=[k_inf h/(h+x)−k_out(t)]Y, x=TO(t)^n, h=TO₅₀^n",
+    "TO=1−exp(−k₅It/(Kᵢᵃᵖᵖ+I))"
+  ],
+  "open_question": "Correlating target engagement with in vivo drug activity remains a central challenge in efforts to improve the efficiency of drug discovery.",
+  "open_question_ko": "원 논문 미해결 질문: Correlating target engagement with in vivo drug activity remains a central challenge in efforts to improve the efficiency of drug discovery.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "BtkActivityIntegral.nonvacuous · 지수형 해의 미분과 순서의 필요충분조건, 감소를 결정하는 점유율의 경계를 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BtkActivityIntegral.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BtkActivityIntegral.lean"
+    ],
+    "certificate_script": "certificates/quantitative-mechanistic-pk-pd-1039c6sc03306g/verify.py",
+    "certificate_json": "certificates/quantitative-mechanistic-pk-pd-1039c6sc03306g/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Correlating target engagement with in vivo drug activity remains a central challenge in efforts to improve the efficiency of drug discovery.",
+      "label_ko": "BTK 표적 점유율로 염증 변화량을 결정하는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB60Analysis_v1.0.0.md",
+      "note": "BTK 점유율이 시간에 따라 변할 때 염증 지표를 결정하는 누적량과 증가·감소가 갈리는 조건을 구했다. 본문 Eq. 3과 시간 의존 소실을 포함하는 Eq. 4를 분리했다. 기준 지름 AD₀와 관측 시작 지름의 차이가 0이면 자발적 증가가 없다는 모형 경계를 명시했다. 이 연구의 BTK 모형에서 점유율이 주어졌을 때의 식이다. 개체별 혈중 농도로부터 점유율과 실제 약효를 동시에 식별하는 일반 문제는 남는다."
+    },
+    {
+      "id": "B60math",
+      "parent": "root",
+      "label": "BtkActivityIntegral",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BtkActivityIntegral.lean",
+      "note": "지수형 해의 미분과 순서의 필요충분조건, 감소를 결정하는 점유율의 경계를 증명했다."
+    },
+    {
+      "id": "B60sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-mechanistic-pk-pd-1039c6sc03306g/verify.py",
+      "note": "한 구간의 해, 점유율 의존성, 반전점과 비가역 결합식을 미분해 검산했다."
+    },
+    {
+      "id": "B60gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "이 연구의 BTK 모형에서 점유율이 주어졌을 때의 식이다. 개체별 혈중 농도로부터 점유율과 실제 약효를 동시에 식별하는 일반 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1039/c6sc03306g",
+    "upstream_url": "https://doi.org/10.1039/c6sc03306g",
+    "note": "BTK 점유율이 시간에 따라 변할 때 염증 지표를 결정하는 누적량과 증가·감소가 갈리는 조건을 구했다. 본문 Eq. 3과 시간 의존 소실을 포함하는 Eq. 4를 분리했다. 기준 지름 AD₀와 관측 시작 지름의 차이가 0이면 자발적 증가가 없다는 모형 경계를 명시했다. 이 연구의 BTK 모형에서 점유율이 주어졌을 때의 식이다. 개체별 혈중 농도로부터 점유율과 실제 약효를 동시에 식별하는 일반 문제는 남는다. docs/TrackB60Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

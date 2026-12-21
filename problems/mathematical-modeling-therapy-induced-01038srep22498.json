@@ -21,7 +21,7 @@
     "doi": "10.1038/srep22498",
     "arxiv": null,
     "url": "https://doi.org/10.1038/srep22498",
-    "target_ref": "Scientific Reports 6:22498 · PMID:26928089 · PMC4772546 · 89 cites · RCR 2.9"
+    "target_ref": "Scientific Reports 6:22498 · PMID:26928089 · PMC4772546 · 89 cites · RCR 2.9 · PMC4772546, Eqs. 1–5, 10–12 and 15, initial data, Supplementary Table S1 · 89 · RCR 2.9 (기등록)"
   },
   "biological_context": "Targeted BRAF inhibitors (e.g., vemurafenib, dabrafenib) induce rapid tumor regression in BRAF-V600-mutant melanoma but almost inevitably fail through both mutation-driven resistance and therapy-induced secretion of drug-induced resistance factors (DIRFs such as HGF and IGF) by drug-sensitive tumor cells. Sun, Bao, and Shao (2016) coupled jump-diffusion cellular dynamics, angiogenesis, pharmacokinetics, DIRF microenvironment feedback, and BRAF/MEK/PI3K inhibitor combinations (Eqs. 1–16) to link molecular resistance mechanisms to progression-free survival.",
   "biological_context_ko": "BRAF 변이 흑색종 표적항암제는 초기에는 빠르게 종양을 줄이지만, 돌연변이 내성 전환뿐 아니라 약물 민감 암세포가 분비하는 미세환경 내성 인자(DIRF: HGF, IGF 등)가 내성 세포의 증식·전이를 가속해 재발을 초래합니다. Sun·Bao·Shao(2016)는 종양 세포 동역학·혈관신생·약동학·DIRF 피드백·BRAF/MEK/PI3K 병용 요법(식 1–16)을 결합해 분자 기전과 환자 무진행생존율(PFS)을 연결했습니다.",
@@ -31,19 +31,22 @@
     "C_K*(y) = r̃_K K_max y / (r̃_K y + d_K K_max),   T_max(C_K) = C_K / (1 + C_K / K_Tm)",
     "[DIRF](t) = [DIRF]* + ([DIRF]_0 - [DIRF]*) exp(-d_DIRF t),   [DIRF]* = (V_DS / d_DIRF) (D / (K_DS + D)) C_S",
     "d̃_S(B, M) = d_S (B/(K_B + B) + M/(K_M + M)),   [DIRF]_Eff = [DIRF]_BRAFi · K_PI3Ki / (K_PI3Ki + PI3Ki)",
-    "CI(R_1, R_2, R_12) = R_12 - (R_1 + R_2 - R_1 R_2) = (1 - R_1)(1 - R_2) - (1 - R_12)"
+    "CI(R_1, R_2, R_12) = R_12 - (R_1 + R_2 - R_1 R_2) = (1 - R_1)(1 - R_2) - (1 - R_12)",
+    "Δ(S+R+M)=K(q̃M M−qM d̃S S)",
+    "S⁺=(1−qM K)S, R⁺=(1−q̃M K)R"
   ],
   "open_question": "Establishing sharp analytical bounds on the progression-free survival hitting-time distribution T_PFS = inf{t : C_S(t) + C_R(t) + C_M(t) ≥ C_Th} (Eq. 12) for the full 5D coupled Wiener–Poisson jump-diffusion SDE with adaptive intermittent BRAF+PI3K dosing schedules remains open.",
   "open_question_ko": "브라운 운동과 포아송 전이 도약이 결합된 5차원 확률미분방정식(SDE) 전체 체계에서 간헐적 BRAF+PI3K 적응 투약 일정에 따른 무진행생존 도달시간 T_PFS(식 12) 분포의 해석적 상·하한을 유도하는 문제는 여전히 미해결입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Dimensionless melanoma BRAF/MEK/PI3K parameter tuple verified in Lean 4 nonvacuous witness, confirming strict positivity and explicitly witnessing 1 - d̃_S < 0 for d_S = 0.6 > 0.5 at dual doses B/K_B = M/K_M = 9."
+    "witness_summary": "Dimensionless melanoma BRAF/MEK/PI3K parameter tuple verified in Lean 4 nonvacuous witness, confirming strict positivity and explicitly witnessing 1 - d̃_S < 0 for d_S = 0.6 > 0.5 at dual doses B/K_B = M/K_M = 9. DisseminationExit.nonvacuous · 공유 점프에서 총량의 변화와 비음수 유지 조건, 음수 반례, 전달률을 제한하는 보정과 관측 가능 확률의 구간을 증명했다."
   },
   "artifacts": {
-    "lean_statement": "lean/BioProblems/Statements/TherapyInducedDrugResistanceDIRF.lean",
+    "lean_statement": "lean/BioProblems/Statements/DisseminationExit.lean",
     "lean_reductions": [],
     "lean_proofs": [
-      "lean/BioProblems/Proofs/TherapyInducedDrugResistanceDIRF.lean"
+      "lean/BioProblems/Proofs/TherapyInducedDrugResistanceDIRF.lean",
+      "lean/BioProblems/Proofs/DisseminationExit.lean"
     ],
     "certificate_script": "certificates/mathematical-modeling-therapy-induced-01038srep22498/verify.py",
     "certificate_json": "certificates/mathematical-modeling-therapy-induced-01038srep22498/certificate.json"
@@ -56,8 +59,8 @@
       "label_ko": "표적항암제 유도 내성, DIRF 미세환경 피드백, 병용 시너지 및 도약-확산 PFS 도달시간 해석",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "Deterministic resistant takeover, angiogenic equilibrium, DIRF ODE QSS convergence, BRAFi+PI3Ki vs BRAFi+MEKi synergy theorem, Eq. (3) sign boundary audit, and Bliss identity verified in Lean 4 (L1) and SymPy (L2); full jump-diffusion PFS hitting-time bounds remain open."
+      "artifact": "docs/TrackB60Analysis_v1.0.0.md",
+      "note": "모형의 최초 진행 시점 전에 세포 수가 음수가 될 수 있다. 이탈 전에 확인되는 진행 사건과 이탈 이후의 불확실성을 분리했다. Eq. 4의 Kmax는 확산의 강제 상한이 아니다. Kq와 Kq̃를 해당 전달항마다 min(1,Kq), min(1,Kq̃)로 바꾸면 0≤d̃S≤1에서 점프의 비음수성을 복구한다. 이 변경은 별도 모형이다. 원문의 국소 유일성 설명만으로 전역 비음수성이 따르지 않는다. 원문이 지정하지 않은 이탈 후 처리를 임의로 정하지 않았다. 적응형 일정 전체의 날카로운 도달 확률 상하한과 원문 상태공간의 전역 해석은 남는다."
     },
     {
       "id": "H1",
@@ -88,21 +91,63 @@
       "tier": "open",
       "artifact": null,
       "note": "Open stochastic optimal-dosing problem arising from Eqs. (1)–(5), (12) of Sun et al. (2016)."
+    },
+    {
+      "id": "B60math",
+      "parent": "root",
+      "label": "DisseminationExit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DisseminationExit.lean",
+      "note": "공유 점프에서 총량의 변화와 비음수 유지 조건, 음수 반례, 전달률을 제한하는 보정과 관측 가능 확률의 구간을 증명했다."
+    },
+    {
+      "id": "B60sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-therapy-induced-01038srep22498/verify.py",
+      "note": "세 성분의 점프를 더해 이동항 소거를 확인하고 1.6 미만에서의 이탈 사례와 제한한 점프식을 대조했다."
+    },
+    {
+      "id": "B60gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문이 지정하지 않은 이탈 후 처리를 임의로 정하지 않았다. 적응형 일정 전체의 날카로운 도달 확률 상하한과 원문 상태공간의 전역 해석은 남는다."
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
     "upstream_source": "pmc",
     "upstream_id": "PMC4772546",
     "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4772546/",
-    "note": "Original BioProblems L1 Lean 4 proof & L2 SymPy certificate for Sun et al. (2016) Scientific Reports therapy-induced cancer drug resistance model, authored by @dr-jun."
+    "note": "모형의 최초 진행 시점 전에 세포 수가 음수가 될 수 있다. 이탈 전에 확인되는 진행 사건과 이탈 이후의 불확실성을 분리했다. Eq. 4의 Kmax는 확산의 강제 상한이 아니다. Kq와 Kq̃를 해당 전달항마다 min(1,Kq), min(1,Kq̃)로 바꾸면 0≤d̃S≤1에서 점프의 비음수성을 복구한다. 이 변경은 별도 모형이다. 원문의 국소 유일성 설명만으로 전역 비음수성이 따르지 않는다. 원문이 지정하지 않은 이탈 후 처리를 임의로 정하지 않았다. 적응형 일정 전체의 날카로운 도달 확률 상하한과 원문 상태공간의 전역 해석은 남는다. docs/TrackB60Analysis_v1.0.0.md"
   },
   "created_at": "2026-12-13",
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-21"
 }

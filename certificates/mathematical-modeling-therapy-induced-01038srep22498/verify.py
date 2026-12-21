@@ -12,7 +12,7 @@ from pathlib import Path
 import sympy as sp
 
 
-def main() -> None:
+def main() -> dict:
     # 1. Deterministic primary-tumor resistance takeover equilibrium & Jacobian eigenvalues (Eqs. 1-2)
     rS, rR, u, dSe, Tmax = sp.symbols("rS rR u dSe Tmax", positive=True)
     CS, CR = sp.symbols("CS CR", real=True)
@@ -104,11 +104,30 @@ def main() -> None:
             },
         ],
     }
-    raw = json.dumps(payload, sort_keys=True, indent=2)
-    payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
-    (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+    return payload
 
+# PMC4772546, Eqs. 1–5, 10–12 and 15, initial data, Supplementary Table S1
+import sympy as sy
+import json, hashlib
+from pathlib import Path
+R = sy.Rational
+checks = []
+def verify(label, test, result):
+    if not test:
+        raise AssertionError(label)
+    checks.append(dict(name=label, ok=True, result=str(result)))
 
-if __name__ == "__main__":
-    main()
+S,Rc,M,K,q,u,d=sy.symbols('S R M K q u d',nonnegative=True)
+after=sy.Matrix([S*(1-q*K),Rc*(1-u*K),M+q*K*(1-d)*S+u*K*Rc+u*K*M])
+verify('total jump',sy.expand(sum(after)-S-Rc-M-K*(u*M-q*d*S))==0,after)
+sample=after.subs({S:R(1,5),Rc:R(1,1000),M:0,q:R(1,10000),K:11000,u:R(1,20000),d:R(1,4)})
+verify('interior jump before threshold',sample[0]<0 and sum(sample)<R(8,5),sample)
+a,b=sy.Min(1,q*K),sy.Min(1,u*K)
+M1=M+(1-d)*a*S+b*Rc+b*M
+verify('capped extension',sy.expand(S*(1-a)+Rc*(1-b)+M1-S-Rc-M-b*M+a*d*S)==0,'bounded transfers')
+
+payload = main()
+payload["checks"].extend(checks)
+payload["source_sha256"] = "df623e8df5f6ad66871b9e12d4a084a7a9c30ecd928a146588d54e93f446c85f"
+payload["sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, indent=2).encode()).hexdigest()
+Path(__file__).with_name("certificate.json").write_text(json.dumps(payload, indent=2)+"\n")

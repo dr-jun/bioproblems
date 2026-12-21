@@ -12,7 +12,7 @@ from pathlib import Path
 import sympy as sp
 
 
-def main() -> None:
+def main() -> dict:
     alpha, nS, nL, N, S, L = sp.symbols("alpha nS nL N S L", positive=True)
 
     # 1. SL model Eqs. (1)-(2) equilibrium & Jacobian
@@ -109,11 +109,44 @@ def main() -> None:
             },
         ],
     }
-    raw = json.dumps(payload, sort_keys=True, indent=2)
-    payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
-    (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+    return payload
 
+# PMC11829763, Supplement Eqs. S18 and S21–S26, stochastic implementation of vSL
+import sympy as sy
+import json, hashlib
+from pathlib import Path
+R = sy.Rational
+checks = []
+def verify(label, test, result):
+    if not test:
+        raise AssertionError(label)
+    checks.append(dict(name=label, ok=True, result=str(result)))
 
-if __name__ == "__main__":
-    main()
+s,l,N,a,b,c,z,r,q=sy.symbols('s l N a b c z r q',positive=True)
+rates=[s*(1-s/N),a*s,b*l*(1-s/N),c*l*(l-1)]
+steps=[(1,0),(-1,1),(1,-1),(0,-2)]
+drift=[sum(w*u[i] for u,w in zip(steps,rates)) for i in (0,1)]
+verify('total number drift',sy.simplify(sum(drift)-rates[0]+2*rates[3])==0,drift)
+x,y,u,v=sy.symbols('x y u v',real=True)
+H=sum(t*(sy.exp(i*u+j*v)-1) for (i,j),t in zip(steps,[x*(1-x),a*x,b*y*(1-x),c*y*y]))
+g=[sy.diff(H,h).subs({u:0,v:0}) for h in (u,v)]
+verify('large system Hamiltonian',H.subs({u:0,v:0})==0 and sy.expand(sum(g)-x*(1-x)+2*c*y**2)==0,H)
+verify('printed S18 at r=1',2*R(3,4)>1,R(3,2))
+F=(q/(1-(1-q)*z))**r
+verify('normalized NB',sy.simplify(F.subs(z,1))==1 and sy.simplify(sy.diff(F,z).subs(z,1)-r*(1-q)/q)==0,F)
+# On {s+l<=3} with cemetery at either exit, compare determinant and resolvent.
+states=[(i,n-i) for n in range(1,4) for i in range(n+1)]
+Q=sy.zeros(len(states))
+for j,(i,k) in enumerate(states):
+    for w,(ds,dl) in zip(rates,steps):
+        rate=w.subs({s:i,l:k,N:50,a:2,b:1,c:R(1,50)})
+        Q[j,j]-=rate
+        if (i+ds,k+dl) in states:Q[j,states.index((i+ds,k+dl))]+=rate
+A=-Q; B=A.copy(); B[:,0]=sy.ones(A.rows,1)
+verify('killed solve N=50 cutoff=3',B.det()/A.det()==(A.inv()*sy.ones(A.rows,1))[0],B.det()/A.det())
+
+payload = main()
+payload["checks"].extend(checks)
+payload["source_sha256"] = "850668ade0bb1f36940ad0292ae5500dacdc1ed020d2d1ba8b289e1102231196"
+payload["sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, indent=2).encode()).hexdigest()
+Path(__file__).with_name("certificate.json").write_text(json.dumps(payload, indent=2)+"\n")

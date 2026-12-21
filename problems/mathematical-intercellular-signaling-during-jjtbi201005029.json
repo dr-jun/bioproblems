@@ -1,0 +1,91 @@
+{
+  "id": "mathematical-intercellular-signaling-during-jjtbi201005029",
+  "title": "A mathematical model of intercellular signaling during epithelial wound healing",
+  "title_ko": "상처 주위 신호가 모양을 유지한 채 이동할 수 있는지 판정",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Posta F & Chou T (2010), A mathematical model of intercellular signaling during epithelial wound healing, Journal of theoretical biology",
+    "authors": [
+      "Posta F",
+      "Chou T"
+    ],
+    "year": 2010,
+    "doi": "10.1016/j.jtbi.2010.05.029",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2010.05.029",
+    "target_ref": "Journal of theoretical biology · PMID:20685318 · PMC4403800, Eqs. 18–28, Steady States & Traveling Fronts, Fig. 7 · 8"
+  },
+  "biological_context": "Recent experiments monitoring the healing process of wounded epithelial monolayers have demonstrated the necessity of MAPK activation for coordinated cell movement after damage. This MAPK activity is characterized by two wave-like phenomena.",
+  "biological_context_ko": "발달 분야 원논문(Posta F & Chou T (2010), A mathematical model of intercellular signaling during epithelial wound healing, Journal of theoretical biology)에서 다룬 생물학·임상 모델링 난제입니다. 원문 맥락: Recent experiments monitoring the healing process of wounded epithelial monolayers have demonstrated the necessity of MAPK activation for coordinated cell movement after damage. This MAPK activity is characterized by two wave-like phenomena.",
+  "mathematical_statement": "One MAPK \"wave\" that originates immediately after injury, propagates deep into the cell sheet, away from the edge, and then rebounds back to the wound interface. In this work, we develop a minimal mathematical model that reproduces the observed behavior.",
+  "equations": [
+    "πs=Hₘ(p(x,t−τ)) exp(−λx²) for t≥τ",
+    "πp=Hₙ(l+γs), Hₙ(u)=uⁿ/(cAⁿ+uⁿ)"
+  ],
+  "open_question": "We explore the mathematical properties of the model and look for traveling wave solutions consistent with the experimentally observed MAPK activity patterns.",
+  "open_question_ko": "원 논문에서 제기·정식화된 핵심 미해결 목표: We explore the mathematical properties of the model and look for traveling wave solutions consistent with the experimentally observed MAPK activity patterns.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "EpithelialWaveObstruction.nonvacuous · 동일한 이동 좌표에서 세 시점의 신호원이 같을 수 없음을 증명했다. 공간 재척도, 가중 임계점과 Hill 식의 경계값도 확인했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpithelialWaveObstruction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpithelialWaveObstruction.lean"
+    ],
+    "certificate_script": "certificates/mathematical-intercellular-signaling-during-jjtbi201005029/verify.py",
+    "certificate_json": "certificates/mathematical-intercellular-signaling-during-jjtbi201005029/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We explore the mathematical properties of the model and look for traveling wave solutions consistent with the experimentally observed MAPK activity patterns.",
+      "label_ko": "상처 주위 신호가 모양을 유지한 채 이동할 수 있는지 판정",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB60Analysis_v1.0.0.md",
+      "note": "실제 공간 감쇠가 있는 전체 상처 모형에는 모양을 보존하는 비정지 진행파가 없다. 저자가 따로 둔 일정한 활성산소·계단반응 극한에서는 속도가 유일하게 정해진다. Eq. 27에서 입력=임계값이면 유한 n에서부터 1/2이다. 인쇄대로 H(0)=1이면 θ=1/3은 Eq. 26의 해가 아니다. Eq. 18의 γ는 s에 흡수할 때만 생략된다. X=ℓx라면 Eq. 9의 계수는 kₓℓ²이다. 예를 들어 ℓ=2일 때 단순 길이 배수와 다르다. Eq. 28의 하한 αv를 그대로 쓰면 0<α<1, v>0에서 q(q−v)<0인 구간이 있어 실수 적분이 되지 않는다. 별도 확률 표현으로 속도를 구했다. "
+    },
+    {
+      "id": "B60math",
+      "parent": "root",
+      "label": "EpithelialWaveObstruction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpithelialWaveObstruction.lean",
+      "note": "동일한 이동 좌표에서 세 시점의 신호원이 같을 수 없음을 증명했다. 공간 재척도, 가중 임계점과 Hill 식의 경계값도 확인했다."
+    },
+    {
+      "id": "B60sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-intercellular-signaling-during-jjtbi201005029/verify.py",
+      "note": "이동 좌표의 신호원 미분, 계단 극한의 경계 반례와 속도 0에서 적분값 1/2을 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2010.05.029",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2010.05.029",
+    "note": "실제 공간 감쇠가 있는 전체 상처 모형에는 모양을 보존하는 비정지 진행파가 없다. 저자가 따로 둔 일정한 활성산소·계단반응 극한에서는 속도가 유일하게 정해진다. Eq. 27에서 입력=임계값이면 유한 n에서부터 1/2이다. 인쇄대로 H(0)=1이면 θ=1/3은 Eq. 26의 해가 아니다. Eq. 18의 γ는 s에 흡수할 때만 생략된다. X=ℓx라면 Eq. 9의 계수는 kₓℓ²이다. 예를 들어 ℓ=2일 때 단순 길이 배수와 다르다. Eq. 28의 하한 αv를 그대로 쓰면 0<α<1, v>0에서 q(q−v)<0인 구간이 있어 실수 적분이 되지 않는다. 별도 확률 표현으로 속도를 구했다.  docs/TrackB60Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21"
+}

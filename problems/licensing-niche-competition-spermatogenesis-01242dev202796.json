@@ -22,7 +22,7 @@
     "doi": "10.1242/dev.202796",
     "arxiv": null,
     "url": "https://doi.org/10.1242/dev.202796",
-    "target_ref": "Development 152(2):dev202796 · PMID:39745313 · PMC11829763 · 2 cites · RCR 0.37"
+    "target_ref": "Development 152(2):dev202796 · PMID:39745313 · PMC11829763 · 2 cites · RCR 0.37 · PMC11829763, Supplement Eqs. S18 and S21–S26, stochastic implementation of vSL · 2 · RCR 0.37 (기등록)"
   },
   "biological_context": "Adult stem cell pools maintain tissue homeostasis while resisting stochastic extinction and recovering rapidly from injury. In the Drosophila testis, somatic cyst stem cells (CySCs) transition reversibly between a niche-contacting proliferative 'naive' state (S) and a detached differentiation-primed 'licensed' state (L) before differentiating in pairs to envelop germ cells. García-Tejera et al. (2025) combined deterministic ODEs, Gillespie simulations, Van Kampen's Linear Noise Approximation (LNA), and starvation/re-feeding experiments to prove that licensing with pairwise differentiation (SL) prevents fast extinction while finite niche-space competition (vSL) is additionally required to explain low experimental CySC pool fluctuations.",
   "biological_context_ko": "성체 줄기세포 군집은 확률적 소멸을 막고 손상 후 신속히 복구하면서 조직 항상성을 유지해야 합니다. 초파리 정소의 체세포 낭포 줄기세포(CySC)는 니치에 접촉한 증식성 '미성숙(S)' 상태와 분화 준비된 '라이선스(L)' 상태를 가역적으로 오간 뒤 쌍으로 분화합니다. García-Tejera 등(2025)은 결정론적 ODE, 선형 잡음 근사(LNA) 및 단식-재급식 실험을 결합해 라이선싱(SL)만으로는 실험적 저변동성을 설명할 수 없으며 유한 니치 공간 경쟁(vSL)이 상호보완적으로 필요함을 밝혔습니다.",
@@ -31,19 +31,22 @@
     "dn_S/dτ = (1 - α) n_S + k_3* n_L,   dn_L/dτ = α n_S - k_3* n_L - 2 k_4* n_L²   (SL model, unique stable eq iff α > 1)",
     "J_SL Σ + Σ J_SL^T + D = 0  ⇒  σ_{S+L}² > (3/2)(n_S* + n_L*)  ∀ α > 1,   lim_{α→∞} σ_{S+L}² = (3/2)(n_S* + n_L*)",
     "Eq. (5) erratum: exact constant term = 2(2 n_S* + n_L*)²  ≠  printed 8   (gap = 7,680 / A at n_S* = 18, n_L* = 26)",
-    "vSL model (Eqs. 3–4): positive de-licensing iff α > 1 - n_S*/N,   tr(J_vSL) < 0 ∧ det(J_vSL) > 0 unconditionally"
+    "vSL model (Eqs. 3–4): positive de-licensing iff α > 1 - n_S*/N,   tr(J_vSL) < 0 ∧ det(J_vSL) > 0 unconditionally",
+    "v=1−s/N, rates=(sv,as,bℓv,cℓ(ℓ−1))",
+    "Δ(s,ℓ)=(1,0),(−1,1),(1,−1),(0,−2)"
   ],
   "open_question": "Deriving exact closed-form mean extinction times and large-deviation WKB quasi-stationary distributions for the discrete stochastic vSL niche-competition master equation across finite carrying capacities N ≥ 50 remains open.",
   "open_question_ko": "유한 니치 수용력 N ≥ 50을 갖는 이산 확률 vSL 마스터 방정식에서 평균 소멸 시간과 WKB 대편차 준정상 분포를 닫힌 해석식으로 유도하는 문제는 여전히 미해결입니다.",
   "non_vacuity": {
     "checked": true,
-    "witness_summary": "Verified Drosophila testis experimental CySC homeostatic counts n_S* = 18, n_L* = 26, carrying capacity N = 50, α = 2 (confirming SL/vSL stability and exact Eq. 5 erratum numerator gap 2(2·18+26)² - 8 = 7,680) in Lean 4 and SymPy."
+    "witness_summary": "Verified Drosophila testis experimental CySC homeostatic counts n_S* = 18, n_L* = 26, carrying capacity N = 50, α = 2 (confirming SL/vSL stability and exact Eq. 5 erratum numerator gap 2(2·18+26)² - 8 = 7,680) in Lean 4 and SymPy. StemNicheExtinction.nonvacuous · 총 세포 수의 음의 드리프트 경계, 보충식의 음이항 확률 반례와 모양 모수 1에서 정규화한 급수의 합을 증명했다."
   },
   "artifacts": {
-    "lean_statement": "lean/BioProblems/Statements/StemCellLicensingNicheCompetition.lean",
+    "lean_statement": "lean/BioProblems/Statements/StemNicheExtinction.lean",
     "lean_reductions": [],
     "lean_proofs": [
-      "lean/BioProblems/Proofs/StemCellLicensingNicheCompetition.lean"
+      "lean/BioProblems/Proofs/StemCellLicensingNicheCompetition.lean",
+      "lean/BioProblems/Proofs/StemNicheExtinction.lean"
     ],
     "certificate_script": "certificates/licensing-niche-competition-spermatogenesis-01242dev202796/verify.py",
     "certificate_json": "certificates/licensing-niche-competition-spermatogenesis-01242dev202796/certificate.json"
@@ -56,8 +59,8 @@
       "label_ko": "줄기세포 라이선싱(SL)·니치 경쟁(vSL) 안정성, LNA 초푸아송 하한 및 식 (5) 오식 분석",
       "status": "partial",
       "tier": "L3-reduction",
-      "artifact": null,
-      "note": "SL/vSL equilibria and Routh-Hurwitz stability, exact LNA Lyapunov solution, super-Poissonian Fano floor > 3/2, and Eq. (5) erratum verified in Lean 4 and SymPy; exact WKB stochastic extinction time asymptotics for vSL remain open."
+      "artifact": "docs/TrackB60Analysis_v1.0.0.md",
+      "note": "허가된 줄기세포 수가 무한히 커질 수 있는 모형에서 유한한 평균 소멸 시간을 증명하고 유한 행렬식의 증가극한으로 표현했다. 보충자료 S18의 분자 (k+r+1)!는 r=1,q=3/4에서 P(0)=3/2를 준다. 올바른 계수는 Γ(k+r)/(Γ(r)k!)이다. (1−z)^(−r)의 이항급수에 z=1−q를 대입하면 r>0, 0<q≤1에서 합이 1이다. S22의 ℓ(ℓ−1)와 큰 수 근사 ℓ²도 구별했다. 절단 극한을 없앤 평균 시간의 닫힌식과 흡수 경계를 포함한 대편차 준정상분포의 유도가 남는다."
     },
     {
       "id": "H1",
@@ -88,21 +91,63 @@
       "tier": "open",
       "artifact": null,
       "note": "Open stochastic stem-cell extinction problem from García-Tejera et al. (2025)."
+    },
+    {
+      "id": "B60math",
+      "parent": "root",
+      "label": "StemNicheExtinction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemNicheExtinction.lean",
+      "note": "총 세포 수의 음의 드리프트 경계, 보충식의 음이항 확률 반례와 모양 모수 1에서 정규화한 급수의 합을 증명했다."
+    },
+    {
+      "id": "B60sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/licensing-niche-competition-spermatogenesis-01242dev202796/verify.py",
+      "note": "두 구획의 변화량, 큰 계에서의 해밀토니안 미분, 음이항 평균과 정규화, N=50의 작은 절단계에서 행렬식 비와 역행렬 해를 확인했다."
+    },
+    {
+      "id": "B60gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "절단 극한을 없앤 평균 시간의 닫힌식과 흡수 경계를 포함한 대편차 준정상분포의 유도가 남는다."
     }
   ],
   "contributors": [
-    {"handle": "dr-jun", "role": "curator"},
-    {"handle": "dr-jun", "role": "statement-author"},
-    {"handle": "dr-jun", "role": "prover"},
-    {"handle": "dr-jun", "role": "certifier"}
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    }
   ],
   "provenance": {
     "kind": "original",
     "upstream_source": "pmc",
     "upstream_id": "PMC11829763",
     "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11829763/",
-    "note": "Original BioProblems formal proof & symbolic verification of García-Tejera et al. (2025) Development SL/vSL stem cell models, including formal discovery of the Eq. (5) total-variance constant-term erratum, authored by @dr-jun."
+    "note": "허가된 줄기세포 수가 무한히 커질 수 있는 모형에서 유한한 평균 소멸 시간을 증명하고 유한 행렬식의 증가극한으로 표현했다. 보충자료 S18의 분자 (k+r+1)!는 r=1,q=3/4에서 P(0)=3/2를 준다. 올바른 계수는 Γ(k+r)/(Γ(r)k!)이다. (1−z)^(−r)의 이항급수에 z=1−q를 대입하면 r>0, 0<q≤1에서 합이 1이다. S22의 ℓ(ℓ−1)와 큰 수 근사 ℓ²도 구별했다. 절단 극한을 없앤 평균 시간의 닫힌식과 흡수 경계를 포함한 대편차 준정상분포의 유도가 남는다. docs/TrackB60Analysis_v1.0.0.md"
   },
   "created_at": "2026-12-15",
-  "updated_at": "2026-12-15"
+  "updated_at": "2026-12-21"
 }

@@ -1,0 +1,102 @@
+{
+  "id": "inferring-long-range-interactions-190710284",
+  "title": "Inferring long-range interactions between immune and tumor cells -- pitfalls and (partial) solutions",
+  "title_ko": "면역세포의 종양 접근과 우연한 이동을 구별하는 조건",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Claus Metzner (2019), Inferring long-range interactions between immune and tumor cells -- pitfalls and (partial) solutions, arXiv (q-bio.QM)",
+    "authors": [
+      "Claus Metzner"
+    ],
+    "year": 2019,
+    "doi": null,
+    "arxiv": "1907.10284",
+    "url": "https://arxiv.org/abs/1907.10284",
+    "target_ref": "arXiv:1907.10284 (q-bio.QM) · arXiv:1907.10284, force and sign models, apprProb and both triplet log likelihoods · OpenAlex 2 (arXiv:1907.10284)"
+  },
+  "biological_context": "Upcoming immunotherapies for cancer treatment rely on the ability of the immune system to detect and eliminate tumors in the body. A highly simplified version of this process can be studied in a Petri dish: starting with a random distribution of immune and tumor cells, it can be observed in detail how individual immune cells migrate towards nearby tumor cells, establish contact, and attack.",
+  "biological_context_ko": "[면역] 원논문(Claus Metzner, 2019) 생물학·임상 맥락: Upcoming immunotherapies for cancer treatment rely on the ability of the immune system to detect and eliminate tumors in the body. A highly simplified version of this process can be studied in a Petri dish: starting with a random distribution of immune and tumor cells, it can be observed in detail how individual immune cells migrate towards nearby tumor cells, establish contact, and attack.",
+  "mathematical_statement": "Nevertheless, it remains unclear whether the immune cells find their targets by chance, or if they approach them 'on purpose', using remote sensing mechanisms such as chemotaxis.",
+  "equations": [
+    "2q(r)−1=s exp(−r/d)",
+    "log f_cart=−2 log w−r²/(2w²)+κ cos θ−log(2πI₀(κ))"
+  ],
+  "open_question": "Nevertheless, it remains unclear whether the immune cells find their targets by chance, or if they approach them 'on purpose', using remote sensing mechanisms such as chemotaxis.",
+  "open_question_ko": "원 논문 미해결 질문: Nevertheless, it remains unclear whether the immune cells find their targets by chance, or if they approach them 'on purpose', using remote sensing mechanisms such as chemotaxis.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "TumourApproachLaw.nonvacuous · 0이 아닌 강도에서 두 거리의 유일성, 극좌표 반지름 인자 소거 및 순위 반전 부등식을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourApproachLaw.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourApproachLaw.lean"
+    ],
+    "certificate_script": "certificates/inferring-long-range-interactions-190710284/verify.py",
+    "certificate_json": "certificates/inferring-long-range-interactions-190710284/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Nevertheless, it remains unclear whether the immune cells find their targets by chance, or if they approach them 'on purpose', using remote sensing mechanisms such as chemotaxis.",
+      "label_ko": "면역세포의 종양 접근과 우연한 이동을 구별하는 조건",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB60Analysis_v1.0.0.md",
+      "note": "두 가지 거리에서 접근 확률을 알면 상호작용 강도와 범위를 분리할 수 있다. 힘 모형에서는 변위의 면적 밀도와 극좌표 밀도를 혼용하면 후보의 순위가 바뀐다. 원고의 전체 방향 밀도는 2πI₀로 정규화했지만 이후 로그식은 2I₀를 사용한다. 전체 각에서는 π를 복원해야 한다. 고정 표본의 상수항 차이와 모수 의존적인 반지름 항을 구별했다. 실제 관측에서 시공간적으로 다른 자연 운동과 원거리 유도를 분리해 암세포 접근의 원인을 결정하는 문제는 남는다."
+    },
+    {
+      "id": "B60math",
+      "parent": "root",
+      "label": "TumourApproachLaw",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourApproachLaw.lean",
+      "note": "0이 아닌 강도에서 두 거리의 유일성, 극좌표 반지름 인자 소거 및 순위 반전 부등식을 증명했다."
+    },
+    {
+      "id": "B60sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/inferring-long-range-interactions-190710284/verify.py",
+      "note": "두 거리의 야코비안, 극좌표 면적 변환, 무방향 분포 정규화와 두 후보의 순위를 확인했다."
+    },
+    {
+      "id": "B60gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 관측에서 시공간적으로 다른 자연 운동과 원거리 유도를 분리해 암세포 접근의 원인을 결정하는 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1907.10284",
+    "upstream_url": "https://arxiv.org/abs/1907.10284",
+    "note": "두 가지 거리에서 접근 확률을 알면 상호작용 강도와 범위를 분리할 수 있다. 힘 모형에서는 변위의 면적 밀도와 극좌표 밀도를 혼용하면 후보의 순위가 바뀐다. 원고의 전체 방향 밀도는 2πI₀로 정규화했지만 이후 로그식은 2I₀를 사용한다. 전체 각에서는 π를 복원해야 한다. 고정 표본의 상수항 차이와 모수 의존적인 반지름 항을 구별했다. 실제 관측에서 시공간적으로 다른 자연 운동과 원거리 유도를 분리해 암세포 접근의 원인을 결정하는 문제는 남는다. docs/TrackB60Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}

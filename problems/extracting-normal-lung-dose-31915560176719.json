@@ -1,0 +1,104 @@
+{
+  "id": "extracting-normal-lung-dose-31915560176719",
+  "title": "Extracting the normal lung dose-response curve from clinical DVH data: a possible role for low dose hyper-radiosensitivity, increased radioresistance",
+  "title_ko": "폐 방사선량 분포로 조직 손상 곡선을 역산할 수 있는 범위",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "J J Gordon et al. (2015), Extracting the normal lung dose-response curve from clinical DVH data: a possible role for low dose hyper-radiosensitivity, increased radioresistance, Physics in medicine and biology",
+    "authors": [
+      "J J Gordon",
+      "K Snyder",
+      "H Zhong",
+      "K Barton",
+      "Z Sun"
+    ],
+    "year": 2015,
+    "doi": "10.1088/0031-9155/60/17/6719",
+    "arxiv": null,
+    "url": "https://doi.org/10.1088/0031-9155/60/17/6719",
+    "target_ref": "Physics in medicine and biology · PMID:26295744 · PMC4761430, Methods §2.2–2.3, Eq. 1 and Fig. 4 · 4"
+  },
+  "biological_context": "In conventionally fractionated radiation therapy for lung cancer, radiation pneumonitis' (RP) dependence on the normal lung dose-volume histogram (DVH) is not well understood. Complication models alternatively make RP a function of a summary statistic, such as mean lung dose (MLD).",
+  "biological_context_ko": "[임상] 원논문(J J Gordon et al., 2015) 생물학·임상 맥락: In conventionally fractionated radiation therapy for lung cancer, radiation pneumonitis' (RP) dependence on the normal lung dose-volume histogram (DVH) is not well understood. Complication models alternatively make RP a function of a summary statistic, such as mean lung dose (MLD).",
+  "mathematical_statement": "In conventionally fractionated radiation therapy for lung cancer, radiation pneumonitis' (RP) dependence on the normal lung dose-volume histogram (DVH) is not well understood.",
+  "equations": [
+    "C(D)=∫_D^∞ f(u)du, f=−C′",
+    "G=P(0)C(0)+∫₀^∞ C(D)P′(D)dD"
+  ],
+  "open_question": "In conventionally fractionated radiation therapy for lung cancer, radiation pneumonitis' (RP) dependence on the normal lung dose-volume histogram (DVH) is not well understood.",
+  "open_question_ko": "원 논문 미해결 질문: In conventionally fractionated radiation therapy for lung cancer, radiation pneumonitis' (RP) dependence on the normal lung dose-volume histogram (DVH) is not well understood.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "LungHistogramInverse.nonvacuous · 지수분포의 부호 반례와 올바른 미분식, 부분합 변환, 두 관측·네 구간에서 보이지 않는 변화량을 증명했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LungHistogramInverse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LungHistogramInverse.lean"
+    ],
+    "certificate_script": "certificates/extracting-normal-lung-dose-31915560176719/verify.py",
+    "certificate_json": "certificates/extracting-normal-lung-dose-31915560176719/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In conventionally fractionated radiation therapy for lung cancer, radiation pneumonitis' (RP) dependence on the normal lung dose-volume histogram (DVH) is not well understood.",
+      "label_ko": "폐 방사선량 분포로 조직 손상 곡선을 역산할 수 있는 범위",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB60Analysis_v1.0.0.md",
+      "note": "누적 선량분포의 부호를 고치고 89개 분포를 정확히 맞추더라도 일반 손상 곡선이 유일하지 않음을 보였다. §2.2의 DVH=+cDVH′에는 음의 부호가 필요하다. C=exp(−D)에서 인쇄식은 음의 밀도가 된다. P(0)이 양수이면 Eq. 1에도 경계항이 필요하다. 실제 89명별 선량표와 반응값에 대한 제한 후보군의 최적화 및 저선량 민감성의 임상 판별은 남는다."
+    },
+    {
+      "id": "B60math",
+      "parent": "root",
+      "label": "LungHistogramInverse",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LungHistogramInverse.lean",
+      "note": "지수분포의 부호 반례와 올바른 미분식, 부분합 변환, 두 관측·네 구간에서 보이지 않는 변화량을 증명했다."
+    },
+    {
+      "id": "B60sym",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/extracting-normal-lung-dose-31915560176719/verify.py",
+      "note": "적분값과 경계항, 끝값을 고정한 단조 손상 곡선 두 개가 관측에서 일치하는 예를 대조했다."
+    },
+    {
+      "id": "B60gap",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 89명별 선량표와 반응값에 대한 제한 후보군의 최적화 및 저선량 민감성의 임상 판별은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1088/0031-9155/60/17/6719",
+    "upstream_url": "https://doi.org/10.1088/0031-9155/60/17/6719",
+    "note": "누적 선량분포의 부호를 고치고 89개 분포를 정확히 맞추더라도 일반 손상 곡선이 유일하지 않음을 보였다. §2.2의 DVH=+cDVH′에는 음의 부호가 필요하다. C=exp(−D)에서 인쇄식은 음의 밀도가 된다. P(0)이 양수이면 Eq. 1에도 경계항이 필요하다. 실제 89명별 선량표와 반응값에 대한 제한 후보군의 최적화 및 저선량 민감성의 임상 판별은 남는다. docs/TrackB60Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21"
+}
