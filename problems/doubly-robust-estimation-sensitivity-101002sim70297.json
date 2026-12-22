@@ -1,0 +1,137 @@
+{
+  "id": "doubly-robust-estimation-sensitivity-101002sim70297",
+  "title": "Doubly Robust Estimation and Sensitivity Analysis With Outcomes Truncated by Death in Multi-Arm Clinical Trials",
+  "title_ko": "사망으로 결과가 누락된 다군 시험에서 생존자 효과 추정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Jiaqi Tong et al. (2025), Doubly Robust Estimation and Sensitivity Analysis With Outcomes Truncated by Death in Multi-Arm Clinical Trials, Statistics in medicine",
+    "authors": [
+      "Jiaqi Tong",
+      "Chao Cheng",
+      "Guangyu Tong",
+      "Michael O Harhay",
+      "Fan Li"
+    ],
+    "year": 2025,
+    "doi": "10.1002/sim.70297",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.70297",
+    "target_ref": "Statistics in medicine · PMID:41363831 · PMC13010473 · Assumptions 1–2, equations (1)–(5), Theorems 1–2"
+  },
+  "biological_context": "In clinical trials, the observation of participant outcomes may frequently be hindered by death, leading to ambiguity in defining a scientifically meaningful final outcome for those who die. Principal stratification methods are valuable tools for addressing the average causal effect among always-survivors, that is, the average treatment effect among a subpopulation defined as those who would survive regardless of treatment assignment.",
+  "biological_context_ko": "원문 가정 아래 비교 가능한 모든 생존층에 대해 군 수에 무관한 오차 곱을 도출했다. 생존모형 전체 또는 해당 결과회귀가 맞으면 편향이 사라진다. 정리 2에서 대상 군의 생존확률 하나만 맞으면 된다고 읽을 수는 없다.",
+  "mathematical_statement": "Although robust methods for the truncation-by-death problem in two-arm clinical trials have been previously studied, their expansion to multi-arm clinical trials remains elusive.",
+  "equations": [
+    "오차 분자=(h p/q−e)(m−r). e는 생존층 확률, p는 대상 군의 생존확률이고 h,q,r은 각각 e,p,m의 작업모형이다."
+  ],
+  "open_question": "Although robust methods for the truncation-by-death problem in two-arm clinical trials have been previously studied, their expansion to multi-arm clinical trials remains elusive.",
+  "open_question_ko": "사망으로 결과가 정의되지 않는 임상시험에서 두 군의 이중 강건 추정을 임의 개수의 치료군으로 확장할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세 군 생존확률 (1/5,2/5,3/4)에서 둘째와 첫째의 차가 1/5이다. 첫째를 1/5, 둘째를 3/5로 놓은 작업모형은 차를 2/5로 만든다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SurvivorMultiarmContrast.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SurvivorMultiarmContrast.lean"
+    ],
+    "certificate_script": "certificates/doubly-robust-estimation-sensitivity-101002sim70297/verify.py",
+    "certificate_json": "certificates/doubly-robust-estimation-sensitivity-101002sim70297/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although robust methods for the truncation-by-death problem in two-arm clinical trials have been previously studied, their expansion to multi-arm clinical trials remains elusive.",
+      "label_ko": "사망으로 결과가 정의되지 않는 임상시험에서 두 군의 이중 강건 추정을 임의 개수의 치료군으로 확장할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB151Analysis_v1.0.0.md",
+      "note": "원문 가정 아래 비교 가능한 모든 생존층에 대해 군 수에 무관한 오차 곱을 도출했다. 생존모형 전체 또는 해당 결과회귀가 맞으면 편향이 사라진다. 정리 2에서 대상 군의 생존확률 하나만 맞으면 된다고 읽을 수는 없다. "
+    },
+    {
+      "id": "formal151",
+      "parent": "root",
+      "label": "SurvivorMultiarmContrast",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SurvivorMultiarmContrast.lean",
+      "note": "임의 개수에 대한 생존확률 차의 망원합, 조건부 오차의 정확한 영점, 대상 군만 맞는 반례와 보정, 증강항과 대조의 항등식."
+    },
+    {
+      "id": "check151",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/doubly-robust-estimation-sensitivity-101002sim70297/verify.py",
+      "note": "양쪽 강건성 분기, 1차 미분 소거, 비율의 미분, 2·3·6개 군에서 생존층 분해."
+    },
+    {
+      "id": "analysis151",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB151Analysis_v1.0.0.md",
+      "note": "원문 가정 아래 비교 가능한 모든 생존층에 대해 군 수에 무관한 오차 곱을 도출했다. 생존모형 전체 또는 해당 결과회귀가 맞으면 편향이 사라진다. 정리 2에서 대상 군의 생존확률 하나만 맞으면 된다고 읽을 수는 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/sim.70297",
+    "upstream_url": "https://doi.org/10.1002/sim.70297",
+    "note": "원문 가정 아래 비교 가능한 모든 생존층에 대해 군 수에 무관한 오차 곱을 도출했다. 생존모형 전체 또는 해당 결과회귀가 맞으면 편향이 사라진다. 정리 2에서 대상 군의 생존확률 하나만 맞으면 된다고 읽을 수는 없다. docs/TrackB151Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jiaqi Tong et al. (2025), Doubly Robust Estimation and Sensitivity Analysis With Outcomes Truncated by Death in Multi-Arm Clinical Trials, Statistics in medicine",
+      "authors": [
+        "Jiaqi Tong",
+        "Chao Cheng",
+        "Guangyu Tong",
+        "Michael O Harhay",
+        "Fan Li"
+      ],
+      "year": 2025,
+      "doi": "10.1002/sim.70297",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/sim.70297",
+      "target_ref": "Statistics in medicine · PMID:41363831"
+    },
+    "original_question": "Although robust methods for the truncation-by-death problem in two-arm clinical trials have been previously studied, their expansion to multi-arm clinical trials remains elusive.",
+    "original_statement": "Although robust methods for the truncation-by-death problem in two-arm clinical trials have been previously studied, their expansion to multi-arm clinical trials remains elusive.",
+    "location": "PMC13010473 · Assumptions 1–2, equations (1)–(5), Theorems 1–2",
+    "scope": "J≥2 무작위배정 임상시험의 모든 정의 가능한 생존층과 군 대조에 대한 이중 강건성 확장. 주모형의 식별, 추정 오차, 정규성과 효율성 조건 및 경계층. 관찰연구와 가정 위반 감도 분석은 별도 확장이다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13010473/",
+    "source_sha256": "790224a80200157b0c5fcfdc3ab8e5dac99c8b65fd906b38520f978a9a24f699",
+    "impact": {
+      "citations": 2,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/41363831"
+    },
+    "analysis": "docs/TrackB151Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "임의 개수에 대한 생존확률 차의 망원합, 조건부 오차의 정확한 영점, 대상 군만 맞는 반례와 보정, 증강항과 대조의 항등식.",
+    "certificate_scope": "양쪽 강건성 분기, 1차 미분 소거, 비율의 미분, 2·3·6개 군에서 생존층 분해.",
+    "study_type": "논문 주결과인 다군 임상시험 이중 강건 추정의 재증명. 비모수 효율성은 별도 통계 논증이다.",
+    "reasoning": "원문 가정 아래 비교 가능한 모든 생존층에 대해 군 수에 무관한 오차 곱을 도출했다. 생존모형 전체 또는 해당 결과회귀가 맞으면 편향이 사라진다. 정리 2에서 대상 군의 생존확률 하나만 맞으면 된다고 읽을 수는 없다."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "variable-selection-propensity-score-i101002pds3356",
+  "title": "Variable selection for propensity score models when estimating treatment effects on multiple outcomes: a simulation study",
+  "title_ko": "여러 부작용을 비교할 때 공통 보정변수를 쓰는 영향",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Richard Wyss et al. (2013), Variable selection for propensity score models when estimating treatment effects on multiple outcomes: a simulation study, Pharmacoepidemiology and drug safety",
+    "authors": [
+      "Richard Wyss",
+      "Cynthia J Girman",
+      "Robert J LoCasale",
+      "Alan M Brookhart",
+      "Til Stürmer"
+    ],
+    "year": 2013,
+    "doi": "10.1002/pds.3356",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/pds.3356",
+    "target_ref": "Pharmacoepidemiology and drug safety · PMID:23070806 · PMC3540180 · Design equations [1]–[3], covariate sets, results and limitations"
+  },
+  "biological_context": "It is often preferable to simplify the estimation of treatment effects on multiple outcomes by using a single propensity score (PS) model. Variable selection in PS models impacts the efficiency and validity of treatment effects.",
+  "biological_context_ko": "이항 공변량을 빼면 한 사건은 과대, 다른 사건은 과소 추정될 수 있다. 반대로 결과와 무관한 배정 예측변수의 추가는 알려진 역확률 가중치의 분산을 높일 수 있다. 이 조건만으로 실제 추정법 전체의 순위를 정할 수 없다.",
+  "mathematical_statement": "However, the impact of different variable selection strategies on the estimated treatment effects in settings involving multiple outcomes is not well understood.",
+  "equations": [
+    "관측 평균 차=p(1−p)(a−b)(h−k)/[q(1−q)], q=pa+(1−p)b."
+  ],
+  "open_question": "However, the impact of different variable selection strategies on the estimated treatment effects in settings involving multiple outcomes is not well understood.",
+  "open_question_ko": "여러 부작용의 위험을 비교할 때 같은 변수로 한 번 보정하는 방법과 결과별로 다르게 보정하는 방법이 편향·정밀도에 어떤 차이를 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "인구 절반씩의 두 집단에서 치료확률 3/4,1/4와 사건 평균 2,1을 두면 효과가 없어도 차이는 1/2이며 사건 평균을 뒤집으면 −1/2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DrugSafetyAdjustment.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DrugSafetyAdjustment.lean"
+    ],
+    "certificate_script": "certificates/variable-selection-propensity-score-i101002pds3356/verify.py",
+    "certificate_json": "certificates/variable-selection-propensity-score-i101002pds3356/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the impact of different variable selection strategies on the estimated treatment effects in settings involving multiple outcomes is not well understood.",
+      "label_ko": "여러 부작용의 위험을 비교할 때 같은 변수로 한 번 보정하는 방법과 결과별로 다르게 보정하는 방법이 편향·정밀도에 어떤 차이를 만드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB151Analysis_v1.0.0.md",
+      "note": "이항 공변량을 빼면 한 사건은 과대, 다른 사건은 과소 추정될 수 있다. 반대로 결과와 무관한 배정 예측변수의 추가는 알려진 역확률 가중치의 분산을 높일 수 있다. 이 조건만으로 실제 추정법 전체의 순위를 정할 수 없다. 원문의 추정된 성향점수, 일대일 매칭·층화·안정화 가중법과 미측정 교란을 함께 둔 전체 유한표본 비교가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 추정된 성향점수, 일대일 매칭·층화·안정화 가중법과 미측정 교란을 함께 둔 전체 유한표본 비교가 남는다."
+    },
+    {
+      "id": "formal151",
+      "parent": "root",
+      "label": "DrugSafetyAdjustment",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DrugSafetyAdjustment.lean",
+      "note": "숨은 두 집단에 따른 편향의 닫힌 식과 정반대의 사례, 공통 가중치의 역수 격차와 엄격한 부등식."
+    },
+    {
+      "id": "check151",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/variable-selection-propensity-score-i101002pds3356/verify.py",
+      "note": "두 집단의 기댓값 전개, 가중치 차와 무효 조건, 두 사건의 반대 부호."
+    },
+    {
+      "id": "analysis151",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB151Analysis_v1.0.0.md",
+      "note": "이항 공변량을 빼면 한 사건은 과대, 다른 사건은 과소 추정될 수 있다. 반대로 결과와 무관한 배정 예측변수의 추가는 알려진 역확률 가중치의 분산을 높일 수 있다. 이 조건만으로 실제 추정법 전체의 순위를 정할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/pds.3356",
+    "upstream_url": "https://doi.org/10.1002/pds.3356",
+    "note": "이항 공변량을 빼면 한 사건은 과대, 다른 사건은 과소 추정될 수 있다. 반대로 결과와 무관한 배정 예측변수의 추가는 알려진 역확률 가중치의 분산을 높일 수 있다. 이 조건만으로 실제 추정법 전체의 순위를 정할 수 없다. docs/TrackB151Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Richard Wyss et al. (2013), Variable selection for propensity score models when estimating treatment effects on multiple outcomes: a simulation study, Pharmacoepidemiology and drug safety",
+      "authors": [
+        "Richard Wyss",
+        "Cynthia J Girman",
+        "Robert J LoCasale",
+        "Alan M Brookhart",
+        "Til Stürmer"
+      ],
+      "year": 2013,
+      "doi": "10.1002/pds.3356",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/pds.3356",
+      "target_ref": "Pharmacoepidemiology and drug safety · PMID:23070806"
+    },
+    "original_question": "However, the impact of different variable selection strategies on the estimated treatment effects in settings involving multiple outcomes is not well understood.",
+    "original_statement": "However, the impact of different variable selection strategies on the estimated treatment effects in settings involving multiple outcomes is not well understood.",
+    "location": "PMC3540180 · Design equations [1]–[3], covariate sets, results and limitations",
+    "scope": "두 사건의 성향점수 보정에서 결과별·공통 변수 선택의 편향과 정밀도, 미측정 교란과 도구변수, 논문의 유한 모의설정까지 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3540180/",
+    "source_sha256": "e92de6fa91353e096b123507244354ec497cfe88d16e30d4eba2c454071db664",
+    "impact": {
+      "citations": 59,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/23070806"
+    },
+    "analysis": "docs/TrackB151Analysis_v1.0.0.md",
+    "remaining": "원문의 추정된 성향점수, 일대일 매칭·층화·안정화 가중법과 미측정 교란을 함께 둔 전체 유한표본 비교가 남는다.",
+    "formal_scope": "숨은 두 집단에 따른 편향의 닫힌 식과 정반대의 사례, 공통 가중치의 역수 격차와 엄격한 부등식.",
+    "certificate_scope": "두 집단의 기댓값 전개, 가중치 차와 무효 조건, 두 사건의 반대 부호.",
+    "study_type": "식 [1]~[3]의 이항 하위모형에 대한 독립 해석. 원문 식의 필수 부호 오류는 확인하지 않았다.",
+    "reasoning": "이항 공변량을 빼면 한 사건은 과대, 다른 사건은 과소 추정될 수 있다. 반대로 결과와 무관한 배정 예측변수의 추가는 알려진 역확률 가중치의 분산을 높일 수 있다. 이 조건만으로 실제 추정법 전체의 순위를 정할 수 없다."
+  }
+}

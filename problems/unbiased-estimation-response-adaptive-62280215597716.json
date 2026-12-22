@@ -1,0 +1,131 @@
+{
+  "id": "unbiased-estimation-response-adaptive-62280215597716",
+  "title": "Unbiased estimation for response adaptive clinical trials",
+  "title_ko": "반응에 따라 배정을 바꾸는 신약시험에서 불편추정의 한계",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jack Bowden & Lorenzo Trippa (2017), Unbiased estimation for response adaptive clinical trials, Statistical methods in medical research",
+    "authors": [
+      "Jack Bowden",
+      "Lorenzo Trippa"
+    ],
+    "year": 2017,
+    "doi": "10.1177/0962280215597716",
+    "arxiv": null,
+    "url": "https://doi.org/10.1177/0962280215597716",
+    "target_ref": "Statistical methods in medical research · PMID:26265771 · PMC5395089 · Eqs. (1)–(6), HT and Rao–Blackwell sections, Discussion on completeness of Sₙ"
+  },
+  "biological_context": "Bayesian adaptive trials have the defining feature that the probability of randomization to a particular treatment arm can change as information becomes available as to its true worth. However, there is still a general reluctance to implement such designs in many clinical settings.",
+  "biological_context_ko": "모든 배정이 양의 확률을 가지는 두 군 이상에서는 원문의 충분통계량이 완비가 아님을 증명했다. 조건부 평균으로 개선한 추정량도 일반적으로 최소분산 불편추정량은 아니다. 고정 균등배정의 기대 인원은 식 (6) 아래 표현의 1/K가 아니라 n/K다.",
+  "mathematical_statement": "Bayesian adaptive trials have the defining feature that the probability of randomization to a particular treatment arm can change as information becomes available as to its true worth.",
+  "equations": [
+    "Prₚ(S=s)=cₛ∏ₖpₖʳᵏ(1−pₖ)ⁿᵏ⁻ʳᵏ. 두 배정 극단에서 이항계수를 각각 cₛ로 나눈 값에 반대 부호를 붙인다."
+  ],
+  "open_question": "One area of concern is that their frequentist operating characteristics are poor or, at least, poorly understood.",
+  "open_question_ko": "과거 반응에 맞춰 배정을 바꾸는 임상시험에서 추정 편향과 검정오류를 구할 수 있는가? 배정 수와 반응 수는 완비충분통계량인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 환자, 두 군, 반응률 각각 1/2에서 보정 추정량과 영평균 함수의 공분산은 49/48이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdaptiveTrialCompleteness.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdaptiveTrialCompleteness.lean"
+    ],
+    "certificate_script": "certificates/unbiased-estimation-response-adaptive-62280215597716/verify.py",
+    "certificate_json": "certificates/unbiased-estimation-response-adaptive-62280215597716/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "One area of concern is that their frequentist operating characteristics are poor or, at least, poorly understood.",
+      "label_ko": "과거 반응에 맞춰 배정을 바꾸는 임상시험에서 추정 편향과 검정오류를 구할 수 있는가? 배정 수와 반응 수는 완비충분통계량인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB151Analysis_v1.0.0.md",
+      "note": "모든 배정이 양의 확률을 가지는 두 군 이상에서는 원문의 충분통계량이 완비가 아님을 증명했다. 조건부 평균으로 개선한 추정량도 일반적으로 최소분산 불편추정량은 아니다. 고정 균등배정의 기대 인원은 식 (6) 아래 표현의 1/K가 아니라 n/K다. "
+    },
+    {
+      "id": "formal151",
+      "parent": "root",
+      "label": "AdaptiveTrialCompleteness",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdaptiveTrialCompleteness.lean",
+      "note": "임의 표본크기의 이항 가중합과 비영 영평균 함수, 양의 교차적률, 분산 감소, 배정확률 보정과 인원수 반례."
+    },
+    {
+      "id": "check151",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/unbiased-estimation-response-adaptive-62280215597716/verify.py",
+      "note": "승자 우선 무작위 두 군 두 명의 16개 전체 이력과 10개 통계량 값, 정확한 평균·영평균·교차적률을 전개했다."
+    },
+    {
+      "id": "analysis151",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB151Analysis_v1.0.0.md",
+      "note": "모든 배정이 양의 확률을 가지는 두 군 이상에서는 원문의 충분통계량이 완비가 아님을 증명했다. 조건부 평균으로 개선한 추정량도 일반적으로 최소분산 불편추정량은 아니다. 고정 균등배정의 기대 인원은 식 (6) 아래 표현의 1/K가 아니라 n/K다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1177/0962280215597716",
+    "upstream_url": "https://doi.org/10.1177/0962280215597716",
+    "note": "모든 배정이 양의 확률을 가지는 두 군 이상에서는 원문의 충분통계량이 완비가 아님을 증명했다. 조건부 평균으로 개선한 추정량도 일반적으로 최소분산 불편추정량은 아니다. 고정 균등배정의 기대 인원은 식 (6) 아래 표현의 1/K가 아니라 n/K다. docs/TrackB151Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jack Bowden & Lorenzo Trippa (2017), Unbiased estimation for response adaptive clinical trials, Statistical methods in medical research",
+      "authors": [
+        "Jack Bowden",
+        "Lorenzo Trippa"
+      ],
+      "year": 2017,
+      "doi": "10.1177/0962280215597716",
+      "arxiv": null,
+      "url": "https://doi.org/10.1177/0962280215597716",
+      "target_ref": "Statistical methods in medical research · PMID:26265771"
+    },
+    "original_question": "One area of concern is that their frequentist operating characteristics are poor or, at least, poorly understood.",
+    "original_statement": "Bayesian adaptive trials have the defining feature that the probability of randomization to a particular treatment arm can change as information becomes available as to its true worth.",
+    "location": "PMC5395089 · Eqs. (1)–(6), HT and Rao–Blackwell sections, Discussion on completeness of Sₙ",
+    "scope": "고정 크기 K군 이항 신약시험에서 즉시 반응과 과거에만 의존하는 배정으로 한정한 원모형의 유한표본 성질. 배정 수·반응 수의 충분성과 완비성, 추정 편향·분산·검정 오차, 무배정과 확률 0을 분리한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5395089/",
+    "source_sha256": "21114cd015691c9077cd0bb458643b15c580b7b099146b488e5b475428766275",
+    "impact": {
+      "citations": 25,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/26265771"
+    },
+    "analysis": "docs/TrackB151Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "임의 표본크기의 이항 가중합과 비영 영평균 함수, 양의 교차적률, 분산 감소, 배정확률 보정과 인원수 반례.",
+    "certificate_scope": "승자 우선 무작위 두 군 두 명의 16개 전체 이력과 10개 통계량 값, 정확한 평균·영평균·교차적률을 전개했다.",
+    "study_type": "저자가 Discussion에서 확인을 유보한 완비성에 대한 부정적 해답이다. 최초 발견 우선권은 주장하지 않는다.",
+    "reasoning": "모든 배정이 양의 확률을 가지는 두 군 이상에서는 원문의 충분통계량이 완비가 아님을 증명했다. 조건부 평균으로 개선한 추정량도 일반적으로 최소분산 불편추정량은 아니다. 고정 균등배정의 기대 인원은 식 (6) 아래 표현의 1/K가 아니라 n/K다."
+  }
+}
