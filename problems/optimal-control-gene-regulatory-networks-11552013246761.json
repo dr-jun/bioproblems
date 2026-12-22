@@ -1,0 +1,134 @@
+{
+  "id": "optimal-control-gene-regulatory-networks-11552013246761",
+  "title": "Optimal control of gene regulatory networks with effectiveness of multiple drugs: a Boolean network approach",
+  "title_ko": "약효 지속 시간을 반영한 유전자 조절 최적화",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Kobayashi K & Hiraishi K (2013), Optimal control of gene regulatory networks with effectiveness of multiple drugs: a Boolean network approach, BioMed research international",
+    "authors": [
+      "Kobayashi K",
+      "Hiraishi K"
+    ],
+    "year": 2013,
+    "doi": "10.1155/2013/246761",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2013/246761",
+    "target_ref": "BioMed research international · PMID:24058904 · PMC3763581 · Problem 1, Example 4 and 8, Eqs. (10)–(12), (30)–(43)"
+  },
+  "biological_context": "Developing control theory of gene regulatory networks is one of the significant topics in the field of systems biology, and it is expected to apply the obtained results to gene therapy technologies in the future. In this paper, a control method using a Boolean network (BN) is studied.",
+  "biological_context_ko": "논문의 약효 제약을 정수계획으로 바꾸는 방법은 최적해를 보장하지 못한다. 식 (34)는 금지된 입력의 비용 0을 허용하지만 실제 최솟값은 1인 모형이 있다. 원문 식 (43)에서도 확률 문턱 0.2의 최솟값은 4에서 2로 보정된다.",
+  "mathematical_statement": "Developing control theory of gene regulatory networks is one of the significant topics in the field of systems biology, and it is expected to apply the obtained results to gene therapy technologies in the future. In this paper, a control method using a Boolean network (BN) is studied.",
+  "equations": [
+    "π=∏ᵢpᵢ≥ρ, J=∑(Qx+Ru+Rs us)+Qf xN"
+  ],
+  "open_question": "In this paper, we propose a BN model with two types of the control inputs and an optimal control method with duration of drug effectiveness.",
+  "open_question_ko": "약효 지속과 회복 시간을 지키면서 두 종류 입력으로 허용 경로의 비용 하한을 최소화할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "구조 선택이 하나이고 확률이 1인 5비트 모형 및 원문의 7비트 WNT5A 예를 사용했다. 약효·회복 길이는 모두 예제 4와 같다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DurationPathControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DurationPathControl.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-gene-regulatory-networks-11552013246761/verify.py",
+    "certificate_json": "certificates/optimal-control-gene-regulatory-networks-11552013246761/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this paper, we propose a BN model with two types of the control inputs and an optimal control method with duration of drug effectiveness.",
+      "label_ko": "약효 지속과 회복 시간을 지키면서 두 종류 입력으로 허용 경로의 비용 하한을 최소화할 수 있는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "논문의 약효 제약을 정수계획으로 바꾸는 방법은 최적해를 보장하지 못한다. 식 (34)는 금지된 입력의 비용 0을 허용하지만 실제 최솟값은 1인 모형이 있다. 원문 식 (43)에서도 확률 문턱 0.2의 최솟값은 4에서 2로 보정된다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DurationPathControl",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DurationPathControl.lean",
+      "note": "식 (34)의 행 제약을 만족하는 부적법 입력, 5단계의 합법 입력 전부에 대한 비용 하한과 달성값, 6단계 누락, WNT5A의 7비트 전이와 경로 비용·확률, 임의 유한 경로 집합의 최솟값 존재 및 낮은 확률의 접두 경로 제거."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-gene-regulatory-networks-11552013246761/verify.py",
+      "note": "합법 입력 다섯 개마다 32개 모드 경로를 정확히 열거했다. 두 확률 문턱에서 최솟값과 선택 경로별 상한, 전체 확률 1을 검사했다."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "논문의 약효 제약을 정수계획으로 바꾸는 방법은 최적해를 보장하지 못한다. 식 (34)는 금지된 입력의 비용 0을 허용하지만 실제 최솟값은 1인 모형이 있다. 원문 식 (43)에서도 확률 문턱 0.2의 최솟값은 4에서 2로 보정된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1155/2013/246761",
+    "upstream_url": "https://doi.org/10.1155/2013/246761",
+    "note": "논문의 약효 제약을 정수계획으로 바꾸는 방법은 최적해를 보장하지 못한다. 식 (34)는 금지된 입력의 비용 0을 허용하지만 실제 최솟값은 1인 모형이 있다. 원문 식 (43)에서도 확률 문턱 0.2의 최솟값은 4에서 2로 보정된다.  docs/TrackB83Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kobayashi K & Hiraishi K (2013), Optimal control of gene regulatory networks with effectiveness of multiple drugs: a Boolean network approach, BioMed research international",
+      "authors": [
+        "Kobayashi K",
+        "Hiraishi K"
+      ],
+      "year": 2013,
+      "doi": "10.1155/2013/246761",
+      "arxiv": null,
+      "url": "https://doi.org/10.1155/2013/246761",
+      "target_ref": "BioMed research international · PMID:24058904"
+    },
+    "original_question": "In this paper, we propose a BN model with two types of the control inputs and an optimal control method with duration of drug effectiveness.",
+    "original_statement": "Developing control theory of gene regulatory networks is one of the significant topics in the field of systems biology, and it is expected to apply the obtained results to gene therapy technologies in the future. In this paper, a control method using a Boolean network (BN) is studied.",
+    "location": "PMC3763581 · Problem 1, Example 4 and 8, Eqs. (10)–(12), (30)–(43)",
+    "scope": "유한한 기간, 각 입력별 L≥0, W¹>L, W⁰≥1, 구조 선택 제약과 0≤ρ≤1, 확률 0과 실현 불가능한 경우, 비용 동률 및 논문 속 흑색종 예를 포함한다.",
+    "original_record_sha256": "42c15d00b581e8d98468618e8a5784418e324b37a4577471d87d1cfd9c0f3b43",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3763581/",
+    "source_sha256": "69001c81d160f44bc3bf65f857cd719fd49cb6059674cc47cdd72826e1227d6e",
+    "impact": {
+      "citations": 8,
+      "rcr": 0.2676009770434109,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24058904"
+    },
+    "analysis": "docs/TrackB83Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "식 (34)의 행 제약을 만족하는 부적법 입력, 5단계의 합법 입력 전부에 대한 비용 하한과 달성값, 6단계 누락, WNT5A의 7비트 전이와 경로 비용·확률, 임의 유한 경로 집합의 최솟값 존재 및 낮은 확률의 접두 경로 제거.",
+    "certificate_scope": "합법 입력 다섯 개마다 32개 모드 경로를 정확히 열거했다. 두 확률 문턱에서 최솟값과 선택 경로별 상한, 전체 확률 1을 검사했다.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "반증 대상은 식 (30)–(38)의 방법이 Problem 1과 동치여서 최적 입력을 준다는 수학적 주장이다. L=1, W¹=3, W⁰=2이면 결정 시점마다 110 또는 00을 이어 붙여 지평 끝에서 자른다. N=5에서 가능한 입력은 00000, 00001, 00110, 11000, 11011뿐이다. 식 (34)의 v=(1,0,0,1)은 왼쪽 벡터 (1,−1,1,−1,1)로 모든 제약을 통과하고 11001을 낸다. 식 (33)의 v₂≤v₅는 001100까지 배제한다. 초기 상태가 전부 0이고 갱신식이 (¬u,¬x₁,x₂,¬x₃,x₄)인 5비트 모형을 보자. 구조 입력 하나는 항상 1, 유일 모드의 확률은 1, ρ=1이다. 중간 비용은 전부 0, 끝 비용 가중치는 모두 1이다. 끝 상태는 (¬u₄,u₃,u₂,¬u₁,¬u₀)이므로 11001만 비용 0이고 실제로는 11000에서 최소 1이다. 이는 양의 확률, 허용된 기간, 음이 아닌 가중치를 동시에 만족하는 반례다. 보정 방법은 각 입력의 결정 시각 t에서 min(N,t+Wᵃ)까지 선택 a별로 간선을 놓는 것이다. 1 간선은 L+1개의 1 뒤에 W¹−L−1개의 0을, 0 간선은 W⁰개의 0을 쓴다. 끝에서 잘라 내고 각 입력마다 출발점에서 1단위의 이진 흐름을 내보내 중간점에서 보존한다. 시간은 엄격히 증가하므로 가지나 고립 순환이 없는 경로 하나가 생기며 역으로 모든 적법한 결정열이 경로를 준다. 구조 입력의 매시점 합이 1인 경로 조합만 남긴다. 각 조합에서 모든 모드 경로를 전개하고 확률 곱이 ρ 이상인 잎의 최소 비용을 취한 뒤 조합 간 최소를 취하면 Problem 1이다. 각 잎에 이진 선택 변수를 두고 하나만 고르는 선형 정수계획도 동치다. 동률은 모두 보존할 수 있고 잎이 없으면 실행 불가능하다. ρ=0은 확률 0도 포함하며 N=0은 빈 곱 1과 끝 비용만 남는다. 이 보정은 계산시간 보장이 없다. 원문 (39)–(43)의 시작 상태에서 x₁(0)=x₁(1)=1이므로 비용은 적어도 2다. ρ=0.2에서 두 번째 구조 입력 00110과 갱신·갱신·유지·유지·갱신의 확률은 0.8³×0.9²=0.41472이고 비용은 2다. 한 번이라도 덜 유력한 모드를 택하면 최대 0.2×0.9⁴<0.2다. 따라서 이 입력의 상한도 2다. 논문 입력 11000의 비용 4는 해당 입력에 한정된다. ρ=10⁻⁵에서는 00000이 하한 2와 상한 15를 갖는다는 원문과 일치한다."
+  }
+}

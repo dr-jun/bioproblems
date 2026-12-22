@@ -1,0 +1,146 @@
+{
+  "id": "optimal-control-collective-electrotaxis-epit-11538024013198",
+  "title": "Optimal Control of Collective Electrotaxis in Epithelial Monolayers",
+  "title_ko": "전기장으로 상피세포 이동을 제어하는 조건",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Martina-Perez SF et al. (2024), Optimal Control of Collective Electrotaxis in Epithelial Monolayers, Bulletin of mathematical biology",
+    "authors": [
+      "Martina-Perez SF",
+      "Breinyn IB",
+      "Cohen DJ",
+      "Baker RE"
+    ],
+    "year": 2024,
+    "doi": "10.1007/s11538-024-01319-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11538-024-01319-8",
+    "target_ref": "Bulletin of mathematical biology · PMID:38896328 · PMC11186957 · Eqs. (1)–(9), (14)–(45), speed and distance control"
+  },
+  "biological_context": "Epithelial monolayers are some of the best-studied models for collective cell migration due to their abundance in multicellular systems and their tractability. Experimentally, the collective migration of epithelial monolayers can be robustly steered e.g. using electric fields, via a process termed electrotaxis.",
+  "biological_context_ko": "식 (9)는 유효 신호가 음수이면 식 (7)과 달라진다. 거리 수반해의 부호, 식 (30)의 직접항과 식 (31)–(32)의 감쇠 계수를 보정했다. 전기장 상한을 적용한 뒤에는 에너지 조건을 다시 확인해야 한다.",
+  "mathematical_statement": "Epithelial monolayers are some of the best-studied models for collective cell migration due to their abundance in multicellular systems and their tractability. In this work, we construct and calibrate an ordinary differential equation model to predict the average velocity of the centre of mass of a cellular monolayer in response to stimulation with an electric field.",
+  "equations": [
+    "v′=−γv+α max(e,0), e′=(s−e−I)/τe, I′=(s−I)/τa"
+  ],
+  "open_question": "We use this model, in conjunction with optimal control theory, to derive physically realistic optimal electric field designs to achieve a variety of aims, including maximising the total distance travelled by the monolayer, maximising the monolayer velocity, and keeping the monolayer velocity constant during stimulation.",
+  "open_question_ko": "한정된 전기장으로 세포 이동 거리와 최종 속도를 최대화하고 일정한 속도를 유지할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "유효 신호가 −1일 때와 1일 때를 비교하고, 감쇠율 2와 응답계수 1로 식 (31)을 검사했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ElectrotaxisAdjointRepair.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ElectrotaxisAdjointRepair.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-collective-electrotaxis-epit-11538024013198/verify.py",
+    "certificate_json": "certificates/optimal-control-collective-electrotaxis-epit-11538024013198/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We use this model, in conjunction with optimal control theory, to derive physically realistic optimal electric field designs to achieve a variety of aims, including maximising the total distance travelled by the monolayer, maximising the monolayer velocity, and keeping the monolayer velocity constant during stimulation.",
+      "label_ko": "한정된 전기장으로 세포 이동 거리와 최종 속도를 최대화하고 일정한 속도를 유지할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "식 (9)는 유효 신호가 음수이면 식 (7)과 달라진다. 거리 수반해의 부호, 식 (30)의 직접항과 식 (31)–(32)의 감쇠 계수를 보정했다. 전기장 상한을 적용한 뒤에는 에너지 조건을 다시 확인해야 한다. 실제 신호가 0을 통과할 때의 비선형 최적성, 물리적 세기 상한과 에너지 등식을 함께 부과한 거리·최종 속도·정속 추적의 전역해가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ElectrotaxisAdjointRepair",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ElectrotaxisAdjointRepair.lean",
+      "note": "신호를 선형화할 수 있는 필요충분조건, 거리와 속도 수반식의 잔차와 보정, 양의 정속 구간의 필요조건, 단순 절단에 의한 에너지 감소 반례."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-collective-electrotaxis-epit-11538024013198/verify.py",
+      "note": "역시간 수반방정식의 도함수, 중복 시간 상수의 극한, 유효 신호 수반항과 정속 구간의 관계."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "식 (9)는 유효 신호가 음수이면 식 (7)과 달라진다. 거리 수반해의 부호, 식 (30)의 직접항과 식 (31)–(32)의 감쇠 계수를 보정했다. 전기장 상한을 적용한 뒤에는 에너지 조건을 다시 확인해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 신호가 0을 통과할 때의 비선형 최적성, 물리적 세기 상한과 에너지 등식을 함께 부과한 거리·최종 속도·정속 추적의 전역해가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s11538-024-01319-8",
+    "upstream_url": "https://doi.org/10.1007/s11538-024-01319-8",
+    "note": "식 (9)는 유효 신호가 음수이면 식 (7)과 달라진다. 거리 수반해의 부호, 식 (30)의 직접항과 식 (31)–(32)의 감쇠 계수를 보정했다. 전기장 상한을 적용한 뒤에는 에너지 조건을 다시 확인해야 한다. 실제 신호가 0을 통과할 때의 비선형 최적성, 물리적 세기 상한과 에너지 등식을 함께 부과한 거리·최종 속도·정속 추적의 전역해가 남는다. docs/TrackB83Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Martina-Perez SF et al. (2024), Optimal Control of Collective Electrotaxis in Epithelial Monolayers, Bulletin of mathematical biology",
+      "authors": [
+        "Martina-Perez SF",
+        "Breinyn IB",
+        "Cohen DJ",
+        "Baker RE"
+      ],
+      "year": 2024,
+      "doi": "10.1007/s11538-024-01319-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s11538-024-01319-8",
+      "target_ref": "Bulletin of mathematical biology · PMID:38896328"
+    },
+    "original_question": "We use this model, in conjunction with optimal control theory, to derive physically realistic optimal electric field designs to achieve a variety of aims, including maximising the total distance travelled by the monolayer, maximising the monolayer velocity, and keeping the monolayer velocity constant during stimulation.",
+    "original_statement": "Epithelial monolayers are some of the best-studied models for collective cell migration due to their abundance in multicellular systems and their tractability. In this work, we construct and calibrate an ordinary differential equation model to predict the average velocity of the centre of mass of a cellular monolayer in response to stimulation with an electric field.",
+    "location": "PMC11186957 · Eqs. (1)–(9), (14)–(45), speed and distance control",
+    "scope": "초기 상태 0, 양의 시간 상수, 유한한 에너지와 세기 상한, 신호의 양수 부분, 이동 거리·마지막 속도·구간별 정속 목표와 중복 시간 상수를 다룬다.",
+    "original_record_sha256": "79146fe5f01112da229ccfab6d5626954c49ea83e38b80a4c3a2201bd643f753",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11186957/",
+    "source_sha256": "18695454facd781978a8cfa75b1db18f89f0309bdc4729e290a3b2eb4ba5530a",
+    "impact": {
+      "citations": 7,
+      "rcr": 1.0731580025301892,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=38896328"
+    },
+    "analysis": "docs/TrackB83Analysis_v1.0.0.md",
+    "remaining": "실제 신호가 0을 통과할 때의 비선형 최적성, 물리적 세기 상한과 에너지 등식을 함께 부과한 거리·최종 속도·정속 추적의 전역해가 남는다.",
+    "formal_scope": "신호를 선형화할 수 있는 필요충분조건, 거리와 속도 수반식의 잔차와 보정, 양의 정속 구간의 필요조건, 단순 절단에 의한 에너지 감소 반례.",
+    "certificate_scope": "역시간 수반방정식의 도함수, 중복 시간 상수의 극한, 유효 신호 수반항과 정속 구간의 관계.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "z=T−t, b=1/τe, c=1/τa라 하자. e≥0의 선형 분기에서 거리 수반해 V=(1−exp(−γz))/γ는 V′+γV=1과 V(0)=0을 만족한다. 식 (26) 다음의 인쇄된 부호를 쓰면 잔차 −2다. 마지막 속도를 v′의 적분으로 쓸 때 V=exp(−γz)−1이다. 식 (31)처럼 α를 쓰면 잔차 (γ−α)exp(−αz)가 남는다. 식 (30)은 정방향 시간에서 −α(1+V)+bY가 되어야 한다. 빠진 −α는 V=0인 끝점에서도 사라지지 않는다. Y=α[exp(−γz)−exp(−bz)]/(b−γ)이고 b=γ이면 αz exp(−γz)다. 거리 문제의 Y는 [α(1−exp(−bz))/b−Y속도]/γ다. 두 경우 모두 I의 수반해는 −b∫₀ᶻ exp(−c(z−r))Y(r)dr다. 이 식은 c와 다른 계수가 같아도 유효하다. 세기 s의 선형 목적함수 계수 K는 bY+cλI다. 부호 제한이 없는 선형 모형에서 제곱 적분 B>0과 K≠0이면 코시·슈바르츠 등호로 s=√B K/‖K‖₂가 최적이다. s≥0이면 K의 양수 부분을 쓴다. 이때 실제 e≥0인지 별도 확인해야 한다. B=0에서는 0만 가능하고 상한 M에서는 B>TM²이면 불가능하다. 식 (36)처럼 상한에서 자르면 초과 집합의 측도가 양수일 때 에너지가 엄격히 감소한다. 양의 정속 v를 유지하려면 e=γv/α가 일정하므로 s=e+I, I′=ce다. 따라서 구간 시작의 억제량이 I₀이면 길이는 (M−e−I₀)/(ce) 이하이고 우변이 음수이면 불가능하다. 초기 속도가 0이므로 양의 정속을 처음부터 실현할 수 없다."
+  }
+}

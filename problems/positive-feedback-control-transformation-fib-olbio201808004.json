@@ -1,0 +1,138 @@
+{
+  "id": "positive-feedback-control-transformation-fib-olbio201808004",
+  "title": "A model for positive feedback control of the transformation of fibroblasts to myofibroblasts",
+  "title_ko": "상처 회복 중 섬유아세포의 장력과 상태 전환",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Elson EL et al. (2019), A model for positive feedback control of the transformation of fibroblasts to myofibroblasts, Progress in biophysics and molecular biology",
+    "authors": [
+      "Elson EL",
+      "Qian H",
+      "Fee JA",
+      "Wakatsuki T"
+    ],
+    "year": 2019,
+    "doi": "10.1016/j.pbiomolbio.2018.08.004",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.pbiomolbio.2018.08.004",
+    "target_ref": "Progress in biophysics and molecular biology · PMID:30174171 · PMC11033709 · Eq. (1), Eq. (3), Fig. 2, Appendix (A1)–(A10)"
+  },
+  "biological_context": "The phenotypic conversion of normal fibroblasts to myofibroblasts is central to normal wound healing and to pathological fibrosis that can occur in the heart and many other tissues. The transformation occurs in two stages.",
+  "biological_context_ko": "평균장 식 (3)은 장력이 변할 때 두 번의 안장마디 분기를 갖는다. 중간 장력에서는 안정한 두 상태를 불안정한 한 상태가 가른다. 식 (1) 뒤 정상해, 평균 정의 및 부록 (A8) 첫 등호에 보정이 필요하다.",
+  "mathematical_statement": "We propose a simple model for the establishment of non-equilibrium steady states with different compositions of fibroblasts and myofibroblasts. Under some conditions a positive feedback loop resulting from the increasing stiffness caused by increasing numbers of myofibroblasts can produce a bifurcation between steady states with low and high myofibroblast content.",
+  "equations": [
+    "x′=kf(sx)^(nx)(1−x)−kb x"
+  ],
+  "open_question": "Under some conditions a positive feedback loop resulting from the increasing stiffness caused by increasing numbers of myofibroblasts can produce a bifurcation between steady states with low and high myofibroblast content.",
+  "open_question_ko": "세포가 조직을 더 단단하게 만드는 되먹임만으로 두 안정 상태가 생길 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세포수 n=10, 속도비 kf/kb=5, 장력 s=13/10을 택한다. 양의 계수로 세 평형을 구현한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FibroblastTensionSwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FibroblastTensionSwitch.lean"
+    ],
+    "certificate_script": "certificates/positive-feedback-control-transformation-fib-olbio201808004/verify.py",
+    "certificate_json": "certificates/positive-feedback-control-transformation-fib-olbio201808004/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Under some conditions a positive feedback loop resulting from the increasing stiffness caused by increasing numbers of myofibroblasts can produce a bifurcation between steady states with low and high myofibroblast content.",
+      "label_ko": "세포가 조직을 더 단단하게 만드는 되먹임만으로 두 안정 상태가 생길 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "평균장 식 (3)은 장력이 변할 때 두 번의 안장마디 분기를 갖는다. 중간 장력에서는 안정한 두 상태를 불안정한 한 상태가 가른다. 식 (1) 뒤 정상해, 평균 정의 및 부록 (A8) 첫 등호에 보정이 필요하다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "FibroblastTensionSwitch",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FibroblastTensionSwitch.lean",
+      "note": "정수 격자에서 속도의 부호를 정확히 계산하고 그 값을 갖는 연속함수의 서로 다른 영점 세 개를 증명했다. 곡률 분자의 부호 조건, 식 (1)의 보정 정상해, 잘못 인쇄된 계수와 평균의 반례, 가중합과 정상확률의 곱 공식을 확인했다."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/positive-feedback-control-transformation-fib-olbio201808004/verify.py",
+      "note": "평형 로그비의 두 도함수, 세 근을 각각 폭 0.0001의 구간에 가두는 유리수 부호 검사, 식 (1)의 잔차와 첫 확률 계수."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "평균장 식 (3)은 장력이 변할 때 두 번의 안장마디 분기를 갖는다. 중간 장력에서는 안정한 두 상태를 불안정한 한 상태가 가른다. 식 (1) 뒤 정상해, 평균 정의 및 부록 (A8) 첫 등호에 보정이 필요하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.pbiomolbio.2018.08.004",
+    "upstream_url": "https://doi.org/10.1016/j.pbiomolbio.2018.08.004",
+    "note": "평균장 식 (3)은 장력이 변할 때 두 번의 안장마디 분기를 갖는다. 중간 장력에서는 안정한 두 상태를 불안정한 한 상태가 가른다. 식 (1) 뒤 정상해, 평균 정의 및 부록 (A8) 첫 등호에 보정이 필요하다.  docs/TrackB83Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Elson EL et al. (2019), A model for positive feedback control of the transformation of fibroblasts to myofibroblasts, Progress in biophysics and molecular biology",
+      "authors": [
+        "Elson EL",
+        "Qian H",
+        "Fee JA",
+        "Wakatsuki T"
+      ],
+      "year": 2019,
+      "doi": "10.1016/j.pbiomolbio.2018.08.004",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.pbiomolbio.2018.08.004",
+      "target_ref": "Progress in biophysics and molecular biology · PMID:30174171"
+    },
+    "original_question": "Under some conditions a positive feedback loop resulting from the increasing stiffness caused by increasing numbers of myofibroblasts can produce a bifurcation between steady states with low and high myofibroblast content.",
+    "original_statement": "We propose a simple model for the establishment of non-equilibrium steady states with different compositions of fibroblasts and myofibroblasts. Under some conditions a positive feedback loop resulting from the increasing stiffness caused by increasing numbers of myofibroblasts can produce a bifurcation between steady states with low and high myofibroblast content.",
+    "location": "PMC11033709 · Eq. (1), Eq. (3), Fig. 2, Appendix (A1)–(A10)",
+    "scope": "원문이 분석한 전구 근섬유아세포의 비율 0≤x≤1, 양의 속도와 장력, n≥1에서 분기와 안정성을 판정한다. 유한 세포 확률 모형과 평균장 근사를 구분한다.",
+    "original_record_sha256": "66ed95b3e9e368a07331d386d4a45cd20f9ed3f1e4fd4c1ad43bd5343f25b3b3",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11033709/",
+    "source_sha256": "a1a50e59bc2f461aca2d38ec6366c8bd430349b7c8a0ae230b465b20f4c06239",
+    "impact": {
+      "citations": 27,
+      "rcr": 1.1374505069083376,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30174171"
+    },
+    "analysis": "docs/TrackB83Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "정수 격자에서 속도의 부호를 정확히 계산하고 그 값을 갖는 연속함수의 서로 다른 영점 세 개를 증명했다. 곡률 분자의 부호 조건, 식 (1)의 보정 정상해, 잘못 인쇄된 계수와 평균의 반례, 가중합과 정상확률의 곱 공식을 확인했다.",
+    "certificate_scope": "평형 로그비의 두 도함수, 세 근을 각각 폭 0.0001의 구간에 가두는 유리수 부호 검사, 식 (1)의 잔차와 첫 확률 계수.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "r=kf/kb라고 하자. x=0에서 x log x→0이므로 속도의 연속 연장은 kf이고 x=1에서는 −kb다. 내부에서는 속도의 부호가 H=log r+nx log(sx)+log(1−x)−log x의 부호다. H=0은 log s=G(x)=log[x/(r(1−x))]/(nx)−log x와 동치다. G의 양끝 극한은 각각 −∞와 +∞다. nx²G′=F=1/(1−x)−log[x/(r(1−x))]−nx이고 F′=−[nx(1−x)²+1−2x]/[x(1−x)²]다. 대괄호는 x≤1/2에서 양수이고 이후 엄격히 감소하여 −1에 이른다. 양끝에서 +∞로 가는 F는 유일한 최솟값을 갖는다. 따라서 G에는 최대 두 극점이 있다. 위 매개변수에서 격자 x=i/10의 지수는 i이므로 보통 정수 거듭제곱이 된다. i=2,3,6,7,9,10 순서의 속도 부호는 +,−,−,+,+,−다. 중간값 정리로 세 근이 있고 롤의 정리에 의해 F에 서로 다른 두 영점이 있어 둘 다 단순하다. 따라서 증가, 감소, 증가하는 G의 극값에서 각각 두 근이 합쳐진다. H의 log s 편미분은 nx>0이고 접점의 G″는 0이 아니다. 장력이 두 임계값 밖이면 안정근 하나, 경계에서는 안정근과 편측 안정인 이중근, 안쪽에서는 안정·불안정·안정 순이다. F 최솟값이 양수이거나 0인 다른 매개변수에서는 G가 엄격히 증가하며 최소가 0인 접점에서는 삼중근이다. s=1.3에서 근은 (0.2354,0.2355), (0.6758,0.6759), (0.9821,0.9822)에 있다. 본문의 0.67을 엄밀한 경계로 쓰면 x=0.672에서 예측 방향이 뒤집힌다. 유한 확률사슬 (A1)은 초항의 0⁰을 1로 놓으면 인접 전이가 양방향으로 가능해 정상분포는 하나다. (A7)의 비를 i=1부터 곱할 때 초기 인자는 p₀다. n=1, r=2이면 p₁=2/3인데 (A8)의 p₁으로 시작하면 4/3이다. 평균은 (A2)처럼 Σj pⱼ다. 전부 0번 상태이면 본문 Σpⱼ는 1을 주지만 평균은 0이다. 식 (1)에서 J=k₀r₀, u=k₁, w=k₋₁, v=k₂, p=k₋₂, d=k₃라 하면 세 정상량은 J[1+w(p+d)/(vd)]/u, J(p+d)/(vd), J/d다. 첫 식 안의 p를 인쇄대로 w로 놓으면 잔차가 Jw(p−w)/(vd)이며 p=2, 나머지 1에서 1이다."
+  }
+}

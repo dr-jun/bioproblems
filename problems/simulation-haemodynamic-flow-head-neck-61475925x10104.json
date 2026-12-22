@@ -1,0 +1,148 @@
+{
+  "id": "simulation-haemodynamic-flow-head-neck-61475925x10104",
+  "title": "Simulation of haemodynamic flow in head and neck cancer chemotherapy",
+  "title_ko": "두경부 종양의 혈류와 약물 분포 해석",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Rhode S et al. (2011), Simulation of haemodynamic flow in head and neck cancer chemotherapy, Biomedical engineering online",
+    "authors": [
+      "Rhode S",
+      "Paul MC",
+      "Martens E",
+      "Campbell DF"
+    ],
+    "year": 2011,
+    "doi": "10.1186/1475-925x-10-104",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1475-925x-10-104",
+    "target_ref": "Biomedical engineering online · PMID:22136408 · PMC3377928 · Eqs. (1)–(3), Figs. 4–7, Results"
+  },
+  "biological_context": "Background In recent years, intra arterial chemotherapy has become an important component in head and neck cancer treatment. However, therapy success can vary significantly and consistent treatment guidelines are missing.",
+  "biological_context_ko": "그림 4의 정점 약 80 Pa는 논문이 인용한 기준 약 37.9 Pa를 넘지만 노출시간을 정하지 않는다. 그림 6의 유출구별 농도만으로 전달량 순위도 정할 수 없다. 이 비교에서 수식 오식은 확인되지 않았다.",
+  "mathematical_statement": "The purpose of this study was to create a computer simulation of the chemical agent injection in the head and neck arteries to investigate the distribution and concentration of the chemical. Pulsatile blood flow, turbulence, the chemical agent injection via a catheter, and the mixture between blood and the chemical were then simulated through the arterial network by computational fluid dynamics software.",
+  "equations": [
+    "μ=μ∞+(μ₀−μ∞)[1+(λγ̇)²]^((n−1)/2)"
+  ],
+  "open_question": "In addition, due to high wall shear stress and turbulence at the inner bifurcation wall, serious complications during the treatment could occur, for instance haemolysis or thrombosis.",
+  "open_question_ko": "두경부 종양 모형의 유출 농도와 혈류로 약물의 실제 분배 및 혈관 손상 위험을 얼마나 판정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 구간의 무게가 2와 1이고 농도가 0.3과 0.5이면 유량가중 평균은 11/30이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HeadNeckFlowWeighting.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HeadNeckFlowWeighting.lean"
+    ],
+    "certificate_script": "certificates/simulation-haemodynamic-flow-head-neck-61475925x10104/verify.py",
+    "certificate_json": "certificates/simulation-haemodynamic-flow-head-neck-61475925x10104/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In addition, due to high wall shear stress and turbulence at the inner bifurcation wall, serious complications during the treatment could occur, for instance haemolysis or thrombosis.",
+      "label_ko": "두경부 종양 모형의 유출 농도와 혈류로 약물의 실제 분배 및 혈관 손상 위험을 얼마나 판정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "그림 4의 정점 약 80 Pa는 논문이 인용한 기준 약 37.9 Pa를 넘지만 노출시간을 정하지 않는다. 그림 6의 유출구별 농도만으로 전달량 순위도 정할 수 없다. 이 비교에서 수식 오식은 확인되지 않았다. 원래 혈관 형상에서 시간별 응력 및 체류시간의 결합 분포, 실제 성분별 유량장과 합병증 위험의 정량 연결이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "HeadNeckFlowWeighting",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HeadNeckFlowWeighting.lean",
+      "note": "단순 평균과 유량가중 평균이 일치하는 필요충분조건, 농도와 유출량 순위의 역전, 정점 고정 시 누적 노출의 하한 부재, 전단응력 기울기의 양성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simulation-haemodynamic-flow-head-neck-61475925x10104/verify.py",
+      "note": "Carreau 점도의 양끝 극한과 응력 도함수, 식 (3)의 시간척도 비, 두 구간 가중식 및 삼각형 응력 펄스 적분."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB83Analysis_v1.0.0.md",
+      "note": "그림 4의 정점 약 80 Pa는 논문이 인용한 기준 약 37.9 Pa를 넘지만 노출시간을 정하지 않는다. 그림 6의 유출구별 농도만으로 전달량 순위도 정할 수 없다. 이 비교에서 수식 오식은 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 혈관 형상에서 시간별 응력 및 체류시간의 결합 분포, 실제 성분별 유량장과 합병증 위험의 정량 연결이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/1475-925x-10-104",
+    "upstream_url": "https://doi.org/10.1186/1475-925x-10-104",
+    "note": "그림 4의 정점 약 80 Pa는 논문이 인용한 기준 약 37.9 Pa를 넘지만 노출시간을 정하지 않는다. 그림 6의 유출구별 농도만으로 전달량 순위도 정할 수 없다. 이 비교에서 수식 오식은 확인되지 않았다. 원래 혈관 형상에서 시간별 응력 및 체류시간의 결합 분포, 실제 성분별 유량장과 합병증 위험의 정량 연결이 남는다. docs/TrackB83Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Rhode S et al. (2011), Simulation of haemodynamic flow in head and neck cancer chemotherapy, Biomedical engineering online",
+      "authors": [
+        "Rhode S",
+        "Paul MC",
+        "Martens E",
+        "Campbell DF"
+      ],
+      "year": 2011,
+      "doi": "10.1186/1475-925x-10-104",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/1475-925x-10-104",
+      "target_ref": "Biomedical engineering online · PMID:22136408"
+    },
+    "original_question": "In addition, due to high wall shear stress and turbulence at the inner bifurcation wall, serious complications during the treatment could occur, for instance haemolysis or thrombosis.",
+    "original_statement": "The purpose of this study was to create a computer simulation of the chemical agent injection in the head and neck arteries to investigate the distribution and concentration of the chemical. Pulsatile blood flow, turbulence, the chemical agent injection via a catheter, and the mixture between blood and the chemical were then simulated through the arterial network by computational fluid dynamics software.",
+    "location": "PMC3377928 · Eqs. (1)–(3), Figs. 4–7, Results",
+    "scope": "음이 아닌 유출량과 농도, 시간별 변동·역류와 0 유량, 전단응력의 정점과 지속시간, 실제 혈관별 분배를 구분한다.",
+    "original_record_sha256": "4f7798707b112851a09dc83d865a4bf485a7573aa420a082f326e01f60bb8c21",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3377928/",
+    "source_sha256": "0d3e4e9c3e74f904ee1683fce0ed02a35c912fc04b5f92d4ed0eb8b10f2f704c",
+    "impact": {
+      "citations": 6,
+      "rcr": 0.31308372074858576,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=22136408"
+    },
+    "analysis": "docs/TrackB83Analysis_v1.0.0.md",
+    "remaining": "원래 혈관 형상에서 시간별 응력 및 체류시간의 결합 분포, 실제 성분별 유량장과 합병증 위험의 정량 연결이 남는다.",
+    "formal_scope": "단순 평균과 유량가중 평균이 일치하는 필요충분조건, 농도와 유출량 순위의 역전, 정점 고정 시 누적 노출의 하한 부재, 전단응력 기울기의 양성.",
+    "certificate_scope": "Carreau 점도의 양끝 극한과 응력 도함수, 식 (3)의 시간척도 비, 두 구간 가중식 및 삼각형 응력 펄스 적분.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (1)에서 y=λt γ̇, Δ=μ₀−μ∞>0이다. 0<n<1이라 점도는 전단률이 양수이면 감소한다. 반면 응력 γ̇μ의 도함수는 μ∞+Δ(1+ny²)(1+y²)^((n−3)/2)>0이다. 정점 80의 선형 감소 펄스를 시간 h 동안 적용하면 적분은 40h라 임의로 작아진다. 정점은 지속시간의 증거가 아니다. 양의 외향 질량유량 qᵢ와 시간폭 Δtᵢ에 대해 농도 지표 Fᵢ의 가중치는 qᵢΔtᵢ다. 등시간 두 구간에서 가중평균과 단순평균 차는 (q−r)(F−G)/[2(q+r)]다. 0 유량 구간은 가중치가 없고 총량이 0이면 평균을 정의할 수 없다. 역류는 유입과 유출을 따로 적분해야 한다. 두 유출구의 체적유량이 2와 1이고 체적분율이 0.3과 0.5로 일정한 예에서 유출 부피는 시간당 0.6과 0.5로 역전된다. 원문의 질량가중 체적분율을 실제 성분 질량으로 바꾸려면 밀도와 상대속도도 필요하다. 그림 6의 21개 저장 시점은 사이 구간의 시간 적분을 유일하게 정하지 않는다."
+  }
+}
