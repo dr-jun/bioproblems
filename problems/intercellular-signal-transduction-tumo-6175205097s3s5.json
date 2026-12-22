@@ -1,0 +1,138 @@
+{
+  "id": "intercellular-signal-transduction-tumo-6175205097s3s5",
+  "title": "Analysis of intercellular signal transduction in the tumor microenvironment",
+  "title_ko": "암 주위 별세포가 휴지 상태를 벗어나는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Haijun Gong (2013), Analysis of intercellular signal transduction in the tumor microenvironment, BMC systems biology",
+    "authors": [
+      "Haijun Gong"
+    ],
+    "year": 2013,
+    "doi": "10.1186/1752-0509-7-S3-S5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1752-0509-7-S3-S5",
+    "target_ref": "BMC systems biology · PMID:24555417 · PMC3852214 · State transition rules for ordinary, inhibited and activation-only nodes"
+  },
+  "biological_context": "Recent cancer studies revealed, the interaction between pancreatic cancer cells and pancreatic stellate cells is of importance in the cancer progression. The activation of stellate cells is mediated by some growth factors and cytokines secreted by the cancer cells.",
+  "biological_context_ko": "일반 노드의 초기 상태 차이는 관측 내내 활성과 억제가 같을 때에만 보존된다. 마지막 불균형 이후에는 그때의 신호가 최종값을 정한다. 특수 노드에는 다른 규칙이 적용된다.",
+  "mathematical_statement": "The mechanism behind the evolution of stellate cells from quiescent state to a cancer-associated phenotype is still not well understood.",
+  "equations": [
+    "d=Σaᵢ−Σbⱼ, x′=2 (d≥2), 1 (d=1), x (d=0), 0 (d<0)"
+  ],
+  "open_question": "The mechanism behind the evolution of stellate cells from quiescent state to a cancer-associated phenotype is still not well understood.",
+  "open_question_ko": "별세포가 휴지 상태에서 암 관련 표현형으로 전환되는 기전은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "억제만 받는 노드는 억제 신호가 0일 때 1과 2가 모두 허용된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StellateInputMemory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StellateInputMemory.lean"
+    ],
+    "certificate_script": "certificates/intercellular-signal-transduction-tumo-6175205097s3s5/verify.py",
+    "certificate_json": "certificates/intercellular-signal-transduction-tumo-6175205097s3s5/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The mechanism behind the evolution of stellate cells from quiescent state to a cancer-associated phenotype is still not well understood.",
+      "label_ko": "별세포가 휴지 상태에서 암 관련 표현형으로 전환되는 기전은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+      "note": "일반 노드의 초기 상태 차이는 관측 내내 활성과 억제가 같을 때에만 보존된다. 마지막 불균형 이후에는 그때의 신호가 최종값을 정한다. 특수 노드에는 다른 규칙이 적용된다. 망에서 입력이 서로 달라지는 되먹임, 비동기 갱신 순서와 시간 논리의 전체 경로를 포괄한 표현형 도달 판정이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "망에서 입력이 서로 달라지는 되먹임, 비동기 갱신 순서와 시간 논리의 전체 경로를 포괄한 표현형 도달 판정이 남는다."
+    },
+    {
+      "id": "formal20261222T1600F",
+      "parent": "root",
+      "label": "StellateInputMemory",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StellateInputMemory.lean",
+      "note": "임의 길이의 유한 입력열에 대한 기억 보존의 동치, 마지막 불균형 뒤의 상태, 값 범위와 두 특수 규칙의 차이."
+    },
+    {
+      "id": "check20261222T1600F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/intercellular-signal-transduction-tumo-6175205097s3s5/verify.py",
+      "note": "작은 활성·억제 조합의 갱신 결과 수와 멱등성 및 특수 규칙의 무입력 경계."
+    },
+    {
+      "id": "analysis20261222T1600F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+      "note": "일반 노드의 초기 상태 차이는 관측 내내 활성과 억제가 같을 때에만 보존된다. 마지막 불균형 이후에는 그때의 신호가 최종값을 정한다. 특수 노드에는 다른 규칙이 적용된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/1752-0509-7-S3-S5",
+    "upstream_url": "https://doi.org/10.1186/1752-0509-7-S3-S5",
+    "note": "일반 노드의 초기 상태 차이는 관측 내내 활성과 억제가 같을 때에만 보존된다. 마지막 불균형 이후에는 그때의 신호가 최종값을 정한다. 특수 노드에는 다른 규칙이 적용된다. docs/TrackB20261222T1600FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Haijun Gong (2013), Analysis of intercellular signal transduction in the tumor microenvironment, BMC systems biology",
+      "authors": [
+        "Haijun Gong"
+      ],
+      "year": 2013,
+      "doi": "10.1186/1752-0509-7-S3-S5",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/1752-0509-7-S3-S5",
+      "target_ref": "BMC systems biology · PMID:24555417"
+    },
+    "original_question": "The mechanism behind the evolution of stellate cells from quiescent state to a cancer-associated phenotype is still not well understood.",
+    "original_statement": "The mechanism behind the evolution of stellate cells from quiescent state to a cancer-associated phenotype is still not well understood.",
+    "location": "PMC3852214 · State transition rules for ordinary, inhibited and activation-only nodes",
+    "scope": "일반 노드의 활성·억제 합과 동률 시 기억, 특수 노드의 비결정적 전이, 암 연관 상태 도달과 시간 논리의 범위를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852214/",
+    "source_sha256": "33ea6ad74c7d26c1081732edd7ca35437c80da3b0208377ba05518808fed662c",
+    "impact": {
+      "citations": 7,
+      "url": "https://europepmc.org/article/MED/24555417"
+    },
+    "analysis": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+    "remaining": "망에서 입력이 서로 달라지는 되먹임, 비동기 갱신 순서와 시간 논리의 전체 경로를 포괄한 표현형 도달 판정이 남는다.",
+    "formal_scope": "임의 길이의 유한 입력열에 대한 기억 보존의 동치, 마지막 불균형 뒤의 상태, 값 범위와 두 특수 규칙의 차이.",
+    "certificate_scope": "작은 활성·억제 조합의 갱신 결과 수와 멱등성 및 특수 규칙의 무입력 경계.",
+    "study_type": "전이 규칙의 임의 길이 궤적 정리",
+    "reasoning": "일반 노드의 초기 상태 차이는 관측 내내 활성과 억제가 같을 때에만 보존된다. 마지막 불균형 이후에는 그때의 신호가 최종값을 정한다. 특수 노드에는 다른 규칙이 적용된다."
+  }
+}

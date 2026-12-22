@@ -1,0 +1,147 @@
+{
+  "id": "estimating-predictability-cancer-evolu-ormaticsbtz332",
+  "title": "Estimating the predictability of cancer evolution",
+  "title_ko": "암의 변이 순서로 보는 진화 예측 가능성",
+  "discipline": "evolution",
+  "cross_disciplines": [
+    "oncology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Sayed-Rzgar Hosseini et al. (2019), Estimating the predictability of cancer evolution, Bioinformatics (Oxford, England)",
+    "authors": [
+      "Sayed-Rzgar Hosseini",
+      "Ramon Diaz-Uriarte",
+      "Florian Markowetz",
+      "Niko Beerenwinkel"
+    ],
+    "year": 2019,
+    "doi": "10.1093/bioinformatics/btz332",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btz332",
+    "target_ref": "Bioinformatics (Oxford, England) · PMID:31510665 · PMC6612861 · §§2.1–2.4, Eqs. (1)–(12), Fig. 1b"
+  },
+  "biological_context": "How predictable is the evolution of cancer? This fundamental question is of immense relevance for the diagnosis, prognosis and treatment of cancer.",
+  "biological_context_ko": "식 9를 글자 그대로 읽으면 독립인 두 변이의 두 순서가 모두 사라진다. 식 7–8과 10–11의 마지막 분모에도 문제가 있다. 선행 제약을 어기지 않는 순서를 택하고 전이 직전 상태에서 가중치를 나누면 확률합이 1이고 엔트로피가 0과 log(n!) 사이에 있다.",
+  "mathematical_statement": "We developed a computational method based on conjunctive Bayesian networks (CBNs) to quantify the predictability of cancer evolution directly from mutational data, without the need for measuring or estimating fitness.",
+  "equations": [
+    "P(π)=∏ᵢ λ(πᵢ)/Σⱼ∈enabled(gᵢ₋₁)λ(j), ϕ=1−H(P)/log(n!)"
+  ],
+  "open_question": "This fundamental question is of immense relevance for the diagnosis, prognosis and treatment of cancer.",
+  "open_question_ko": "암의 진화는 어느 정도 예측할 수 있으며 변이 관측에서 경로의 예측 가능성을 어떻게 정량화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "서로 다른 사건 사이에는 선행 제약이 없는 등호 순서가 허용된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerOrderEntropy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerOrderEntropy.lean"
+    ],
+    "certificate_script": "certificates/estimating-predictability-cancer-evolu-ormaticsbtz332/verify.py",
+    "certificate_json": "certificates/estimating-predictability-cancer-evolu-ormaticsbtz332/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This fundamental question is of immense relevance for the diagnosis, prognosis and treatment of cancer.",
+      "label_ko": "암의 진화는 어느 정도 예측할 수 있으며 변이 관측에서 경로의 예측 가능성을 어떻게 정량화하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+      "note": "식 9를 글자 그대로 읽으면 독립인 두 변이의 두 순서가 모두 사라진다. 식 7–8과 10–11의 마지막 분모에도 문제가 있다. 선행 제약을 어기지 않는 순서를 택하고 전이 직전 상태에서 가중치를 나누면 확률합이 1이고 엔트로피가 0과 log(n!) 사이에 있다. 실제 종양 표본에서 선후관계와 속도를 추정하는 단계, 제한된 변이 집합의 근사 오차 및 암종별 예측 가능성의 재현이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 종양 표본에서 선후관계와 속도를 추정하는 단계, 제한된 변이 집합의 근사 오차 및 암종별 예측 가능성의 재현이 남는다."
+    },
+    {
+      "id": "formal20261222T1600F",
+      "parent": "root",
+      "label": "CancerOrderEntropy",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CancerOrderEntropy.lean",
+      "note": "선행 제약과 역전 금지의 동치, 비교 불가능성·빈 출구 반례, 최소 원소 존재, 양의 가중치 합을 가진 유한 깊이 전이의 정규화, 지지집합 크기에 따른 엔트로피 상하한과 양 극단."
+    },
+    {
+      "id": "check20261222T1600F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/estimating-predictability-cancer-evolu-ormaticsbtz332/verify.py",
+      "note": "그림 1b의 다섯 경로와 임의 양의 기호 속도에서의 총확률, 세 변이의 제약 조합과 2–4개 독립 변이의 균일 엔트로피."
+    },
+    {
+      "id": "analysis20261222T1600F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+      "note": "식 9를 글자 그대로 읽으면 독립인 두 변이의 두 순서가 모두 사라진다. 식 7–8과 10–11의 마지막 분모에도 문제가 있다. 선행 제약을 어기지 않는 순서를 택하고 전이 직전 상태에서 가중치를 나누면 확률합이 1이고 엔트로피가 0과 log(n!) 사이에 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1093/bioinformatics/btz332",
+    "upstream_url": "https://doi.org/10.1093/bioinformatics/btz332",
+    "note": "식 9를 글자 그대로 읽으면 독립인 두 변이의 두 순서가 모두 사라진다. 식 7–8과 10–11의 마지막 분모에도 문제가 있다. 선행 제약을 어기지 않는 순서를 택하고 전이 직전 상태에서 가중치를 나누면 확률합이 1이고 엔트로피가 0과 log(n!) 사이에 있다. docs/TrackB20261222T1600FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sayed-Rzgar Hosseini et al. (2019), Estimating the predictability of cancer evolution, Bioinformatics (Oxford, England)",
+      "authors": [
+        "Sayed-Rzgar Hosseini",
+        "Ramon Diaz-Uriarte",
+        "Florian Markowetz",
+        "Niko Beerenwinkel"
+      ],
+      "year": 2019,
+      "doi": "10.1093/bioinformatics/btz332",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/bioinformatics/btz332",
+      "target_ref": "Bioinformatics (Oxford, England) · PMID:31510665"
+    },
+    "original_question": "This fundamental question is of immense relevance for the diagnosis, prognosis and treatment of cancer.",
+    "original_statement": "We developed a computational method based on conjunctive Bayesian networks (CBNs) to quantify the predictability of cancer evolution directly from mutational data, without the need for measuring or estimating fitness.",
+    "location": "PMC6612861 · §§2.1–2.4, Eqs. (1)–(12), Fig. 1b",
+    "scope": "변이 부분순서와 선형확장, 각 단계의 가능한 전이와 경로확률 합, 정규화 엔트로피의 양 극단, 적합도 기반 비교 및 제한된 변이 집합의 평균과 실제 종양 자료를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6612861/",
+    "source_sha256": "c4ef9bfaae404996e9ebd2677a14a3aa9251b9db528e8318e2c800812d4e3944",
+    "impact": {
+      "citations": 27,
+      "url": "https://europepmc.org/article/MED/31510665"
+    },
+    "analysis": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+    "remaining": "실제 종양 표본에서 선후관계와 속도를 추정하는 단계, 제한된 변이 집합의 근사 오차 및 암종별 예측 가능성의 재현이 남는다.",
+    "formal_scope": "선행 제약과 역전 금지의 동치, 비교 불가능성·빈 출구 반례, 최소 원소 존재, 양의 가중치 합을 가진 유한 깊이 전이의 정규화, 지지집합 크기에 따른 엔트로피 상하한과 양 극단.",
+    "certificate_scope": "그림 1b의 다섯 경로와 임의 양의 기호 속도에서의 총확률, 세 변이의 제약 조합과 2–4개 독립 변이의 균일 엔트로피.",
+    "study_type": "출판 경로식의 반례·보정과 일반 엔트로피 한계",
+    "reasoning": "식 9를 글자 그대로 읽으면 독립인 두 변이의 두 순서가 모두 사라진다. 식 7–8과 10–11의 마지막 분모에도 문제가 있다. 선행 제약을 어기지 않는 순서를 택하고 전이 직전 상태에서 가중치를 나누면 확률합이 1이고 엔트로피가 0과 log(n!) 사이에 있다."
+  }
+}

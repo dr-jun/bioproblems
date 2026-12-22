@@ -1,0 +1,146 @@
+{
+  "id": "reconstruction-signal-propagation-syk-nalpcbi1005432",
+  "title": "Reconstruction and signal propagation analysis of the Syk signaling network in breast cancer cells",
+  "title_ko": "유방암 세포의 Syk 신호가 퍼지는 경로",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 67,
+  "source": {
+    "citation": "Aurélien Naldi et al. (2017), Reconstruction and signal propagation analysis of the Syk signaling network in breast cancer cells, PLoS computational biology",
+    "authors": [
+      "Aurélien Naldi",
+      "Romain M Larive",
+      "Urszula Czerwinska",
+      "Serge Urbach",
+      "Philippe Montcourrier"
+    ],
+    "year": 2017,
+    "doi": "10.1371/journal.pcbi.1005432",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1005432",
+    "target_ref": "PLoS computational biology · PMID:28306714 · PMC5376343 · Random walk transition, stationary equation and reweighted distance"
+  },
+  "biological_context": "The ability to build in-depth cell signaling networks from vast experimental data is a key objective of computational biology. The spleen tyrosine kinase (Syk) protein, a well-characterized key player in immune cell signaling, was surprisingly first shown by our group to exhibit an onco-suppressive function in mammary epithelial cells and corroborated by many other studies, but the molecular mechanisms of this function remain largely unsolved.",
+  "biological_context_ko": "복귀 확률이 양수이면 말단에서 남은 질량을 모두 시작점으로 돌리는 전이 규약에서 정상분포가 유일하다. 거리 단축은 실제 가중치로 얻은 방문확률이 균등 간선 기준보다 커질 때에만 일어난다.",
+  "mathematical_statement": "The spleen tyrosine kinase (Syk) protein, a well-characterized key player in immune cell signaling, was surprisingly first shown by our group to exhibit an onco-suppressive function in mammary epithelial cells and corroborated by many other studies, but the molecular mechanisms of this function remain largely unsolved.",
+  "equations": [
+    "pᵢⱼ=(1−q)dᵢⱼ⁻¹/Σₖdᵢₖ⁻¹, πP=π, d̃ᵢⱼ=dᵢⱼπᵢ⁰/πᵢ"
+  ],
+  "open_question": "The spleen tyrosine kinase (Syk) protein, a well-characterized key player in immune cell signaling, was surprisingly first shown by our group to exhibit an onco-suppressive function in mammary epithelial cells and corroborated by many other studies, but the molecular mechanisms of this function remain largely unsolved.",
+  "open_question_ko": "유방 상피세포에서 Syk의 종양 억제 신호는 어떤 경로를 통해 전달되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "복귀 확률 1/3이 허용된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SykWalkReturn.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SykWalkReturn.lean"
+    ],
+    "certificate_script": "certificates/reconstruction-signal-propagation-syk-nalpcbi1005432/verify.py",
+    "certificate_json": "certificates/reconstruction-signal-propagation-syk-nalpcbi1005432/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The spleen tyrosine kinase (Syk) protein, a well-characterized key player in immune cell signaling, was surprisingly first shown by our group to exhibit an onco-suppressive function in mammary epithelial cells and corroborated by many other studies, but the molecular mechanisms of this function remain largely unsolved.",
+      "label_ko": "유방 상피세포에서 Syk의 종양 억제 신호는 어떤 경로를 통해 전달되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+      "note": "복귀 확률이 양수이면 말단에서 남은 질량을 모두 시작점으로 돌리는 전이 규약에서 정상분포가 유일하다. 거리 단축은 실제 가중치로 얻은 방문확률이 균등 간선 기준보다 커질 때에만 일어난다. 실제 망의 가중치와 시작점에서의 도달성, 각 경로의 생물학적 효과 및 Syk가 암을 억제하는 기전이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 망의 가중치와 시작점에서의 도달성, 각 경로의 생물학적 효과 및 Syk가 암을 억제하는 기전이 남는다."
+    },
+    {
+      "id": "formal20261222T1600F",
+      "parent": "root",
+      "label": "SykWalkReturn",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SykWalkReturn.lean",
+      "note": "행합의 정규화와 빈 후속 집합의 보정, 유한 망에서 두 분포 사이 절댓값 차이 합의 수축 및 고정점 유일성, 거리 단축 동치."
+    },
+    {
+      "id": "check20261222T1600F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/reconstruction-signal-propagation-syk-nalpcbi1005432/verify.py",
+      "note": "세 노드 예의 정규화·정상분포·행합, 복귀 확률 0에서 세 번 만에 원위치로 돌아오는 예."
+    },
+    {
+      "id": "analysis20261222T1600F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+      "note": "복귀 확률이 양수이면 말단에서 남은 질량을 모두 시작점으로 돌리는 전이 규약에서 정상분포가 유일하다. 거리 단축은 실제 가중치로 얻은 방문확률이 균등 간선 기준보다 커질 때에만 일어난다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1005432",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1005432",
+    "note": "복귀 확률이 양수이면 말단에서 남은 질량을 모두 시작점으로 돌리는 전이 규약에서 정상분포가 유일하다. 거리 단축은 실제 가중치로 얻은 방문확률이 균등 간선 기준보다 커질 때에만 일어난다. docs/TrackB20261222T1600FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Aurélien Naldi et al. (2017), Reconstruction and signal propagation analysis of the Syk signaling network in breast cancer cells, PLoS computational biology",
+      "authors": [
+        "Aurélien Naldi",
+        "Romain M Larive",
+        "Urszula Czerwinska",
+        "Serge Urbach",
+        "Philippe Montcourrier"
+      ],
+      "year": 2017,
+      "doi": "10.1371/journal.pcbi.1005432",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1005432",
+      "target_ref": "PLoS computational biology · PMID:28306714"
+    },
+    "original_question": "The spleen tyrosine kinase (Syk) protein, a well-characterized key player in immune cell signaling, was surprisingly first shown by our group to exhibit an onco-suppressive function in mammary epithelial cells and corroborated by many other studies, but the molecular mechanisms of this function remain largely unsolved.",
+    "original_statement": "The spleen tyrosine kinase (Syk) protein, a well-characterized key player in immune cell signaling, was surprisingly first shown by our group to exhibit an onco-suppressive function in mammary epithelial cells and corroborated by many other studies, but the molecular mechanisms of this function remain largely unsolved.",
+    "location": "PMC5376343 · Random walk transition, stationary equation and reweighted distance",
+    "scope": "거리 역수 가중치와 Syk 복귀 확률, 정상분포의 유일성, 말단과 0의 처리, 보정 거리와 실제 종양 억제 신호를 확인한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5376343/",
+    "source_sha256": "7006680bc420c93bc4f67abed123e0a8131e2b445887607a196669cdbeef7312",
+    "impact": {
+      "citations": 13,
+      "url": "https://europepmc.org/article/MED/28306714"
+    },
+    "analysis": "docs/TrackB20261222T1600FAnalysis_v1.0.0.md",
+    "remaining": "실제 망의 가중치와 시작점에서의 도달성, 각 경로의 생물학적 효과 및 Syk가 암을 억제하는 기전이 남는다.",
+    "formal_scope": "행합의 정규화와 빈 후속 집합의 보정, 유한 망에서 두 분포 사이 절댓값 차이 합의 수축 및 고정점 유일성, 거리 단축 동치.",
+    "certificate_scope": "세 노드 예의 정규화·정상분포·행합, 복귀 확률 0에서 세 번 만에 원위치로 돌아오는 예.",
+    "study_type": "원문 확률 모형의 말단 조건 보완 및 유일성 증명",
+    "reasoning": "복귀 확률이 양수이면 말단에서 남은 질량을 모두 시작점으로 돌리는 전이 규약에서 정상분포가 유일하다. 거리 단축은 실제 가중치로 얻은 방문확률이 균등 간선 기준보다 커질 때에만 일어난다."
+  }
+}
