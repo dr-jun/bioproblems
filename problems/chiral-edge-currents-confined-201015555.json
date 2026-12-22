@@ -1,0 +1,160 @@
+{
+  "id": "chiral-edge-currents-confined-201015555",
+  "title": "Chiral edge currents in confined fibrosarcoma cells",
+  "title_ko": "섬유육종 세포가 벽을 따라 움직이는 방향",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "V. Yashunsky et al. (2020), Chiral edge currents in confined fibrosarcoma cells, arXiv (cond-mat.soft, physics.bio-ph)",
+    "authors": [
+      "V. Yashunsky",
+      "D. J. G. Pearce",
+      "C. Blanch-Mercader",
+      "F. Ascione",
+      "L. Giomi"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": "2010.15555",
+    "url": "https://arxiv.org/abs/2010.15555",
+    "target_ref": "arXiv:2010.15555 (cond-mat.soft, physics.bio-ph) · 2010.15555 · Eq active_stress and Fig 2b–c, tilt relation"
+  },
+  "biological_context": "During metastatic dissemination, streams of cells collectively migrate through a network of narrow channels within the extracellular matrix, before entering into the blood stream. This strategy is believed to outperform other migration modes, based on the observation that individual cancer cells can take advantage of confinement to switch to an adhesion-independent form of locomotion.",
+  "biological_context_ko": "원문의 회전 표현에서 신장성 응력의 부호가 사라질 수 있다. 성분 두 개의 부호를 함께 쓰면 모든 비영 응력에서 원래 텐서를 복원한다.",
+  "mathematical_statement": "Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of invading cells under confinement are presently unknown.",
+  "equations": [
+    "σᵃ=αQ−2τεQ, θ=atan2(2τ,α), σᵃ=√(α²+4τ²)R(θ/2)Q R(θ/2)ᵀ"
+  ],
+  "open_question": "Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of invading cells under confinement are presently unknown.",
+  "open_question_ko": "좁은 통로를 침범하는 섬유육종 세포 집단에서 벽을 따라 한 방향으로 흐르는 운동은 어떻게 생기는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "α=−1, τ=0, Q=diag(1,−1)이면 원식은 −Q이나 주값 아크탄젠트와 양의 크기를 쓰면 Q다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ChiralStress.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ChiralStress.lean"
+    ],
+    "certificate_script": "certificates/chiral-edge-currents-confined-201015555/verify.py",
+    "certificate_json": "certificates/chiral-edge-currents-confined-201015555/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of invading cells under confinement are presently unknown.",
+      "label_ko": "좁은 통로를 침범하는 섬유육종 세포 집단에서 벽을 따라 한 방향으로 흐르는 운동은 어떻게 생기는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB141Analysis_v1.0.0.md",
+      "note": "원문의 회전 표현에서 신장성 응력의 부호가 사라질 수 있다. 성분 두 개의 부호를 함께 쓰면 모든 비영 응력에서 원래 텐서를 복원한다. 통로의 벽 조건과 결함의 생성·정렬을 결합한 유체 방정식에서 흐름의 방향과 크기가 선택되는 과정을 증명해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "통로의 벽 조건과 결함의 생성·정렬을 결합한 유체 방정식에서 흐름의 방향과 크기가 선택되는 과정을 증명해야 한다."
+    },
+    {
+      "id": "formal141",
+      "parent": "root",
+      "label": "ChiralStress",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ChiralStress.lean",
+      "note": "크기와 행렬 회전의 항등식, 기울기 각을 유지할 때 필요한 부호, 음의 축방향 응력 반례와 축방향이 0인 경우를 증명했다."
+    },
+    {
+      "id": "check141",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chiral-edge-currents-confined-201015555/verify.py",
+      "note": "회전행렬과 응력의 네 성분, 행렬식, 반각식과 부호 반례를 점검했다."
+    },
+    {
+      "id": "analysis141",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB141Analysis_v1.0.0.md",
+      "note": "원문의 회전 표현에서 신장성 응력의 부호가 사라질 수 있다. 성분 두 개의 부호를 함께 쓰면 모든 비영 응력에서 원래 텐서를 복원한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2010.15555",
+    "upstream_url": "https://arxiv.org/abs/2010.15555",
+    "note": "원문의 회전 표현에서 신장성 응력의 부호가 사라질 수 있다. 성분 두 개의 부호를 함께 쓰면 모든 비영 응력에서 원래 텐서를 복원한다. docs/TrackB141Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "V. Yashunsky et al. (2020), Chiral edge currents in confined fibrosarcoma cells, arXiv (cond-mat.soft, physics.bio-ph)",
+      "authors": [
+        "V. Yashunsky",
+        "D. J. G. Pearce",
+        "C. Blanch-Mercader",
+        "F. Ascione",
+        "L. Giomi"
+      ],
+      "year": 2020,
+      "doi": null,
+      "arxiv": "2010.15555",
+      "url": "https://arxiv.org/abs/2010.15555",
+      "target_ref": "arXiv:2010.15555 (cond-mat.soft, physics.bio-ph)"
+    },
+    "original_question": "Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of invading cells under confinement are presently unknown.",
+    "original_statement": "Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of invading cells under confinement are presently unknown.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of invading cells under confinement are pre",
+        "label_ko": "[종양] 미해결 목표: Yet, the physical origin of this behaviour has remained elusive and the mechanisms behind the emergence of coherent flows in populations of ",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2010.15555 (arXiv:2010.15555 (cond-mat.soft, physics.bio-ph)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "2010.15555 · Eq active_stress and Fig 2b–c, tilt relation",
+    "scope": "2차원 무흔 대칭 정렬행렬, 수축·신장·영응력과 경계 부근 결함이 만드는 집단 이동을 구분한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://arxiv.org/src/2010.15555",
+    "source_sha256": "b3cf906a5062168ea107286b05595de53d83ae7d49f36cbe815401c93e4b0422",
+    "impact": {
+      "citations": 66,
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2010.15555"
+    },
+    "analysis": "docs/TrackB141Analysis_v1.0.0.md",
+    "remaining": "통로의 벽 조건과 결함의 생성·정렬을 결합한 유체 방정식에서 흐름의 방향과 크기가 선택되는 과정을 증명해야 한다.",
+    "formal_scope": "크기와 행렬 회전의 항등식, 기울기 각을 유지할 때 필요한 부호, 음의 축방향 응력 반례와 축방향이 0인 경우를 증명했다.",
+    "certificate_scope": "회전행렬과 응력의 네 성분, 행렬식, 반각식과 부호 반례를 점검했다.",
+    "study_type": "그림 2의 회전 표현에 대한 사분면 보정",
+    "reasoning": "원문의 회전 표현에서 신장성 응력의 부호가 사라질 수 있다. 성분 두 개의 부호를 함께 쓰면 모든 비영 응력에서 원래 텐서를 복원한다."
+  }
+}

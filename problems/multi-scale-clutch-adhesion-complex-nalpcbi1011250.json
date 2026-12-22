@@ -1,0 +1,154 @@
+{
+  "id": "multi-scale-clutch-adhesion-complex-nalpcbi1011250",
+  "title": "A multi-scale clutch model for adhesion complex mechanics",
+  "title_ko": "종양 침윤과 상처 회복에 관여하는 세포 접착",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Venturini C & Sáez P (2023), A multi-scale clutch model for adhesion complex mechanics, PLoS computational biology",
+    "authors": [
+      "Venturini C",
+      "Sáez P"
+    ],
+    "year": 2023,
+    "doi": "10.1371/journal.pcbi.1011250",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1011250",
+    "target_ref": "PLoS computational biology · PMID:37450544 · PMC10393167 · Eqs 1–5 and Table 1, integrin binding and substrate motion"
+  },
+  "biological_context": "Cell-matrix adhesion is a central mechanical function to a large number of phenomena in physiology and disease, including morphogenesis, wound healing, and tumor cell invasion. Today, how single cells respond to different extracellular cues has been comprehensively studied.",
+  "biological_context_ko": "새 결합이 추가돼도 바탕질 변위가 항상 커지지는 않는다. 이탈률이 힘에 따라 감소하다 증가하기 위한 정확한 초기 기울기 조건도 얻었다.",
+  "mathematical_statement": "Cell-matrix adhesion is a central mechanical function to a large number of phenomena in physiology and disease, including morphogenesis, wound healing, and tumor cell invasion. To answer this question, we develop a multi-scale computational model for adhesion complexes mechanics.",
+  "equations": [
+    "X=kD/(h+nk), r(F)=a exp(F/u)+b exp(−F/v)"
+  ],
+  "open_question": "However, how the mechanical behavior of the main individual molecules that form an adhesion complex cooperatively responds to force within the adhesion complex is still poorly understood.",
+  "open_question_ko": "세포와 바탕질이 붙는 접착 복합체에서 분자들은 힘에 어떻게 함께 반응하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단위 스프링 2개, 기질 강성 2, 변위 합 4이면 기질 변위는 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ClutchMinimum.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ClutchMinimum.lean"
+    ],
+    "certificate_script": "certificates/multi-scale-clutch-adhesion-complex-nalpcbi1011250/verify.py",
+    "certificate_json": "certificates/multi-scale-clutch-adhesion-complex-nalpcbi1011250/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, how the mechanical behavior of the main individual molecules that form an adhesion complex cooperatively responds to force within the adhesion complex is still poorly understood.",
+      "label_ko": "세포와 바탕질이 붙는 접착 복합체에서 분자들은 힘에 어떻게 함께 반응하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB141Analysis_v1.0.0.md",
+      "note": "새 결합이 추가돼도 바탕질 변위가 항상 커지지는 않는다. 이탈률이 힘에 따라 감소하다 증가하기 위한 정확한 초기 기울기 조건도 얻었다. 탈린 전개와 빈쿨린 결합의 확률 변화, 불균일 기질에서의 전체 견인력 및 종양 침윤 전달이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "탈린 전개와 빈쿨린 결합의 확률 변화, 불균일 기질에서의 전체 견인력 및 종양 침윤 전달이 남는다."
+    },
+    {
+      "id": "formal141",
+      "parent": "root",
+      "label": "ClutchMinimum",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ClutchMinimum.lean",
+      "note": "총 하중 보존, 결합 추가 시 변위가 커지는 필요충분조건과 힘 의존 이탈률 도함수의 음수 구간을 증명했다."
+    },
+    {
+      "id": "check141",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-scale-clutch-adhesion-complex-nalpcbi1011250/verify.py",
+      "note": "힘 분배식, 새 결합 전후 차이, 이탈률의 기울기·볼록성 및 수명 역수 관계를 확인했다."
+    },
+    {
+      "id": "analysis141",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB141Analysis_v1.0.0.md",
+      "note": "새 결합이 추가돼도 바탕질 변위가 항상 커지지는 않는다. 이탈률이 힘에 따라 감소하다 증가하기 위한 정확한 초기 기울기 조건도 얻었다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1011250",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1011250",
+    "note": "새 결합이 추가돼도 바탕질 변위가 항상 커지지는 않는다. 이탈률이 힘에 따라 감소하다 증가하기 위한 정확한 초기 기울기 조건도 얻었다. docs/TrackB141Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Venturini C & Sáez P (2023), A multi-scale clutch model for adhesion complex mechanics, PLoS computational biology",
+      "authors": [
+        "Venturini C",
+        "Sáez P"
+      ],
+      "year": 2023,
+      "doi": "10.1371/journal.pcbi.1011250",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1011250",
+      "target_ref": "PLoS computational biology · PMID:37450544"
+    },
+    "original_question": "However, how the mechanical behavior of the main individual molecules that form an adhesion complex cooperatively responds to force within the adhesion complex is still poorly understood.",
+    "original_statement": "Cell-matrix adhesion is a central mechanical function to a large number of phenomena in physiology and disease, including morphogenesis, wound healing, and tumor cell invasion. To answer this question, we develop a multi-scale computational model for adhesion complexes mechanics.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, how the mechanical behavior of the main individual molecules that form an adhesion complex cooperatively responds to force within the adhesion complex is still poorly unde",
+        "label_ko": "[발달] 원 논문 미해결 목표: However, how the mechanical behavior of the main individual molecules that form an adhesion complex cooperatively responds to force within t",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pcbi.1011250 (PLoS computational biology · PMID:37450544). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC10393167 · Eqs 1–5 and Table 1, integrin binding and substrate motion",
+    "scope": "각 결합 수와 기질 강성, 힘 의존 이탈률 최소점과 경계, 복합체 전체의 협력 반응을 구분한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10393167.1/PMC10393167.1.xml",
+    "source_sha256": "dc7e9d33ead2e9d2c26920cee6ebdd94a51955797f5094106e29728bdadb5c85",
+    "impact": {
+      "citations": 13,
+      "url": "https://europepmc.org/article/MED/37450544"
+    },
+    "analysis": "docs/TrackB141Analysis_v1.0.0.md",
+    "remaining": "탈린 전개와 빈쿨린 결합의 확률 변화, 불균일 기질에서의 전체 견인력 및 종양 침윤 전달이 남는다.",
+    "formal_scope": "총 하중 보존, 결합 추가 시 변위가 커지는 필요충분조건과 힘 의존 이탈률 도함수의 음수 구간을 증명했다.",
+    "certificate_scope": "힘 분배식, 새 결합 전후 차이, 이탈률의 기울기·볼록성 및 수명 역수 관계를 확인했다.",
+    "study_type": "기존 다중척도 접착 모형의 힘 분배와 전환점 재검증",
+    "reasoning": "새 결합이 추가돼도 바탕질 변위가 항상 커지지는 않는다. 이탈률이 힘에 따라 감소하다 증가하기 위한 정확한 초기 기울기 조건도 얻었다."
+  }
+}
