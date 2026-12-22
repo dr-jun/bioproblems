@@ -1,0 +1,128 @@
+{
+  "id": "comparison-cts5-risk-model-reast202203007",
+  "title": "Comparison of CTS5 risk model and 21-gene recurrence score assay in large-scale breast cancer population and combination of CTS5 and recurrence score to develop a novel nomogram for prognosis prediction",
+  "title_ko": "유방암 재발 위험 점수 두 가지의 예측력 비교",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Changjun Wang et al. (2022), Comparison of CTS5 risk model and 21-gene recurrence score assay in large-scale breast cancer population and combination of CTS5 and recurrence score to develop a novel nomogram for prognosis prediction, Breast ",
+    "authors": [
+      "Changjun Wang",
+      "Ying Xu",
+      "Yan Lin",
+      "Yidong Zhou",
+      "Feng Mao"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.breast.2022.03.007",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.breast.2022.03.007",
+    "target_ref": "Breast (Edinburgh, Scotland) · PMID:35334240 · PMC8942860 · Methods CTS5 equation and Table 2, compared with PMC6049399 combined model · Europe PMC 11회"
+  },
+  "biological_context": "Breast cancer is the most common malignancy in women. Clinical models such as Oncotype DX recurrence score (RS) and Clinical Treatment Score post-5 years (CTS5) model for survival prediction are crucial for clinical practice.",
+  "biological_context_ko": "초기·중기·후기 세 하위집단에서 두 위험 점수의 전체생존과 유방암 특이생존 판별력을 모두 비교한다. 원래 재발 사건과 대리 결과를 구별한다.",
+  "mathematical_statement": "However, it remains unclear whether CTS5 or RS would be a more powerful clinical model for recurrence risk evaluation.",
+  "equations": [
+    "CTS5=0.438n+0.988(0.093s−0.001s²+0.375g+0.017a)",
+    "s=min(size,30)"
+  ],
+  "open_question": "However, it remains unclear whether CTS5 or RS would be a more powerful clinical model for recurrence risk evaluation.",
+  "open_question_ko": "초기·중기·후기 세 하위집단에서 두 위험 점수의 전체생존과 유방암 특이생존 판별력을 모두 비교한다. 원래 재발 사건과 대리 결과를 구별한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": score 0 12 12 2 54 < 3.13 := by norm_num [score]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RecurrenceScoreDiscordance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RecurrenceScoreDiscordance.lean"
+    ],
+    "certificate_script": "certificates/comparison-cts5-risk-model-reast202203007/verify.py",
+    "certificate_json": "certificates/comparison-cts5-risk-model-reast202203007/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains unclear whether CTS5 or RS would be a more powerful clinical model for recurrence risk evaluation.",
+      "label_ko": "유방암 재발 위험 점수 두 가지의 예측력 비교",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB104Analysis_v1.0.0.md",
+      "note": "전체생존은 세 시기 모두 CTS5의 판별값이 높고, 유방암 특이생존은 후기에 21유전자 점수가 앞선다. 잘못 인쇄된 크기 항은 위험군 자체를 바꾼다. 남은 범위는 사망과 구별되는 재발 사건의 원자료로 두 예측법의 차이를 비교하고 동일 대상의 추정량 간 공분산을 확인해야 한다."
+    },
+    {
+      "id": "proof104",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "크기 항의 오식 차이, 원 개발 논문의 예와 보정 점수, 제한 구간 단조성, 후기 가중치 역전",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RecurrenceScoreDiscordance.lean",
+      "note": "크기 항의 오식 차이, 원 개발 논문의 예와 보정 점수, 제한 구간 단조성, 후기 가중치 역전"
+    },
+    {
+      "id": "certificate104",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "여섯 비교의 두 지표, 반올림 민감도, 역전점과 참조 환자 점수",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/comparison-cts5-risk-model-reast202203007/certificate.json",
+      "note": "여섯 비교의 두 지표, 반올림 민감도, 역전점과 참조 환자 점수"
+    },
+    {
+      "id": "argument104",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "전체생존은 세 시기 모두 CTS5의 판별값이 높고, 유방암 특이생존은 후기에 21유전자 점수가 앞선다. 잘못 인쇄된 크기 항은 위험군 자체를 바꾼다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB104Analysis_v1.0.0.md",
+      "note": "전체생존은 세 시기 모두 CTS5의 판별값이 높고, 유방암 특이생존은 후기에 21유전자 점수가 앞선다. 잘못 인쇄된 크기 항은 위험군 자체를 바꾼다."
+    },
+    {
+      "id": "open104",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "사망과 구별되는 재발 사건의 원자료로 두 예측법의 차이를 비교하고 동일 대상의 추정량 간 공분산을 확인해야 한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "사망과 구별되는 재발 사건의 원자료로 두 예측법의 차이를 비교하고 동일 대상의 추정량 간 공분산을 확인해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.breast.2022.03.007",
+    "upstream_url": "https://doi.org/10.1016/j.breast.2022.03.007",
+    "note": "Source-based mathematical audit. See docs/TrackB104Analysis_v1.0.0.md. 전체생존은 세 시기 모두 CTS5의 판별값이 높고, 유방암 특이생존은 후기에 21유전자 점수가 앞선다. 잘못 인쇄된 크기 항은 위험군 자체를 바꾼다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "초기·중기·후기 세 하위집단에서 두 위험 점수의 전체생존과 유방암 특이생존 판별력을 모두 비교한다. 원래 재발 사건과 대리 결과를 구별한다.",
+    "equations_checked": "CTS5=0.438n+0.988(0.093s−0.001s²+0.375g+0.017a) | s=min(size,30)",
+    "source_sha256": "c20a0dc7f2a54cebed7b522cc3d77232f9e0f4268600a552c037dea274915a4c",
+    "finding": "연구 본문의 0.093×size²를 개발 논문의 결합 모형과 대조해 0.093×size로 고쳤다. 실제 분석 코드의 오류 여부는 알 수 없다.",
+    "remaining": "사망과 구별되는 재발 사건의 원자료로 두 예측법의 차이를 비교하고 동일 대상의 추정량 간 공분산을 확인해야 한다.",
+    "argument": "docs/TrackB104Analysis_v1.0.0.md",
+    "original_status": "open",
+    "supplement_sha256": {
+      "PMC6049399.xml": "3fb87d1c938440fc72cfc0bfd1d77620026c4192d68ebe9483f7bf513b5f2be2"
+    }
+  }
+}

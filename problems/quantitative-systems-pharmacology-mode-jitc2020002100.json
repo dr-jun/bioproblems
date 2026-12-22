@@ -1,0 +1,129 @@
+{
+  "id": "quantitative-systems-pharmacology-mode-jitc2020002100",
+  "title": "Quantitative systems pharmacology model predictions for efficacy of atezolizumab and nab-paclitaxel in triple-negative breast cancer",
+  "title_ko": "삼중음성 유방암 병용치료의 반응 예측 지표",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Hanwen Wang et al. (2021), Quantitative systems pharmacology model predictions for efficacy of atezolizumab and nab-paclitaxel in triple-negative breast cancer, Journal for immunotherapy of cancer",
+    "authors": [
+      "Hanwen Wang",
+      "Huilin Ma",
+      "Richard J Sové",
+      "Leisha A Emens",
+      "Aleksander S Popel"
+    ],
+    "year": 2021,
+    "doi": "10.1136/jitc-2020-002100",
+    "arxiv": null,
+    "url": "https://doi.org/10.1136/jitc-2020-002100",
+    "target_ref": "Journal for immunotherapy of cancer · PMID:33579739 · PMC7883871 · Figs. 3–5, supplement p. 1, Cancer Module · Europe PMC 46회"
+  },
+  "biological_context": "Immune checkpoint blockade therapy has clearly shown clinical activity in patients with triple-negative breast cancer, but less than half of the patients benefit from the treatments. While a number of ongoing clinical trials are investigating different combinations of checkpoint inhibitors and chemotherapeutic agents, predictive biomarkers that identify patients most likely to benefit remains one of the major challenges.",
+  "biological_context_ko": "원문 종양·혈관 수용량과 세포독성 항을 유지하며 병용군의 반응 예측과 단독군 대비 추가 이득을 구분한다. 가상 환자의 판별 지표와 실제 환자 검증을 함께 다룬다.",
+  "mathematical_statement": "While a number of ongoing clinical trials are investigating different combinations of checkpoint inhibitors and chemotherapeutic agents, predictive biomarkers that identify patients most likely to benefit remains one of the major challenges.",
+  "equations": [
+    "Cᵢ′/Cᵢ=g log(K/C)−d−H·T²/[(T+aC)(T+bR)]",
+    "K′=k₁C·v/(v+v₅₀)−k₂K(CV)^(2/3)−k₃KA"
+  ],
+  "open_question": "While a number of ongoing clinical trials are investigating different combinations of checkpoint inhibitors and chemotherapeutic agents, predictive biomarkers that identify patients most likely to benefit remains one of the major challenges.",
+  "open_question_ko": "원문 종양·혈관 수용량과 세포독성 항을 유지하며 병용군의 반응 예측과 단독군 대비 추가 이득을 구분한다. 가상 환자의 판별 지표와 실제 환자 검증을 함께 다룬다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": immune 1 1 1 = 1/4 := by norm_num [immune]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BreastImmunePredictors.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BreastImmunePredictors.lean"
+    ],
+    "certificate_script": "certificates/quantitative-systems-pharmacology-mode-jitc2020002100/verify.py",
+    "certificate_json": "certificates/quantitative-systems-pharmacology-mode-jitc2020002100/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While a number of ongoing clinical trials are investigating different combinations of checkpoint inhibitors and chemotherapeutic agents, predictive biomarkers that identify patient",
+      "label_ko": "삼중음성 유방암 병용치료의 반응 예측 지표",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB104Analysis_v1.0.0.md",
+      "note": "다섯 지표 중 원문 가상 병용군에서는 CD4⁺ 밀도의 반응 판별력이 가장 높다. 종양 증식 부호가 바뀌는 조건과 단독요법 대비 추가 이득이 이 순위로 식별되지 않는 이유를 밝혔다. 남은 범위는 실제 환자에서 치료군 간 조건부 효과 차이와 예측 지표를 독립적으로 확인해야 한다."
+    },
+    {
+      "id": "proof104",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "면역항의 공통 배율 불변성과 단조성, 국소 감소 경계, 병용군 순위와 추가 이득의 반례",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BreastImmunePredictors.lean",
+      "note": "면역항의 공통 배율 불변성과 단조성, 국소 감소 경계, 병용군 순위와 추가 이득의 반례"
+    },
+    {
+      "id": "certificate104",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "각 세포의 탄력도, 영성장 경계, 차단을 바꿀 때의 차이, 다섯 판별 점수",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-systems-pharmacology-mode-jitc2020002100/certificate.json",
+      "note": "각 세포의 탄력도, 영성장 경계, 차단을 바꿀 때의 차이, 다섯 판별 점수"
+    },
+    {
+      "id": "argument104",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "다섯 지표 중 원문 가상 병용군에서는 CD4⁺ 밀도의 반응 판별력이 가장 높다. 종양 증식 부호가 바뀌는 조건과 단독요법 대비 추가 이득이 이 순위로 식별되지 않는 이유를 밝혔다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB104Analysis_v1.0.0.md",
+      "note": "다섯 지표 중 원문 가상 병용군에서는 CD4⁺ 밀도의 반응 판별력이 가장 높다. 종양 증식 부호가 바뀌는 조건과 단독요법 대비 추가 이득이 이 순위로 식별되지 않는 이유를 밝혔다."
+    },
+    {
+      "id": "open104",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "실제 환자에서 치료군 간 조건부 효과 차이와 예측 지표를 독립적으로 확인해야 한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 환자에서 치료군 간 조건부 효과 차이와 예측 지표를 독립적으로 확인해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1136/jitc-2020-002100",
+    "upstream_url": "https://doi.org/10.1136/jitc-2020-002100",
+    "note": "Source-based mathematical audit. See docs/TrackB104Analysis_v1.0.0.md. 다섯 지표 중 원문 가상 병용군에서는 CD4⁺ 밀도의 반응 판별력이 가장 높다. 종양 증식 부호가 바뀌는 조건과 단독요법 대비 추가 이득이 이 순위로 식별되지 않는 이유를 밝혔다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "원문 종양·혈관 수용량과 세포독성 항을 유지하며 병용군의 반응 예측과 단독군 대비 추가 이득을 구분한다. 가상 환자의 판별 지표와 실제 환자 검증을 함께 다룬다.",
+    "equations_checked": "Cᵢ′/Cᵢ=g log(K/C)−d−H·T²/[(T+aC)(T+bR)] | K′=k₁C·v/(v+v₅₀)−k₂K(CV)^(2/3)−k₃KA",
+    "source_sha256": "2221958b89601b910d15d612f42d710a59875314c30cb17a488a4697ade3a5e9",
+    "finding": "보충식의 두 면역 분수는 공통 T를 분자로 갖는다. 둘 중 하나만 쓰지 않았다. 그림 5 순위는 가상 환자에 대한 점수다.",
+    "remaining": "실제 환자에서 치료군 간 조건부 효과 차이와 예측 지표를 독립적으로 확인해야 한다.",
+    "argument": "docs/TrackB104Analysis_v1.0.0.md",
+    "original_status": "open",
+    "supplement_sha256": {
+      "jitc-2020-002100supp001.pdf": "1160623efe025cf5bee9560fa928de0595119fa69b075228da6038f2bde9d849"
+    }
+  }
+}

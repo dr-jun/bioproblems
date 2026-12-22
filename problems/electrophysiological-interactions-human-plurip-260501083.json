@@ -1,0 +1,126 @@
+{
+  "id": "electrophysiological-interactions-human-plurip-260501083",
+  "title": "Modelling the electrophysiological interactions between human pluripotent cell-derived cardiomyocyte grafts and host ventricular tissue",
+  "title_ko": "줄기세포 유래 심근 이식편과 숙주 사이의 전기 신호",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "stem-cells",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Suran Galappaththige et al. (2026), Modelling the electrophysiological interactions between human pluripotent cell-derived cardiomyocyte grafts and host ventricular tissue, arXiv:2605.01083",
+    "authors": [
+      "Suran Galappaththige",
+      "Vadim N Biktashev",
+      "Faisal J Alibhai",
+      "Michael Laflamme"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2605.01083",
+    "url": "https://arxiv.org/abs/2605.01083",
+    "target_ref": "arXiv:2605.01083 (q-bio.TO, math.NA) · 2605.01083 · Inner boundary: mathematical formulation, Tests for inner boundary approximations, 1j-exact and 2j-exact · OpenAlex 0회 (프리프린트)"
+  },
+  "biological_context": "Human pluripotent stem cell-derived cardiomyocytes (hPSC-CMs) are a promising therapy for regenerating myocardium after infarction, but their use is limited by graft-related arrhythmias that frequently occur shortly after transplantation. Experimental studies indicate that these arrhythmias can originate within the graft, which may act as an ectopic pacemaker, yet the mechanisms governing successful excitation of host tissue remain poorly understood.",
+  "biological_context_ko": "이식편·숙주의 양쪽 경계 유속과 전위 차, 1·2차원 해, 유한 두께 근사와 연결 세기에 따른 실제 숙주 흥분을 구별한다.",
+  "mathematical_statement": "Computer modelling can help here. We model the graft-host interface as an internal boundary with a defined specific conductance, allowing direct control over coupling strength in units that correspond to measurable tissue properties.",
+  "equations": [
+    "D₁∂ₙ₁V₁=S(V₂−V₁), D₂∂ₙ₂V₂=S(V₁−V₂)",
+    "1D: D₁=3/4,D₂=3,S=1",
+    "2D: J₁(j)=0"
+  ],
+  "open_question": "Experimental studies indicate that these arrhythmias can originate within the graft, which may act as an ectopic pacemaker, yet the mechanisms governing successful excitation of host tissue remain poorly understood.",
+  "open_question_ko": "이식편·숙주의 양쪽 경계 유속과 전위 차, 1·2차원 해, 유한 두께 근사와 연결 세기에 따른 실제 숙주 흥분을 구별한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": flux (3/4) (-2) (-2) = 1/2 := by norm_num [flux]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GraftInterfaceFlux.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GraftInterfaceFlux.lean"
+    ],
+    "certificate_script": "certificates/electrophysiological-interactions-human-plurip-260501083/verify.py",
+    "certificate_json": "certificates/electrophysiological-interactions-human-plurip-260501083/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Experimental studies indicate that these arrhythmias can originate within the graft, which may act as an ectopic pacemaker, yet the mechanisms governing successful excitation of ho",
+      "label_ko": "줄기세포 유래 심근 이식편과 숙주 사이의 전기 신호",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB104Analysis_v1.0.0.md",
+      "note": "이식편 경계의 검산용 해 두 개가 인쇄된 조건을 만족하지 않는다. 1차원은 오른쪽 진폭을 절반으로, 2차원은 바깥 확산계수를 4/j²으로 두면 두 경계 유속과 내부 방정식이 함께 맞는다. 남은 범위는 비선형 이온 전류를 포함하는 실제 이식편과 숙주에서 흥분이 전달되는 경계 및 전도도 범위를 다시 검증해야 한다."
+    },
+    {
+      "id": "proof104",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "두 유속의 잔차와 진폭의 유일한 보정, 반지름 감쇠율의 모순 및 보정, 계면 에너지 소산",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GraftInterfaceFlux.lean",
+      "note": "두 유속의 잔차와 진폭의 유일한 보정, 반지름 감쇠율의 모순 및 보정, 계면 에너지 소산"
+    },
+    {
+      "id": "certificate104",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "코사인 해의 내부와 외곽 미분, 계면 잔차, 베셀 방정식과 보정 유속, 첫 근의 수치 괄호",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/electrophysiological-interactions-human-plurip-260501083/certificate.json",
+      "note": "코사인 해의 내부와 외곽 미분, 계면 잔차, 베셀 방정식과 보정 유속, 첫 근의 수치 괄호"
+    },
+    {
+      "id": "argument104",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "이식편 경계의 검산용 해 두 개가 인쇄된 조건을 만족하지 않는다. 1차원은 오른쪽 진폭을 절반으로, 2차원은 바깥 확산계수를 4/j²으로 두면 두 경계 유속과 내부 방정식이 함께 맞는다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB104Analysis_v1.0.0.md",
+      "note": "이식편 경계의 검산용 해 두 개가 인쇄된 조건을 만족하지 않는다. 1차원은 오른쪽 진폭을 절반으로, 2차원은 바깥 확산계수를 4/j²으로 두면 두 경계 유속과 내부 방정식이 함께 맞는다."
+    },
+    {
+      "id": "open104",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "비선형 이온 전류를 포함하는 실제 이식편과 숙주에서 흥분이 전달되는 경계 및 전도도 범위를 다시 검증해야 한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "비선형 이온 전류를 포함하는 실제 이식편과 숙주에서 흥분이 전달되는 경계 및 전도도 범위를 다시 검증해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2605.01083",
+    "upstream_url": "https://arxiv.org/abs/2605.01083",
+    "note": "Source-based mathematical audit. See docs/TrackB104Analysis_v1.0.0.md. 이식편 경계의 검산용 해 두 개가 인쇄된 조건을 만족하지 않는다. 1차원은 오른쪽 진폭을 절반으로, 2차원은 바깥 확산계수를 4/j²으로 두면 두 경계 유속과 내부 방정식이 함께 맞는다."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "이식편·숙주의 양쪽 경계 유속과 전위 차, 1·2차원 해, 유한 두께 근사와 연결 세기에 따른 실제 숙주 흥분을 구별한다.",
+    "equations_checked": "D₁∂ₙ₁V₁=S(V₂−V₁), D₂∂ₙ₂V₂=S(V₁−V₂) | 1D: D₁=3/4,D₂=3,S=1 | 2D: J₁(j)=0",
+    "source_sha256": "222028dc03bd95a6c25f7df0b332b0111e3782ed427a85a9d4d6882c685b59a6",
+    "finding": "프리프린트 1j-exact 및 2j-exact의 매개변수와 인쇄해가 양립하지 않는다. 보정은 명시한 나머지 계수를 보존한 수학적 수정이다.",
+    "remaining": "비선형 이온 전류를 포함하는 실제 이식편과 숙주에서 흥분이 전달되는 경계 및 전도도 범위를 다시 검증해야 한다.",
+    "argument": "docs/TrackB104Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}
