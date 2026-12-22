@@ -1,0 +1,150 @@
+{
+  "id": "predicting-individual-specific-cardiot-har20231158222",
+  "title": "Predicting individual-specific cardiotoxicity responses induced by tyrosine kinase inhibitors",
+  "title_ko": "항암제에 따른 유도만능줄기세포 유래 심근의 독성 차이",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jaehee V Shim et al. (2023), Predicting individual-specific cardiotoxicity responses induced by tyrosine kinase inhibitors, Frontiers in pharmacology",
+    "authors": [
+      "Jaehee V Shim",
+      "Yuguang Xiong",
+      "Priyanka Dhanan",
+      "Rafael Dariolli",
+      "Evren U Azeloglu"
+    ],
+    "year": 2023,
+    "doi": "10.3389/fphar.2023.1158222",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2023.1158222",
+    "target_ref": "Frontiers in pharmacology · PMID:37101545 · PMC10123273 · Methods, Mathematical modeling, Table 2, Scale Factor and Gion_new equations"
+  },
+  "biological_context": "Introduction: Tyrosine kinase inhibitor drugs (TKIs) are highly effective cancer drugs, yet many TKIs are associated with various forms of cardiotoxicity. The mechanisms underlying these drug-induced adverse events remain poorly understood.",
+  "biological_context_ko": "같은 유전자별 변화율도 공여자별 기저 발현 비중이 다르면 전도도 변화 방향이 뒤집힌다. 총발현량 하나로 개별 이온통로의 반응을 역산할 수 없다.",
+  "mathematical_statement": "Drug-induced changes in gene expression were quantified using mRNA-seq, changes in gene expression were integrated into a mechanistic mathematical model of electrophysiology and contraction, and simulation results were used to predict physiological outcomes.",
+  "equations": [
+    "S=ΣY_TKI/ΣY_CTRL, Gion_new=Gion_default S"
+  ],
+  "open_question": "The mechanisms underlying these drug-induced adverse events remain poorly understood.",
+  "open_question_ko": "두 공여자와 26개 티로신 인산화효소 억제제의 발현량을 전도도로 변환하는 과정에서 보존되는 차이와 소실되는 정보, 심장 독성 기전의 식별성을 따진다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 유전자의 변화율이 2와 1/2일 때 기저 비중 3대1과 1대3은 배율 13/8과 7/8을 만든다. 관측값과 구분한 수학 예시다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TkiChannelAggregation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TkiChannelAggregation.lean"
+    ],
+    "certificate_script": "certificates/predicting-individual-specific-cardiot-har20231158222/verify.py",
+    "certificate_json": "certificates/predicting-individual-specific-cardiot-har20231158222/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The mechanisms underlying these drug-induced adverse events remain poorly understood.",
+      "label_ko": "두 공여자와 26개 티로신 인산화효소 억제제의 발현량을 전도도로 변환하는 과정에서 보존되는 차이와 소실되는 정보, 심장 독성 기전의 식별성을 따진다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "같은 유전자별 변화율도 공여자별 기저 발현 비중이 다르면 전도도 변화 방향이 뒤집힌다. 총발현량 하나로 개별 이온통로의 반응을 역산할 수 없다. 발현량에서 실제 전류·수축으로 이어지는 변환과 직접 약물 차단의 기여를 공여자별 측정에서 분리해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TkiChannelAggregation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TkiChannelAggregation.lean",
+      "note": "배율의 상하한, 합으로 사라지는 변화 방향, 공통 배율 불변성, 공여자 간 역전, 발현 오차의 전파"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predicting-individual-specific-cardiot-har20231158222/verify.py",
+      "note": "대조군 발현량에 따른 가중 평균, 양 끝값과의 차이, 미분 민감도 및 두 공여자 예시를 검산했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "같은 유전자별 변화율도 공여자별 기저 발현 비중이 다르면 전도도 변화 방향이 뒤집힌다. 총발현량 하나로 개별 이온통로의 반응을 역산할 수 없다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "발현량에서 실제 전류·수축으로 이어지는 변환과 직접 약물 차단의 기여를 공여자별 측정에서 분리해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2023.1158222",
+    "upstream_url": "https://doi.org/10.3389/fphar.2023.1158222",
+    "note": "같은 유전자별 변화율도 공여자별 기저 발현 비중이 다르면 전도도 변화 방향이 뒤집힌다. 총발현량 하나로 개별 이온통로의 반응을 역산할 수 없다. docs/TrackB157Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jaehee V Shim et al. (2023), Predicting individual-specific cardiotoxicity responses induced by tyrosine kinase inhibitors, Frontiers in pharmacology",
+      "authors": [
+        "Jaehee V Shim",
+        "Yuguang Xiong",
+        "Priyanka Dhanan",
+        "Rafael Dariolli",
+        "Evren U Azeloglu"
+      ],
+      "year": 2023,
+      "doi": "10.3389/fphar.2023.1158222",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2023.1158222",
+      "target_ref": "Frontiers in pharmacology · PMID:37101545"
+    },
+    "original_question": "The mechanisms underlying these drug-induced adverse events remain poorly understood.",
+    "original_statement": "Drug-induced changes in gene expression were quantified using mRNA-seq, changes in gene expression were integrated into a mechanistic mathematical model of electrophysiology and contraction, and simulation results were used to predict physiological outcomes.",
+    "location": "PMC10123273 · Methods, Mathematical modeling, Table 2, Scale Factor and Gion_new equations",
+    "scope": "두 공여자와 26개 티로신 인산화효소 억제제의 발현량을 전도도로 변환하는 과정에서 보존되는 차이와 소실되는 정보, 심장 독성 기전의 식별성을 따진다.",
+    "source_sha256": "40162307412d05159e5f7ada602f0aaa73a263edc2449f12f65d24c548732b0b",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10123273/",
+    "impact": {
+      "citations": 12,
+      "url": "https://europepmc.org/article/MED/37101545"
+    },
+    "analysis": "docs/TrackB157Analysis_v1.0.0.md",
+    "remaining": "발현량에서 실제 전류·수축으로 이어지는 변환과 직접 약물 차단의 기여를 공여자별 측정에서 분리해야 한다.",
+    "formal_scope": "배율의 상하한, 합으로 사라지는 변화 방향, 공통 배율 불변성, 공여자 간 역전, 발현 오차의 전파",
+    "certificate_scope": "대조군 발현량에 따른 가중 평균, 양 끝값과의 차이, 미분 민감도 및 두 공여자 예시를 검산했다.",
+    "study_type": "원문 심근 모형의 측정 가능 범위 재검증",
+    "reasoning": "같은 유전자별 변화율도 공여자별 기저 발현 비중이 다르면 전도도 변화 방향이 뒤집힌다. 총발현량 하나로 개별 이온통로의 반응을 역산할 수 없다.",
+    "bucket": "stem_cell"
+  }
+}

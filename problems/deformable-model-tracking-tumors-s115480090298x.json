@@ -1,0 +1,137 @@
+{
+  "id": "deformable-model-tracking-tumors-s115480090298x",
+  "title": "A deformable model for tracking tumors across consecutive imaging studies",
+  "title_ko": "간 종양 위치 추적에서 경계 변위와 조직 물성의 영향",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Gabriela Niculescu et al. (2009), A deformable model for tracking tumors across consecutive imaging studies, International journal of computer assisted radiology and surgery",
+    "authors": [
+      "Gabriela Niculescu",
+      "John L Nosher",
+      "M D Benjamin Schneider",
+      "David J Foran"
+    ],
+    "year": 2009,
+    "doi": "10.1007/s11548-009-0298-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11548-009-0298-x",
+    "target_ref": "International journal of computer assisted radiology and surgery · PMID:19774096 · PMC2747734 · Methods, Finite element method, Results and registration error"
+  },
+  "biological_context": "A deformable registration technique was developed and evaluated to track and quantify tumor response to radiofrequency ablation for patients with liver malignancies. The method uses the combined power of global and local alignment of pre- and post-treatment computed tomography image data sets.",
+  "biological_context_ko": "표면 변위를 모두 고정하고 외력이 없으면 균질한 조직의 탄성계수 공통 배율이 종양 위치에서 정확히 소거된다. 푸아송비는 남고, 같은 경계 변위라도 위치를 바꾸는 예를 논문이 제시한 범위 안에서 구했다.",
+  "mathematical_statement": "Using this framework, the major challenge for tracking tumor location is not the tissue mechanical properties for FEM modeling but rather the evaluation of boundary conditions.",
+  "equations": [
+    "Π=½uᵀKu−fᵀu, dᵢ=‖c_dest,i−c_deform,i‖"
+  ],
+  "open_question": "Using this framework, the major challenge for tracking tumor location is not the tissue mechanical properties for FEM modeling but rather the evaluation of boundary conditions.",
+  "open_question_ko": "탄성 유한요소에서 경계조건이 종양 위치를 결정하고 재료 영향이 작다는 주장의 범위를 변위 경계, 체적력, 물성 배율·비율, 강체 모드와 관측 오차까지 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "8개 사면체에서 탄성 상수의 비 λ/μ가 10과 23이면 푸아송비가 각각 5/11과 23/48이다. 같은 표면 변위 d에 대한 중심 변위 차이는 13d/189다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LiverBoundaryTransfer.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LiverBoundaryTransfer.lean"
+    ],
+    "certificate_script": "certificates/deformable-model-tracking-tumors-s115480090298x/verify.py",
+    "certificate_json": "certificates/deformable-model-tracking-tumors-s115480090298x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using this framework, the major challenge for tracking tumor location is not the tissue mechanical properties for FEM modeling but rather the evaluation of boundary conditions.",
+      "label_ko": "탄성 유한요소에서 경계조건이 종양 위치를 결정하고 재료 영향이 작다는 주장의 범위를 변위 경계, 체적력, 물성 배율·비율, 강체 모드와 관측 오차까지 검토한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "표면 변위를 모두 고정하고 외력이 없으면 균질한 조직의 탄성계수 공통 배율이 종양 위치에서 정확히 소거된다. 푸아송비는 남고, 같은 경계 변위라도 위치를 바꾸는 예를 논문이 제시한 범위 안에서 구했다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "LiverBoundaryTransfer",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LiverBoundaryTransfer.lean",
+      "note": "에너지 부호 반례·최솟값, 일반 선형계의 공통 배율 소거, 단순 격자의 오차 경계, 팔면체 절점과 물성 차이"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/deformable-model-tracking-tumors-s115480090298x/verify.py",
+      "note": "8개 사면체의 응력을 모두 합산해 중심 평형을 계산하고 강체 이동, 하중과 물성 대비를 검산했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "표면 변위를 모두 고정하고 외력이 없으면 균질한 조직의 탄성계수 공통 배율이 종양 위치에서 정확히 소거된다. 푸아송비는 남고, 같은 경계 변위라도 위치를 바꾸는 예를 논문이 제시한 범위 안에서 구했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s11548-009-0298-x",
+    "upstream_url": "https://doi.org/10.1007/s11548-009-0298-x",
+    "note": "표면 변위를 모두 고정하고 외력이 없으면 균질한 조직의 탄성계수 공통 배율이 종양 위치에서 정확히 소거된다. 푸아송비는 남고, 같은 경계 변위라도 위치를 바꾸는 예를 논문이 제시한 범위 안에서 구했다. docs/TrackB157Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gabriela Niculescu et al. (2009), A deformable model for tracking tumors across consecutive imaging studies, International journal of computer assisted radiology and surgery",
+      "authors": [
+        "Gabriela Niculescu",
+        "John L Nosher",
+        "M D Benjamin Schneider",
+        "David J Foran"
+      ],
+      "year": 2009,
+      "doi": "10.1007/s11548-009-0298-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s11548-009-0298-x",
+      "target_ref": "International journal of computer assisted radiology and surgery · PMID:19774096"
+    },
+    "original_question": "Using this framework, the major challenge for tracking tumor location is not the tissue mechanical properties for FEM modeling but rather the evaluation of boundary conditions.",
+    "original_statement": "Using this framework, the major challenge for tracking tumor location is not the tissue mechanical properties for FEM modeling but rather the evaluation of boundary conditions.",
+    "location": "PMC2747734 · Methods, Finite element method, Results and registration error",
+    "scope": "탄성 유한요소에서 경계조건이 종양 위치를 결정하고 재료 영향이 작다는 주장의 범위를 변위 경계, 체적력, 물성 배율·비율, 강체 모드와 관측 오차까지 검토한다.",
+    "source_sha256": "9cb46202d0fc25851fca5b47b47b1bc920d0619f5d51b0f9ed3a78586ff0312d",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2747734/",
+    "impact": {
+      "citations": 5,
+      "url": "https://europepmc.org/article/MED/19774096"
+    },
+    "analysis": "docs/TrackB157Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "에너지 부호 반례·최솟값, 일반 선형계의 공통 배율 소거, 단순 격자의 오차 경계, 팔면체 절점과 물성 차이",
+    "certificate_scope": "8개 사면체의 응력을 모두 합산해 중심 평형을 계산하고 강체 이동, 하중과 물성 대비를 검산했다.",
+    "study_type": "본문에서 명시한 선형·등방·변위 경계 유한요소 결과의 재검증",
+    "reasoning": "표면 변위를 모두 고정하고 외력이 없으면 균질한 조직의 탄성계수 공통 배율이 종양 위치에서 정확히 소거된다. 푸아송비는 남고, 같은 경계 변위라도 위치를 바꾸는 예를 논문이 제시한 범위 안에서 구했다.",
+    "bucket": "drug_pharma"
+  }
+}

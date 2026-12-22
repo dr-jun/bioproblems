@@ -1,0 +1,145 @@
+{
+  "id": "system-strategies-p53-recovery-ietsyb20170025",
+  "title": "System-based strategies for p53 recovery",
+  "title_ko": "종양 억제 단백질 p53의 진동과 약물 제어",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Azam MR et al. (2018), System-based strategies for p53 recovery, IET systems biology",
+    "authors": [
+      "Azam MR",
+      "Fazal S",
+      "Ullah M",
+      "Bhatti AI"
+    ],
+    "year": 2018,
+    "doi": "10.1049/iet-syb.2017.0025",
+    "arxiv": null,
+    "url": "https://doi.org/10.1049/iet-syb.2017.0025",
+    "target_ref": "IET systems biology · PMID:29745903 · PMC8687347 · Table 1, Eqs. (1)–(15), Figs. 11–13, Hopf bifurcation"
+  },
+  "biological_context": "The authors have proposed a systems theory-based novel drug design approach for the p53 pathway. The pathway is taken as a dynamic system represented by ordinary differential equations-based mathematical model.",
+  "biological_context_ko": "표 1과 식 (1)–(4)에서 γ만 바꿀 때 진동이 시작되는 국소 분기점은 0.27849122와 0.27849123 사이다. 논문이 제시한 0.25815에서는 평형이 안정하다. δ만 바꾸는 두 번째 분기점도 격리했다.",
+  "mathematical_statement": "The pathway is taken as a dynamic system represented by ordinary differential equations-based mathematical model. Using control engineering practices, the system analysis and subsequent controller design is performed for the re-activation of wild-type p53. p53 revival is discussed for both modes of operation, i.e. the sustained and oscillatory.",
+  "equations": [
+    "p′=σ−αp−k_f pm+(k_b+γ)c, r′=k_t p²−βr, m′=k_tl r−k_f pm+(k_b+δ)c−γm, c′=k_f pm−(k_b+δ+γ)c"
+  ],
+  "open_question": "Bifurcation analysis is also performed on the p53 model to see the conditions for p53 oscillation.",
+  "open_question_ko": "고정점과 감쇠·지속 진동을 구분하고 명시한 계수의 호프 분기, 정상 복원과 진동 복원에 쓰인 약물 제어식의 부호와 특이점을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표의 계수로는 보고한 두 목표점이 모두 평형식을 만족하지 않는다. δ=11에서 γ 임계점의 각진동수는 1.928과 1.929 사이이고 γ=0.2에서 δ 임계점은 5.5460418과 5.5460419 사이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/P53RecoveryHopf.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/P53RecoveryHopf.lean"
+    ],
+    "certificate_script": "certificates/system-strategies-p53-recovery-ietsyb20170025/verify.py",
+    "certificate_json": "certificates/system-strategies-p53-recovery-ietsyb20170025/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bifurcation analysis is also performed on the p53 model to see the conditions for p53 oscillation.",
+      "label_ko": "고정점과 감쇠·지속 진동을 구분하고 명시한 계수의 호프 분기, 정상 복원과 진동 복원에 쓰인 약물 제어식의 부호와 특이점을 검토한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "표 1과 식 (1)–(4)에서 γ만 바꿀 때 진동이 시작되는 국소 분기점은 0.27849122와 0.27849123 사이다. 논문이 제시한 0.25815에서는 평형이 안정하다. δ만 바꾸는 두 번째 분기점도 격리했다. 두 계수를 함께 바꾸는 경우의 전역 진동과 지속 시간, 비음 약물 입력을 포함한 폐루프 전체의 수렴과 실제 도달 범위가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "P53RecoveryHopf",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/P53RecoveryHopf.lean",
+      "note": "평형 수지와 양근의 유일성, 인쇄 수치의 불일치, 특성다항식의 임계 인수, 오차 도함수의 부호와 분모 보정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/system-strategies-p53-recovery-ietsyb20170025/verify.py",
+      "note": "정확한 소거식과 실근 개수, 분기 양쪽의 안정성 부호를 검증했다. 두 단면에서 별도 구간 연산으로 첫 리아푸노프 계수의 음수 부호를 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "표 1과 식 (1)–(4)에서 γ만 바꿀 때 진동이 시작되는 국소 분기점은 0.27849122와 0.27849123 사이다. 논문이 제시한 0.25815에서는 평형이 안정하다. δ만 바꾸는 두 번째 분기점도 격리했다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "두 계수를 함께 바꾸는 경우의 전역 진동과 지속 시간, 비음 약물 입력을 포함한 폐루프 전체의 수렴과 실제 도달 범위가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1049/iet-syb.2017.0025",
+    "upstream_url": "https://doi.org/10.1049/iet-syb.2017.0025",
+    "note": "표 1과 식 (1)–(4)에서 γ만 바꿀 때 진동이 시작되는 국소 분기점은 0.27849122와 0.27849123 사이다. 논문이 제시한 0.25815에서는 평형이 안정하다. δ만 바꾸는 두 번째 분기점도 격리했다. docs/TrackB157Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Azam MR et al. (2018), System-based strategies for p53 recovery, IET systems biology",
+      "authors": [
+        "Azam MR",
+        "Fazal S",
+        "Ullah M",
+        "Bhatti AI"
+      ],
+      "year": 2018,
+      "doi": "10.1049/iet-syb.2017.0025",
+      "arxiv": null,
+      "url": "https://doi.org/10.1049/iet-syb.2017.0025",
+      "target_ref": "IET systems biology · PMID:29745903"
+    },
+    "original_question": "Bifurcation analysis is also performed on the p53 model to see the conditions for p53 oscillation.",
+    "original_statement": "The pathway is taken as a dynamic system represented by ordinary differential equations-based mathematical model. Using control engineering practices, the system analysis and subsequent controller design is performed for the re-activation of wild-type p53. p53 revival is discussed for both modes of operation, i.e. the sustained and oscillatory.",
+    "location": "PMC8687347 · Table 1, Eqs. (1)–(15), Figs. 11–13, Hopf bifurcation",
+    "scope": "고정점과 감쇠·지속 진동을 구분하고 명시한 계수의 호프 분기, 정상 복원과 진동 복원에 쓰인 약물 제어식의 부호와 특이점을 검토한다.",
+    "source_sha256": "3e77948cbb6abcab3346798fad56019686b9e32de17aafab95fecdf7efdd000e",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8687347/",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/29745903"
+    },
+    "analysis": "docs/TrackB157Analysis_v1.0.0.md",
+    "remaining": "두 계수를 함께 바꾸는 경우의 전역 진동과 지속 시간, 비음 약물 입력을 포함한 폐루프 전체의 수렴과 실제 도달 범위가 남는다.",
+    "formal_scope": "평형 수지와 양근의 유일성, 인쇄 수치의 불일치, 특성다항식의 임계 인수, 오차 도함수의 부호와 분모 보정",
+    "certificate_scope": "정확한 소거식과 실근 개수, 분기 양쪽의 안정성 부호를 검증했다. 두 단면에서 별도 구간 연산으로 첫 리아푸노프 계수의 음수 부호를 확인했다.",
+    "study_type": "기존 호프 분기 계산 보정과 별도 국소 안정성 판정",
+    "reasoning": "표 1과 식 (1)–(4)에서 γ만 바꿀 때 진동이 시작되는 국소 분기점은 0.27849122와 0.27849123 사이다. 논문이 제시한 0.25815에서는 평형이 안정하다. δ만 바꾸는 두 번째 분기점도 격리했다.",
+    "bucket": "drug_pharma"
+  }
+}

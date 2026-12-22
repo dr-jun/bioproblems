@@ -1,0 +1,149 @@
+{
+  "id": "oral-bioavailability-metabolism-midazo-i101002cpt1890",
+  "title": "The Oral Bioavailability and Metabolism of Midazolam in Stable Critically Ill Children: A Pharmacokinetic Microtracing Study",
+  "title_ko": "소아 미다졸람의 경구 흡수와 두 대사체의 체내 노출",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Bianca D van Groen et al. (2021), The Oral Bioavailability and Metabolism of Midazolam in Stable Critically Ill Children: A Pharmacokinetic Microtracing Study, Clinical pharmacology and therapeutics",
+    "authors": [
+      "Bianca D van Groen",
+      "Elke H J Krekels",
+      "Miriam G Mooij",
+      "Esther van Duijn",
+      "Wouter H J Vaes"
+    ],
+    "year": 2021,
+    "doi": "10.1002/cpt.1890",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/cpt.1890",
+    "target_ref": "Clinical pharmacology and therapeutics · PMID:32403162 · PMC7818442 · Population pharmacokinetics, Tables 2–3, Fig. 3, Discussion"
+  },
+  "biological_context": "Midazolam is metabolized by the developmentally regulated intestinal and hepatic drug-metabolizing enzyme cytochrome P450 (CYP) 3A4/5. It is frequently administered orally to children, yet knowledge is lacking on the oral bioavailability in term neonates up until 1 year of age.",
+  "biological_context_ko": "표의 경구 생체이용률 식은 그대로 계산하면 모든 개인에게 같은 값을 준다. 개체차를 넣은 식과 관측 종료 이후의 면적 조건을 구했다. 두 대사체의 농도 곡선 아래 면적만으로 생성과 소실을 각각 추정할 수 없다.",
+  "mathematical_statement": "Furthermore, the dispositions of the major metabolites 1-OH-midazolam (OHM) and 1-OH-midazolam-glucuronide (OHMG) after oral administration are largely unknown for the entire pediatric age span.",
+  "equations": [
+    "Fᵢ=exp(log(F/(1−F)))/(1+exp(log(F/(1−F)))), CLᵢ=CL₅(W/5)^0.92, Vᵢ=V₅(W/5)^1.16"
+  ],
+  "open_question": "Furthermore, the dispositions of the major metabolites 1-OH-midazolam (OHM) and 1-OH-midazolam-glucuronide (OHMG) after oral administration are largely unknown for the entire pediatric age span.",
+  "open_question_ko": "소아의 전 연령에서 경구 투여 뒤 두 대사체의 생성과 소실을 노출량과 구별한다. 몸무게 의존성, 생체이용률 개체차와 관측 중단을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "전형값 0.66에서 오즈의 개별 배율이 2면 보정 생체이용률은 66/83이다. 보고된 개인 최솟값과 최댓값은 0.25, 0.85이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PediatricMetaboliteExposure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PediatricMetaboliteExposure.lean"
+    ],
+    "certificate_script": "certificates/oral-bioavailability-metabolism-midazo-i101002cpt1890/verify.py",
+    "certificate_json": "certificates/oral-bioavailability-metabolism-midazo-i101002cpt1890/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Furthermore, the dispositions of the major metabolites 1-OH-midazolam (OHM) and 1-OH-midazolam-glucuronide (OHMG) after oral administration are largely unknown for the entire pediatric age span.",
+      "label_ko": "소아의 전 연령에서 경구 투여 뒤 두 대사체의 생성과 소실을 노출량과 구별한다. 몸무게 의존성, 생체이용률 개체차와 관측 중단을 포함한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "표의 경구 생체이용률 식은 그대로 계산하면 모든 개인에게 같은 값을 준다. 개체차를 넣은 식과 관측 종료 이후의 면적 조건을 구했다. 두 대사체의 농도 곡선 아래 면적만으로 생성과 소실을 각각 추정할 수 없다. 연령 전 구간에서 생성·소실 경로와 개인차를 구별하는 자료가 필요하다. 두 번째 대사체는 마지막 관측까지 43명, 무한대까지의 면적 추정에는 22명만 포함됐다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PediatricMetaboliteExposure",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PediatricMetaboliteExposure.lean",
+      "note": "인쇄식의 상수화, 개체차를 포함한 식과 단조성, 농도 시간 적분과 꼬리의 상한 및 서로 다른 대사 모수의 동등성"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/oral-bioavailability-metabolism-midazo-i101002cpt1890/verify.py",
+      "note": "로그 오즈 변화, 체중 지수, 두 대사체의 적분 불변성과 분석에 포함된 표본 수를 대조했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "표의 경구 생체이용률 식은 그대로 계산하면 모든 개인에게 같은 값을 준다. 개체차를 넣은 식과 관측 종료 이후의 면적 조건을 구했다. 두 대사체의 농도 곡선 아래 면적만으로 생성과 소실을 각각 추정할 수 없다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "연령 전 구간에서 생성·소실 경로와 개인차를 구별하는 자료가 필요하다. 두 번째 대사체는 마지막 관측까지 43명, 무한대까지의 면적 추정에는 22명만 포함됐다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/cpt.1890",
+    "upstream_url": "https://doi.org/10.1002/cpt.1890",
+    "note": "표의 경구 생체이용률 식은 그대로 계산하면 모든 개인에게 같은 값을 준다. 개체차를 넣은 식과 관측 종료 이후의 면적 조건을 구했다. 두 대사체의 농도 곡선 아래 면적만으로 생성과 소실을 각각 추정할 수 없다. docs/TrackB157Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Bianca D van Groen et al. (2021), The Oral Bioavailability and Metabolism of Midazolam in Stable Critically Ill Children: A Pharmacokinetic Microtracing Study, Clinical pharmacology and therapeutics",
+      "authors": [
+        "Bianca D van Groen",
+        "Elke H J Krekels",
+        "Miriam G Mooij",
+        "Esther van Duijn",
+        "Wouter H J Vaes"
+      ],
+      "year": 2021,
+      "doi": "10.1002/cpt.1890",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/cpt.1890",
+      "target_ref": "Clinical pharmacology and therapeutics · PMID:32403162"
+    },
+    "original_question": "Furthermore, the dispositions of the major metabolites 1-OH-midazolam (OHM) and 1-OH-midazolam-glucuronide (OHMG) after oral administration are largely unknown for the entire pediatric age span.",
+    "original_statement": "Furthermore, the dispositions of the major metabolites 1-OH-midazolam (OHM) and 1-OH-midazolam-glucuronide (OHMG) after oral administration are largely unknown for the entire pediatric age span.",
+    "location": "PMC7818442 · Population pharmacokinetics, Tables 2–3, Fig. 3, Discussion",
+    "scope": "소아의 전 연령에서 경구 투여 뒤 두 대사체의 생성과 소실을 노출량과 구별한다. 몸무게 의존성, 생체이용률 개체차와 관측 중단을 포함한다.",
+    "source_sha256": "0bbebc40a39cb8bcd5670ead1abb12522ae5512833000cfbc7ea1bfcad809a06",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7818442/",
+    "impact": {
+      "citations": 24,
+      "url": "https://europepmc.org/article/MED/32403162"
+    },
+    "analysis": "docs/TrackB157Analysis_v1.0.0.md",
+    "remaining": "연령 전 구간에서 생성·소실 경로와 개인차를 구별하는 자료가 필요하다. 두 번째 대사체는 마지막 관측까지 43명, 무한대까지의 면적 추정에는 22명만 포함됐다.",
+    "formal_scope": "인쇄식의 상수화, 개체차를 포함한 식과 단조성, 농도 시간 적분과 꼬리의 상한 및 서로 다른 대사 모수의 동등성",
+    "certificate_scope": "로그 오즈 변화, 체중 지수, 두 대사체의 적분 불변성과 분석에 포함된 표본 수를 대조했다.",
+    "study_type": "기존 집단 약동학 표의 누락 가능성과 대사체 노출의 한계",
+    "reasoning": "표의 경구 생체이용률 식은 그대로 계산하면 모든 개인에게 같은 값을 준다. 개체차를 넣은 식과 관측 종료 이후의 면적 조건을 구했다. 두 대사체의 농도 곡선 아래 면적만으로 생성과 소실을 각각 추정할 수 없다.",
+    "bucket": "drug_pharma"
+  }
+}

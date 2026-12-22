@@ -1,0 +1,135 @@
+{
+  "id": "propensity-score-matching-after-multiple-i101002sim9658",
+  "title": "Propensity score matching after multiple imputation when a confounder has missing data",
+  "title_ko": "폐암 치료 연구에서 성향점수 짝짓기와 효과 추정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Ségalas C et al. (2023), Propensity score matching after multiple imputation when a confounder has missing data, Statistics in medicine",
+    "authors": [
+      "Ségalas C",
+      "Leyrat C",
+      "Carpenter JR",
+      "Williamson E"
+    ],
+    "year": 2023,
+    "doi": "10.1002/sim.9658",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.9658",
+    "target_ref": "Statistics in medicine · PMID:36695043 · PMC10946973 · §§2.1–2.3, multiple imputation, §4 Application and Figure 4"
+  },
+  "biological_context": "One of the main challenges when using observational data for causal inference is the presence of confounding. A classic approach to account for confounding is the use of propensity score techniques that provide consistent estimators of the causal treatment effect under four common identifiability assumptions for causal effects, including that of no unmeasured confounding.",
+  "biological_context_ko": "논문이 명시한 네 가정만으로는 대조군 재사용을 금지한 일대일 성향점수 짝짓기가 처치군 전체의 평균 효과를 일관되게 추정하지 못한다. 참값이 1/4인데 추정치가 1/2로 수렴하는 반례를 구성했다.",
+  "mathematical_statement": "A classic approach to account for confounding is the use of propensity score techniques that provide consistent estimators of the causal treatment effect under four common identifiability assumptions for causal effects, including that of no unmeasured confounding.",
+  "equations": [
+    "ATT=E(Y¹−Y⁰ given Z=1), e(X)=P(Z=1 given X), Vᴿ=W̃+(1+1/M)B̃−(1+1/R)U"
+  ],
+  "open_question": "A classic approach to account for confounding is the use of propensity score techniques that provide consistent estimators of the causal treatment effect under four common identifiability assumptions for causal effects, including that of no unmeasured confounding.",
+  "open_question_ko": "환자 간 간섭 없음, 일관성, 양성성 및 조건부 교환가능성이 원문의 추정 성향점수 1대1 짝짓기에 충분한지 검토한다. 처치군 평균 효과와 모집단 효과, 재사용 여부와 허용 폭, 결측 대체 후 분산 규칙을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기저 특성을 두 집단으로 나누고 처치·대조 질량을 각각 3 대 1과 1 대 7로 잡는다. 성향점수가 정확해도 대조군 부족 때문에 짝지은 처치군의 구성이 달라진다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MatchedTreatmentConsistency.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MatchedTreatmentConsistency.lean"
+    ],
+    "certificate_script": "certificates/propensity-score-matching-after-multiple-i101002sim9658/verify.py",
+    "certificate_json": "certificates/propensity-score-matching-after-multiple-i101002sim9658/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A classic approach to account for confounding is the use of propensity score techniques that provide consistent estimators of the causal treatment effect under four common identifiability assumptions for causal effects, including that of no unmeasured confounding.",
+      "label_ko": "환자 간 간섭 없음, 일관성, 양성성 및 조건부 교환가능성이 원문의 추정 성향점수 1대1 짝짓기에 충분한지 검토한다. 처치군 평균 효과와 모집단 효과, 재사용 여부와 허용 폭, 결측 대체 후 분산 규칙을 구분한다.",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "논문이 명시한 네 가정만으로는 대조군 재사용을 금지한 일대일 성향점수 짝짓기가 처치군 전체의 평균 효과를 일관되게 추정하지 못한다. 참값이 1/4인데 추정치가 1/2로 수렴하는 반례를 구성했다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MatchedTreatmentConsistency",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MatchedTreatmentConsistency.lean",
+      "note": "두 층의 양성성, 모든 표본 배율에서의 편차, 빈도 수렴 가정 아래 추정 오차의 극한, 보정 비율과 필요충분조건"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/propensity-score-matching-after-multiple-i101002sim9658/verify.py",
+      "note": "확률 질량, 적합 가능한 쌍의 상한, 짝짓기 허용 폭, 가중치 복원과 분산식의 산술을 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "논문이 명시한 네 가정만으로는 대조군 재사용을 금지한 일대일 성향점수 짝짓기가 처치군 전체의 평균 효과를 일관되게 추정하지 못한다. 참값이 1/4인데 추정치가 1/2로 수렴하는 반례를 구성했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/sim.9658",
+    "upstream_url": "https://doi.org/10.1002/sim.9658",
+    "note": "논문이 명시한 네 가정만으로는 대조군 재사용을 금지한 일대일 성향점수 짝짓기가 처치군 전체의 평균 효과를 일관되게 추정하지 못한다. 참값이 1/4인데 추정치가 1/2로 수렴하는 반례를 구성했다. docs/TrackB157Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ségalas C et al. (2023), Propensity score matching after multiple imputation when a confounder has missing data, Statistics in medicine",
+      "authors": [
+        "Ségalas C",
+        "Leyrat C",
+        "Carpenter JR",
+        "Williamson E"
+      ],
+      "year": 2023,
+      "doi": "10.1002/sim.9658",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/sim.9658",
+      "target_ref": "Statistics in medicine · PMID:36695043"
+    },
+    "original_question": "A classic approach to account for confounding is the use of propensity score techniques that provide consistent estimators of the causal treatment effect under four common identifiability assumptions for causal effects, including that of no unmeasured confounding.",
+    "original_statement": "A classic approach to account for confounding is the use of propensity score techniques that provide consistent estimators of the causal treatment effect under four common identifiability assumptions for causal effects, including that of no unmeasured confounding.",
+    "location": "PMC10946973 · §§2.1–2.3, multiple imputation, §4 Application and Figure 4",
+    "scope": "환자 간 간섭 없음, 일관성, 양성성 및 조건부 교환가능성이 원문의 추정 성향점수 1대1 짝짓기에 충분한지 검토한다. 처치군 평균 효과와 모집단 효과, 재사용 여부와 허용 폭, 결측 대체 후 분산 규칙을 구분한다.",
+    "source_sha256": "bf995dcbdf7be24268a88c6fd0d4f8ca0baba8a9f445a7c693d07f2f5f1e51ec",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10946973/",
+    "impact": {
+      "citations": 15,
+      "url": "https://europepmc.org/article/MED/36695043"
+    },
+    "analysis": "docs/TrackB157Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "두 층의 양성성, 모든 표본 배율에서의 편차, 빈도 수렴 가정 아래 추정 오차의 극한, 보정 비율과 필요충분조건",
+    "certificate_scope": "확률 질량, 적합 가능한 쌍의 상한, 짝짓기 허용 폭, 가중치 복원과 분산식의 산술을 확인했다.",
+    "study_type": "§2.3의 충분조건 주장에 대한 반례와 보정 정리",
+    "reasoning": "논문이 명시한 네 가정만으로는 대조군 재사용을 금지한 일대일 성향점수 짝짓기가 처치군 전체의 평균 효과를 일관되게 추정하지 못한다. 참값이 1/4인데 추정치가 1/2로 수렴하는 반례를 구성했다.",
+    "bucket": "drug_pharma"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "minimally-sufficient-experimental-design-ide-41540023003251",
+  "title": "Minimally sufficient experimental design using identifiability analysis",
+  "title_ko": "펨브롤리주맙 종양 내 표적 점유율을 측정하는 시점",
+  "discipline": "epidemiology",
+  "cross_disciplines": [
+    "pharmacology",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Gevertz JL & Kareva I (2024), Minimally sufficient experimental design using identifiability analysis, NPJ systems biology and applications",
+    "authors": [
+      "Gevertz JL",
+      "Kareva I"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s41540-023-00325-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-023-00325-1",
+    "target_ref": "NPJ systems biology and applications · PMID:38184643 · PMC10771435 · Results Figs. 5–8, protocol set P, sensitivity table, Methods profile likelihood and site-of-action model"
+  },
+  "biological_context": "Mathematical models are increasingly being developed and calibrated in tandem with data collection, empowering scientists to intervene in real time based on quantitative model predictions. Well-designed experiments can help augment the predictive power of a mathematical model but the question of when to collect data to maximize its utility for a model is non-trivial.",
+  "biological_context_ko": "논문에서 두 모수가 모두 식별된 최소 관측 수는 2회다. 첫날을 4일째로 고정한 세 시점 설계는 기준 조건에서 90가지 모두를 검사했지만 변동을 키우면 일부가 실패했다.",
+  "mathematical_statement": "Mathematical models are increasingly being developed and calibrated in tandem with data collection, empowering scientists to intervene in real time based on quantitative model predictions. Well-designed experiments can help augment the predictive power of a mathematical model but the question of when to collect data to maximize its utility for a model is non-trivial.",
+  "equations": [
+    "ζ=Σ(model−data)²/(2σ²), P={(4,t₂,t₃) with 5≤t₂≤10 and 16≤t₃≤30}"
+  ],
+  "open_question": "Here we define data as model-informative if it results in a unique parametrization, assessed through the lens of practical identifiability.",
+  "open_question_ko": "30일 내 하나·둘·세 시점의 표적 점유율 자료로 결합률과 합성률의 유일한 추정 및 실용적 식별이 가능한지, 시간 오차와 분포 변경 때 최소 설계와 강건성을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "30일 중 두 날을 택하면 435가지, 세 날은 4,060가지다. 표 2의 1개 성공률은 약 0.23%다. 인쇄된 0.02%와 다르다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PembrolizumabProfileDesign.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PembrolizumabProfileDesign.lean"
+    ],
+    "certificate_script": "certificates/minimally-sufficient-experimental-design-ide-41540023003251/verify.py",
+    "certificate_json": "certificates/minimally-sufficient-experimental-design-ide-41540023003251/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Here we define data as model-informative if it results in a unique parametrization, assessed through the lens of practical identifiability.",
+      "label_ko": "30일 내 하나·둘·세 시점의 표적 점유율 자료로 결합률과 합성률의 유일한 추정 및 실용적 식별이 가능한지, 시간 오차와 분포 변경 때 최소 설계와 강건성을 검토한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "논문에서 두 모수가 모두 식별된 최소 관측 수는 2회다. 첫날을 4일째로 고정한 세 시점 설계는 기준 조건에서 90가지 모두를 검사했지만 변동을 키우면 일부가 실패했다. 원문의 비선형 동역학과 오차 가정에서 프로파일의 전역 최소점이 유일한지, 표본 밖 일정까지 포함한 최적 시점과 허용 오차를 보증해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PembrolizumabProfileDesign",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PembrolizumabProfileDesign.lean",
+      "note": "권고 구간의 경계 및 원소 수, 성공률 반례, 민감도 행렬식, 한 시점의 영방향, 유계 집합과 유일성의 차이"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/minimally-sufficient-experimental-design-ide-41540023003251/verify.py",
+      "note": "일정 전수 열거, 보고된 성공 집합의 크기와 비율, 민감도 행렬의 행렬식을 대조했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "논문에서 두 모수가 모두 식별된 최소 관측 수는 2회다. 첫날을 4일째로 고정한 세 시점 설계는 기준 조건에서 90가지 모두를 검사했지만 변동을 키우면 일부가 실패했다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB157Analysis_v1.0.0.md",
+      "note": "원문의 비선형 동역학과 오차 가정에서 프로파일의 전역 최소점이 유일한지, 표본 밖 일정까지 포함한 최적 시점과 허용 오차를 보증해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41540-023-00325-1",
+    "upstream_url": "https://doi.org/10.1038/s41540-023-00325-1",
+    "note": "논문에서 두 모수가 모두 식별된 최소 관측 수는 2회다. 첫날을 4일째로 고정한 세 시점 설계는 기준 조건에서 90가지 모두를 검사했지만 변동을 키우면 일부가 실패했다. docs/TrackB157Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gevertz JL & Kareva I (2024), Minimally sufficient experimental design using identifiability analysis, NPJ systems biology and applications",
+      "authors": [
+        "Gevertz JL",
+        "Kareva I"
+      ],
+      "year": 2024,
+      "doi": "10.1038/s41540-023-00325-1",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-023-00325-1",
+      "target_ref": "NPJ systems biology and applications · PMID:38184643"
+    },
+    "original_question": "Here we define data as model-informative if it results in a unique parametrization, assessed through the lens of practical identifiability.",
+    "original_statement": "Mathematical models are increasingly being developed and calibrated in tandem with data collection, empowering scientists to intervene in real time based on quantitative model predictions. Well-designed experiments can help augment the predictive power of a mathematical model but the question of when to collect data to maximize its utility for a model is non-trivial.",
+    "location": "PMC10771435 · Results Figs. 5–8, protocol set P, sensitivity table, Methods profile likelihood and site-of-action model",
+    "scope": "30일 내 하나·둘·세 시점의 표적 점유율 자료로 결합률과 합성률의 유일한 추정 및 실용적 식별이 가능한지, 시간 오차와 분포 변경 때 최소 설계와 강건성을 검토한다.",
+    "source_sha256": "ed5f4b49fdaeae660c499cfdb5a3e30cd805d4bf3c016dc05a89fc39ec591844",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10771435/",
+    "impact": {
+      "citations": 12,
+      "url": "https://europepmc.org/article/MED/38184643"
+    },
+    "analysis": "docs/TrackB157Analysis_v1.0.0.md",
+    "remaining": "원문의 비선형 동역학과 오차 가정에서 프로파일의 전역 최소점이 유일한지, 표본 밖 일정까지 포함한 최적 시점과 허용 오차를 보증해야 한다.",
+    "formal_scope": "권고 구간의 경계 및 원소 수, 성공률 반례, 민감도 행렬식, 한 시점의 영방향, 유계 집합과 유일성의 차이",
+    "certificate_scope": "일정 전수 열거, 보고된 성공 집합의 크기와 비율, 민감도 행렬의 행렬식을 대조했다.",
+    "study_type": "기존 모의실험의 설계 범위 및 비율 오류 검토",
+    "reasoning": "논문에서 두 모수가 모두 식별된 최소 관측 수는 2회다. 첫날을 4일째로 고정한 세 시점 설계는 기준 조건에서 90가지 모두를 검사했지만 변동을 키우면 일부가 실패했다.",
+    "bucket": "drug_pharma"
+  }
+}
