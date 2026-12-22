@@ -1,0 +1,150 @@
+{
+  "id": "metabolism-pharmacokinetics-bioavailab-ets20251688214",
+  "title": "Metabolism, pharmacokinetics, and bioavailability of cannabigerol in horses following intravenous and oral administration with micellar and oil formulations",
+  "title_ko": "말의 경구 약물 흡수율과 흡수 속도 구분",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Serrano-Rodríguez JM et al. (2025), Metabolism, pharmacokinetics, and bioavailability of cannabigerol in horses following intravenous and oral administration with micellar and oil formulations, Frontiers in veterinary science",
+    "authors": [
+      "Serrano-Rodríguez JM",
+      "Miraz R",
+      "Saitua A",
+      "Díez de Castro E",
+      "Ledesma-Escobar C"
+    ],
+    "year": 2025,
+    "doi": "10.3389/fvets.2025.1688214",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fvets.2025.1688214",
+    "target_ref": "Frontiers in veterinary science · PMID:41234397 · PMC12607281 · Eqs. (1)–(7), Table 1 and Results on oral bioavailability"
+  },
+  "biological_context": "Introduction Cannabigerol (CBG) is a non-psychoactive cannabinoid with growing interest in veterinary medicine; however, its pharmacokinetic profile in horses remains unknown. Understanding its absorption, distribution, metabolism, and elimination is essential to optimizing dosing strategies and evaluating its potential for clinical use in equine patients.",
+  "biological_context_ko": "표시식 (1),(4)에서 저장 구획이 전체 경구량으로 시작하면 양의 F값과 무관하게 결국 전량이 들어온다. 따라서 그 해석에서 F를 흡수 총분율로 읽을 수 없다.",
+  "mathematical_statement": "Introduction Cannabigerol (CBG) is a non-psychoactive cannabinoid with growing interest in veterinary medicine; however, its pharmacokinetic profile in horses remains unknown.",
+  "equations": [
+    "dA₄/dt=−F kₐW(t)A₄, kₐW(t)=kₐβ(kₐt)^(β−1)"
+  ],
+  "open_question": "Introduction Cannabigerol (CBG) is a non-psychoactive cannabinoid with growing interest in veterinary medicine; however, its pharmacokinetic profile in horses remains unknown.",
+  "open_question_ko": "두 경구 제형과 정맥 노출에서 칸나비게롤의 흡수율과 체내 분포를 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기 저장량 1과 모형의 표시값 F=0.28에서 전량 흡수와 의도한 분율의 차이는 0.72이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WeibullDepotFraction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WeibullDepotFraction.lean"
+    ],
+    "certificate_script": "certificates/metabolism-pharmacokinetics-bioavailab-ets20251688214/verify.py",
+    "certificate_json": "certificates/metabolism-pharmacokinetics-bioavailab-ets20251688214/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Introduction Cannabigerol (CBG) is a non-psychoactive cannabinoid with growing interest in veterinary medicine; however, its pharmacokinetic profile in horses remains unknown.",
+      "label_ko": "두 경구 제형과 정맥 노출에서 칸나비게롤의 흡수율과 체내 분포를 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "표시식 (1),(4)에서 저장 구획이 전체 경구량으로 시작하면 양의 F값과 무관하게 결국 전량이 들어온다. 따라서 그 해석에서 F를 흡수 총분율로 읽을 수 없다. 두 제형과 정맥 자료의 실제 초기화, 개체별 노출 및 대사체 시간곡선을 함께 복원해야 하므로 원문에 보고된 생체이용률 자체를 반증한 것으로 판정하지 않는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "WeibullDepotFraction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WeibullDepotFraction.lean",
+      "note": "원문 모약물 수지와 적분 노출, 두 흡수량의 부등식, 배율 모호성, 비흡수 손실을 분리한 보정 수지 및 저장량 경계."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/metabolism-pharmacokinetics-bioavailab-ets20251688214/verify.py",
+      "note": "시간 의존 흡수율의 적분과 저장량 미분식, 누적 입력의 적분, 모약물 이동 소거, 재매개화 및 예시 차이."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "표시식 (1),(4)에서 저장 구획이 전체 경구량으로 시작하면 양의 F값과 무관하게 결국 전량이 들어온다. 따라서 그 해석에서 F를 흡수 총분율로 읽을 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 제형과 정맥 자료의 실제 초기화, 개체별 노출 및 대사체 시간곡선을 함께 복원해야 하므로 원문에 보고된 생체이용률 자체를 반증한 것으로 판정하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fvets.2025.1688214",
+    "upstream_url": "https://doi.org/10.3389/fvets.2025.1688214",
+    "note": "표시식 (1),(4)에서 저장 구획이 전체 경구량으로 시작하면 양의 F값과 무관하게 결국 전량이 들어온다. 따라서 그 해석에서 F를 흡수 총분율로 읽을 수 없다. 두 제형과 정맥 자료의 실제 초기화, 개체별 노출 및 대사체 시간곡선을 함께 복원해야 하므로 원문에 보고된 생체이용률 자체를 반증한 것으로 판정하지 않는다. docs/TrackB87Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Serrano-Rodríguez JM et al. (2025), Metabolism, pharmacokinetics, and bioavailability of cannabigerol in horses following intravenous and oral administration with micellar and oil formulations, Frontiers in veterinary science",
+      "authors": [
+        "Serrano-Rodríguez JM",
+        "Miraz R",
+        "Saitua A",
+        "Díez de Castro E",
+        "Ledesma-Escobar C"
+      ],
+      "year": 2025,
+      "doi": "10.3389/fvets.2025.1688214",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fvets.2025.1688214",
+      "target_ref": "Frontiers in veterinary science · PMID:41234397"
+    },
+    "original_question": "Introduction Cannabigerol (CBG) is a non-psychoactive cannabinoid with growing interest in veterinary medicine; however, its pharmacokinetic profile in horses remains unknown.",
+    "original_statement": "Introduction Cannabigerol (CBG) is a non-psychoactive cannabinoid with growing interest in veterinary medicine; however, its pharmacokinetic profile in horses remains unknown.",
+    "location": "PMC12607281 · Eqs. (1)–(7), Table 1 and Results on oral bioavailability",
+    "scope": "말 8마리, 모약물·대사체와 투여 경로, 제형 간 비교, 24시간과 전체 노출, 개체·시기 차이를 보존한다.",
+    "original_record_sha256": "e35416b0ffc37561a75df6fdd2a73f4ab338fb23c1fb5c5b4d470c1458ad8ee2",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12607281/",
+    "source_sha256": "540aac31f15e298934b4ce6b7f0db02bdebb714e5c514091b41321f70b11405a",
+    "impact": {
+      "citations": 5,
+      "rcr": 2.317160146331751,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=41234397"
+    },
+    "analysis": "docs/TrackB87Analysis_v1.0.0.md",
+    "remaining": "두 제형과 정맥 자료의 실제 초기화, 개체별 노출 및 대사체 시간곡선을 함께 복원해야 하므로 원문에 보고된 생체이용률 자체를 반증한 것으로 판정하지 않는다.",
+    "formal_scope": "원문 모약물 수지와 적분 노출, 두 흡수량의 부등식, 배율 모호성, 비흡수 손실을 분리한 보정 수지 및 저장량 경계.",
+    "certificate_scope": "시간 의존 흡수율의 적분과 저장량 미분식, 누적 입력의 적분, 모약물 이동 소거, 재매개화 및 예시 차이.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "초기 경구량을 D, kₐ와 β를 양수라 하자. 식 (5)의 누적 위험량은 H(t)=(kₐt)^β로 0<β<1에서도 0 근처의 특이성이 적분된다. 표시식은 A₄=D exp(−FH)이고 중앙 유입량의 누적값은 D(1−exp(−FH))이다. F>0이면 그 극한은 D이며 F=0이면 0이다. 모약물 전량이 최종 소실되고 양의 청소율 CL이 일정하면 말초 이동은 소거되므로 전체 노출은 D/CL이다. 고정 β에서 F와 kₐ는 F kₐ^β로만 들어가 별도로 식별되지 않는다. 의도한 분율을 나타내는 한 보정은 A₄′=−kₐW A₄로 두고 유출량 중 F만 중앙으로, 1−F는 흡수되지 않은 양으로 보내는 것이다. 이때 0≤F≤1에 대해 노출은 FD/CL이다. 초기 저장량부터 FD로 넣었다면 원문의 총량 반례는 해당하지 않으며 여전히 속도에서 F의 별도 역할을 확인해야 한다. 식 (3)의 대사체 총노출은 모약물 소실 총량에 생성분율을 곱하고 대사체 청소율로 나눈 값이다. 24시간 적분은 무한 구간 적분과 구분했다. 실제 계산의 초기화가 공개식과 같았다고 가정하지 않았다."
+  }
+}

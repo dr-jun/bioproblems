@@ -1,0 +1,147 @@
+{
+  "id": "intercellular-signaling-reinforces-single-ce-12964025024057",
+  "title": "Intercellular signaling reinforces single-cell level phenotypic transitions and facilitates robust re-equilibrium of heterogeneous cancer cell populations",
+  "title_ko": "암세포 사이의 신호와 두 세포 상태의 공존",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Lopez D et al. (2025), Intercellular signaling reinforces single-cell level phenotypic transitions and facilitates robust re-equilibrium of heterogeneous cancer cell populations, Cell communication and signaling : CCS",
+    "authors": [
+      "Lopez D",
+      "Tyson DR",
+      "Hong T"
+    ],
+    "year": 2025,
+    "doi": "10.1186/s12964-025-02405-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12964-025-02405-7",
+    "target_ref": "Cell communication and signaling : CCS · PMID:40877935 · PMC12392621 · Eqs. (1)–(2), Figs. 3–4, Methods, mathematical modeling"
+  },
+  "biological_context": "Background Cancer cells within tumors exhibit a wide range of phenotypic states driven by non-genetic mechanisms, such as epithelial-to-mesenchymal transition (EMT), in addition to extensively studied genetic alterations. Conversions among cancer cell states can result in intratumoral heterogeneity which contributes to metastasis and development of drug resistance.",
+  "biological_context_ko": "단일 억제 신호에서 두 전환율이 양수이면 성장률 차이에 관계없이 공존 비율이 하나이고 그 비율로 복귀한다. 원문 식 (2)의 분모를 그대로 읽으면 비어 있는 집단이 음수가 될 수 있다.",
+  "mathematical_statement": "Our computational framework combines ligand-receptor interaction inference (CellChat), transcription factor activity estimation (decoupleR), and causal signaling network reconstruction (CORNETO) to analyze single-cell RNA sequencing (scRNA-seq) data and investigate how intercellular interactions influence cancer cell phenotypes, with a particular focus on EMT-related gene programs. We further use mathematical models based on ordinary differential equations, informed by network inferences, to examine how intercellular communication...",
+  "equations": [
+    "dX₁/dt=(r₁−k₁)X₁+k₂X₂/(1+(w₁/K₂)^n₂)"
+  ],
+  "open_question": "In particular, the role of intercellular communications in phenotypic plasticity remains elusive.",
+  "open_question_ko": "상태가 다른 암세포 사이의 신호는 구성비의 복원과 유지에 어떤 역할을 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "같은 성장률과 양방향 전환율 1인 무피드백 예에서 첫 집단 비율 1/2가 평형이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorFractionFeedback.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorFractionFeedback.lean"
+    ],
+    "certificate_script": "certificates/intercellular-signaling-reinforces-single-ce-12964025024057/verify.py",
+    "certificate_json": "certificates/intercellular-signaling-reinforces-single-ce-12964025024057/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In particular, the role of intercellular communications in phenotypic plasticity remains elusive.",
+      "label_ko": "상태가 다른 암세포 사이의 신호는 구성비의 복원과 유지에 어떤 역할을 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "단일 억제 신호에서 두 전환율이 양수이면 성장률 차이에 관계없이 공존 비율이 하나이고 그 비율로 복귀한다. 원문 식 (2)의 분모를 그대로 읽으면 비어 있는 집단이 음수가 될 수 있다. 삼중 회로의 전 모수 범위에서 공존·복귀시간·변동성의 관계 및 각 암종의 세포 간 신호에 대한 원인 판정이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumorFractionFeedback",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorFractionFeedback.lean",
+      "note": "총수와 비율 동역학, 단일 피드백 구동항의 엄격한 감소와 억제 방향, 식 (2)의 경계 반례 및 전환율 보정."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/intercellular-signaling-reinforces-single-ce-12964025024057/verify.py",
+      "note": "비율 미분식, 구동항 기울기·고정점 비교, 삼중 피드백 경계 부호."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "단일 억제 신호에서 두 전환율이 양수이면 성장률 차이에 관계없이 공존 비율이 하나이고 그 비율로 복귀한다. 원문 식 (2)의 분모를 그대로 읽으면 비어 있는 집단이 음수가 될 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "삼중 회로의 전 모수 범위에서 공존·복귀시간·변동성의 관계 및 각 암종의 세포 간 신호에 대한 원인 판정이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12964-025-02405-7",
+    "upstream_url": "https://doi.org/10.1186/s12964-025-02405-7",
+    "note": "단일 억제 신호에서 두 전환율이 양수이면 성장률 차이에 관계없이 공존 비율이 하나이고 그 비율로 복귀한다. 원문 식 (2)의 분모를 그대로 읽으면 비어 있는 집단이 음수가 될 수 있다. 삼중 회로의 전 모수 범위에서 공존·복귀시간·변동성의 관계 및 각 암종의 세포 간 신호에 대한 원인 판정이 남는다. docs/TrackB87Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Lopez D et al. (2025), Intercellular signaling reinforces single-cell level phenotypic transitions and facilitates robust re-equilibrium of heterogeneous cancer cell populations, Cell communication and signaling : CCS",
+      "authors": [
+        "Lopez D",
+        "Tyson DR",
+        "Hong T"
+      ],
+      "year": 2025,
+      "doi": "10.1186/s12964-025-02405-7",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12964-025-02405-7",
+      "target_ref": "Cell communication and signaling : CCS · PMID:40877935"
+    },
+    "original_question": "In particular, the role of intercellular communications in phenotypic plasticity remains elusive.",
+    "original_statement": "Our computational framework combines ligand-receptor interaction inference (CellChat), transcription factor activity estimation (decoupleR), and causal signaling network reconstruction (CORNETO) to analyze single-cell RNA sequencing (scRNA-seq) data and investigate how intercellular interactions influence cancer cell phenotypes, with a particular focus on EMT-related gene programs. We further use mathematical models based on ordinary differential equations, informed by network inferences, to examine how intercellular communication...",
+    "location": "PMC12392621 · Eqs. (1)–(2), Figs. 3–4, Methods, mathematical modeling",
+    "scope": "무피드백·단일·삼중 피드백, 두 증식률·전환율, 초기 비율의 양끝과 세 종류 암의 기능적 해석을 구분한다.",
+    "original_record_sha256": "51adb364e0ba29fb4e8a4c67b3c82e3434e7cd91f7ef5ba1834c5f8fe73b63b5",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12392621/",
+    "source_sha256": "d1feebee4faa150224f4ed2709ca64a4d9f0b1408a31aa0228051a07ca5c3684",
+    "impact": {
+      "citations": 6,
+      "rcr": 1.313452421262557,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40877935"
+    },
+    "analysis": "docs/TrackB87Analysis_v1.0.0.md",
+    "remaining": "삼중 회로의 전 모수 범위에서 공존·복귀시간·변동성의 관계 및 각 암종의 세포 간 신호에 대한 원인 판정이 남는다.",
+    "formal_scope": "총수와 비율 동역학, 단일 피드백 구동항의 엄격한 감소와 억제 방향, 식 (2)의 경계 반례 및 전환율 보정.",
+    "certificate_scope": "비율 미분식, 구동항 기울기·고정점 비교, 삼중 피드백 경계 부호.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "전체 수가 양수일 때 w=X₁/(X₁+X₂)라 두면 식 (1)은 w′=(r₁−r₂)w(1−w)−k₁w+k₂(1−w)/(1+(w/K₂)ⁿ)이다. 양의 전환율에서 0과 1의 방향은 각각 안쪽이다. 전체 수의 도함수는 r₁X₁+r₂X₂이므로 유한 시간 내 양성을 잃지 않는다. K₂,n>0이고 0<w<1일 때 w(1−w)로 나눈 함수는 두 끝에서 +∞와 −∞로 가고 엄격히 감소한다. 유일한 해를 기준으로 양쪽 부호가 바뀌므로 모든 초기 비율이 그 값으로 수렴한다. 같은 모수에서 단일 억제 항은 무피드백 해보다 첫 집단 비율을 낮춘다. k₁=0이면 1이 경계 평형, k₂=0이면 0이 경계 평형이 된다. 내부해는 한쪽 극한이 양수이고 반대쪽 극한이 음수일 때만 있다. 둘 다 0이면 성장률 차이만 남는다. 전체 수가 0이면 w는 정의되지 않는다. 식 (2)의 PMC 수식에서 X₁=1,X₂=0이고 문턱과 기본 전환율 및 지수가 모두 1이면 X₂′=1/2−1<0이다. w₂=1−w라 하고 전환량을 k₁X₁/(1+(w/K₃)^n₃+(w₂/K₄)^n₄)와 k₂X₂/(1+(w/K₂)^n₂)로 각 분모 밖에 크기 인자를 두면 두 축에서 양성이 보존된다. 이 보정은 모형 설명과 식 (1)에 근거하며 저자 코드의 실행 결과를 단정하지 않는다."
+  }
+}

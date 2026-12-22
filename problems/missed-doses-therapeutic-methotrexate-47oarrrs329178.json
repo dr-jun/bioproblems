@@ -1,0 +1,144 @@
+{
+  "id": "missed-doses-therapeutic-methotrexate-47oarrrs329178",
+  "title": "Effect of Missed Doses on the Therapeutic Effect of Methotrexate for Rheumatoid Arthritis: A Pharmacokinetic Modeling Study",
+  "title_ko": "약물 노출이 끊기는 순서와 세포 내 농도",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Alan Morrison et al. (2021), Effect of Missed Doses on the Therapeutic Effect of Methotrexate for Rheumatoid Arthritis: A Pharmacokinetic Modeling Study, Open access rheumatology : research and reviews",
+    "authors": [
+      "Alan Morrison",
+      "Melissa E Stauffer",
+      "Anna S Kaufman"
+    ],
+    "year": 2021,
+    "doi": "10.2147/OARRR.S329178",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/OARRR.S329178",
+    "target_ref": "Open access rheumatology : research and reviews · PMID:34552357 · PMC8450605 · Eqs. (1)–(2), Table 1, Figs. 1–4 and Methods on resumption"
+  },
+  "biological_context": "Patients rarely, if ever, take their medications exactly as prescribed. The extent to which missed doses interfere with a drug's therapeutic effect remains unclear.",
+  "biological_context_ko": "표 1의 하한 모수와 본문의 90% 시작 조건을 함께 쓰면 모형의 하강 교차 시각은 0.136주 이상 0.137주 미만이다. 그림 2 본문의 0.24주와 맞지 않는다. 모형 안에서도 중단 횟수만으로 마지막 농도가 정해지지 않는다.",
+  "mathematical_statement": "The extent to which missed doses interfere with a drug's therapeutic effect remains unclear.",
+  "equations": [
+    "y=a(1−exp(−bx)), y=c exp(−dx)"
+  ],
+  "open_question": "The extent to which missed doses interfere with a drug's therapeutic effect remains unclear.",
+  "open_question_ko": "메토트렉세이트 복용이 불규칙할 때 모형 속 노출과 관측 효과는 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "절반씩 접근하고 감소하는 정규화 예에서 농도 0의 상승값과 1의 감소값이 모두 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ExposureInterruptionOrder.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExposureInterruptionOrder.lean"
+    ],
+    "certificate_script": "certificates/missed-doses-therapeutic-methotrexate-47oarrrs329178/verify.py",
+    "certificate_json": "certificates/missed-doses-therapeutic-methotrexate-47oarrrs329178/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The extent to which missed doses interfere with a drug's therapeutic effect remains unclear.",
+      "label_ko": "메토트렉세이트 복용이 불규칙할 때 모형 속 노출과 관측 효과는 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "표 1의 하한 모수와 본문의 90% 시작 조건을 함께 쓰면 모형의 하강 교차 시각은 0.136주 이상 0.137주 미만이다. 그림 2 본문의 0.24주와 맞지 않는다. 모형 안에서도 중단 횟수만으로 마지막 농도가 정해지지 않는다. 원문의 개인별 관측 시계열 전체와 실제 임상 반응 간의 대응이 남는다. 이 수학적 지표는 복용법이나 실제 치료효과 지속시간을 정하지 않는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ExposureInterruptionOrder",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExposureInterruptionOrder.lean",
+      "note": "농도 기반 재시작, 한 주 순서 교환의 엄격한 부등식, 이후 순서 보존과 구간 불변, 감소 문턱 역산 및 하한 사례의 반례·보정."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/missed-doses-therapeutic-methotrexate-47oarrrs329178/verify.py",
+      "note": "상승식 미분, 주간 변환의 합성, 세 표본 모수의 상승·90%·하강 문턱 시각을 유리수 거듭제곱으로 검증."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "표 1의 하한 모수와 본문의 90% 시작 조건을 함께 쓰면 모형의 하강 교차 시각은 0.136주 이상 0.137주 미만이다. 그림 2 본문의 0.24주와 맞지 않는다. 모형 안에서도 중단 횟수만으로 마지막 농도가 정해지지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 개인별 관측 시계열 전체와 실제 임상 반응 간의 대응이 남는다. 이 수학적 지표는 복용법이나 실제 치료효과 지속시간을 정하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/OARRR.S329178",
+    "upstream_url": "https://doi.org/10.2147/OARRR.S329178",
+    "note": "표 1의 하한 모수와 본문의 90% 시작 조건을 함께 쓰면 모형의 하강 교차 시각은 0.136주 이상 0.137주 미만이다. 그림 2 본문의 0.24주와 맞지 않는다. 모형 안에서도 중단 횟수만으로 마지막 농도가 정해지지 않는다. 원문의 개인별 관측 시계열 전체와 실제 임상 반응 간의 대응이 남는다. 이 수학적 지표는 복용법이나 실제 치료효과 지속시간을 정하지 않는다. docs/TrackB87Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Alan Morrison et al. (2021), Effect of Missed Doses on the Therapeutic Effect of Methotrexate for Rheumatoid Arthritis: A Pharmacokinetic Modeling Study, Open access rheumatology : research and reviews",
+      "authors": [
+        "Alan Morrison",
+        "Melissa E Stauffer",
+        "Anna S Kaufman"
+      ],
+      "year": 2021,
+      "doi": "10.2147/OARRR.S329178",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/OARRR.S329178",
+      "target_ref": "Open access rheumatology : research and reviews · PMID:34552357"
+    },
+    "original_question": "The extent to which missed doses interfere with a drug's therapeutic effect remains unclear.",
+    "original_statement": "The extent to which missed doses interfere with a drug's therapeutic effect remains unclear.",
+    "location": "PMC8450605 · Eqs. (1)–(2), Table 1, Figs. 1–4 and Methods on resumption",
+    "scope": "주 단위 모형, 표 1의 세 모수 조합, 40주와 90% 도달 기준, 74 nmol/L의 연구용 지표와 실제 반응을 구분한다.",
+    "original_record_sha256": "80ce32293784e875743b181878f3268ff80f214837d1984a81c16d5212a4861b",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8450605/",
+    "source_sha256": "b6d9ddc1b4e3771cde44a2010d4fdd741d08cbb1e9e09eb10f8122a649eccd95",
+    "impact": {
+      "citations": 5,
+      "rcr": 0.3935426279563812,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34552357"
+    },
+    "analysis": "docs/TrackB87Analysis_v1.0.0.md",
+    "remaining": "원문의 개인별 관측 시계열 전체와 실제 임상 반응 간의 대응이 남는다. 이 수학적 지표는 복용법이나 실제 치료효과 지속시간을 정하지 않는다.",
+    "formal_scope": "농도 기반 재시작, 한 주 순서 교환의 엄격한 부등식, 이후 순서 보존과 구간 불변, 감소 문턱 역산 및 하한 사례의 반례·보정.",
+    "certificate_scope": "상승식 미분, 주간 변환의 합성, 세 표본 모수의 상승·90%·하강 문턱 시각을 유리수 거듭제곱으로 검증.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (1)의 역함수로 직전 농도 x에 대응하는 시간을 찾아 한 주를 더하면 R(x)=a+(x−a)u, u=exp(−b)이다. 식 (2)의 한 주 변화는 D(x)=vx, v=exp(−d)이다. x=a인 끝은 연속으로 연장한다. 둘 다 [0,a]를 보존하고 0<u,v<1이면 엄격히 증가한다. R(D(x))−D(R(x))=a(1−u)(1−v)>0이므로 같은 횟수의 두 변환에서 이웃 교환으로 모든 순서의 최종값을 두 극단 배열 사이에 놓을 수 있다. 임의 열의 결과는 초기값에 전체 기울기 곱을 곱하고 각 R에서 더한 a(1−u)에 그 이후의 기울기 곱을 곱하여 더한 값이다. 초기 0에서 H<a 도달은 −log(1−H/a)/b이고 H=a는 유한 시간에 도달하지 않는다. 하강은 0<H≤c에서 log(c/H)/d이다. H>c이면 이미 아래다. 표 1의 반감기로 정확히 계산하고 H=74, c=0.9a로 두면 하한 조합 a=90.9, 소실 반감기 0.94에서 0.94 log₂(81.81/74)를 얻는다. 40주 안에 하한 상승곡선이 문턱에 못 미치므로 이 하강 계산은 별도의 시작 조건이다. 상한 조합의 최초 상승도 약 0.682주로 본문 0.75주와 다르다. 표시된 모수만으로 확인한 수학적 불일치다."
+  }
+}

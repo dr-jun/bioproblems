@@ -1,0 +1,140 @@
+{
+  "id": "force-estimation-during-cell-migration-imaging8070199",
+  "title": "Force Estimation during Cell Migration Using Mathematical Modelling",
+  "title_ko": "상처 회복과 종양 세포 이동 영상에서 막에 작용하는 힘 추정",
+  "discipline": "development",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Yang F et al. (2022), Force Estimation during Cell Migration Using Mathematical Modelling, Journal of imaging",
+    "authors": [
+      "Yang F",
+      "Venkataraman C",
+      "Gu S",
+      "Styles V",
+      "Madzvamuse A"
+    ],
+    "year": 2022,
+    "doi": "10.3390/jimaging8070199",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/jimaging8070199",
+    "target_ref": "Journal of imaging · PMID:35877643 · PMC9320649 · Eqs. (1)–(5), §§2.1–2.2, Table 1 and Appendix A"
+  },
+  "biological_context": "Cell migration is essential for physiological, pathological and biomedical processes such as, in embryogenesis, wound healing, immune response, cancer metastasis, tumour invasion and inflammation. In light of this, quantifying mechanical properties during the process of cell migration is of great interest in experimental sciences, yet few theoretical approaches in this direction have been studied.",
+  "biological_context_ko": "관측 영상의 오차와 힘의 제곱을 함께 최소화하면 세포막 힘의 추정값을 얻는다. 원문 식 (1)을 기준으로 식 (2),(4)의 이중 우물 기울기 부호를 고치고 길이와 시간의 무차원 비율을 맞췄다. 실제 힘의 유일한 복원을 주장하지 않는다.",
+  "mathematical_statement": "In this work, we propose a theoretical and computational approach based on the optimal control of geometric partial differential equations to estimate cell membrane forces associated with cell polarisation during migration. Specifically, cell membrane forces are inferred or estimated by fitting a mathematical model to a sequence of images, allowing us to capture dynamics of the cell migration.",
+  "equations": [
+    "ετ∂ₜφ=δεΔφ−(δ/ε)G′(φ)+η+λ(t)"
+  ],
+  "open_question": "In this work, we propose a theoretical and computational approach based on the optimal control of geometric partial differential equations to estimate cell membrane forces associated with cell polarisation during migration.",
+  "open_question_ko": "여러 시점의 영상에서 세포막을 움직이는 힘을 어떻게 추정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "상수 상태 1과 무유출, 일정한 총량, 영속도·영외력은 식 (1)을 만족한다. 두 지점 예에서는 양의 정규화에서 최소화 해가 존재한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MembraneForceRecovery.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MembraneForceRecovery.lean"
+    ],
+    "certificate_script": "certificates/force-estimation-during-cell-migration-imaging8070199/verify.py",
+    "certificate_json": "certificates/force-estimation-during-cell-migration-imaging8070199/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this work, we propose a theoretical and computational approach based on the optimal control of geometric partial differential equations to estimate cell membrane forces associated with cell polarisation during migration.",
+      "label_ko": "여러 시점의 영상에서 세포막을 움직이는 힘을 어떻게 추정하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "관측 영상의 오차와 힘의 제곱을 함께 최소화하면 세포막 힘의 추정값을 얻는다. 원문 식 (1)을 기준으로 식 (2),(4)의 이중 우물 기울기 부호를 고치고 길이와 시간의 무차원 비율을 맞췄다. 실제 힘의 유일한 복원을 주장하지 않는다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MembraneForceRecovery",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MembraneForceRecovery.lean",
+      "note": "이중 우물 항의 부호 반례, 잔차와 힘의 동치, 단위 변환, 일방향 단조성, 평균과 힘의 모호성, 유한차원 닫힌 제약에서의 최소점 존재와 두 지점 예의 최적성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/force-estimation-during-cell-migration-imaging8070199/verify.py",
+      "note": "에너지 미분과 비선형 항 부등식, 물리량의 무차원화, 힘 복원과 정규화 제곱합 항등식."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "관측 영상의 오차와 힘의 제곱을 함께 최소화하면 세포막 힘의 추정값을 얻는다. 원문 식 (1)을 기준으로 식 (2),(4)의 이중 우물 기울기 부호를 고치고 길이와 시간의 무차원 비율을 맞췄다. 실제 힘의 유일한 복원을 주장하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/jimaging8070199",
+    "upstream_url": "https://doi.org/10.3390/jimaging8070199",
+    "note": "관측 영상의 오차와 힘의 제곱을 함께 최소화하면 세포막 힘의 추정값을 얻는다. 원문 식 (1)을 기준으로 식 (2),(4)의 이중 우물 기울기 부호를 고치고 길이와 시간의 무차원 비율을 맞췄다. 실제 힘의 유일한 복원을 주장하지 않는다.  docs/TrackB87Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yang F et al. (2022), Force Estimation during Cell Migration Using Mathematical Modelling, Journal of imaging",
+      "authors": [
+        "Yang F",
+        "Venkataraman C",
+        "Gu S",
+        "Styles V",
+        "Madzvamuse A"
+      ],
+      "year": 2022,
+      "doi": "10.3390/jimaging8070199",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/jimaging8070199",
+      "target_ref": "Journal of imaging · PMID:35877643"
+    },
+    "original_question": "In this work, we propose a theoretical and computational approach based on the optimal control of geometric partial differential equations to estimate cell membrane forces associated with cell polarisation during migration.",
+    "original_statement": "In this work, we propose a theoretical and computational approach based on the optimal control of geometric partial differential equations to estimate cell membrane forces associated with cell polarisation during migration. Specifically, cell membrane forces are inferred or estimated by fitting a mathematical model to a sequence of images, allowing us to capture dynamics of the cell migration.",
+    "location": "PMC9320649 · Eqs. (1)–(5), §§2.1–2.2, Table 1 and Appendix A",
+    "scope": "정사각형 영역, 무유출과 관측별 질량 변화, 계면 근처의 힘, 양의 정규화 가중치 및 이산 프레임을 보존한다.",
+    "original_record_sha256": "ce3bde20b0b8267c78f22a2744172937be41cd9dad4963e1ee262332f980cb60",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9320649/",
+    "source_sha256": "050c5fb10d8ba8c483e9a385c5859021524f9a8cdaed8d2d548a07a2e431fe07",
+    "impact": {
+      "citations": 0,
+      "rcr": 0.0,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35877643"
+    },
+    "analysis": "docs/TrackB87Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "이중 우물 항의 부호 반례, 잔차와 힘의 동치, 단위 변환, 일방향 단조성, 평균과 힘의 모호성, 유한차원 닫힌 제약에서의 최소점 존재와 두 지점 예의 최적성.",
+    "certificate_scope": "에너지 미분과 비선형 항 부등식, 물리량의 무차원화, 힘 복원과 정규화 제곱합 항등식.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (1)의 G′(x)=x³−x는 1/2에서 −3/8이다. 식 (2),(4)의 양의 부호는 원식과 다르다. x=Lξ,t=Ts로 바꾼 뒤 L/F를 곱하면 ε̄=ε/L, τ̄=τL²/(FT), δ̄=δ/F이고 η와 λ 모두 L/F배이다. 아래에서는 원 단위를 쓴다. 초기 영상을 격자에서 연속 조각선형으로 옮기면 H¹이고 관측 면적에 맞는 공간평균 m(t)를 선형 보간한다. 같은 논증은 초기값과 일치하는 임의의 H¹ 평균 경로에 성립한다. 각 관측 영상은 제곱적분 가능하다. P는 공간평균을 빼는 연산이다. 무유출을 적분하면 λ=ετm′+(δ/ε)평균(G′(φ))−평균(η)로 강제된다. φ=m+v로 놓으면 평균 0인 v는 ετvₜ=δεΔv−(δ/ε)PG′(v+m)+Pη를 만족한다. 양의 ε,τ,δ에서 Neumann 고유함수 유한합에 사영하고 −Δv와 내적한다. G″≥−1과 영경계 유량으로 (ετ/2)(‖∇v‖²)′+(δε/2)‖Δv‖²≤(δ/ε)‖∇v‖²+‖η‖²/(2δε)이다. 따라서 제곱적분 힘의 유계열에 대해 v는 L∞H¹ 및 L²H²에서 유계다. 정사각형에서 코사인 전개의 고유값 제곱합으로 두 번째 경계를 얻는다. 2차원 H¹에서 L⁶로의 매장에 의해 세제곱항과 vₜ도 시공간 L² 유계다. 각 고정 시점의 공간 콤팩트성과 시간 1/2승 연속성으로 부분열은 C([0,T],L²)에서 강하게 수렴한다. 세제곱항은 거의 모든 점 수렴과 L² 유계로 약수렴하므로 약한 힘의 극한에 대응하는 해를 얻는다. 두 해 차에 그 차를 곱하고 (G′(x)−G′(y))(x−y)≥−(x−y)²를 쓰면 같은 입력의 해가 유일하다. θ>0인 원문 목적함수의 최소화열은 영외력의 비용과 비교해 L² 유계다. 모든 영상 오차는 위 강수렴으로 수렴하며 힘 제곱은 약한 하반연속이므로 최소점이 있다. 막 근처로 제한하려면 지정된 닫힌 띠 |φ|≤c 밖에서 η=0을 둔다. w=min(1,max(0,|φ|−c))라 쓰면 wη=0은 w의 유계 점별 수렴과 η의 약수렴으로 유지된다. 고정 영상 마스크도 같은 방법으로 처리한다. 계산은 다음과 같이 구성할 수 있다. 유한 격자에서 각 변의 이웃 흐름을 반대 부호로 합산하고 평균 0 투영을 단계별 적용해 초기 영상부터 전진시킨다. 각 단계의 힘을 변수로 두면 유한 단계의 상태는 연속이고 목적함수는 k‖η‖² 이상이다. k는 θ와 양의 격자 가중치 최솟값의 곱의 절반이다. J/k에 형식증명한 닫힌 집합 최소점 정리를 적용한다. 평균을 투영한 두 지점 한 단계의 단위 감도 예에서는 상대 변위 목표 y에 대해 (x−y)²+θx²의 전역 최소는 y/(1+θ)다. 여러 영상에서도 비용 상한 J(0)이 힘의 탐색 반경을 제한한다. 연속 문제에 접근하는 한 방법은 띠 제약을 j‖wη‖²로 벌점화하고 j를 고정한 채 시간 구간별 상수·공간 코사인 유한합인 힘을 조밀화하는 것이다. 각 유한 힘 공간의 닫힌 공에서 격자 탐색을 조밀화하면 최소비용에 접근한다. 상태는 위 유한합 방정식으로 계산하며 고정 유한합에서는 각 시간 구간을 잘게 나눈 전진법이 유계해에 수렴한다. 유계 공에서의 상태 근사는 계수 부분열의 수렴과 위 콤팩트성으로 균일하다. 강한 힘 근사는 비용과 벌점을 연속적으로 근사하므로 고정 j에서의 하한을 얻는다. j를 무한히 키우고 근사오차를 0으로 보내면 영외력 비교로 힘은 계속 유계이고 wη는 0으로 수렴한다. 그 약한 극한의 비용은 임의의 허용 힘보다 크지 않아 원문 적합 문제의 해다. 한 프레임씩 풀 때는 직전의 마지막 상태를 다음 초기값으로 넘긴다. 이는 추정 방법의 존재와 계산 구성에 대한 증명이며 특정 실험 동영상의 수치 재현이나 힘의 진실값 식별을 요구하지 않는다."
+  }
+}

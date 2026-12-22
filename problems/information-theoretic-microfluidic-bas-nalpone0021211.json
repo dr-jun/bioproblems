@@ -1,0 +1,148 @@
+{
+  "id": "information-theoretic-microfluidic-bas-nalpone0021211",
+  "title": "An Information Theoretic, Microfluidic-Based Single Cell Analysis Permits Identification of Subpopulations among Putatively Homogeneous Stem Cells",
+  "title_ko": "조혈줄기세포의 발현 잡음과 실제 하위 집단의 차이",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jason P. Glotzbach et al. (2011), An Information Theoretic, Microfluidic-Based Single Cell Analysis Permits Identification of Subpopulations among Putatively Homogeneous Stem Cells, PLoS ONE",
+    "authors": [
+      "Jason P. Glotzbach",
+      "Michael Januszyk",
+      "Ivan N. Vial",
+      "VW Wong",
+      "Alexander H. Gelbard"
+    ],
+    "year": 2011,
+    "doi": "10.1371/journal.pone.0021211",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0021211",
+    "target_ref": "PLoS ONE · PMID:21731674 · PMC3120839 · Eqs. (1)–(2), Fig. 1D, Fig. 2 and cluster stability supplement"
+  },
+  "biological_context": "An incomplete understanding of the nature of heterogeneity within stem cell populations remains a major impediment to the development of clinically effective cell-based therapies. Transcriptional events within a single cell are inherently stochastic and can produce tremendous variability, even among genetically identical cells.",
+  "biological_context_ko": "유전자별 평균과 분산이 같아도 합산한 신호의 분산은 0 또는 4가 될 수 있다. 원문의 변동 지표가 공변동을 구분하지 못한다는 설명을 정확한 예로 확인했다.",
+  "mathematical_statement": "Transcriptional events within a single cell are inherently stochastic and can produce tremendous variability, even among genetically identical cells.",
+  "equations": [
+    "cvₙ²=Σᵢσᵢ²/Σᵢμᵢ²"
+  ],
+  "open_question": "It remains unclear how mammalian cellular systems overcome this intrinsic noisiness of gene expression to produce consequential variations in function, and what impact this has on the biologic and clinical relevance of highly 'purified' cell subgroups.",
+  "open_question_ko": "순수하게 분리한 조혈줄기세포의 발현 변동에서 실제 기능 차이를 어떻게 구분하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 유전자의 발현쌍이 (0,0),(2,2)인 집단과 (0,2),(2,0)인 집단은 각 평균과 분산이 1로 같다. 각 쌍을 150번씩 두면 300세포다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HscNoiseDecomposition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HscNoiseDecomposition.lean"
+    ],
+    "certificate_script": "certificates/information-theoretic-microfluidic-bas-nalpone0021211/verify.py",
+    "certificate_json": "certificates/information-theoretic-microfluidic-bas-nalpone0021211/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unclear how mammalian cellular systems overcome this intrinsic noisiness of gene expression to produce consequential variations in function, and what impact this has on the biologic and clinical relevance of highly 'purified' cell subgroups.",
+      "label_ko": "순수하게 분리한 조혈줄기세포의 발현 변동에서 실제 기능 차이를 어떻게 구분하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "유전자별 평균과 분산이 같아도 합산한 신호의 분산은 0 또는 4가 될 수 있다. 원문의 변동 지표가 공변동을 구분하지 못한다는 설명을 정확한 예로 확인했다. 원문 세포의 실제 신호 공변동이 기능적 분화로 이어지는지와 세포군의 장기 안정성 및 임상적 의미가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "HscNoiseDecomposition",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HscNoiseDecomposition.lean",
+      "note": "두 집단의 분산 분해와 집단 간 항의 양성, 전체 배율 불변과 유전자별 재배율 반례, 개별 변동 상계 및 합의 분산 반례."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/information-theoretic-microfluidic-bas-nalpone0021211/verify.py",
+      "note": "두 공분산 행렬의 대각합과 합·차의 분산, 집단 구성비와 공통·개별 스케일의 효과."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB87Analysis_v1.0.0.md",
+      "note": "유전자별 평균과 분산이 같아도 합산한 신호의 분산은 0 또는 4가 될 수 있다. 원문의 변동 지표가 공변동을 구분하지 못한다는 설명을 정확한 예로 확인했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문 세포의 실제 신호 공변동이 기능적 분화로 이어지는지와 세포군의 장기 안정성 및 임상적 의미가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pone.0021211",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0021211",
+    "note": "유전자별 평균과 분산이 같아도 합산한 신호의 분산은 0 또는 4가 될 수 있다. 원문의 변동 지표가 공변동을 구분하지 못한다는 설명을 정확한 예로 확인했다. 원문 세포의 실제 신호 공변동이 기능적 분화로 이어지는지와 세포군의 장기 안정성 및 임상적 의미가 남는다. docs/TrackB87Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jason P. Glotzbach et al. (2011), An Information Theoretic, Microfluidic-Based Single Cell Analysis Permits Identification of Subpopulations among Putatively Homogeneous Stem Cells, PLoS ONE",
+      "authors": [
+        "Jason P. Glotzbach",
+        "Michael Januszyk",
+        "Ivan N. Vial",
+        "VW Wong",
+        "Alexander H. Gelbard"
+      ],
+      "year": 2011,
+      "doi": "10.1371/journal.pone.0021211",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0021211",
+      "target_ref": "PLoS ONE · PMID:21731674"
+    },
+    "original_question": "It remains unclear how mammalian cellular systems overcome this intrinsic noisiness of gene expression to produce consequential variations in function, and what impact this has on the biologic and clinical relevance of highly 'purified' cell subgroups.",
+    "original_statement": "Transcriptional events within a single cell are inherently stochastic and can produce tremendous variability, even among genetically identical cells.",
+    "location": "PMC3120839 · Eqs. (1)–(2), Fig. 1D, Fig. 2 and cluster stability supplement",
+    "scope": "한 시점의 300세포, 여러 유전자 신호와 공변동, 집단 안정성 및 기능적 해석을 보존한다.",
+    "original_record_sha256": "1b7e3a356ec532b38bd36f588b16f006f6ad273a2f0516f025e98e4dd87c4b98",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3120839/",
+    "source_sha256": "b649f4173577aa0f0c05611cc78e128e568a15dc6dc5c10cfea5f6b0a31af050",
+    "impact": {
+      "citations": 52,
+      "rcr": 1.1620368033277484,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=21731674"
+    },
+    "analysis": "docs/TrackB87Analysis_v1.0.0.md",
+    "remaining": "원문 세포의 실제 신호 공변동이 기능적 분화로 이어지는지와 세포군의 장기 안정성 및 임상적 의미가 남는다.",
+    "formal_scope": "두 집단의 분산 분해와 집단 간 항의 양성, 전체 배율 불변과 유전자별 재배율 반례, 개별 변동 상계 및 합의 분산 반례.",
+    "certificate_scope": "두 공분산 행렬의 대각합과 합·차의 분산, 집단 구성비와 공통·개별 스케일의 효과.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (2)의 제곱은 평균이 양수인 유전자들에서 개별 변동계수 제곱의 가중평균이다. 가중치는 각 평균 제곱을 그 총합으로 나눈 값이다. 따라서 공통 단위 변환에는 불변이지만 유전자별 단위 변경은 가중치를 바꾼다. 평균 벡터가 0이면 정의되지 않는다. 두 예의 공분산은 +1과 −1이므로 같은 지표 1에서 두 유전자 합의 분산은 각각 4와 0이고 차의 분산은 반대다. 이 값은 모집단 분모로 구했다. 집단 비중 p에서 선형 기능 지표의 두 조건부 평균을 x,y, 분산을 u,v라 하면 전체 분산은 pu+(1−p)v+p(1−p)(x−y)²이다. 집단 사이 항은 0<p<1이고 x≠y일 때만 양수다. 더 나아가 하나의 동일한 관측분포를 매 시점 재추출하는 과정과 최초 추출값을 유지하는 과정은 한 시점에서는 구별되지 않는다. 이 때문에 한 시점의 세포 분류만으로 지속되는 기능 상태를 확정할 수 없다. 식 (1),(2) 자체에서 오식은 확인되지 않았다."
+  }
+}
