@@ -1,0 +1,149 @@
+{
+  "id": "three-dimensional-printing-personalize-0polym17152126",
+  "title": "Three-Dimensional Printing of Personalized Carbamazepine Tablets Using Hydrophilic Polymers: An Investigation of Correlation Between Dissolution Kinetics and Printing Parameters",
+  "title_ko": "맞춤형 정제에서 용출 속도를 결정하는 요인",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Lianghao Huang et al. (2025), Three-Dimensional Printing of Personalized Carbamazepine Tablets Using Hydrophilic Polymers: An Investigation of Correlation Between Dissolution Kinetics and Printing Parameters, Polymers",
+    "authors": [
+      "Lianghao Huang",
+      "Xingyue Zhang",
+      "Qichen Huang",
+      "Minqing Zhu",
+      "Tiantian Yang"
+    ],
+    "year": 2025,
+    "doi": "10.3390/polym17152126",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/polym17152126",
+    "target_ref": "Polymers · PMID:40808174 · PMC12349063 · §3.4, Eq. (1), Table 6, Fig. 11, response surfaces"
+  },
+  "biological_context": "Precision medicine refers to the formulation of personalized drug regimens according to the individual characteristics of patients to achieve optimal efficacy and minimize adverse reactions. Additive manufacturing (AM), also known as three-dimensional (3D) printing, has emerged as an optimal solution for precision drug delivery, enabling customizable and the fabrication of multifunctional structures with precise control over morphology and release…",
+  "biological_context_ko": "표 6의 계수를 분 단위로 식 (1)에 적용하면 R2는 첫 관측 5분에 이미 고분자 이완이 우세하고 R13은 240분까지 확산이 우세하다. 본문의 60분·120분 두 범주로는 15종 모두를 설명할 수 없다.",
+  "mathematical_statement": "Response surface modeling (RSM) with inverse square-root transformation was applied to analyze the dissolution kinetics, specifically t50% (time for 50% drug release) and Q4h (drug released at 4 h).",
+  "equations": [
+    "R/F=(k₂/k₁)t^m,  t*=(k₁/k₂)^(1/m)"
+  ],
+  "open_question": "However, the influence of 3D printing parameters on the printed tablets, especially regarding in vitro and in vivo performance, remains poorly understood, limiting the optimization of manufacturing processes for controlled-release profiles.",
+  "open_question_ko": "인쇄 조건이 정제의 생체 외 용출과 생체 내 성능에 미치는 영향을 어떻게 정량화할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "R2의 k₁=0.452, k₂=0.662, m=0.388은 양수이며 첫 관측 이전에 전환한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PrintedTabletTransition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PrintedTabletTransition.lean"
+    ],
+    "certificate_script": "certificates/three-dimensional-printing-personalize-0polym17152126/verify.py",
+    "certificate_json": "certificates/three-dimensional-printing-personalize-0polym17152126/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the influence of 3D printing parameters on the printed tablets, especially regarding in vitro and in vivo performance, remains poorly understood, limiting the optimization of manufacturing processes for controlled-release profiles.",
+      "label_ko": "인쇄 조건이 정제의 생체 외 용출과 생체 내 성능에 미치는 영향을 어떻게 정량화할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "표 6의 계수를 분 단위로 식 (1)에 적용하면 R2는 첫 관측 5분에 이미 고분자 이완이 우세하고 R13은 240분까지 확산이 우세하다. 본문의 60분·120분 두 범주로는 15종 모두를 설명할 수 없다. 프린팅 요인별 전체 반응표면과 오차, 4–12시간의 기전 변화, 생체 내 성능을 연결하는 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "프린팅 요인별 전체 반응표면과 오차, 4–12시간의 기전 변화, 생체 내 성능을 연결하는 검증이 남는다."
+    },
+    {
+      "id": "formal145",
+      "parent": "root",
+      "label": "PrintedTabletTransition",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PrintedTabletTransition.lean",
+      "note": "양의 계수에서 기전 비의 증가와 정확한 전환점, R2와 R13 반례, 역제곱근 척도의 순서 반전."
+    },
+    {
+      "id": "check145",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/three-dimensional-printing-personalize-0polym17152126/verify.py",
+      "note": "표 6의 15종에 대해 0–4시간의 여섯 측정 시점에서 기전 우세를 정수 부등식으로 검사하고 반응표면 역변환의 민감도를 확인했다."
+    },
+    {
+      "id": "analysis145",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "표 6의 계수를 분 단위로 식 (1)에 적용하면 R2는 첫 관측 5분에 이미 고분자 이완이 우세하고 R13은 240분까지 확산이 우세하다. 본문의 60분·120분 두 범주로는 15종 모두를 설명할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/polym17152126",
+    "upstream_url": "https://doi.org/10.3390/polym17152126",
+    "note": "표 6의 계수를 분 단위로 식 (1)에 적용하면 R2는 첫 관측 5분에 이미 고분자 이완이 우세하고 R13은 240분까지 확산이 우세하다. 본문의 60분·120분 두 범주로는 15종 모두를 설명할 수 없다. docs/TrackB145Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Lianghao Huang et al. (2025), Three-Dimensional Printing of Personalized Carbamazepine Tablets Using Hydrophilic Polymers: An Investigation of Correlation Between Dissolution Kinetics and Printing Parameters, Polymers",
+      "authors": [
+        "Lianghao Huang",
+        "Xingyue Zhang",
+        "Qichen Huang",
+        "Minqing Zhu",
+        "Tiantian Yang"
+      ],
+      "year": 2025,
+      "doi": "10.3390/polym17152126",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/polym17152126",
+      "target_ref": "Polymers · PMID:40808174"
+    },
+    "original_question": "However, the influence of 3D printing parameters on the printed tablets, especially regarding in vitro and in vivo performance, remains poorly understood, limiting the optimization of manufacturing processes for controlled-release profiles.",
+    "original_statement": "Response surface modeling (RSM) with inverse square-root transformation was applied to analyze the dissolution kinetics, specifically t50% (time for 50% drug release) and Q4h (drug released at 4 h).",
+    "location": "PMC12349063 · §3.4, Eq. (1), Table 6, Fig. 11, response surfaces",
+    "scope": "인쇄 조건에 따른 카르바마제핀 정제의 생체 외·내 성능. 초기 0–4시간, 전체 0–12시간, R1–R15의 기전 전환 및 반응표면의 정의역.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12349063/",
+    "source_sha256": "00b49c8f375b92b0fb5b34c1dea2ca84ffcebc721326fcee956ad8ccb708a7a0",
+    "impact": {
+      "citations": 2,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/40808174"
+    },
+    "analysis": "docs/TrackB145Analysis_v1.0.0.md",
+    "remaining": "프린팅 요인별 전체 반응표면과 오차, 4–12시간의 기전 변화, 생체 내 성능을 연결하는 검증이 남는다.",
+    "formal_scope": "양의 계수에서 기전 비의 증가와 정확한 전환점, R2와 R13 반례, 역제곱근 척도의 순서 반전.",
+    "certificate_scope": "표 6의 15종에 대해 0–4시간의 여섯 측정 시점에서 기전 우세를 정수 부등식으로 검사하고 반응표면 역변환의 민감도를 확인했다.",
+    "study_type": "기존 용출 모형의 수치 서술 대조와 전환식 도출",
+    "reasoning": "표 6의 계수를 분 단위로 식 (1)에 적용하면 R2는 첫 관측 5분에 이미 고분자 이완이 우세하고 R13은 240분까지 확산이 우세하다. 본문의 60분·120분 두 범주로는 15종 모두를 설명할 수 없다."
+  }
+}

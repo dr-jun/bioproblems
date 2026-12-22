@@ -1,0 +1,133 @@
+{
+  "id": "robustness-noninferiority-clinical-tri-34062014923738",
+  "title": "On robustness of noninferiority clinical trial designs against bias, variability, and nonconstancy",
+  "title_ko": "신약 비열등성 시험에서 허용할 수 있는 편향",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Qing Liu et al. (2015), On robustness of noninferiority clinical trial designs against bias, variability, and nonconstancy, Journal of biopharmaceutical statistics",
+    "authors": [
+      "Qing Liu",
+      "Yulan Li",
+      "Katherine Odem-Davis"
+    ],
+    "year": 2015,
+    "doi": "10.1080/10543406.2014.923738",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/10543406.2014.923738",
+    "target_ref": "Journal of biopharmaceutical statistics · PMID:24918326 · PMC4263690 · §§3.2–3.7 (2)–(9), especially §3.3 following (5) and §3.6 theorem"
+  },
+  "biological_context": "The regulatory guidelines on noninferiority (NI) trials emphasize constancy not only in the treatment effect over time but also in the trial design, clinical practice, and quality of the trial conduct and execution. In practice, the constancy assumption is generally impossible to justify; often, there are clear reasons to expect a loss of efficacy over time.",
+  "biological_context_ko": "고정한 모형마다 오류가 α에 도달하는 임계 효과를 구하면, 모든 모형에 공통으로 허용되는 효과 감소량의 정확한 상한은 ‘과거 효과 빼기 임계 효과’의 하한이다. 표준오차를 최댓값으로 대체하는 원문의 일반 보장은 성립하지 않는다. 선택 후 분포를 반영해 허용 한계의 양쪽에서 서로 다른 표준오차를 써야 한다.",
+  "mathematical_statement": "However, different NI margin approaches are largely evaluated under the assumption of constancy and absence of bias, and therefore, controversies arise and are unresolved on the necessary degree of conservativeness.",
+  "equations": [
+    "CE = Q(z + (Δ−δ)/σ),   λ* = inf_i (Δ_i − c_i),   Q = 1−Φ"
+  ],
+  "open_question": "However, different NI margin approaches are largely evaluated under the assumption of constancy and absence of bias, and therefore, controversies arise and are unresolved on the necessary degree of conservativeness.",
+  "open_question_ko": "대조 효과의 변화와 과거 자료의 편향을 감안할 때, 비열등성 시험의 제1종 오류를 제한하려면 허용 한계를 얼마나 보수적으로 정해야 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "미래 성공률 0.05, 0.15와 군별 200명에서 표준오차 제곱은 7/8000이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NoninferiorityEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NoninferiorityEnvelope.lean"
+    ],
+    "certificate_script": "certificates/robustness-noninferiority-clinical-tri-34062014923738/verify.py",
+    "certificate_json": "certificates/robustness-noninferiority-clinical-tri-34062014923738/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, different NI margin approaches are largely evaluated under the assumption of constancy and absence of bias, and therefore, controversies arise and are unresolved on the necessary degree of conservativeness.",
+      "label_ko": "대조 효과의 변화와 과거 자료의 편향을 감안할 때, 비열등성 시험의 제1종 오류를 제한하려면 허용 한계를 얼마나 보수적으로 정해야 하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "고정한 모형마다 오류가 α에 도달하는 임계 효과를 구하면, 모든 모형에 공통으로 허용되는 효과 감소량의 정확한 상한은 ‘과거 효과 빼기 임계 효과’의 하한이다. 표준오차를 최댓값으로 대체하는 원문의 일반 보장은 성립하지 않는다. 선택 후 분포를 반영해 허용 한계의 양쪽에서 서로 다른 표준오차를 써야 한다. "
+    },
+    {
+      "id": "formal145",
+      "parent": "root",
+      "label": "NoninferiorityEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NoninferiorityEnvelope.lean",
+      "note": "표준오차에 따른 오류 순서의 필요충분조건, 극값의 달성, 반례의 표준화와 혼합 부등식, 유한 혼합의 임계점 존재·유일성, 설계 평균과 이산 지지점의 엄격 경계, 모든 모형의 공통 효과 및 손실 한계."
+    },
+    {
+      "id": "check145",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/robustness-noninferiority-clinical-tri-34062014923738/verify.py",
+      "note": "이항 선택 확률의 유리수 경계, 정규밀도 상하한, 실제 이항 기각 확률의 정수 합, 식 (9)의 이차형식."
+    },
+    {
+      "id": "analysis145",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "고정한 모형마다 오류가 α에 도달하는 임계 효과를 구하면, 모든 모형에 공통으로 허용되는 효과 감소량의 정확한 상한은 ‘과거 효과 빼기 임계 효과’의 하한이다. 표준오차를 최댓값으로 대체하는 원문의 일반 보장은 성립하지 않는다. 선택 후 분포를 반영해 허용 한계의 양쪽에서 서로 다른 표준오차를 써야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1080/10543406.2014.923738",
+    "upstream_url": "https://doi.org/10.1080/10543406.2014.923738",
+    "note": "고정한 모형마다 오류가 α에 도달하는 임계 효과를 구하면, 모든 모형에 공통으로 허용되는 효과 감소량의 정확한 상한은 ‘과거 효과 빼기 임계 효과’의 하한이다. 표준오차를 최댓값으로 대체하는 원문의 일반 보장은 성립하지 않는다. 선택 후 분포를 반영해 허용 한계의 양쪽에서 서로 다른 표준오차를 써야 한다. docs/TrackB145Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Qing Liu et al. (2015), On robustness of noninferiority clinical trial designs against bias, variability, and nonconstancy, Journal of biopharmaceutical statistics",
+      "authors": [
+        "Qing Liu",
+        "Yulan Li",
+        "Katherine Odem-Davis"
+      ],
+      "year": 2015,
+      "doi": "10.1080/10543406.2014.923738",
+      "arxiv": null,
+      "url": "https://doi.org/10.1080/10543406.2014.923738",
+      "target_ref": "Journal of biopharmaceutical statistics · PMID:24918326"
+    },
+    "original_question": "However, different NI margin approaches are largely evaluated under the assumption of constancy and absence of bias, and therefore, controversies arise and are unresolved on the necessary degree of conservativeness.",
+    "original_statement": "However, different NI margin approaches are largely evaluated under the assumption of constancy and absence of bias, and therefore, controversies arise and are unresolved on the necessary degree of conservativeness.",
+    "location": "PMC4263690 · §§3.2–3.7 (2)–(9), especially §3.3 following (5) and §3.6 theorem",
+    "scope": "이항 성공률, 가상 위약 대비 유효성, 사전 지정한 단일 과거 시험, 선택 후 허용 한계의 분포와 가산 설계 결정. 모든 일관된 역사 모형에서 제1종 오류를 α 이하로 만드는 보수성의 필요충분 범위. 비일관성·편향·표준오차 경계와 선택을 포함하고 정규근사와 실제 표본법칙을 나눈다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4263690/",
+    "source_sha256": "34453cbd8c6c8a9e3f54febdd7d256bb89aecd54f449de2d349446f463b16f9a",
+    "impact": {
+      "citations": 7,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/24918326"
+    },
+    "analysis": "docs/TrackB145Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "표준오차에 따른 오류 순서의 필요충분조건, 극값의 달성, 반례의 표준화와 혼합 부등식, 유한 혼합의 임계점 존재·유일성, 설계 평균과 이산 지지점의 엄격 경계, 모든 모형의 공통 효과 및 손실 한계.",
+    "certificate_scope": "이항 선택 확률의 유리수 경계, 정규밀도 상하한, 실제 이항 기각 확률의 정수 합, 식 (9)의 이차형식.",
+    "study_type": "기존 질문의 필요충분조건 도출과 §3.3 일반 보장의 반례·보정. 임상적으로 허용할 손실을 정하는 가치 판단은 별개다.",
+    "reasoning": "고정한 모형마다 오류가 α에 도달하는 임계 효과를 구하면, 모든 모형에 공통으로 허용되는 효과 감소량의 정확한 상한은 ‘과거 효과 빼기 임계 효과’의 하한이다. 표준오차를 최댓값으로 대체하는 원문의 일반 보장은 성립하지 않는다. 선택 후 분포를 반영해 허용 한계의 양쪽에서 서로 다른 표준오차를 써야 한다."
+  }
+}

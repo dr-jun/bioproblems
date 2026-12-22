@@ -1,0 +1,149 @@
+{
+  "id": "quantitative-determination-d4-cystine-jjpha202008010",
+  "title": "Quantitative determination of D4-cystine in mice using LC-MS/MS and its application to the assessment of pharmacokinetics and bioavailability",
+  "title_ko": "표지 시스틴의 혈중 농도와 조직 분포",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Shuning Li et al. (2021), Quantitative determination of D4-cystine in mice using LC-MS/MS and its application to the assessment of pharmacokinetics and bioavailability, Journal of pharmaceutical analysis",
+    "authors": [
+      "Shuning Li",
+      "Zhenyao Lu",
+      "Li Jiao",
+      "Ran Zhang",
+      "Yu Hong"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.jpha.2020.08.010",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jpha.2020.08.010",
+    "target_ref": "Journal of pharmaceutical analysis · PMID:34765270 · PMC8572678 · Response factor (ufd1), Fig. 3 and Table 2, tissue distribution"
+  },
+  "biological_context": "Cystine is the primary source material for the synthesis of glutathione. However, the pharmacokinetics and tissue distribution of cystine are largely unknown.",
+  "biological_context_ko": "논문의 경구·정맥 투여 평균 곡선하면적 비율로 표 2의 생체이용률 네 값을 재현했다. 검량 계수의 허용 구간이 주어지면 농도가 가질 수 있는 정확한 구간을 구할 수 있다. 시점별 농도와 곡선하면적만으로 연속 곡선은 정해지지 않는다.",
+  "mathematical_statement": "However, the pharmacokinetics and tissue distribution of cystine are largely unknown.",
+  "equations": [
+    "aC=u RF−b,  F=(AUC_oral/AUC_iv)(dose_iv/dose_oral)"
+  ],
+  "open_question": "However, the pharmacokinetics and tissue distribution of cystine are largely unknown.",
+  "open_question_ko": "검량 정보와 혈중 측정값으로 표지 시스틴의 노출량과 조직 분포를 어느 범위까지 알 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기울기 2, 절편 1, 면적비 3, 반응계수 1에서 농도는 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CystineExposureEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CystineExposureEnvelope.lean"
+    ],
+    "certificate_script": "certificates/quantitative-determination-d4-cystine-jjpha202008010/verify.py",
+    "certificate_json": "certificates/quantitative-determination-d4-cystine-jjpha202008010/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the pharmacokinetics and tissue distribution of cystine are largely unknown.",
+      "label_ko": "검량 정보와 혈중 측정값으로 표지 시스틴의 노출량과 조직 분포를 어느 범위까지 알 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "논문의 경구·정맥 투여 평균 곡선하면적 비율로 표 2의 생체이용률 네 값을 재현했다. 검량 계수의 허용 구간이 주어지면 농도가 가질 수 있는 정확한 구간을 구할 수 있다. 시점별 농도와 곡선하면적만으로 연속 곡선은 정해지지 않는다. 그림 3·4에 대응하는 표지체와 내인성 물질의 개체별 혈중·조직 시계열과 분포 속도를 결정하는 데 필요한 추가 정보가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "그림 3·4에 대응하는 표지체와 내인성 물질의 개체별 혈중·조직 시계열과 분포 속도를 결정하는 데 필요한 추가 정보가 남는다."
+    },
+    {
+      "id": "formal145",
+      "parent": "root",
+      "label": "CystineExposureEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CystineExposureEnvelope.lean",
+      "note": "양의 면적비에서 검량 구간의 양방향 증명, 비율 순서, 같은 사다리꼴 넓이를 갖는 다른 표본열."
+    },
+    {
+      "id": "check145",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-determination-d4-cystine-jjpha202008010/verify.py",
+      "note": "반응계수의 변동 폭, 표 2 생체이용률 반올림, 관측 사이에 추가되는 면적의 적분."
+    },
+    {
+      "id": "analysis145",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "논문의 경구·정맥 투여 평균 곡선하면적 비율로 표 2의 생체이용률 네 값을 재현했다. 검량 계수의 허용 구간이 주어지면 농도가 가질 수 있는 정확한 구간을 구할 수 있다. 시점별 농도와 곡선하면적만으로 연속 곡선은 정해지지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.jpha.2020.08.010",
+    "upstream_url": "https://doi.org/10.1016/j.jpha.2020.08.010",
+    "note": "논문의 경구·정맥 투여 평균 곡선하면적 비율로 표 2의 생체이용률 네 값을 재현했다. 검량 계수의 허용 구간이 주어지면 농도가 가질 수 있는 정확한 구간을 구할 수 있다. 시점별 농도와 곡선하면적만으로 연속 곡선은 정해지지 않는다. docs/TrackB145Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Shuning Li et al. (2021), Quantitative determination of D4-cystine in mice using LC-MS/MS and its application to the assessment of pharmacokinetics and bioavailability, Journal of pharmaceutical analysis",
+      "authors": [
+        "Shuning Li",
+        "Zhenyao Lu",
+        "Li Jiao",
+        "Ran Zhang",
+        "Yu Hong"
+      ],
+      "year": 2021,
+      "doi": "10.1016/j.jpha.2020.08.010",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jpha.2020.08.010",
+      "target_ref": "Journal of pharmaceutical analysis · PMID:34765270"
+    },
+    "original_question": "However, the pharmacokinetics and tissue distribution of cystine are largely unknown.",
+    "original_statement": "However, the pharmacokinetics and tissue distribution of cystine are largely unknown.",
+    "location": "PMC8572678 · Response factor (ufd1), Fig. 3 and Table 2, tissue distribution",
+    "scope": "마우스 농도 검량부터 표지체·내인성 농도 시간곡선과 조직 분포까지. 경구·정맥 25, 50, 100 및 현탁액 50의 원표, 비음수 농도, 면적 양수와 결측 경계.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8572678/",
+    "source_sha256": "234142b58cf2264f9955f67bb51512ef58ef10f100069ed8945246555b6d894c",
+    "impact": {
+      "citations": 11,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/34765270"
+    },
+    "analysis": "docs/TrackB145Analysis_v1.0.0.md",
+    "remaining": "그림 3·4에 대응하는 표지체와 내인성 물질의 개체별 혈중·조직 시계열과 분포 속도를 결정하는 데 필요한 추가 정보가 남는다.",
+    "formal_scope": "양의 면적비에서 검량 구간의 양방향 증명, 비율 순서, 같은 사다리꼴 넓이를 갖는 다른 표본열.",
+    "certificate_scope": "반응계수의 변동 폭, 표 2 생체이용률 반올림, 관측 사이에 추가되는 면적의 적분.",
+    "study_type": "기존 측정식과 보고값 재검증",
+    "reasoning": "논문의 경구·정맥 투여 평균 곡선하면적 비율로 표 2의 생체이용률 네 값을 재현했다. 검량 계수의 허용 구간이 주어지면 농도가 가질 수 있는 정확한 구간을 구할 수 있다. 시점별 농도와 곡선하면적만으로 연속 곡선은 정해지지 않는다."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "sarcomere-dynamic-instability-stochast-7554elife97321",
+  "title": "Sarcomere dynamic instability and stochastic heterogeneity drive robust cardiomyocyte contraction",
+  "title_ko": "유도만능줄기세포 유래 심근세포의 불균일한 수축",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Daniel Haertter et al. (2026), Sarcomere dynamic instability and stochastic heterogeneity drive robust cardiomyocyte contraction, eLife",
+    "authors": [
+      "Daniel Haertter",
+      "Lara Hauke",
+      "Til Driehorst",
+      "Kengo Nishi",
+      "Wolfram H Zimmermann"
+    ],
+    "year": 2026,
+    "doi": "10.7554/eLife.97321",
+    "arxiv": null,
+    "url": "https://doi.org/10.7554/eLife.97321",
+    "target_ref": "eLife · PMID:42734122 · PMC13574337 · Results, Fig. 4C, equations (1)–(7), force–velocity interpretation"
+  },
+  "biological_context": "Cardiac contraction is driven by the collective action of cardiomyocytes (CMs) that contain parallel bundles of myofibrils consisting of linear chains of sarcomeres, the basic force-generating units. The dynamics of individual sarcomeres within intact CMs remain incompletely understood.",
+  "biological_context_ko": "같은 하중을 받는 근절 사이의 차이에서는 공통 힘이 사라진다. 식 (2)의 속도 부호로는 능동력의 기울기가 점성계수보다 클 때 음의 감쇠가 발생한다. 본문의 음의 기울기 설명은 축 방향을 확인해야 한다.",
+  "mathematical_statement": "Statistical analysis showed that the heterogeneous dynamics were not caused by static structural differences but were largely stochastic.",
+  "equations": [
+    "μ ξ″=(∂ᵥFₐ−γₛ)ξ′−Kξ,  dE/dt=(∂ᵥFₐ−γₛ)(ξ′)²"
+  ],
+  "open_question": "The dynamics of individual sarcomeres within intact CMs remain incompletely understood.",
+  "open_question_ko": "유도만능줄기세포에서 유래한 심근세포의 근절별 수축 차이가 고정 구조와 확률 변동 중 어디에서 생기는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "활성·점성·강성·관성계수 각 1, 능동력 기울기 −2인 경우."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MyofibrilContrastStability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MyofibrilContrastStability.lean"
+    ],
+    "certificate_script": "certificates/sarcomere-dynamic-instability-stochast-7554elife97321/verify.py",
+    "certificate_json": "certificates/sarcomere-dynamic-instability-stochast-7554elife97321/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The dynamics of individual sarcomeres within intact CMs remain incompletely understood.",
+      "label_ko": "유도만능줄기세포에서 유래한 심근세포의 근절별 수축 차이가 고정 구조와 확률 변동 중 어디에서 생기는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "같은 하중을 받는 근절 사이의 차이에서는 공통 힘이 사라진다. 식 (2)의 속도 부호로는 능동력의 기울기가 점성계수보다 클 때 음의 감쇠가 발생한다. 본문의 음의 기울기 설명은 축 방향을 확인해야 한다. 활성이 시간에 따라 달라지고 잡음이 있는 전체 궤적에서 구조 차이와 확률 변동의 상대 기여를 분리해야 한다. 반복과 이웃의 상관만으로는 충분하지 않다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "활성이 시간에 따라 달라지고 잡음이 있는 전체 궤적에서 구조 차이와 확률 변동의 상대 기여를 분리해야 한다. 반복과 이웃의 상관만으로는 충분하지 않다."
+    },
+    {
+      "id": "formal145",
+      "parent": "root",
+      "label": "MyofibrilContrastStability",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MyofibrilContrastStability.lean",
+      "note": "공통 하중 소거, 에너지 변화율의 대수식, 음의 기울기 반례, 3차 능동력 미분과 양의 순기울기 구간의 필요충분조건."
+    },
+    {
+      "id": "check145",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/sarcomere-dynamic-instability-stochast-7554elife97321/verify.py",
+      "note": "선형화의 특성다항식, 탄성력의 좌우 접선, 포화형 기울기의 상한과 3차식의 꼭짓점."
+    },
+    {
+      "id": "analysis145",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB145Analysis_v1.0.0.md",
+      "note": "같은 하중을 받는 근절 사이의 차이에서는 공통 힘이 사라진다. 식 (2)의 속도 부호로는 능동력의 기울기가 점성계수보다 클 때 음의 감쇠가 발생한다. 본문의 음의 기울기 설명은 축 방향을 확인해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7554/eLife.97321",
+    "upstream_url": "https://doi.org/10.7554/eLife.97321",
+    "note": "같은 하중을 받는 근절 사이의 차이에서는 공통 힘이 사라진다. 식 (2)의 속도 부호로는 능동력의 기울기가 점성계수보다 클 때 음의 감쇠가 발생한다. 본문의 음의 기울기 설명은 축 방향을 확인해야 한다. docs/TrackB145Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Daniel Haertter et al. (2026), Sarcomere dynamic instability and stochastic heterogeneity drive robust cardiomyocyte contraction, eLife",
+      "authors": [
+        "Daniel Haertter",
+        "Lara Hauke",
+        "Til Driehorst",
+        "Kengo Nishi",
+        "Wolfram H Zimmermann"
+      ],
+      "year": 2026,
+      "doi": "10.7554/eLife.97321",
+      "arxiv": null,
+      "url": "https://doi.org/10.7554/eLife.97321",
+      "target_ref": "eLife · PMID:42734122"
+    },
+    "original_question": "The dynamics of individual sarcomeres within intact CMs remain incompletely understood.",
+    "original_statement": "Statistical analysis showed that the heterogeneous dynamics were not caused by static structural differences but were largely stochastic.",
+    "location": "PMC13574337 · Results, Fig. 4C, equations (1)–(7), force–velocity interpretation",
+    "scope": "온전한 심근세포의 개별 근절 길이·속도 변동, 반복 간 상관과 이웃 간 상관. 고정 구조 차이와 확률적 변동의 구분, 공유 하중, 단축·신장·전이점과 시변 활성.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13574337/",
+    "source_sha256": "45415c84dd50eedea7c0311d77e93e535635fff9cc2980101867ae884c98d9f3",
+    "impact": {
+      "citations": 4,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/42734122"
+    },
+    "analysis": "docs/TrackB145Analysis_v1.0.0.md",
+    "remaining": "활성이 시간에 따라 달라지고 잡음이 있는 전체 궤적에서 구조 차이와 확률 변동의 상대 기여를 분리해야 한다. 반복과 이웃의 상관만으로는 충분하지 않다.",
+    "formal_scope": "공통 하중 소거, 에너지 변화율의 대수식, 음의 기울기 반례, 3차 능동력 미분과 양의 순기울기 구간의 필요충분조건.",
+    "certificate_scope": "선형화의 특성다항식, 탄성력의 좌우 접선, 포화형 기울기의 상한과 3차식의 꼭짓점.",
+    "study_type": "기존 모형의 부호 규약과 선형화 검토",
+    "reasoning": "같은 하중을 받는 근절 사이의 차이에서는 공통 힘이 사라진다. 식 (2)의 속도 부호로는 능동력의 기울기가 점성계수보다 클 때 음의 감쇠가 발생한다. 본문의 음의 기울기 설명은 축 방향을 확인해야 한다."
+  }
+}
