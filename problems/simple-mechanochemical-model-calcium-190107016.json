@@ -1,0 +1,155 @@
+{
+  "id": "simple-mechanochemical-model-calcium-190107016",
+  "title": "A simple mechanochemical model for calcium signalling in embryonic epithelial cells",
+  "title_ko": "배아 상피의 칼슘 신호와 신축에 따른 진동 경계",
+  "discipline": "development",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Katerina Kaouri et al. (2019), A simple mechanochemical model for calcium signalling in embryonic epithelial cells, arXiv (q-bio.QM)",
+    "authors": [
+      "Katerina Kaouri",
+      "Philip K. Maini",
+      "Paris Skourides",
+      "Neophytos Christodoulou",
+      "S. Jonathan Chapman"
+    ],
+    "year": 2019,
+    "doi": null,
+    "arxiv": "1901.07016",
+    "url": "https://arxiv.org/abs/1901.07016",
+    "target_ref": "arXiv:1901.07016 (q-bio.QM) · arXiv:1901.07016, nondimensional Atri system, analysis of 3D model, matrices M₁ and M₂, Hill tension, Appendix Table 1"
+  },
+  "biological_context": "Calcium (Ca2+) signalling is one of the most important mechanisms of information propagation in the body. In embryogenesis the interplay between Ca2+ signalling and mechanical forces is critical to the healthy development of an embryo but poorly understood.",
+  "biological_context_ko": "배아 상피 모형의 2차원 축약에서 칼슘 되먹임 항이 빠졌다. 원문 매개변수의 실제 평형에서 인쇄된 행렬과 정확한 진동 판정이 반대가 된다. 원문 3차 특성식은 맞지만 이어지는 M₂에는 R₁ₕR₃꜀가 반영되지 않았다. 결합곱 전체를 아래 왼쪽에 둔 행렬로 교정했다.",
+  "mathematical_statement": "We reduce the model to three ordinary differential equations and analyse its bifurcation structure semi-analytically as the $IP_3$ concentration, and the \"strength\" of stretch activation, $λ$ vary.",
+  "equations": [
+    "c′=μhK₁(b+c)/(1+c)−Γc/(K+c)+λθ",
+    "θ′=T(c)−θ",
+    "h′=1/(1+c²)−h"
+  ],
+  "open_question": "In embryogenesis the interplay between Ca2+ signalling and mechanical forces is critical to the healthy development of an embryo but poorly understood.",
+  "open_question_ko": "상피 발달 모형에서 신장 활성화와 칼슘 자극을 바꾸면 어디에서 평형과 진동이 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "a=1, 결합곱 −2, 신축항 0에서 유효 행렬식은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpitheliumCalciumSpectrum.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpitheliumCalciumSpectrum.lean"
+    ],
+    "certificate_script": "certificates/simple-mechanochemical-model-calcium-190107016/verify.py",
+    "certificate_json": "certificates/simple-mechanochemical-model-calcium-190107016/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In embryogenesis the interplay between Ca2+ signalling and mechanical forces is critical to the healthy development of an embryo but poorly understood.",
+      "label_ko": "상피 발달 모형에서 신장 활성화와 칼슘 자극을 바꾸면 어디에서 평형과 진동이 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB96Analysis_v1.0.0.md",
+      "note": "배아 상피 모형의 2차원 축약에서 칼슘 되먹임 항이 빠졌다. 원문 매개변수의 실제 평형에서 인쇄된 행렬과 정확한 진동 판정이 반대가 된다. 비선형 주기궤도 안정성과 전역 분기, 다른 장력 함수 및 특이 극한에서의 진동 범위"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EpitheliumCalciumSpectrum",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpitheliumCalciumSpectrum.lean",
+      "note": "세 변수 특성식의 인수분해, 수정된 2변수 행렬, 순허수 쌍의 조건, 양의 평형 반례와 영근 경계"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simple-mechanochemical-model-calcium-190107016/verify.py",
+      "note": "원문 야코비 행렬의 직접 전개, 평형 곡선과 대각합 조건, 정확한 유리수 반례 및 횡단"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB96Analysis_v1.0.0.md",
+      "note": "배아 상피 모형의 2차원 축약에서 칼슘 되먹임 항이 빠졌다. 원문 매개변수의 실제 평형에서 인쇄된 행렬과 정확한 진동 판정이 반대가 된다. 원문 3차 특성식은 맞지만 이어지는 M₂에는 R₁ₕR₃꜀가 반영되지 않았다. 결합곱 전체를 아래 왼쪽에 둔 행렬로 교정했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "비선형 주기궤도 안정성과 전역 분기, 다른 장력 함수 및 특이 극한에서의 진동 범위"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1901.07016",
+    "upstream_url": "https://arxiv.org/abs/1901.07016",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 배아 상피 모형의 2차원 축약에서 칼슘 되먹임 항이 빠졌다. 원문 매개변수의 실제 평형에서 인쇄된 행렬과 정확한 진동 판정이 반대가 된다. 비선형 주기궤도 안정성과 전역 분기, 다른 장력 함수 및 특이 극한에서의 진동 범위 docs/TrackB96Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Katerina Kaouri et al. (2019), A simple mechanochemical model for calcium signalling in embryonic epithelial cells, arXiv (q-bio.QM)",
+      "authors": [
+        "Katerina Kaouri",
+        "Philip K. Maini",
+        "Paris Skourides",
+        "Neophytos Christodoulou",
+        "S. Jonathan Chapman"
+      ],
+      "year": 2019,
+      "doi": null,
+      "arxiv": "1901.07016",
+      "url": "https://arxiv.org/abs/1901.07016",
+      "target_ref": "arXiv:1901.07016 (q-bio.QM)"
+    },
+    "original_question": "In embryogenesis the interplay between Ca2+ signalling and mechanical forces is critical to the healthy development of an embryo but poorly understood.",
+    "original_statement": "We reduce the model to three ordinary differential equations and analyse its bifurcation structure semi-analytically as the $IP_3$ concentration, and the \"strength\" of stretch activation, $λ$ vary.",
+    "location": "arXiv:1901.07016, nondimensional Atri system, analysis of 3D model, matrices M₁ and M₂, Hill tension, Appendix Table 1",
+    "scope": "세 변수식의 K₂=kθ=1, 양의 칼슘, μ 및 λ 비음수, 장력 반응, 선형 안정성과 접힘 및 주기해, 전역 분기와 극한 분석을 구분한다.",
+    "original_record_sha256": "253f465d0d8f2ecbc89c9883f331794d36323c1877f0c74234d8389317d5cb95",
+    "full_text": "https://arxiv.org/abs/1901.07016",
+    "source_sha256": "816b88b530152f59c1d7d100edc303941284cb5afe6682208805c21204b78ed3",
+    "impact": {
+      "citations": 19,
+      "url": "https://openalex.org/W2915003793",
+      "rcr": null
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB96Analysis_v1.0.0.md",
+    "remaining": "비선형 주기궤도 안정성과 전역 분기, 다른 장력 함수 및 특이 극한에서의 진동 범위",
+    "formal_scope": "세 변수 특성식의 인수분해, 수정된 2변수 행렬, 순허수 쌍의 조건, 양의 평형 반례와 영근 경계",
+    "certificate_scope": "원문 야코비 행렬의 직접 전개, 평형 곡선과 대각합 조건, 정확한 유리수 반례 및 횡단",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "a=R₁꜀, j=R₁ₕ, k=R₃꜀, t=T′(c)라 하자. 두 완화율이 1인 모형에서 특성식은 (ω+1)[ω²+(1−a)ω+D]이고 D=−a−λt−jk이다. 유효 평면의 두 행을 (a,1), (λt+jk,−1)로 두면 이차인수를 정확히 얻는다. D<0이면 안장형, D>0이면 a<1에서 안정이고 a>1에서 불안정하다. a=1, D>0일 때만 영이 아닌 순허수 쌍이다. D=0은 영근이며 a=1까지 겹치면 이중 영근이다.\n평형식 F(c)=μK₁(b+c)/((1+c)(1+c²))−Γc/(K+c)+λT(c)=0에서 D=−F′(c)이다. 대각합이 0인 후보는 μK₁=(1+c²)(1+c)²(1+ΓK/(K+c)²)/(1−b)이다. 이 값을 평형식에 넣고 T(c)>0에서 λ를 구한 뒤 비음수 및 D>0 조건을 적용한다. T(c)=0이면 원래 평형식을 직접 확인한다.\nT(c)=10c/(1+10c), b=111/1000, Γ=40/7, K=1/7로 두고 c=1, h=1/2, θ=10/11, μK₁=13000/889, λ=36707/35560을 택한다. 이때 a=1이고 원문의 M₂는 행렬식 −1−10λ/121<0이지만 실제 D=29105/9779>0이다. 고정 μ에서 dc/dλ=T/D>0이고 a의 c 미분은 이 점에서 0이 아니므로 횡단도 일어난다. 선형 고유값의 횡단만으로 안정된 비선형 진동이 보장되지는 않는다.",
+    "audit": "원문 3차 특성식은 맞지만 이어지는 M₂에는 R₁ₕR₃꜀가 반영되지 않았다. 결합곱 전체를 아래 왼쪽에 둔 행렬로 교정했다.",
+    "summary": "배아 상피 모형의 2차원 축약에서 칼슘 되먹임 항이 빠졌다. 원문 매개변수의 실제 평형에서 인쇄된 행렬과 정확한 진동 판정이 반대가 된다."
+  }
+}

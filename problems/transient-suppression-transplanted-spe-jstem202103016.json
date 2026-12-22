@@ -1,0 +1,153 @@
+{
+  "id": "transient-suppression-transplanted-spe-jstem202103016",
+  "title": "Transient suppression of transplanted spermatogonial stem cell differentiation restores fertility in mice",
+  "title_ko": "이식한 정원 줄기세포 집단의 소멸과 분화",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Yoshiaki Nakamura et al. (2021), Transient suppression of transplanted spermatogonial stem cell differentiation restores fertility in mice, Cell stem cell",
+    "authors": [
+      "Yoshiaki Nakamura",
+      "David J Jörg",
+      "Yayoi Kon",
+      "Benjamin D Simons",
+      "Shosei Yoshida"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.stem.2021.03.016",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.stem.2021.03.016",
+    "target_ref": "Cell stem cell · PMID:33848470 · PMC8351876, STAR Methods, Mathematical modeling, fragmentation and migration, Eqs. (S1)–(S10)"
+  },
+  "biological_context": "A remarkable feature of tissue stem cells is their ability to regenerate the structure and function of host tissue following transplantation. However, the dynamics of donor stem cells during regeneration remains largely unknown.",
+  "biological_context_ko": "한 계통의 총세포 수와 연결 집단 수가 같아도 연결 길이 분산이 크면 이동할 조각의 기대 발생률이 높아진다. 절단이 없는 사건을 분리했다. 양의 잔차 제곱합을 전제로 해야 식 (S10)의 로그가 정의된다. 표기만으로 독립 절단을 단정하지 않았다.",
+  "mathematical_statement": "We found that, after a large population of donor spermatogonia settle in host testes, through stochastic fate choice, only a small fraction persist and regenerate over the long term, and the rest are lost through differentiation and cell death.",
+  "equations": [
+    "fragmentation rate=(k−1)η",
+    "S(t)=1−P(0,t)",
+    "C=ln R₁+ln R₂+ln R₃"
+  ],
+  "open_question": "However, the dynamics of donor stem cells during regeneration remains largely unknown.",
+  "open_question_ko": "재생 중 이식된 줄기세포 계통의 생존과 자손 수는 무엇에 의해 바뀌는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "연결 두 개에 기준 전이율 3이면 시도율은 6이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GraftCloneFragmentation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GraftCloneFragmentation.lean"
+    ],
+    "certificate_script": "certificates/transient-suppression-transplanted-spe-jstem202103016/verify.py",
+    "certificate_json": "certificates/transient-suppression-transplanted-spe-jstem202103016/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the dynamics of donor stem cells during regeneration remains largely unknown.",
+      "label_ko": "재생 중 이식된 줄기세포 계통의 생존과 자손 수는 무엇에 의해 바뀌는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB96Analysis_v1.0.0.md",
+      "note": "한 계통의 총세포 수와 연결 집단 수가 같아도 연결 길이 분산이 크면 이동할 조각의 기대 발생률이 높아진다. 이주 위치와 점유 경쟁, 연령별 소멸과 분화·자손 증식의 결합분포, 전체 이식 자료 및 일시적 분화 억제에 대한 재적합"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GraftCloneFragmentation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GraftCloneFragmentation.lean",
+      "note": "길이별 이동 시도율, 분산 효과 및 같은 총량의 반례, 조건부 평균과 성공률 경계"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/transient-suppression-transplanted-spe-jstem202103016/verify.py",
+      "note": "절단 개수의 생성함수와 교량 0~8개 예, 생존 조건화 및 적합 비용의 정의역"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB96Analysis_v1.0.0.md",
+      "note": "한 계통의 총세포 수와 연결 집단 수가 같아도 연결 길이 분산이 크면 이동할 조각의 기대 발생률이 높아진다. 절단이 없는 사건을 분리했다. 양의 잔차 제곱합을 전제로 해야 식 (S10)의 로그가 정의된다. 표기만으로 독립 절단을 단정하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "이주 위치와 점유 경쟁, 연령별 소멸과 분화·자손 증식의 결합분포, 전체 이식 자료 및 일시적 분화 억제에 대한 재적합"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.stem.2021.03.016",
+    "upstream_url": "https://doi.org/10.1016/j.stem.2021.03.016",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 한 계통의 총세포 수와 연결 집단 수가 같아도 연결 길이 분산이 크면 이동할 조각의 기대 발생률이 높아진다. 이주 위치와 점유 경쟁, 연령별 소멸과 분화·자손 증식의 결합분포, 전체 이식 자료 및 일시적 분화 억제에 대한 재적합 docs/TrackB96Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yoshiaki Nakamura et al. (2021), Transient suppression of transplanted spermatogonial stem cell differentiation restores fertility in mice, Cell stem cell",
+      "authors": [
+        "Yoshiaki Nakamura",
+        "David J Jörg",
+        "Yayoi Kon",
+        "Benjamin D Simons",
+        "Shosei Yoshida"
+      ],
+      "year": 2021,
+      "doi": "10.1016/j.stem.2021.03.016",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.stem.2021.03.016",
+      "target_ref": "Cell stem cell · PMID:33848470"
+    },
+    "original_question": "However, the dynamics of donor stem cells during regeneration remains largely unknown.",
+    "original_statement": "We found that, after a large population of donor spermatogonia settle in host testes, through stochastic fate choice, only a small fraction persist and regenerate over the long term, and the rest are lost through differentiation and cell death.",
+    "location": "PMC8351876, STAR Methods, Mathematical modeling, fragmentation and migration, Eqs. (S1)–(S10)",
+    "scope": "길이별 불완전 분열, 교량 절단과 이주, 점유된 자리에서의 분화, 초기 사멸과 자손 증식, 계통 생존에 조건화된 평균 및 모수 적합을 구분한다.",
+    "original_record_sha256": "c47c38cfa761d1cf27e98149690a4d16a58d6f7e91c38e0fd0c4db778be2e16d",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8351876/",
+    "source_sha256": "de560a5908d2cf56f3455ed9d6e25c8f622aad433ecd3c7b8cc5a0ac2a6c20cd",
+    "impact": {
+      "citations": 23,
+      "rcr": 1.3569611213292039,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=33848470"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB96Analysis_v1.0.0.md",
+    "remaining": "이주 위치와 점유 경쟁, 연령별 소멸과 분화·자손 증식의 결합분포, 전체 이식 자료 및 일시적 분화 억제에 대한 재적합",
+    "formal_scope": "길이별 이동 시도율, 분산 효과 및 같은 총량의 반례, 조건부 평균과 성공률 경계",
+    "certificate_scope": "절단 개수의 생성함수와 교량 0~8개 예, 생존 조건화 및 적합 비용의 정의역",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "핵 k개가 사슬을 이루면 교량은 m=k−1개이고 분절 기회율은 mη이다. 각 교량의 절단 주변확률이 1/2이면 기대 절단 수는 m/2이다. 조각 하나를 제자리에 남기므로 이동을 시도하는 나머지의 기대 발생률은 ηm²/2이다. 이 평균에는 교량 간 독립성이 필요 없다. 독립일 때에만 절단 수의 생성함수 ((1+z)/2)^m와 무절단 확률 2^(−m)을 사용했다.\n두 집단의 교량 수가 x,y일 때 균등 분배보다 증가한 시도율은 η(x−y)²/4이다. (1,3)은 (2,2)보다 η만큼 크다. 모든 집단에 합하면 교량 수의 이차 모멘트가 필요하다. 자리 점유에 따른 분화와 이주 중복 때문에 새로 점유되는 자리의 증가율은 0과 시도율 사이에 있다.\n생존확률 S>0에서 GFRα1 양성 세포 수의 무조건 평균은 S에 생존 계통의 조건부 평균을 곱한 값이다. S=0이면 조건부 평균이 정의되지 않는다. 음성 자손은 원문대로 소실된 계통에서도 세므로 이 인수를 잘못 곱하지 않아야 한다. 비용의 세 잔차가 모두 양수일 때 로그합의 최소화는 그 곱의 최소화와 같다.",
+    "audit": "절단이 없는 사건을 분리했다. 양의 잔차 제곱합을 전제로 해야 식 (S10)의 로그가 정의된다. 표기만으로 독립 절단을 단정하지 않았다.",
+    "summary": "한 계통의 총세포 수와 연결 집단 수가 같아도 연결 길이 분산이 크면 이동할 조각의 기대 발생률이 높아진다."
+  }
+}
