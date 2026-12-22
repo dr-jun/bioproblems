@@ -1,0 +1,146 @@
+{
+  "id": "selective-inhibition-mechanism-rvx-41598017089098",
+  "title": "Selective inhibition mechanism of RVX-208 to the second bromodomain of bromo and extraterminal proteins: insight from microsecond molecular dynamics simulations",
+  "title_ko": "항암 후보 RVX-208의 결합 선택성",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Qianqian Wang et al. (2017), Selective inhibition mechanism of RVX-208 to the second bromodomain of bromo and extraterminal proteins: insight from microsecond molecular dynamics simulations, Scientific reports",
+    "authors": [
+      "Qianqian Wang",
+      "Ying Li",
+      "Jiahui Xu",
+      "Yuwei Wang",
+      "Elaine Lai-Han Leung"
+    ],
+    "year": 2017,
+    "doi": "10.1038/s41598-017-08909-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-017-08909-8",
+    "target_ref": "Scientific reports · PMID:28821780 · PMC5562737 · Table 2, Energy origin of selective mechanism, Eqs. (1)–(5)"
+  },
+  "biological_context": "RVX-208 is a recently reported inhibitor of bromo and extraterminal (BET) family proteins (including BRD2-4 and BRDT) with selectivity for the second bromodomain (BD2), currently in phase III clinical trials. Despite of its promising antitumor activity, due to the conserved folds of the first and second bromodomains (BD1 and BD2), the detailed selectivity mechanism of RVX-208 towards BD2 over BD1 is still unknown.",
+  "biological_context_ko": "표 2의 원시 성분 평균을 그대로 합산하면 두 번째 실행 BRD4-BD1의 기체 에너지는 −14.90이고 비극성 합은 −9.86이다. 합산 오차를 바로잡아도 두 계산법과 두 실행 모두 BRD2-BD2의 결합 자유에너지가 가장 낮다.",
+  "mathematical_statement": "Despite of its promising antitumor activity, due to the conserved folds of the first and second bromodomains (BD1 and BD2), the detailed selectivity mechanism of RVX-208 towards BD2 over BD1 is still unknown.",
+  "equations": [
+    "Eqs. (1)–(5), Table 2. Egas=Evdw+Eele, Gsol=Gsol_np+Gsol_polar, Gtotal=Egas+Gsol−TS."
+  ],
+  "open_question": "Despite of its promising antitumor activity, due to the conserved folds of the first and second bromodomains (BD1 and BD2), the detailed selectivity mechanism of RVX-208 towards BD2 over BD1 is still unknown.",
+  "open_question_ko": "RVX-208이 유사한 단백질 도메인 가운데 BRD2의 두 번째 도메인을 더 선호하는 이유는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 번째 실행 BRD4-BD1의 GB 성분 −6.27, −8.63, 8.95, −1.23, 2.17을 합하면 −5.01이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RvxEnergySelectivity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RvxEnergySelectivity.lean"
+    ],
+    "certificate_script": "certificates/selective-inhibition-mechanism-rvx-41598017089098/verify.py",
+    "certificate_json": "certificates/selective-inhibition-mechanism-rvx-41598017089098/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite of its promising antitumor activity, due to the conserved folds of the first and second bromodomains (BD1 and BD2), the detailed selectivity mechanism of RVX-208 towards BD2 over BD1 is still unknown.",
+      "label_ko": "RVX-208이 유사한 단백질 도메인 가운데 BRD2의 두 번째 도메인을 더 선호하는 이유는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "표 2의 원시 성분 평균을 그대로 합산하면 두 번째 실행 BRD4-BD1의 기체 에너지는 −14.90이고 비극성 합은 −9.86이다. 합산 오차를 바로잡아도 두 계산법과 두 실행 모두 BRD2-BD2의 결합 자유에너지가 가장 낮다. 분자 궤적과 잔기별 상호작용을 통해 선택성의 세부 기전을 분리해야 한다. 표에 있는 합계만으로는 원인을 식별할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "분자 궤적과 잔기별 상호작용을 통해 선택성의 세부 기전을 분리해야 한다. 표에 있는 합계만으로는 원인을 식별할 수 없다."
+    },
+    {
+      "id": "formal20261222T1600A",
+      "parent": "root",
+      "label": "RvxEnergySelectivity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RvxEnergySelectivity.lean",
+      "note": "표의 반례와 성분 합산 보정, GB의 반올림 구간, 개별 잔기 기여를 바꿔도 합이 보존되는 경우를 증명했다."
+    },
+    {
+      "id": "check20261222T1600A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/selective-inhibition-mechanism-rvx-41598017089098/verify.py",
+      "note": "두 실행의 여섯 열을 GB와 PB별로 나누어 각 중간합과 총합의 차이, 두 번째 도메인의 최소 우위 폭을 검사했다."
+    },
+    {
+      "id": "analysis20261222T1600A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "표 2의 원시 성분 평균을 그대로 합산하면 두 번째 실행 BRD4-BD1의 기체 에너지는 −14.90이고 비극성 합은 −9.86이다. 합산 오차를 바로잡아도 두 계산법과 두 실행 모두 BRD2-BD2의 결합 자유에너지가 가장 낮다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-017-08909-8",
+    "upstream_url": "https://doi.org/10.1038/s41598-017-08909-8",
+    "note": "표 2의 원시 성분 평균을 그대로 합산하면 두 번째 실행 BRD4-BD1의 기체 에너지는 −14.90이고 비극성 합은 −9.86이다. 합산 오차를 바로잡아도 두 계산법과 두 실행 모두 BRD2-BD2의 결합 자유에너지가 가장 낮다. docs/TrackB20261222T1600AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Qianqian Wang et al. (2017), Selective inhibition mechanism of RVX-208 to the second bromodomain of bromo and extraterminal proteins: insight from microsecond molecular dynamics simulations, Scientific reports",
+      "authors": [
+        "Qianqian Wang",
+        "Ying Li",
+        "Jiahui Xu",
+        "Yuwei Wang",
+        "Elaine Lai-Han Leung"
+      ],
+      "year": 2017,
+      "doi": "10.1038/s41598-017-08909-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-017-08909-8",
+      "target_ref": "Scientific reports · PMID:28821780"
+    },
+    "original_question": "Despite of its promising antitumor activity, due to the conserved folds of the first and second bromodomains (BD1 and BD2), the detailed selectivity mechanism of RVX-208 towards BD2 over BD1 is still unknown.",
+    "original_statement": "Despite of its promising antitumor activity, due to the conserved folds of the first and second bromodomains (BD1 and BD2), the detailed selectivity mechanism of RVX-208 towards BD2 over BD1 is still unknown.",
+    "location": "PMC5562737 · Table 2, Energy origin of selective mechanism, Eqs. (1)–(5)",
+    "scope": "두 실행, 세 도메인 및 GB와 PB 양쪽의 에너지, 엔트로피와 순위, 선택성을 결정하는 잔기와 기전을 구별한다. 표의 반올림을 허용한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5562737/",
+    "source_sha256": "06ef9559c2fffca8773aff46b0de8d1a304061cbc0f9830c1eca506045be1679",
+    "impact": {
+      "citations": 23,
+      "url": "https://europepmc.org/article/MED/28821780"
+    },
+    "analysis": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+    "remaining": "분자 궤적과 잔기별 상호작용을 통해 선택성의 세부 기전을 분리해야 한다. 표에 있는 합계만으로는 원인을 식별할 수 없다.",
+    "formal_scope": "표의 반례와 성분 합산 보정, GB의 반올림 구간, 개별 잔기 기여를 바꿔도 합이 보존되는 경우를 증명했다.",
+    "certificate_scope": "두 실행의 여섯 열을 GB와 PB별로 나누어 각 중간합과 총합의 차이, 두 번째 도메인의 최소 우위 폭을 검사했다.",
+    "study_type": "출판 표 반례와 보정 계산, 선택성 순위 재검증",
+    "reasoning": "표 2의 원시 성분 평균을 그대로 합산하면 두 번째 실행 BRD4-BD1의 기체 에너지는 −14.90이고 비극성 합은 −9.86이다. 합산 오차를 바로잡아도 두 계산법과 두 실행 모두 BRD2-BD2의 결합 자유에너지가 가장 낮다."
+  }
+}

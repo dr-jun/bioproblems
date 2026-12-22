@@ -1,0 +1,145 @@
+{
+  "id": "rate-dependent-effects-lidocaine-cardiac-210202342",
+  "title": "Rate-dependent effects of lidocaine on cardiac dynamics: Development and analysis of a low-dimensional drug-channel interaction model",
+  "title_ko": "리도카인의 심박 주기별 나트륨 통로 차단",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "epidemiology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Steffen S. Docken et al. (2021), Rate-dependent effects of lidocaine on cardiac dynamics: Development and analysis of a low-dimensional drug-channel interaction model, arXiv:2102.02342",
+    "authors": [
+      "Steffen S. Docken",
+      "Colleen E. Clancy",
+      "Timothy J. Lewis"
+    ],
+    "year": 2021,
+    "doi": "10.1371/journal.pcbi.1009145",
+    "arxiv": "2102.02342",
+    "url": "https://arxiv.org/abs/2102.02342",
+    "target_ref": "arXiv:2102.02342 (q-bio.QM) · PMC8274935 · Eqs. (1)–(6), Fig. 6 and restitution discussion"
+  },
+  "biological_context": "State-dependent Na+ channel blockers are often prescribed to treat cardiac arrhythmias, but many Na+ channel blockers are known to have pro-arrhythmic side effects. While the anti and proarrhythmic potential of a Na+ channel blocker is thought to depend on the characteristics of its rate-dependent block, the mechanisms linking these two attributes are unclear.",
+  "biological_context_ko": "두 단계의 결합 모형에서 주기 고정점과 초기값 영향의 정확한 감소율을 구했다. 심박 주기와 차단율의 관계가 역전되는 회복곡선 기울기도 확인했다.",
+  "mathematical_statement": "Here, we examine the rate-dependent effects of the Na+ channel blocker lidocaine by constructing and analyzing a novel drug-channel interaction model. First, we identify the predominant mode of lidocaine binding in a 24 variable Markov model for lidocaine-Na+ channel interaction by Moreno et al.",
+  "equations": [
+    "Eqs. (4)–(6). A=exp(−APD/τAP), D=exp(−DI/τDI), b*=[(1−D)q+(1−A)Dp]/(1−AD)."
+  ],
+  "open_question": "Furthermore, how specific properties of rate-dependent block arise from the binding kinetics of a particular drug is poorly understood.",
+  "open_question_ko": "리도카인의 결합·해리 속도가 심박 주기에 따라 달라지는 나트륨 통로 차단을 어떻게 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A=D=1/2, 활동기 평형 p=1과 이완기 평형 q=0에서 고정점은 1/3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LidocaineBlockCycle.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LidocaineBlockCycle.lean"
+    ],
+    "certificate_script": "certificates/rate-dependent-effects-lidocaine-cardiac-210202342/verify.py",
+    "certificate_json": "certificates/rate-dependent-effects-lidocaine-cardiac-210202342/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Furthermore, how specific properties of rate-dependent block arise from the binding kinetics of a particular drug is poorly understood.",
+      "label_ko": "리도카인의 결합·해리 속도가 심박 주기에 따라 달라지는 나트륨 통로 차단을 어떻게 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "두 단계의 결합 모형에서 주기 고정점과 초기값 영향의 정확한 감소율을 구했다. 심박 주기와 차단율의 관계가 역전되는 회복곡선 기울기도 확인했다. 24변수 모형의 우세 결합 경로와 축약 오차, 실제 생리 범위에서의 기울기와 차단율 비교는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "24변수 모형의 우세 결합 경로와 축약 오차, 실제 생리 범위에서의 기울기와 차단율 비교는 남는다."
+    },
+    {
+      "id": "formal20261222T1600A",
+      "parent": "root",
+      "label": "LidocaineBlockCycle",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LidocaineBlockCycle.lean",
+      "note": "주기식의 유일한 고정점과 임의 반복에서의 오차, 두 단계가 정지한 경우, 기울기 판정과 동률을 증명했다."
+    },
+    {
+      "id": "check20261222T1600A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/rate-dependent-effects-lidocaine-cardiac-210202342/verify.py",
+      "note": "원문 고정점을 두 지수 단계에 대입하고 연쇄법칙으로 식 (6), 역전 경계, 각 단계가 사라지는 경우를 대조했다."
+    },
+    {
+      "id": "analysis20261222T1600A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "두 단계의 결합 모형에서 주기 고정점과 초기값 영향의 정확한 감소율을 구했다. 심박 주기와 차단율의 관계가 역전되는 회복곡선 기울기도 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2102.02342",
+    "upstream_url": "https://arxiv.org/abs/2102.02342",
+    "note": "두 단계의 결합 모형에서 주기 고정점과 초기값 영향의 정확한 감소율을 구했다. 심박 주기와 차단율의 관계가 역전되는 회복곡선 기울기도 확인했다. docs/TrackB20261222T1600AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Steffen S. Docken et al. (2021), Rate-dependent effects of lidocaine on cardiac dynamics: Development and analysis of a low-dimensional drug-channel interaction model, arXiv:2102.02342",
+      "authors": [
+        "Steffen S. Docken",
+        "Colleen E. Clancy",
+        "Timothy J. Lewis"
+      ],
+      "year": 2021,
+      "doi": "10.1371/journal.pcbi.1009145",
+      "arxiv": "2102.02342",
+      "url": "https://arxiv.org/abs/2102.02342",
+      "target_ref": "arXiv:2102.02342 (q-bio.QM)"
+    },
+    "original_question": "Furthermore, how specific properties of rate-dependent block arise from the binding kinetics of a particular drug is poorly understood.",
+    "original_statement": "Here, we examine the rate-dependent effects of the Na+ channel blocker lidocaine by constructing and analyzing a novel drug-channel interaction model. First, we identify the predominant mode of lidocaine binding in a 24 variable Markov model for lidocaine-Na+ channel interaction by Moreno et al.",
+    "location": "PMC8274935 · Eqs. (1)–(6), Fig. 6 and restitution discussion",
+    "scope": "24변수 모형의 우세 결합 경로, 축약 동역학과 심박 의존성의 기전을 묻는다. 두 전압 단계의 평형 분율, 지속시간 및 회복곡선 기울기, 무변화 경계와 실제 생리 범위를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8274935/",
+    "source_sha256": "3e2a5ae11d96010862da20a03a7cd0869ea8cb65c382fb17e4d483225086abe7",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/34185778"
+    },
+    "analysis": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+    "remaining": "24변수 모형의 우세 결합 경로와 축약 오차, 실제 생리 범위에서의 기울기와 차단율 비교는 남는다.",
+    "formal_scope": "주기식의 유일한 고정점과 임의 반복에서의 오차, 두 단계가 정지한 경우, 기울기 판정과 동률을 증명했다.",
+    "certificate_scope": "원문 고정점을 두 지수 단계에 대입하고 연쇄법칙으로 식 (6), 역전 경계, 각 단계가 사라지는 경우를 대조했다.",
+    "study_type": "축약 모형의 주기식과 역전 조건 재검증",
+    "reasoning": "두 단계의 결합 모형에서 주기 고정점과 초기값 영향의 정확한 감소율을 구했다. 심박 주기와 차단율의 관계가 역전되는 회복곡선 기울기도 확인했다."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "path-sampling-challenges-large-250414722",
+  "title": "Path sampling challenges in large biomolecular systems: RETIS and REPPTIS for ABL-imatinib kinetics",
+  "title_ko": "이매티닙이 ABL에서 떨어지는 경로의 표본 수렴",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Wouter Vervust et al. (2025), Path sampling challenges in large biomolecular systems: RETIS and REPPTIS for ABL-imatinib kinetics, arXiv (physics.bio-ph, cond-mat.soft)",
+    "authors": [
+      "Wouter Vervust",
+      "Daniel T. Zhang",
+      "Enrico Riccardi",
+      "Titus S. van Erp",
+      "An Ghysels"
+    ],
+    "year": 2025,
+    "doi": "10.1016/j.bpj.2025.04.020",
+    "arxiv": "2504.14722",
+    "url": "https://arxiv.org/abs/2504.14722",
+    "target_ref": "arXiv:2504.14722 (physics.bio-ph, cond-mat.soft) · arXiv:2504.14722 · TIS rate equation (eq:rate), Causes of REPPTIS sampling issues, Fig. S1"
+  },
+  "biological_context": "Predicting the kinetics of drug-protein interactions is crucial for understanding drug efficacy, particularly in personalized medicine, where protein mutations can significantly alter drug residence times. This study applies Replica Exchange Transition Interface Sampling (RETIS) and its Partial Path variant (REPPTIS) to investigate the dissociation kinetics of imatinib from Abelson nonreceptor tyrosine kinase (ABL) and mutants relevant to chronic myeloid…",
+  "biological_context_ko": "경로군을 하나 놓쳤을 때 같은 관측 자료와 양립하는 해리 속도 구간을 구했다. 관측한 경로만으로 계산한 오차가 0이어도 실제 속도에는 차이가 생길 수 있다.",
+  "mathematical_statement": "Predicting the kinetics of drug-protein interactions is crucial for understanding drug efficacy, particularly in personalized medicine, where protein mutations can significantly alter drug residence times.",
+  "equations": [
+    "TIS, eq:rate. k_AB=f_A P_A(λ_B|λ_A). Full crossing probability factors into successive conditional probabilities."
+  ],
+  "open_question": "Despite employing computational efficiency strategies such as asynchronous replica exchange, full convergence remained elusive.",
+  "open_question_ko": "이매티닙과 ABL의 해리 경로 표본이 충분히 수렴했는지, 누락된 경로가 속도 계산을 얼마나 바꾸는지 판정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "유량이 1이고 두 경로군의 비중이 같으며 통과 확률이 0과 1이면 해리 속도는 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ImatinibPathMemory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ImatinibPathMemory.lean"
+    ],
+    "certificate_script": "certificates/path-sampling-challenges-large-250414722/verify.py",
+    "certificate_json": "certificates/path-sampling-challenges-large-250414722/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite employing computational efficiency strategies such as asynchronous replica exchange, full convergence remained elusive.",
+      "label_ko": "이매티닙과 ABL의 해리 경로 표본이 충분히 수렴했는지, 누락된 경로가 속도 계산을 얼마나 바꾸는지 판정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "경로군을 하나 놓쳤을 때 같은 관측 자료와 양립하는 해리 속도 구간을 구했다. 관측한 경로만으로 계산한 오차가 0이어도 실제 속도에는 차이가 생길 수 있다. 야생형 및 각 변이의 실제 경로군 가중치, 상관된 표본의 혼합과 수렴, 부분 경로 재귀의 오차를 원자료로 판정해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "야생형 및 각 변이의 실제 경로군 가중치, 상관된 표본의 혼합과 수렴, 부분 경로 재귀의 오차를 원자료로 판정해야 한다."
+    },
+    {
+      "id": "formal20261222T1600A",
+      "parent": "root",
+      "label": "ImatinibPathMemory",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ImatinibPathMemory.lean",
+      "note": "두 경로군의 가중치 편향, 속도 일치의 필요충분조건, 관측에서 빠진 경로에 대한 정확한 상하한과 구간 폭을 증명했다."
+    },
+    {
+      "id": "check20261222T1600A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/path-sampling-challenges-large-250414722/verify.py",
+      "note": "두 경계면에서 이력을 유지할 때의 조건부 가중치와 처음 비중을 그대로 사용할 때의 편향, 독립 표본 예를 확인했다."
+    },
+    {
+      "id": "analysis20261222T1600A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "경로군을 하나 놓쳤을 때 같은 관측 자료와 양립하는 해리 속도 구간을 구했다. 관측한 경로만으로 계산한 오차가 0이어도 실제 속도에는 차이가 생길 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2504.14722",
+    "upstream_url": "https://arxiv.org/abs/2504.14722",
+    "note": "경로군을 하나 놓쳤을 때 같은 관측 자료와 양립하는 해리 속도 구간을 구했다. 관측한 경로만으로 계산한 오차가 0이어도 실제 속도에는 차이가 생길 수 있다. docs/TrackB20261222T1600AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wouter Vervust et al. (2025), Path sampling challenges in large biomolecular systems: RETIS and REPPTIS for ABL-imatinib kinetics, arXiv (physics.bio-ph, cond-mat.soft)",
+      "authors": [
+        "Wouter Vervust",
+        "Daniel T. Zhang",
+        "Enrico Riccardi",
+        "Titus S. van Erp",
+        "An Ghysels"
+      ],
+      "year": 2025,
+      "doi": "10.1016/j.bpj.2025.04.020",
+      "arxiv": "2504.14722",
+      "url": "https://arxiv.org/abs/2504.14722",
+      "target_ref": "arXiv:2504.14722 (physics.bio-ph, cond-mat.soft)"
+    },
+    "original_question": "Despite employing computational efficiency strategies such as asynchronous replica exchange, full convergence remained elusive.",
+    "original_statement": "Predicting the kinetics of drug-protein interactions is crucial for understanding drug efficacy, particularly in personalized medicine, where protein mutations can significantly alter drug residence times.",
+    "location": "arXiv:2504.14722 · TIS rate equation (eq:rate), Causes of REPPTIS sampling issues, Fig. S1",
+    "scope": "야생형 및 변이의 실제 RETIS와 REPPTIS 경로 표집 수렴 문제다. 경계면 도달 이력과 부분 경로의 차이, 누락 경로와 극단 확률, 실제 오차 추정을 구별한다.",
+    "full_text": "https://arxiv.org/abs/2504.14722",
+    "source_sha256": "81dd7946e98d676b728d8d0e3855af1ffea1f03e0173c31f45e20e69aa98599d",
+    "impact": {
+      "citations": 6,
+      "url": "https://openalex.org/W4409726634"
+    },
+    "analysis": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+    "remaining": "야생형 및 각 변이의 실제 경로군 가중치, 상관된 표본의 혼합과 수렴, 부분 경로 재귀의 오차를 원자료로 판정해야 한다.",
+    "formal_scope": "두 경로군의 가중치 편향, 속도 일치의 필요충분조건, 관측에서 빠진 경로에 대한 정확한 상하한과 구간 폭을 증명했다.",
+    "certificate_scope": "두 경계면에서 이력을 유지할 때의 조건부 가중치와 처음 비중을 그대로 사용할 때의 편향, 독립 표본 예를 확인했다.",
+    "study_type": "원논문 속도식에 대한 부분 관측의 추가 분석",
+    "reasoning": "경로군을 하나 놓쳤을 때 같은 관측 자료와 양립하는 해리 속도 구간을 구했다. 관측한 경로만으로 계산한 오차가 0이어도 실제 속도에는 차이가 생길 수 있다."
+  }
+}

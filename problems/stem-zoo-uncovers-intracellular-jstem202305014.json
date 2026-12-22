@@ -1,0 +1,149 @@
+{
+  "id": "stem-zoo-uncovers-intracellular-jstem202305014",
+  "title": "A stem cell zoo uncovers intracellular scaling of developmental tempo across mammals",
+  "title_ko": "줄기세포의 종별 발달 속도와 HES7 분해",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Lázaro J et al. (2023), A stem cell zoo uncovers intracellular scaling of developmental tempo across mammals, Cell stem cell",
+    "authors": [
+      "Lázaro J",
+      "Costanzo M",
+      "Sanaki-Matsumiya M",
+      "Girardot C",
+      "Hayashi M"
+    ],
+    "year": 2023,
+    "doi": "10.1016/j.stem.2023.05.014",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.stem.2023.05.014",
+    "target_ref": "Cell stem cell · PMID:37343565 · PMC10321541 · STAR Methods, HES7 protein half-life, HES7 intron delay assay, Simulations of HES7 oscillations"
+  },
+  "biological_context": "Differential speeds in biochemical reactions have been proposed to be responsible for the differences in developmental tempo between mice and humans. However, the underlying mechanism controlling the species-specific kinetics remains to be determined.",
+  "biological_context_ko": "HES7 신호가 단일 지수라면 log₂ 기울기로 반감기가 유일하게 정해진다. 감쇠율이 다른 두 양성 신호가 겹치면 세 시점만으로도 정확한 단일 지수와 구별할 수 있다.",
+  "mathematical_statement": "However, the underlying mechanism controlling the species-specific kinetics remains to be determined.",
+  "equations": [
+    "STAR Methods. For single-exponential NLuc decay I(t)=I₀ exp(−kt), slope(log₂ I)=−k/ln 2. Human rates 0.044 and 0.0175 per min, delays 36.7 and 29.8 min."
+  ],
+  "open_question": "However, the underlying mechanism controlling the species-specific kinetics remains to be determined.",
+  "open_question_ko": "줄기세포에서 종마다 다른 발달 시계 속도를 결정하는 기전은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기 성분 2와 1, 한 간격 뒤 잔존율 1/2과 1/4이면 첫 관측 간격 뒤 합은 5/4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ZooClockDecay.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ZooClockDecay.lean"
+    ],
+    "certificate_script": "certificates/stem-zoo-uncovers-intracellular-jstem202305014/verify.py",
+    "certificate_json": "certificates/stem-zoo-uncovers-intracellular-jstem202305014/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the underlying mechanism controlling the species-specific kinetics remains to be determined.",
+      "label_ko": "줄기세포에서 종마다 다른 발달 시계 속도를 결정하는 기전은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "HES7 신호가 단일 지수라면 log₂ 기울기로 반감기가 유일하게 정해진다. 감쇠율이 다른 두 양성 신호가 겹치면 세 시점만으로도 정확한 단일 지수와 구별할 수 있다. 여섯 종의 분해와 지연을 함께 바꾸는 분자 기전 및 이 변화가 관찰된 시계 주기를 재현하는지에 관한 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "여섯 종의 분해와 지연을 함께 바꾸는 분자 기전 및 이 변화가 관찰된 시계 주기를 재현하는지에 관한 검증이 남는다."
+    },
+    {
+      "id": "formal20261222T1600A",
+      "parent": "root",
+      "label": "ZooClockDecay",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ZooClockDecay.lean",
+      "note": "두 양의 감쇠 성분을 합친 등간격 관측의 세 점 판별식과 동률 조건, 비율 경계, 분해율과 지연의 곱을 보존하는 시간 변환을 증명했다."
+    },
+    {
+      "id": "check20261222T1600A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stem-zoo-uncovers-intracellular-jstem202305014/verify.py",
+      "note": "연속 지수의 반감기, 세 점 비율의 편향과 네 가지 사람 기준 속도·지연 곱을 확인했다."
+    },
+    {
+      "id": "analysis20261222T1600A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+      "note": "HES7 신호가 단일 지수라면 log₂ 기울기로 반감기가 유일하게 정해진다. 감쇠율이 다른 두 양성 신호가 겹치면 세 시점만으로도 정확한 단일 지수와 구별할 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.stem.2023.05.014",
+    "upstream_url": "https://doi.org/10.1016/j.stem.2023.05.014",
+    "note": "HES7 신호가 단일 지수라면 log₂ 기울기로 반감기가 유일하게 정해진다. 감쇠율이 다른 두 양성 신호가 겹치면 세 시점만으로도 정확한 단일 지수와 구별할 수 있다. docs/TrackB20261222T1600AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Lázaro J et al. (2023), A stem cell zoo uncovers intracellular scaling of developmental tempo across mammals, Cell stem cell",
+      "authors": [
+        "Lázaro J",
+        "Costanzo M",
+        "Sanaki-Matsumiya M",
+        "Girardot C",
+        "Hayashi M"
+      ],
+      "year": 2023,
+      "doi": "10.1016/j.stem.2023.05.014",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.stem.2023.05.014",
+      "target_ref": "Cell stem cell · PMID:37343565"
+    },
+    "original_question": "However, the underlying mechanism controlling the species-specific kinetics remains to be determined.",
+    "original_statement": "However, the underlying mechanism controlling the species-specific kinetics remains to be determined.",
+    "location": "PMC10321541 · STAR Methods, HES7 protein half-life, HES7 intron delay assay, Simulations of HES7 oscillations",
+    "scope": "여섯 포유류의 분절 시계에서 관찰한 종별 속도 차이의 조절 기전을 묻는다. 양의 발광 신호의 단일 지수 구간, 잔류 신호, 두 분해율과 두 지연을 구별한다. 관측량 보정만으로 기전이 정해지지 않는다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10321541/",
+    "source_sha256": "8ba021db129120f7765285cc3d3d36cf1b600d7e22a7bec7e5bfb157dfe15719",
+    "impact": {
+      "citations": 93,
+      "url": "https://europepmc.org/article/MED/37343565"
+    },
+    "analysis": "docs/TrackB20261222T1600AAnalysis_v1.0.0.md",
+    "remaining": "여섯 종의 분해와 지연을 함께 바꾸는 분자 기전 및 이 변화가 관찰된 시계 주기를 재현하는지에 관한 검증이 남는다.",
+    "formal_scope": "두 양의 감쇠 성분을 합친 등간격 관측의 세 점 판별식과 동률 조건, 비율 경계, 분해율과 지연의 곱을 보존하는 시간 변환을 증명했다.",
+    "certificate_scope": "연속 지수의 반감기, 세 점 비율의 편향과 네 가지 사람 기준 속도·지연 곱을 확인했다.",
+    "study_type": "원논문 측정법 재검증과 잔류 신호에 대한 추가 분석",
+    "reasoning": "HES7 신호가 단일 지수라면 log₂ 기울기로 반감기가 유일하게 정해진다. 감쇠율이 다른 두 양성 신호가 겹치면 세 시점만으로도 정확한 단일 지수와 구별할 수 있다."
+  }
+}
