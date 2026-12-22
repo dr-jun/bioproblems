@@ -1,0 +1,152 @@
+{
+  "id": "aripiprazole-olanzapine-population-pha-2147ndts455183",
+  "title": "Effects of Aripiprazole on Olanzapine Population Pharmacokinetics and Initial Dosage Optimization in Schizophrenia Patients",
+  "title_ko": "병용 약물과 체중에 따른 올란자핀 노출 변화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Cun Zhang et al. (2024), Effects of Aripiprazole on Olanzapine Population Pharmacokinetics and Initial Dosage Optimization in Schizophrenia Patients, Neuropsychiatric disease and treatment",
+    "authors": [
+      "Cun Zhang",
+      "Lei Jiang",
+      "Ke Hu",
+      "Liang Chen",
+      "Yi-Jia Zhang"
+    ],
+    "year": 2024,
+    "doi": "10.2147/NDT.S455183",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/NDT.S455183",
+    "target_ref": "Neuropsychiatric disease and treatment · PMID:38469209 · PMC10925492 · Final population pharmacokinetic model, CL/F and V/F, simulations"
+  },
+  "biological_context": "Olanzapine has already been used to treat schizophrenia patients; however, the initial dosage recommendation when multiple drugs are used in combination, remains unclear. The purpose of this study was to explore the drug-drug interaction (DDI) of multiple drugs combined with olanzapine and to recommend the optimal administration of olanzapine in schizophrenia patients.",
+  "biological_context_ko": "원문의 대표 모형에서 같은 체중의 병용 청소율 비는 0.608이고 같은 양을 입력한 노출 면적 비는 125/76이다. 체중에 정비례하는 입력만으로는 노출이 일정해지지 않는다.",
+  "mathematical_statement": "Olanzapine has already been used to treat schizophrenia patients; however, the initial dosage recommendation when multiple drugs are used in combination, remains unclear.",
+  "equations": [
+    "u=(체중/70)^(1/4), CL/F=27.6u³(1−0.392z), V/F=854u⁴"
+  ],
+  "open_question": "Olanzapine has already been used to treat schizophrenia patients; however, the initial dosage recommendation when multiple drugs are used in combination, remains unclear.",
+  "open_question_ko": "병용 상황에서 올란자핀의 집단 약동학은 체중과 동반 약물에 따라 어떻게 달라지고 초기 투여량의 근거가 되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "u=1에서 모형의 대표 청소율은 z=0이면 27.6이고 z=1이면 16.7808이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AllometricExposureCheck.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AllometricExposureCheck.lean"
+    ],
+    "certificate_script": "certificates/aripiprazole-olanzapine-population-pha-2147ndts455183/verify.py",
+    "certificate_json": "certificates/aripiprazole-olanzapine-population-pha-2147ndts455183/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Olanzapine has already been used to treat schizophrenia patients; however, the initial dosage recommendation when multiple drugs are used in combination, remains unclear.",
+      "label_ko": "병용 상황에서 올란자핀의 집단 약동학은 체중과 동반 약물에 따라 어떻게 달라지고 초기 투여량의 근거가 되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "원문의 대표 모형에서 같은 체중의 병용 청소율 비는 0.608이고 같은 양을 입력한 노출 면적 비는 125/76이다. 체중에 정비례하는 입력만으로는 노출이 일정해지지 않는다. 개인 간 변동성, 흡수와 측정 시각을 반영한 목표 농도 달성 확률 및 초기 투여 최적성은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개인 간 변동성, 흡수와 측정 시각을 반영한 목표 농도 달성 확률 및 초기 투여 최적성은 남아 있다."
+    },
+    {
+      "id": "formal129",
+      "parent": "root",
+      "label": "AllometricExposureCheck",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AllometricExposureCheck.lean",
+      "note": "병용 전후 청소율과 역수의 비, 소실 속도, 체중에 비례하는 입력에서의 엄격한 증가."
+    },
+    {
+      "id": "check129",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/aripiprazole-olanzapine-population-pha-2147ndts455183/verify.py",
+      "note": "체중의 네제곱근 변환, 대표 청소율, 소실 상수와 시간 비율, 입력과 노출의 비례 관계."
+    },
+    {
+      "id": "analysis129",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "원문의 대표 모형에서 같은 체중의 병용 청소율 비는 0.608이고 같은 양을 입력한 노출 면적 비는 125/76이다. 체중에 정비례하는 입력만으로는 노출이 일정해지지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/NDT.S455183",
+    "upstream_url": "https://doi.org/10.2147/NDT.S455183",
+    "note": "원문의 대표 모형에서 같은 체중의 병용 청소율 비는 0.608이고 같은 양을 입력한 노출 면적 비는 125/76이다. 체중에 정비례하는 입력만으로는 노출이 일정해지지 않는다. docs/TrackB129Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Cun Zhang et al. (2024), Effects of Aripiprazole on Olanzapine Population Pharmacokinetics and Initial Dosage Optimization in Schizophrenia Patients, Neuropsychiatric disease and treatment",
+      "authors": [
+        "Cun Zhang",
+        "Lei Jiang",
+        "Ke Hu",
+        "Liang Chen",
+        "Yi-Jia Zhang"
+      ],
+      "year": 2024,
+      "doi": "10.2147/NDT.S455183",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/NDT.S455183",
+      "target_ref": "Neuropsychiatric disease and treatment · PMID:38469209"
+    },
+    "original_question": "Olanzapine has already been used to treat schizophrenia patients; however, the initial dosage recommendation when multiple drugs are used in combination, remains unclear.",
+    "original_statement": "Olanzapine has already been used to treat schizophrenia patients; however, the initial dosage recommendation when multiple drugs are used in combination, remains unclear.",
+    "location": "PMC10925492 · Final population pharmacokinetic model, CL/F and V/F, simulations",
+    "scope": "집단 약동학의 체중과 병용 지표별 청소율·분포용적과 모의실험이 제시한 초기 투여 최적화 질문을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10925492/",
+    "source_sha256": "1330bc406824b7eb8a43fdb36f41156c1ca7ffc0a2d7ceb939ab82d11805d34f",
+    "impact": {
+      "citations": 10,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38469209%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10925492.1/PMC10925492.1.xml",
+    "analysis": "docs/TrackB129Analysis_v1.0.0.md",
+    "remaining": "개인 간 변동성, 흡수와 측정 시각을 반영한 목표 농도 달성 확률 및 초기 투여 최적성은 남아 있다.",
+    "formal_scope": "병용 전후 청소율과 역수의 비, 소실 속도, 체중에 비례하는 입력에서의 엄격한 증가.",
+    "certificate_scope": "체중의 네제곱근 변환, 대표 청소율, 소실 상수와 시간 비율, 입력과 노출의 비례 관계.",
+    "study_type": "출판된 집단 약동학의 대수적 결과를 재검증했다. 개인별 투약 권고를 산출하지 않았다.",
+    "reasoning": "원문의 대표 모형에서 같은 체중의 병용 청소율 비는 0.608이고 같은 양을 입력한 노출 면적 비는 125/76이다. 체중에 정비례하는 입력만으로는 노출이 일정해지지 않는다."
+  }
+}

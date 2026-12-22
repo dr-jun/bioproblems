@@ -1,0 +1,149 @@
+{
+  "id": "optimal-caliper-width-propensity-nalpone0081045",
+  "title": "Optimal caliper width for propensity score matching of three treatment groups: a Monte Carlo study",
+  "title_ko": "세 치료군을 비교할 때 성향점수 짝짓기의 허용 거리",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Yongji Wang et al. (2013), Optimal caliper width for propensity score matching of three treatment groups: a Monte Carlo study, PloS one",
+    "authors": [
+      "Yongji Wang",
+      "Hongwei Cai",
+      "Chanjuan Li",
+      "Zhiwei Jiang",
+      "Ling Wang"
+    ],
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0081045",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0081045",
+    "target_ref": "PloS one · PMID:24349029 · PMC3859481 · Eqs. (4)–(8), balance, simulation and empirical comparison"
+  },
+  "biological_context": "Propensity score matching is a method to reduce bias in non-randomized and observational studies. Propensity score matching is mainly applied to two treatment groups rather than multiple treatment groups, because some key issues affecting its application to multiple treatment groups remain unsolved, such as the matching distance, the assessment of balance in baseline variables, and the choice of optimal caliper width.",
+  "biological_context_ko": "세 쌍의 거리 평균이 허용 폭 이하라면 최장 거리도 그 폭의 1.5배 이하다. 폭을 늘려 더 많은 짝을 포함할 때 추정 오차의 방향은 추가 표본의 편향에 달려 있다.",
+  "mathematical_statement": "Propensity score matching is mainly applied to two treatment groups rather than multiple treatment groups, because some key issues affecting its application to multiple treatment groups remain unsolved, such as the matching distance, the assessment of balance in baseline variables, and the choice of optimal caliper width.",
+  "equations": [
+    "D=(D₁₂+D₁₃+D₂₃)/3, 2 max Dᵢⱼ/3≤D≤max Dᵢⱼ"
+  ],
+  "open_question": "Propensity score matching is mainly applied to two treatment groups rather than multiple treatment groups, because some key issues affecting its application to multiple treatment groups remain unsolved, such as the matching distance, the assessment of balance in baseline variables, and the choice of optimal caliper width.",
+  "open_question_ko": "세 치료군을 짝지을 때 거리, 기저 특성의 균형과 최적 허용 폭을 어떻게 연결해야 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 점이 같으면 최장 거리가 평균의 1.5배가 될 수 있다. 세 거리가 같으면 평균이 최장 거리다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TripletCaliperGeometry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TripletCaliperGeometry.lean"
+    ],
+    "certificate_script": "certificates/optimal-caliper-width-propensity-nalpone0081045/verify.py",
+    "certificate_json": "certificates/optimal-caliper-width-propensity-nalpone0081045/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Propensity score matching is mainly applied to two treatment groups rather than multiple treatment groups, because some key issues affecting its application to multiple treatment groups remain unsolved, such as the matching distance, the assessment of balance in baseline variables, and the choice of optimal caliper width.",
+      "label_ko": "세 치료군을 짝지을 때 거리, 기저 특성의 균형과 최적 허용 폭을 어떻게 연결해야 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "세 쌍의 거리 평균이 허용 폭 이하라면 최장 거리도 그 폭의 1.5배 이하다. 폭을 늘려 더 많은 짝을 포함할 때 추정 오차의 방향은 추가 표본의 편향에 달려 있다. 원문의 여덟 폭과 집단 크기 조합별 재현, 탐욕 짝짓기의 교체 효과, 실제 기저 공변량의 균형과 편향이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 여덟 폭과 집단 크기 조합별 재현, 탐욕 짝짓기의 교체 효과, 실제 기저 공변량의 균형과 편향이 남아 있다."
+    },
+    {
+      "id": "formal129",
+      "parent": "root",
+      "label": "TripletCaliperGeometry",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TripletCaliperGeometry.lean",
+      "note": "평균과 최장 거리의 경계, 세 점의 제곱거리와 분산 항등식, 추가 표본의 오차 손익분기 조건과 두 반대 사례."
+    },
+    {
+      "id": "check129",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-caliper-width-propensity-nalpone0081045/verify.py",
+      "note": "기하학적 상하한의 등호 사례, 제곱 편차 관계 및 평균제곱오차의 정확한 차이."
+    },
+    {
+      "id": "analysis129",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "세 쌍의 거리 평균이 허용 폭 이하라면 최장 거리도 그 폭의 1.5배 이하다. 폭을 늘려 더 많은 짝을 포함할 때 추정 오차의 방향은 추가 표본의 편향에 달려 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0081045",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0081045",
+    "note": "세 쌍의 거리 평균이 허용 폭 이하라면 최장 거리도 그 폭의 1.5배 이하다. 폭을 늘려 더 많은 짝을 포함할 때 추정 오차의 방향은 추가 표본의 편향에 달려 있다. docs/TrackB129Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yongji Wang et al. (2013), Optimal caliper width for propensity score matching of three treatment groups: a Monte Carlo study, PloS one",
+      "authors": [
+        "Yongji Wang",
+        "Hongwei Cai",
+        "Chanjuan Li",
+        "Zhiwei Jiang",
+        "Ling Wang"
+      ],
+      "year": 2013,
+      "doi": "10.1371/journal.pone.0081045",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0081045",
+      "target_ref": "PloS one · PMID:24349029"
+    },
+    "original_question": "Propensity score matching is mainly applied to two treatment groups rather than multiple treatment groups, because some key issues affecting its application to multiple treatment groups remain unsolved, such as the matching distance, the assessment of balance in baseline variables, and the choice of optimal caliper width.",
+    "original_statement": "Propensity score matching is mainly applied to two treatment groups rather than multiple treatment groups, because some key issues affecting its application to multiple treatment groups remain unsolved, such as the matching distance, the assessment of balance in baseline variables, and the choice of optimal caliper width.",
+    "location": "PMC3859481 · Eqs. (4)–(8), balance, simulation and empirical comparison",
+    "scope": "세 집단의 매칭 거리와 기저 특성 균형, 허용 거리 선택을 분리하고 논문의 수치 실험에서 선택한 폭의 적용 범위를 확인한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3859481/",
+    "source_sha256": "90aedd59fc59bcf2b070cc23fde644280b958bfddd242fb10309365db9fc94dc",
+    "impact": {
+      "citations": 123,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24349029%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3859481.1/PMC3859481.1.xml",
+    "analysis": "docs/TrackB129Analysis_v1.0.0.md",
+    "remaining": "원문의 여덟 폭과 집단 크기 조합별 재현, 탐욕 짝짓기의 교체 효과, 실제 기저 공변량의 균형과 편향이 남아 있다.",
+    "formal_scope": "평균과 최장 거리의 경계, 세 점의 제곱거리와 분산 항등식, 추가 표본의 오차 손익분기 조건과 두 반대 사례.",
+    "certificate_scope": "기하학적 상하한의 등호 사례, 제곱 편차 관계 및 평균제곱오차의 정확한 차이.",
+    "study_type": "식 (4)–(8)과 허용 폭 0.2에 관한 모의실험 결론의 적용 범위를 검토했다.",
+    "reasoning": "세 쌍의 거리 평균이 허용 폭 이하라면 최장 거리도 그 폭의 1.5배 이하다. 폭을 늘려 더 많은 짝을 포함할 때 추정 오차의 방향은 추가 표본의 편향에 달려 있다."
+  }
+}

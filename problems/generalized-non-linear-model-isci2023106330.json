@@ -1,0 +1,151 @@
+{
+  "id": "generalized-non-linear-model-isci2023106330",
+  "title": "A generalized non-linear model predicting efficacy of neoadjuvant therapy in HER2+ breast cancer",
+  "title_ko": "유방암 수술 전 치료 반응 예측식의 불일치",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yusong Wang et al. (2023), A generalized non-linear model predicting efficacy of neoadjuvant therapy in HER2+ breast cancer, iScience",
+    "authors": [
+      "Yusong Wang",
+      "Xiaoyan Liu",
+      "Keda Yu",
+      "Shouping Xu",
+      "Pengfei Qiu"
+    ],
+    "year": 2023,
+    "doi": "10.1016/j.isci.2023.106330",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2023.106330",
+    "target_ref": "iScience · PMID:36950120 · PMC10025957 · Fig. 5, nonlinear model, lrm formula and validation cohort"
+  },
+  "biological_context": "Neoadjuvant therapy (NAT) is currently recommended to patients with human epidermal growth factor receptor 2-positive breast cancer (HER2+ BC) that typically exhibit a poor prognosis. The tumor immune microenvironment profoundly affects the efficacy of NAT.",
+  "biological_context_ko": "TRAC의 매듭 수가 본문에는 5개, 같은 단락에 표시된 모형에는 3개다. 두 명세는 기울기 열이 24개와 22개로 다르고 가능한 예측함수도 달라진다.",
+  "mathematical_statement": "However, the correlation between tumor-infiltrating lymphocytes or their specific subpopulations and the response to NAT in HER2+ BC remains largely unknown.",
+  "equations": [
+    "f(x)=(x)₊³−2(x−1/4)₊³+(x−1/2)₊³"
+  ],
+  "open_question": "However, the correlation between tumor-infiltrating lymphocytes or their specific subpopulations and the response to NAT in HER2+ BC remains largely unknown.",
+  "open_question_ko": "유방암 수술 전 치료에서 침윤 면역세포의 특성과 병리학적 완전반응 사이의 관계를 비선형 예측식으로 판정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "0, 1/4, 1/2, 3/4, 1의 다섯 매듭과 0, 1/2, 1의 세 매듭은 같은 반응곡선을 항상 허용하지 않는다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BreastSplineAmbiguity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BreastSplineAmbiguity.lean"
+    ],
+    "certificate_script": "certificates/generalized-non-linear-model-isci2023106330/verify.py",
+    "certificate_json": "certificates/generalized-non-linear-model-isci2023106330/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the correlation between tumor-infiltrating lymphocytes or their specific subpopulations and the response to NAT in HER2+ BC remains largely unknown.",
+      "label_ko": "유방암 수술 전 치료에서 침윤 면역세포의 특성과 병리학적 완전반응 사이의 관계를 비선형 예측식으로 판정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "TRAC의 매듭 수가 본문에는 5개, 같은 단락에 표시된 모형에는 3개다. 두 명세는 기울기 열이 24개와 22개로 다르고 가능한 예측함수도 달라진다. 실제 적합 시 사용한 TRAC 명세와 계수, 표본별 치료 반응과 하위 면역세포의 연관성 및 외부 검증이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 적합 시 사용한 TRAC 명세와 계수, 표본별 치료 반응과 하위 면역세포의 연관성 및 외부 검증이 남아 있다."
+    },
+    {
+      "id": "formal129",
+      "parent": "root",
+      "label": "BreastSplineAmbiguity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BreastSplineAmbiguity.lean",
+      "note": "선형 꼬리를 가진 다섯 매듭 함수와 세 매듭 모형에서 이 함수를 표현할 수 없다는 반례, 두 명세의 열 개수."
+    },
+    {
+      "id": "check129",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/generalized-non-linear-model-isci2023106330/verify.py",
+      "note": "선형 꼬리 전개, 두 차수까지의 매끄러운 접합, 3차 미분의 차이, 비선형 항과 선형 항을 포함한 열 수."
+    },
+    {
+      "id": "analysis129",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "TRAC의 매듭 수가 본문에는 5개, 같은 단락에 표시된 모형에는 3개다. 두 명세는 기울기 열이 24개와 22개로 다르고 가능한 예측함수도 달라진다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.isci.2023.106330",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2023.106330",
+    "note": "TRAC의 매듭 수가 본문에는 5개, 같은 단락에 표시된 모형에는 3개다. 두 명세는 기울기 열이 24개와 22개로 다르고 가능한 예측함수도 달라진다. docs/TrackB129Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yusong Wang et al. (2023), A generalized non-linear model predicting efficacy of neoadjuvant therapy in HER2+ breast cancer, iScience",
+      "authors": [
+        "Yusong Wang",
+        "Xiaoyan Liu",
+        "Keda Yu",
+        "Shouping Xu",
+        "Pengfei Qiu"
+      ],
+      "year": 2023,
+      "doi": "10.1016/j.isci.2023.106330",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.isci.2023.106330",
+      "target_ref": "iScience · PMID:36950120"
+    },
+    "original_question": "However, the correlation between tumor-infiltrating lymphocytes or their specific subpopulations and the response to NAT in HER2+ BC remains largely unknown.",
+    "original_statement": "However, the correlation between tumor-infiltrating lymphocytes or their specific subpopulations and the response to NAT in HER2+ BC remains largely unknown.",
+    "location": "PMC10025957 · Fig. 5, nonlinear model, lrm formula and validation cohort",
+    "scope": "유방암 조직 내 면역세포와 치료 반응 연관성에 대해 비선형 모형의 매듭 개수, 반응 예측과 검증을 대조한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10025957/",
+    "source_sha256": "20f06f53b59b2d0470f623b2e56d163d71def7ac9031f625579e913c794ae77e",
+    "impact": {
+      "citations": 4,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:36950120%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10025957.1/PMC10025957.1.xml",
+    "analysis": "docs/TrackB129Analysis_v1.0.0.md",
+    "remaining": "실제 적합 시 사용한 TRAC 명세와 계수, 표본별 치료 반응과 하위 면역세포의 연관성 및 외부 검증이 남아 있다.",
+    "formal_scope": "선형 꼬리를 가진 다섯 매듭 함수와 세 매듭 모형에서 이 함수를 표현할 수 없다는 반례, 두 명세의 열 개수.",
+    "certificate_scope": "선형 꼬리 전개, 두 차수까지의 매끄러운 접합, 3차 미분의 차이, 비선형 항과 선형 항을 포함한 열 수.",
+    "study_type": "그림 5 이후 비선형 적합 절의 설명과 표시 수식을 대조했다. 어느 명세가 실제 분석에 쓰였는지는 유보했다.",
+    "reasoning": "TRAC의 매듭 수가 본문에는 5개, 같은 단락에 표시된 모형에는 3개다. 두 명세는 기울기 열이 24개와 22개로 다르고 가능한 예측함수도 달라진다."
+  }
+}

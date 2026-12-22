@@ -1,0 +1,151 @@
+{
+  "id": "puerarin-pharmacokinetics-triptolide-r-20920191626448",
+  "title": "Effects of puerarin on the pharmacokinetics of triptolide in rats",
+  "title_ko": "푸에라린과 트립톨라이드 병용 시 약물 노출",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Qingfa Wang et al. (2019), Effects of puerarin on the pharmacokinetics of triptolide in rats, Pharmaceutical biology",
+    "authors": [
+      "Qingfa Wang",
+      "Yanping Wu",
+      "Fengting Xiang",
+      "Yan Feng",
+      "Zhenghao Li"
+    ],
+    "year": 2019,
+    "doi": "10.1080/13880209.2019.1626448",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/13880209.2019.1626448",
+    "target_ref": "Pharmaceutical biology · PMID:31230510 · PMC6598480 · Table 1, pharmacokinetics, permeability, metabolism and statistical analysis"
+  },
+  "biological_context": "Context: Puerarin and triptolide are sometimes used together for the treatment of disease in Chinese clinics; however, the drug-drug interaction between puerarin and triptolide is still unknown. Objective: This study investigates the effects of puerarin on the pharmacokinetics of triptolide in rats and clarifies its main mechanism.",
+  "biological_context_ko": "표 1의 혈중 반감기는 1.03시간에서 1.18시간으로 늘어 본문의 감소 설명과 반대다. 표의 평균과 표준편차에 명시된 두 군 분산분석을 적용하면 반올림 오차를 허용해도 유의하다는 별표가 성립하지 않는다.",
+  "mathematical_statement": "Context: Puerarin and triptolide are sometimes used together for the treatment of disease in Chinese clinics; however, the drug-drug interaction between puerarin and triptolide is still unknown.",
+  "equations": [
+    "F=6(ȳ₂−ȳ₁)²/(s₁²+s₂²), u=√[F/(10+F)]"
+  ],
+  "open_question": "Context: Puerarin and triptolide are sometimes used together for the treatment of disease in Chinese clinics; however, the drug-drug interaction between puerarin and triptolide is still unknown.",
+  "open_question_ko": "쥐에서 푸에라린 병용이 트립톨라이드의 혈중 노출, 투과와 대사에 어떤 변화를 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표의 중심값이면 F=75/26이다. 반올림 범위에서도 F≤3072/877<4다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ExposureHalfLifeAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ExposureHalfLifeAudit.lean"
+    ],
+    "certificate_script": "certificates/puerarin-pharmacokinetics-triptolide-r-20920191626448/verify.py",
+    "certificate_json": "certificates/puerarin-pharmacokinetics-triptolide-r-20920191626448/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Context: Puerarin and triptolide are sometimes used together for the treatment of disease in Chinese clinics; however, the drug-drug interaction between puerarin and triptolide is still unknown.",
+      "label_ko": "쥐에서 푸에라린 병용이 트립톨라이드의 혈중 노출, 투과와 대사에 어떤 변화를 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "표 1의 혈중 반감기는 1.03시간에서 1.18시간으로 늘어 본문의 감소 설명과 반대다. 표의 평균과 표준편차에 명시된 두 군 분산분석을 적용하면 반올림 오차를 허용해도 유의하다는 별표가 성립하지 않는다. 개체별 농도와 약동학 추정값으로 표를 교정하고 흡수와 대사 기여도를 분리하는 일이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개체별 농도와 약동학 추정값으로 표를 교정하고 흡수와 대사 기여도를 분리하는 일이 남아 있다."
+    },
+    {
+      "id": "formal129",
+      "parent": "root",
+      "label": "ExposureHalfLifeAudit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ExposureHalfLifeAudit.lean",
+      "note": "증가 방향, 반올림 상한, 검정통계량과 꼬리확률 하한의 다항식 및 도함수, 투과 비율과 노출 차이."
+    },
+    {
+      "id": "check129",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/puerarin-pharmacokinetics-triptolide-r-20920191626448/verify.py",
+      "note": "표에서 복원한 F값과 반올림 한계, 자유도 10의 정확 적분, 배출비와 대사성 청소율의 상대 비교."
+    },
+    {
+      "id": "analysis129",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB129Analysis_v1.0.0.md",
+      "note": "표 1의 혈중 반감기는 1.03시간에서 1.18시간으로 늘어 본문의 감소 설명과 반대다. 표의 평균과 표준편차에 명시된 두 군 분산분석을 적용하면 반올림 오차를 허용해도 유의하다는 별표가 성립하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1080/13880209.2019.1626448",
+    "upstream_url": "https://doi.org/10.1080/13880209.2019.1626448",
+    "note": "표 1의 혈중 반감기는 1.03시간에서 1.18시간으로 늘어 본문의 감소 설명과 반대다. 표의 평균과 표준편차에 명시된 두 군 분산분석을 적용하면 반올림 오차를 허용해도 유의하다는 별표가 성립하지 않는다. docs/TrackB129Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Qingfa Wang et al. (2019), Effects of puerarin on the pharmacokinetics of triptolide in rats, Pharmaceutical biology",
+      "authors": [
+        "Qingfa Wang",
+        "Yanping Wu",
+        "Fengting Xiang",
+        "Yan Feng",
+        "Zhenghao Li"
+      ],
+      "year": 2019,
+      "doi": "10.1080/13880209.2019.1626448",
+      "arxiv": null,
+      "url": "https://doi.org/10.1080/13880209.2019.1626448",
+      "target_ref": "Pharmaceutical biology · PMID:31230510"
+    },
+    "original_question": "Context: Puerarin and triptolide are sometimes used together for the treatment of disease in Chinese clinics; however, the drug-drug interaction between puerarin and triptolide is still unknown.",
+    "original_statement": "Context: Puerarin and triptolide are sometimes used together for the treatment of disease in Chinese clinics; however, the drug-drug interaction between puerarin and triptolide is still unknown.",
+    "location": "PMC6598480 · Table 1, pharmacokinetics, permeability, metabolism and statistical analysis",
+    "scope": "쥐의 혈중 농도와 경과 시간, 겉보기 투과와 대사 지표의 방향 및 표와 본문의 통계적 일치성을 확인한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6598480/",
+    "source_sha256": "c7453c8b53b3efd4b7c4f112b89558eacc78dbc0c4f383264d7218aeb4c831c0",
+    "impact": {
+      "citations": 14,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31230510%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6598480.1/PMC6598480.1.xml",
+    "analysis": "docs/TrackB129Analysis_v1.0.0.md",
+    "remaining": "개체별 농도와 약동학 추정값으로 표를 교정하고 흡수와 대사 기여도를 분리하는 일이 남아 있다.",
+    "formal_scope": "증가 방향, 반올림 상한, 검정통계량과 꼬리확률 하한의 다항식 및 도함수, 투과 비율과 노출 차이.",
+    "certificate_scope": "표에서 복원한 F값과 반올림 한계, 자유도 10의 정확 적분, 배출비와 대사성 청소율의 상대 비교.",
+    "study_type": "원자료 대신 출판된 요약 통계와 저자의 분석법 간 정합성을 검증했다.",
+    "reasoning": "표 1의 혈중 반감기는 1.03시간에서 1.18시간으로 늘어 본문의 감소 설명과 반대다. 표의 평균과 표준편차에 명시된 두 군 분산분석을 적용하면 반올림 오차를 허용해도 유의하다는 별표가 성립하지 않는다."
+  }
+}
