@@ -1,0 +1,167 @@
+{
+  "id": "insights-burst-release-kinetics-rmaceut4c00686",
+  "title": "New Insights on the Burst Release Kinetics of Spray-Dried PLGA Microspheres",
+  "title_ko": "주사제 미세입자의 초기 방출량과 속도",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Kyprianos Michaelides et al. (2024), New Insights on the Burst Release Kinetics of Spray-Dried PLGA Microspheres, Molecular pharmaceutics",
+    "authors": [
+      "Kyprianos Michaelides",
+      "Mohamad Anas Al Tahan",
+      "Yundong Zhou",
+      "Gustavo F Trindade",
+      "David J H Cant"
+    ],
+    "year": 2024,
+    "doi": "10.1021/acs.molpharmaceut.4c00686",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.molpharmaceut.4c00686",
+    "target_ref": "Molecular pharmaceutics · PMID:39454183 · PMC11615953 · Eq 1 and the DA/(LV) rate, loading Eq 2"
+  },
+  "biological_context": "Spray drying is one of the leading manufacturing methods for active pharmaceutical ingredients (APIs) owing to its rapid, single-step, and cost-effective nature. It also has the capacity to generate microspheres capable of controlled release of APIs including biomolecules and vaccines.",
+  "biological_context_ko": "균일한 일차 방출 모형에서 간격이 같은 두 측정값으로 방출 가능량과 속도를 유일하게 복원하고 세 번째 값으로 두 속도의 혼합을 검출한다.",
+  "mathematical_statement": "This study uses a model API, bovine serum albumin (BSA) protein, to identify the sources of burst release that may affect the kinetics and performance of long-acting injectable microsphere formulations.",
+  "equations": [
+    "F(t)=B(1−exp(−kt)), k=DA/(LV), B=A₁²/(2A₁−A₂)"
+  ],
+  "open_question": "However, one of the key challenges of spray-dried formulations especially with poly(lactic-co-glycolic acid) (PLGA)-based controlled-release injectables is burst release, where a significant fraction of the API is released prematurely within a short period of time following administration, leading to detrimental impact on the…",
+  "open_question_ko": "분무건조 PLGA 주사 미세입자에서 투여 직후 약물이 한꺼번에 빠져나오는 양과 원인을 어떻게 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "가능량 1, 한 간격 뒤 남는 비율 1/2이면 방출량은 1/2, 3/4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BurstTwoTimes.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BurstTwoTimes.lean"
+    ],
+    "certificate_script": "certificates/insights-burst-release-kinetics-rmaceut4c00686/verify.py",
+    "certificate_json": "certificates/insights-burst-release-kinetics-rmaceut4c00686/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, one of the key challenges of spray-dried formulations especially with poly(lactic-co-glycolic acid) (PLGA)-based controlled-release injectables is burst release, where a significant fraction of the API is released prematurely within a short period of time following administration, leading to detrimental impact on the…",
+      "label_ko": "분무건조 PLGA 주사 미세입자에서 투여 직후 약물이 한꺼번에 빠져나오는 양과 원인을 어떻게 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB140Analysis_v1.0.0.md",
+      "note": "균일한 일차 방출 모형에서 간격이 같은 두 측정값으로 방출 가능량과 속도를 유일하게 복원하고 세 번째 값으로 두 속도의 혼합을 검출한다. 후기 확산 성분을 분리한 관측값과 실제 표면 조성·공극·입도 변화가 초기 방출에 미치는 인과 효과가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "후기 확산 성분을 분리한 관측값과 실제 표면 조성·공극·입도 변화가 초기 방출에 미치는 인과 효과가 남는다."
+    },
+    {
+      "id": "formal140",
+      "parent": "root",
+      "label": "BurstTwoTimes",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BurstTwoTimes.lean",
+      "note": "두 시점의 역산, 양의 해가 존재하는 범위와 혼합물의 세 시점 차이 항등식을 증명했다."
+    },
+    {
+      "id": "check140",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/insights-burst-release-kinetics-rmaceut4c00686/verify.py",
+      "note": "지수함수의 속도식·양 끝 극한, 구형 입자의 표면적 보정, 역산과 혼합 잔차를 대조했다."
+    },
+    {
+      "id": "analysis140",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB140Analysis_v1.0.0.md",
+      "note": "균일한 일차 방출 모형에서 간격이 같은 두 측정값으로 방출 가능량과 속도를 유일하게 복원하고 세 번째 값으로 두 속도의 혼합을 검출한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1021/acs.molpharmaceut.4c00686",
+    "upstream_url": "https://doi.org/10.1021/acs.molpharmaceut.4c00686",
+    "note": "균일한 일차 방출 모형에서 간격이 같은 두 측정값으로 방출 가능량과 속도를 유일하게 복원하고 세 번째 값으로 두 속도의 혼합을 검출한다. docs/TrackB140Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kyprianos Michaelides et al. (2024), New Insights on the Burst Release Kinetics of Spray-Dried PLGA Microspheres, Molecular pharmaceutics",
+      "authors": [
+        "Kyprianos Michaelides",
+        "Mohamad Anas Al Tahan",
+        "Yundong Zhou",
+        "Gustavo F Trindade",
+        "David J H Cant"
+      ],
+      "year": 2024,
+      "doi": "10.1021/acs.molpharmaceut.4c00686",
+      "arxiv": null,
+      "url": "https://doi.org/10.1021/acs.molpharmaceut.4c00686",
+      "target_ref": "Molecular pharmaceutics · PMID:39454183"
+    },
+    "original_question": "However, one of the key challenges of spray-dried formulations especially with poly(lactic-co-glycolic acid) (PLGA)-based controlled-release injectables is burst release, where a significant fraction of the API is released prematurely within a short period of time following administration, leading to detrimental impact on the…",
+    "original_statement": "This study uses a model API, bovine serum albumin (BSA) protein, to identify the sources of burst release that may affect the kinetics and performance of long-acting injectable microsphere formulations.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, one of the key challenges of spray-dried formulations especially with poly(lactic-co-glycolic acid) (PLGA)-based controlled-release injectables is burst release, where a s",
+        "label_ko": "[생화학] 미해결 목표: However, one of the key challenges of spray-dried formulations especially with poly(lactic-co-glycolic acid) (PLGA)-based controlled-release",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1021/acs.molpharmaceut.4c00686 (Molecular pharmaceutics · PMID:39454183). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC11615953 · Eq 1 and the DA/(LV) rate, loading Eq 2",
+    "scope": "초기 일차 방출 성분의 크기와 속도, 균일 구형 입자·혼합 크기, 측정 가능성과 분무건조 제형에서 원인 규명을 구분한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11615953.1/PMC11615953.1.xml",
+    "source_sha256": "286e114045678d96fc69e8d7b050a65a5cada895bf08e61ee395b39e112a7f76",
+    "impact": {
+      "citations": 19,
+      "url": "https://europepmc.org/article/MED/39454183"
+    },
+    "equation_sha256": {
+      "mp4c00686_m002.jpg": "ad2b5c5f9e4dc7b6ddd9c67a212a2e8d57695ddf43b8e36c558cc239cf0364f0",
+      "mp4c00686_m003.jpg": "f97f27c66227880cf43eea5d43da5eadca4550940d61d3f9e94126576a7c18d2",
+      "mp4c00686_m001.jpg": "d4f3701a9f9b52565f5563d70cbce94b7e92515d933ea0be3be6da899c1d6ec9",
+      "mp4c00686_m004.jpg": "c250b1a1f25ea6f963604b371473107ee03483aee237138197088f9180138497",
+      "mp4c00686_m005.jpg": "071b03958c812282d4023afac668429c948347c59de6181617a0a267a3a53089"
+    },
+    "analysis": "docs/TrackB140Analysis_v1.0.0.md",
+    "remaining": "후기 확산 성분을 분리한 관측값과 실제 표면 조성·공극·입도 변화가 초기 방출에 미치는 인과 효과가 남는다.",
+    "formal_scope": "두 시점의 역산, 양의 해가 존재하는 범위와 혼합물의 세 시점 차이 항등식을 증명했다.",
+    "certificate_scope": "지수함수의 속도식·양 끝 극한, 구형 입자의 표면적 보정, 역산과 혼합 잔차를 대조했다.",
+    "study_type": "기존 방출식 재검증과 모수 식별 조건",
+    "reasoning": "균일한 일차 방출 모형에서 간격이 같은 두 측정값으로 방출 가능량과 속도를 유일하게 복원하고 세 번째 값으로 두 속도의 혼합을 검출한다."
+  }
+}

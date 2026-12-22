@@ -1,0 +1,163 @@
+{
+  "id": "radiosynthesis-pharmacokinetics-18f-fl-2147otts110281",
+  "title": "Radiosynthesis and pharmacokinetics of [18F]fluoroethyl bufalin in hepatocellular carcinoma-bearing mice",
+  "title_ko": "간암 영상 추적자의 혈중 소실",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "biochemistry",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Zhaoshuo Yang et al. (2017), Radiosynthesis and pharmacokinetics of [18F]fluoroethyl bufalin in hepatocellular carcinoma-bearing mice, OncoTargets and therapy",
+    "authors": [
+      "Zhaoshuo Yang",
+      "Jianhua Liu",
+      "Qingqing Huang",
+      "Zhouji Zhang",
+      "Jiawei Zhang"
+    ],
+    "year": 2017,
+    "doi": "10.2147/OTT.S110281",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/OTT.S110281",
+    "target_ref": "OncoTargets and therapy · PMID:28138256 · PMC5238771 · Pharmacokinetic studies, Fig 4, Table 2 and two exponential fits"
+  },
+  "biological_context": "Bufalin, the main component of a Chinese traditional medicine chansu, shows convincing anticancer effects in a lot of tumor cell lines. However, its in vivo behavior is still unclear.",
+  "biological_context_ko": "표 2의 미시 속도상수와 본문의 두 지수율은 표시 정밀도 안에서 하나의 표준 2구획 적합으로 공존할 수 없다. 일관된 계수 복원식을 제시했다.",
+  "mathematical_statement": "However, its in vivo behavior is still unclear.",
+  "equations": [
+    "C(t)=39.983 exp(−t)+1.247 exp(−0.001t), α+β=k10+k12+k21, αβ=k10 k21"
+  ],
+  "open_question": "However, its in vivo behavior is still unclear.",
+  "open_question_ko": "간암 영상용 플루오로에틸 부팔린 추적자는 생체에서 어떻게 분포하고 소실되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "인쇄된 계수 그대로 적분하면 수치상 무한시간 면적은 1286.983이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BufalinTracer.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BufalinTracer.lean"
+    ],
+    "certificate_script": "certificates/radiosynthesis-pharmacokinetics-18f-fl-2147otts110281/verify.py",
+    "certificate_json": "certificates/radiosynthesis-pharmacokinetics-18f-fl-2147otts110281/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, its in vivo behavior is still unclear.",
+      "label_ko": "간암 영상용 플루오로에틸 부팔린 추적자는 생체에서 어떻게 분포하고 소실되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB140Analysis_v1.0.0.md",
+      "note": "표 2의 미시 속도상수와 본문의 두 지수율은 표시 정밀도 안에서 하나의 표준 2구획 적합으로 공존할 수 없다. 일관된 계수 복원식을 제시했다. 단위 환산·개체별 원자료와 두 번째 봉우리의 원인, 표 1의 종양 및 장기별 시간 분포를 함께 설명해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "단위 환산·개체별 원자료와 두 번째 봉우리의 원인, 표 1의 종양 및 장기별 시간 분포를 함께 설명해야 한다."
+    },
+    {
+      "id": "formal140",
+      "parent": "root",
+      "label": "BufalinTracer",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BufalinTracer.lean",
+      "note": "반올림 구간 전체의 계수 합·곱 모순, 같은 농도 척도일 때 무한시간 면적 하한, 양의 미시계수 복원 조건을 증명했다."
+    },
+    {
+      "id": "check140",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/radiosynthesis-pharmacokinetics-18f-fl-2147otts110281/verify.py",
+      "note": "라플라스 변환, 초기 기울기, 면적 적분과 표기 오차 구간을 유리수로 대조했다."
+    },
+    {
+      "id": "analysis140",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB140Analysis_v1.0.0.md",
+      "note": "표 2의 미시 속도상수와 본문의 두 지수율은 표시 정밀도 안에서 하나의 표준 2구획 적합으로 공존할 수 없다. 일관된 계수 복원식을 제시했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/OTT.S110281",
+    "upstream_url": "https://doi.org/10.2147/OTT.S110281",
+    "note": "표 2의 미시 속도상수와 본문의 두 지수율은 표시 정밀도 안에서 하나의 표준 2구획 적합으로 공존할 수 없다. 일관된 계수 복원식을 제시했다. docs/TrackB140Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhaoshuo Yang et al. (2017), Radiosynthesis and pharmacokinetics of [18F]fluoroethyl bufalin in hepatocellular carcinoma-bearing mice, OncoTargets and therapy",
+      "authors": [
+        "Zhaoshuo Yang",
+        "Jianhua Liu",
+        "Qingqing Huang",
+        "Zhouji Zhang",
+        "Jiawei Zhang"
+      ],
+      "year": 2017,
+      "doi": "10.2147/OTT.S110281",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/OTT.S110281",
+      "target_ref": "OncoTargets and therapy · PMID:28138256"
+    },
+    "original_question": "However, its in vivo behavior is still unclear.",
+    "original_statement": "However, its in vivo behavior is still unclear.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, its in vivo behavior is still unclear.",
+        "label_ko": "[종양] 미해결 목표: However, its in vivo behavior is still unclear.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.2147/OTT.S110281 (OncoTargets and therapy · PMID:28138256). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC5238771 · Pharmacokinetic studies, Fig 4, Table 2 and two exponential fits",
+    "scope": "6마리, 3–600분, 2구획 모형과 표 2의 분포·제거 반감기, 노출 및 표 1의 조직 분포를 구분한다. 표시 정밀도까지 대조한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5238771.1/PMC5238771.1.xml",
+    "source_sha256": "e93f83d7ff1f1400bf2d2274401e04ccc052d2b4b5516ade5fe2ee9d58366c28",
+    "impact": {
+      "citations": 8,
+      "url": "https://europepmc.org/article/MED/28138256"
+    },
+    "analysis": "docs/TrackB140Analysis_v1.0.0.md",
+    "remaining": "단위 환산·개체별 원자료와 두 번째 봉우리의 원인, 표 1의 종양 및 장기별 시간 분포를 함께 설명해야 한다.",
+    "formal_scope": "반올림 구간 전체의 계수 합·곱 모순, 같은 농도 척도일 때 무한시간 면적 하한, 양의 미시계수 복원 조건을 증명했다.",
+    "certificate_scope": "라플라스 변환, 초기 기울기, 면적 적분과 표기 오차 구간을 유리수로 대조했다.",
+    "study_type": "기존 결과의 수치 불일치와 2구획 모형 보정",
+    "reasoning": "표 2의 미시 속도상수와 본문의 두 지수율은 표시 정밀도 안에서 하나의 표준 2구획 적합으로 공존할 수 없다. 일관된 계수 복원식을 제시했다."
+  }
+}
