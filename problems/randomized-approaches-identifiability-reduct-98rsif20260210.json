@@ -1,0 +1,160 @@
+{
+  "id": "randomized-approaches-identifiability-reduct-98rsif20260210",
+  "title": "Randomized approaches for identifiability analysis and model reduction in fibrin polymerization kinetics",
+  "title_ko": "상처의 섬유소 형성 속도 추정",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Sanger JM et al. (2026), Randomized approaches for identifiability analysis and model reduction in fibrin polymerization kinetics, Journal of the Royal Society, Interface",
+    "authors": [
+      "Sanger JM",
+      "Sheridan-Munana A",
+      "Brown AC",
+      "Haider MA"
+    ],
+    "year": 2026,
+    "doi": "10.1098/rsif.2026.0210",
+    "arxiv": null,
+    "url": "https://doi.org/10.1098/rsif.2026.0210",
+    "target_ref": "Journal of the Royal Society, Interface · PMID:42976923 · PMC13730640 · Equations 2.1–2.14, kinetic system, randomized sensitivity analysis and reduced model"
+  },
+  "biological_context": "In the early stages of wound healing, fibrin polymerization plays an essential role in clot formation and subsequent healing. Sialic acid is known to impact fibrin polymerization kinetics, but the exact mechanisms are not well understood.",
+  "biological_context_ko": "초기량을 아는 이상적인 연속 관측에서는 11개 속도가 일반적인 양의 초기량과 매개변수에서 국소적으로 모두 구별된다. 실제 유한·잡음 데이터에서 모수를 줄이는 이유와 구별된다.",
+  "mathematical_statement": "We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to local sensitivity-based parameter identifiability analysis, with biochemical reaction rates serving as the model parameters. Our approach generates several model realizations that are screened for the quality of curve fits to data for fibrin matrix concentration and then used to determine consistently unidentifiable parameters as candidates for removal.",
+  "equations": [
+    "i+a+o+c+2d+f=I+F, t+o+c+d=T, Jₘⱼ=∂(dᵐFM/dτᵐ)(0)/∂pⱼ, 1≤m,j≤11"
+  ],
+  "open_question": "We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to local sensitivity-based parameter identifiability analysis, with biochemical reaction rates serving as the model parameters.",
+  "open_question_ko": "피브린 생성량 하나를 관측할 때 어떤 반응속도를 원리상 구별할 수 있고 무작위 민감도 기반 축소는 무엇을 뜻하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "가상 검산점 (I,T,F)=(3,2,1), 반응속도는 원문 순서로 1부터 11까지다. 이 점은 실측값이나 추정값이 아니다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WoundFibrin.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WoundFibrin.lean"
+    ],
+    "certificate_script": "certificates/randomized-approaches-identifiability-reduct-98rsif20260210/verify.py",
+    "certificate_json": "certificates/randomized-approaches-identifiability-reduct-98rsif20260210/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to local sensitivity-based parameter identifiability analysis, with biochemical reaction rates serving as the model parameters.",
+      "label_ko": "피브린 생성량 하나를 관측할 때 어떤 반응속도를 원리상 구별할 수 있고 무작위 민감도 기반 축소는 무엇을 뜻하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB144Analysis_v1.0.0.md",
+      "note": "초기량을 아는 이상적인 연속 관측에서는 11개 속도가 일반적인 양의 초기량과 매개변수에서 국소적으로 모두 구별된다. 실제 유한·잡음 데이터에서 모수를 줄이는 이유와 구별된다. 논문의 유한한 세 실험 데이터와 잡음 수준에서 11개 속도의 실용적 식별성과 축소 선택 빈도를 재현하고 전역 중복해를 배제하는 문제는 구분한다. 원래 실험별 축소 결과 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "논문의 유한한 세 실험 데이터와 잡음 수준에서 11개 속도의 실용적 식별성과 축소 선택 빈도를 재현하고 전역 중복해를 배제하는 문제는 구분한다. 원래 실험별 축소 결과 검증이 남는다."
+    },
+    {
+      "id": "formal144",
+      "parent": "root",
+      "label": "WoundFibrin",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WoundFibrin.lean",
+      "note": "두 보존법칙과 농도 소거의 동치, 첫 기울기에서의 계수 식별, 11차 도함수 사상의 가역 미분에서 관측곡선의 국소 단사성을 도출하는 역함수 정리를 검증했다."
+    },
+    {
+      "id": "check144",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/randomized-approaches-identifiability-reduct-98rsif20260210/verify.py",
+      "note": "질량작용식의 화학량론 행렬과 두 보존량, 라이프니츠 재귀로 11×11 민감도 행렬의 정확한 비영 행렬식, 촉매가 0인 경계를 검산했다."
+    },
+    {
+      "id": "analysis144",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB144Analysis_v1.0.0.md",
+      "note": "초기량을 아는 이상적인 연속 관측에서는 11개 속도가 일반적인 양의 초기량과 매개변수에서 국소적으로 모두 구별된다. 실제 유한·잡음 데이터에서 모수를 줄이는 이유와 구별된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1098/rsif.2026.0210",
+    "upstream_url": "https://doi.org/10.1098/rsif.2026.0210",
+    "note": "초기량을 아는 이상적인 연속 관측에서는 11개 속도가 일반적인 양의 초기량과 매개변수에서 국소적으로 모두 구별된다. 실제 유한·잡음 데이터에서 모수를 줄이는 이유와 구별된다. docs/TrackB144Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sanger JM et al. (2026), Randomized approaches for identifiability analysis and model reduction in fibrin polymerization kinetics, Journal of the Royal Society, Interface",
+      "authors": [
+        "Sanger JM",
+        "Sheridan-Munana A",
+        "Brown AC",
+        "Haider MA"
+      ],
+      "year": 2026,
+      "doi": "10.1098/rsif.2026.0210",
+      "arxiv": null,
+      "url": "https://doi.org/10.1098/rsif.2026.0210",
+      "target_ref": "Journal of the Royal Society, Interface · PMID:42976923"
+    },
+    "original_question": "We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to local sensitivity-based parameter identifiability analysis, with biochemical reaction rates serving as the model parameters.",
+    "original_statement": "We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to local sensitivity-based parameter identifiability analysis, with biochemical reaction rates serving as the model parameters. Our approach generates several model realizations that are screened for the quality of curve fits to data for fibrin matrix concentration and then used to determine consistently unidentifiable parameters as candidates for removal.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to local sensitivity-based parameter identi",
+        "label_ko": "[생화학] 원 논문 미해결 목표: We build upon existing studies using a reaction system-based mathematical model for fibrin matrix formation by introducing randomization to ",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1098/rsif.2026.0210 (Journal of the Royal Society, Interface · PMID:42976923). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC13730640 · Equations 2.1–2.14, kinetic system, randomized sensitivity analysis and reduced model",
+    "scope": "초기량과 관측값, 양의 속도와 영 경계, 반응 보존, 국소 민감도 및 무작위 표본을 통한 매개변수 식별과 축소 모형을 구분한다.",
+    "bucket": "skin_derm",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13730640.1/PMC13730640.1.xml",
+    "source_sha256": "3c4fde2732e9595a5f1e644cb19317c48b400bc9011e12634e574c5d50f1cafc",
+    "impact": {
+      "citations": 0,
+      "url": "https://europepmc.org/article/MED/42976923"
+    },
+    "analysis": "docs/TrackB144Analysis_v1.0.0.md",
+    "remaining": "논문의 유한한 세 실험 데이터와 잡음 수준에서 11개 속도의 실용적 식별성과 축소 선택 빈도를 재현하고 전역 중복해를 배제하는 문제는 구분한다. 원래 실험별 축소 결과 검증이 남는다.",
+    "formal_scope": "두 보존법칙과 농도 소거의 동치, 첫 기울기에서의 계수 식별, 11차 도함수 사상의 가역 미분에서 관측곡선의 국소 단사성을 도출하는 역함수 정리를 검증했다.",
+    "certificate_scope": "질량작용식의 화학량론 행렬과 두 보존량, 라이프니츠 재귀로 11×11 민감도 행렬의 정확한 비영 행렬식, 촉매가 0인 경계를 검산했다.",
+    "study_type": "무작위 민감도 분석과 별개인 구조적 식별성에 관한 독립 증명.",
+    "reasoning": "초기량을 아는 이상적인 연속 관측에서는 11개 속도가 일반적인 양의 초기량과 매개변수에서 국소적으로 모두 구별된다. 실제 유한·잡음 데이터에서 모수를 줄이는 이유와 구별된다."
+  }
+}

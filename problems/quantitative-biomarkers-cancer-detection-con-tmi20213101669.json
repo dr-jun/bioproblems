@@ -1,0 +1,164 @@
+{
+  "id": "quantitative-biomarkers-cancer-detection-con-tmi20213101669",
+  "title": "Quantitative Biomarkers for Cancer Detection Using Contrast-Free Ultrasound High-Definition Microvessel Imaging: Fractal Dimension, Murray's Deviation, Bifurcation Angle & Spatial Vascularity Pattern",
+  "title_ko": "유방 종양 미세혈관의 네 가지 영상 지표",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Ternifi R et al. (2021), Quantitative Biomarkers for Cancer Detection Using Contrast-Free Ultrasound High-Definition Microvessel Imaging: Fractal Dimension, Murray's Deviation, Bifurcation Angle & Spatial Vascularity Pattern, IEEE transactions on medical imaging",
+    "authors": [
+      "Ternifi R",
+      "Wang Y",
+      "Polley EC",
+      "Fazzio RT",
+      "Fatemi M",
+      "Alizad A"
+    ],
+    "year": 2021,
+    "doi": "10.1109/tmi.2021.3101669",
+    "arxiv": null,
+    "url": "https://doi.org/10.1109/tmi.2021.3101669",
+    "target_ref": "IEEE transactions on medical imaging · PMID:34329160 · PMC8668387 · Methods, equations 1–4, multivariable discrimination"
+  },
+  "biological_context": "A growing body of evidence indicates that there is a strong correlation between microvascular morphological features and malignant tumors. Therefore, quantification of these features might allow more accurate differentiation of benign and malignant tumors.",
+  "biological_context_ko": "네 지표의 크기 변환과 예외를 분리했다. 단일 영상의 픽셀을 점으로 보면 상자 차원은 0, 면적으로 보면 2이다. 실제 유한 해상도 기울기와 구별해야 한다.",
+  "mathematical_statement": "The main objective of this research project is to improve the quantification of microvascular networks depicted in contrast-free ultrasound microvessel images. Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complexity; 2) Murray's deviation (MD), the diameter mismatch, defined as the deviation from Murray's law; 3) bifurcation angle (BA), abnormally decreased angle; and 4) spatial vascular pattern (SVP), indicating tumor vascular distribution...",
+  "equations": [
+    "mvFD=lim log N(s)/log(1/s), MD=|Dₘ³−ΣDᵢ³|/Dₘ³, VDR=ρ중심/ρ주변, SVP=1[VDR≥1]"
+  ],
+  "open_question": "Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complexity; 2) Murray's deviation (MD), the diameter mismatch, defined as the deviation from Murray's law; 3) bifurcation angle (BA), abnormally decreased angle; and 4) spatial vascular pattern (SVP), indicating tumor...",
+  "open_question_ko": "미세혈관 영상의 복잡도·지름 불일치·분기각·공간 분포 네 지표를 어떻게 계산하며 어떤 정보가 사라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "모혈관 지름 2, 두 딸혈관 지름 1이면 MD는 3/4이고 분모는 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VascularScales.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VascularScales.lean"
+    ],
+    "certificate_script": "certificates/quantitative-biomarkers-cancer-detection-con-tmi20213101669/verify.py",
+    "certificate_json": "certificates/quantitative-biomarkers-cancer-detection-con-tmi20213101669/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complexity; 2) Murray's deviation (MD), the diameter mismatch, defined as the deviation from Murray's law; 3) bifurcation angle (BA), abnormally decreased angle; and 4) spatial vascular pattern (SVP), indicating tumor...",
+      "label_ko": "미세혈관 영상의 복잡도·지름 불일치·분기각·공간 분포 네 지표를 어떻게 계산하며 어떤 정보가 사라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB144Analysis_v1.0.0.md",
+      "note": "네 지표의 크기 변환과 예외를 분리했다. 단일 영상의 픽셀을 점으로 보면 상자 차원은 0, 면적으로 보면 2이다. 실제 유한 해상도 기울기와 구별해야 한다. 실제 병변별 이진 영상, 지름과 분기점별 자료를 이용한 네 지표 및 진단 성능의 독립 재현이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 병변별 이진 영상, 지름과 분기점별 자료를 이용한 네 지표 및 진단 성능의 독립 재현이 남아 있다."
+    },
+    {
+      "id": "formal144",
+      "parent": "root",
+      "label": "VascularScales",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VascularScales.lean",
+      "note": "지름 오차의 배율 불변성과 반대 방향의 동일값 사례, 분모가 양수인 밀도 판정과 0일 때의 실패, 상자 계수 상계와 투영 내적을 증명했다."
+    },
+    {
+      "id": "check144",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-biomarkers-cancer-detection-con-tmi20213101669/verify.py",
+      "note": "두 픽셀 해석의 극한, 지름·밀도·각도 변환과 투영 반례를 검산했다."
+    },
+    {
+      "id": "analysis144",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB144Analysis_v1.0.0.md",
+      "note": "네 지표의 크기 변환과 예외를 분리했다. 단일 영상의 픽셀을 점으로 보면 상자 차원은 0, 면적으로 보면 2이다. 실제 유한 해상도 기울기와 구별해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1109/tmi.2021.3101669",
+    "upstream_url": "https://doi.org/10.1109/tmi.2021.3101669",
+    "note": "네 지표의 크기 변환과 예외를 분리했다. 단일 영상의 픽셀을 점으로 보면 상자 차원은 0, 면적으로 보면 2이다. 실제 유한 해상도 기울기와 구별해야 한다. docs/TrackB144Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ternifi R et al. (2021), Quantitative Biomarkers for Cancer Detection Using Contrast-Free Ultrasound High-Definition Microvessel Imaging: Fractal Dimension, Murray's Deviation, Bifurcation Angle & Spatial Vascularity Pattern, IEEE transactions on medical imaging",
+      "authors": [
+        "Ternifi R",
+        "Wang Y",
+        "Polley EC",
+        "Fazzio RT",
+        "Fatemi M",
+        "Alizad A"
+      ],
+      "year": 2021,
+      "doi": "10.1109/tmi.2021.3101669",
+      "arxiv": null,
+      "url": "https://doi.org/10.1109/tmi.2021.3101669",
+      "target_ref": "IEEE transactions on medical imaging · PMID:34329160"
+    },
+    "original_question": "Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complexity; 2) Murray's deviation (MD), the diameter mismatch, defined as the deviation from Murray's law; 3) bifurcation angle (BA), abnormally decreased angle; and 4) spatial vascular pattern (SVP), indicating tumor...",
+    "original_statement": "The main objective of this research project is to improve the quantification of microvascular networks depicted in contrast-free ultrasound microvessel images. Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complexity; 2) Murray's deviation (MD), the diameter mismatch, defined as the deviation from Murray's law; 3) bifurcation angle (BA), abnormally decreased angle; and 4) spatial vascular pattern (SVP), indicating tumor vascular distribution...",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complexity; 2) Murray's deviation (MD), the dia",
+        "label_ko": "[종양] 원 논문 미해결 목표: Using HDMI, we quantified and analyzed four new parameters: 1) microvessel fractal dimension (mvFD), a marker of tumor microvascular complex",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1109/tmi.2021.3101669 (IEEE transactions on medical imaging · PMID:34329160). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC8668387 · Methods, equations 1–4, multivariable discrimination",
+    "scope": "상자 계수 차원, 지름 세제곱 오차, 분기각, 중심 대 주변 혈관 밀도와 이분 판정, 영상 해상도와 진단 해석을 구별한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8668387.1/PMC8668387.1.xml",
+    "source_sha256": "0f32b4d7a94d480f1c22dba93a3012ee4ac533000be40e6a8b7bc54df17076df",
+    "impact": {
+      "citations": 26,
+      "url": "https://europepmc.org/article/MED/34329160"
+    },
+    "analysis": "docs/TrackB144Analysis_v1.0.0.md",
+    "remaining": "실제 병변별 이진 영상, 지름과 분기점별 자료를 이용한 네 지표 및 진단 성능의 독립 재현이 남아 있다.",
+    "formal_scope": "지름 오차의 배율 불변성과 반대 방향의 동일값 사례, 분모가 양수인 밀도 판정과 0일 때의 실패, 상자 계수 상계와 투영 내적을 증명했다.",
+    "certificate_scope": "두 픽셀 해석의 극한, 지름·밀도·각도 변환과 투영 반례를 검산했다.",
+    "study_type": "기존 영상 지표의 정의·식별 가능성 감사.",
+    "reasoning": "네 지표의 크기 변환과 예외를 분리했다. 단일 영상의 픽셀을 점으로 보면 상자 차원은 0, 면적으로 보면 2이다. 실제 유한 해상도 기울기와 구별해야 한다."
+  }
+}

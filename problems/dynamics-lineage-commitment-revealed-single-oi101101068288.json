@@ -1,0 +1,171 @@
+{
+  "id": "dynamics-lineage-commitment-revealed-single-oi101101068288",
+  "title": "Dynamics of lineage commitment revealed by single-cell transcriptomics of differentiating embryonic stem cells",
+  "title_ko": "배아줄기세포의 분화 방향과 신호 민감 시기",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics",
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Semrau S et al. (2016), Dynamics of lineage commitment revealed by single-cell transcriptomics of differentiating embryonic stem cells, bioRxiv",
+    "authors": [
+      "Semrau S",
+      "Goldmann J",
+      "Soumillon M",
+      "Mikkelsen TS",
+      "Jaenisch R",
+      "Oudenaarden Av"
+    ],
+    "year": 2016,
+    "doi": "10.1101/068288",
+    "arxiv": null,
+    "url": "https://doi.org/10.1101/068288",
+    "target_ref": "bioRxiv · DOI:10.1101/068288 · PMC5653659 · Methods, Eq 1–3, stochastic differentiation model and perturbations"
+  },
+  "biological_context": "ABSTRACT Gene expression heterogeneity in the pluripotent state of mouse embryonic stem cells (mESCs) has been increasingly well-characterized. In contrast, exit from pluripotency and lineage commitment have not been studied systematically at the single-cell level.",
+  "biological_context_ko": "논문에 제시된 두 성분 모형에서 대칭 예를 풀었다. 분화 이전에는 유일한 고정점으로 모이지만 분화 단계에는 한 안장점과 두 안정점이 생긴다. 시간별 신호 감수성은 대칭점 근처와 안정점 근처에서 다르다.",
+  "mathematical_statement": "We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage specifying signals. In summary, we provide a comprehensive analysis of lineage commitment at the single cell level, a potential stepping stone to improved lineage control through timing of differentiation cues.",
+  "equations": [
+    "H(t)=16t⁴/(1+16t⁴), X′=a_X H(X)+b[1−H(E)]−kX, E′=a_E H(E)+b[1−H(X)]−kE"
+  ],
+  "open_question": "We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage specifying signals.",
+  "open_question_ko": "다능성에서 벗어날 때 두 분화 경로가 갈라지며 외부 신호에 민감한 시간이 생기는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "원문의 n=4, θ=0.5, Δ=0.05에 두 활성화 계수 1/2와 분석용 b=1/2를 적용한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LineageSignal.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LineageSignal.lean"
+    ],
+    "certificate_script": "certificates/dynamics-lineage-commitment-revealed-single-oi101101068288/verify.py",
+    "certificate_json": "certificates/dynamics-lineage-commitment-revealed-single-oi101101068288/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage specifying signals.",
+      "label_ko": "다능성에서 벗어날 때 두 분화 경로가 갈라지며 외부 신호에 민감한 시간이 생기는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB144Analysis_v1.0.0.md",
+      "note": "논문에 제시된 두 성분 모형에서 대칭 예를 풀었다. 분화 이전에는 유일한 고정점으로 모이지만 분화 단계에는 한 안장점과 두 안정점이 생긴다. 시간별 신호 감수성은 대칭점 근처와 안정점 근처에서 다르다. 가정한 b를 실제 실험과 연결하고, 비대칭 신호 및 잡음을 포함해 민감 시간대를 정량화하고 계통 분기와 일치시키는 부분이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "가정한 b를 실제 실험과 연결하고, 비대칭 신호 및 잡음을 포함해 민감 시간대를 정량화하고 계통 분기와 일치시키는 부분이 남아 있다."
+    },
+    {
+      "id": "formal144",
+      "parent": "root",
+      "label": "LineageSignal",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LineageSignal.lean",
+      "note": "혼합 공분산, 힐 기울기 상계, 대칭 모드의 합과 차, 평형 다항식, 구간에서의 엄격 증가와 유일한 근, 고감쇠 조건에서의 오일러 증폭률을 확인했다."
+    },
+    {
+      "id": "check144",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-lineage-commitment-revealed-single-oi101101068288/verify.py",
+      "note": "힐 반응식의 기울기, 평형 다항식, 공통 및 차이 방향 증폭률과 독립 잡음의 분산을 검산했다."
+    },
+    {
+      "id": "analysis144",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB144Analysis_v1.0.0.md",
+      "note": "논문에 제시된 두 성분 모형에서 대칭 예를 풀었다. 분화 이전에는 유일한 고정점으로 모이지만 분화 단계에는 한 안장점과 두 안정점이 생긴다. 시간별 신호 감수성은 대칭점 근처와 안정점 근처에서 다르다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1101/068288",
+    "upstream_url": "https://doi.org/10.1101/068288",
+    "note": "논문에 제시된 두 성분 모형에서 대칭 예를 풀었다. 분화 이전에는 유일한 고정점으로 모이지만 분화 단계에는 한 안장점과 두 안정점이 생긴다. 시간별 신호 감수성은 대칭점 근처와 안정점 근처에서 다르다. docs/TrackB144Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Semrau S et al. (2016), Dynamics of lineage commitment revealed by single-cell transcriptomics of differentiating embryonic stem cells, bioRxiv",
+      "authors": [
+        "Semrau S",
+        "Goldmann J",
+        "Soumillon M",
+        "Mikkelsen TS",
+        "Jaenisch R",
+        "Oudenaarden Av"
+      ],
+      "year": 2016,
+      "doi": "10.1101/068288",
+      "arxiv": null,
+      "url": "https://doi.org/10.1101/068288",
+      "target_ref": "bioRxiv · DOI:10.1101/068288"
+    },
+    "original_question": "We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage specifying signals.",
+    "original_statement": "We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage specifying signals. In summary, we provide a comprehensive analysis of lineage commitment at the single cell level, a potential stepping stone to improved lineage control through timing of differentiation cues.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage specifying signals.",
+        "label_ko": "[줄기세포] 원 논문 미해결 목표: We found that the exit from pluripotency marks the start of a lineage bifurcation as well as a transient phase of susceptibility to lineage ",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1101/068288 (bioRxiv · DOI:10.1101/068288). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC5653659 · Methods, Eq 1–3, stochastic differentiation model and perturbations",
+    "scope": "전사량 잡음, 혼합분포와 두 변수 랑주뱅 모형의 분기와 신호 감수성, 실제 분화 실험을 함께 구분한다.",
+    "bucket": "stem_cell",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5653659.1/PMC5653659.1.xml",
+    "source_sha256": "9ff35c917f2c569d1d4d1d7adef533b082c03cd25b7e69f69707c5db6991b220",
+    "impact": {
+      "citations": 207,
+      "url": "https://api.openalex.org/works/https://doi.org/10.1101/068288"
+    },
+    "matching_work": {
+      "id": "https://openalex.org/W2802291136",
+      "doi": "https://doi.org/10.1038/s41467-017-01076-4",
+      "title": "Dynamics of lineage commitment revealed by single-cell transcriptomics of differentiating embryonic stem cells",
+      "cited_by_count": 207
+    },
+    "analysis": "docs/TrackB144Analysis_v1.0.0.md",
+    "remaining": "가정한 b를 실제 실험과 연결하고, 비대칭 신호 및 잡음을 포함해 민감 시간대를 정량화하고 계통 분기와 일치시키는 부분이 남아 있다.",
+    "formal_scope": "혼합 공분산, 힐 기울기 상계, 대칭 모드의 합과 차, 평형 다항식, 구간에서의 엄격 증가와 유일한 근, 고감쇠 조건에서의 오일러 증폭률을 확인했다.",
+    "certificate_scope": "힐 반응식의 기울기, 평형 다항식, 공통 및 차이 방향 증폭률과 독립 잡음의 분산을 검산했다.",
+    "study_type": "원문 모형의 조건부 분기 분석. 식 3 다음 사용 매개변수 목록에서 b의 값은 확인되지 않아 예시로 명시했다.",
+    "reasoning": "논문에 제시된 두 성분 모형에서 대칭 예를 풀었다. 분화 이전에는 유일한 고정점으로 모이지만 분화 단계에는 한 안장점과 두 안정점이 생긴다. 시간별 신호 감수성은 대칭점 근처와 안정점 근처에서 다르다."
+  }
+}
