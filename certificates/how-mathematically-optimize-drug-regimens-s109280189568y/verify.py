@@ -147,10 +147,35 @@ def main() -> None:
             },
         ],
     }
+    payload["source_sha256"]="9d3db68aafe1d41c91699477a27b80b1d2ecef3f77233cee83061e84d42a5075"
+    payload["checks"].extend(check_horizon())
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"OK {payload['problem_id']} sha256={payload['sha256'][:16]}")
+
+
+def check_horizon():
+    s=sp
+    checks=[]
+    def check(name, value, expected=0):
+        difference = s.factor(value - expected)
+        if difference != 0:
+            raise AssertionError((name, difference))
+        checks.append(dict(name=name, result=str(s.factor(value)), ok=True))
+
+    a,b,c,d,e,f,g,t=s.symbols('a b c d e f g t',positive=True)
+    F=b*t/(1-a*t)
+    L=t*(c*F+e)/(1-d*t)
+    G=f*F+g*L
+    check('state equality',F-t*(a*F+b))
+    check('adjoint equality',L-t*(c*F+d*L+e))
+    check('closed gain',G,(f*b*t*(1-d*t)+g*t*(c*b*t+e*(1-a*t)))/((1-a*t)*(1-d*t)))
+    check('derivative F',s.diff(F,t),b/(1-a*t)**2)
+    check('derivative L',s.diff(L,t),(c*F+e)/(1-d*t)**2+t*c*s.diff(F,t)/(1-d*t))
+    check('critical example',G.subs({a:0,d:0,b:1,c:1,e:0,g:1,f:0,t:1}),1)
+    check('past critical',G.subs({a:0,d:0,b:1,c:1,e:0,g:1,f:0,t:2}),4)
+    return checks
 
 
 if __name__ == "__main__":

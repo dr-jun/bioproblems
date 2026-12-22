@@ -1,0 +1,149 @@
+{
+  "id": "impact-circadian-rhythm-disruption-00204025039687",
+  "title": "The impact of circadian rhythm disruption on oxaliplatin tolerability and pharmacokinetics in Cry1 -/- Cry2 -/- mice under constant darkness",
+  "title_ko": "일주기 변화와 옥살리플라틴 노출",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Akyel YK et al. (2025), The impact of circadian rhythm disruption on oxaliplatin tolerability and pharmacokinetics in Cry1 -/- Cry2 -/- mice under constant darkness, Archives of toxicology",
+    "authors": [
+      "Akyel YK",
+      "Seyhan NO",
+      "Gül Ş",
+      "Çelik M",
+      "Taşkın AC"
+    ],
+    "year": 2025,
+    "doi": "10.1007/s00204-025-03968-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00204-025-03968-7",
+    "target_ref": "Archives of toxicology · PMID:39903276 · PMC11968489 · Pharmacokinetic analysis (C24h/kel and ln2/kel), Table 1, Figs. 1–2"
+  },
+  "biological_context": "Circadian rhythms, the 24-h oscillations of biological activities guided by the molecular clock, play a pivotal role in regulating various physiological processes in organisms. The intricate relationship between the loss of circadian rhythm and its influence on the tolerability and pharmacokinetic properties of anticancer drugs is poorly understood.",
+  "biological_context_ko": "본문에서 총 노출량으로 제시한 24시간 농도와 제거율의 비는 마지막 관측 이후의 면적이다. 앞선 사다리꼴 면적을 더해야 한다. 표 1에서 유전형에 따른 시간대 차이의 크기가 관찰 구간과 외삽 뒤에 달라진다.",
+  "mathematical_statement": "The intricate relationship between the loss of circadian rhythm and its influence on the tolerability and pharmacokinetic properties of anticancer drugs is poorly understood.",
+  "equations": [
+    "AUC₀→∞=AUC₀→₂₄+C₂₄/k, t½=ln(2)/k, k>0"
+  ],
+  "open_question": "The intricate relationship between the loss of circadian rhythm and its influence on the tolerability and pharmacokinetic properties of anticancer drugs is poorly understood.",
+  "open_question_ko": "일주기 리듬 변화는 옥살리플라틴의 약물 노출과 내약성에 어떤 영향을 미치는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "관측 면적·말단 농도·제거율이 모두 1이면 보정 총량은 2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OxaliplatinTail.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OxaliplatinTail.lean"
+    ],
+    "certificate_script": "certificates/impact-circadian-rhythm-disruption-00204025039687/verify.py",
+    "certificate_json": "certificates/impact-circadian-rhythm-disruption-00204025039687/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The intricate relationship between the loss of circadian rhythm and its influence on the tolerability and pharmacokinetic properties of anticancer drugs is poorly understood.",
+      "label_ko": "일주기 리듬 변화는 옥살리플라틴의 약물 노출과 내약성에 어떤 영향을 미치는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600HAnalysis_v1.0.0.md",
+      "note": "본문에서 총 노출량으로 제시한 24시간 농도와 제거율의 비는 마지막 관측 이후의 면적이다. 앞선 사다리꼴 면적을 더해야 한다. 표 1에서 유전형에 따른 시간대 차이의 크기가 관찰 구간과 외삽 뒤에 달라진다. 각 개체의 말단 농도와 제거율로 실제 외삽 절차를 재현하고 일주기 영향과 독성 기전을 분리할 필요가 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "각 개체의 말단 농도와 제거율로 실제 외삽 절차를 재현하고 일주기 영향과 독성 기전을 분리할 필요가 있다."
+    },
+    {
+      "id": "formal20261222T1600H",
+      "parent": "root",
+      "label": "OxaliplatinTail",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OxaliplatinTail.lean",
+      "note": "지수 꼬리의 정확한 무한 적분, 누락 반례와 보정, 두 식의 일치 조건, 청소율·분포용적·반감기 관계와 네 관측 대비."
+    },
+    {
+      "id": "check20261222T1600H",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/impact-circadian-rhythm-disruption-00204025039687/verify.py",
+      "note": "지수 적분과 반감기, 누락이 만드는 청소율 차이, 혈장과 간 8개 조건의 발표된 두 면적 차이."
+    },
+    {
+      "id": "analysis20261222T1600H",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600HAnalysis_v1.0.0.md",
+      "note": "본문에서 총 노출량으로 제시한 24시간 농도와 제거율의 비는 마지막 관측 이후의 면적이다. 앞선 사다리꼴 면적을 더해야 한다. 표 1에서 유전형에 따른 시간대 차이의 크기가 관찰 구간과 외삽 뒤에 달라진다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s00204-025-03968-7",
+    "upstream_url": "https://doi.org/10.1007/s00204-025-03968-7",
+    "note": "본문에서 총 노출량으로 제시한 24시간 농도와 제거율의 비는 마지막 관측 이후의 면적이다. 앞선 사다리꼴 면적을 더해야 한다. 표 1에서 유전형에 따른 시간대 차이의 크기가 관찰 구간과 외삽 뒤에 달라진다. docs/TrackB20261222T1600HAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Akyel YK et al. (2025), The impact of circadian rhythm disruption on oxaliplatin tolerability and pharmacokinetics in Cry1 -/- Cry2 -/- mice under constant darkness, Archives of toxicology",
+      "authors": [
+        "Akyel YK",
+        "Seyhan NO",
+        "Gül Ş",
+        "Çelik M",
+        "Taşkın AC"
+      ],
+      "year": 2025,
+      "doi": "10.1007/s00204-025-03968-7",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s00204-025-03968-7",
+      "target_ref": "Archives of toxicology · PMID:39903276"
+    },
+    "original_question": "The intricate relationship between the loss of circadian rhythm and its influence on the tolerability and pharmacokinetic properties of anticancer drugs is poorly understood.",
+    "original_statement": "The intricate relationship between the loss of circadian rhythm and its influence on the tolerability and pharmacokinetic properties of anticancer drugs is poorly understood.",
+    "location": "PMC11968489 · Pharmacokinetic analysis (C24h/kel and ln2/kel), Table 1, Figs. 1–2",
+    "scope": "24시간 이전 관측과 이후 꼬리 적분 및 반감기, 혈장·간 차이와 노출 및 독성 기전의 범위를 점검한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11968489/",
+    "source_sha256": "5495167d515eaf78af113a802324debf826bfd89770ada948d794a5ee155ad5f",
+    "impact": {
+      "citations": 8,
+      "url": "https://europepmc.org/article/MED/39903276"
+    },
+    "analysis": "docs/TrackB20261222T1600HAnalysis_v1.0.0.md",
+    "remaining": "각 개체의 말단 농도와 제거율로 실제 외삽 절차를 재현하고 일주기 영향과 독성 기전을 분리할 필요가 있다.",
+    "formal_scope": "지수 꼬리의 정확한 무한 적분, 누락 반례와 보정, 두 식의 일치 조건, 청소율·분포용적·반감기 관계와 네 관측 대비.",
+    "certificate_scope": "지수 적분과 반감기, 누락이 만드는 청소율 차이, 혈장과 간 8개 조건의 발표된 두 면적 차이.",
+    "study_type": "원문 총 노출량 정의의 반례와 적분 보정",
+    "reasoning": "본문에서 총 노출량으로 제시한 24시간 농도와 제거율의 비는 마지막 관측 이후의 면적이다. 앞선 사다리꼴 면적을 더해야 한다. 표 1에서 유전형에 따른 시간대 차이의 크기가 관찰 구간과 외삽 뒤에 달라진다."
+  }
+}

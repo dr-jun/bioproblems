@@ -573,4 +573,105 @@ theorem solution_toxicity_penalty_inequalities_and_constant_auc :
           (fun t ht => (hpt c (u t) hc (hu_nn t ht)).2)
       rwa [intervalIntegral.integral_const_mul] at hmono
 
+/- PMC5847021 · Moore, Eqs. (1)–(14) and Table 1, existing global uniqueness branch · https://pmc.ncbi.nlm.nih.gov/articles/PMC5847021/ -/
+open Filter Topology NNReal
+
+theorem solution_horizon_gain (t a b c d e f g X Y U V : ℝ)
+    (ht : 0 ≤ t) (hc : 0 ≤ c) (hf : 0 ≤ f) (hg : 0 ≤ g)
+    (ha : t*a<1) (hd : t*d<1)
+    (hx : X ≤ t*(a*X+b*U)) (hy : Y ≤ t*(c*X+d*Y+e*U)) (hv : V ≤ f*X+g*Y) :
+    V ≤ sweepFactor t a b c d e f g * U := by
+  have h1 : X ≤ stateFactor t a b * U := by
+    rw [stateFactor,div_mul_eq_mul_div,le_div_iff₀ (sub_pos.mpr ha)]
+    linarith
+  have h2 : Y ≤ adjointFactor t a b c d e * U := by
+    rw [adjointFactor,div_mul_eq_mul_div,le_div_iff₀ (sub_pos.mpr hd)]
+    linarith [mul_le_mul_of_nonneg_left h1 (mul_nonneg ht hc)]
+  unfold sweepFactor
+  linarith [mul_le_mul_of_nonneg_left h1 hf,mul_le_mul_of_nonneg_left h2 hg]
+
+theorem solution_sweep_limit {α : Type} [MetricSpace α] [Nonempty α] [CompleteSpace α]
+    (S : α → α) (t a b c d e f g : ℝ)
+    (ht : 0 ≤ t) (hc : 0 ≤ c) (hf : 0 ≤ f) (hg : 0 ≤ g)
+    (ha : t*a<1) (hd : t*d<1)
+    (hn : 0 ≤ sweepFactor t a b c d e f g) (hk : sweepFactor t a b c d e f g < 1)
+    (bounds : ∀ u v, ∃ X Y : ℝ, X ≤ t*(a*X+b*dist u v) ∧
+      Y ≤ t*(c*X+d*Y+e*dist u v) ∧ dist (S u) (S v) ≤ f*X+g*Y) :
+    ∃ z, S z=z ∧ (∀ y, S y=y → y=z) ∧
+      (∀ x, Tendsto (fun n : ℕ => S^[n] x) atTop (𝓝 z)) ∧
+      (∀ x, dist x z ≤ dist x (S x) / (1-sweepFactor t a b c d e f g)) := by
+  let K : ℝ≥0 := ⟨sweepFactor t a b c d e f g,hn⟩
+  have hs : ContractingWith K S := by
+    refine ⟨show K<1 from hk,LipschitzWith.of_dist_le_mul fun x y => ?_⟩
+    obtain ⟨X,Y,hx,hy,hv⟩ := bounds x y
+    exact solution_horizon_gain t a b c d e f g X Y _ _ ht hc hf hg ha hd hx hy hv
+  exact ⟨ContractingWith.fixedPoint S hs,hs.fixedPoint_isFixedPt,fun _ hy =>
+    hs.fixedPoint_unique hy,hs.tendsto_iterate_fixedPoint,hs.dist_fixedPoint_le⟩
+
+theorem solution_pk_bound (k t : ℝ) (hk : 0 < k) (ht : 0 ≤ t) :
+    0 ≤ (1-Real.exp (-k*t))/k ∧ (1-Real.exp (-k*t))/k ≤ t := by
+  constructor
+  · exact div_nonneg (sub_nonneg.mpr (Real.exp_le_one_iff.mpr
+      (mul_nonpos_of_nonpos_of_nonneg (by linarith) ht))) hk.le
+  · rw [div_le_iff₀ hk]
+    linarith [Real.add_one_le_exp (-k*t)]
+
+theorem solution_horizon_sharp (t a b c d e f g : ℝ)
+    (ha : t*a<1) (hd : t*d<1) (h : 1 ≤ sweepFactor t a b c d e f g) :
+    (∀ u v : ℝ, ∃ X Y : ℝ, X=t*(a*X+b*dist u v) ∧
+      Y=t*(c*X+d*Y+e*dist u v) ∧ dist (id u) (id v) ≤ f*X+g*Y) ∧
+      (id (0:ℝ)=0 ∧ id (1:ℝ)=1 ∧ (0:ℝ)≠1) := by
+  refine ⟨?_,by norm_num⟩
+  intro u v
+  have h1 := (sub_pos.mpr ha).ne'
+  have h2 := (sub_pos.mpr hd).ne'
+  refine ⟨stateFactor t a b * dist u v,adjointFactor t a b c d e * dist u v,?_,?_,?_⟩
+  · unfold stateFactor
+    field_simp
+    ring
+  · unfold adjointFactor
+    field_simp
+    ring
+  · change dist u v ≤ _
+    unfold sweepFactor at h
+    linarith [mul_le_mul_of_nonneg_right h (dist_nonneg (x:=u) (y:=v))]
+
+theorem solution_mesh_projection {ι : Type} (I : Finset ι) (w x y : ι → ℝ)
+    (a b E : ℝ) (hw : ∀ i ∈ I, 0 ≤ w i) (hs : ∑ i ∈ I, w i=1)
+    (he : 0 ≤ E) (hh : ∀ i ∈ I, |x i-y i| ≤ E) :
+    |min b (max a (∑ i ∈ I, w i*x i)) - min b (max a (∑ i ∈ I, w i*y i))| ≤ E := by
+  have h : |(∑ i ∈ I, w i*x i)-(∑ i ∈ I, w i*y i)| ≤ E := by
+    rw [← Finset.sum_sub_distrib]
+    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+    calc
+      _ ≤ ∑ i ∈ I, w i * E := by
+        refine Finset.sum_le_sum ?_
+        intro i hi
+        rw [← mul_sub, abs_mul,abs_of_nonneg (hw i hi)]
+        exact mul_le_mul_of_nonneg_left (hh i hi) (hw i hi)
+      _ = E := by rw [← Finset.sum_mul,hs,one_mul]
+  rw [abs_le] at h ⊢
+  simp only [max_def,min_def]
+  split_ifs <;> constructor <;> linarith
+
+theorem solution_saturation_bound (x y k : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hk : 0 < k) :
+    |x/(x+k)-y/(y+k)| ≤ |x-y|/k := by
+  have he : x/(x+k)-y/(y+k)=(x-y)*k/((x+k)*(y+k)) := by
+    field_simp
+    ring
+  rw [he,abs_div,abs_mul,abs_of_pos hk,
+    abs_of_pos (by positivity : 0 < (x+k)*(y+k)),div_le_div_iff₀ (by positivity) hk,
+    mul_assoc]
+  exact mul_le_mul_of_nonneg_left (by nlinarith [mul_nonneg hx hy,mul_nonneg hx hk.le, mul_nonneg hy hk.le]) (abs_nonneg _)
+
+theorem solution_robust_limit {α : Type} [MetricSpace α] (S P : α → α)
+    (K ε : ℝ) (hk : K < 1) (hu : ∀ u v, dist (S u) (S v) ≤ K * dist u v)
+    (x y : α) (hx : S x=x) (hy : P y=y) (hd : dist (S y) (P y) ≤ ε) :
+    dist x y ≤ ε/(1-K) := by
+  rw [le_div_iff₀ (sub_pos.mpr hk)]
+  have h := hu x y
+  rw [hx] at h
+  rw [hy] at hd
+  linarith [dist_triangle x (S y) y]
+
 end BioProblems.Proofs.OptimalControlDrugRegimen

@@ -1,0 +1,138 @@
+{
+  "id": "cost-effectiveness-toripalimab-plus-mmu20231169752",
+  "title": "Cost-effectiveness analysis of toripalimab plus chemotherapy versus chemotherapy alone for advanced non-small cell lung cancer in China",
+  "title_ko": "폐암의 토리팔리맙 병용요법 비용과 이득",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Mengdie Zhang et al. (2023), Cost-effectiveness analysis of toripalimab plus chemotherapy versus chemotherapy alone for advanced non-small cell lung cancer in China, Frontiers in immunology",
+    "authors": [
+      "Mengdie Zhang",
+      "Kai Xu",
+      "Yingtao Lin",
+      "Chongchong Zhou",
+      "Yuwen Bao"
+    ],
+    "year": 2023,
+    "doi": "10.3389/fimmu.2023.1169752",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fimmu.2023.1169752",
+    "target_ref": "Frontiers in immunology · PMID:37313403 · PMC10258326 · Partitioned survival and willingness to pay, Tables 3–4"
+  },
+  "biological_context": "Toripalimab is the first domestic anti-tumor programmed death 1 antibody marketed in China. The CHOICE-01 trial (identifier: NCT03856411) demonstrated that toripalimab plus chemotherapy can significantly improve the clinical outcomes of advanced non-small cell lung cancer (NSCLC) patients.",
+  "biological_context_ko": "논문이 정한 질보정 생존연수 1년당 37,654달러 기준에서 기본 모형과 세 시나리오 모두 경제성이 있다. 표의 비용과 효과에 표시 반올림을 가장 불리하게 적용해도 결론이 유지된다.",
+  "mathematical_statement": "However, whether it is cost-effective remains unknown.",
+  "equations": [
+    "PFS=x, PD=OS−x, D=1−OS, ICER=ΔC/ΔQ, WTP=37654"
+  ],
+  "open_question": "However, whether it is cost-effective remains unknown.",
+  "open_question_ko": "중국의 진행성 비소세포폐암 비용 모형에서 토리팔리맙과 항암제 병용은 항암제만 쓸 때보다 비용 대비 효과적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표 3의 기본값에 비용 0.5를 더하고 건강 이득 0.005를 빼도 순편익은 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ToripalimabStateCost.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ToripalimabStateCost.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-toripalimab-plus-mmu20231169752/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-toripalimab-plus-mmu20231169752/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, whether it is cost-effective remains unknown.",
+      "label_ko": "중국의 진행성 비소세포폐암 비용 모형에서 토리팔리맙과 항암제 병용은 항암제만 쓸 때보다 비용 대비 효과적인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600HAnalysis_v1.0.0.md",
+      "note": "논문이 정한 질보정 생존연수 1년당 37,654달러 기준에서 기본 모형과 세 시나리오 모두 경제성이 있다. 표의 비용과 효과에 표시 반올림을 가장 불리하게 적용해도 결론이 유지된다. "
+    },
+    {
+      "id": "formal20261222T1600H",
+      "parent": "root",
+      "label": "ToripalimabStateCost",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ToripalimabStateCost.lean",
+      "note": "세 생존 상태가 확률분포가 되는 필요충분조건과 효용식, 판정의 등호 경계, 네 경우의 모든 반올림 범위 및 표 3의 겉보기 비용 불일치에 대한 양립 사례."
+    },
+    {
+      "id": "check20261222T1600H",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-toripalimab-plus-mmu20231169752/verify.py",
+      "note": "세 상태의 확률합·가중 효용과 네 증분비의 역산, 반올림 범위의 최소 순편익, 비용 반올림 예."
+    },
+    {
+      "id": "analysis20261222T1600H",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600HAnalysis_v1.0.0.md",
+      "note": "논문이 정한 질보정 생존연수 1년당 37,654달러 기준에서 기본 모형과 세 시나리오 모두 경제성이 있다. 표의 비용과 효과에 표시 반올림을 가장 불리하게 적용해도 결론이 유지된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fimmu.2023.1169752",
+    "upstream_url": "https://doi.org/10.3389/fimmu.2023.1169752",
+    "note": "논문이 정한 질보정 생존연수 1년당 37,654달러 기준에서 기본 모형과 세 시나리오 모두 경제성이 있다. 표의 비용과 효과에 표시 반올림을 가장 불리하게 적용해도 결론이 유지된다. docs/TrackB20261222T1600HAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Mengdie Zhang et al. (2023), Cost-effectiveness analysis of toripalimab plus chemotherapy versus chemotherapy alone for advanced non-small cell lung cancer in China, Frontiers in immunology",
+      "authors": [
+        "Mengdie Zhang",
+        "Kai Xu",
+        "Yingtao Lin",
+        "Chongchong Zhou",
+        "Yuwen Bao"
+      ],
+      "year": 2023,
+      "doi": "10.3389/fimmu.2023.1169752",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fimmu.2023.1169752",
+      "target_ref": "Frontiers in immunology · PMID:37313403"
+    },
+    "original_question": "However, whether it is cost-effective remains unknown.",
+    "original_statement": "However, whether it is cost-effective remains unknown.",
+    "location": "PMC10258326 · Partitioned survival and willingness to pay, Tables 3–4",
+    "scope": "중국 지불 기준에서 세 생존 상태의 비음수 조건, 두 치료군의 10년 결과와 20년·30년·후속 약제 시나리오, 반올림과 불확실성을 확인한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10258326/",
+    "source_sha256": "95c7c0ec17d5e463a5838d9702262534d3d9a802719dee4f01e9e8ce681ff8bc",
+    "impact": {
+      "citations": 8,
+      "url": "https://europepmc.org/article/MED/37313403"
+    },
+    "analysis": "docs/TrackB20261222T1600HAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "세 생존 상태가 확률분포가 되는 필요충분조건과 효용식, 판정의 등호 경계, 네 경우의 모든 반올림 범위 및 표 3의 겉보기 비용 불일치에 대한 양립 사례.",
+    "certificate_scope": "세 상태의 확률합·가중 효용과 네 증분비의 역산, 반올림 범위의 최소 순편익, 비용 반올림 예.",
+    "study_type": "원문 경제성 질문의 기본값·시나리오 전수 판정",
+    "reasoning": "논문이 정한 질보정 생존연수 1년당 37,654달러 기준에서 기본 모형과 세 시나리오 모두 경제성이 있다. 표의 비용과 효과에 표시 반올림을 가장 불리하게 적용해도 결론이 유지된다."
+  }
+}

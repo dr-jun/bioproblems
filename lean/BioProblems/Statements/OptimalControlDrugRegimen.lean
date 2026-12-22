@@ -283,4 +283,17 @@ theorem nonvacuous :
   unfold CMLParams.Valid
   norm_num
 
+/- PMC5847021 · Moore, Eqs. (1)–(14) and Table 1, existing global uniqueness branch · https://pmc.ncbi.nlm.nih.gov/articles/PMC5847021/ -/
+/-- Two uniform sup-norm bounds for the state and adjoint sweeps on a fixed mesh. -/
+def stateFactor (t a b : ℝ) := t*b/(1-t*a)
+
+def adjointFactor (t a b c d e : ℝ) :=
+  t*(c*stateFactor t a b+e)/(1-t*d)
+
+def sweepFactor (t a b c d e f g : ℝ) :=
+  f*stateFactor t a b+g*adjointFactor t a b c d e
+
+theorem horizon_nonvacuous : sweepFactor (1/2) 0 1 1 0 0 0 1=1/4 := by
+  norm_num [sweepFactor,stateFactor,adjointFactor]
+
 end BioProblems.Statements.OptimalControlDrugRegimen
