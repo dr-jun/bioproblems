@@ -1,0 +1,127 @@
+{
+  "id": "potassium-homeostasis-therapeutic-inte-01002psp413084",
+  "title": "Potassium homeostasis and therapeutic intervention with sodium zirconium cyclosilicate: A model-informed drug development case study",
+  "title_ko": "칼륨 결합제와 체내 재분배·배설",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Lindsay E Clegg et al. (2024), Potassium homeostasis and therapeutic intervention with sodium zirconium cyclosilicate: A model-informed drug development case study, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Lindsay E Clegg",
+      "Lulu Chu",
+      "Mats Nagard",
+      "David W Boulton",
+      "Robert C Penland"
+    ],
+    "year": 2024,
+    "doi": "10.1002/psp4.13084",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.13084",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:38050337 · PMC10864923 · Model development, six balance ODEs, circadian renal function and Table 1 · Europe PMC 2회"
+  },
+  "biological_context": "Potassium (K+ ) is the main intracellular cation in the body. Elevated K+ levels (hyperkalemia) increase the risk of life-threatening arrhythmias and sudden cardiac death.",
+  "biological_context_ko": "위장관·혈액·세포외·세포내 칼륨과 자유·결합 약물의 비음수 동역학을 다룬다. 주야 변화, 신기능 저하, 섭취, 실제 환자 배설과 재분배를 유지한다.",
+  "mathematical_statement": "However, the details of K+ homeostasis and the effects of orally administered K+ binders, such as sodium zirconium cyclosilicate (SZC), on K+ redistribution and excretion in patients remain incompletely understood.",
+  "equations": [
+    "g′=u−dg−G−q, b′=G−B−F(t)b, e′=B−E, i′=E",
+    "z′=w−hz−q, c′=q−hc",
+    "F(t)=rf·(eGFR/60)·(1−p cos(πt/12))"
+  ],
+  "open_question": "However, the details of K+ homeostasis and the effects of orally administered K+ binders, such as sodium zirconium cyclosilicate (SZC), on K+ redistribution and excretion in patients remain incompletely understood.",
+  "open_question_ko": "위장관·혈액·세포외·세포내 칼륨과 자유·결합 약물의 비음수 동역학을 다룬다. 주야 변화, 신기능 저하, 섭취, 실제 환자 배설과 재분배를 유지한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": mass 3 1 1 1 1 1 1 = 0 := by norm_num [mass]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PotassiumBinderCycle.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PotassiumBinderCycle.lean"
+    ],
+    "certificate_script": "certificates/potassium-homeostasis-therapeutic-inte-01002psp413084/verify.py",
+    "certificate_json": "certificates/potassium-homeostasis-therapeutic-inte-01002psp413084/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the details of K+ homeostasis and the effects of orally administered K+ binders, such as sodium zirconium cyclosilicate (SZC), on K+ redistribution and excretion in patien",
+      "label_ko": "칼륨 결합제와 체내 재분배·배설",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB102Analysis_v1.0.0.md",
+      "note": "주야 변화와 결합을 함께 둔 여섯 방정식에서 신장 배설이 0이어도 일정한 주기의 입력에 대응하는 유일한 주기 상태가 존재하며 모든 초기 상태를 끌어당긴다. 배설과 재분배의 균형을 분리했다. 남은 범위는 실제 환자별 매개변수와 비주기적 섭취, 투석 구획을 추가한 임상 자료에서 재분배 및 배설량을 검증해야 한다."
+    },
+    {
+      "id": "proof102",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "총 칼륨과 결합제 수지, 결합항 차의 전개, 가중 열합 네 개와 결합체 손실, 고정점 유일성과 신장 배설 0 경계",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PotassiumBinderCycle.lean",
+      "note": "총 칼륨과 결합제 수지, 결합항 차의 전개, 가중 열합 네 개와 결합체 손실, 고정점 유일성과 신장 배설 0 경계"
+    },
+    {
+      "id": "certificate102",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "비음수 경계 여섯 면, 일주기 평균, 부피 환산 뒤 야코비안의 다섯 열과 결합항",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/potassium-homeostasis-therapeutic-inte-01002psp413084/certificate.json",
+      "note": "비음수 경계 여섯 면, 일주기 평균, 부피 환산 뒤 야코비안의 다섯 열과 결합항"
+    },
+    {
+      "id": "argument102",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "주야 변화와 결합을 함께 둔 여섯 방정식에서 신장 배설이 0이어도 일정한 주기의 입력에 대응하는 유일한 주기 상태가 존재하며 모든 초기 상태를 끌어당긴다. 배설과 재분배의 균형을 분리했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB102Analysis_v1.0.0.md",
+      "note": "주야 변화와 결합을 함께 둔 여섯 방정식에서 신장 배설이 0이어도 일정한 주기의 입력에 대응하는 유일한 주기 상태가 존재하며 모든 초기 상태를 끌어당긴다. 배설과 재분배의 균형을 분리했다."
+    },
+    {
+      "id": "open102",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "실제 환자별 매개변수와 비주기적 섭취, 투석 구획을 추가한 임상 자료에서 재분배 및 배설량을 검증해야 한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 환자별 매개변수와 비주기적 섭취, 투석 구획을 추가한 임상 자료에서 재분배 및 배설량을 검증해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.13084",
+    "upstream_url": "https://doi.org/10.1002/psp4.13084",
+    "note": "Source-based mathematical audit. See docs/TrackB102Analysis_v1.0.0.md. 주야 변화와 결합을 함께 둔 여섯 방정식에서 신장 배설이 0이어도 일정한 주기의 입력에 대응하는 유일한 주기 상태가 존재하며 모든 초기 상태를 끌어당긴다. 배설과 재분배의 균형을 분리했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "위장관·혈액·세포외·세포내 칼륨과 자유·결합 약물의 비음수 동역학을 다룬다. 주야 변화, 신기능 저하, 섭취, 실제 환자 배설과 재분배를 유지한다.",
+    "equations_checked": "g′=u−dg−G−q, b′=G−B−F(t)b, e′=B−E, i′=E | z′=w−hz−q, c′=q−hc | F(t)=rf·(eGFR/60)·(1−p cos(πt/12))",
+    "source_sha256": "7e3927aa4f9e60bf9162e1e5f4e53ff5b8d2e25c870d43dd3cbba186774d156d",
+    "finding": "농도에 각 부피를 곱해 원문 수송항의 단위를 대조했다. 결합체는 칼륨 총량과 결합제 총량에 각각 한 번씩 들어가며 여섯 식의 부호 모순은 없었다.",
+    "remaining": "실제 환자별 매개변수와 비주기적 섭취, 투석 구획을 추가한 임상 자료에서 재분배 및 배설량을 검증해야 한다.",
+    "argument": "docs/TrackB102Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "fast-robust-deconvolution-tumor-nalpcbi1006976",
+  "title": "Fast and robust deconvolution of tumor infiltrating lymphocyte from expression profiles using least trimmed squares",
+  "title_ko": "종양 면역세포 비율 추정과 이상치 제거",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yuning Hao et al. (2019), Fast and robust deconvolution of tumor infiltrating lymphocyte from expression profiles using least trimmed squares, PLoS computational biology",
+    "authors": [
+      "Yuning Hao",
+      "Ming Yan",
+      "Blake R Heath",
+      "Yu L Lei",
+      "Yuying Xie"
+    ],
+    "year": 2019,
+    "doi": "10.1371/journal.pcbi.1006976",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006976",
+    "target_ref": "PLoS computational biology · PMID:31059559 · PMC6522071 · Eqs. (0.1)–(0.7), Algorithm 1 and Theorem 1 · Europe PMC 93회"
+  },
+  "biological_context": "Gene-expression deconvolution is used to quantify different types of cells in a mixed population. It provides a highly promising solution to rapidly characterize the tumor-infiltrating immune landscape and identify cold cancers.",
+  "biological_context_ko": "0<α₁<1<α₂, k>0에서 비음수 최소제곱 추정의 반복 상한과 오염된 유전자 관측에서의 세포 구성 추정 정확도를 다룬다. 순위 동점, 오염 수 0과 정규화 불능도 포함한다.",
+  "mathematical_statement": "However, a major challenge is that gene-expression data are frequently contaminated by many outliers that decrease the estimation accuracy.",
+  "equations": [
+    "y=Xβ+τ+ε",
+    "Uⱼ=min(countⱼ,Uⱼ₋₁)",
+    "Lⱼ=min(ceil(α₂Lⱼ₋₁),Uⱼ)",
+    "j*=floor(−log α₁/log α₂)+2"
+  ],
+  "open_question": "However, a major challenge is that gene-expression data are frequently contaminated by many outliers that decrease the estimation accuracy.",
+  "open_question_ko": "0<α₁<1<α₂, k>0에서 비음수 최소제곱 추정의 반복 상한과 오염된 유전자 관측에서의 세포 구성 추정 정확도를 다룬다. 순위 동점, 오염 수 0과 정규화 불능도 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": (0:ℝ) < 1/4 ∧ (1:ℝ) < 2 ∧ err (50/51) = 100/51 := by\n  norm_num [err]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ImmuneTrimmingBound.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ImmuneTrimmingBound.lean"
+    ],
+    "certificate_script": "certificates/fast-robust-deconvolution-tumor-nalpcbi1006976/verify.py",
+    "certificate_json": "certificates/fast-robust-deconvolution-tumor-nalpcbi1006976/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, a major challenge is that gene-expression data are frequently contaminated by many outliers that decrease the estimation accuracy.",
+      "label_ko": "종양 면역세포 비율 추정과 이상치 제거",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB102Analysis_v1.0.0.md",
+      "note": "원문 반복 횟수의 상한을 증명했다. 잔차로 센 이상치 수가 항상 실제 수 이상이라는 설명은 틀리며, 오염을 분리할 수 있는 정확한 행렬 조건을 구했다. 남은 범위는 실제 잡음과 오염에서 적응 절사법이 어느 자료에서 올바른 행을 찾아 정확도를 높이는지 검증해야 한다."
+    },
+    {
+      "id": "proof102",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "중단 전 기하 하한의 귀납, 종료 판정, 이상치 은폐와 오차 경계",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ImmuneTrimmingBound.lean",
+      "note": "중단 전 기하 하한의 귀납, 종료 판정, 이상치 은폐와 오차 경계"
+    },
+    {
+      "id": "certificate102",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "한 행 오염의 비음수 회귀와 절사 손실, 모든 두 행의 독립 예, 정수·비정수 종료 경계",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/fast-robust-deconvolution-tumor-nalpcbi1006976/certificate.json",
+      "note": "한 행 오염의 비음수 회귀와 절사 손실, 모든 두 행의 독립 예, 정수·비정수 종료 경계"
+    },
+    {
+      "id": "argument102",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "원문 반복 횟수의 상한을 증명했다. 잔차로 센 이상치 수가 항상 실제 수 이상이라는 설명은 틀리며, 오염을 분리할 수 있는 정확한 행렬 조건을 구했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB102Analysis_v1.0.0.md",
+      "note": "원문 반복 횟수의 상한을 증명했다. 잔차로 센 이상치 수가 항상 실제 수 이상이라는 설명은 틀리며, 오염을 분리할 수 있는 정확한 행렬 조건을 구했다."
+    },
+    {
+      "id": "open102",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "실제 잡음과 오염에서 적응 절사법이 어느 자료에서 올바른 행을 찾아 정확도를 높이는지 검증해야 한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 잡음과 오염에서 적응 절사법이 어느 자료에서 올바른 행을 찾아 정확도를 높이는지 검증해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1006976",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1006976",
+    "note": "Source-based mathematical audit. See docs/TrackB102Analysis_v1.0.0.md. 원문 반복 횟수의 상한을 증명했다. 잔차로 센 이상치 수가 항상 실제 수 이상이라는 설명은 틀리며, 오염을 분리할 수 있는 정확한 행렬 조건을 구했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "0<α₁<1<α₂, k>0에서 비음수 최소제곱 추정의 반복 상한과 오염된 유전자 관측에서의 세포 구성 추정 정확도를 다룬다. 순위 동점, 오염 수 0과 정규화 불능도 포함한다.",
+    "equations_checked": "y=Xβ+τ+ε | Uⱼ=min(countⱼ,Uⱼ₋₁) | Lⱼ=min(ceil(α₂Lⱼ₋₁),Uⱼ) | j*=floor(−log α₁/log α₂)+2",
+    "source_sha256": "a67fd8e1d8f2c1663c16534006b603cb4f3f2adff4b0d10bdc5d61b4644851a3",
+    "finding": "정리 1 결론은 유효하다. 증명에서 정의되지 않은 0번째 상한과 상한에 잘리는 마지막 단계의 부등식을 보정했다. 식 (0.4) 뒤 참 개수 상한 설명에는 반례가 있다.",
+    "remaining": "실제 잡음과 오염에서 적응 절사법이 어느 자료에서 올바른 행을 찾아 정확도를 높이는지 검증해야 한다.",
+    "argument": "docs/TrackB102Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}

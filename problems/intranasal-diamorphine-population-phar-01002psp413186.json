@@ -1,0 +1,129 @@
+{
+  "id": "intranasal-diamorphine-population-phar-01002psp413186",
+  "title": "Intranasal diamorphine population pharmacokinetics modeling and simulation in pediatric breakthrough pain",
+  "title_ko": "비강 투여 뒤 모약물과 대사체의 시간 변화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Cai L et al. (2025), Intranasal diamorphine population pharmacokinetics modeling and simulation in pediatric breakthrough pain, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Cai L",
+      "Zhai J",
+      "Ji B",
+      "Han F",
+      "Niu T"
+    ],
+    "year": 2025,
+    "doi": "10.1002/psp4.13186",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.13186",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:39949065 · PMC11919270 · Eqs. (1)–(2), Table 3 and supporting model PSP4-14-435-s001, LONGITUDINAL · Europe PMC 2회"
+  },
+  "biological_context": "Intranasal diamorphine (IND), approved for managing breakthrough pain in the UK, has been identified as an acceptable alternative offering effective, expedient, and less traumatic analgesia for children. However, the current dose regimen in pediatric populations relies on clinical expertise while the pharmacokinetics properties are poorly understood.",
+  "biological_context_ko": "소아의 비강 투여와 비교 경로에 대해 양의 속도와 구획 부피, 생체이용률, 성숙도·체중 차이와 반복 투여를 포함한다. 실제 관측의 설명과 수학적 식별성을 구분한다.",
+  "mathematical_statement": "However, the current dose regimen in pediatric populations relies on clinical expertise while the pharmacokinetics properties are poorly understood.",
+  "equations": [
+    "a=ka1, b=k12, c=k23, d=k34, e=k43, f=CL/V3",
+    "H(s)=Dabc(s+e)/[V3(s+a)(s+b)(s+c)(s²+(d+e+f)s+ef)]",
+    "AFE=ΣwᵢRᵢ/Σwᵢ"
+  ],
+  "open_question": "However, the current dose regimen in pediatric populations relies on clinical expertise while the pharmacokinetics properties are poorly understood.",
+  "open_question_ko": "소아의 비강 투여와 비교 경로에 대해 양의 속도와 구획 부피, 생체이용률, 성숙도·체중 차이와 반복 투여를 포함한다. 실제 관측의 설명과 수학적 식별성을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": den 1 1 1 1 1 1 0 = 1 := by norm_num [den]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ParentMetaboliteResidence.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ParentMetaboliteResidence.lean"
+    ],
+    "certificate_script": "certificates/intranasal-diamorphine-population-phar-01002psp413186/verify.py",
+    "certificate_json": "certificates/intranasal-diamorphine-population-phar-01002psp413186/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the current dose regimen in pediatric populations relies on clinical expertise while the pharmacokinetics properties are poorly understood.",
+      "label_ko": "비강 투여 뒤 모약물과 대사체의 시간 변화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB102Analysis_v1.0.0.md",
+      "note": "모약물에서 두 대사체로 이어지는 전체 선형계의 해와 총노출량·평균 도달시간을 유도했다. 마지막 대사체만 관측하면 앞의 세 속도를 교환해도 농도 곡선이 같다. 남은 범위는 원 관측 단위와 구간을 확인한 뒤 연령별 실제 농도 분포, 반복 노출과 개인차를 검증해야 한다."
+    },
+    {
+      "id": "proof102",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "총량 보존, 적분 노출량, 속도 교환 대칭, 소실근 판별식, 구간 모순과 올바른 순서 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ParentMetaboliteResidence.lean",
+      "note": "총량 보존, 적분 노출량, 속도 교환 대칭, 소실근 판별식, 구간 모순과 올바른 순서 조건"
+    },
+    {
+      "id": "certificate102",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "보충자료의 다섯 상태 행렬 역산과 극점, 면적과 평균 시간, 중복 속도, 표의 범위 검산",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/intranasal-diamorphine-population-phar-01002psp413186/certificate.json",
+      "note": "보충자료의 다섯 상태 행렬 역산과 극점, 면적과 평균 시간, 중복 속도, 표의 범위 검산"
+    },
+    {
+      "id": "argument102",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "모약물에서 두 대사체로 이어지는 전체 선형계의 해와 총노출량·평균 도달시간을 유도했다. 마지막 대사체만 관측하면 앞의 세 속도를 교환해도 농도 곡선이 같다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB102Analysis_v1.0.0.md",
+      "note": "모약물에서 두 대사체로 이어지는 전체 선형계의 해와 총노출량·평균 도달시간을 유도했다. 마지막 대사체만 관측하면 앞의 세 속도를 교환해도 농도 곡선이 같다."
+    },
+    {
+      "id": "open102",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "원 관측 단위와 구간을 확인한 뒤 연령별 실제 농도 분포, 반복 노출과 개인차를 검증해야 한다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원 관측 단위와 구간을 확인한 뒤 연령별 실제 농도 분포, 반복 노출과 개인차를 검증해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/psp4.13186",
+    "upstream_url": "https://doi.org/10.1002/psp4.13186",
+    "note": "Source-based mathematical audit. See docs/TrackB102Analysis_v1.0.0.md. 모약물에서 두 대사체로 이어지는 전체 선형계의 해와 총노출량·평균 도달시간을 유도했다. 마지막 대사체만 관측하면 앞의 세 속도를 교환해도 농도 곡선이 같다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "소아의 비강 투여와 비교 경로에 대해 양의 속도와 구획 부피, 생체이용률, 성숙도·체중 차이와 반복 투여를 포함한다. 실제 관측의 설명과 수학적 식별성을 구분한다.",
+    "equations_checked": "a=ka1, b=k12, c=k23, d=k34, e=k43, f=CL/V3 | H(s)=Dabc(s+e)/[V3(s+a)(s+b)(s+c)(s²+(d+e+f)s+ef)] | AFE=ΣwᵢRᵢ/Σwᵢ",
+    "source_sha256": "8ef39ca594f9c7e626b94955aed50ab4f95e175da95b5d325cad0b2baabe4a53",
+    "finding": "표 3 소아 관측 AUC 중앙값 1.794와 구간 0.608–0.350은 양립할 수 없다. 양 끝을 뒤집어도 복구되지 않는다. 최고농도 열의 단위도 서로 다르다.",
+    "remaining": "원 관측 단위와 구간을 확인한 뒤 연령별 실제 농도 분포, 반복 노출과 개인차를 검증해야 한다.",
+    "argument": "docs/TrackB102Analysis_v1.0.0.md",
+    "original_status": "open",
+    "supplement_sha256": {
+      "PSP4-14-435-s001.txt": "d1c3fa3272a4e25e17c8927268dce3f62140ae40449a9057ef2d3e2878855527"
+    }
+  }
+}
