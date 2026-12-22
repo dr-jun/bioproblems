@@ -1,0 +1,123 @@
+{
+  "id": "performance-dose-calculation-algorithm-jacmpv15i24662",
+  "title": "Performance of dose calculation algorithms from three generations in lung SBRT: comparison with full Monte Carlo-based dose distributions",
+  "title_ko": "폐암 정위 방사선량 계산의 오차 한계",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Jarkko J Ojala et al. (2014), Performance of dose calculation algorithms from three generations in lung SBRT: comparison with full Monte Carlo-based dose distributions, Journal of applied clinical medical physics",
+    "authors": [
+      "Jarkko J Ojala",
+      "Mika K Kapanen",
+      "Simo J Hyödynmaa",
+      "Tuija K Wigren",
+      "Maunu A Pitkänen"
+    ],
+    "year": 2014,
+    "doi": "10.1120/jacmp.v15i2.4662",
+    "arxiv": null,
+    "url": "https://doi.org/10.1120/jacmp.v15i2.4662",
+    "target_ref": "Journal of applied clinical medical physics · PMID:24710454 · PMC5875463 · Eq. (1), Tables 1–2, Figs. 1–5 · Europe PMC 인용 84회"
+  },
+  "biological_context": "The accuracy of dose calculation is a key challenge in stereotactic body radiotherapy (SBRT) of the lung. We have benchmarked three photon beam dose calculation algorithms--pencil beam convolution (PBC), anisotropic analytical algorithm (AAA), and Acuros XB (AXB)--implemented in a commercial treatment planning system (TPS), Varian Eclipse.",
+  "biological_context_ko": "AXB와 몬테카를로 계산의 네 환자 비교, PBC·AAA와 AXB의 열 환자 비교에서 감마 통과율, 표적 일치도와 선량 차, 표적 크기 및 개별 환자에 대한 추론을 구분한다.",
+  "mathematical_statement": "The accuracy of dose calculation is a key challenge in stereotactic body radiotherapy (SBRT) of the lung.",
+  "equations": [
+    "CI=v²/(ab)",
+    "0≤v≤min(a,b)"
+  ],
+  "open_question": "The accuracy of dose calculation is a key challenge in stereotactic body radiotherapy (SBRT) of the lung.",
+  "open_question_ko": "AXB와 몬테카를로 계산의 네 환자 비교, PBC·AAA와 AXB의 열 환자 비교에서 감마 통과율, 표적 일치도와 선량 차, 표적 크기 및 개별 환자에 대한 추론을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "ci 1 2 2 = 1/4"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LungBenchmarkBounds.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LungBenchmarkBounds.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/performance-dose-calculation-algorithm-jacmpv15i24662/verify.py",
+    "certificate_json": "certificates/performance-dose-calculation-algorithm-jacmpv15i24662/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The accuracy of dose calculation is a key challenge in stereotactic body radiotherapy (SBRT) of the lung.",
+      "label_ko": "폐암 정위 방사선량 계산의 오차 한계",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB110Analysis_v1.0.0.md",
+      "note": "고정된 표적과 처방 체적에서 일치도의 정확한 가용 범위를 구했다. 두 계산법의 평균 오차 순서는 개인별 우열을 보장하지 않는다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "일치도의 경계와 등호 조건, 주어진 값의 실현 가능성, 표의 순위 반례.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LungBenchmarkBounds.lean",
+      "note": "일치도의 경계와 등호 조건, 주어진 값의 실현 가능성, 표의 순위 반례."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "표 1의 통과율 극값과 차이, 표 2의 일곱 평균 및 중앙선량 요약을 동시에 맞추는 반례.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/performance-dose-calculation-algorithm-jacmpv15i24662/certificate.json",
+      "note": "표 1의 통과율 극값과 차이, 표 2의 일곱 평균 및 중앙선량 요약을 동시에 맞추는 반례."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "고정된 표적과 처방 체적에서 일치도의 정확한 가용 범위를 구했다. 두 계산법의 평균 오차 순서는 개인별 우열을 보장하지 않는다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB110Analysis_v1.0.0.md",
+      "note": "고정된 표적과 처방 체적에서 일치도의 정확한 가용 범위를 구했다. 두 계산법의 평균 오차 순서는 개인별 우열을 보장하지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the registered question",
+      "label_ko": "원래 영상·선량장에 대한 환자별 오차와 감마 지도 재구성, 표적 크기와 오차의 독립적 관계가 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 영상·선량장에 대한 환자별 오차와 감마 지도 재구성, 표적 크기와 오차의 독립적 관계가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1120/jacmp.v15i2.4662",
+    "upstream_url": "https://doi.org/10.1120/jacmp.v15i2.4662",
+    "note": "고정된 표적과 처방 체적에서 일치도의 정확한 가용 범위를 구했다. 두 계산법의 평균 오차 순서는 개인별 우열을 보장하지 않는다. docs/TrackB110Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "AXB와 몬테카를로 계산의 네 환자 비교, PBC·AAA와 AXB의 열 환자 비교에서 감마 통과율, 표적 일치도와 선량 차, 표적 크기 및 개별 환자에 대한 추론을 구분한다.",
+    "source_sha256": "6517ee0e6cfe7766c0caf5785755af720082b6d4a6217ced4510b4d31e2ecd6b",
+    "equations_checked": "CI=v²/(ab)|0≤v≤min(a,b)",
+    "finding": "표의 수치로 오식을 단정할 수 없다. 15.1 cc의 통과율이 두 기준 모두 최저이나 D5 차이는 4.2 cc에서 더 크다.",
+    "original_status": "open",
+    "argument": "docs/TrackB110Analysis_v1.0.0.md",
+    "remaining": "원래 영상·선량장에 대한 환자별 오차와 감마 지도 재구성, 표적 크기와 오차의 독립적 관계가 남는다."
+  }
+}
