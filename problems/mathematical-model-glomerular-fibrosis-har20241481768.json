@@ -1,0 +1,145 @@
+{
+  "id": "mathematical-model-glomerular-fibrosis-har20241481768",
+  "title": "A mathematical model of glomerular fibrosis in diabetic kidney disease to predict therapeutic efficacy",
+  "title_ko": "신장 섬유화의 약물 반응과 콜라겐 감소",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Haryana Y Thomas & Ashlee N Ford Versypt (2024), A mathematical model of glomerular fibrosis in diabetic kidney disease to predict therapeutic efficacy, Frontiers in pharmacology",
+    "authors": [
+      "Haryana Y Thomas",
+      "Ashlee N Ford Versypt"
+    ],
+    "year": 2024,
+    "doi": "10.3389/fphar.2024.1481768",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2024.1481768",
+    "target_ref": "Frontiers in pharmacology · PMID:39525640 · PMC11543426 · Eqs. (1)–(14), especially (7)–(9), (13)–(14)"
+  },
+  "biological_context": "Glomerular fibrosis is a tissue damage that occurs within the kidneys of chronic and diabetic kidney disease patients. Effective treatments are lacking, and the mechanism of glomerular damage reversal is poorly understood.",
+  "biological_context_ko": "입력이 일정할 때 생성 억제와 분해 촉진의 최종 농도는 같고 완화 속도는 다르다. 효소 평형의 유일성을 보이고 콜라겐이 0 아래로 내려갈 수 있는 인쇄식의 경계를 찾았다.",
+  "mathematical_statement": "A mathematical model suitable for hypothesis-driven systems pharmacology of glomerular fibrosis in diabetes was developed from a previous model of interstitial fibrosis.",
+  "equations": [
+    "C′=P−eM−aC, M(a₁+cN)=p, N(b+dM)=q"
+  ],
+  "open_question": "Effective treatments are lacking, and the mechanism of glomerular damage reversal is poorly understood.",
+  "open_question_ko": "당뇨병성 사구체 손상이 회복될 조건과 치료 효과를 수리 모형으로 어떻게 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "P=e=a=1, M=2, C=0에서 C′=−1이다. 논문 표의 경과에 동일한 현상이 발생했다는 뜻은 아니다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FibrosisClearanceThreshold.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FibrosisClearanceThreshold.lean"
+    ],
+    "certificate_script": "certificates/mathematical-model-glomerular-fibrosis-har20241481768/verify.py",
+    "certificate_json": "certificates/mathematical-model-glomerular-fibrosis-har20241481768/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Effective treatments are lacking, and the mechanism of glomerular damage reversal is poorly understood.",
+      "label_ko": "당뇨병성 사구체 손상이 회복될 조건과 치료 효과를 수리 모형으로 어떻게 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB125Analysis_v1.0.0.md",
+      "note": "입력이 일정할 때 생성 억제와 분해 촉진의 최종 농도는 같고 완화 속도는 다르다. 효소 평형의 유일성을 보이고 콜라겐이 0 아래로 내려갈 수 있는 인쇄식의 경계를 찾았다. 시변 입력과 장기 반응을 함께 적합한 실제 손상 회복량 및 임상적 회복 기전의 판정이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "시변 입력과 장기 반응을 함께 적합한 실제 손상 회복량 및 임상적 회복 기전의 판정이 남는다."
+    },
+    {
+      "id": "formal125",
+      "parent": "root",
+      "label": "FibrosisClearanceThreshold",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FibrosisClearanceThreshold.lean",
+      "note": "두 개입 벡터장의 비, 효소·억제제 평형 소거 및 단조성, 콜라겐 비음수성의 경계조건과 보정."
+    },
+    {
+      "id": "check125",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-model-glomerular-fibrosis-har20241481768/verify.py",
+      "note": "정상 소거 다항식 및 야코비 행렬, 두 초기값 해와 콜라겐 음수 반례."
+    },
+    {
+      "id": "analysis125",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB125Analysis_v1.0.0.md",
+      "note": "입력이 일정할 때 생성 억제와 분해 촉진의 최종 농도는 같고 완화 속도는 다르다. 효소 평형의 유일성을 보이고 콜라겐이 0 아래로 내려갈 수 있는 인쇄식의 경계를 찾았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2024.1481768",
+    "upstream_url": "https://doi.org/10.3389/fphar.2024.1481768",
+    "note": "입력이 일정할 때 생성 억제와 분해 촉진의 최종 농도는 같고 완화 속도는 다르다. 효소 평형의 유일성을 보이고 콜라겐이 0 아래로 내려갈 수 있는 인쇄식의 경계를 찾았다. docs/TrackB125Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Haryana Y Thomas & Ashlee N Ford Versypt (2024), A mathematical model of glomerular fibrosis in diabetic kidney disease to predict therapeutic efficacy, Frontiers in pharmacology",
+      "authors": [
+        "Haryana Y Thomas",
+        "Ashlee N Ford Versypt"
+      ],
+      "year": 2024,
+      "doi": "10.3389/fphar.2024.1481768",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2024.1481768",
+      "target_ref": "Frontiers in pharmacology · PMID:39525640"
+    },
+    "original_question": "Effective treatments are lacking, and the mechanism of glomerular damage reversal is poorly understood.",
+    "original_statement": "A mathematical model suitable for hypothesis-driven systems pharmacology of glomerular fibrosis in diabetes was developed from a previous model of interstitial fibrosis.",
+    "location": "PMC11543426 · Eqs. (1)–(14), especially (7)–(9), (13)–(14)",
+    "scope": "일정 입력과 시변 당 농도, 두 억제 가설, 효소·억제제와 콜라겐 수지의 경계 및 실제 손상 회복 조건을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11543426/",
+    "source_sha256": "1e40cd14a3618fbc26fe3b63455e0963ff5d1b16e0f0380aa2a42e85abf31a72",
+    "impact": {
+      "citations": 4,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39525640%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11543426.1/PMC11543426.1.xml",
+    "analysis": "docs/TrackB125Analysis_v1.0.0.md",
+    "remaining": "시변 입력과 장기 반응을 함께 적합한 실제 손상 회복량 및 임상적 회복 기전의 판정이 남는다.",
+    "formal_scope": "두 개입 벡터장의 비, 효소·억제제 평형 소거 및 단조성, 콜라겐 비음수성의 경계조건과 보정.",
+    "certificate_scope": "정상 소거 다항식 및 야코비 행렬, 두 초기값 해와 콜라겐 음수 반례.",
+    "study_type": "기존 시스템 약리 모형의 구조 감사. 경계 문제는 모형 범위의 문제로 단순 인쇄 실수로 단정하지 않았다.",
+    "reasoning": "입력이 일정할 때 생성 억제와 분해 촉진의 최종 농도는 같고 완화 속도는 다르다. 효소 평형의 유일성을 보이고 콜라겐이 0 아래로 내려갈 수 있는 인쇄식의 경계를 찾았다."
+  }
+}
