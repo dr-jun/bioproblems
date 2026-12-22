@@ -1,0 +1,157 @@
+{
+  "id": "personalizing-neoadjuvant-chemotherapy-regim-4154002500531z",
+  "title": "Personalizing neoadjuvant chemotherapy regimens for triple-negative breast cancer using a biology-based digital twin",
+  "title_ko": "유방암 수술 전 항암치료 일정의 두 최적화 목표",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Christenson C et al. (2025), Personalizing neoadjuvant chemotherapy regimens for triple-negative breast cancer using a biology-based digital twin, NPJ systems biology and applications",
+    "authors": [
+      "Christenson C",
+      "Wu C",
+      "Hormuth DA 2nd",
+      "Ma J",
+      "Yam C",
+      "Rauch GM",
+      "Yankeelov TE"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41540-025-00531-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-025-00531-z",
+    "target_ref": "NPJ systems biology and applications · PMID:40410237 · PMC12102339, equations (2)–(3), (9)–(16), Figs. 5–8"
+  },
+  "biological_context": "Despite advances triple negative breast cancer treatment, ~50% of patients will not achieve a pathological complete response prior to surgery with standard of care neoadjuvant therapy (NAT). We hypothesize that personalized regimens for NAT could significantly improve patient outcomes, which we address with a patient-specific digital twin framework.",
+  "biological_context_ko": "식 (3), (13), (14)를 인쇄대로 계산하면 미래 투여도 즉시 더해진다. 작동 시점을 바로잡고 두 목적함수가 각각 무엇을 보장하는지 구분했다. 식 (3), (13), (14)의 시간 계단함수가 지수 안에 놓여 본문에서 설명한 시작 조건과 어긋난다. 독성 지표를 설명할 때 가리킨 식 (15)는 목적함수이며 해당 정의는 식 (14)에 있다.",
+  "mathematical_statement": "We hypothesize that personalized regimens for NAT could significantly improve patient outcomes, which we address with a patient-specific digital twin framework. This framework is established by calibrating a biology-based model to longitudinal magnetic resonance images with approximate Bayesian computation.",
+  "equations": [
+    "γⱼ=αΣ AUCₖ Cⱼₖ H(Cⱼₖ−0.1)exp(−βⱼ(t−τⱼₖ)H(t−τⱼₖ))",
+    "J₁=final/final₀+peak/peak₀",
+    "J₂=dose/dose₀+peak/peak₀"
+  ],
+  "open_question": "We then apply optimal control theory to either (1) reduce the final tumor cell number with equivalent dose, or (2) reduce the total dose of NAT with equivalent response.",
+  "open_question_ko": "같은 총량으로 최종 암세포 수를 줄이거나 같은 반응으로 총량을 줄일 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정규화한 단일 크기 1, 시간차 −1, 감쇠율 1이면 인쇄식은 1이고 시간 제한을 적용하면 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BreastRegimenCausality.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BreastRegimenCausality.lean"
+    ],
+    "certificate_script": "certificates/personalizing-neoadjuvant-chemotherapy-regim-4154002500531z/verify.py",
+    "certificate_json": "certificates/personalizing-neoadjuvant-chemotherapy-regim-4154002500531z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We then apply optimal control theory to either (1) reduce the final tumor cell number with equivalent dose, or (2) reduce the total dose of NAT with equivalent response.",
+      "label_ko": "같은 총량으로 최종 암세포 수를 줄이거나 같은 반응으로 총량을 줄일 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "식 (3), (13), (14)를 인쇄대로 계산하면 미래 투여도 즉시 더해진다. 작동 시점을 바로잡고 두 목적함수가 각각 무엇을 보장하는지 구분했다. 실제 구현의 시간 처리와 환자 50명 각각의 보정 자료에 의한 두 최적해·제약 충족 여부, 반응과 투여량 개선 폭의 재현은 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BreastRegimenCausality",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BreastRegimenCausality.lean",
+      "note": "투여 전후와 시점 자체, 임의 유한 합의 인쇄식 최댓값, 두 번의 투여에서 나타나는 차이, 합산 목적함수의 보장 조건."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/personalizing-neoadjuvant-chemotherapy-regim-4154002500531z/verify.py",
+      "note": "미래항, 누적 노출 오차, 두 시점의 최고값과 절단 면적 예제, 목적함수 변화량을 직접 비교했다."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "식 (3), (13), (14)를 인쇄대로 계산하면 미래 투여도 즉시 더해진다. 작동 시점을 바로잡고 두 목적함수가 각각 무엇을 보장하는지 구분했다. 식 (3), (13), (14)의 시간 계단함수가 지수 안에 놓여 본문에서 설명한 시작 조건과 어긋난다. 독성 지표를 설명할 때 가리킨 식 (15)는 목적함수이며 해당 정의는 식 (14)에 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 구현의 시간 처리와 환자 50명 각각의 보정 자료에 의한 두 최적해·제약 충족 여부, 반응과 투여량 개선 폭의 재현은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41540-025-00531-z",
+    "upstream_url": "https://doi.org/10.1038/s41540-025-00531-z",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 식 (3), (13), (14)를 인쇄대로 계산하면 미래 투여도 즉시 더해진다. 작동 시점을 바로잡고 두 목적함수가 각각 무엇을 보장하는지 구분했다. 실제 구현의 시간 처리와 환자 50명 각각의 보정 자료에 의한 두 최적해·제약 충족 여부, 반응과 투여량 개선 폭의 재현은 남는다. docs/TrackB89Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Christenson C et al. (2025), Personalizing neoadjuvant chemotherapy regimens for triple-negative breast cancer using a biology-based digital twin, NPJ systems biology and applications",
+      "authors": [
+        "Christenson C",
+        "Wu C",
+        "Hormuth DA 2nd",
+        "Ma J",
+        "Yam C",
+        "Rauch GM",
+        "Yankeelov TE"
+      ],
+      "year": 2025,
+      "doi": "10.1038/s41540-025-00531-z",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-025-00531-z",
+      "target_ref": "NPJ systems biology and applications · PMID:40410237"
+    },
+    "original_question": "We then apply optimal control theory to either (1) reduce the final tumor cell number with equivalent dose, or (2) reduce the total dose of NAT with equivalent response.",
+    "original_statement": "We hypothesize that personalized regimens for NAT could significantly improve patient outcomes, which we address with a patient-specific digital twin framework. This framework is established by calibrating a biology-based model to longitudinal magnetic resonance images with approximate Bayesian computation.",
+    "location": "PMC12102339, equations (2)–(3), (9)–(16), Figs. 5–8",
+    "scope": "표준 일정 대비 두 목적함수, 약별 총량·최고농도·독성, 시간 격자 및 중앙값 제약, 50인별 보정 모형과 최종·최대 세포 수를 모두 보존한다.",
+    "original_record_sha256": "95a1a7eaf954f7a33158b983dbfce2913acc2abd2362054dc08988d28ee31948",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12102339/",
+    "source_sha256": "10449138c7265b09b5a9877c8cb760b4808e2572c1ab85156b2d63a038ea1ef0",
+    "impact": {
+      "citations": 7,
+      "rcr": 1.9176674776571025,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40410237"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB89Analysis_v1.0.0.md",
+    "remaining": "실제 구현의 시간 처리와 환자 50명 각각의 보정 자료에 의한 두 최적해·제약 충족 여부, 반응과 투여량 개선 폭의 재현은 남는다.",
+    "formal_scope": "투여 전후와 시점 자체, 임의 유한 합의 인쇄식 최댓값, 두 번의 투여에서 나타나는 차이, 합산 목적함수의 보장 조건.",
+    "certificate_scope": "미래항, 누적 노출 오차, 두 시점의 최고값과 절단 면적 예제, 목적함수 변화량을 직접 비교했다.",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "Δ=t−τ, H(Δ)=1[Δ≥0]라 하자. 수식대로면 Δ<0에서 exp(−βΔH(Δ))=1이다. 본문에서 설명한 시간 조건은 H(Δ)exp(−βΔ)로 구현한다. 투여량의 0.1 문턱은 별도로 유지한다. 정확히 문턱에서의 포함 여부는 본문에서 초과를 요구하므로 이 분석에서는 제외한다. t=τ에서는 시간항을 1로 둔다. 이 수정은 인쇄된 식에 관한 것이며 실제 최적화 코드가 어느 식을 사용했는지는 단정하지 않는다.\n감쇠율과 크기가 모두 음이 아니고 관측창이 첫 투여를 포함하면 인쇄식 (13)의 최대치는 모든 크기의 합이다. 각 항이 크기 이하이고 시작할 때 상한을 동시에 달성한다. 이 주장은 모든 표본에 성립해 중앙값에도 그대로 적용된다. 반면 수정식은 투여 사이에 감소하므로 각 투여 직후의 값만 비교하면 된다. 예를 들어 같은 크기 1의 두 투여 사이 잔존율이 1/2이면 2와 3/2로 달라진다. 단일 궤적 C(t)에서 식 (14)의 시간 길이를 λ=0부터 1까지 적분하면 비음수 이중적분의 순서를 바꿔 ∫min(1,C(t))dt가 된다. 여러 궤적에서 중앙값과 적분을 교환할 수 있다고 가정하지 않는다.\n두 주기의 벡터는 동일하고 투여일은 정수 격자이며 각 변수는 [0,1]에 있다. P1의 제약은 약별 총량 상한, 최고치, 독성 상한으로 총량의 등식은 없다. P2는 최고치와 독성 상한에 최종 세포 수의 중앙값 상한을 더한다. 두 목적함수 모두 표준값은 2이다. 양의 분모에서 첫 항의 비를 r, 최고 세포 수 비를 p라 하면 r+p≤2, p≥1일 때만 이 두 부등식에서 r≤1을 바로 보장한다. p가 1보다 작을 수 있으면 (r,p)=(1.1,0.8)도 합이 작다. 이 숫자는 목적함수의 논리 예시이며 실제 환자의 달성 가능한 일정이라는 주장이 아니다.",
+    "audit": "식 (3), (13), (14)의 시간 계단함수가 지수 안에 놓여 본문에서 설명한 시작 조건과 어긋난다. 독성 지표를 설명할 때 가리킨 식 (15)는 목적함수이며 해당 정의는 식 (14)에 있다.",
+    "summary": "식 (3), (13), (14)를 인쇄대로 계산하면 미래 투여도 즉시 더해진다. 작동 시점을 바로잡고 두 목적함수가 각각 무엇을 보장하는지 구분했다."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "mathematical-clonal-hematopoiesis-explaining-3imammbdqaf004",
+  "title": "A mathematical model of clonal hematopoiesis explaining phase transitions in chronic myeloid leukemia",
+  "title_ko": "만성 골수성 백혈병의 세 가지 조혈 평형",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Parajdi LG et al. (2025), A mathematical model of clonal hematopoiesis explaining phase transitions in chronic myeloid leukemia, Mathematical medicine and biology : a journal of the IMA",
+    "authors": [
+      "Parajdi LG",
+      "Bai X",
+      "Kegyes D",
+      "Tomuleasa C"
+    ],
+    "year": 2025,
+    "doi": "10.1093/imammb/dqaf004",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/imammb/dqaf004",
+    "target_ref": "Mathematical medicine and biology : a journal of the IMA · PMID:40329490 · arXiv 2401.05316, section 2 system (2), (*), (**), stability theorem and Global Stability remark"
+  },
+  "biological_context": "This study presents a mathematical model describing cloned hematopoiesis in chronic myeloid leukemia $\\text{(CML)}$ through a nonlinear system of differential equations. The primary objective is to understand the progression from healthy hematopoiesis to the chronic and accelerated-acute phases in myeloid leukemia.",
+  "biological_context_ko": "정상·공존·백혈병 조혈 중 한 상태로 수렴한다. 두 경계에서는 공존점이 각각 정상 또는 백혈병 단독 상태와 합쳐진다. 양의 초기값에서의 수렴을 직접 증명했다. 원고의 식 (2)와 (*), (**) 사이에 결론을 바꿀 전사 오류는 확인되지 않았다. 전역 수렴 비고의 인용 논법을 별도의 비교 증명으로 대체했다.",
+  "mathematical_statement": "This study presents a mathematical model describing cloned hematopoiesis in chronic myeloid leukemia $\\text{(CML)}$ through a nonlinear system of differential equations. The model incorporates intrinsic cellular division events in hematopoiesis and delineates the evolution of chronic myeloid leukemia into five compartments: cycling stem cells, quiescent stem cells, progenitor cells, differentiated cells and terminally differentiated cells.",
+  "equations": [
+    "x′=x[k₁/(1+b₁x+b₂y)−c]−k₂x+k₃x₁",
+    "y′=y[k₁₇/(1+B(x+y))−C]−k₁₈y+k₁₉y₁"
+  ],
+  "open_question": "We investigate the local and global stability of these steady states and provide a characterization of the hematopoietic states based on this analysis.",
+  "open_question_ko": "정상·공존·백혈병 조혈 상태의 국소 및 전역 안정 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "r=2, R=3, b₂/b₁=1/2에서 (x,y)=(1,2)다. 예를 들어 b₁=4, b₂=2, B=1에 c=C=3, k₁=27, k₁₇=12, 나머지 속도는 모두 1로 잡는다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ClonalMarrowSqueeze.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ClonalMarrowSqueeze.lean"
+    ],
+    "certificate_script": "certificates/mathematical-clonal-hematopoiesis-explaining-3imammbdqaf004/verify.py",
+    "certificate_json": "certificates/mathematical-clonal-hematopoiesis-explaining-3imammbdqaf004/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We investigate the local and global stability of these steady states and provide a characterization of the hematopoietic states based on this analysis.",
+      "label_ko": "정상·공존·백혈병 조혈 상태의 국소 및 전역 안정 조건은 무엇인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "정상·공존·백혈병 조혈 중 한 상태로 수렴한다. 두 경계에서는 공존점이 각각 정상 또는 백혈병 단독 상태와 합쳐진다. 양의 초기값에서의 수렴을 직접 증명했다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ClonalMarrowSqueeze",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ClonalMarrowSqueeze.lean",
+      "note": "두 상·하극한 간격이 0이 되는 정리, 양의 공존점과 두 등호를 포함한 경계, 비교 상자의 폭 및 고정된 경쟁량에서의 성장 부호."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-clonal-hematopoiesis-explaining-3imammbdqaf004/verify.py",
+      "note": "네 핵심 변수의 평형 잔차, 두 계통의 유입 부호, 경계 충돌, 교환계 특성식과 나머지 여섯 변수의 정상값."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "정상·공존·백혈병 조혈 중 한 상태로 수렴한다. 두 경계에서는 공존점이 각각 정상 또는 백혈병 단독 상태와 합쳐진다. 양의 초기값에서의 수렴을 직접 증명했다. 원고의 식 (2)와 (*), (**) 사이에 결론을 바꿀 전사 오류는 확인되지 않았다. 전역 수렴 비고의 인용 논법을 별도의 비교 증명으로 대체했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1093/imammb/dqaf004",
+    "upstream_url": "https://doi.org/10.1093/imammb/dqaf004",
+    "note": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 정상·공존·백혈병 조혈 중 한 상태로 수렴한다. 두 경계에서는 공존점이 각각 정상 또는 백혈병 단독 상태와 합쳐진다. 양의 초기값에서의 수렴을 직접 증명했다.  docs/TrackB89Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Parajdi LG et al. (2025), A mathematical model of clonal hematopoiesis explaining phase transitions in chronic myeloid leukemia, Mathematical medicine and biology : a journal of the IMA",
+      "authors": [
+        "Parajdi LG",
+        "Bai X",
+        "Kegyes D",
+        "Tomuleasa C"
+      ],
+      "year": 2025,
+      "doi": "10.1093/imammb/dqaf004",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/imammb/dqaf004",
+      "target_ref": "Mathematical medicine and biology : a journal of the IMA · PMID:40329490"
+    },
+    "original_question": "We investigate the local and global stability of these steady states and provide a characterization of the hematopoietic states based on this analysis.",
+    "original_statement": "This study presents a mathematical model describing cloned hematopoiesis in chronic myeloid leukemia $\\text{(CML)}$ through a nonlinear system of differential equations. The model incorporates intrinsic cellular division events in hematopoiesis and delineates the evolution of chronic myeloid leukemia into five compartments: cycling stem cells, quiescent stem cells, progenitor cells, differentiated cells and terminally differentiated cells.",
+    "location": "arXiv 2401.05316, section 2 system (2), (*), (**), stability theorem and Global Stability remark",
+    "scope": "열 변수, 양의 속도, k₁>k₅+k₆+k₁₃, k₁₇>k₂₁+k₂₂+k₂₉, 두 전구세포 순손실 양수, b₁>b₂>B>0이다. R=r, b₂R=b₁r 양 경계와 세 구간, 소멸 평형, 초기 결손 계통, 양의 포화해를 구분한다.",
+    "original_record_sha256": "24a1b8f10fc9c830d6decc04c4b79bd12b540c4c1b664d4cd6b448fb5bfcfa1b",
+    "full_text": "https://arxiv.org/abs/2401.05316",
+    "source_sha256": "fc3c49b1a9df64b41855101060a930d6c318636e0dbd233e83c817b6110d66c3",
+    "impact": {
+      "citations": 0,
+      "rcr": 0.0,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40329490"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB89Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "두 상·하극한 간격이 0이 되는 정리, 양의 공존점과 두 등호를 포함한 경계, 비교 상자의 폭 및 고정된 경쟁량에서의 성장 부호.",
+    "certificate_scope": "네 핵심 변수의 평형 잔차, 두 계통의 유입 부호, 경계 충돌, 교환계 특성식과 나머지 여섯 변수의 정상값.",
+    "study_type": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "x=x₀, y=y₀, k=b₂/b₁∈(0,1), c=k₅+k₆+k₁₃, C=k₂₁+k₂₂+k₂₉라 두면 r=(k₁/c−1)/b₁, R=(k₁₇/C−1)/B다. 휴지 세포를 z=k₃x₁/k₂, w=k₁₉y₁/k₁₈로 바꾼다. 정상 계통은 x′=xf(x,y)+a(z−x), z′=b(x−z)이고 a=k₂, b=k₃, f=c[(1+b₁r)/(1+b₁(x+ky))−1]이다. 다른 계통은 x,z,r,k,b₁,c,a,b를 y,w,R,1,B,C,k₁₈,k₁₉로 바꾸고 경쟁량으로 x를 쓴다. 모든 계수가 양수이고 각 좌표가 0일 때 미분은 음이 아니다. 한 쌍의 합이 처음 양수이면 양의 시간에는 둘 다 양수다.\n경쟁량을 상수 s≥0로 고정한다. 두 변수 사이의 비대각 미분은 양수이고 경쟁량에 따라 첫 미분이 감소한다. 처음 좌표별 순서가 있는 두 해는 그 순서를 유지한다. 이는 닿은 좌표에서 다른 좌표가 큰 쪽의 미분이 작아지지 않기 때문이다. 엄밀히는 유한 구간에서 윗해에 각 좌표 εexp(Lt)를 더하고 국소 리프시츠 상수보다 L을 크게 잡아 첫 접촉을 배제한 다음 ε을 0으로 보낸다. 고정계 평형은 영점과 양의 경우 (p,p), p=max(0,r−ks)뿐이다. p보다 크고 두 초기값 이상인 대각점에서 출발한 해는 상수인 그 점 이하이며 시간 이동과 순서 보존으로 감소한다. p>0이면 양의 초기값 둘보다 작고 p보다 작은 대각점에서 출발한 해는 증가한다. 두 극한은 연속인 흐름의 고정점이므로 (p,p)다. p=0이면 위 비교만으로 족하다. s=0인 윗해가 각 실제 쌍을 지배하여 유계성과 전 시간 존재도 얻는다.\n두 계통이 모두 존재할 때 x,y의 하극한을 l,m, 상극한을 U,V라 쓰자. 임의의 ε>0에서 충분히 늦으면 y는 max(0,m−ε)와 V+ε 사이에 있다. 고정 경쟁량의 두 해로 x를 끼우고 ε을 내리면 p(V)≤l≤U≤p(m)이다. q(x)=max(0,R−x)로 두면 똑같이 q(U)≤m≤V≤q(l)이다. 따라서 0≤U−l≤k(V−m)≤k(U−l)이고 k<1이므로 두 간격이 모두 0이다. 선형 휴지 변수도 각각 같은 값으로 간다. 극한은 x=p(y), y=q(x)의 유일해다. R≤r이면 (r,0), r<R 이고 kR<r이면 ((r−kR)/(1−k),(R−r)/(1−k)), kR≥r이면 (0,R)이다. 등호에서는 두 공식이 일치한다.\n국소 안정성도 별도로 확인한다. 극한점 주위 x,z의 반폭을 (1+k)d/2, y,w의 반폭을 d로 두고 음수 부분을 잘라 낸다. 위·아래 면에서 경쟁량이 유발할 이동폭 kd 또는 (1+k)d/2가 자기 반폭보다 작다. 따라서 양수인 면에서는 성장항이 안을 향하고 교환항은 밖을 향하지 않는다. 0인 면에서는 비음수성이 적용된다. 모든 d>0에서 불변인 상자라서 안정하다. 이 평형의 양수인 계통은 충분히 가까운 초기값에서 없어지지 않는다. 한 계통의 두 핵심 변수가 모두 0이면 그 계통은 계속 없고 다른 계통은 단독 평형으로 간다. 둘 다 없으면 소멸한다. 그러므로 선택된 평형 근방에서 유인성도 있고 다른 평형은 임의로 가까운 양의 초기값 때문에 불안정하다.\n나머지 각 계통의 세 단계는 v′=pu−qv, p,q>0의 연쇄다. 정상값은 순서대로 앞 값에 p/q를 곱한다. 정상 계통의 세 비는 (k₄+k₅+2k₆)/(k₉+k₁₀+k₁₄−k₇), (k₈+k₉+2k₁₀)/(k₁₁+k₁₂+k₁₅), (k₁₁+2k₁₂)/k₁₆이며 다른 계통은 번호를 16씩 올린다. 편차의 적분해는 초기 편차의 지수감쇠와 입력 편차의 지수 가중적분 합이다. 후자는 입력 최대 편차의 p/q배 이하이고 입력이 0으로 가면 초반과 후반을 나눠 0으로 감을 얻는다. 이로써 열 변수 전체의 결론이 따른다. 양의 포화해는 앞서 다룬 모든 양의 해에 포함된다.",
+    "audit": "원고의 식 (2)와 (*), (**) 사이에 결론을 바꿀 전사 오류는 확인되지 않았다. 전역 수렴 비고의 인용 논법을 별도의 비교 증명으로 대체했다.",
+    "summary": "정상·공존·백혈병 조혈 중 한 상태로 수렴한다. 두 경계에서는 공존점이 각각 정상 또는 백혈병 단독 상태와 합쳐진다. 양의 초기값에서의 수렴을 직접 증명했다."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "identifying-safety-thresholds-immunosu-1331802100706z",
+  "title": "Identifying Safety Thresholds for Immunosuppressive Drugs: Applying Insights from Primary Antibody Deficiencies to Mitigate Adverse Events in Secondary Antibody Deficiencies Using Mathematical Modeling of Preclinical and Early Clinical Data",
+  "title_ko": "면역억제 후 항체 농도가 기준선 아래로 내려가는 조건",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Irina Kareva et al. (2021), Identifying Safety Thresholds for Immunosuppressive Drugs: Applying Insights from Primary Antibody Deficiencies to Mitigate Adverse Events in Secondary Antibody Deficiencies Using Mathematical Modeling of Preclin",
+    "authors": [
+      "Irina Kareva",
+      "Anup Zutshi",
+      "Cristina Vazquez Mateo",
+      "Orestis Papasouliotis"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s13318-021-00706-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s13318-021-00706-z",
+    "target_ref": "European journal of drug metabolism and pharmacokinetics · PMID:34328632 · PMC8478771, equations (1)–(5), Figs. 5, 7 and 8"
+  },
+  "biological_context": "Immunosuppressive drugs can alleviate debilitating symptoms of autoimmune diseases, but, by the same token, excessive immune suppression can result in an increased risk of infection. Despite the dangers of a compromised immune system, clear definitions of what constitutes excessive suppression remain elusive.",
+  "biological_context_ko": "항체 생성 억제와 소실 촉진은 같은 장기 농도에 도달해도 통과 시점이 다르다. 시간에 따라 노출이 달라질 때도 기준선 통과 여부를 가중 적분으로 판정할 수 있다. 식 (2)–(5)에서 대수적 오식은 확인되지 않았다. 조직 농도와 총농도의 기호는 원문 용도에 따라 구분했다.",
+  "mathematical_statement": "Despite the dangers of a compromised immune system, clear definitions of what constitutes excessive suppression remain elusive.",
+  "equations": [
+    "I′=kin(1−Imax D/(IC50+D))−kout I",
+    "I′=kin−kout I(1+Smax D/(SC50+D))"
+  ],
+  "open_question": "Despite the dangers of a compromised immune system, clear definitions of what constitutes excessive suppression remain elusive.",
+  "open_question_ko": "항체가 지나치게 감소하는 상태를 어떻게 정량적으로 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기값 6, 억제율 2/3인 수학 예에서 잔존계수 1/4이면 값이 3이고 1/8이면 3 미만이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ImmunoglobulinEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ImmunoglobulinEnvelope.lean"
+    ],
+    "certificate_script": "certificates/identifying-safety-thresholds-immunosu-1331802100706z/verify.py",
+    "certificate_json": "certificates/identifying-safety-thresholds-immunosu-1331802100706z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite the dangers of a compromised immune system, clear definitions of what constitutes excessive suppression remain elusive.",
+      "label_ko": "항체가 지나치게 감소하는 상태를 어떻게 정량적으로 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "항체 생성 억제와 소실 촉진은 같은 장기 농도에 도달해도 통과 시점이 다르다. 시간에 따라 노출이 달라질 때도 기준선 통과 여부를 가중 적분으로 판정할 수 있다. 실제 집단의 약물동태 분포와 위험 사건의 관계, 24주 모의실험에서 보고한 하회율의 독립 재현, 다른 물질에 대한 임상적 기준의 타당성은 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ImmunoglobulinEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ImmunoglobulinEnvelope.lean",
+      "note": "엄격한 하회와 등호의 분리, 억제율 상한에 따른 하한, 같은 극한에서 서로 다른 과도응답, 연속 두 구간의 합성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/identifying-safety-thresholds-immunosu-1331802100706z/verify.py",
+      "note": "두 모형의 초기값과 미분식, 장기 극한, 초기 기울기, 경계 대입, 노출 순서 및 지수 가중치의 적분을 확인했다."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "항체 생성 억제와 소실 촉진은 같은 장기 농도에 도달해도 통과 시점이 다르다. 시간에 따라 노출이 달라질 때도 기준선 통과 여부를 가중 적분으로 판정할 수 있다. 식 (2)–(5)에서 대수적 오식은 확인되지 않았다. 조직 농도와 총농도의 기호는 원문 용도에 따라 구분했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 집단의 약물동태 분포와 위험 사건의 관계, 24주 모의실험에서 보고한 하회율의 독립 재현, 다른 물질에 대한 임상적 기준의 타당성은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s13318-021-00706-z",
+    "upstream_url": "https://doi.org/10.1007/s13318-021-00706-z",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 항체 생성 억제와 소실 촉진은 같은 장기 농도에 도달해도 통과 시점이 다르다. 시간에 따라 노출이 달라질 때도 기준선 통과 여부를 가중 적분으로 판정할 수 있다. 실제 집단의 약물동태 분포와 위험 사건의 관계, 24주 모의실험에서 보고한 하회율의 독립 재현, 다른 물질에 대한 임상적 기준의 타당성은 남는다. docs/TrackB89Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Irina Kareva et al. (2021), Identifying Safety Thresholds for Immunosuppressive Drugs: Applying Insights from Primary Antibody Deficiencies to Mitigate Adverse Events in Secondary Antibody Deficiencies Using Mathematical Modeling of Preclin",
+      "authors": [
+        "Irina Kareva",
+        "Anup Zutshi",
+        "Cristina Vazquez Mateo",
+        "Orestis Papasouliotis"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s13318-021-00706-z",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s13318-021-00706-z",
+      "target_ref": "European journal of drug metabolism and pharmacokinetics · PMID:34328632"
+    },
+    "original_question": "Despite the dangers of a compromised immune system, clear definitions of what constitutes excessive suppression remain elusive.",
+    "original_statement": "Despite the dangers of a compromised immune system, clear definitions of what constitutes excessive suppression remain elusive.",
+    "location": "PMC8478771, equations (1)–(5), Figs. 5, 7 and 8",
+    "scope": "약물동태 입력, 생성 억제와 소실 촉진 모형, 초기 평형, 24주 동안 IgG 3 g/L 미만 사건과 경계, 개인차와 실제 임상 위험의 연결을 보존한다.",
+    "original_record_sha256": "748003700ace7e39b81ac76ad588bb74a9a672a815cc569743efc2008a4ce41a",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8478771/",
+    "source_sha256": "440439bc03f9d514bfc55c23160cb5473fea00b56bc4368ed70129f8797967b2",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.09354218807866653,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34328632"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB89Analysis_v1.0.0.md",
+    "remaining": "실제 집단의 약물동태 분포와 위험 사건의 관계, 24주 모의실험에서 보고한 하회율의 독립 재현, 다른 물질에 대한 임상적 기준의 타당성은 남는다.",
+    "formal_scope": "엄격한 하회와 등호의 분리, 억제율 상한에 따른 하한, 같은 극한에서 서로 다른 과도응답, 연속 두 구간의 합성.",
+    "certificate_scope": "두 모형의 초기값과 미분식, 장기 극한, 초기 기울기, 경계 대입, 노출 순서 및 지수 가중치의 적분을 확인했다.",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "초기 항체량 b>0, 소실률 k>0, 생성률 kb를 둔다. 일반식 (3)의 조직 노출 또는 식 (5)의 총농도를 각각 해당 입력 D로 쓴다. m(t)=Imax D/(IC50+D)이고 0≤m≤1이다. 적분인자로 풀면 I(t)=b[1−W(t)], W(t)=∫₀ᵗ k exp(−k(t−s))m(s)ds이다. 유한 관찰창에서 L 미만인 시점이 존재할 필요충분조건은 max W>1−L/b이다. L=3 g/L는 이 논문이 택한 비교값이다. 상한 M을 알면 I(t)≥b(1−M+M exp(−kt))이다.\n일정한 효과 m>0에서 b(1−m)<L<b이면 등호 시각은 log(bm/(L−b(1−m)))/k이고 그 뒤부터 엄격히 작다. 창의 끝이 등호 시각이면 아직 하회하지 않았다. L≤b(1−m)이면 유한 시간에 하회하지 않으며 L>b면 처음부터 하회한다. L=b는 양의 효과가 지속되는 즉시 하회한다. m=0이면 b가 유지된다.\n식 (4)의 소실 증가율을 s(t)≥0로 놓고 A(t)=∫₀ᵗ k(1+s(v))dv라 쓰면 I(t)=b exp(−A(t))[1+k∫₀ᵗ exp(A(v))dv]이다. s가 일정할 때는 b(1+s exp(−k(1+s)t))/(1+s)다. m=s/(1+s)면 두 장기값은 b/(1+s)로 같다. s>0이면 유한한 양의 시간에 소실 촉진 쪽이 더 낮다. 형식증명의 제곱 잔존계수 비교는 s=1일 때 직접 대응하며 일반 지수 비교는 이 식에서 따른다. 환자별 노출은 식 (1)의 출력으로 별도 결정된다. 항체값을 감염 위험 자체로 바꿔 해석하지 않는다.",
+    "audit": "식 (2)–(5)에서 대수적 오식은 확인되지 않았다. 조직 농도와 총농도의 기호는 원문 용도에 따라 구분했다.",
+    "summary": "항체 생성 억제와 소실 촉진은 같은 장기 농도에 도달해도 통과 시점이 다르다. 시간에 따라 노출이 달라질 때도 기준선 통과 여부를 가중 적분으로 판정할 수 있다."
+  }
+}

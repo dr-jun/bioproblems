@@ -1,0 +1,139 @@
+{
+  "id": "multi-phenotypic-cancer-cell-plasticity-jjtbi201404039",
+  "title": "A multi-phenotypic cancer model with cell plasticity",
+  "title_ko": "암 줄기세포와 다른 암세포의 비율이 안정되는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "neuroscience"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Zhou D et al. (2014), A multi-phenotypic cancer model with cell plasticity, Journal of theoretical biology",
+    "authors": [
+      "Zhou D",
+      "Wang Y",
+      "Wu B"
+    ],
+    "year": 2014,
+    "doi": "10.1016/j.jtbi.2014.04.039",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jtbi.2014.04.039",
+    "target_ref": "Journal of theoretical biology · PMID:24819463 · arXiv 1311.6222, Theorem 1 and Appendix B, frequency equation"
+  },
+  "biological_context": "The conventional cancer stem cell (CSC) theory indicates a hierarchy of CSCs and non-stem cancer cells (NSCCs), that is, CSCs can differentiate into NSCCs but not vice versa. However, an alternative paradigm of CSC theory with reversible cell plasticity among cancer cells has received much attention very recently.",
+  "biological_context_ko": "최대 실수 고유값이 단순하면 안정한 비율은 하나뿐이고 안정한 주기 궤도는 없다. 지배 성분이 0인 경계에서는 다른 평형에 머물 수 있다. 부록의 합 u₀+u₂+…+uₘ에서 u₁이 빠졌다. 예시 벡터의 잘못된 합은 0이다. 모든 성분을 더하면 1이다. 중복 고유값에 일반 고유벡터만으로 기저를 만들 필요도 없다.",
+  "mathematical_statement": "Here we present a generalized multi-phenotypic cancer model by integrating cell plasticity with the conventional hierarchical structure of cancer cells. We prove that under very weak assumption, the nonlinear dynamics of multi-phenotypic proportions in our model has only one stable steady state and no stable limit cycle.",
+  "equations": [
+    "x′=Ax−x(1ᵀAx), x≥0, 1ᵀx=1"
+  ],
+  "open_question": "We prove that under very weak assumption, the nonlinear dynamics of multi-phenotypic proportions in our model has only one stable steady state and no stable limit cycle.",
+  "open_question_ko": "안정한 고정점은 하나뿐이며 안정한 주기 궤도는 없는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세 표현형 중 두 번째만 존재하는 초기 비율 (0,1,0)은 합이 1이다. 대각행렬 diag(0,1,0)의 지배 고유벡터다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PhenotypePerronFace.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PhenotypePerronFace.lean"
+    ],
+    "certificate_script": "certificates/multi-phenotypic-cancer-cell-plasticity-jjtbi201404039/verify.py",
+    "certificate_json": "certificates/multi-phenotypic-cancer-cell-plasticity-jjtbi201404039/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We prove that under very weak assumption, the nonlinear dynamics of multi-phenotypic proportions in our model has only one stable steady state and no stable limit cycle.",
+      "label_ko": "안정한 고정점은 하나뿐이며 안정한 주기 궤도는 없는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "최대 실수 고유값이 단순하면 안정한 비율은 하나뿐이고 안정한 주기 궤도는 없다. 지배 성분이 0인 경계에서는 다른 평형에 머물 수 있다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PhenotypePerronFace",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PhenotypePerronFace.lean",
+      "note": "단체 안의 섭동, 전체 성분 정규화, 균일 안정성의 분수 오차 경계, 조밀한 접근점이 있을 때 떨어진 집합의 안정성 배제."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-phenotypic-cancer-cell-plasticity-jjtbi201404039/verify.py",
+      "note": "투영식의 미분, 질량 보존과 비지배 고유값에 조르당 블록이 있는 세 표현형 예제의 극한."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB89Analysis_v1.0.0.md",
+      "note": "최대 실수 고유값이 단순하면 안정한 비율은 하나뿐이고 안정한 주기 궤도는 없다. 지배 성분이 0인 경계에서는 다른 평형에 머물 수 있다. 부록의 합 u₀+u₂+…+uₘ에서 u₁이 빠졌다. 예시 벡터의 잘못된 합은 0이다. 모든 성분을 더하면 1이다. 중복 고유값에 일반 고유벡터만으로 기저를 만들 필요도 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jtbi.2014.04.039",
+    "upstream_url": "https://doi.org/10.1016/j.jtbi.2014.04.039",
+    "note": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 최대 실수 고유값이 단순하면 안정한 비율은 하나뿐이고 안정한 주기 궤도는 없다. 지배 성분이 0인 경계에서는 다른 평형에 머물 수 있다.  docs/TrackB89Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhou D et al. (2014), A multi-phenotypic cancer model with cell plasticity, Journal of theoretical biology",
+      "authors": [
+        "Zhou D",
+        "Wang Y",
+        "Wu B"
+      ],
+      "year": 2014,
+      "doi": "10.1016/j.jtbi.2014.04.039",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jtbi.2014.04.039",
+      "target_ref": "Journal of theoretical biology · PMID:24819463"
+    },
+    "original_question": "We prove that under very weak assumption, the nonlinear dynamics of multi-phenotypic proportions in our model has only one stable steady state and no stable limit cycle.",
+    "original_statement": "Here we present a generalized multi-phenotypic cancer model by integrating cell plasticity with the conventional hierarchical structure of cancer cells. We prove that under very weak assumption, the nonlinear dynamics of multi-phenotypic proportions in our model has only one stable steady state and no stable limit cycle.",
+    "location": "arXiv 1311.6222, Theorem 1 and Appendix B, frequency equation",
+    "scope": "표현형 수는 임의의 유한 양수이고 A의 비대각 성분은 음이 아니다. 최대 실수 고유값의 대수적 중복도는 1이다. 닫힌 비율 단체 전체에서 안정성을 판정하고 지배 성분이 없는 면과 허용되는 작은 섭동도 포함한다.",
+    "original_record_sha256": "9c19901f093cf1e1b1c669a5b06e1a256d2f52b1f10b5028077aa8477d83913f",
+    "full_text": "https://arxiv.org/abs/1311.6222",
+    "source_sha256": "289704172bd76c2d850a13a83d4ebbe1747a7e245cb73a564bb6ac3320c1a50d",
+    "impact": {
+      "citations": 28,
+      "rcr": 0.6982994405413007,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24819463"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB89Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "단체 안의 섭동, 전체 성분 정규화, 균일 안정성의 분수 오차 경계, 조밀한 접근점이 있을 때 떨어진 집합의 안정성 배제.",
+    "certificate_scope": "투영식의 미분, 질량 보존과 비지배 고유값에 조르당 블록이 있는 세 표현형 예제의 극한.",
+    "study_type": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "비율 x의 합을 표시하는 행벡터를 e라 쓰자. A에 충분히 큰 스칼라배 항등행렬을 더한 B는 비음수 행렬이다. 페론·프로베니우스 정리에 의해 스펙트럼 반경 ρ는 고유값이고 나머지 서로 다른 값은 실수부가 ρ보다 작다. 실제로 |z|≤ρ이고 Re z=ρ이면 z=ρ이다. 이동을 되돌려도 이 실수부 차이는 보존된다. 단순한 지배 고유값 λ의 좌우 비음수 고유벡터 w,u를 eu=1, wu=1로 잡는다. wu가 0이면 u가 A−λI의 치역에 속해 길이 2인 일반화 고유벡터 사슬이 생기므로 불가능하다.\nP(t)=exp((A−λI)t)는 비음수이고 가역이다. 비음수성은 B의 지수급수에 양의 스칼라를 곱해 얻는다. 따라서 닫힌 단체의 모든 x에 대해 eP(t)x>0이다. y=P(t)x/(eP(t)x)를 미분하면 원식이며 유일성으로 모든 궤도가 이 꼴이다. 조르당 표준형에서 지배항을 뺀 항들은 지수감쇠에 유한차 다항식을 곱한 형태다. 따라서 P(t)→uw이고 wx>0일 때 y→u이다. wx=0이면 (1−ε)x+εu의 지배계수는 ε이다. 양의 섭동을 임의로 작게 할 수 있어 수렴점의 집합은 조밀하다. diag(0,1,0)의 첫 꼭짓점처럼 원래 경계점은 그대로 남을 수도 있다.\nPu=u이다. 모든 t≥0에서 P의 각 행 및 eP의 작용소 노름은 공통 상수 M≥1로 제한된다. 최대 노름 δ=‖x−u‖∞에서 Mδ≤1/2이면 분모는 1/2 이상이고 정규화 뒤 각 좌표 오차는 4Mδ 이하이다. 이는 모든 시간에 적용되어 u의 안정성을 주며 근방에서 wx>0이므로 유인성도 얻는다. 다른 고정점 또는 비상수 주기 궤도는 콤팩트하며 유일성 때문에 u와 만나지 않는다. 양의 거리 r만큼 떨어진 그 집합 근처에 u로 수렴하는 점이 항상 있다. 결국 r/2 근방을 벗어나므로 그런 집합은 안정할 수 없다.",
+    "audit": "부록의 합 u₀+u₂+…+uₘ에서 u₁이 빠졌다. 예시 벡터의 잘못된 합은 0이다. 모든 성분을 더하면 1이다. 중복 고유값에 일반 고유벡터만으로 기저를 만들 필요도 없다.",
+    "summary": "최대 실수 고유값이 단순하면 안정한 비율은 하나뿐이고 안정한 주기 궤도는 없다. 지배 성분이 0인 경계에서는 다른 평형에 머물 수 있다."
+  }
+}
