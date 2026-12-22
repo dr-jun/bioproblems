@@ -1,0 +1,114 @@
+{
+  "id": "effective-dose-window-containing-tumor-41540023002794",
+  "title": "Effective dose window for containing tumor burden under tolerable level",
+  "title_ko": "흑색종 세포 경쟁과 종양량 억제 범위",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Masud MA et al. (2023), Effective dose window for containing tumor burden under tolerable level, NPJ systems biology and applications",
+    "authors": [
+      "Masud MA",
+      "Kim JY",
+      "Kim E"
+    ],
+    "year": 2023,
+    "doi": "10.1038/s41540-023-00279-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-023-00279-4",
+    "target_ref": "NPJ systems biology and applications · PMID:37221258 · PMC10205748 · Eqs. (1)–(4), Fig. 2, Supplementary Theorems 1.1–1.4, Eqs. (12)–(19) · Europe PMC 인용 3회"
+  },
+  "biological_context": "A maximum-tolerated dose (MTD) reduces the drug-sensitive cell population, though it may result in the competitive release of drug resistance. Alternative treatment strategies such as adaptive therapy (AT) or dose modulation aim to impose competitive stress on drug-resistant cell populations by maintaining a sufficient number of drug-sensitive cells.",
+  "biological_context_ko": "r,K 양수, c>1, 양의 일정한 약효와 비음수 초기량에서 감수성 세포 우세를 유지하고 허용량 미만으로 억제할 수 있는 범위의 존재와 양 끝을 판정한다. 초기 조성에 따른 흡인영역, 순수 집단, 허용량과 최대 효과 제한을 포함한다. 고정 종점 최적제어와 환자별 추정은 식 (4)의 존재 주장과 구분한다.",
+  "mathematical_statement": "This study presents a mathematical model-driven approach that determines the plausible existence of an effective dose window (EDW) as a range of doses that conserve sufficient sensitive cells while maintaining the tumor volume below a threshold tolerable tumor volume (TTV). We use a mathematical model that explains intratumor cell competition.",
+  "equations": [
+    "x′=x(1−d−x−y), y′=y(1−cx−y)",
+    "d=δ/r, h=Ktol/K",
+    "0<d, 1−h<d<1−1/c"
+  ],
+  "open_question": "However, given the heterogeneous treatment response and tolerable tumor burden level of individual patients, determining an effective dose that can fine-tune competitive stress remains challenging.",
+  "open_question_ko": "r,K 양수, c>1, 양의 일정한 약효와 비음수 초기량에서 감수성 세포 우세를 유지하고 허용량 미만으로 억제할 수 있는 범위의 존재와 양 끝을 판정한다. 초기 조성에 따른 흡인영역, 순수 집단, 허용량과 최대 효과 제한을 포함한다. 고정 종점 최적제어와 환자별 추정은 식 (4)의 존재 주장과 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "window 2 (4/5) (1/4) ∧ fx (1/4) (3/4) 0 = 0 ∧\n    fy 2 (3/4) 0 = 0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MelanomaWindowBarrier.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MelanomaWindowBarrier.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/effective-dose-window-containing-tumor-41540023002794/verify.py",
+    "certificate_json": "certificates/effective-dose-window-containing-tumor-41540023002794/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, given the heterogeneous treatment response and tolerable tumor burden level of individual patients, determining an effective dose that can fine-tune competitive stress remains challenging.",
+      "label_ko": "흑색종 세포 경쟁과 종양량 억제 범위",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB108Analysis_v1.0.0.md",
+      "note": "원문 식 (4)의 일정한 약효 범위는 h>1/c일 때만 존재한다. 감수성 집단으로 수렴하는 초기 조성에 대해 허용량 미만 유지까지 증명했다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "범위와 안정 조건의 동치, 상한이 있는 존재 판정, 안장점, 경계 방향, 초기 조성 반례, 보충 정리의 행렬·볼록성 보정.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MelanomaWindowBarrier.lean",
+      "note": "범위와 안정 조건의 동치, 상한이 있는 존재 판정, 안장점, 경계 방향, 초기 조성 반례, 보충 정리의 행렬·볼록성 보정."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "네 평형, 야코비 행렬, 비율과 경계 도함수, 보충자료 제어식의 잔차. 아래 장기 수렴 논증은 별도 수학 증명이다.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/effective-dose-window-containing-tumor-41540023002794/certificate.json",
+      "note": "네 평형, 야코비 행렬, 비율과 경계 도함수, 보충자료 제어식의 잔차. 아래 장기 수렴 논증은 별도 수학 증명이다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "원문 식 (4)의 일정한 약효 범위는 h>1/c일 때만 존재한다. 감수성 집단으로 수렴하는 초기 조성에 대해 허용량 미만 유지까지 증명했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB108Analysis_v1.0.0.md",
+      "note": "원문 식 (4)의 일정한 약효 범위는 h>1/c일 때만 존재한다. 감수성 집단으로 수렴하는 초기 조성에 대해 허용량 미만 유지까지 증명했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41540-023-00279-4",
+    "upstream_url": "https://doi.org/10.1038/s41540-023-00279-4",
+    "note": "원문 식 (4)의 일정한 약효 범위는 h>1/c일 때만 존재한다. 감수성 집단으로 수렴하는 초기 조성에 대해 허용량 미만 유지까지 증명했다. docs/TrackB108Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "r,K 양수, c>1, 양의 일정한 약효와 비음수 초기량에서 감수성 세포 우세를 유지하고 허용량 미만으로 억제할 수 있는 범위의 존재와 양 끝을 판정한다. 초기 조성에 따른 흡인영역, 순수 집단, 허용량과 최대 효과 제한을 포함한다. 고정 종점 최적제어와 환자별 추정은 식 (4)의 존재 주장과 구분한다.",
+    "source_sha256": "ace66c3b24532bf70a019d4856bc102d4b6206743df6a76194a363404152a375",
+    "equations_checked": "x′=x(1−d−x−y), y′=y(1−cx−y)|d=δ/r, h=Ktol/K|0<d, 1−h<d<1−1/c",
+    "finding": "보충 정리 1.3의 내성 평형 행렬은 좌하단 −rc가 있는 삼각행렬이다. 고유값은 그대로다. 정리 2.1과 2.2의 제어 관련 과잉 주장도 아래와 같이 분리했다.",
+    "original_status": "open",
+    "argument": "docs/TrackB108Analysis_v1.0.0.md",
+    "remaining": ""
+  }
+}
