@@ -1,0 +1,112 @@
+{
+  "id": "positive-negative-feedback-regulation-tgf-isci2024109708",
+  "title": "Positive and negative feedback regulation of the TGF-β1 explains two equilibrium states in skin aging",
+  "title_ko": "피부 노화 신호가 두 안정 상태로 갈리는 조건",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Haga M et al. (2024), Positive and negative feedback regulation of the TGF-β1 explains two equilibrium states in skin aging, iScience",
+    "authors": [
+      "Haga M",
+      "Iida K",
+      "Okada M"
+    ],
+    "year": 2024,
+    "doi": "10.1016/j.isci.2024.109708",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2024.109708",
+    "target_ref": "iScience · PMID:38706856 · PMC11066433 · Fig. 4A–C, Fig. S8B, STAR Methods Eqs. 1–6 and 12, Haga2023 bifurcation_analysis · NIH iCite 인용 15회"
+  },
+  "biological_context": "During aging, skin homeostasis is essential for maintaining appearance, as well as biological defense of the human body. In this study, we identified thrombospondin-1 (THBS1) and fibromodulin (FMOD) as positive and negative regulators, respectively, of the TGF-β1-SMAD4 axis in human skin aging, based on in vitro and in vivo omics analyses and mathematical modeling.",
+  "biological_context_ko": "식 (1)–(6)의 양의 반응률, 실측 힐 지수 1.6·1.7과 출판 코드 c/d3=1을 고정한다. 양의 K1·K2에서 저·고 안정 평형의 분기와 THBS1의 우선 제어라는 논문 주장을 두 단면, 문턱, 중근, 영점까지 판정한다.",
+  "mathematical_statement": "In this study, we identified thrombospondin-1 (THBS1) and fibromodulin (FMOD) as positive and negative regulators, respectively, of the TGF-β1-SMAD4 axis in human skin aging, based on in vitro and in vivo omics analyses and mathematical modeling. Using transcriptomic and epigenetic analyses of senescent dermal fibroblasts, TGF-β1 was identified as the key upstream regulator.",
+  "equations": [
+    "H=2.36 x^1.6/(x^1.6+0.016)",
+    "F=0.33·0.002/(x^1.7+0.002)",
+    "x=H K₂/((H+K₁)(F+K₂))"
+  ],
+  "open_question": "Bifurcation analysis revealed a binary high-/low-TGF-β1 switch, with THBS1 as the main controller.",
+  "open_question_ko": "식 (1)–(6)의 양의 반응률, 실측 힐 지수 1.6·1.7과 출판 코드 c/d3=1을 고정한다. 양의 K1·K2에서 저·고 안정 평형의 분기와 THBS1의 우선 제어라는 논문 주장을 두 단면, 문턱, 중근, 영점까지 판정한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "14 < ridge (3/4) (33/50000)"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DermalSwitchThreshold.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DermalSwitchThreshold.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/positive-negative-feedback-regulation-tgf-isci2024109708/verify.py",
+    "certificate_json": "certificates/positive-negative-feedback-regulation-tgf-isci2024109708/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bifurcation analysis revealed a binary high-/low-TGF-β1 switch, with THBS1 as the main controller.",
+      "label_ko": "피부 노화 신호가 두 안정 상태로 갈리는 조건",
+      "note": "그림 4의 두 단면에서는 저자 결론이 성립한다. 공개 코드의 FMOD 단면 기본값 K₁=10은 그림의 16과 다르며 두 단면의 분기가 실제로 다르다. 그림 밖에는 안정 평형 세 개가 공존하는 매개변수가 있다.",
+      "artifact": "docs/TrackB117DermalSwitchThreshold_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "양의 평형과 문턱 방정식의 동치, FMOD 매개변수의 단조성, 힐 지수를 제거한 식, 0 고윳값 조건과 실수축 안정성 검사를 증명했다. K₁=16의 양의 해를 배제했고 그림 밖에서 서로 다른 양의 해 네 개를 구성했다.",
+      "note": "양의 평형과 문턱 방정식의 동치, FMOD 매개변수의 단조성, 힐 지수를 제거한 식, 0 고윳값 조건과 실수축 안정성 검사를 증명했다. K₁=16의 양의 해를 배제했고 그림 밖에서 서로 다른 양의 해 네 개를 구성했다.",
+      "artifact": "lean/BioProblems/Proofs/DermalSwitchThreshold.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "유리수 다항식의 소거식과 실근 격리로 그림 4B의 양의 평형 가지 수를 판정했다. K₂=1의 임계 K₁은 14.186과 14.187 사이이며 K₂=2에서는 14.700과 14.701 사이다. 일반 매개변수 반례의 양의 근은 정확히 네 개다.",
+      "note": "유리수 다항식의 소거식과 실근 격리로 그림 4B의 양의 평형 가지 수를 판정했다. K₂=1의 임계 K₁은 14.186과 14.187 사이이며 K₂=2에서는 14.700과 14.701 사이다. 일반 매개변수 반례의 양의 근은 정확히 네 개다.",
+      "artifact": "certificates/positive-negative-feedback-regulation-tgf-isci2024109708/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "판정 대상은 그림 4A–C와 S8B의 결정론적 분기 주장이다. 그림 영역의 고·저 상태는 재검증했으며 두 단면의 차이를 수치 눈금 대신 임계 부등식으로 판정했다. THBS1의 우선성은 이 범위에서 평형을 바꿀 수 있는 매개변수 폭에 관한 결론이다. 저자가 모든 신호망에 대해 유일한 생물학적 원인을 증명했다고 해석하지 않는다. 식 (7)–(11)의 외생 자극과 확률적 분포는 이 평형 문제와 구별되는 응용이다.",
+      "note": "판정 대상은 그림 4A–C와 S8B의 결정론적 분기 주장이다. 그림 영역의 고·저 상태는 재검증했으며 두 단면의 차이를 수치 눈금 대신 임계 부등식으로 판정했다. THBS1의 우선성은 이 범위에서 평형을 바꿀 수 있는 매개변수 폭에 관한 결론이다. 저자가 모든 신호망에 대해 유일한 생물학적 원인을 증명했다고 해석하지 않는다. 식 (7)–(11)의 외생 자극과 확률적 분포는 이 평형 문제와 구별되는 응용이다.",
+      "artifact": "docs/TrackB117DermalSwitchThreshold_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.isci.2024.109708",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2024.109708",
+    "note": "그림 4의 두 단면에서는 저자 결론이 성립한다. 공개 코드의 FMOD 단면 기본값 K₁=10은 그림의 16과 다르며 두 단면의 분기가 실제로 다르다. 그림 밖에는 안정 평형 세 개가 공존하는 매개변수가 있다. docs/TrackB117DermalSwitchThreshold_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "610b0ec3cb1058eeeaa2ff334b15bd4346ee8d65e768517d6635e5775eea2627",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11066433.1/PMC11066433.1.xml",
+    "frozen_scope": "식 (1)–(6)의 양의 반응률, 실측 힐 지수 1.6·1.7과 출판 코드 c/d3=1을 고정한다. 양의 K1·K2에서 저·고 안정 평형의 분기와 THBS1의 우선 제어라는 논문 주장을 두 단면, 문턱, 중근, 영점까지 판정한다.",
+    "original_status": "open",
+    "finding": "그림 4의 두 단면에서는 저자 결론이 성립한다. 공개 코드의 FMOD 단면 기본값 K₁=10은 그림의 16과 다르며 두 단면의 분기가 실제로 다르다. 그림 밖에는 안정 평형 세 개가 공존하는 매개변수가 있다.",
+    "metric": "NIH iCite",
+    "citations": 15
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "bayesian-inference-stereotype-regression-app-i101002sim3693",
+  "title": "Bayesian inference for the stereotype regression model: Application to a case-control study of prostate cancer",
+  "title_ko": "전립선암 병기 회귀의 식별성과 짝짓기 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Ahn J et al. (2009), Bayesian inference for the stereotype regression model: Application to a case-control study of prostate cancer, Statistics in medicine",
+    "authors": [
+      "Ahn J",
+      "Mukherjee B",
+      "Banerjee M",
+      "Cooney KA"
+    ],
+    "year": 2009,
+    "doi": "10.1002/sim.3693",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.3693",
+    "target_ref": "Statistics in medicine · PMID:19731262 · PMC3103066 · §§2–4, Eqs. 2.2–2.4, 4.1–4.2 · NIH iCite 인용 11회"
+  },
+  "biological_context": "The stereotype regression model for categorical outcomes, proposed by Anderson (J. B. 1984; 46:1-30) is nested between the baseline-category logits and adjacent category logits model with proportional odds structure.",
+  "biological_context_ko": "범주별 기울기 분해와 제약, 무효과 경계의 식별성, 병기에 따른 표집과 짝지은 조건부 우도, 베이지안 추론의 전제와 검정 타당성을 대조한다.",
+  "mathematical_statement": "The stereotype regression model for categorical outcomes, proposed by Anderson (J. B. 1984; 46:1-30) is nested between the baseline-category logits and adjacent category logits model with proportional odds structure.",
+  "equations": [
+    "βk=φk β",
+    "πk∝exp(β0k+φk βᵀX)",
+    "Lc,i=exp(φki βᵀXi1)/Σj exp(φki βᵀXij)"
+  ],
+  "open_question": "In spite of these attractive features, the model has been applied less, as there are issues with maximum likelihood estimation and likelihood-based testing approaches due to non-linearity and lack of identifiability of the parameters.",
+  "open_question_ko": "범주별 기울기 분해와 제약, 무효과 경계의 식별성, 병기에 따른 표집과 짝지은 조건부 우도, 베이지안 추론의 전제와 검정 타당성을 대조한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "paired 1 1 = 1/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProstateMatchedScores.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProstateMatchedScores.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/bayesian-inference-stereotype-regression-app-i101002sim3693/verify.py",
+    "certificate_json": "certificates/bayesian-inference-stereotype-regression-app-i101002sim3693/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In spite of these attractive features, the model has been applied less, as there are issues with maximum likelihood estimation and likelihood-based testing approaches due to non-linearity and lack of identifiability of the parameters.",
+      "label_ko": "전립선암 병기 회귀의 식별성과 짝짓기 조건",
+      "note": "식 (4.2)는 병기 합만으로는 성립하지 않는다. 한 명만 사례이고 그 병기가 정해졌다는 논문의 설계 조건을 함께 쓰면 본문의 우도가 복원된다.",
+      "artifact": "docs/TrackB117ProstateMatchedScores_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "범주 점수와 기울기의 배율 대칭, 기준 점수를 고정한 복원과 영기울기의 비식별성을 증명했다. 병기 합만 고정하면 한 사례 조건과 달라지는 반례를 제시했다.",
+      "note": "범주 점수와 기울기의 배율 대칭, 기준 점수를 고정한 복원과 영기울기의 비식별성을 증명했다. 병기 합만 고정하면 한 사례 조건과 달라지는 반례를 제시했다.",
+      "artifact": "lean/BioProblems/Proofs/ProstateMatchedScores.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "표집된 오즈와 공통 인자 소거, 동일한 세 범주에서 합 조건과 한 사례 조건의 1/6 차이, 이진 경계를 검산했다.",
+      "note": "표집된 오즈와 공통 인자 소거, 동일한 세 범주에서 합 조건과 한 사례 조건의 1/6 차이, 이진 경계를 검산했다.",
+      "artifact": "certificates/bayesian-inference-stereotype-regression-app-i101002sim3693/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "표집확률이 병기에만 의존하면 표집 후 각 병기 대 대조군의 오즈는 원래 오즈에 표집비를 곱한 것이다. 따라서 양의 표집확률에서는 절편만 달라진다. 기울기 벡터가 관측 분포로부터 식별된다는 전제에서 φK=1이면 β가 결정되고, 0이 아닌 한 성분을 나누어 나머지 φ를 복원한다. β=0이면 이 절차가 실패한다.",
+      "note": "표집확률이 병기에만 의존하면 표집 후 각 병기 대 대조군의 오즈는 원래 오즈에 표집비를 곱한 것이다. 따라서 양의 표집확률에서는 절편만 달라진다. 기울기 벡터가 관측 분포로부터 식별된다는 전제에서 φK=1이면 β가 결정되고, 0이 아닌 한 성분을 나누어 나머지 φ를 복원한다. β=0이면 이 절차가 실패한다.",
+      "artifact": "docs/TrackB117ProstateMatchedScores_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "전체 설계의 순위 조건, 베이지안 모형 비교와 비정규 귀무가설에서의 검정 성능, 실제 전립선암 자료의 추정 불확실성이 남는다.",
+      "note": "전체 설계의 순위 조건, 베이지안 모형 비교와 비정규 귀무가설에서의 검정 성능, 실제 전립선암 자료의 추정 불확실성이 남는다.",
+      "artifact": "docs/TrackB117ProstateMatchedScores_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/sim.3693",
+    "upstream_url": "https://doi.org/10.1002/sim.3693",
+    "note": "식 (4.2)는 병기 합만으로는 성립하지 않는다. 한 명만 사례이고 그 병기가 정해졌다는 논문의 설계 조건을 함께 쓰면 본문의 우도가 복원된다. docs/TrackB117ProstateMatchedScores_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "005783d3bd8151971aeb9895d2fd5816307d96910c0b27b693b6a25037044178",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3103066.1/PMC3103066.1.xml",
+    "frozen_scope": "범주별 기울기 분해와 제약, 무효과 경계의 식별성, 병기에 따른 표집과 짝지은 조건부 우도, 베이지안 추론의 전제와 검정 타당성을 대조한다.",
+    "original_status": "open",
+    "finding": "식 (4.2)는 병기 합만으로는 성립하지 않는다. 한 명만 사례이고 그 병기가 정해졌다는 논문의 설계 조건을 함께 쓰면 본문의 우도가 복원된다.",
+    "metric": "NIH iCite",
+    "citations": 11
+  }
+}

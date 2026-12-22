@@ -1,0 +1,125 @@
+{
+  "id": "dynamics-hematopoiesis-over-lifespan-41592024024950",
+  "title": "The dynamics of hematopoiesis over the human lifespan",
+  "title_ko": "평생 조혈 줄기세포의 계통별 변화 시점",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Li H et al. (2025), The dynamics of hematopoiesis over the human lifespan, Nature methods",
+    "authors": [
+      "Li H",
+      "Côté P",
+      "Kuoch M",
+      "Ezike J",
+      "Frenis K"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41592-024-02495-0",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41592-024-02495-0",
+    "target_ref": "Nature methods · PMID:39639169 · PMC11908799 · Methods, StatOT and lineage-marking gene heat maps, consistent and variable genes · NIH iCite 인용 37회"
+  },
+  "biological_context": "Over a lifetime, hematopoietic stem cells (HSCs) adjust their lineage output to support age-aligned physiology. In model organisms, stereotypic waves of hematopoiesis have been observed corresponding to defined age-biased HSC hallmarks.",
+  "biological_context_ko": "비용 평균을 정규화에 쓴 계통 할당과 유전자별 시간 점수의 가정, 연령별 계통 전환 및 조혈 전구세포의 변화 추론을 검토한다.",
+  "mathematical_statement": "However, how the properties of hematopoietic stem and progenitor cells change over the human lifespan remains unclear.",
+  "equations": [
+    "ε=mean(C)",
+    "Tg=Σt t cg,t"
+  ],
+  "open_question": "However, how the properties of hematopoietic stem and progenitor cells change over the human lifespan remains unclear.",
+  "open_question_ko": "비용 평균을 정규화에 쓴 계통 할당과 유전자별 시간 점수의 가정, 연령별 계통 전환 및 조혈 전구세포의 변화 추론을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "birthScore 0 1 1 1 = 1/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HematopoiesisTimeOrder.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HematopoiesisTimeOrder.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/dynamics-hematopoiesis-over-lifespan-41592024024950/verify.py",
+    "certificate_json": "certificates/dynamics-hematopoiesis-over-lifespan-41592024024950/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, how the properties of hematopoietic stem and progenitor cells change over the human lifespan remains unclear.",
+      "label_ko": "평생 조혈 줄기세포의 계통별 변화 시점",
+      "note": "표지 유전자의 시간 점수를 평균 시점으로 해석하려면 가중치가 음이 아니고 합이 1이어야 한다. 정규화 방식이 충족하는지는 공개 식만으로 확정할 수 없다.",
+      "artifact": "docs/TrackB117HematopoiesisTimeOrder_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "두 연령 사이의 시간 점수가 구간에 속할 조건과 가중치 재분배 효과, 같은 평균 시점을 주는 서로 다른 분포를 증명했다. 비용과 정규화 계수의 동시 배율 변경도 확인했다.",
+      "note": "두 연령 사이의 시간 점수가 구간에 속할 조건과 가중치 재분배 효과, 같은 평균 시점을 주는 서로 다른 분포를 증명했다. 비용과 정규화 계수의 동시 배율 변경도 확인했다.",
+      "artifact": "lean/BioProblems/Proofs/HematopoiesisTimeOrder.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "가중 평균의 시간축 이동, 공통 배율 보존, 부호 있는 점수의 구간 이탈과 지수형 수송 가중치의 불변성을 검산했다.",
+      "note": "가중 평균의 시간축 이동, 공통 배율 보존, 부호 있는 점수의 구간 이탈과 지수형 수송 가중치의 불변성을 검산했다.",
+      "artifact": "certificates/dynamics-hematopoiesis-over-lifespan-41592024024950/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "합이 1인 비음수 가중치에서는 가장 이른 시점과 늦은 시점 사이에 평균이 있다. 한 시점 a에서 b로 질량 z를 옮기면 차이는 z(b−a)다. 양 끝에 절반씩 있는 분포와 중간에만 있는 분포는 같은 값을 준다. 반대로 시점 0과 1에 −1, 2를 부여하면 합이 1이어도 값은 2다. 이는 허용 조건 검사용 예이며 논문 데이터에 음수 가중치가 실제 사용됐다는 주장은 아니다.",
+      "note": "합이 1인 비음수 가중치에서는 가장 이른 시점과 늦은 시점 사이에 평균이 있다. 한 시점 a에서 b로 질량 z를 옮기면 차이는 z(b−a)다. 양 끝에 절반씩 있는 분포와 중간에만 있는 분포는 같은 값을 준다. 반대로 시점 0과 1에 −1, 2를 부여하면 합이 1이어도 값은 2다. 이는 허용 조건 검사용 예이며 논문 데이터에 음수 가중치가 실제 사용됐다는 주장은 아니다.",
+      "artifact": "docs/TrackB117HematopoiesisTimeOrder_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "연령대별 원행렬의 가중치 정규화, 실제 조혈 계통 배분과 개인 내 시간 변화의 구분이 남는다.",
+      "note": "연령대별 원행렬의 가중치 정규화, 실제 조혈 계통 배분과 개인 내 시간 변화의 구분이 남는다.",
+      "artifact": "docs/TrackB117HematopoiesisTimeOrder_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41592-024-02495-0",
+    "upstream_url": "https://doi.org/10.1038/s41592-024-02495-0",
+    "note": "표지 유전자의 시간 점수를 평균 시점으로 해석하려면 가중치가 음이 아니고 합이 1이어야 한다. 정규화 방식이 충족하는지는 공개 식만으로 확정할 수 없다. docs/TrackB117HematopoiesisTimeOrder_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "ece35ab2b2686ed9b5ae9bd52baf09259e168872de9f4323b3a7f58dbb8ed66c",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11908799.1/PMC11908799.1.xml",
+    "frozen_scope": "비용 평균을 정규화에 쓴 계통 할당과 유전자별 시간 점수의 가정, 연령별 계통 전환 및 조혈 전구세포의 변화 추론을 검토한다.",
+    "original_status": "open",
+    "finding": "표지 유전자의 시간 점수를 평균 시점으로 해석하려면 가중치가 음이 아니고 합이 1이어야 한다. 정규화 방식이 충족하는지는 공개 식만으로 확정할 수 없다.",
+    "metric": "NIH iCite",
+    "citations": 37
+  }
+}

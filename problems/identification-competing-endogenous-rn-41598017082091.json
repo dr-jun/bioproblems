@@ -1,0 +1,126 @@
+{
+  "id": "identification-competing-endogenous-rn-41598017082091",
+  "title": "Identification of competing endogenous RNAs of the tumor suppressor gene PTEN: A probabilistic approach",
+  "title_ko": "종양 억제 유전자 PTEN과 경쟁하는 RNA의 결합 간격",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Kourosh Zarringhalam et al. (2017), Identification of competing endogenous RNAs of the tumor suppressor gene PTEN: A probabilistic approach, Scientific reports",
+    "authors": [
+      "Kourosh Zarringhalam",
+      "Yvonne Tay",
+      "Prajna Kulkarni",
+      "Assaf C Bester",
+      "Pier Paolo Pandolfi"
+    ],
+    "year": 2017,
+    "doi": "10.1038/s41598-017-08209-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-017-08209-1",
+    "target_ref": "Scientific reports · PMID:28798471 · PMC5552881 · Statistical significance of span, successive distances and evenness of MREs · Europe PMC 인용 17회"
+  },
+  "biological_context": "Regulation by microRNAs (miRNAs) and modulation of miRNA activity are critical components of diverse cellular processes. Recent research has shown that miRNA-based regulation of the tumor suppressor gene PTEN can be modulated by the expression of other miRNA targets acting as competing endogenous RNAs (ceRNAs).",
+  "biological_context_ko": "독립 균일 귀무모형에서 결합 부위 수, 범위, 간격의 결합확률과 균등성 통계의 정규근사 및 실제 경쟁 기능과의 연관성을 평가한다.",
+  "mathematical_statement": "However, the key sequence-based features enabling a transcript to act as an effective ceRNA are not well understood and a quantitative model associating statistical significance to such features is currently lacking.",
+  "equations": [
+    "P(S≤s)=n(1−s)s^(n−1)+s^n",
+    "P(Uᵢ≤dᵢ ∀i)=n!∏dᵢ(1−Σdᵢ/2)",
+    "Yᵢ=(Uᵢ−1/(n+1))²"
+  ],
+  "open_question": "However, the key sequence-based features enabling a transcript to act as an effective ceRNA are not well understood and a quantitative model associating statistical significance to such features is currently lacking.",
+  "open_question_ko": "독립 균일 귀무모형에서 결합 부위 수, 범위, 간격의 결합확률과 균등성 통계의 정규근사 및 실제 경쟁 기능과의 연관성을 평가한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "0 < correctedVar 4 ∧ pairCov 4 < 0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PtenSpacingAudit.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PtenSpacingAudit.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/identification-competing-endogenous-rn-41598017082091/verify.py",
+    "certificate_json": "certificates/identification-competing-endogenous-rn-41598017082091/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the key sequence-based features enabling a transcript to act as an effective ceRNA are not well understood and a quantitative model associating statistical significance to such features is currently lacking.",
+      "label_ko": "종양 억제 유전자 PTEN과 경쟁하는 RNA의 결합 간격",
+      "note": "원문의 균등성 통계는 평균에서 합의 기댓값을 뺀다. 인쇄된 통계는 표준정규로 수렴하지 않는다. 합으로 바꾸더라도 간격 간 공분산을 반영해야 한다.",
+      "artifact": "docs/TrackB117PtenSpacingAudit_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "표본평균과 합의 중심이 다른 반례, 공분산을 포함하는 정확한 분산 보정, 마르코프 부등식으로 얻은 상한의 대수 부분과 잘못된 표준화의 발산 하한을 증명했다.",
+      "note": "표본평균과 합의 중심이 다른 반례, 공분산을 포함하는 정확한 분산 보정, 마르코프 부등식으로 얻은 상한의 대수 부분과 잘못된 표준화의 발산 하한을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/PtenSpacingAudit.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "균일 순서통계량의 결합 모멘트로 단일 분산, 서로 다른 두 간격의 공분산, 평균의 분산과 극한을 검산했다. 범위 밀도와 세 위치의 간격 적분도 확인했다.",
+      "note": "균일 순서통계량의 결합 모멘트로 단일 분산, 서로 다른 두 간격의 공분산, 평균의 분산과 극한을 검산했다. 범위 밀도와 세 위치의 간격 적분도 확인했다.",
+      "artifact": "certificates/identification-competing-endogenous-rn-41598017082091/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "귀무모형은 [0,1]에서 독립 균일한 n≥2개 위치다. N개 중 K개인 표지를 중복 없이 m개 추출하면 표지 수의 꼬리는 초기하분포다. 공간 범위의 누적확률은 양 끝 순서통계량의 밀도 n(n−1)(v−u)^(n−2)를 적분해 원문 식을 얻는다. 실제 관측 간격 dᵢ는 합이 1 이하이므로 내부 간격의 밀도 n!(1−Σuᵢ)를 직육면체 위에서 적분해 제시된 결합식을 얻는다. 임의의 경계로 합이 1을 넘으면 단체와의 교집합에서 적분해야 한다.",
+      "note": "귀무모형은 [0,1]에서 독립 균일한 n≥2개 위치다. N개 중 K개인 표지를 중복 없이 m개 추출하면 표지 수의 꼬리는 초기하분포다. 공간 범위의 누적확률은 양 끝 순서통계량의 밀도 n(n−1)(v−u)^(n−2)를 적분해 원문 식을 얻는다. 실제 관측 간격 dᵢ는 합이 1 이하이므로 내부 간격의 밀도 n!(1−Σuᵢ)를 직육면체 위에서 적분해 제시된 결합식을 얻는다. 임의의 경계로 합이 1을 넘으면 단체와의 교집합에서 적분해야 한다.",
+      "artifact": "docs/TrackB117PtenSpacingAudit_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "결합 위치가 실제 경쟁 기능을 가르는 정도와 보정한 검정이 원자료의 후보 순위에 주는 영향은 미해결이다.",
+      "note": "결합 위치가 실제 경쟁 기능을 가르는 정도와 보정한 검정이 원자료의 후보 순위에 주는 영향은 미해결이다.",
+      "artifact": "docs/TrackB117PtenSpacingAudit_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-017-08209-1",
+    "upstream_url": "https://doi.org/10.1038/s41598-017-08209-1",
+    "note": "원문의 균등성 통계는 평균에서 합의 기댓값을 뺀다. 인쇄된 통계는 표준정규로 수렴하지 않는다. 합으로 바꾸더라도 간격 간 공분산을 반영해야 한다. docs/TrackB117PtenSpacingAudit_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "261901ef31643c5a6dbc1f0714180203cd26f2fcec292418dc645674b5435b67",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5552881.1/PMC5552881.1.xml",
+    "frozen_scope": "독립 균일 귀무모형에서 결합 부위 수, 범위, 간격의 결합확률과 균등성 통계의 정규근사 및 실제 경쟁 기능과의 연관성을 평가한다.",
+    "original_status": "open",
+    "finding": "원문의 균등성 통계는 평균에서 합의 기댓값을 뺀다. 인쇄된 통계는 표준정규로 수렴하지 않는다. 합으로 바꾸더라도 간격 간 공분산을 반영해야 한다.",
+    "metric": "Europe PMC",
+    "citations": 17
+  }
+}

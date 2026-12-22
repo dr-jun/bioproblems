@@ -1,0 +1,125 @@
+{
+  "id": "prediction-drug-drug-interactions-40268019002823",
+  "title": "Prediction of Drug–Drug Interactions Between Opioids and Overdosed Benzodiazepines Using Physiologically Based Pharmacokinetic (PBPK) Modeling and Simulation",
+  "title_ko": "두 약물군의 결합 자유에너지와 상호작용 예측",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Beihong Ji et al. (2019), Prediction of Drug–Drug Interactions Between Opioids and Overdosed Benzodiazepines Using Physiologically Based Pharmacokinetic (PBPK) Modeling and Simulation, Drugs in R&D",
+    "authors": [
+      "Beihong Ji",
+      "Shuhan Liu",
+      "Ying Xue",
+      "Xibing He",
+      "Viet Hoang Man"
+    ],
+    "year": 2019,
+    "doi": "10.1007/s40268-019-00282-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40268-019-00282-3",
+    "target_ref": "Drugs in R&D · PMID:31482303 · PMC6738369 · Methods Eqs. 1–3, Table 2 and Sensitivity Analysis for Ki · NIH iCite 인용 18회"
+  },
+  "biological_context": "BACKGROUND: Researchers have long been interested in the potential drug-drug interactions (DDIs) between opioids and benzodiazepines. However, much remains unknown concerning the interactions between these two drug classes.",
+  "biological_context_ko": "양의 결합·해리율의 열역학 관계, 자유에너지 추정 오차가 억제 상수에 미치는 영향 및 생리 기반 노출량 예측의 식별 한계를 검토한다.",
+  "mathematical_statement": "However, much remains unknown concerning the interactions between these two drug classes.",
+  "equations": [
+    "ΔG°=−RT log(kf/kr)",
+    "Ki=[E][I]/[EI]=kr/kf"
+  ],
+  "open_question": "However, much remains unknown concerning the interactions between these two drug classes.",
+  "open_question_ko": "양의 결합·해리율의 열역학 관계, 자유에너지 추정 오차가 억제 상수에 미치는 영향 및 생리 기반 노출량 예측의 식별 한계를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "affinity 0 1 = 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AffinityExposureLink.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AffinityExposureLink.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/prediction-drug-drug-interactions-40268019002823/verify.py",
+    "certificate_json": "certificates/prediction-drug-drug-interactions-40268019002823/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, much remains unknown concerning the interactions between these two drug classes.",
+      "label_ko": "두 약물군의 결합 자유에너지와 상호작용 예측",
+      "note": "식 (2)와 (3)은 표준상태를 일관되게 적용하면 부호가 일치한다. 결합 점수와 측정된 표준 자유에너지 사이의 보정은 별개다.",
+      "artifact": "docs/TrackB117AffinityExposureLink_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "양의 결합·해리 속도에서 자유에너지와 억제 상수의 역변환, 오차의 지수 배율과 순서 보존, 같은 평형 상수가 다른 결합 시간을 허용함을 증명했다.",
+      "note": "양의 결합·해리 속도에서 자유에너지와 억제 상수의 역변환, 오차의 지수 배율과 순서 보존, 같은 평형 상수가 다른 결합 시간을 허용함을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/AffinityExposureLink.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "평형 점유율, 공통 배율 소거, 에너지 오차에 대한 억제 상수의 민감도를 검산했다.",
+      "note": "평형 점유율, 공통 배율 소거, 에너지 오차에 대한 억제 상수의 민감도를 검산했다.",
+      "artifact": "certificates/prediction-drug-drug-interactions-40268019002823/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "단위 표준농도로 무차원화한 Ki는 exp(ΔG°/(RT))다. 오차 h는 억제 상수에 exp(h/(RT))를 곱한다. 동일 배율로 두 속도를 바꿔도 평형은 같고 완화 시간은 달라진다. 단순 가역 결합에서 자유 리간드가 일정할 때 완화율은 kf[I]+kr다. 따라서 평형 자유에너지만으로 시간에 따른 상호작용과 전신 노출을 결정할 수 없다.",
+      "note": "단위 표준농도로 무차원화한 Ki는 exp(ΔG°/(RT))다. 오차 h는 억제 상수에 exp(h/(RT))를 곱한다. 동일 배율로 두 속도를 바꿔도 평형은 같고 완화 시간은 달라진다. 단순 가역 결합에서 자유 리간드가 일정할 때 완화율은 kf[I]+kr다. 따라서 평형 자유에너지만으로 시간에 따른 상호작용과 전신 노출을 결정할 수 없다.",
+      "artifact": "docs/TrackB117AffinityExposureLink_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "예측된 억제 상수와 실제 결합 자료의 일치 여부, 전체 약동학 모형에서 각 약물 조합의 노출 변화에 대한 외부 검증이 남는다.",
+      "note": "예측된 억제 상수와 실제 결합 자료의 일치 여부, 전체 약동학 모형에서 각 약물 조합의 노출 변화에 대한 외부 검증이 남는다.",
+      "artifact": "docs/TrackB117AffinityExposureLink_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s40268-019-00282-3",
+    "upstream_url": "https://doi.org/10.1007/s40268-019-00282-3",
+    "note": "식 (2)와 (3)은 표준상태를 일관되게 적용하면 부호가 일치한다. 결합 점수와 측정된 표준 자유에너지 사이의 보정은 별개다. docs/TrackB117AffinityExposureLink_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "7deee91202fc7d47ae71c69830aa727f5d23e7fbf4dcff396771e2e938b363d8",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6738369.1/PMC6738369.1.xml",
+    "frozen_scope": "양의 결합·해리율의 열역학 관계, 자유에너지 추정 오차가 억제 상수에 미치는 영향 및 생리 기반 노출량 예측의 식별 한계를 검토한다.",
+    "original_status": "open",
+    "finding": "식 (2)와 (3)은 표준상태를 일관되게 적용하면 부호가 일치한다. 결합 점수와 측정된 표준 자유에너지 사이의 보정은 별개다.",
+    "metric": "NIH iCite",
+    "citations": 18
+  }
+}

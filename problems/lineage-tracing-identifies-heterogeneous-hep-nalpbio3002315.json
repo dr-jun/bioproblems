@@ -1,0 +1,127 @@
+{
+  "id": "lineage-tracing-identifies-heterogeneous-hep-nalpbio3002315",
+  "title": "Lineage tracing identifies heterogeneous hepatoblast contribution to cell lineages and postembryonic organ growth dynamics",
+  "title_ko": "간 전구세포가 두 세포 계통에 기여하는 비율",
+  "discipline": "development",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Unterweger IA et al. (2023), Lineage tracing identifies heterogeneous hepatoblast contribution to cell lineages and postembryonic organ growth dynamics, PLoS biology",
+    "authors": [
+      "Unterweger IA",
+      "Klepstad J",
+      "Hannezo E",
+      "Lundegaard PR",
+      "Trusina A",
+      "Ober EA"
+    ],
+    "year": 2023,
+    "doi": "10.1371/journal.pbio.3002315",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pbio.3002315",
+    "target_ref": "PLoS biology · PMID:37792696 · PMC10550115 · Figs. 1D–F, 3D, 4, Mathematical modelling and clone-size distributions · NIH iCite 인용 7회"
+  },
+  "biological_context": "To meet the physiological demands of the body, organs need to establish a functional tissue architecture and adequate size as the embryo develops to adulthood. In the liver, uni- and bipotent progenitor differentiation into hepatocytes and biliary epithelial cells (BECs), and their relative proportions, comprise the functional architecture.",
+  "biological_context_ko": "두 운명으로의 분화와 계통별 증식이 최종 비율에 미치는 효과, 분열수와 클론 크기 분포, 혼합 클론 비중에서 출발 세포 비중을 추론하는 조건을 검토한다.",
+  "mathematical_statement": "Combining mathematical modelling with organ-wide, multispectral FRaeppli-NLS lineage tracing in zebrafish, we demonstrate that a precise BEC-to-hepatocyte ratio is established (i) fast, (ii) solely by heterogeneous lineage decisions from uni- and bipotent progenitors, and (iii) independent of subsequent cell type-specific proliferation.",
+  "equations": [
+    "P(n)=λⁿ exp(−λ)/n!",
+    "λ=kT",
+    "P(k)=exp(−k/⟨k⟩)"
+  ],
+  "open_question": "Yet, the contribution of individual liver progenitors at the organ level to both fates, and their specific proportion, is unresolved.",
+  "open_question_ko": "두 운명으로의 분화와 계통별 증식이 최종 비율에 미치는 효과, 분열수와 클론 크기 분포, 혼합 클론 비중에서 출발 세포 비중을 추론하는 조건을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "bile (1/5) 1 = 1/10"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HepatoblastMixture.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HepatoblastMixture.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/lineage-tracing-identifies-heterogeneous-hep-nalpbio3002315/verify.py",
+    "certificate_json": "certificates/lineage-tracing-identifies-heterogeneous-hep-nalpbio3002315/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Yet, the contribution of individual liver progenitors at the organ level to both fates, and their specific proportion, is unresolved.",
+      "label_ko": "간 전구세포가 두 세포 계통에 기여하는 비율",
+      "note": "모형의 이중분화 전구세포 비중 20%와 관찰된 혼합 클론 10.7%는 분모와 검출 조건이 다르다. 두 수치 자체는 모순되지 않는다.",
+      "artifact": "docs/TrackB117HepatoblastMixture_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "두 계통의 상대 증식률을 알 때의 역산식과 같은 최종 비율을 만드는 서로 다른 전구세포 조합을 증명했다. 혼합 클론의 포착률을 고려한 하한도 구했다.",
+      "note": "두 계통의 상대 증식률을 알 때의 역산식과 같은 최종 비율을 만드는 서로 다른 전구세포 조합을 증명했다. 혼합 클론의 포착률을 고려한 하한도 구했다.",
+      "artifact": "lean/BioProblems/Proofs/HepatoblastMixture.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "논문의 모형 6에서 예상되는 담관 계통 비율과 대안 조합, 포아송 분열수의 평균과 지수 모멘트, 관측된 혼합률을 검산했다.",
+      "note": "논문의 모형 6에서 예상되는 담관 계통 비율과 대안 조합, 포아송 분열수의 평균과 지수 모멘트, 관측된 혼합률을 검산했다.",
+      "artifact": "certificates/lineage-tracing-identifies-heterogeneous-hep-nalpbio3002315/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "간세포만 만드는 전구세포와 두 운명을 똑같이 분배하는 전구세포가 섞여 있을 때 이중분화 비중 b, 담관 계통 상대 증식배수 r>0이면 최종 담관 비율은 x=rb/(2−b+rb)다. b=2x/(r(1−x)+x)이며 r=1에서는 b=2x다. (b,r)=(1/5,1)과 (1/2,1/3)은 모두 10%를 준다. 담관만 만드는 별도 부류까지 허용하면 여전히 이 두 조합은 구별되지 않는다.",
+      "note": "간세포만 만드는 전구세포와 두 운명을 똑같이 분배하는 전구세포가 섞여 있을 때 이중분화 비중 b, 담관 계통 상대 증식배수 r>0이면 최종 담관 비율은 x=rb/(2−b+rb)다. b=2x/(r(1−x)+x)이며 r=1에서는 b=2x다. (b,r)=(1/5,1)과 (1/2,1/3)은 모두 10%를 준다. 담관만 만드는 별도 부류까지 허용하면 여전히 이 두 조합은 구별되지 않는다.",
+      "artifact": "docs/TrackB117HepatoblastMixture_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실제 계통별 순증식과 클론 검출의 차이를 반영하여 장기 전체에서 단일·이중분화 전구세포의 비율을 고유하게 복원하는 문제가 남는다.",
+      "note": "실제 계통별 순증식과 클론 검출의 차이를 반영하여 장기 전체에서 단일·이중분화 전구세포의 비율을 고유하게 복원하는 문제가 남는다.",
+      "artifact": "docs/TrackB117HepatoblastMixture_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pbio.3002315",
+    "upstream_url": "https://doi.org/10.1371/journal.pbio.3002315",
+    "note": "모형의 이중분화 전구세포 비중 20%와 관찰된 혼합 클론 10.7%는 분모와 검출 조건이 다르다. 두 수치 자체는 모순되지 않는다. docs/TrackB117HepatoblastMixture_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "0960c7d4f97997557089993e4e68cca0348e10d07873a8b8108ed4bb9b74aa9f",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10550115.1/PMC10550115.1.xml",
+    "frozen_scope": "두 운명으로의 분화와 계통별 증식이 최종 비율에 미치는 효과, 분열수와 클론 크기 분포, 혼합 클론 비중에서 출발 세포 비중을 추론하는 조건을 검토한다.",
+    "original_status": "open",
+    "finding": "모형의 이중분화 전구세포 비중 20%와 관찰된 혼합 클론 10.7%는 분모와 검출 조건이 다르다. 두 수치 자체는 모순되지 않는다.",
+    "metric": "NIH iCite",
+    "citations": 7
+  }
+}
