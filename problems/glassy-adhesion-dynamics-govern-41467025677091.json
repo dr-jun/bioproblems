@@ -1,0 +1,149 @@
+{
+  "id": "glassy-adhesion-dynamics-govern-41467025677091",
+  "title": "Glassy adhesion dynamics govern transitions between sub-diffusive and super-diffusive cancer cell migration on viscoelastic substrates",
+  "title_ko": "세포외기질 이완과 암세포 이동 모형의 시간 지연",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Sharma V et al. (2026), Glassy adhesion dynamics govern transitions between sub-diffusive and super-diffusive cancer cell migration on viscoelastic substrates, Nature communications",
+    "authors": [
+      "Sharma V",
+      "Adebowale K",
+      "Gong Z",
+      "Chaudhuri O",
+      "Shenoy VB"
+    ],
+    "year": 2026,
+    "doi": "10.1038/s41467-025-67709-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-025-67709-1",
+    "target_ref": "Nature communications · PMID:41530171 · PMC12848116 · Equations (1)–(5), model and mean square displacement"
+  },
+  "biological_context": "Cell migration is pivotal in cancer metastasis, where cells navigate the extracellular matrix (ECM) and invade distant tissues. While the ECM is viscoelastic, exhibiting time-dependent stress relaxation, its influence on cell migration remains poorly understood.",
+  "biological_context_ko": "고정 변형과 고정 하중의 시간상수를 구분했다. 이동 거리의 주변분포만으로 판정이 불가능함을 보였다. 식 (5)를 고정 원점에 대한 한 경로의 평균으로 읽으면 지연시간별 통계량이 되지 않는다.",
+  "mathematical_statement": "While the ECM is viscoelastic, exhibiting time-dependent stress relaxation, its influence on cell migration remains poorly understood.",
+  "equations": [
+    "ηF′+kₐF=(kₐ+kₗ)ηx′+kₐkₗx. M(n)=nC₀+2Σⱼ₌₁ⁿ⁻¹(n−j)Cⱼ."
+  ],
+  "open_question": "While the ECM is viscoelastic, exhibiting time-dependent stress relaxation, its influence on cell migration remains poorly understood.",
+  "open_question_ko": "기질의 응력 이완 시간이 암세포의 느린 확산과 빠른 확산 사이 전이에 어떻게 관여하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "위치 0,1,2에서 두 시각의 고정 원점 평균은 5/2이고 한 칸과 두 칸의 이동 제곱평균은 각각 1과 4다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MigrationLagStatistic.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MigrationLagStatistic.lean"
+    ],
+    "certificate_script": "certificates/glassy-adhesion-dynamics-govern-41467025677091/verify.py",
+    "certificate_json": "certificates/glassy-adhesion-dynamics-govern-41467025677091/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While the ECM is viscoelastic, exhibiting time-dependent stress relaxation, its influence on cell migration remains poorly understood.",
+      "label_ko": "기질의 응력 이완 시간이 암세포의 느린 확산과 빠른 확산 사이 전이에 어떻게 관여하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "고정 변형과 고정 하중의 시간상수를 구분했다. 이동 거리의 주변분포만으로 판정이 불가능함을 보였다. 식 (5)를 고정 원점에 대한 한 경로의 평균으로 읽으면 지연시간별 통계량이 되지 않는다. 부착과 탈착이 힘에 되먹임되는 전체 확률모형에서 이완 시간에 따른 상관함수와 확산지수 전이 경계를 정량적으로 도출해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "부착과 탈착이 힘에 되먹임되는 전체 확률모형에서 이완 시간에 따른 상관함수와 확산지수 전이 경계를 정량적으로 도출해야 한다."
+    },
+    {
+      "id": "formal149",
+      "parent": "root",
+      "label": "MigrationLagStatistic",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MigrationLagStatistic.lean",
+      "note": "구성식의 두 경계 조건, 부착 평형, 두 이동의 교차항과 반대 부호 반례, 고정 원점 통계량의 수치 반례."
+    },
+    {
+      "id": "check149",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/glassy-adhesion-dynamics-govern-41467025677091/verify.py",
+      "note": "결합률·힘의 미분방정식 해와 혼합속도 검산, 세 위치의 변위, 유한 합 항등식."
+    },
+    {
+      "id": "analysis149",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "고정 변형과 고정 하중의 시간상수를 구분했다. 이동 거리의 주변분포만으로 판정이 불가능함을 보였다. 식 (5)를 고정 원점에 대한 한 경로의 평균으로 읽으면 지연시간별 통계량이 되지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41467-025-67709-1",
+    "upstream_url": "https://doi.org/10.1038/s41467-025-67709-1",
+    "note": "고정 변형과 고정 하중의 시간상수를 구분했다. 이동 거리의 주변분포만으로 판정이 불가능함을 보였다. 식 (5)를 고정 원점에 대한 한 경로의 평균으로 읽으면 지연시간별 통계량이 되지 않는다. docs/TrackB149Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sharma V et al. (2026), Glassy adhesion dynamics govern transitions between sub-diffusive and super-diffusive cancer cell migration on viscoelastic substrates, Nature communications",
+      "authors": [
+        "Sharma V",
+        "Adebowale K",
+        "Gong Z",
+        "Chaudhuri O",
+        "Shenoy VB"
+      ],
+      "year": 2026,
+      "doi": "10.1038/s41467-025-67709-1",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41467-025-67709-1",
+      "target_ref": "Nature communications · PMID:41530171"
+    },
+    "original_question": "While the ECM is viscoelastic, exhibiting time-dependent stress relaxation, its influence on cell migration remains poorly understood.",
+    "original_statement": "While the ECM is viscoelastic, exhibiting time-dependent stress relaxation, its influence on cell migration remains poorly understood.",
+    "location": "PMC12848116 · Equations (1)–(5), model and mean square displacement",
+    "scope": "부착 확률과 모형의 힘·변위 관계, 세포 이동의 지연별 평균제곱변위, 이완이 전이를 만드는 조건을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12848116/",
+    "source_sha256": "61a7a4a0ba91a1c0832b027f30b7abd8069c2f5a0ffd4afa70a676ad4edd6206",
+    "impact": {
+      "citations": 9,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/41530171"
+    },
+    "analysis": "docs/TrackB149Analysis_v1.0.0.md",
+    "remaining": "부착과 탈착이 힘에 되먹임되는 전체 확률모형에서 이완 시간에 따른 상관함수와 확산지수 전이 경계를 정량적으로 도출해야 한다.",
+    "formal_scope": "구성식의 두 경계 조건, 부착 평형, 두 이동의 교차항과 반대 부호 반례, 고정 원점 통계량의 수치 반례.",
+    "certificate_scope": "결합률·힘의 미분방정식 해와 혼합속도 검산, 세 위치의 변위, 유한 합 항등식.",
+    "study_type": "논문 모형 재검증과 관측량의 해석 보완.",
+    "reasoning": "고정 변형과 고정 하중의 시간상수를 구분했다. 이동 거리의 주변분포만으로 판정이 불가능함을 보였다. 식 (5)를 고정 원점에 대한 한 경로의 평균으로 읽으면 지연시간별 통계량이 되지 않는다."
+  }
+}

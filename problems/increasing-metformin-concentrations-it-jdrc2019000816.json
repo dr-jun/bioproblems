@@ -1,0 +1,147 @@
+{
+  "id": "increasing-metformin-concentrations-it-jdrc2019000816",
+  "title": "Increasing metformin concentrations and its excretion in both rat and porcine ex vivo normothermic kidney perfusion model",
+  "title_ko": "메트포르민 농도가 높을 때 신장 청소율이 낮아지는 원인",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Rene A Posma et al. (2020), Increasing metformin concentrations and its excretion in both rat and porcine ex vivo normothermic kidney perfusion model, BMJ open diabetes research & care",
+    "authors": [
+      "Rene A Posma",
+      "Leonie H Venema",
+      "Tobias M Huijink",
+      "Andrie C Westerkamp",
+      "A Mireille A Wessels"
+    ],
+    "year": 2020,
+    "doi": "10.1136/bmjdrc-2019-000816",
+    "arxiv": null,
+    "url": "https://doi.org/10.1136/bmjdrc-2019-000816",
+    "target_ref": "BMJ open diabetes research & care · PMID:32816871 · PMC7437879 · Methods, rat and porcine kidney clearance ratios, Discussion"
+  },
+  "biological_context": "Metformin can accumulate and cause lactic acidosis in patients with renal insufficiency. Metformin is known to inhibit mitochondria, while renal secretion of the drug by proximal tubules indirectly requires energy.",
+  "biological_context_ko": "현재 농도에 대한 포화와 분비능 억제가 같은 청소율 곡선을 만드는 경우를 보였다. 시간구간의 배설량을 끝 농도로 나누는 방식에서 생기는 편차도 분리했다. 표 1 산식의 대수 오식은 확인되지 않았다.",
+  "mathematical_statement": "It remains unknown whether a self-inhibitory effect contributes to metformin accumulation in humans with longer exposure times.",
+  "equations": [
+    "CL=G+V/(K+C)=G+(V/K)/(1+C/K). 두 번째 표현은 식별성 검토를 위한 대안 가설이다."
+  ],
+  "open_question": "It remains unknown whether a self-inhibitory effect contributes to metformin accumulation in humans with longer exposure times.",
+  "open_question_ko": "장시간 노출에서 메트포르민이 자신의 신장 배설을 억제하여 사람의 체내 축적에 기여하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "G=K=1, V=6에서 농도가 1에서 2로 오르면 청소율은 4에서 3으로 낮아지고 배설속도는 4에서 6으로 오른다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RenalSaturationAmbiguity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RenalSaturationAmbiguity.lean"
+    ],
+    "certificate_script": "certificates/increasing-metformin-concentrations-it-jdrc2019000816/verify.py",
+    "certificate_json": "certificates/increasing-metformin-concentrations-it-jdrc2019000816/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unknown whether a self-inhibitory effect contributes to metformin accumulation in humans with longer exposure times.",
+      "label_ko": "장시간 노출에서 메트포르민이 자신의 신장 배설을 억제하여 사람의 체내 축적에 기여하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "현재 농도에 대한 포화와 분비능 억제가 같은 청소율 곡선을 만드는 경우를 보였다. 시간구간의 배설량을 끝 농도로 나누는 방식에서 생기는 편차도 분리했다. 표 1 산식의 대수 오식은 확인되지 않았다. 실제 사람의 장기 노출에서 이력에 따른 억제와 축적의 크기, 대조 지표 자체의 변화 및 종간 차이는 결정되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 사람의 장기 노출에서 이력에 따른 억제와 축적의 크기, 대조 지표 자체의 변화 및 종간 차이는 결정되지 않았다."
+    },
+    {
+      "id": "formal149",
+      "parent": "root",
+      "label": "RenalSaturationAmbiguity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RenalSaturationAmbiguity.lean",
+      "note": "청소율 비의 소거, 두 가설의 관측 동치, 청소율 감소와 배설속도 증가의 공존, 같은 농도에서 이력 효과를 구분하는 부등식."
+    },
+    {
+      "id": "check149",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/increasing-metformin-concentrations-it-jdrc2019000816/verify.py",
+      "note": "공통 유량 및 중량 소거, 미분 부호, 역수 기울기, 이력 차와 선형 농도 변화의 적분."
+    },
+    {
+      "id": "analysis149",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "현재 농도에 대한 포화와 분비능 억제가 같은 청소율 곡선을 만드는 경우를 보였다. 시간구간의 배설량을 끝 농도로 나누는 방식에서 생기는 편차도 분리했다. 표 1 산식의 대수 오식은 확인되지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1136/bmjdrc-2019-000816",
+    "upstream_url": "https://doi.org/10.1136/bmjdrc-2019-000816",
+    "note": "현재 농도에 대한 포화와 분비능 억제가 같은 청소율 곡선을 만드는 경우를 보였다. 시간구간의 배설량을 끝 농도로 나누는 방식에서 생기는 편차도 분리했다. 표 1 산식의 대수 오식은 확인되지 않았다. docs/TrackB149Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Rene A Posma et al. (2020), Increasing metformin concentrations and its excretion in both rat and porcine ex vivo normothermic kidney perfusion model, BMJ open diabetes research & care",
+      "authors": [
+        "Rene A Posma",
+        "Leonie H Venema",
+        "Tobias M Huijink",
+        "Andrie C Westerkamp",
+        "A Mireille A Wessels"
+      ],
+      "year": 2020,
+      "doi": "10.1136/bmjdrc-2019-000816",
+      "arxiv": null,
+      "url": "https://doi.org/10.1136/bmjdrc-2019-000816",
+      "target_ref": "BMJ open diabetes research & care · PMID:32816871"
+    },
+    "original_question": "It remains unknown whether a self-inhibitory effect contributes to metformin accumulation in humans with longer exposure times.",
+    "original_statement": "It remains unknown whether a self-inhibitory effect contributes to metformin accumulation in humans with longer exposure times.",
+    "location": "PMC7437879 · Methods, rat and porcine kidney clearance ratios, Discussion",
+    "scope": "유량·중량 보정과 크레아티닌 대조, 농도 의존적 포화와 자기 억제를 분리할 수 있는지, 장시간 인체 효과의 범위를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7437879/",
+    "source_sha256": "863b9eadfb4a049d0692f6242bb6f37090cf892d855779baab478ae9755ed2ee",
+    "impact": {
+      "citations": 13,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/32816871"
+    },
+    "analysis": "docs/TrackB149Analysis_v1.0.0.md",
+    "remaining": "실제 사람의 장기 노출에서 이력에 따른 억제와 축적의 크기, 대조 지표 자체의 변화 및 종간 차이는 결정되지 않았다.",
+    "formal_scope": "청소율 비의 소거, 두 가설의 관측 동치, 청소율 감소와 배설속도 증가의 공존, 같은 농도에서 이력 효과를 구분하는 부등식.",
+    "certificate_scope": "공통 유량 및 중량 소거, 미분 부호, 역수 기울기, 이력 차와 선형 농도 변화의 적분.",
+    "study_type": "원논문 계산식의 재검증과 추가 식별성 분석.",
+    "reasoning": "현재 농도에 대한 포화와 분비능 억제가 같은 청소율 곡선을 만드는 경우를 보였다. 시간구간의 배설량을 끝 농도로 나누는 방식에서 생기는 편차도 분리했다. 표 1 산식의 대수 오식은 확인되지 않았다."
+  }
+}

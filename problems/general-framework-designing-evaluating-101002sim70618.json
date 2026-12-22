@@ -1,0 +1,133 @@
+{
+  "id": "general-framework-designing-evaluating-101002sim70618",
+  "title": "A General Framework for Designing and Evaluating Active-Controlled Trials with Non-Inferiority Objectives",
+  "title_ko": "위약군이 없는 신약 임상시험의 효과 추정 한계",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Antonio Olivas-Martinez et al. (2026), A General Framework for Designing and Evaluating Active-Controlled Trials with Non-Inferiority Objectives, Statistics in medicine",
+    "authors": [
+      "Antonio Olivas-Martinez",
+      "Fei Gao",
+      "Holly Janes"
+    ],
+    "year": 2026,
+    "doi": "10.1002/sim.70618",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.70618",
+    "target_ref": "Statistics in medicine · PMID:42189090 · PMC13527659 · Non-inferiority hypothesis and identifiability, (1)–(12) and Appendix A.1"
+  },
+  "biological_context": "Active-controlled trials with non-inferiority objectives are often used when effective interventions are available, but new options may offer advantages or meet public health needs. In these trials, participants are randomized to an experimental intervention or an active control.",
+  "biological_context_ko": "두 자료의 모집단 효과를 정확히 알아도 판정이 갈리는 사례를 구성하고 과거 효과의 변화 범위를 주면 판정 가능한 모든 경우를 분류했다. 고정 한계의 분산과 Odem–Davis의 적용 조건을 분리했다.",
+  "mathematical_statement": "A key challenge is the absence of a placebo arm, which necessitates reliance on historical data to estimate the active control effect and assumptions about how well this effect applies to the target population.",
+  "equations": [
+    "g(λ)=X+(1−f)(1+λ)H−Δ₀. 비열등성은 g<0."
+  ],
+  "open_question": "A key challenge is the absence of a placebo arm, which necessitates reliance on historical data to estimate the active control effect and assumptions about how well this effect applies to the target population.",
+  "open_question_ko": "위약군이 없는 시험에서 과거 대조약 효과와 이번 시험만으로 비열등성을 판별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "X=1/2, H=−2, f=1/2, Δ₀=0에서 λ=−1,0에 따른 g는 1/2,−1/2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HistoricalPlaceboRegion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HistoricalPlaceboRegion.lean"
+    ],
+    "certificate_script": "certificates/general-framework-designing-evaluating-101002sim70618/verify.py",
+    "certificate_json": "certificates/general-framework-designing-evaluating-101002sim70618/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A key challenge is the absence of a placebo arm, which necessitates reliance on historical data to estimate the active control effect and assumptions about how well this effect applies to the target population.",
+      "label_ko": "위약군이 없는 시험에서 과거 대조약 효과와 이번 시험만으로 비열등성을 판별할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "두 자료의 모집단 효과를 정확히 알아도 판정이 갈리는 사례를 구성하고 과거 효과의 변화 범위를 주면 판정 가능한 모든 경우를 분류했다. 고정 한계의 분산과 Odem–Davis의 적용 조건을 분리했다. "
+    },
+    {
+      "id": "formal149",
+      "parent": "root",
+      "label": "HistoricalPlaceboRegion",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HistoricalPlaceboRegion.lean",
+      "note": "역사적 효과가 비양수인 경우 닫힌 구간 전체의 상과 강건 판정, 오류율 부등식 변환, 고정 보정의 소거, 분산 예외와 Odem–Davis의 범위."
+    },
+    {
+      "id": "check149",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/general-framework-designing-evaluating-101002sim70618/verify.py",
+      "note": "같은 관측량에서 반대 판정, 임계면 편향, 선형보간과 보존율 1, 과거 분산 계수 및 가산 보정."
+    },
+    {
+      "id": "analysis149",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "두 자료의 모집단 효과를 정확히 알아도 판정이 갈리는 사례를 구성하고 과거 효과의 변화 범위를 주면 판정 가능한 모든 경우를 분류했다. 고정 한계의 분산과 Odem–Davis의 적용 조건을 분리했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/sim.70618",
+    "upstream_url": "https://doi.org/10.1002/sim.70618",
+    "note": "두 자료의 모집단 효과를 정확히 알아도 판정이 갈리는 사례를 구성하고 과거 효과의 변화 범위를 주면 판정 가능한 모든 경우를 분류했다. 고정 한계의 분산과 Odem–Davis의 적용 조건을 분리했다. docs/TrackB149Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Antonio Olivas-Martinez et al. (2026), A General Framework for Designing and Evaluating Active-Controlled Trials with Non-Inferiority Objectives, Statistics in medicine",
+      "authors": [
+        "Antonio Olivas-Martinez",
+        "Fei Gao",
+        "Holly Janes"
+      ],
+      "year": 2026,
+      "doi": "10.1002/sim.70618",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/sim.70618",
+      "target_ref": "Statistics in medicine · PMID:42189090"
+    },
+    "original_question": "A key challenge is the absence of a placebo arm, which necessitates reliance on historical data to estimate the active control effect and assumptions about how well this effect applies to the target population.",
+    "original_statement": "A key challenge is the absence of a placebo arm, which necessitates reliance on historical data to estimate the active control effect and assumptions about how well this effect applies to the target population.",
+    "location": "PMC13527659 · Non-inferiority hypothesis and identifiability, (1)–(12) and Appendix A.1",
+    "scope": "대조약의 과거 효과와 비교군 간 차이로 현재 효과를 어디까지 식별할 수 있는가. 모집단 간 효과 변화, 보존 비율, 조건부·무조건부 오차, 고정 한계와 불확실성 경계를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13527659/",
+    "source_sha256": "3fbdcc6f4e43ecfc0fec8966b241264f793dcd9e326d9832bceef7d63376ca4e",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/42189090"
+    },
+    "analysis": "docs/TrackB149Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "역사적 효과가 비양수인 경우 닫힌 구간 전체의 상과 강건 판정, 오류율 부등식 변환, 고정 보정의 소거, 분산 예외와 Odem–Davis의 범위.",
+    "certificate_scope": "같은 관측량에서 반대 판정, 임계면 편향, 선형보간과 보존율 1, 과거 분산 계수 및 가산 보정.",
+    "study_type": "기존 비식별성의 재검증과 가능한 효과 범위의 정확한 분류. 저자가 남긴 별도 추측의 해결로 세지 않는다.",
+    "reasoning": "두 자료의 모집단 효과를 정확히 알아도 판정이 갈리는 사례를 구성하고 과거 효과의 변화 범위를 주면 판정 가능한 모든 경우를 분류했다. 고정 한계의 분산과 Odem–Davis의 적용 조건을 분리했다."
+  }
+}

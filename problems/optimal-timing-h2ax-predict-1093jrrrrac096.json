@@ -1,0 +1,150 @@
+{
+  "id": "optimal-timing-h2ax-predict-1093jrrrrac096",
+  "title": "Optimal timing of a γH2AX analysis to predict cellular lethal damage in cultured tumor cell lines after exposure to diagnostic and therapeutic radiation doses",
+  "title_ko": "방사선 손상 신호로 종양세포 생존을 판별하는 시점",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "immunology",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Seiya Takano et al. (2023), Optimal timing of a γH2AX analysis to predict cellular lethal damage in cultured tumor cell lines after exposure to diagnostic and therapeutic radiation doses, Journal of radiation research",
+    "authors": [
+      "Seiya Takano",
+      "Yuta Shibamoto",
+      "Zhen Wang",
+      "Takuhito Kondo",
+      "Shingo Hashimoto"
+    ],
+    "year": 2023,
+    "doi": "10.1093/jrr/rrac096",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/jrr/rrac096",
+    "target_ref": "Journal of radiation research · PMID:36634337 · PMC10036098 · Clonogenic assay, Table 1, Figs. 4–5, reported 12 h regression equations"
+  },
+  "biological_context": "Phosphorylated H2AX (γH2AX) is a sensitive biomarker of DNA double-strand breaks (DSBs). To assess the adverse effects of low-dose radiation (<50 mGy), γH2AX levels have typically been measured in human lymphocytes within 30 min of computed tomography (CT) examinations.",
+  "biological_context_ko": "초기 신호가 같아도 수복률에 따라 잔여 신호가 달라지는 반례를 구성했다. 12시간 두 구간 회귀식이 같은 예측을 내는 조건을 계산했다. 고선량 회귀계수는 더 음수이고 절댓값은 더 크다.",
+  "mathematical_statement": "However, in the presence of DSB repair, it remains unclear whether γH2AX levels within 30 min of irradiation completely reflect biological effects.",
+  "equations": [
+    "ln SF=−αD−βD². 초점 수와 형광 강도의 두 회귀선 교점은 각각 x=28/33, 58/57이다."
+  ],
+  "open_question": "However, in the presence of DSB repair, it remains unclear whether γH2AX levels within 30 min of irradiation completely reflect biological effects.",
+  "open_question_ko": "수복이 진행될 때 30분 이내의 γH2AX 신호가 이후의 방사선 생물학적 효과를 모두 나타내는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기 신호 2에서 한 시간 단위의 감소율이 ln 2와 ln 4이면 그 뒤의 신호는 1과 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RepairReadoutTiming.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RepairReadoutTiming.lean"
+    ],
+    "certificate_script": "certificates/optimal-timing-h2ax-predict-1093jrrrrac096/verify.py",
+    "certificate_json": "certificates/optimal-timing-h2ax-predict-1093jrrrrac096/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, in the presence of DSB repair, it remains unclear whether γH2AX levels within 30 min of irradiation completely reflect biological effects.",
+      "label_ko": "수복이 진행될 때 30분 이내의 γH2AX 신호가 이후의 방사선 생물학적 효과를 모두 나타내는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "초기 신호가 같아도 수복률에 따라 잔여 신호가 달라지는 반례를 구성했다. 12시간 두 구간 회귀식이 같은 예측을 내는 조건을 계산했다. 고선량 회귀계수는 더 음수이고 절댓값은 더 크다. 세포별 초기 신호와 실제 생존의 공동분포, 수복 경로별 정보 손실과 표본 불확실성이 남는다. 지수 수복 반례만으로 실험계의 완전 예측 가능성을 판정할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포별 초기 신호와 실제 생존의 공동분포, 수복 경로별 정보 손실과 표본 불확실성이 남는다. 지수 수복 반례만으로 실험계의 완전 예측 가능성을 판정할 수 없다."
+    },
+    {
+      "id": "formal149",
+      "parent": "root",
+      "label": "RepairReadoutTiming",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RepairReadoutTiming.lean",
+      "note": "세포주의 로그 생존식 예, B16F0 곡선의 양수 구간, 두 교점, 기울기 비교, 수복률별 신호 순서 및 단일 예측함수의 모순."
+    },
+    {
+      "id": "check149",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-timing-h2ax-predict-1093jrrrrac096/verify.py",
+      "note": "표 1 세 곡선의 일곱 선량 전부, 극점과 두 판독의 회귀식 접점, 기준점 불일치와 동일한 초기값의 예."
+    },
+    {
+      "id": "analysis149",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "초기 신호가 같아도 수복률에 따라 잔여 신호가 달라지는 반례를 구성했다. 12시간 두 구간 회귀식이 같은 예측을 내는 조건을 계산했다. 고선량 회귀계수는 더 음수이고 절댓값은 더 크다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1093/jrr/rrac096",
+    "upstream_url": "https://doi.org/10.1093/jrr/rrac096",
+    "note": "초기 신호가 같아도 수복률에 따라 잔여 신호가 달라지는 반례를 구성했다. 12시간 두 구간 회귀식이 같은 예측을 내는 조건을 계산했다. 고선량 회귀계수는 더 음수이고 절댓값은 더 크다. docs/TrackB149Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Seiya Takano et al. (2023), Optimal timing of a γH2AX analysis to predict cellular lethal damage in cultured tumor cell lines after exposure to diagnostic and therapeutic radiation doses, Journal of radiation research",
+      "authors": [
+        "Seiya Takano",
+        "Yuta Shibamoto",
+        "Zhen Wang",
+        "Takuhito Kondo",
+        "Shingo Hashimoto"
+      ],
+      "year": 2023,
+      "doi": "10.1093/jrr/rrac096",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/jrr/rrac096",
+      "target_ref": "Journal of radiation research · PMID:36634337"
+    },
+    "original_question": "However, in the presence of DSB repair, it remains unclear whether γH2AX levels within 30 min of irradiation completely reflect biological effects.",
+    "original_statement": "However, in the presence of DSB repair, it remains unclear whether γH2AX levels within 30 min of irradiation completely reflect biological effects.",
+    "location": "PMC10036098 · Clonogenic assay, Table 1, Figs. 4–5, reported 12 h regression equations",
+    "scope": "초기 30분 이내의 손상 판독과 수복 후 생존, 세 세포주의 선형·이차 곡선과 시간별 두 판독, 저선량·고선량의 공통 경계 및 예측 적합성.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036098/",
+    "source_sha256": "59e67b58bf388aa52a4820a6c5e3df3247f6afa161ba59b8187aff7fa412daa2",
+    "impact": {
+      "citations": 8,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/36634337"
+    },
+    "analysis": "docs/TrackB149Analysis_v1.0.0.md",
+    "remaining": "세포별 초기 신호와 실제 생존의 공동분포, 수복 경로별 정보 손실과 표본 불확실성이 남는다. 지수 수복 반례만으로 실험계의 완전 예측 가능성을 판정할 수 없다.",
+    "formal_scope": "세포주의 로그 생존식 예, B16F0 곡선의 양수 구간, 두 교점, 기울기 비교, 수복률별 신호 순서 및 단일 예측함수의 모순.",
+    "certificate_scope": "표 1 세 곡선의 일곱 선량 전부, 극점과 두 판독의 회귀식 접점, 기준점 불일치와 동일한 초기값의 예.",
+    "study_type": "발표된 적합식의 일관성 감사와 수복 모형에 한정한 추가 반례.",
+    "reasoning": "초기 신호가 같아도 수복률에 따라 잔여 신호가 달라지는 반례를 구성했다. 12시간 두 구간 회귀식이 같은 예측을 내는 조건을 계산했다. 고선량 회귀계수는 더 음수이고 절댓값은 더 크다."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "optimization-real-time-control-laser-6jcma200812027",
+  "title": "Optimization and real-time control for laser treatment of heterogeneous soft tissues",
+  "title_ko": "종양과 정상조직 경계에서 치료 목표를 동시에 만족할 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Feng Y et al. (2009), Optimization and real-time control for laser treatment of heterogeneous soft tissues, Computer methods in applied mechanics and engineering",
+    "authors": [
+      "Feng Y",
+      "Fuentes D",
+      "Hawkins A",
+      "Bass JM",
+      "Rylander MN"
+    ],
+    "year": 2009,
+    "doi": "10.1016/j.cma.2008.12.027",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cma.2008.12.027",
+    "target_ref": "Computer methods in applied mechanics and engineering · PMID:20485457 · PMC2871336 · §2 equations (1)–(4), Fig. 1, calibration and (9)–(11)"
+  },
+  "biological_context": "Predicting the outcome of thermotherapies in cancer treatment requires an accurate characterization of the bioheat transfer processes in soft tissues. Due to the biological and structural complexity of tumor (soft tissue) composition and vasculature, it is often very difficult to obtain reliable tissue properties that is one of the key factors for the accurate treatment outcome prediction.",
+  "biological_context_ko": "같은 온도장을 내는 계수족을 구성했다. 두 목표가 충돌할 정확한 경계 조건과 단면에서의 최소 제곱오차를 구했다. 식 (2)의 불가능성에는 공통 경계와 양의 목표 차가 필요하다.",
+  "mathematical_statement": "Due to the biological and structural complexity of tumor (soft tissue) composition and vasculature, it is often very difficult to obtain reliable tissue properties that is one of the key factors for the accurate treatment outcome prediction. Efficient algorithms employing in vivo thermal measurements to determine heterogeneous thermal tissues properties in conjunction with a detailed sensitivity analysis can produce essential information for model development and optimal control.",
+  "equations": [
+    "δω=div(δk∇u)/(c_b(u−u_a)), 접경부 비용 하한 (D_C−D_H)³/(24L)."
+  ],
+  "open_question": "Efficient algorithms employing in vivo thermal measurements to determine heterogeneous thermal tissues properties in conjunction with a detailed sensitivity analysis can produce essential information for model development and optimal control.",
+  "open_question_ko": "온도 측정만으로 조직마다 다른 열전도와 관류를 알아내고 종양·정상부의 다른 손상 목표를 달성할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "g=1/2일 때 (μa,μs)=(1,6),(1/2,15)는 모두 μaμtr=4다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThermalInterfaceGap.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThermalInterfaceGap.lean"
+    ],
+    "certificate_script": "certificates/optimization-real-time-control-laser-6jcma200812027/verify.py",
+    "certificate_json": "certificates/optimization-real-time-control-laser-6jcma200812027/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Efficient algorithms employing in vivo thermal measurements to determine heterogeneous thermal tissues properties in conjunction with a detailed sensitivity analysis can produce essential information for model development and optimal control.",
+      "label_ko": "온도 측정만으로 조직마다 다른 열전도와 관류를 알아내고 종양·정상부의 다른 손상 목표를 달성할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "같은 온도장을 내는 계수족을 구성했다. 두 목표가 충돌할 정확한 경계 조건과 단면에서의 최소 제곱오차를 구했다. 식 (2)의 불가능성에는 공통 경계와 양의 목표 차가 필요하다. 실측 가열 이력에서 허용계수의 식별·안정성, 실제 열방정식으로 도달 가능한 최적 손상장 및 실시간 제어 오차가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 가열 이력에서 허용계수의 식별·안정성, 실제 열방정식으로 도달 가능한 최적 손상장 및 실시간 제어 오차가 남는다."
+    },
+    {
+      "id": "formal149",
+      "parent": "root",
+      "label": "ThermalInterfaceGap",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ThermalInterfaceGap.lean",
+      "note": "물성 동시 변화의 소거, 구형 예의 다항식 항등식, 두 광학 계수쌍, 일차원 폐포에서의 임계값 비교와 비용 부등식."
+    },
+    {
+      "id": "check149",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimization-real-time-control-laser-6jcma200812027/verify.py",
+      "note": "섭동의 경계 플럭스와 내부 잔차, 민감도 행렬의 퇴화 사례, 광원 계수 및 선형 경사 비용의 정확한 적분."
+    },
+    {
+      "id": "analysis149",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB149Analysis_v1.0.0.md",
+      "note": "같은 온도장을 내는 계수족을 구성했다. 두 목표가 충돌할 정확한 경계 조건과 단면에서의 최소 제곱오차를 구했다. 식 (2)의 불가능성에는 공통 경계와 양의 목표 차가 필요하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.cma.2008.12.027",
+    "upstream_url": "https://doi.org/10.1016/j.cma.2008.12.027",
+    "note": "같은 온도장을 내는 계수족을 구성했다. 두 목표가 충돌할 정확한 경계 조건과 단면에서의 최소 제곱오차를 구했다. 식 (2)의 불가능성에는 공통 경계와 양의 목표 차가 필요하다. docs/TrackB149Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Feng Y et al. (2009), Optimization and real-time control for laser treatment of heterogeneous soft tissues, Computer methods in applied mechanics and engineering",
+      "authors": [
+        "Feng Y",
+        "Fuentes D",
+        "Hawkins A",
+        "Bass JM",
+        "Rylander MN"
+      ],
+      "year": 2009,
+      "doi": "10.1016/j.cma.2008.12.027",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.cma.2008.12.027",
+      "target_ref": "Computer methods in applied mechanics and engineering · PMID:20485457"
+    },
+    "original_question": "Efficient algorithms employing in vivo thermal measurements to determine heterogeneous thermal tissues properties in conjunction with a detailed sensitivity analysis can produce essential information for model development and optimal control.",
+    "original_statement": "Due to the biological and structural complexity of tumor (soft tissue) composition and vasculature, it is often very difficult to obtain reliable tissue properties that is one of the key factors for the accurate treatment outcome prediction. Efficient algorithms employing in vivo thermal measurements to determine heterogeneous thermal tissues properties in conjunction with a detailed sensitivity analysis can produce essential information for model development and optimal control.",
+    "location": "PMC2871336 · §2 equations (1)–(4), Fig. 1, calibration and (9)–(11)",
+    "scope": "연속 손상장, 두 영역의 거의 모든 점에서의 기준, 목표와 최적화 비용 사이의 관계, 온도 측정에 의한 비균질 물성 추정과 제어 한계를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2871336/",
+    "source_sha256": "885ff23a2705ea1f8dd5ec67b3a212fd12731182e38be3c7e98cf182da5d163d",
+    "impact": {
+      "citations": 8,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/20485457"
+    },
+    "analysis": "docs/TrackB149Analysis_v1.0.0.md",
+    "remaining": "실측 가열 이력에서 허용계수의 식별·안정성, 실제 열방정식으로 도달 가능한 최적 손상장 및 실시간 제어 오차가 남는다.",
+    "formal_scope": "물성 동시 변화의 소거, 구형 예의 다항식 항등식, 두 광학 계수쌍, 일차원 폐포에서의 임계값 비교와 비용 부등식.",
+    "certificate_scope": "섭동의 경계 플럭스와 내부 잔차, 민감도 행렬의 퇴화 사례, 광원 계수 및 선형 경사 비용의 정확한 적분.",
+    "study_type": "비식별성 구성 및 논문의 연속성 논거 정밀화.",
+    "reasoning": "같은 온도장을 내는 계수족을 구성했다. 두 목표가 충돌할 정확한 경계 조건과 단면에서의 최소 제곱오차를 구했다. 식 (2)의 불가능성에는 공통 경계와 양의 목표 차가 필요하다."
+  }
+}
