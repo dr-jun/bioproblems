@@ -1,0 +1,126 @@
+{
+  "id": "anti-angiogenic-drug-scheduling-41598018293185",
+  "title": "Anti-angiogenic drug scheduling optimisation with application to colorectal cancer",
+  "title_ko": "대장암 혈관 억제제의 시간 배치와 약물 노출",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "M Sturrock et al. (2018), Anti-angiogenic drug scheduling optimisation with application to colorectal cancer, Scientific reports",
+    "authors": [
+      "M Sturrock",
+      "I S Miller",
+      "G Kang",
+      "N Hannis Arba'ie",
+      "A C O'Farrell"
+    ],
+    "year": 2018,
+    "doi": "10.1038/s41598-018-29318-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-018-29318-5",
+    "target_ref": "Scientific reports · PMID:30046049 · PMC6060139 · Eqs. (1)–(8), two-compartment infusion expressions, Table 1, TS1 and TS2 · Europe PMC 인용 6회"
+  },
+  "biological_context": "Bevacizumab (bvz) is a first choice anti-angiogenic drug in oncology and is primarily administered in combination with chemotherapy. It has been hypothesized that anti-angiogenic drugs enhance efficacy of cytotoxic drugs by \"normalizing\" abnormal tumor vessels and improving drug penetration.",
+  "biological_context_ko": "병용 일정과 선행 일정에서 2구획 주입의 시점·누적량과 두 종양 사멸 법칙의 차이를 판정한다. 주입 전후, 겹치는 펄스, 중근, 무제거 조건 및 임상적 결론을 구분한다.",
+  "mathematical_statement": "Specifically, we have employed a mathematical model of vascular tumour growth which interrogates the impact of anti-angiogenic treatment and chemotherapeutic treatment on tumour volume.",
+  "equations": [
+    "I during infusion=(D/T)Σ A_j(1−exp(−a_j t))/a_j",
+    "AUC∞=D/(V_C k_e) for positive rates",
+    "f₂(X,Y)=X Y^p/(α^p+Y^p)"
+  ],
+  "open_question": "Nevertheless, the clinical relevance of this phenomenon is still unclear with several studies over recent years suggesting an opposing relationship.",
+  "open_question_ko": "병용 일정과 선행 일정에서 2구획 주입의 시점·누적량과 두 종양 사멸 법칙의 차이를 판정한다. 주입 전후, 겹치는 펄스, 중근, 무제거 조건 및 임상적 결론을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "loadAt 1 0=0 ∧ 0<loadAt 1 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColorectalInfusionOrder.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColorectalInfusionOrder.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/anti-angiogenic-drug-scheduling-41598018293185/verify.py",
+    "certificate_json": "certificates/anti-angiogenic-drug-scheduling-41598018293185/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Nevertheless, the clinical relevance of this phenomenon is still unclear with several studies over recent years suggesting an opposing relationship.",
+      "label_ko": "대장암 혈관 억제제의 시간 배치와 약물 노출",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB109Analysis_v1.0.0.md",
+      "note": "주입 순서를 바꾸어도 전체 혈중 노출량은 같지만 다른 약물과 겹치는 시간과 종양 사멸항은 달라질 수 있다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "주입과 소실의 미분식·연속 접합, 구간 면적 합과 엄격한 지연 감소, 두 잔차 계수의 합과 노출량 항등식.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ColorectalInfusionOrder.lean",
+      "note": "주입과 소실의 미분식·연속 접합, 구간 면적 합과 엄격한 지연 감소, 두 잔차 계수의 합과 노출량 항등식."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "근의 위치, 중근 극한, 두 구간의 적분, 짧은 주입 극한과 혈관 문턱.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/anti-angiogenic-drug-scheduling-41598018293185/certificate.json",
+      "note": "근의 위치, 중근 극한, 두 구간의 적분, 짧은 주입 극한과 혈관 문턱."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "주입 순서를 바꾸어도 전체 혈중 노출량은 같지만 다른 약물과 겹치는 시간과 종양 사멸항은 달라질 수 있다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB109Analysis_v1.0.0.md",
+      "note": "주입 순서를 바꾸어도 전체 혈중 노출량은 같지만 다른 약물과 겹치는 시간과 종양 사멸항은 달라질 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the registered question",
+      "label_ko": "결합된 비선형 종양 부피의 시간 순위, TS1·TS2 자료로 두 전달 모형을 식별하는 문제와 임상적 효과가 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "결합된 비선형 종양 부피의 시간 순위, TS1·TS2 자료로 두 전달 모형을 식별하는 문제와 임상적 효과가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-018-29318-5",
+    "upstream_url": "https://doi.org/10.1038/s41598-018-29318-5",
+    "note": "주입 순서를 바꾸어도 전체 혈중 노출량은 같지만 다른 약물과 겹치는 시간과 종양 사멸항은 달라질 수 있다. docs/TrackB109Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "병용 일정과 선행 일정에서 2구획 주입의 시점·누적량과 두 종양 사멸 법칙의 차이를 판정한다. 주입 전후, 겹치는 펄스, 중근, 무제거 조건 및 임상적 결론을 구분한다.",
+    "source_sha256": "4b9c86a2053c90f40222c3823f9c6201a1b8b574574af5f09d1826fa8ea583a3",
+    "equations_checked": "I during infusion=(D/T)Σ A_j(1−exp(−a_j t))/a_j|AUC∞=D/(V_C k_e) for positive rates|f₂(X,Y)=X Y^p/(α^p+Y^p)",
+    "finding": "식 (7)과 (8)은 서로 다른 전달 법칙이다. 문턱의 극한에서 정확히 경계에 있으면 비율은 1/2이다. 시뮬레이션의 순서 결론을 임의의 모수에 대한 정리로 확대하지 않았다.",
+    "original_status": "open",
+    "argument": "docs/TrackB109Analysis_v1.0.0.md",
+    "remaining": "결합된 비선형 종양 부피의 시간 순위, TS1·TS2 자료로 두 전달 모형을 식별하는 문제와 임상적 효과가 남는다."
+  }
+}
