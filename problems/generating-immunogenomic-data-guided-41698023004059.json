@@ -1,0 +1,153 @@
+{
+  "id": "generating-immunogenomic-data-guided-41698023004059",
+  "title": "Generating immunogenomic data-guided virtual patients using a QSP model to predict response of advanced NSCLC to PD-L1 inhibition",
+  "title_ko": "한정된 폐암 환자 자료로 가상 환자 집단을 맞추는 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "genomics",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Hanwen Wang et al. (2023), Generating immunogenomic data-guided virtual patients using a QSP model to predict response of advanced NSCLC to PD-L1 inhibition, NPJ precision oncology",
+    "authors": [
+      "Hanwen Wang",
+      "Theinmozhi Arulraj",
+      "Holly Kimko",
+      "Aleksander S Popel"
+    ],
+    "year": 2023,
+    "doi": "10.1038/s41698-023-00405-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41698-023-00405-9",
+    "target_ref": "NPJ precision oncology · PMID:37291190 · PMC10250344, virtual patient selection, equations (1)–(4), Figs. 3–4"
+  },
+  "biological_context": "Generating realistic virtual patients from a limited amount of patient data is one of the major challenges for quantitative systems pharmacology modeling in immuno-oncology. Quantitative systems pharmacology (QSP) is a mathematical modeling methodology that integrates mechanistic knowledge of biological systems to investigate dynamics in a whole system during disease progression and drug treatment.",
+  "biological_context_ko": "가상 환자 선택 확률이 실제 비율 분포를 정확히 재현할 필요충분조건을 구하고 확률을 1에서 자를 때 남는 오차를 계산했다. 인쇄식 (2)는 확률 상한과 지지집합을 함께 확인해야 한다. 최근접 이웃 개수와 실제 공간 차원은 구별한다.",
+  "mathematical_statement": "Generating realistic virtual patients from a limited amount of patient data is one of the major challenges for quantitative systems pharmacology modeling in immuno-oncology.",
+  "equations": [
+    "P(S=1∣M=r)=βρobs(r)/ρsim(r)",
+    "ρ(r)=N/VN(r)"
+  ],
+  "open_question": "Generating realistic virtual patients from a limited amount of patient data is one of the major challenges for quantitative systems pharmacology modeling in immuno-oncology.",
+  "open_question_ko": "적은 관측 자료로 실제 환자와 분포가 같은 가상 환자 집단을 생성할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "목표 질량 3/4, 모의 질량 1/4, β=1/3이면 선택 확률은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VirtualCohortOverlap.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VirtualCohortOverlap.lean"
+    ],
+    "certificate_script": "certificates/generating-immunogenomic-data-guided-41698023004059/verify.py",
+    "certificate_json": "certificates/generating-immunogenomic-data-guided-41698023004059/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Generating realistic virtual patients from a limited amount of patient data is one of the major challenges for quantitative systems pharmacology modeling in immuno-oncology.",
+      "label_ko": "적은 관측 자료로 실제 환자와 분포가 같은 가상 환자 집단을 생성할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "가상 환자 선택 확률이 실제 비율 분포를 정확히 재현할 필요충분조건을 구하고 확률을 1에서 자를 때 남는 오차를 계산했다. 실제 이웃 밀도 추정 오차, 작은 표본의 세 비율 공동 분포, 약물동태와 환자 반응의 외부 검증"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "VirtualCohortOverlap",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VirtualCohortOverlap.lean",
+      "note": "허용 상한, 유일한 선택 함수, 유한 집단의 부분집합별 질량 복원, 지지집합 누락과 잘림 반례"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/generating-immunogenomic-data-guided-41698023004059/verify.py",
+      "note": "두 점 모형의 최대 선택률과 총변동거리, 표본 수 정규화와 거리 차원 점검"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "가상 환자 선택 확률이 실제 비율 분포를 정확히 재현할 필요충분조건을 구하고 확률을 1에서 자를 때 남는 오차를 계산했다. 인쇄식 (2)는 확률 상한과 지지집합을 함께 확인해야 한다. 최근접 이웃 개수와 실제 공간 차원은 구별한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 이웃 밀도 추정 오차, 작은 표본의 세 비율 공동 분포, 약물동태와 환자 반응의 외부 검증"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41698-023-00405-9",
+    "upstream_url": "https://doi.org/10.1038/s41698-023-00405-9",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 가상 환자 선택 확률이 실제 비율 분포를 정확히 재현할 필요충분조건을 구하고 확률을 1에서 자를 때 남는 오차를 계산했다. 실제 이웃 밀도 추정 오차, 작은 표본의 세 비율 공동 분포, 약물동태와 환자 반응의 외부 검증 docs/TrackB93Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Hanwen Wang et al. (2023), Generating immunogenomic data-guided virtual patients using a QSP model to predict response of advanced NSCLC to PD-L1 inhibition, NPJ precision oncology",
+      "authors": [
+        "Hanwen Wang",
+        "Theinmozhi Arulraj",
+        "Holly Kimko",
+        "Aleksander S Popel"
+      ],
+      "year": 2023,
+      "doi": "10.1038/s41698-023-00405-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41698-023-00405-9",
+      "target_ref": "NPJ precision oncology · PMID:37291190"
+    },
+    "original_question": "Generating realistic virtual patients from a limited amount of patient data is one of the major challenges for quantitative systems pharmacology modeling in immuno-oncology.",
+    "original_statement": "Generating realistic virtual patients from a limited amount of patient data is one of the major challenges for quantitative systems pharmacology modeling in immuno-oncology.",
+    "location": "PMC10250344, virtual patient selection, equations (1)–(4), Figs. 3–4",
+    "scope": "세 면역세포 비율의 결합 분포, 실제 추정에 사용한 최근접 이웃 5–10개, 선택 확률, 개인별 약물동태와 임상 결과 예측을 구분한다.",
+    "original_record_sha256": "5b4dbaebc97e0c8eba04d783d0bff13209e2aaaece3b46d70a65976b01a31dd9",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250344/",
+    "source_sha256": "c00635010c9ba554364a56227b882b00e9a64e99296507f6a192f3a253637bb2",
+    "impact": {
+      "citations": 29,
+      "rcr": 2.3089583073425235,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=37291190"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB93Analysis_v1.0.0.md",
+    "remaining": "실제 이웃 밀도 추정 오차, 작은 표본의 세 비율 공동 분포, 약물동태와 환자 반응의 외부 검증",
+    "formal_scope": "허용 상한, 유일한 선택 함수, 유한 집단의 부분집합별 질량 복원, 지지집합 누락과 잘림 반례",
+    "certificate_scope": "두 점 모형의 최대 선택률과 총변동거리, 표본 수 정규화와 거리 차원 점검",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "표지량의 실제 분포를 P, 모의 분포를 Q라 하자. 표지량에만 의존하는 선택 함수 a∈[0,1]과 평균 선택률 β>0을 사용한다. 모든 가측집합 A에 대해 ∫A a dQ=βP(A)여야 하고 이 조건으로 충분하다. 따라서 P가 Q에 대해 절대연속이고 dP/dQ가 본질적으로 유계여야 한다. 역으로 0<β≤1/ess sup(dP/dQ)이면 a=βdP/dQ가 성립하며 Q가 거의 모든 곳에서 이를 유일하게 정한다. 양쪽 밀도가 모두 0인 곳은 0으로 정해도 된다. Q만 0인 곳에 양의 목표 질량이 있으면 불가능하다.\nP=(3/4,1/4), Q=(1/4,3/4)에서는 최대 허용률이 1/3이다. β=1을 택하고 확률을 1에서 자르면 선택 질량은 (1/4,1/4), 정규화 결과는 (1/2,1/2)가 되어 총변동거리는 1/4이다. 이 예가 원 논문의 실제 최적화 결과였다고 추정하지 않는다.\n세 비율을 함께 쓰면 유클리드 공의 부피는 4πr³/3이다. 이웃 수 k를 바꿔도 차원은 3이다. 표본 수 n이 다르면 밀도 근사 k/(nV)에서 n 비율은 상수 β에 흡수할 수 있다. 반면 k를 공간 차원으로 쓰면 반경의 거듭제곱이 바뀌어 상수 보정으로는 일반적으로 회복되지 않는다. r=1,2에서 올바른 부피비는 8이고 k=5라면 32다. 선택은 같은 표지량 안의 조건부분포를 그대로 두므로 관측되지 않은 치료 반응까지 일치시키지는 않는다.",
+    "audit": "인쇄식 (2)는 확률 상한과 지지집합을 함께 확인해야 한다. 최근접 이웃 개수와 실제 공간 차원은 구별한다.",
+    "summary": "가상 환자 선택 확률이 실제 비율 분포를 정확히 재현할 필요충분조건을 구하고 확률을 1에서 자를 때 남는 오차를 계산했다."
+  }
+}

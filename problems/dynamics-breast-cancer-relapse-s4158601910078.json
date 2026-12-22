@@ -1,0 +1,155 @@
+{
+  "id": "dynamics-breast-cancer-relapse-s4158601910078",
+  "title": "Dynamics of breast-cancer relapse reveal late-recurring ER-positive genomic subgroups",
+  "title_ko": "유방암의 국소 재발과 원격 전이 경로별 위험",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Oscar M Rueda et al. (2019), Dynamics of breast-cancer relapse reveal late-recurring ER-positive genomic subgroups, Nature",
+    "authors": [
+      "Oscar M Rueda",
+      "Stephen-John Sammut",
+      "Jose A Seoane",
+      "Suet-Feung Chin",
+      "Jennifer L Caswell-Jin"
+    ],
+    "year": 2019,
+    "doi": "10.1038/s41586-019-1007-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41586-019-1007-8",
+    "target_ref": "Nature · PMID:30867590 · PMC6647838, Methods, transition probabilities, all 23 displays and Fig. 4"
+  },
+  "biological_context": "The rates and routes of lethal systemic spread in breast cancer are poorly understood owing to a lack of molecularly characterized patient cohorts with long-term, detailed follow-up data. Long-term follow-up is especially important for those with oestrogen-receptor (ER)-positive breast cancers, which can recur up to two decades after initial diagnosis1-6.",
+  "biological_context_ko": "수술 뒤 발생 가능한 열두 경로가 전체 확률을 한 번씩만 나누는 이유와 다른 사망 원인을 무시할 때의 편향을 밝혔다. 후속 확률 일부에서 공변량 표시가 생략된다. 경로별로 갱신한다는 본문에 따라 계산하며 고정 공변량을 강제하지 않았다.",
+  "mathematical_statement": "The rates and routes of lethal systemic spread in breast cancer are poorly understood owing to a lack of molecularly characterized patient cohorts with long-term, detailed follow-up data.",
+  "equations": [
+    "Sᵢ(s,t)=exp(−∫ₜˢΣⱼλᵢⱼ)",
+    "πLD,C(u,t)=∫ₜᵘ λLD(s)πDC(u−s,0)SL(s,t)ds"
+  ],
+  "open_question": "The rates and routes of lethal systemic spread in breast cancer are poorly understood owing to a lack of molecularly characterized patient cohorts with long-term, detailed follow-up data.",
+  "open_question_ko": "유방암에서 치명적인 원격 전이가 어떤 경로와 속도로 발생하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "수술 상태의 잔류·직접 사망·두 재발 경로에 각 1/4을 두고 다른 사망을 0으로 두면 합은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RelapseClockReset.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RelapseClockReset.lean"
+    ],
+    "certificate_script": "certificates/dynamics-breast-cancer-relapse-s4158601910078/verify.py",
+    "certificate_json": "certificates/dynamics-breast-cancer-relapse-s4158601910078/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The rates and routes of lethal systemic spread in breast cancer are poorly understood owing to a lack of molecularly characterized patient cohorts with long-term, detailed follow-up data.",
+      "label_ko": "유방암에서 치명적인 원격 전이가 어떤 경로와 속도로 발생하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "수술 뒤 발생 가능한 열두 경로가 전체 확률을 한 번씩만 나누는 이유와 다른 사망 원인을 무시할 때의 편향을 밝혔다. 환자별 위험률과 공변량의 추정, 아형과 전이 장기별 경로의 실제 빈도 및 장기 예후"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RelapseClockReset",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RelapseClockReset.lean",
+      "note": "후속 경로의 확률 합, 유한 혼합에서 조건부 합 보존, 경쟁 위험에 따른 밀도 비교"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamics-breast-cancer-relapse-s4158601910078/verify.py",
+      "note": "경로 분할과 유방암 사망 합산, 상수 위험률에서 두 단계의 중근 극한과 세 단계 합성곱"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "수술 뒤 발생 가능한 열두 경로가 전체 확률을 한 번씩만 나누는 이유와 다른 사망 원인을 무시할 때의 편향을 밝혔다. 후속 확률 일부에서 공변량 표시가 생략된다. 경로별로 갱신한다는 본문에 따라 계산하며 고정 공변량을 강제하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "환자별 위험률과 공변량의 추정, 아형과 전이 장기별 경로의 실제 빈도 및 장기 예후"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41586-019-1007-8",
+    "upstream_url": "https://doi.org/10.1038/s41586-019-1007-8",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 수술 뒤 발생 가능한 열두 경로가 전체 확률을 한 번씩만 나누는 이유와 다른 사망 원인을 무시할 때의 편향을 밝혔다. 환자별 위험률과 공변량의 추정, 아형과 전이 장기별 경로의 실제 빈도 및 장기 예후 docs/TrackB93Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Oscar M Rueda et al. (2019), Dynamics of breast-cancer relapse reveal late-recurring ER-positive genomic subgroups, Nature",
+      "authors": [
+        "Oscar M Rueda",
+        "Stephen-John Sammut",
+        "Jose A Seoane",
+        "Suet-Feung Chin",
+        "Jennifer L Caswell-Jin"
+      ],
+      "year": 2019,
+      "doi": "10.1038/s41586-019-1007-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41586-019-1007-8",
+      "target_ref": "Nature · PMID:30867590"
+    },
+    "original_question": "The rates and routes of lethal systemic spread in breast cancer are poorly understood owing to a lack of molecularly characterized patient cohorts with long-term, detailed follow-up data.",
+    "original_statement": "The rates and routes of lethal systemic spread in breast cancer are poorly understood owing to a lack of molecularly characterized patient cohorts with long-term, detailed follow-up data.",
+    "location": "PMC6647838, Methods, transition probabilities, all 23 displays and Fig. 4",
+    "scope": "다섯 상태의 준마르코프 모형에서 수술·국소 재발·원격 재발 뒤의 새 시간 원점, 유방암 및 타 원인 사망, 추적 중 공변량과 소집단별 추정, 전이 장기와 재발 순서를 포함한다.",
+    "original_record_sha256": "2d62246eee71f6f1d8a8022fea5546dbd921c917b5a2ea0950522383f0b65476",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6647838/",
+    "source_sha256": "636163a36db7745a5d6ed8b06654ba274f9651ab533109922c0afd6de2e924b2",
+    "impact": {
+      "citations": 320,
+      "rcr": 10.029650681827388,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30867590"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB93Analysis_v1.0.0.md",
+    "remaining": "환자별 위험률과 공변량의 추정, 아형과 전이 장기별 경로의 실제 빈도 및 장기 예후",
+    "formal_scope": "후속 경로의 확률 합, 유한 혼합에서 조건부 합 보존, 경쟁 위험에 따른 밀도 비교",
+    "certificate_scope": "경로 분할과 유방암 사망 합산, 상수 위험률에서 두 단계의 중근 극한과 세 단계 합성곱",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "수술 S, 국소 재발 L, 원격 재발 D, 암 사망 C와 다른 사망 O를 사용한다. 음이 아닌 국소 적분 가능 위험률의 합을 h라 하자. 대기 생존함수는 시작 시 1이고 거의 모든 시점에서 도함수가 −hSᵢ이다. 따라서 각 상태에 남는 확률과 최초 도착지별 적분의 합은 1이다. 첫 이동이 발생한 시점과 이력을 조건으로 남은 시간에 대해 같은 계산을 반복한다. D부터 세 갈래, L부터 자기 자신과 직접 사망 둘과 D 경유 셋으로 여섯 갈래, 수술부터 자기 자신과 직접 사망 둘과 D 경유 셋과 L 경유 여섯으로 열두 갈래다. 각 적분 안의 잔여 확률 합이 1이고 모든 항이 비음수이므로 합산 순서를 바꾸어도 보존된다. 시간 폭 0에서는 이동 경로의 확률이 모두 0이다.\n암 사망으로 끝나는 네 경로는 SC, SDC, SLC, SLDC이다. 개별 경로를 주변확률의 단순 곱으로 놓는 대신 재발 때마다 시계와 공변량을 다시 설정해 적분한다. 두 연속 구획의 상수 이탈률이 a,b이고 첫 구획에서 둘째로 전부 이동하면 중간 점유율은 a(exp(−bt)−exp(−at))/(a−b)이다. a=b에서는 at exp(−at)로 연장한다. 단일 구획의 경쟁 사망률 c>0을 빼면 암 사망의 누적 확률이 ∫₀ᵗ a exp(−as)(1−exp(−cs))ds만큼 커진다. a,t가 양수일 때 엄격하다. 이는 모형 내 분해이며 특정 코호트의 실제 위험률을 대신하지 않는다.",
+    "audit": "후속 확률 일부에서 공변량 표시가 생략된다. 경로별로 갱신한다는 본문에 따라 계산하며 고정 공변량을 강제하지 않았다.",
+    "summary": "수술 뒤 발생 가능한 열두 경로가 전체 확률을 한 번씩만 나누는 이유와 다른 사망 원인을 무시할 때의 편향을 밝혔다."
+  }
+}

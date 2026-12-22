@@ -1,0 +1,154 @@
+{
+  "id": "quadra-stable-dynamics-p53-0cells12071085",
+  "title": "Quadra-Stable Dynamics of p53 and PTEN in the DNA Damage Response",
+  "title_ko": "종양세포의 DNA 손상 후 p53과 PTEN이 정하는 네 가지 세포 운명",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Shantanu Gupta et al. (2023), Quadra-Stable Dynamics of p53 and PTEN in the DNA Damage Response, Cells",
+    "authors": [
+      "Shantanu Gupta",
+      "Pritam Kumar Panda",
+      "Daner A Silveira",
+      "Rajeev Ahuja",
+      "Ronaldo F Hashimoto"
+    ],
+    "year": 2023,
+    "doi": "10.3390/cells12071085",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/cells12071085",
+    "target_ref": "Cells · PMID:37048159 · PMC10093226, Table S1 p. 2, sections 2.1, 3.2–3.7 and Figs. 2–6"
+  },
+  "biological_context": "Cell fate determination is a complex process that is frequently described as cells traveling on rugged pathways, beginning with DNA damage response (DDR). Tumor protein p53 (p53) and phosphatase and tensin homolog (PTEN) are two critical players in this process.",
+  "biological_context_ko": "손상 입력을 켠 원래 모형의 고정점 네 개를 모두 찾았다. p53을 끄면 고정점이 없고 켜면 다섯 개가 되어 고정점과 표현형을 구별해야 한다. 그림 5의 표현형 설명을 고정점 개수로 그대로 해석할 수 없다. 고정점이 없는 경우를 증식 고정점으로 세지 않았다.",
+  "mathematical_statement": "Although both of these proteins are known to be key cell fate regulators, the exact mechanism by which they collaborate in the DDR remains unknown.",
+  "equations": [
+    "p53=ATM∨(¬Mdm2∧AMPK∧¬hTERT)",
+    "PTEN=¬miR221∧(ATM∨p53K)∧¬WWP1",
+    "AKT=¬PTEN∨mTOR2"
+  ],
+  "open_question": "Although both of these proteins are known to be key cell fate regulators, the exact mechanism by which they collaborate in the DDR remains unknown.",
+  "open_question_ko": "DNA 손상을 받은 종양세포에서 p53과 PTEN은 세포 운명을 어떻게 함께 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "p53이 켜지고 Sirt1과 p53-K가 꺼져 있으면 p53-A의 갱신값은 참이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourDamageFates.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourDamageFates.lean"
+    ],
+    "certificate_script": "certificates/quadra-stable-dynamics-p53-0cells12071085/verify.py",
+    "certificate_json": "certificates/quadra-stable-dynamics-p53-0cells12071085/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although both of these proteins are known to be key cell fate regulators, the exact mechanism by which they collaborate in the DDR remains unknown.",
+      "label_ko": "DNA 손상을 받은 종양세포에서 p53과 PTEN은 세포 운명을 어떻게 함께 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "손상 입력을 켠 원래 모형의 고정점 네 개를 모두 찾았다. p53을 끄면 고정점이 없고 켜면 다섯 개가 되어 고정점과 표현형을 구별해야 한다. 비동기 전이의 닫힌 주기와 도달확률, 초기조건에 따른 표현형 비율 및 실험 결과와의 일치"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumourDamageFates",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourDamageFates.lean",
+      "note": "p53 결손에서 고정점이 불가능한 논리 연쇄, AKT와 mTORC2의 자기유지 조건과 추가 상태의 문턱"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quadra-stable-dynamics-p53-0cells12071085/verify.py",
+      "note": "표 S1의 29개 규칙, 두 입력 조건에서 각각 단일 고정 58개와 이중 고정 1,624개 전수 검사"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "손상 입력을 켠 원래 모형의 고정점 네 개를 모두 찾았다. p53을 끄면 고정점이 없고 켜면 다섯 개가 되어 고정점과 표현형을 구별해야 한다. 그림 5의 표현형 설명을 고정점 개수로 그대로 해석할 수 없다. 고정점이 없는 경우를 증식 고정점으로 세지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "비동기 전이의 닫힌 주기와 도달확률, 초기조건에 따른 표현형 비율 및 실험 결과와의 일치"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/cells12071085",
+    "upstream_url": "https://doi.org/10.3390/cells12071085",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 손상 입력을 켠 원래 모형의 고정점 네 개를 모두 찾았다. p53을 끄면 고정점이 없고 켜면 다섯 개가 되어 고정점과 표현형을 구별해야 한다. 비동기 전이의 닫힌 주기와 도달확률, 초기조건에 따른 표현형 비율 및 실험 결과와의 일치 docs/TrackB93Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Shantanu Gupta et al. (2023), Quadra-Stable Dynamics of p53 and PTEN in the DNA Damage Response, Cells",
+      "authors": [
+        "Shantanu Gupta",
+        "Pritam Kumar Panda",
+        "Daner A Silveira",
+        "Rajeev Ahuja",
+        "Ronaldo F Hashimoto"
+      ],
+      "year": 2023,
+      "doi": "10.3390/cells12071085",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/cells12071085",
+      "target_ref": "Cells · PMID:37048159"
+    },
+    "original_question": "Although both of these proteins are known to be key cell fate regulators, the exact mechanism by which they collaborate in the DDR remains unknown.",
+    "original_statement": "Although both of these proteins are known to be key cell fate regulators, the exact mechanism by which they collaborate in the DDR remains unknown.",
+    "location": "PMC10093226, Table S1 p. 2, sections 2.1, 3.2–3.7 and Figs. 2–6",
+    "scope": "입력 유무, 29개 노드의 비동기 갱신, 단일·이중 고정 섭동, 고정점과 가능한 주기, 표현형 선택 확률 및 관측과의 비교를 구분한다.",
+    "original_record_sha256": "e46ab98f6ddca47db680cf8e19f57d7b237abc914b3169c2fdc95d9809d58436",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10093226/",
+    "source_sha256": "69505b2b6084496bb22fce32e5976cb69674ad6e48abe4b7873de29ba8b168b0",
+    "impact": {
+      "citations": 15,
+      "rcr": 1.3928623541071776,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=37048159"
+    },
+    "bucket": "stem_cell",
+    "supplement_sha256": "47df818192c45d8213e653a90537c570524ad17c27ff5540d64087aa12bcc270",
+    "analysis": "docs/TrackB93Analysis_v1.0.0.md",
+    "remaining": "비동기 전이의 닫힌 주기와 도달확률, 초기조건에 따른 표현형 비율 및 실험 결과와의 일치",
+    "formal_scope": "p53 결손에서 고정점이 불가능한 논리 연쇄, AKT와 mTORC2의 자기유지 조건과 추가 상태의 문턱",
+    "certificate_scope": "표 S1의 29개 규칙, 두 입력 조건에서 각각 단일 고정 58개와 이중 고정 1,624개 전수 검사",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "표 S1의 AMPK/MAPK와 AMPK-MAPK, mTOR1/2와 mTORC1/2는 각각 같은 노드로 읽었다. 입력 외 29개 노드 중 ATM, p53, p53-A, p53-K, p21, Myc, E2F1, PTEN, AKT, mTORC1, mTORC2 열한 항에 대한 2¹¹개 값을 정한다. 나머지 규칙은 인증서의 순서로 단 한 번 결정된다. 고정된 노드에는 지정값을 대입하고 열한 항이 자기 규칙과 일치하는 경우만 남긴다. 모든 고정점은 이 중 하나로 투영되고 같은 투영의 나머지 값은 유일하다. 비동기 단일 노드 갱신의 정지점은 이 연립 논리식의 해와 같다.\n손상 없음에서는 고정점 하나, 손상 있음에서는 네 개다. 손상 시 p53과 PTEN은 모두 켜진다. p53-A와 p21이 켜진 두 경우는 mTORC1/2의 꺼짐과 켜짐으로 갈린다. p53-K와 Caspase가 켜진 두 경우는 ULK1의 켜짐과 꺼짐으로 갈린다. PTEN을 끄면 Caspase가 켜진 고정점 하나가 남고 PTEN을 켜면 야생형 네 점이 모두 돌아온다.\n손상이 있고 p53을 0으로 고정하면 K=0, INP1=A이고 A=¬Sirt1∧¬A이므로 Sirt1=E2F1=1, A=Wip1=0이 강제된다. 그러면 ATM=AMPK=1, Cdc25=0, RB=1, Myc=0이라서 E2F1=0이라는 모순이다. 반대로 p53을 1로 고정하면 원래 네 해와 표 S1 순서의 추가 해 00111101110000100010011100000가 있다. 이 해에서는 ATM과 PTEN이 모두 꺼진다. 두 경우의 보정된 수는 각각 0과 5이다. 비동기 궤도에서 증식이 관측되거나 여러 해가 하나의 표현형에 속할 가능성은 별개로 남는다.",
+    "audit": "그림 5의 표현형 설명을 고정점 개수로 그대로 해석할 수 없다. 고정점이 없는 경우를 증식 고정점으로 세지 않았다.",
+    "summary": "손상 입력을 켠 원래 모형의 고정점 네 개를 모두 찾았다. p53을 끄면 고정점이 없고 켜면 다섯 개가 되어 고정점과 표현형을 구별해야 한다."
+  }
+}

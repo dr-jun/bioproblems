@@ -1,0 +1,149 @@
+{
+  "id": "quantitative-systems-pharmacology-mode-101111cts12636",
+  "title": "Quantitative Systems Pharmacology Model of Chimeric Antigen Receptor T-Cell Therapy",
+  "title_ko": "백혈병 치료에서 기억 T세포의 생성과 염증 신호",
+  "discipline": "immunology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Deni Hardiansyah & Chee Meng Ng (2019), Quantitative Systems Pharmacology Model of Chimeric Antigen Receptor T-Cell Therapy, Clinical and translational science",
+    "authors": [
+      "Deni Hardiansyah",
+      "Chee Meng Ng"
+    ],
+    "year": 2019,
+    "doi": "10.1111/cts.12636",
+    "arxiv": null,
+    "url": "https://doi.org/10.1111/cts.12636",
+    "target_ref": "Clinical and translational science · PMID:30990958 · PMC6662387, CTS-12-343-s001.docx, supplementary equations (1)–(9), especially (5),(7)"
+  },
+  "biological_context": "Chimeric antigen receptor T-cell (CART) therapy is a new and promising cancer therapy. However, severe toxicity due to cytokine release syndrome (CRS) in CART-treated patients highlighted the possible danger of this new therapy.",
+  "biological_context_ko": "기억 T세포 초기량이 0일 때 인쇄된 전환식으로는 기억세포가 처음 생길 수 없음을 보이고 세포 수가 보존되도록 바로잡았다. 보충식 (7)의 aE 곱에 기억형 M이 들어가 식 (5)의 활성형 손실을 받지 못한다. 전환 설명에 맞게 M을 E로 고친다.",
+  "mathematical_statement": "Disease burden and CART doses are the potential factors associated with CRS but the detail relationships between these factors and the severity of the CRS remain largely unknown.",
+  "equations": [
+    "B′=(rB−dB−KBC E)B",
+    "f=B/(B+h)",
+    "E′ 전환항=−aE E(1−f)+aM M f",
+    "M′ 출판 전환항=aE M(1−f)−aM M f"
+  ],
+  "open_question": "Disease burden and CART doses are the potential factors associated with CRS but the detail relationships between these factors and the severity of the CRS remain largely unknown.",
+  "open_question_ko": "초기 질환 부담과 세포치료 투입량은 사이토카인 방출 증후군의 중증도와 어떤 관계가 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "활성세포 2, 기억세포 0, 전환계수 1, f=1/2에서 전환항 합은 −1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CartMemoryBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CartMemoryBalance.lean"
+    ],
+    "certificate_script": "certificates/quantitative-systems-pharmacology-mode-101111cts12636/verify.py",
+    "certificate_json": "certificates/quantitative-systems-pharmacology-mode-101111cts12636/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Disease burden and CART doses are the potential factors associated with CRS but the detail relationships between these factors and the severity of the CRS remain largely unknown.",
+      "label_ko": "초기 질환 부담과 세포치료 투입량은 사이토카인 방출 증후군의 중증도와 어떤 관계가 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "기억 T세포 초기량이 0일 때 인쇄된 전환식으로는 기억세포가 처음 생길 수 없음을 보이고 세포 수가 보존되도록 바로잡았다. 보정 뒤 환자별 초기 부담 및 투입량과 세 염증 신호의 연결, 증후군 중증도와의 정량 관계"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CartMemoryBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CartMemoryBalance.lean",
+      "note": "인쇄식의 잔차와 소거 조건, 네 구획의 보정된 합, 양의 경계 유입과 전환 평형"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-systems-pharmacology-mode-101111cts12636/verify.py",
+      "note": "네 구획의 보존식·영 경계, 순수 전환 고유값, 누적 노출과 신호 중근"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "기억 T세포 초기량이 0일 때 인쇄된 전환식으로는 기억세포가 처음 생길 수 없음을 보이고 세포 수가 보존되도록 바로잡았다. 보충식 (7)의 aE 곱에 기억형 M이 들어가 식 (5)의 활성형 손실을 받지 못한다. 전환 설명에 맞게 M을 E로 고친다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "보정 뒤 환자별 초기 부담 및 투입량과 세 염증 신호의 연결, 증후군 중증도와의 정량 관계"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1111/cts.12636",
+    "upstream_url": "https://doi.org/10.1111/cts.12636",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 기억 T세포 초기량이 0일 때 인쇄된 전환식으로는 기억세포가 처음 생길 수 없음을 보이고 세포 수가 보존되도록 바로잡았다. 보정 뒤 환자별 초기 부담 및 투입량과 세 염증 신호의 연결, 증후군 중증도와의 정량 관계 docs/TrackB93Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Deni Hardiansyah & Chee Meng Ng (2019), Quantitative Systems Pharmacology Model of Chimeric Antigen Receptor T-Cell Therapy, Clinical and translational science",
+      "authors": [
+        "Deni Hardiansyah",
+        "Chee Meng Ng"
+      ],
+      "year": 2019,
+      "doi": "10.1111/cts.12636",
+      "arxiv": null,
+      "url": "https://doi.org/10.1111/cts.12636",
+      "target_ref": "Clinical and translational science · PMID:30990958"
+    },
+    "original_question": "Disease burden and CART doses are the potential factors associated with CRS but the detail relationships between these factors and the severity of the CRS remain largely unknown.",
+    "original_statement": "Disease burden and CART doses are the potential factors associated with CRS but the detail relationships between these factors and the severity of the CRS remain largely unknown.",
+    "location": "PMC6662387, CTS-12-343-s001.docx, supplementary equations (1)–(9), especially (5),(7)",
+    "scope": "전신과 조직의 활성형·기억형 전환, 기억형 초기량 0, B세포 변화와 세 종류의 염증 신호, 임상 중증도와의 관계를 구분한다.",
+    "original_record_sha256": "320a7cc5f162b1e2dab7ee1cc35f37a73d379c088b254826fd51fcf4b2779426",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6662387/",
+    "source_sha256": "adc46b2e92e90e5e4a0787a93835992c03de33c20f5e3515626b9830d31fa7c1",
+    "impact": {
+      "citations": 67,
+      "rcr": 2.3436123883170588,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30990958"
+    },
+    "bucket": "drug_pharma",
+    "supplement_sha256": "eee09e8d32182b5beb912dfa996449e0ced8d16e410f471c159280ee93cfe4e6",
+    "analysis": "docs/TrackB93Analysis_v1.0.0.md",
+    "remaining": "보정 뒤 환자별 초기 부담 및 투입량과 세 염증 신호의 연결, 증후군 중증도와의 정량 관계",
+    "formal_scope": "인쇄식의 잔차와 소거 조건, 네 구획의 보정된 합, 양의 경계 유입과 전환 평형",
+    "certificate_scope": "네 구획의 보존식·영 경계, 순수 전환 고유값, 누적 노출과 신호 중근",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "혈중 활성형과 기억형을 E,M, 조직량을 U,V라 하자. x=aE(1−f), w=aM f로 쓰면 식 (5)의 전환은 −xE+wM, 식 (7)의 인쇄된 전환은 xM−wM이다. 합은 x(M−E)이다. M=V=0이면 두 기억형 도함수도 0이므로 연립식의 유일성에 의해 기억형은 이 면을 떠나지 못한다. 반례의 f=1/2은 B=h>0으로 실현된다.\n두 번째 식의 유입을 xE로 바꾸면 두 혈중 항이 소거되고 양쪽 조직 교환항도 소거된다. 네 구획의 합에는 외부 입력과 증식 및 사멸만 남는다. 기억형이 없는 경계에서 xE>0이면 즉시 양의 유입이 있다. 순수 전환 계수가 고정되고 x+w>0이면 총량 N에 대해 (E,M)=(w,x)N/(x+w)가 유일한 평형이며 편차는 exp(−(x+w)t)로 감소한다. x=w=0이면 모든 분할이 유지된다.\n첫 식으로부터 B(t)=B(0)exp((rB−dB)t−KBC∫₀ᵗE)이다. 염증 신호의 생성에는 B와 E의 시간별 곱이 들어가므로 초기량만으로 최고점은 결정되지 않는다. 인쇄식과 전환 설명의 불일치가 실제 시뮬레이션 코드에도 있었는지는 확인되지 않았다.",
+    "audit": "보충식 (7)의 aE 곱에 기억형 M이 들어가 식 (5)의 활성형 손실을 받지 못한다. 전환 설명에 맞게 M을 E로 고친다.",
+    "summary": "기억 T세포 초기량이 0일 때 인쇄된 전환식으로는 기억세포가 처음 생길 수 없음을 보이고 세포 수가 보존되도록 바로잡았다."
+  }
+}

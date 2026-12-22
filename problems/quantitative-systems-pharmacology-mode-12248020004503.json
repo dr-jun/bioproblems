@@ -1,0 +1,157 @@
+{
+  "id": "quantitative-systems-pharmacology-mode-12248020004503",
+  "title": "A Quantitative Systems Pharmacology Model of T Cell Engager Applied to Solid Tumor",
+  "title_ko": "고형암 항원량과 T세포 연결 복합체의 관계",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "immunology",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Huilin Ma et al. (2020), A Quantitative Systems Pharmacology Model of T Cell Engager Applied to Solid Tumor, The AAPS journal",
+    "authors": [
+      "Huilin Ma",
+      "Hanwen Wang",
+      "Richard J Sove",
+      "Mohammad Jafarnejad",
+      "Chia-Hung Tsai"
+    ],
+    "year": 2020,
+    "doi": "10.1208/s12248-020-00450-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1208/s12248-020-00450-3",
+    "target_ref": "The AAPS journal · PMID:32533270 · PMC7293198, 12248_2020_450_MOESM1_ESM.docx, supplementary equations (1)–(12)"
+  },
+  "biological_context": "Cancer immunotherapy has recently drawn remarkable attention as promising results in the clinic have shown its ability to improve the overall survival, and T cells are considered to be one of the primary effectors for cancer immunotherapy. Enhanced and restored T cell tumoricidal activity has shown great potential for killing cancer cells.",
+  "biological_context_ko": "자유 농도가 고정된 결합망에서 유일한 평형을 구하고 항원이 늘 때 두 종류의 T세포 연결 복합체가 동시에 포화되는 조건을 밝혔다. 두 번째 해리의 계수 2를 유지해야 양쪽 반응 경로가 일치한다. 이 부분의 인쇄 오류는 확인되지 않았다.",
+  "mathematical_statement": "However, the correlation between tumor-associated antigen expression and overall response of cancer patients is poorly understood.",
+  "equations": [
+    "U′=2aF−bU−cU+2bV−Σⱼ(dⱼU−eUⱼ)",
+    "V′=cU−2bV−Σⱼ(dⱼV−eVⱼ)",
+    "H(z)=z³/(z³+K³)"
+  ],
+  "open_question": "However, the correlation between tumor-associated antigen expression and overall response of cancer patients is poorly understood.",
+  "open_question_ko": "종양 항원 발현량과 환자의 전체 반응은 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정규화 매개변수 2와 1, 항원량 1에서 이중 결합 분율은 1/4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EngagerLattice.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EngagerLattice.lean"
+    ],
+    "certificate_script": "certificates/quantitative-systems-pharmacology-mode-12248020004503/verify.py",
+    "certificate_json": "certificates/quantitative-systems-pharmacology-mode-12248020004503/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the correlation between tumor-associated antigen expression and overall response of cancer patients is poorly understood.",
+      "label_ko": "종양 항원 발현량과 환자의 전체 반응은 어떻게 연결되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "자유 농도가 고정된 결합망에서 유일한 평형을 구하고 항원이 늘 때 두 종류의 T세포 연결 복합체가 동시에 포화되는 조건을 밝혔다. 자유 농도를 바꾸는 종양 및 면역세포 동역학, 환자별 세포 사멸과 소진을 함께 고려한 전체 반응"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EngagerLattice",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EngagerLattice.lean",
+      "note": "이중 결합의 균형식, 반응 순환의 일치, 두 끝점 차이의 제곱에 따른 소산, 항원 분율 단조성"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-systems-pharmacology-mode-12248020004503/verify.py",
+      "note": "열두 종류의 양방향 유량, 전체 정규화, 이중 결합 분율·힐 기울기·두 복합체의 비"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB93Analysis_v1.0.0.md",
+      "note": "자유 농도가 고정된 결합망에서 유일한 평형을 구하고 항원이 늘 때 두 종류의 T세포 연결 복합체가 동시에 포화되는 조건을 밝혔다. 두 번째 해리의 계수 2를 유지해야 양쪽 반응 경로가 일치한다. 이 부분의 인쇄 오류는 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "자유 농도를 바꾸는 종양 및 면역세포 동역학, 환자별 세포 사멸과 소진을 함께 고려한 전체 반응"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1208/s12248-020-00450-3",
+    "upstream_url": "https://doi.org/10.1208/s12248-020-00450-3",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 자유 농도가 고정된 결합망에서 유일한 평형을 구하고 항원이 늘 때 두 종류의 T세포 연결 복합체가 동시에 포화되는 조건을 밝혔다. 자유 농도를 바꾸는 종양 및 면역세포 동역학, 환자별 세포 사멸과 소진을 함께 고려한 전체 반응 docs/TrackB93Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Huilin Ma et al. (2020), A Quantitative Systems Pharmacology Model of T Cell Engager Applied to Solid Tumor, The AAPS journal",
+      "authors": [
+        "Huilin Ma",
+        "Hanwen Wang",
+        "Richard J Sove",
+        "Mohammad Jafarnejad",
+        "Chia-Hung Tsai"
+      ],
+      "year": 2020,
+      "doi": "10.1208/s12248-020-00450-3",
+      "arxiv": null,
+      "url": "https://doi.org/10.1208/s12248-020-00450-3",
+      "target_ref": "The AAPS journal · PMID:32533270"
+    },
+    "original_question": "However, the correlation between tumor-associated antigen expression and overall response of cancer patients is poorly understood.",
+    "original_statement": "However, the correlation between tumor-associated antigen expression and overall response of cancer patients is poorly understood.",
+    "location": "PMC7293198, 12248_2020_450_MOESM1_ESM.docx, supplementary equations (1)–(12)",
+    "scope": "자유 항원·결합체 농도, 단일·이중 결합 및 두 종류의 T세포, 종양 사멸과 면역 소진 및 환자별 반응을 보존한다.",
+    "original_record_sha256": "04be315145250d844666c61dffdec79aa4d3b1355d4745c4289cc915d2a523b3",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7293198/",
+    "source_sha256": "9944e626fbdb6d6b69d74a65be13a706e20379d989f22b1640859f4608e17099",
+    "impact": {
+      "citations": 36,
+      "rcr": 1.4796867290836255,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32533270"
+    },
+    "bucket": "drug_pharma",
+    "supplement_sha256": "591affb4cfdf95656b3875e824287d996bb6e523a25fcf77580a6ac110d06d78",
+    "analysis": "docs/TrackB93Analysis_v1.0.0.md",
+    "remaining": "자유 농도를 바꾸는 종양 및 면역세포 동역학, 환자별 세포 사멸과 소진을 함께 고려한 전체 반응",
+    "formal_scope": "이중 결합의 균형식, 반응 순환의 일치, 두 끝점 차이의 제곱에 따른 소산, 항원 분율 단조성",
+    "certificate_scope": "열두 종류의 양방향 유량, 전체 정규화, 이중 결합 분율·힐 기울기·두 복합체의 비",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "보충식 (4)–(8)에서 자유 농도와 공극률을 고정한다. F는 공극률 보정을 거친 자유 연결체, a는 첫 항원 결합 계수와 농도의 곱, c는 추가 결합의 기하 보정을 포함한 유효율, b는 해리율이다. T세포 결합 유효율은 d,g, 해리율은 e이다. 자유 상태를 포함하는 3×3 표에서 항원 축의 비례량은 (1,2a/b,ac/b²), T세포 축은 (1,d/e,g/e)이다. 두 벡터의 외적에 F를 곱하면 모든 이웃 쌍에서 정방향과 역방향 흐름이 일치한다.\n모든 속도가 양수일 때 다른 정상해와의 차이를 위 양의 기준량으로 나누어 u라 쓰자. 각 균형식에 u를 곱해 합하면 연결선마다 −κ(uᵢ−uⱼ)²가 남는다. κ는 양의 평형 흐름이다. 합이 0이면 연결된 모든 u가 같고 자유 상태의 차이가 0이므로 해는 유일하다. F=0이면 유입이 없고 해리 경로를 따라 결합량은 모두 0이다.\na,c가 항원 농도 x에 비례하면 이중 결합의 상대 분율은 Bx²/(1+Ax+Bx²)이다. A,B>0에서 0부터 1로 엄격히 증가한다. 두 종류의 이중 결합 복합체 비는 g>0일 때 d/g이다. 해당 자유 세포가 없으면 대응하는 복합체의 양은 0이다. 두 복합체가 모두 늘 수 있어 결합 분율의 단조성만으로 종양 반응의 방향을 정할 수 없다.",
+    "audit": "두 번째 해리의 계수 2를 유지해야 양쪽 반응 경로가 일치한다. 이 부분의 인쇄 오류는 확인되지 않았다.",
+    "summary": "자유 농도가 고정된 결합망에서 유일한 평형을 구하고 항원이 늘 때 두 종류의 T세포 연결 복합체가 동시에 포화되는 조건을 밝혔다."
+  }
+}
