@@ -1,0 +1,149 @@
+{
+  "id": "mpet2-multi-network-poroelastic-54420222163003",
+  "title": "MPET2: a multi-network poroelastic and transport theory for predicting absorption of monoclonal antibodies delivered by subcutaneous injection",
+  "title_ko": "피하 항체가 림프와 혈관으로 이동하는 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Hao Wang et al. (2023), MPET2: a multi-network poroelastic and transport theory for predicting absorption of monoclonal antibodies delivered by subcutaneous injection, Drug delivery",
+    "authors": [
+      "Hao Wang",
+      "Tianyi Hu",
+      "Yu Leng",
+      "Mario de Lucio",
+      "Hector Gomez"
+    ],
+    "year": 2023,
+    "doi": "10.1080/10717544.2022.2163003",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/10717544.2022.2163003",
+    "target_ref": "Drug delivery · PMID:36625437 · PMC9851243 · MPET2 Eqs. (2)–(9), (12)–(21), flow sign and boundary data"
+  },
+  "biological_context": "Subcutaneous injection of monoclonal antibodies (mAbs) has attracted much attention in the pharmaceutical industry. During the injection, the drug is delivered into the tissue producing strong fluid flow and tissue deformation.",
+  "biological_context_ko": "양쪽 유체의 교환이 멈추면 원문의 방향 선택식에 0/0이 나타난다. 약물의 순전달량은 연속적으로 0으로 연장할 수 있으며 세 구획을 합치면 내부 교환은 정확히 상쇄된다.",
+  "mathematical_statement": "While data indicate that the drug is initially uptaken by the lymphatic system due to the large size of mAbs, many of the critical absorption processes that occur at the injection site remain poorly understood.",
+  "equations": [
+    "Γ(z,u,v)=[z(u+v)+|z|(u−v)]/2. z는 혈관 또는 림프에서 간질로 향하는 흐름이다."
+  ],
+  "open_question": "While data indicate that the drug is initially uptaken by the lymphatic system due to the large size of mAbs, many of the critical absorption processes that occur at the injection site remain poorly understood.",
+  "open_question_ko": "피하에 투여된 단클론항체가 간질에서 림프계와 혈관으로 흡수될 때 흐름의 방향과 질량 보존은 어떻게 정해지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "u=2, v=3이면 z=1에서 2, z=−1에서 −3, z=0에서 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LymphTransferBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LymphTransferBalance.lean"
+    ],
+    "certificate_script": "certificates/mpet2-multi-network-poroelastic-54420222163003/verify.py",
+    "certificate_json": "certificates/mpet2-multi-network-poroelastic-54420222163003/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While data indicate that the drug is initially uptaken by the lymphatic system due to the large size of mAbs, many of the critical absorption processes that occur at the injection site remain poorly understood.",
+      "label_ko": "피하에 투여된 단클론항체가 간질에서 림프계와 혈관으로 흡수될 때 흐름의 방향과 질량 보존은 어떻게 정해지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "양쪽 유체의 교환이 멈추면 원문의 방향 선택식에 0/0이 나타난다. 약물의 순전달량은 연속적으로 0으로 연장할 수 있으며 세 구획을 합치면 내부 교환은 정확히 상쇄된다. 변형되는 조직의 유동장과 경계 유출, 실제 림프·혈관별 흡수 시간 및 회수량이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "변형되는 조직의 유동장과 경계 유출, 실제 림프·혈관별 흡수 시간 및 회수량이 남아 있다."
+    },
+    {
+      "id": "formal128",
+      "parent": "root",
+      "label": "LymphTransferBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LymphTransferBalance.lean",
+      "note": "양의 흐름과 음의 흐름의 공여 구획 선택, 원래 식과의 일치와 0에서의 연속성, 세 구획 질량 수지와 압력 소산 부등식."
+    },
+    {
+      "id": "check128",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mpet2-multi-network-poroelastic-54420222163003/verify.py",
+      "note": "흐름 부호별 전달량, 기준 압력의 보상항, 압력차의 제곱합, 전체 공급량 보존식."
+    },
+    {
+      "id": "analysis128",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "양쪽 유체의 교환이 멈추면 원문의 방향 선택식에 0/0이 나타난다. 약물의 순전달량은 연속적으로 0으로 연장할 수 있으며 세 구획을 합치면 내부 교환은 정확히 상쇄된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1080/10717544.2022.2163003",
+    "upstream_url": "https://doi.org/10.1080/10717544.2022.2163003",
+    "note": "양쪽 유체의 교환이 멈추면 원문의 방향 선택식에 0/0이 나타난다. 약물의 순전달량은 연속적으로 0으로 연장할 수 있으며 세 구획을 합치면 내부 교환은 정확히 상쇄된다. docs/TrackB128Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Hao Wang et al. (2023), MPET2: a multi-network poroelastic and transport theory for predicting absorption of monoclonal antibodies delivered by subcutaneous injection, Drug delivery",
+      "authors": [
+        "Hao Wang",
+        "Tianyi Hu",
+        "Yu Leng",
+        "Mario de Lucio",
+        "Hector Gomez"
+      ],
+      "year": 2023,
+      "doi": "10.1080/10717544.2022.2163003",
+      "arxiv": null,
+      "url": "https://doi.org/10.1080/10717544.2022.2163003",
+      "target_ref": "Drug delivery · PMID:36625437"
+    },
+    "original_question": "While data indicate that the drug is initially uptaken by the lymphatic system due to the large size of mAbs, many of the critical absorption processes that occur at the injection site remain poorly understood.",
+    "original_statement": "While data indicate that the drug is initially uptaken by the lymphatic system due to the large size of mAbs, many of the critical absorption processes that occur at the injection site remain poorly understood.",
+    "location": "PMC9851243 · MPET2 Eqs. (2)–(9), (12)–(21), flow sign and boundary data",
+    "scope": "간질·혈관·림프의 유동과 항체 수송, 전달 방향과 영 유량, 바깥 경계 교환을 고려해 흡수의 지배 기전을 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9851243/",
+    "source_sha256": "363bd897a53e9156ffda818d9e4f5808fc0a0fcfb41d730c0c8af37e258dc3d9",
+    "impact": {
+      "citations": 13,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:36625437%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9851243.1/PMC9851243.1.xml",
+    "analysis": "docs/TrackB128Analysis_v1.0.0.md",
+    "remaining": "변형되는 조직의 유동장과 경계 유출, 실제 림프·혈관별 흡수 시간 및 회수량이 남아 있다.",
+    "formal_scope": "양의 흐름과 음의 흐름의 공여 구획 선택, 원래 식과의 일치와 0에서의 연속성, 세 구획 질량 수지와 압력 소산 부등식.",
+    "certificate_scope": "흐름 부호별 전달량, 기준 압력의 보상항, 압력차의 제곱합, 전체 공급량 보존식.",
+    "study_type": "식 (17)–(18)의 영 유량 정의 누락을 교환항 차원에서 보완했다.",
+    "reasoning": "양쪽 유체의 교환이 멈추면 원문의 방향 선택식에 0/0이 나타난다. 약물의 순전달량은 연속적으로 0으로 연장할 수 있으며 세 구획을 합치면 내부 교환은 정확히 상쇄된다."
+  }
+}

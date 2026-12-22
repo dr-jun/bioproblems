@@ -1,0 +1,146 @@
+{
+  "id": "simplified-immunotherapy-glioblastoma-multifor-250217455",
+  "title": "Simplified model of immunotherapy for glioblastoma multiforme: cancer stem cells hypothesis perspective",
+  "title_ko": "암 줄기세포가 남을 때 재발 평형의 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Wiktor Jochymczyk & Urszula Foryś (2025), Simplified model of immunotherapy for glioblastoma multiforme: cancer stem cells hypothesis perspective, arXiv:2502.17455",
+    "authors": [
+      "Wiktor Jochymczyk",
+      "Urszula Foryś"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2502.17455",
+    "url": "https://arxiv.org/abs/2502.17455",
+    "target_ref": "arXiv:2502.17455 (q-bio.TO) · arXiv:2502.17455v1 · Assumptions 1–2, our_system, partial_derivatives_4, steady_recurrence_existence_3 and paragraph after F_H_0"
+  },
+  "biological_context": "Despite ongoing efforts in cancer research, a fully effective treatment for glioblastoma multiforme (GBM) is still unknown. Since adoptive cell transfer immunotherapy is one of the potential cure candidates, efforts have been made to assess its effectiveness using mathematical modeling.",
+  "biological_context_ko": "초판에서 줄기세포 방정식의 교차미분 부호가 뒤집혔고 재발 평형을 세는 삼차함수는 항상 오목하지 않다. 비율의 로그 기울기로 양의 재발 평형을 최대 두 개로 분류하고, 두 세포군이 함께 줄어드는 충분조건을 얻었다.",
+  "mathematical_statement": "Since adoptive cell transfer immunotherapy is one of the potential cure candidates, efforts have been made to assess its effectiveness using mathematical modeling. In this paper, we consider a model of GBM immunotherapy proposed by Abernathy and Burke (2016), which also takes into account the dynamics of cancer stem cells, i.e., the type of cancer cells that are hypothesized to be largely responsible for cancer recurrence.",
+  "equations": [
+    "R(s)=r(K−s)(g+m+bs)(1+s)/[K(a(g+bs)+m)]. 줄기세포 단독 평형은 R(s)=Gₛ(N)이다."
+  ],
+  "open_question": "Despite ongoing efforts in cancer research, a fully effective treatment for glioblastoma multiforme (GBM) is still unknown.",
+  "open_question_ko": "암 줄기세포가 남는 종양에서 면역치료의 효과와 재발 가능성을 평형과 안정성으로 판정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "r=b=g=m=1, K=100이면 s=1에서 삼차 분자의 이차미분은 188이다. 오목함수의 부호와 반대다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RecurrenceCurvature.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RecurrenceCurvature.lean"
+    ],
+    "certificate_script": "certificates/simplified-immunotherapy-glioblastoma-multifor-250217455/verify.py",
+    "certificate_json": "certificates/simplified-immunotherapy-glioblastoma-multifor-250217455/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite ongoing efforts in cancer research, a fully effective treatment for glioblastoma multiforme (GBM) is still unknown.",
+      "label_ko": "암 줄기세포가 남는 종양에서 면역치료의 효과와 재발 가능성을 평형과 안정성으로 판정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "초판에서 줄기세포 방정식의 교차미분 부호가 뒤집혔고 재발 평형을 세는 삼차함수는 항상 오목하지 않다. 비율의 로그 기울기로 양의 재발 평형을 최대 두 개로 분류하고, 두 세포군이 함께 줄어드는 충분조건을 얻었다. 중간 치료 강도에서 양의 공존 평형의 전체 분기와 비쌍곡 평형의 안정성, 과도 재발과 임상 효과가 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "중간 치료 강도에서 양의 공존 평형의 전체 분기와 비쌍곡 평형의 안정성, 과도 재발과 임상 효과가 남아 있다."
+    },
+    {
+      "id": "formal128",
+      "parent": "root",
+      "label": "RecurrenceCurvature",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RecurrenceCurvature.lean",
+      "note": "직접 미분, 부호와 오목성 반례, 유한차분 항등식, 로그 미분의 차, 양의 공존 평형의 부호, 무치료 평형 및 무종양 안정성 문턱 보정, 감소 부등식."
+    },
+    {
+      "id": "check128",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simplified-immunotherapy-glioblastoma-multifor-250217455/verify.py",
+      "note": "삼차식 곡률과 반례, 평형 비율의 로그 미분, 교차미분과 전환량 상쇄, 양 끝의 비율."
+    },
+    {
+      "id": "analysis128",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "초판에서 줄기세포 방정식의 교차미분 부호가 뒤집혔고 재발 평형을 세는 삼차함수는 항상 오목하지 않다. 비율의 로그 기울기로 양의 재발 평형을 최대 두 개로 분류하고, 두 세포군이 함께 줄어드는 충분조건을 얻었다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2502.17455",
+    "upstream_url": "https://arxiv.org/abs/2502.17455",
+    "note": "초판에서 줄기세포 방정식의 교차미분 부호가 뒤집혔고 재발 평형을 세는 삼차함수는 항상 오목하지 않다. 비율의 로그 기울기로 양의 재발 평형을 최대 두 개로 분류하고, 두 세포군이 함께 줄어드는 충분조건을 얻었다. docs/TrackB128Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wiktor Jochymczyk & Urszula Foryś (2025), Simplified model of immunotherapy for glioblastoma multiforme: cancer stem cells hypothesis perspective, arXiv:2502.17455",
+      "authors": [
+        "Wiktor Jochymczyk",
+        "Urszula Foryś"
+      ],
+      "year": 2025,
+      "doi": null,
+      "arxiv": "2502.17455",
+      "url": "https://arxiv.org/abs/2502.17455",
+      "target_ref": "arXiv:2502.17455 (q-bio.TO)"
+    },
+    "original_question": "Despite ongoing efforts in cancer research, a fully effective treatment for glioblastoma multiforme (GBM) is still unknown.",
+    "original_statement": "Since adoptive cell transfer immunotherapy is one of the potential cure candidates, efforts have been made to assess its effectiveness using mathematical modeling. In this paper, we consider a model of GBM immunotherapy proposed by Abernathy and Burke (2016), which also takes into account the dynamics of cancer stem cells, i.e., the type of cancer cells that are hypothesized to be largely responsible for cancer recurrence.",
+    "location": "arXiv:2502.17455v1 · Assumptions 1–2, our_system, partial_derivatives_4, steady_recurrence_existence_3 and paragraph after F_H_0",
+    "scope": "암 줄기세포가 포함된 면역치료 모형에서 무종양·줄기세포 단독·공존 평형과 재발 및 치료 반응을 구분하고 초판의 분기와 미분식을 감사한다.",
+    "full_text": "https://arxiv.org/abs/2502.17455v1",
+    "source_sha256": "fb37b0d21eb862dc3c1c0edf955ef9d797f50f92a5b3985b8290a7ecc3642cce",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://openalex.org/W4415186058",
+      "source": "OpenAlex 초판 논문"
+    },
+    "xml": "https://arxiv.org/src/2502.17455v1",
+    "analysis": "docs/TrackB128Analysis_v1.0.0.md",
+    "remaining": "중간 치료 강도에서 양의 공존 평형의 전체 분기와 비쌍곡 평형의 안정성, 과도 재발과 임상 효과가 남아 있다.",
+    "formal_scope": "직접 미분, 부호와 오목성 반례, 유한차분 항등식, 로그 미분의 차, 양의 공존 평형의 부호, 무치료 평형 및 무종양 안정성 문턱 보정, 감소 부등식.",
+    "certificate_scope": "삼차식 곡률과 반례, 평형 비율의 로그 미분, 교차미분과 전환량 상쇄, 양 끝의 비율.",
+    "study_type": "초판에서 제시한 재발 모형의 계산 오류와 분기 논증을 보정했다.",
+    "reasoning": "초판에서 줄기세포 방정식의 교차미분 부호가 뒤집혔고 재발 평형을 세는 삼차함수는 항상 오목하지 않다. 비율의 로그 기울기로 양의 재발 평형을 최대 두 개로 분류하고, 두 세포군이 함께 줄어드는 충분조건을 얻었다."
+  }
+}

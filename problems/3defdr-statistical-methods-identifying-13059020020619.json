@@ -1,0 +1,145 @@
+{
+  "id": "3defdr-statistical-methods-identifying-13059020020619",
+  "title": "3DeFDR: statistical methods for identifying cell type-specific looping interactions in 5C and Hi-C data",
+  "title_ko": "배아줄기세포의 염색질 고리 변화 검출",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Lindsey R Fernandez et al. (2020), 3DeFDR: statistical methods for identifying cell type-specific looping interactions in 5C and Hi-C data, Genome biology",
+    "authors": [
+      "Lindsey R Fernandez",
+      "Thomas G Gilgenast",
+      "Jennifer E Phillips-Cremins"
+    ],
+    "year": 2020,
+    "doi": "10.1186/s13059-020-02061-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13059-020-02061-9",
+    "target_ref": "Genome biology · PMID:32859248 · PMC7496221 · 3DeFDR-5C, Fig. 2–4, Eqs. (1)–(7), Methods variance estimation"
+  },
+  "biological_context": "An important unanswered question in chromatin biology is the extent to which long-range looping interactions change across developmental models, genetic perturbations, drug treatments, and disease states. Computational tools for rigorous assessment of cell type-specific loops across multiple biological conditions are needed.",
+  "biological_context_ko": "그림 2의 거리별 평균·분산 관계를 쓰더라도 식 (5)의 평균 분산이 음이항분포의 허용 범위에 든다는 보장은 없다. 허용 조건과 경계 보정식을 도출했다.",
+  "mathematical_statement": "An important unanswered question in chromatin biology is the extent to which long-range looping interactions change across developmental models, genetic perturbations, drug treatments, and disease states.",
+  "equations": [
+    "V̄=(Aμ²+μ+V)/2. 양의 평균 μ에서 유한 크기 음이항 모형은 Aμ²+V>μ와 동치다."
+  ],
+  "open_question": "An important unanswered question in chromatin biology is the extent to which long-range looping interactions change across developmental models, genetic perturbations, drug treatments, and disease states.",
+  "open_question_ko": "세포 상태에 따라 장거리 염색질 고리가 얼마나 바뀌며 이를 판정하는 모의 대조군은 언제 구성 가능한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "μ=1, A=1/4, 반복값이 모두 1이면 V=0, V̄=5/8이다. 형식적 크기는 −8/3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LoopCountFeasibility.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LoopCountFeasibility.lean"
+    ],
+    "certificate_script": "certificates/3defdr-statistical-methods-identifying-13059020020619/verify.py",
+    "certificate_json": "certificates/3defdr-statistical-methods-identifying-13059020020619/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "An important unanswered question in chromatin biology is the extent to which long-range looping interactions change across developmental models, genetic perturbations, drug treatments, and disease states.",
+      "label_ko": "세포 상태에 따라 장거리 염색질 고리가 얼마나 바뀌며 이를 판정하는 모의 대조군은 언제 구성 가능한가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "그림 2의 거리별 평균·분산 관계를 쓰더라도 식 (5)의 평균 분산이 음이항분포의 허용 범위에 든다는 보장은 없다. 허용 조건과 경계 보정식을 도출했다. 실제 줄기세포별 고리 변화량과 거리별 보정 후의 경험적 거짓발견율 및 전체 유전체 검증이 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 줄기세포별 고리 변화량과 거리별 보정 후의 경험적 거짓발견율 및 전체 유전체 검증이 남아 있다."
+    },
+    {
+      "id": "formal128",
+      "parent": "root",
+      "label": "LoopCountFeasibility",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LoopCountFeasibility.lean",
+      "note": "양의 크기 모수 존재의 필요충분조건, 원문의 가중치에서 불가능한 예, 분산 바닥값을 적용한 보정의 존재 증명."
+    },
+    {
+      "id": "check128",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/3defdr-statistical-methods-identifying-13059020020619/verify.py",
+      "note": "모의 분산과 평균의 차이, 음의 형식적 크기 모수, 적법한 역산, 대조군과 관측 건수의 비율 변화."
+    },
+    {
+      "id": "analysis128",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "그림 2의 거리별 평균·분산 관계를 쓰더라도 식 (5)의 평균 분산이 음이항분포의 허용 범위에 든다는 보장은 없다. 허용 조건과 경계 보정식을 도출했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13059-020-02061-9",
+    "upstream_url": "https://doi.org/10.1186/s13059-020-02061-9",
+    "note": "그림 2의 거리별 평균·분산 관계를 쓰더라도 식 (5)의 평균 분산이 음이항분포의 허용 범위에 든다는 보장은 없다. 허용 조건과 경계 보정식을 도출했다. docs/TrackB128Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Lindsey R Fernandez et al. (2020), 3DeFDR: statistical methods for identifying cell type-specific looping interactions in 5C and Hi-C data, Genome biology",
+      "authors": [
+        "Lindsey R Fernandez",
+        "Thomas G Gilgenast",
+        "Jennifer E Phillips-Cremins"
+      ],
+      "year": 2020,
+      "doi": "10.1186/s13059-020-02061-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s13059-020-02061-9",
+      "target_ref": "Genome biology · PMID:32859248"
+    },
+    "original_question": "An important unanswered question in chromatin biology is the extent to which long-range looping interactions change across developmental models, genetic perturbations, drug treatments, and disease states.",
+    "original_statement": "An important unanswered question in chromatin biology is the extent to which long-range looping interactions change across developmental models, genetic perturbations, drug treatments, and disease states.",
+    "location": "PMC7496221 · 3DeFDR-5C, Fig. 2–4, Eqs. (1)–(7), Methods variance estimation",
+    "scope": "줄기세포 상태에 따른 장거리 접촉, 카운트의 평균·분산·모의 대조군, 오류율과 자료별 변화를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7496221/",
+    "source_sha256": "b6f267b57d783a601a23df321439d063f18ed780388c3da4d61ff2ec9d31cf3e",
+    "impact": {
+      "citations": 23,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:32859248%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7496221.1/PMC7496221.1.xml",
+    "analysis": "docs/TrackB128Analysis_v1.0.0.md",
+    "remaining": "실제 줄기세포별 고리 변화량과 거리별 보정 후의 경험적 거짓발견율 및 전체 유전체 검증이 남아 있다.",
+    "formal_scope": "양의 크기 모수 존재의 필요충분조건, 원문의 가중치에서 불가능한 예, 분산 바닥값을 적용한 보정의 존재 증명.",
+    "certificate_scope": "모의 분산과 평균의 차이, 음의 형식적 크기 모수, 적법한 역산, 대조군과 관측 건수의 비율 변화.",
+    "study_type": "식 (4)–(6)의 매개변수 허용 범위 감사다. 공개 표본의 어느 행에서 실제 오류가 났는지는 판정하지 않았다.",
+    "reasoning": "그림 2의 거리별 평균·분산 관계를 쓰더라도 식 (5)의 평균 분산이 음이항분포의 허용 범위에 든다는 보장은 없다. 허용 조건과 경계 보정식을 도출했다."
+  }
+}

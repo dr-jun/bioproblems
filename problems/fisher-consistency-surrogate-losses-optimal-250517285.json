@@ -1,0 +1,139 @@
+{
+  "id": "fisher-consistency-surrogate-losses-optimal-250517285",
+  "title": "On Fisher Consistency of Surrogate Losses for Optimal Dynamic Treatment Regimes with Multiple Categorical Treatments per Stage",
+  "title_ko": "여러 단계 약물 선택에서 대리 점수의 일관성",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Nilanjana Laha et al. (2025), On Fisher Consistency of Surrogate Losses for Optimal Dynamic Treatment Regimes with Multiple Categorical Treatments per Stage, arXiv:2505.17285",
+    "authors": [
+      "Nilanjana Laha",
+      "Nilson Chapagain",
+      "Victoria Cicherski",
+      "Aaron Sonabend-W"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2505.17285",
+    "url": "https://arxiv.org/abs/2505.17285",
+    "target_ref": "arXiv:2505.17285 (math.ST) · arXiv:2505.17285v1 · Assumptions I–V, DTR Fisher Consistency, product ψ, N1–N2, F1–F2, paragraph following Necessary conditions"
+  },
+  "biological_context": "Patients with chronic diseases often receive treatments at multiple time points, or stages. Our goal is to learn the optimal dynamic treatment regime (DTR) from longitudinal patient data.",
+  "biological_context_ko": "원문 가정 V에서 첫 선택 단계는 양의 보상 벡터에서만 오답과 최적값 사이의 간격이 필요하다. 저자가 남긴 ‘0을 포함하는 F1도 필요한가’라는 질문에는 반례가 있다. 그 이후 단계의 비례 조건은 필요하다. 0을 허용하는 정리는 따로 성립한다.",
+  "mathematical_statement": "Our goal is to learn the optimal dynamic treatment regime (DTR) from longitudinal patient data. When both the number of stages and the number of treatment levels per stage are arbitrary, estimating the optimal DTR reduces to a sequential, weighted, multiclass classification problem (Kosorok and Laber, 2019).",
+  "equations": [
+    "Bₜ(p)=supₓ Σᵢpᵢφₜ(x;i). 첫 선택 이후 Bₜ(p)=cₜ maxᵢ pᵢ. 반례의 첫 단계는 B₁(p)=max(p₁,p₂)+p₂."
+  ],
+  "open_question": "We establish necessary and sufficient conditions for DTR Fisher consistency within the class of non-negative, stagewise separable surrogate losses.",
+  "open_question_ko": "여러 시점에 약물을 선택할 때 비음수인 단계별 점수의 곱이 최적 치료 선택으로 이어지기 위한 필요충분조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 약물의 조건부 보상이 (1,0)이면 잘못 2를 고르는 점수가 최적 대리값을 얻는다. 두 성분이 모두 양수이면 같은 반례 점수가 최적일 수 없다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StrictRewardCalibration.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StrictRewardCalibration.lean"
+    ],
+    "certificate_script": "certificates/fisher-consistency-surrogate-losses-optimal-250517285/verify.py",
+    "certificate_json": "certificates/fisher-consistency-surrogate-losses-optimal-250517285/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We establish necessary and sufficient conditions for DTR Fisher consistency within the class of non-negative, stagewise separable surrogate losses.",
+      "label_ko": "여러 시점에 약물을 선택할 때 비음수인 단계별 점수의 곱이 최적 치료 선택으로 이어지기 위한 필요충분조건은 무엇인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "원문 가정 V에서 첫 선택 단계는 양의 보상 벡터에서만 오답과 최적값 사이의 간격이 필요하다. 저자가 남긴 ‘0을 포함하는 F1도 필요한가’라는 질문에는 반례가 있다. 그 이후 단계의 비례 조건은 필요하다. 0을 허용하는 정리는 따로 성립한다. "
+    },
+    {
+      "id": "formal128",
+      "parent": "root",
+      "label": "StrictRewardCalibration",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StrictRewardCalibration.lean",
+      "note": "반례의 세 가지 점수와 동률 규칙, 최적 대리값, 경계에서의 실패, 양의 영역에서의 차이, 임의의 후속 정책에 대한 손실 상계와 적분 및 모든 최적화 수열의 수렴, 일반 증명에 쓰이는 두 부등식."
+    },
+    {
+      "id": "check128",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/fisher-consistency-surrogate-losses-optimal-250517285/verify.py",
+      "note": "세 점수의 지지함수 후보와 엄격한 간격, 영 좌표의 동률, 후속 가치의 손실 분해, 두 단계 순위 역전 및 하한 계산."
+    },
+    {
+      "id": "analysis128",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB128Analysis_v1.0.0.md",
+      "note": "원문 가정 V에서 첫 선택 단계는 양의 보상 벡터에서만 오답과 최적값 사이의 간격이 필요하다. 저자가 남긴 ‘0을 포함하는 F1도 필요한가’라는 질문에는 반례가 있다. 그 이후 단계의 비례 조건은 필요하다. 0을 허용하는 정리는 따로 성립한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2505.17285",
+    "upstream_url": "https://arxiv.org/abs/2505.17285",
+    "note": "원문 가정 V에서 첫 선택 단계는 양의 보상 벡터에서만 오답과 최적값 사이의 간격이 필요하다. 저자가 남긴 ‘0을 포함하는 F1도 필요한가’라는 질문에는 반례가 있다. 그 이후 단계의 비례 조건은 필요하다. 0을 허용하는 정리는 따로 성립한다. docs/TrackB128Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Nilanjana Laha et al. (2025), On Fisher Consistency of Surrogate Losses for Optimal Dynamic Treatment Regimes with Multiple Categorical Treatments per Stage, arXiv:2505.17285",
+      "authors": [
+        "Nilanjana Laha",
+        "Nilson Chapagain",
+        "Victoria Cicherski",
+        "Aaron Sonabend-W"
+      ],
+      "year": 2025,
+      "doi": null,
+      "arxiv": "2505.17285",
+      "url": "https://arxiv.org/abs/2505.17285",
+      "target_ref": "arXiv:2505.17285 (math.ST)"
+    },
+    "original_question": "We establish necessary and sufficient conditions for DTR Fisher consistency within the class of non-negative, stagewise separable surrogate losses.",
+    "original_statement": "Our goal is to learn the optimal dynamic treatment regime (DTR) from longitudinal patient data. When both the number of stages and the number of treatment levels per stage are arbitrary, estimating the optimal DTR reduces to a sequential, weighted, multiclass classification problem (Kosorok and Laber, 2019).",
+    "location": "arXiv:2505.17285v1 · Assumptions I–V, DTR Fisher Consistency, product ψ, N1–N2, F1–F2, paragraph following Necessary conditions",
+    "scope": "임의의 유한 단계와 선택 수에서 비음수 곱 대리점수의 필요충분조건을 조사한다. 양의 하한과 영 허용 모집단, 동률, 근사 최적열을 구분한다. 저자가 남긴 양의 하한에서의 필요성 질문을 별도 표시한다.",
+    "full_text": "https://arxiv.org/abs/2505.17285v1",
+    "source_sha256": "e627ace086b984e17dcc10fa8c10c8701a7aef3136718f7440e2a4e7b1b038f4",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://openalex.org/W6910661911",
+      "source": "OpenAlex 초판 논문"
+    },
+    "xml": "https://arxiv.org/src/2505.17285v1",
+    "analysis": "docs/TrackB128Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "반례의 세 가지 점수와 동률 규칙, 최적 대리값, 경계에서의 실패, 양의 영역에서의 차이, 임의의 후속 정책에 대한 손실 상계와 적분 및 모든 최적화 수열의 수렴, 일반 증명에 쓰이는 두 부등식.",
+    "certificate_scope": "세 점수의 지지함수 후보와 엄격한 간격, 영 좌표의 동률, 후속 가치의 손실 분해, 두 단계 순위 역전 및 하한 계산.",
+    "study_type": "기존 정리의 재검증과 새 경계 반례 및 보정 정리다. 원문 필요조건 정리 직후에 남긴 질문을 부정한다. 등록 질문은 필요충분조건의 규명이므로 보정 분류의 증명으로 판정한다. 문헌 전체에 대한 최초성 판단은 하지 않는다.",
+    "reasoning": "원문 가정 V에서 첫 선택 단계는 양의 보상 벡터에서만 오답과 최적값 사이의 간격이 필요하다. 저자가 남긴 ‘0을 포함하는 F1도 필요한가’라는 질문에는 반례가 있다. 그 이후 단계의 비례 조건은 필요하다. 0을 허용하는 정리는 따로 성립한다."
+  }
+}
