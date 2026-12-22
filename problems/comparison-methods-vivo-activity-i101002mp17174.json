@@ -1,0 +1,144 @@
+{
+  "id": "comparison-methods-vivo-activity-i101002mp17174",
+  "title": "A comparison of methods for in vivo activity and absorbed dose quantification with PET/CT following yttrium-90 radioembolization",
+  "title_ko": "간암 방사선색전술 영상의 방사능과 흡수선량 오차",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Eric Courtney Henry et al. (2024), A comparison of methods for in vivo activity and absorbed dose quantification with PET/CT following yttrium-90 radioembolization, Medical physics",
+    "authors": [
+      "Eric Courtney Henry",
+      "Armeen Mahvash",
+      "Benjamin P Lopez",
+      "Srinivas Cheenu Kappadath"
+    ],
+    "year": 2024,
+    "doi": "10.1002/mp.17174",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/mp.17174",
+    "target_ref": "Medical physics · PMID:38772046 · PMC11489031 · Activity quantification and Dosimetry algorithms, Eqs. (1)–(8)"
+  },
+  "biological_context": "Yttrium-90 (90Y) positron emission tomography (PET)/computed tomography (CT) imaging is increasingly being used to perform tumor (T) and normal liver (NL) voxel dosimetry after 90Y-radioembolization (90Y-RE). Yet, the accuracy of in vivo 90Y-PET/CT imaging, subject to motion blur and co-registration inaccuracies, and 90Y-PET/CT dose quantification, subject to availability of different voxel dosimetry algorithms, are not well understood.",
+  "biological_context_ko": "투여량으로 보정하면 지정한 영역의 총량은 정확히 보존된다. 모든 복셀의 참값까지 복원할 필요충분조건은 영역 안의 관측 분포와 참 분포가 비례하는 것이다. 두 복셀의 혼합은 총량 보존만으로 부족함을 보여준다.",
+  "mathematical_statement": "Yet, the accuracy of in vivo 90Y-PET/CT imaging, subject to motion blur and co-registration inaccuracies, and 90Y-PET/CT dose quantification, subject to availability of different voxel dosimetry algorithms, are not well understood.",
+  "equations": [
+    "E = A·Eavg/λ, LDMKA doseᵢ = (Aadmin/ΣPV Aimage) · (Aimage,ᵢ/Vvox) · K"
+  ],
+  "open_question": "Yet, the accuracy of in vivo 90Y-PET/CT imaging, subject to motion blur and co-registration inaccuracies, and 90Y-PET/CT dose quantification, subject to availability of different voxel dosimetry algorithms, are not well understood.",
+  "open_question_ko": "간 종양 방사선색전술 뒤 영상의 움직임과 위치 오차가 방사능과 흡수선량 계산의 정확도에 어떤 영향을 미치는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 관측량 2와 3의 합을 10에 맞추면 첫 값은 4가 된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RadioembolizationVoxelBias.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RadioembolizationVoxelBias.lean"
+    ],
+    "certificate_script": "certificates/comparison-methods-vivo-activity-i101002mp17174/verify.py",
+    "certificate_json": "certificates/comparison-methods-vivo-activity-i101002mp17174/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Yet, the accuracy of in vivo 90Y-PET/CT imaging, subject to motion blur and co-registration inaccuracies, and 90Y-PET/CT dose quantification, subject to availability of different voxel dosimetry algorithms, are not well understood.",
+      "label_ko": "간 종양 방사선색전술 뒤 영상의 움직임과 위치 오차가 방사능과 흡수선량 계산의 정확도에 어떤 영향을 미치는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600EAnalysis_v1.0.0.md",
+      "note": "투여량으로 보정하면 지정한 영역의 총량은 정확히 보존된다. 모든 복셀의 참값까지 복원할 필요충분조건은 영역 안의 관측 분포와 참 분포가 비례하는 것이다. 두 복셀의 혼합은 총량 보존만으로 부족함을 보여준다. 환자별 관류 영역, 움직임과 영상 정합, 복셀 에너지 전달 차이에 따른 세 계산법의 실제 오차 순위가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "환자별 관류 영역, 움직임과 영상 정합, 복셀 에너지 전달 차이에 따른 세 계산법의 실제 오차 순위가 남는다."
+    },
+    {
+      "id": "formal20261222T1600E",
+      "parent": "root",
+      "label": "RadioembolizationVoxelBias",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RadioembolizationVoxelBias.lean",
+      "note": "유한 영역의 합 보존, 복셀별 복원의 교차곱 조건, 공통 배율 제거와 혼합 반례."
+    },
+    {
+      "id": "check20261222T1600E",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/comparison-methods-vivo-activity-i101002mp17174/verify.py",
+      "note": "지수 붕괴 적분, 정규화, 혼합 후 총량과 국소 오차, 상대 오차의 척도 불변성."
+    },
+    {
+      "id": "analysis20261222T1600E",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600EAnalysis_v1.0.0.md",
+      "note": "투여량으로 보정하면 지정한 영역의 총량은 정확히 보존된다. 모든 복셀의 참값까지 복원할 필요충분조건은 영역 안의 관측 분포와 참 분포가 비례하는 것이다. 두 복셀의 혼합은 총량 보존만으로 부족함을 보여준다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/mp.17174",
+    "upstream_url": "https://doi.org/10.1002/mp.17174",
+    "note": "투여량으로 보정하면 지정한 영역의 총량은 정확히 보존된다. 모든 복셀의 참값까지 복원할 필요충분조건은 영역 안의 관측 분포와 참 분포가 비례하는 것이다. 두 복셀의 혼합은 총량 보존만으로 부족함을 보여준다. docs/TrackB20261222T1600EAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Eric Courtney Henry et al. (2024), A comparison of methods for in vivo activity and absorbed dose quantification with PET/CT following yttrium-90 radioembolization, Medical physics",
+      "authors": [
+        "Eric Courtney Henry",
+        "Armeen Mahvash",
+        "Benjamin P Lopez",
+        "Srinivas Cheenu Kappadath"
+      ],
+      "year": 2024,
+      "doi": "10.1002/mp.17174",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/mp.17174",
+      "target_ref": "Medical physics · PMID:38772046"
+    },
+    "original_question": "Yet, the accuracy of in vivo 90Y-PET/CT imaging, subject to motion blur and co-registration inaccuracies, and 90Y-PET/CT dose quantification, subject to availability of different voxel dosimetry algorithms, are not well understood.",
+    "original_statement": "Yet, the accuracy of in vivo 90Y-PET/CT imaging, subject to motion blur and co-registration inaccuracies, and 90Y-PET/CT dose quantification, subject to availability of different voxel dosimetry algorithms, are not well understood.",
+    "location": "PMC11489031 · Activity quantification and Dosimetry algorithms, Eqs. (1)–(8)",
+    "scope": "움직임, 정합 오차, 측정 방사능과 투여 방사능의 차이, 세 선량 계산법의 편향과 실제 환자 정확도를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11489031/",
+    "source_sha256": "2bf332fa805301ed7e30177a24683ef9f4c59ba6e54f34b24e9bbdeaead74bdb",
+    "impact": {
+      "citations": 2,
+      "url": "https://europepmc.org/article/MED/38772046"
+    },
+    "analysis": "docs/TrackB20261222T1600EAnalysis_v1.0.0.md",
+    "remaining": "환자별 관류 영역, 움직임과 영상 정합, 복셀 에너지 전달 차이에 따른 세 계산법의 실제 오차 순위가 남는다.",
+    "formal_scope": "유한 영역의 합 보존, 복셀별 복원의 교차곱 조건, 공통 배율 제거와 혼합 반례.",
+    "certificate_scope": "지수 붕괴 적분, 정규화, 혼합 후 총량과 국소 오차, 상대 오차의 척도 불변성.",
+    "study_type": "기존 보정식의 복원 조건과 반례",
+    "reasoning": "투여량으로 보정하면 지정한 영역의 총량은 정확히 보존된다. 모든 복셀의 참값까지 복원할 필요충분조건은 영역 안의 관측 분포와 참 분포가 비례하는 것이다. 두 복셀의 혼합은 총량 보존만으로 부족함을 보여준다."
+  }
+}
