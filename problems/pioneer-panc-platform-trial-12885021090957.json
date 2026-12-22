@@ -1,0 +1,149 @@
+{
+  "id": "pioneer-panc-platform-trial-12885021090957",
+  "title": "PIONEER-Panc: a platform trial for phase II randomized investigations of new and emerging therapies for localized pancreatic cancer",
+  "title_ko": "췌장암 다군 임상시험에서 효과 판정의 오차",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Julia E Douglas et al. (2022), PIONEER-Panc: a platform trial for phase II randomized investigations of new and emerging therapies for localized pancreatic cancer, BMC cancer",
+    "authors": [
+      "Julia E Douglas",
+      "Suyu Liu",
+      "Junsheng Ma",
+      "Robert A Wolff",
+      "Shubham Pant"
+    ],
+    "year": 2022,
+    "doi": "10.1186/s12885-021-09095-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12885-021-09095-7",
+    "target_ref": "BMC cancer · PMID:34980020 · PMC8722115 · Bayesian decision (1), allocation and Tables 1–2"
+  },
+  "biological_context": "Personalized and effective treatments for pancreatic ductal adenocarcinoma (PDAC) continue to remain elusive. Novel clinical trial designs that enable continual and rapid evaluation of novel therapeutics are needed.",
+  "biological_context_ko": "실험군 30명, 대조군 30명으로 고정하면 두 지표에서 차이가 없을 때 성공으로 판정할 확률이 모두 16%를 넘는다. 대조군 수가 달라지는 원 설계와 구분했다. 본문과 표의 검정력 두 쌍도 일치하지 않는다.",
+  "mathematical_statement": "This is a phase II study using a Bayesian platform design to evaluate multiple experimental arms against a control arm in patients with PDAC.",
+  "equations": [
+    "PP(y,k)=∫₀⁰·⁹⁵ f_c(c∣k) Σᵢ₌₀ʸ C(31,i)(c+.05)ⁱ(.95−c)³¹⁻ⁱ dc, PP>θ."
+  ],
+  "open_question": "Personalized and effective treatments for pancreatic ductal adenocarcinoma (PDAC) continue to remain elusive.",
+  "open_question_ko": "국소 췌장암에서 여러 실험군을 공유 대조군과 비교할 때 효과 판정은 어느 정도의 오차를 가지며 개인별 치료 선택을 뒷받침하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "대조군과 실험군 모두 30명이고 대조군의 성공이 0명이면 두 규칙 모두 실험군 성공이 3명부터 기준을 넘는다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PancreaticPlatformRule.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PancreaticPlatformRule.lean"
+    ],
+    "certificate_script": "certificates/pioneer-panc-platform-trial-12885021090957/verify.py",
+    "certificate_json": "certificates/pioneer-panc-platform-trial-12885021090957/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Personalized and effective treatments for pancreatic ductal adenocarcinoma (PDAC) continue to remain elusive.",
+      "label_ko": "국소 췌장암에서 여러 실험군을 공유 대조군과 비교할 때 효과 판정은 어느 정도의 오차를 가지며 개인별 치료 선택을 뒷받침하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "실험군 30명, 대조군 30명으로 고정하면 두 지표에서 차이가 없을 때 성공으로 판정할 확률이 모두 16%를 넘는다. 대조군 수가 달라지는 원 설계와 구분했다. 본문과 표의 검정력 두 쌍도 일치하지 않는다. 실제 공유 대조군의 등록 시각·표본수 분포와 군별 판정의 결합오류, 환자 하위군에서 치료별 효과의 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 공유 대조군의 등록 시각·표본수 분포와 군별 판정의 결합오류, 환자 하위군에서 치료별 효과의 검증이 남는다."
+    },
+    {
+      "id": "formal152",
+      "parent": "root",
+      "label": "PancreaticPlatformRule",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PancreaticPlatformRule.lean",
+      "note": "배정 확률 합과 감소, 분모가 양수인 후험 판정의 엄격 부등식, 후험 확률 증가, 다항식의 유한합 적분, 균등 사전분포 구간 및 검정력 차이."
+    },
+    {
+      "id": "check152",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pioneer-panc-platform-trial-12885021090957/verify.py",
+      "note": "대조군 30·42·43명 각각에 대해 모든 성공 수 쌍의 후험 판정을 정수 연산으로 계산하고 두 귀무 시나리오와 대안 세 가지의 이항확률을 정확히 더했다."
+    },
+    {
+      "id": "analysis152",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "실험군 30명, 대조군 30명으로 고정하면 두 지표에서 차이가 없을 때 성공으로 판정할 확률이 모두 16%를 넘는다. 대조군 수가 달라지는 원 설계와 구분했다. 본문과 표의 검정력 두 쌍도 일치하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12885-021-09095-7",
+    "upstream_url": "https://doi.org/10.1186/s12885-021-09095-7",
+    "note": "실험군 30명, 대조군 30명으로 고정하면 두 지표에서 차이가 없을 때 성공으로 판정할 확률이 모두 16%를 넘는다. 대조군 수가 달라지는 원 설계와 구분했다. 본문과 표의 검정력 두 쌍도 일치하지 않는다. docs/TrackB152Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Julia E Douglas et al. (2022), PIONEER-Panc: a platform trial for phase II randomized investigations of new and emerging therapies for localized pancreatic cancer, BMC cancer",
+      "authors": [
+        "Julia E Douglas",
+        "Suyu Liu",
+        "Junsheng Ma",
+        "Robert A Wolff",
+        "Shubham Pant"
+      ],
+      "year": 2022,
+      "doi": "10.1186/s12885-021-09095-7",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12885-021-09095-7",
+      "target_ref": "BMC cancer · PMID:34980020"
+    },
+    "original_question": "Personalized and effective treatments for pancreatic ductal adenocarcinoma (PDAC) continue to remain elusive.",
+    "original_statement": "This is a phase II study using a Bayesian platform design to evaluate multiple experimental arms against a control arm in patients with PDAC.",
+    "location": "PMC8722115 · Bayesian decision (1), allocation and Tables 1–2",
+    "scope": "각 코호트의 실험군·대조군 후험 성공 규칙과 배정비, 대조군 공유·변동 및 개인화 치료 목표를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8722115/",
+    "source_sha256": "04e06ad9b684f4a846dacee025c5e5a12f0e9ddd6aadd2f77949d69236cf43f9",
+    "impact": {
+      "citations": 9,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/34980020"
+    },
+    "analysis": "docs/TrackB152Analysis_v1.0.0.md",
+    "remaining": "실제 공유 대조군의 등록 시각·표본수 분포와 군별 판정의 결합오류, 환자 하위군에서 치료별 효과의 검증이 남는다.",
+    "formal_scope": "배정 확률 합과 감소, 분모가 양수인 후험 판정의 엄격 부등식, 후험 확률 증가, 다항식의 유한합 적분, 균등 사전분포 구간 및 검정력 차이.",
+    "certificate_scope": "대조군 30·42·43명 각각에 대해 모든 성공 수 쌍의 후험 판정을 정수 연산으로 계산하고 두 귀무 시나리오와 대안 세 가지의 이항확률을 정확히 더했다.",
+    "study_type": "계획서의 판정식을 재검증하고 고정 표본 조건의 오차를 새로 계산했다. 설계 전체의 오류 제어 여부는 유보한다.",
+    "reasoning": "실험군 30명, 대조군 30명으로 고정하면 두 지표에서 차이가 없을 때 성공으로 판정할 확률이 모두 16%를 넘는다. 대조군 수가 달라지는 원 설계와 구분했다. 본문과 표의 검정력 두 쌍도 일치하지 않는다."
+  }
+}

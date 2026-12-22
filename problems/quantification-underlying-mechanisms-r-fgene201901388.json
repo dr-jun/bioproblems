@@ -1,0 +1,147 @@
+{
+  "id": "quantification-underlying-mechanisms-r-fgene201901388",
+  "title": "Quantification of the Underlying Mechanisms and Relationships Among Cancer, Metastasis, and Differentiation and Development",
+  "title_ko": "암과 분화 상태 사이 확률 흐름의 보존",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Chong Yu et al. (2019), Quantification of the Underlying Mechanisms and Relationships Among Cancer, Metastasis, and Differentiation and Development, Frontiers in genetics",
+    "authors": [
+      "Chong Yu",
+      "Qiong Liu",
+      "Cong Chen",
+      "Jin Wang"
+    ],
+    "year": 2019,
+    "doi": "10.3389/fgene.2019.01388",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fgene.2019.01388",
+    "target_ref": "Frontiers in genetics · PMID:32194614 · PMC7061528 · Master equation (1)–(6) and kinetic paths"
+  },
+  "biological_context": "Recurrence and metastasis have been regarded as two of the greatest obstacles to cancer therapy. Cancer stem cells (CSCs) contribute to cancer development, with the distinctive features of recurrence and resistance to popular treatments such as drugs and chemotherapy.",
+  "biological_context_ko": "식 (5)는 열벡터인 식 (6)과 출발·도착 첨자가 뒤바뀐다. 두 상태 반례로 총확률 손실을 확인하고 유한 상태공간 전체의 보존 필요충분조건을 증명했다. 네 개 묶음의 계수는 속도상수 단위와 함께 구분했다.",
+  "mathematical_statement": "In this study, we aimed to explore the global mechanisms and interrelationships among cancer, development, and metastasis, which are currently poorly understood.",
+  "equations": [
+    "P′(x)=Σᵧ M(x∣y)P(y), M(y∣y)=−Σₓ≠ᵧ M(x∣y)."
+  ],
+  "open_question": "In this study, we aimed to explore the global mechanisms and interrelationships among cancer, development, and metastasis, which are currently poorly understood.",
+  "open_question_ko": "암·전이·분화 상태를 잇는 확률 전이와 장벽을 원문의 마스터 방정식으로 일관되게 비교할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 상태의 이동률이 2와 1이고 초기분포가 (1,0)이면 열벡터의 올바른 변화는 (−2,2), 인쇄 첨자는 (−2,1)이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerLandscapeBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerLandscapeBalance.lean"
+    ],
+    "certificate_script": "certificates/quantification-underlying-mechanisms-r-fgene201901388/verify.py",
+    "certificate_json": "certificates/quantification-underlying-mechanisms-r-fgene201901388/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In this study, we aimed to explore the global mechanisms and interrelationships among cancer, development, and metastasis, which are currently poorly understood.",
+      "label_ko": "암·전이·분화 상태를 잇는 확률 전이와 장벽을 원문의 마스터 방정식으로 일관되게 비교할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "식 (5)는 열벡터인 식 (6)과 출발·도착 첨자가 뒤바뀐다. 두 상태 반례로 총확률 손실을 확인하고 유한 상태공간 전체의 보존 필요충분조건을 증명했다. 네 개 묶음의 계수는 속도상수 단위와 함께 구분했다. 원래 무한 상태공간에서의 절단 오차, 정상분포와 상태 간 최초 통과시간의 추정, 암·전이·분화 사이 실제 생물학적 인과관계가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 무한 상태공간에서의 절단 오차, 정상분포와 상태 간 최초 통과시간의 추정, 암·전이·분화 사이 실제 생물학적 인과관계가 남는다."
+    },
+    {
+      "id": "formal152",
+      "parent": "root",
+      "label": "CancerLandscapeBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CancerLandscapeBalance.lean",
+      "note": "모든 유한 상태에서 열합 조건과 보존의 양방향, 행렬 분해, 잘못된 첨자 사례, 두 상태 정상분포와 조합 계수의 배수."
+    },
+    {
+      "id": "check152",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantification-underlying-mechanisms-r-fgene201901388/verify.py",
+      "note": "비대칭 전이행렬의 열합·정상분포·전치 오차와 네 개를 뽑는 조합 수."
+    },
+    {
+      "id": "analysis152",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "식 (5)는 열벡터인 식 (6)과 출발·도착 첨자가 뒤바뀐다. 두 상태 반례로 총확률 손실을 확인하고 유한 상태공간 전체의 보존 필요충분조건을 증명했다. 네 개 묶음의 계수는 속도상수 단위와 함께 구분했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fgene.2019.01388",
+    "upstream_url": "https://doi.org/10.3389/fgene.2019.01388",
+    "note": "식 (5)는 열벡터인 식 (6)과 출발·도착 첨자가 뒤바뀐다. 두 상태 반례로 총확률 손실을 확인하고 유한 상태공간 전체의 보존 필요충분조건을 증명했다. 네 개 묶음의 계수는 속도상수 단위와 함께 구분했다. docs/TrackB152Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Chong Yu et al. (2019), Quantification of the Underlying Mechanisms and Relationships Among Cancer, Metastasis, and Differentiation and Development, Frontiers in genetics",
+      "authors": [
+        "Chong Yu",
+        "Qiong Liu",
+        "Cong Chen",
+        "Jin Wang"
+      ],
+      "year": 2019,
+      "doi": "10.3389/fgene.2019.01388",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fgene.2019.01388",
+      "target_ref": "Frontiers in genetics · PMID:32194614"
+    },
+    "original_question": "In this study, we aimed to explore the global mechanisms and interrelationships among cancer, development, and metastasis, which are currently poorly understood.",
+    "original_statement": "In this study, we aimed to explore the global mechanisms and interrelationships among cancer, development, and metastasis, which are currently poorly understood.",
+    "location": "PMC7061528 · Master equation (1)–(6) and kinetic paths",
+    "scope": "유한 상태 전이의 확률 보존 및 정상상태 흐름, 경계와 절단, 전이 장벽과 실제 암·전이·분화 관계.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7061528/",
+    "source_sha256": "7dd8765359c15d258b5f6170dc99e4a480c741d670cb53f694f63faee7e6e523",
+    "impact": {
+      "citations": 8,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/32194614"
+    },
+    "analysis": "docs/TrackB152Analysis_v1.0.0.md",
+    "remaining": "원래 무한 상태공간에서의 절단 오차, 정상분포와 상태 간 최초 통과시간의 추정, 암·전이·분화 사이 실제 생물학적 인과관계가 남는다.",
+    "formal_scope": "모든 유한 상태에서 열합 조건과 보존의 양방향, 행렬 분해, 잘못된 첨자 사례, 두 상태 정상분포와 조합 계수의 배수.",
+    "certificate_scope": "비대칭 전이행렬의 열합·정상분포·전치 오차와 네 개를 뽑는 조합 수.",
+    "study_type": "원문 전이식의 첨자 교정과 보존법칙 재검증이다.",
+    "reasoning": "식 (5)는 열벡터인 식 (6)과 출발·도착 첨자가 뒤바뀐다. 두 상태 반례로 총확률 손실을 확인하고 유한 상태공간 전체의 보존 필요충분조건을 증명했다. 네 개 묶음의 계수는 속도상수 단위와 함께 구분했다."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "id": "anomalous-kinetic-atenolol-release-41598023297748",
+  "title": "Anomalous kinetic study of atenolol release from ATN@DNA a core-shell like structure",
+  "title_ko": "아테놀롤 방출 모형의 부호와 확산",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Mohamed Mokhtar Hefny et al. (2023), Anomalous kinetic study of atenolol release from ATN@DNA a core-shell like structure, Scientific reports",
+    "authors": [
+      "Mohamed Mokhtar Hefny",
+      "Ayman S Elmezayyen",
+      "Ashraf M Tawfik"
+    ],
+    "year": 2023,
+    "doi": "10.1038/s41598-023-29774-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-023-29774-8",
+    "target_ref": "Scientific reports · PMID:36813844 · PMC9947108 · Eqs. (1)–(15), Appendix A"
+  },
+  "biological_context": "The need for more efficient drug delivery strategies with ultraprecision and control over the release of drugs has led to the growth of more sophisticated drug-releasing systems as a promising alternative to conventional clinical therapies. This new seed of strategies has explored an encouraging property to overcome the inherent problems of traditional therapies.",
+  "biological_context_ko": "식 (5)는 누적 방출률로 읽을 때 r≤0이 필요하다. 그림 3의 음수 추정값은 이 조건을 만족하지만 내부 잔류량이라면 여집합을 써야 한다. 식 (8)과 (9)의 초기값 인자도 복원했다.",
+  "mathematical_statement": "Also, the fractional model is compared with the fractal kinetic model and both offer a good description of drug release processes that present anomalous kinetics.",
+  "equations": [
+    "β=1−h, a=−r/β, P=exp(−at^β), M=1−P. Ĉ(k,s)=(s+λ)^(α−1)/[(s+λ)^α+κk²+R]."
+  ],
+  "open_question": "One of the major challenges for any drug delivery system is the introduction of a complete view of the delivery system.",
+  "open_question_ko": "아테놀롤의 시간별 방출과 잔류를 프랙탈 속도식과 분수차 확산식으로 일관되게 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "r=−0.45, h=0.73이면 a=5/3, β=0.27이며 t=0에서 누적량은 0, 잔류 비율은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AtenololReleaseTransform.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AtenololReleaseTransform.lean"
+    ],
+    "certificate_script": "certificates/anomalous-kinetic-atenolol-release-41598023297748/verify.py",
+    "certificate_json": "certificates/anomalous-kinetic-atenolol-release-41598023297748/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "One of the major challenges for any drug delivery system is the introduction of a complete view of the delivery system.",
+      "label_ko": "아테놀롤의 시간별 방출과 잔류를 프랙탈 속도식과 분수차 확산식으로 일관되게 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "식 (5)는 누적 방출률로 읽을 때 r≤0이 필요하다. 그림 3의 음수 추정값은 이 조건을 만족하지만 내부 잔류량이라면 여집합을 써야 한다. 식 (8)과 (9)의 초기값 인자도 복원했다. 유한 용기 경계와 시료 보정에 대한 일관된 자료, 두 모형의 추정 오차와 적합도 비교, 시간별 질량수지의 실측 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "유한 용기 경계와 시료 보정에 대한 일관된 자료, 두 모형의 추정 오차와 적합도 비교, 시간별 질량수지의 실측 검증이 남는다."
+    },
+    {
+      "id": "formal152",
+      "parent": "root",
+      "label": "AtenololReleaseTransform",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AtenololReleaseTransform.lean",
+      "note": "방출 부호의 필요충분조건, 단조성과 초기값, 적합 계수의 환산, 일반 초기변환식에서 단위값의 필요성, 파수 0과 차분 항등식."
+    },
+    {
+      "id": "check152",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/anomalous-kinetic-atenolol-release-41598023297748/verify.py",
+      "note": "잔류함수 미분, 초기조건과 부호, 파수 0에서의 질량 및 두 번째 공간 모멘트 변환의 직접 미분."
+    },
+    {
+      "id": "analysis152",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "식 (5)는 누적 방출률로 읽을 때 r≤0이 필요하다. 그림 3의 음수 추정값은 이 조건을 만족하지만 내부 잔류량이라면 여집합을 써야 한다. 식 (8)과 (9)의 초기값 인자도 복원했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-023-29774-8",
+    "upstream_url": "https://doi.org/10.1038/s41598-023-29774-8",
+    "note": "식 (5)는 누적 방출률로 읽을 때 r≤0이 필요하다. 그림 3의 음수 추정값은 이 조건을 만족하지만 내부 잔류량이라면 여집합을 써야 한다. 식 (8)과 (9)의 초기값 인자도 복원했다. docs/TrackB152Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Mohamed Mokhtar Hefny et al. (2023), Anomalous kinetic study of atenolol release from ATN@DNA a core-shell like structure, Scientific reports",
+      "authors": [
+        "Mohamed Mokhtar Hefny",
+        "Ayman S Elmezayyen",
+        "Ashraf M Tawfik"
+      ],
+      "year": 2023,
+      "doi": "10.1038/s41598-023-29774-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-023-29774-8",
+      "target_ref": "Scientific reports · PMID:36813844"
+    },
+    "original_question": "One of the major challenges for any drug delivery system is the introduction of a complete view of the delivery system.",
+    "original_statement": "Also, the fractional model is compared with the fractal kinetic model and both offer a good description of drug release processes that present anomalous kinetics.",
+    "location": "PMC9947108 · Eqs. (1)–(15), Appendix A",
+    "scope": "프랙탈·분수차 모형의 양의 계수, 초기조건, 질량과 공간 2차 모멘트, 두 모형의 적합도 및 전체 전달 설명.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9947108/",
+    "source_sha256": "fe00885f95a1a80b21760a9c459eacc017dddfa0bd60458a7aa8a50ad889393b",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/36813844"
+    },
+    "analysis": "docs/TrackB152Analysis_v1.0.0.md",
+    "remaining": "유한 용기 경계와 시료 보정에 대한 일관된 자료, 두 모형의 추정 오차와 적합도 비교, 시간별 질량수지의 실측 검증이 남는다.",
+    "formal_scope": "방출 부호의 필요충분조건, 단조성과 초기값, 적합 계수의 환산, 일반 초기변환식에서 단위값의 필요성, 파수 0과 차분 항등식.",
+    "certificate_scope": "잔류함수 미분, 초기조건과 부호, 파수 0에서의 질량 및 두 번째 공간 모멘트 변환의 직접 미분.",
+    "study_type": "두 방출식의 재유도와 초기조건 보정이다. 논문의 자료 적합도까지 재현하지 않았다.",
+    "reasoning": "식 (5)는 누적 방출률로 읽을 때 r≤0이 필요하다. 그림 3의 음수 추정값은 이 조건을 만족하지만 내부 잔류량이라면 여집합을 써야 한다. 식 (8)과 (9)의 초기값 인자도 복원했다."
+  }
+}

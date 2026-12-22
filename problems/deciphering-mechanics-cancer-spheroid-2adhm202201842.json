@@ -1,0 +1,147 @@
+{
+  "id": "deciphering-mechanics-cancer-spheroid-2adhm202201842",
+  "title": "Deciphering the Mechanics of Cancer Spheroid Growth in 3D Environments through Microfluidics Driven Mechanical Actuation",
+  "title_ko": "종양 구와 주위 겔의 기계적 상호작용",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Aereas Aung et al. (2023), Deciphering the Mechanics of Cancer Spheroid Growth in 3D Environments through Microfluidics Driven Mechanical Actuation, Advanced healthcare materials",
+    "authors": [
+      "Aereas Aung",
+      "Shruti K Davey",
+      "Jomkuan Theprungsirikul",
+      "Vardhman Kumar",
+      "Shyni Varghese"
+    ],
+    "year": 2023,
+    "doi": "10.1002/adhm.202201842",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/adhm.202201842",
+    "target_ref": "Advanced healthcare materials · PMID:36377350 · PMC10183055 · Calculation of λ, Dev and ΔDev, mechanical comparisons"
+  },
+  "biological_context": "Uncontrolled growth of tumor cells is a key contributor to cancer-associated mortalities. Tumor growth is a biomechanical process whereby the cancer cells displace the surrounding matrix that provides mechanical resistance to the growing cells.",
+  "biological_context_ko": "같은 응력에서만 단순 일축 모형의 변형률 비가 강성비가 된다. 공통 압축 가정에서 체적 편차는 체적탄성률과 같은 순서다. 응력 차이 및 각도 평균의 비선형성이 별도 모호성을 만든다. 이 정의식 자체의 오식은 확인되지 않았다.",
+  "mathematical_statement": "The process of tumor growth and remodeling is regulated by material properties of both the cancer cells and their surrounding matrix, yet the mechanical interdependency between the two entities is not well understood.",
+  "equations": [
+    "λ=(u(r+20)−u(r))r/(20u(r)), Dev=100(ε실측−ε기준)/|ε기준|, ΔDev=(Dev일자−Dev₀)/|Dev₀|."
+  ],
+  "open_question": "The process of tumor growth and remodeling is regulated by material properties of both the cancer cells and their surrounding matrix, yet the mechanical interdependency between the two entities is not well understood.",
+  "open_question_ko": "종양 구와 주변 기질의 변형을 측정하면 성장 중 두 재료의 강성이 어떻게 서로 영향을 주는지 알 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "u(r)=1, u(r+20)=2, r=40이면 λ=2다. 기준 체적 변형 −2에 관측 −1이면 Dev=50이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpheroidRelativeStrain.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpheroidRelativeStrain.lean"
+    ],
+    "certificate_script": "certificates/deciphering-mechanics-cancer-spheroid-2adhm202201842/verify.py",
+    "certificate_json": "certificates/deciphering-mechanics-cancer-spheroid-2adhm202201842/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The process of tumor growth and remodeling is regulated by material properties of both the cancer cells and their surrounding matrix, yet the mechanical interdependency between the two entities is not well understood.",
+      "label_ko": "종양 구와 주변 기질의 변형을 측정하면 성장 중 두 재료의 강성이 어떻게 서로 영향을 주는지 알 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "같은 응력에서만 단순 일축 모형의 변형률 비가 강성비가 된다. 공통 압축 가정에서 체적 편차는 체적탄성률과 같은 순서다. 응력 차이 및 각도 평균의 비선형성이 별도 모호성을 만든다. 이 정의식 자체의 오식은 확인되지 않았다. 혼합 하중과 전단을 포함한 공간 역문제, 성장 중 응력 재분배와 기질 재구성의 원인 구분, 시간별 실측 자료가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "혼합 하중과 전단을 포함한 공간 역문제, 성장 중 응력 재분배와 기질 재구성의 원인 구분, 시간별 실측 자료가 남는다."
+    },
+    {
+      "id": "formal152",
+      "parent": "root",
+      "label": "SpheroidRelativeStrain",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpheroidRelativeStrain.lean",
+      "note": "국소 변위의 비, 두 방향 평균 순서에 따른 차이, 압축 시 편차와 체적탄성률의 순서 동치, 날짜별 변화 부호 및 응력 반례."
+    },
+    {
+      "id": "check152",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/deciphering-mechanics-cancer-spheroid-2adhm202201842/verify.py",
+      "note": "응력과 탄성률의 비, 동시 배율, 평균 오차, 체적 편차 및 발산의 예."
+    },
+    {
+      "id": "analysis152",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "같은 응력에서만 단순 일축 모형의 변형률 비가 강성비가 된다. 공통 압축 가정에서 체적 편차는 체적탄성률과 같은 순서다. 응력 차이 및 각도 평균의 비선형성이 별도 모호성을 만든다. 이 정의식 자체의 오식은 확인되지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/adhm.202201842",
+    "upstream_url": "https://doi.org/10.1002/adhm.202201842",
+    "note": "같은 응력에서만 단순 일축 모형의 변형률 비가 강성비가 된다. 공통 압축 가정에서 체적 편차는 체적탄성률과 같은 순서다. 응력 차이 및 각도 평균의 비선형성이 별도 모호성을 만든다. 이 정의식 자체의 오식은 확인되지 않았다. docs/TrackB152Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Aereas Aung et al. (2023), Deciphering the Mechanics of Cancer Spheroid Growth in 3D Environments through Microfluidics Driven Mechanical Actuation, Advanced healthcare materials",
+      "authors": [
+        "Aereas Aung",
+        "Shruti K Davey",
+        "Jomkuan Theprungsirikul",
+        "Vardhman Kumar",
+        "Shyni Varghese"
+      ],
+      "year": 2023,
+      "doi": "10.1002/adhm.202201842",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/adhm.202201842",
+      "target_ref": "Advanced healthcare materials · PMID:36377350"
+    },
+    "original_question": "The process of tumor growth and remodeling is regulated by material properties of both the cancer cells and their surrounding matrix, yet the mechanical interdependency between the two entities is not well understood.",
+    "original_statement": "The process of tumor growth and remodeling is regulated by material properties of both the cancer cells and their surrounding matrix, yet the mechanical interdependency between the two entities is not well understood.",
+    "location": "PMC10183055 · Calculation of λ, Dev and ΔDev, mechanical comparisons",
+    "scope": "국소 변형률 비와 체적 변형 편차로 탄성률 비교가 가능한 조건, 날짜별 보정과 성장 중 상호작용의 식별 문제.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10183055/",
+    "source_sha256": "a6316e1c45df3676f80863c7f4be7539ac42083b52e0b0bcd9ca44ce3edb7661",
+    "impact": {
+      "citations": 14,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/36377350"
+    },
+    "analysis": "docs/TrackB152Analysis_v1.0.0.md",
+    "remaining": "혼합 하중과 전단을 포함한 공간 역문제, 성장 중 응력 재분배와 기질 재구성의 원인 구분, 시간별 실측 자료가 남는다.",
+    "formal_scope": "국소 변위의 비, 두 방향 평균 순서에 따른 차이, 압축 시 편차와 체적탄성률의 순서 동치, 날짜별 변화 부호 및 응력 반례.",
+    "certificate_scope": "응력과 탄성률의 비, 동시 배율, 평균 오차, 체적 편차 및 발산의 예.",
+    "study_type": "원문의 상대 변형 지표를 검증하고 단순화한 탄성 모형에서의 식별 조건을 도출했다.",
+    "reasoning": "같은 응력에서만 단순 일축 모형의 변형률 비가 강성비가 된다. 공통 압축 가정에서 체적 편차는 체적탄성률과 같은 순서다. 응력 차이 및 각도 평균의 비선형성이 별도 모호성을 만든다. 이 정의식 자체의 오식은 확인되지 않았다."
+  }
+}

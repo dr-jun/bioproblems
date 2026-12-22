@@ -1,0 +1,149 @@
+{
+  "id": "random-migration-induced-pluripotent-nalpone0201960",
+  "title": "Random migration of induced pluripotent stem cell-derived human gastrulation-stage mesendoderm",
+  "title_ko": "유도만능줄기세포에서 분화한 세포의 이동과 방향 상관",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Yuta Yamamoto et al. (2018), Random migration of induced pluripotent stem cell-derived human gastrulation-stage mesendoderm, PloS one",
+    "authors": [
+      "Yuta Yamamoto",
+      "Shota Miyazaki",
+      "Kenshiro Maruyama",
+      "Ryo Kobayashi",
+      "Minh Nguyen Tuyet Le"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pone.0201960",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0201960",
+    "target_ref": "PloS one · PMID:30199537 · PMC6130871 · Methods, MSD and speed Eqs. (1)–(4), Fig. 4"
+  },
+  "biological_context": "Gastrulation is the initial systematic deformation of the embryo to form germ layers, which is characterized by the placement of appropriate cells in their destined locations. Thus, gastrulation, which occurs at the beginning of the second month of pregnancy, is a critical stage in human body formation.",
+  "biological_context_ko": "정상 증분의 이차적률이 유한하면 모든 정수 시차에서 평균제곱변위가 정확히 선형인 것과 양의 시차 내적 평균이 모두 0인 것은 동치다. 방향의 독립성은 보장되지 않는다. 식 (4)의 정규화 조건도 도출했다.",
+  "mathematical_statement": "Although histological analyses indicate that human gastrulation is similar to that of other amniotes (birds and mammals), much of human gastrulation dynamics remain unresolved due to ethical and technical limitations.",
+  "equations": [
+    "M(n)=nC₀+2Σⱼ₌₁ⁿ⁻¹(n−j)Cⱼ, M(n+2)−2M(n+1)+M(n)=2Cₙ₊₁. f(v)=2bv exp(−bv²)."
+  ],
+  "open_question": "Although histological analyses indicate that human gastrulation is similar to that of other amniotes (birds and mammals), much of human gastrulation dynamics remain unresolved due to ethical and technical limitations.",
+  "open_question_ko": "유도만능줄기세포에서 분화한 세포의 속력과 평균제곱변위로 발생 중 무작위 운동을 판정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "모든 증분이 같은 단위벡터이면 첫째와 둘째 시차의 평균제곱변위는 1과 4다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StemMigrationCorrelations.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StemMigrationCorrelations.lean"
+    ],
+    "certificate_script": "certificates/random-migration-induced-pluripotent-nalpone0201960/verify.py",
+    "certificate_json": "certificates/random-migration-induced-pluripotent-nalpone0201960/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although histological analyses indicate that human gastrulation is similar to that of other amniotes (birds and mammals), much of human gastrulation dynamics remain unresolved due to ethical and technical limitations.",
+      "label_ko": "유도만능줄기세포에서 분화한 세포의 속력과 평균제곱변위로 발생 중 무작위 운동을 판정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "정상 증분의 이차적률이 유한하면 모든 정수 시차에서 평균제곱변위가 정확히 선형인 것과 양의 시차 내적 평균이 모두 0인 것은 동치다. 방향의 독립성은 보장되지 않는다. 식 (4)의 정규화 조건도 도출했다. 유한 관측자료의 오차와 독립성 검정, 배양 조건의 세포 이동을 실제 발생 과정과 연결하는 부분이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "유한 관측자료의 오차와 독립성 검정, 배양 조건의 세포 이동을 실제 발생 과정과 연결하는 부분이 남는다."
+    },
+    {
+      "id": "formal152",
+      "parent": "root",
+      "label": "StemMigrationCorrelations",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StemMigrationCorrelations.lean",
+      "note": "임의 시차에서의 평균제곱변위 증가분과 이차차분, 선형성의 필요충분조건, 시차 범위, 속력 밀도 원시함수의 미분 및 시간 단위 환산."
+    },
+    {
+      "id": "check152",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/random-migration-induced-pluripotent-nalpone0201960/verify.py",
+      "note": "속력 분포의 정규화와 이차적률을 적분했다. 같은 방향·반대 방향을 반복하는 운동 및 15분 간격의 환산도 확인했다."
+    },
+    {
+      "id": "analysis152",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB152Analysis_v1.0.0.md",
+      "note": "정상 증분의 이차적률이 유한하면 모든 정수 시차에서 평균제곱변위가 정확히 선형인 것과 양의 시차 내적 평균이 모두 0인 것은 동치다. 방향의 독립성은 보장되지 않는다. 식 (4)의 정규화 조건도 도출했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0201960",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0201960",
+    "note": "정상 증분의 이차적률이 유한하면 모든 정수 시차에서 평균제곱변위가 정확히 선형인 것과 양의 시차 내적 평균이 모두 0인 것은 동치다. 방향의 독립성은 보장되지 않는다. 식 (4)의 정규화 조건도 도출했다. docs/TrackB152Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yuta Yamamoto et al. (2018), Random migration of induced pluripotent stem cell-derived human gastrulation-stage mesendoderm, PloS one",
+      "authors": [
+        "Yuta Yamamoto",
+        "Shota Miyazaki",
+        "Kenshiro Maruyama",
+        "Ryo Kobayashi",
+        "Minh Nguyen Tuyet Le"
+      ],
+      "year": 2018,
+      "doi": "10.1371/journal.pone.0201960",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0201960",
+      "target_ref": "PloS one · PMID:30199537"
+    },
+    "original_question": "Although histological analyses indicate that human gastrulation is similar to that of other amniotes (birds and mammals), much of human gastrulation dynamics remain unresolved due to ethical and technical limitations.",
+    "original_statement": "Although histological analyses indicate that human gastrulation is similar to that of other amniotes (birds and mammals), much of human gastrulation dynamics remain unresolved due to ethical and technical limitations.",
+    "location": "PMC6130871 · Methods, MSD and speed Eqs. (1)–(4), Fig. 4",
+    "scope": "시차별 표본 평균제곱변위, 속력 분포와 방향 상관, 유한 궤적에서 확산 법칙과 발생 운동을 추론할 범위.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6130871/",
+    "source_sha256": "335d39976e1f685b27671436a4d2d15ecaa8b54fa5c4f85be9933df8f4d140bf",
+    "impact": {
+      "citations": 5,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/30199537"
+    },
+    "analysis": "docs/TrackB152Analysis_v1.0.0.md",
+    "remaining": "유한 관측자료의 오차와 독립성 검정, 배양 조건의 세포 이동을 실제 발생 과정과 연결하는 부분이 남는다.",
+    "formal_scope": "임의 시차에서의 평균제곱변위 증가분과 이차차분, 선형성의 필요충분조건, 시차 범위, 속력 밀도 원시함수의 미분 및 시간 단위 환산.",
+    "certificate_scope": "속력 분포의 정규화와 이차적률을 적분했다. 같은 방향·반대 방향을 반복하는 운동 및 15분 간격의 환산도 확인했다.",
+    "study_type": "표본 추정식의 재검증과 무작위성 판정에 필요한 상관 조건을 도출했다. 인쇄 식의 독립적인 오식은 확인되지 않았다.",
+    "reasoning": "정상 증분의 이차적률이 유한하면 모든 정수 시차에서 평균제곱변위가 정확히 선형인 것과 양의 시차 내적 평균이 모두 0인 것은 동치다. 방향의 독립성은 보장되지 않는다. 식 (4)의 정규화 조건도 도출했다."
+  }
+}
