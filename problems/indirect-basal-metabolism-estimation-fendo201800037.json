@@ -1,0 +1,149 @@
+{
+  "id": "indirect-basal-metabolism-estimation-fendo201800037",
+  "title": "Indirect Basal Metabolism Estimation in Tailoring Recombinant Human TSH Administration in Patients Affected by Differentiated Thyroid Cancer: A Hypothesis-Generating Study",
+  "title_ko": "갑상선암 추적검사의 호르몬 반응 예측",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "biochemistry",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Agnese Barnabei et al. (2018), Indirect Basal Metabolism Estimation in Tailoring Recombinant Human TSH Administration in Patients Affected by Differentiated Thyroid Cancer: A Hypothesis-Generating Study, Frontiers in endocrinology",
+    "authors": [
+      "Agnese Barnabei",
+      "Lidia Strigari",
+      "Agnese Persichetti",
+      "Roberto Baldelli",
+      "Laura Rizza"
+    ],
+    "year": 2018,
+    "doi": "10.3389/fendo.2018.00037",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fendo.2018.00037",
+    "target_ref": "Frontiers in endocrinology · PMID:29497401 · PMC5818467 · Results and Discussion, optimized rhTSH formula and regression"
+  },
+  "biological_context": "Recombinant human TSH (rhTSH) is currently used in follow-up of patients affected by differentiated thyroid cancer (DTC). Age, sex, weight, body mass index, body surface area (BSA) and renal function are known factors affecting serum TSH peak levels, but the proper rhTSH dose to deliver to single patient remains elusive.",
+  "biological_context_ko": "논문 역산식은 반응이 투여량에 비례할 때 유일하다. 하지만 기준량에서 같은 관측을 만드는 두 증가함수가 다른 목표값을 주므로 기준량 한 점의 자료로 개인별 역함수를 식별할 수 없다.",
+  "mathematical_statement": "Age, sex, weight, body mass index, body surface area (BSA) and renal function are known factors affecting serum TSH peak levels, but the proper rhTSH dose to deliver to single patient remains elusive.",
+  "equations": [
+    "M(z)=exp(5.8−0.0007z), D(z)=180/M(z)"
+  ],
+  "open_question": "Age, sex, weight, body mass index, body surface area (BSA) and renal function are known factors affecting serum TSH peak levels, but the proper rhTSH dose to deliver to single patient remains elusive.",
+  "open_question_ko": "갑상선암 추적검사에서 기초대사량으로 개인별 호르몬 반응 목표를 달성할 양을 정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기준 입력에서 예시 반응 90을 그대로 돌려준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThyrotropinProxy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThyrotropinProxy.lean"
+    ],
+    "certificate_script": "certificates/indirect-basal-metabolism-estimation-fendo201800037/verify.py",
+    "certificate_json": "certificates/indirect-basal-metabolism-estimation-fendo201800037/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Age, sex, weight, body mass index, body surface area (BSA) and renal function are known factors affecting serum TSH peak levels, but the proper rhTSH dose to deliver to single patient remains elusive.",
+      "label_ko": "갑상선암 추적검사에서 기초대사량으로 개인별 호르몬 반응 목표를 달성할 양을 정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600GAnalysis_v1.0.0.md",
+      "note": "논문 역산식은 반응이 투여량에 비례할 때 유일하다. 하지만 기준량에서 같은 관측을 만드는 두 증가함수가 다른 목표값을 주므로 기준량 한 점의 자료로 개인별 역함수를 식별할 수 없다. 실제 개인별 반응곡선과 잔차 분포, 역산식의 목표 달성 확률을 별도 자료에서 검증해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 개인별 반응곡선과 잔차 분포, 역산식의 목표 달성 확률을 별도 자료에서 검증해야 한다."
+    },
+    {
+      "id": "formal20261222T1600G",
+      "parent": "root",
+      "label": "ThyrotropinProxy",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ThyrotropinProxy.lean",
+      "note": "비례 가정에서 역산의 동치, 증가성과 입력 이동 배율, 기준량에서 일치하는 거듭제곱 모형, 이차 반응에서의 일치 조건과 개인 잔차."
+    },
+    {
+      "id": "check20261222T1600G",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/indirect-basal-metabolism-estimation-fendo201800037/verify.py",
+      "note": "원문 분수의 회귀식 대입, 두 번의 미분, 입력 이동의 지수비와 대안 반응곡선."
+    },
+    {
+      "id": "analysis20261222T1600G",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600GAnalysis_v1.0.0.md",
+      "note": "논문 역산식은 반응이 투여량에 비례할 때 유일하다. 하지만 기준량에서 같은 관측을 만드는 두 증가함수가 다른 목표값을 주므로 기준량 한 점의 자료로 개인별 역함수를 식별할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fendo.2018.00037",
+    "upstream_url": "https://doi.org/10.3389/fendo.2018.00037",
+    "note": "논문 역산식은 반응이 투여량에 비례할 때 유일하다. 하지만 기준량에서 같은 관측을 만드는 두 증가함수가 다른 목표값을 주므로 기준량 한 점의 자료로 개인별 역함수를 식별할 수 없다. docs/TrackB20261222T1600GAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Agnese Barnabei et al. (2018), Indirect Basal Metabolism Estimation in Tailoring Recombinant Human TSH Administration in Patients Affected by Differentiated Thyroid Cancer: A Hypothesis-Generating Study, Frontiers in endocrinology",
+      "authors": [
+        "Agnese Barnabei",
+        "Lidia Strigari",
+        "Agnese Persichetti",
+        "Roberto Baldelli",
+        "Laura Rizza"
+      ],
+      "year": 2018,
+      "doi": "10.3389/fendo.2018.00037",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fendo.2018.00037",
+      "target_ref": "Frontiers in endocrinology · PMID:29497401"
+    },
+    "original_question": "Age, sex, weight, body mass index, body surface area (BSA) and renal function are known factors affecting serum TSH peak levels, but the proper rhTSH dose to deliver to single patient remains elusive.",
+    "original_statement": "Age, sex, weight, body mass index, body surface area (BSA) and renal function are known factors affecting serum TSH peak levels, but the proper rhTSH dose to deliver to single patient remains elusive.",
+    "location": "PMC5818467 · Results and Discussion, optimized rhTSH formula and regression",
+    "scope": "기초대사량을 이용한 지수 회귀의 역산, 집단 중심과 개인 반응의 차이, 모형 전제와 자료에서 결정 가능한 한계를 구별한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5818467/",
+    "source_sha256": "894305203c24bd86fc904ebcdd1180971ce8f79adc700da93bb64eb1dda4ba2f",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/29497401"
+    },
+    "analysis": "docs/TrackB20261222T1600GAnalysis_v1.0.0.md",
+    "remaining": "실제 개인별 반응곡선과 잔차 분포, 역산식의 목표 달성 확률을 별도 자료에서 검증해야 한다.",
+    "formal_scope": "비례 가정에서 역산의 동치, 증가성과 입력 이동 배율, 기준량에서 일치하는 거듭제곱 모형, 이차 반응에서의 일치 조건과 개인 잔차.",
+    "certificate_scope": "원문 분수의 회귀식 대입, 두 번의 미분, 입력 이동의 지수비와 대안 반응곡선.",
+    "study_type": "출판된 역산 규칙의 식별 불가능성 반례",
+    "reasoning": "논문 역산식은 반응이 투여량에 비례할 때 유일하다. 하지만 기준량에서 같은 관측을 만드는 두 증가함수가 다른 목표값을 주므로 기준량 한 점의 자료로 개인별 역함수를 식별할 수 없다."
+  }
+}
