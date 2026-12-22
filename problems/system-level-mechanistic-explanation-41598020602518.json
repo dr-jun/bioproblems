@@ -1,0 +1,153 @@
+{
+  "id": "system-level-mechanistic-explanation-41598020602518",
+  "title": "A system-level mechanistic explanation for asymmetric stem cell fates: Arabidopsis thaliana root niche as a study system",
+  "title_ko": "식물 뿌리 줄기세포의 두 딸세포가 서로 다른 운명을 얻는 조건",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Mónica L García-Gómez et al. (2020), A system-level mechanistic explanation for asymmetric stem cell fates: Arabidopsis thaliana root niche as a study system, Scientific reports",
+    "authors": [
+      "Mónica L García-Gómez",
+      "Diego Ornelas-Ayala",
+      "Adriana Garay-Arroyo",
+      "Berenice García-Ponce",
+      "María de la Paz Sánchez"
+    ],
+    "year": 2020,
+    "doi": "10.1038/s41598-020-60251-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-020-60251-8",
+    "target_ref": "Scientific reports · PMID:32103059 · PMC7044435, Methods, Boolean and continuous networks, SHR movement equations and Fig. 3"
+  },
+  "biological_context": "Asymmetric divisions maintain long-term stem cell populations while producing new cells that proliferate and then differentiate. Recent reports in animal systems show that divisions of stem cells can be uncoupled from their progeny differentiation, and the outcome of a division could be influenced by microenvironmental signals.",
+  "biological_context_ko": "뿌리 줄기세포 모형의 연속 스위치가 1을 넘는 반례를 찾아 양 끝을 보정했다. 이동률이 절반인 세포에서 신호가 두 배가 되는 조건도 구했다. 인쇄식에서 γ=1이어도 0과 1이 그대로 유지되지 않는다. 두 끝값으로 다시 정규화하면 정확히 복원된다.",
+  "mathematical_statement": "But the underlying system-level mechanisms, and whether this dynamics also occur in plant stem cell niches (SCN), remain elusive.",
+  "equations": [
+    "D=d/2 if SCR=JKD=1, else d",
+    "Sᵢ⁺=Sᵢ+ΣⱼDⱼSⱼ−4DᵢSᵢ",
+    "SHR=1 iff S>threshold"
+  ],
+  "open_question": "But the underlying system-level mechanisms, and whether this dynamics also occur in plant stem cell niches (SCN), remain elusive.",
+  "open_question_ko": "같은 줄기세포에서 나온 딸세포들이 주변 신호로 서로 다른 운명을 얻을 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "q=2, 입력 1에서 인쇄식 출력은 7/6이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RootStemTransport.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RootStemTransport.lean"
+    ],
+    "certificate_script": "certificates/system-level-mechanistic-explanation-41598020602518/verify.py",
+    "certificate_json": "certificates/system-level-mechanistic-explanation-41598020602518/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "But the underlying system-level mechanisms, and whether this dynamics also occur in plant stem cell niches (SCN), remain elusive.",
+      "label_ko": "같은 줄기세포에서 나온 딸세포들이 주변 신호로 서로 다른 운명을 얻을 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "뿌리 줄기세포 모형의 연속 스위치가 1을 넘는 반례를 찾아 양 끝을 보정했다. 이동률이 절반인 세포에서 신호가 두 배가 되는 조건도 구했다. PHB에 의한 생성·분해와 조절망 피드백을 결합한 실제 조직에서의 비대칭 운명 예측"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RootStemTransport",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RootStemTransport.lean",
+      "note": "정규화 반례와 범위 복원, 신호 교환 보존과 비음성, 서로 다른 운명의 문턱"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/system-level-mechanistic-explanation-41598020602518/verify.py",
+      "note": "양 끝값과 미분 부호, 보정 후 중점, 두 세포 평형의 비"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "뿌리 줄기세포 모형의 연속 스위치가 1을 넘는 반례를 찾아 양 끝을 보정했다. 이동률이 절반인 세포에서 신호가 두 배가 되는 조건도 구했다. 인쇄식에서 γ=1이어도 0과 1이 그대로 유지되지 않는다. 두 끝값으로 다시 정규화하면 정확히 복원된다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "PHB에 의한 생성·분해와 조절망 피드백을 결합한 실제 조직에서의 비대칭 운명 예측"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-020-60251-8",
+    "upstream_url": "https://doi.org/10.1038/s41598-020-60251-8",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 뿌리 줄기세포 모형의 연속 스위치가 1을 넘는 반례를 찾아 양 끝을 보정했다. 이동률이 절반인 세포에서 신호가 두 배가 되는 조건도 구했다. PHB에 의한 생성·분해와 조절망 피드백을 결합한 실제 조직에서의 비대칭 운명 예측 docs/TrackB95Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Mónica L García-Gómez et al. (2020), A system-level mechanistic explanation for asymmetric stem cell fates: Arabidopsis thaliana root niche as a study system, Scientific reports",
+      "authors": [
+        "Mónica L García-Gómez",
+        "Diego Ornelas-Ayala",
+        "Adriana Garay-Arroyo",
+        "Berenice García-Ponce",
+        "María de la Paz Sánchez"
+      ],
+      "year": 2020,
+      "doi": "10.1038/s41598-020-60251-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-020-60251-8",
+      "target_ref": "Scientific reports · PMID:32103059"
+    },
+    "original_question": "But the underlying system-level mechanisms, and whether this dynamics also occur in plant stem cell niches (SCN), remain elusive.",
+    "original_statement": "But the underlying system-level mechanisms, and whether this dynamics also occur in plant stem cell niches (SCN), remain elusive.",
+    "location": "PMC7044435, Methods, Boolean and continuous networks, SHR movement equations and Fig. 3",
+    "scope": "불리언과 연속 조절망, PHB에 의한 생성·분해와 확산, SCR·JKD에 따른 이동 저하, 엄격한 문턱, 실제 뿌리 조직의 딸세포 결과를 보존한다.",
+    "original_record_sha256": "0c742c0e44713a7574b6f51d851f7fe5a5c48bffde34a2abd2636372a9a1c6dd",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7044435/",
+    "source_sha256": "b39fba01d06c13ba1e2d33081b564567af2fed4520cbc55c70b2aed12ab3c9f9",
+    "impact": {
+      "citations": 24,
+      "rcr": 1.0317051698822506,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32103059"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB95Analysis_v1.0.0.md",
+    "remaining": "PHB에 의한 생성·분해와 조절망 피드백을 결합한 실제 조직에서의 비대칭 운명 예측",
+    "formal_scope": "정규화 반례와 범위 복원, 신호 교환 보존과 비음성, 서로 다른 운명의 문턱",
+    "certificate_scope": "양 끝값과 미분 부호, 보정 후 중점, 두 세포 평형의 비",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "h>0, q=exp(h/2), u=exp(−hw)라 두면 인쇄된 게이트는 G=(q−u)/((q−1)(1+qu))이다. G(0)=1/(1+q), G(1)=1+1/(q(q+1))이다. u에 대한 미분은 음수이며 u는 w에 대해 감소한다. 따라서 H=(G−G(0))/(G(1)−G(0))는 [0,1]에서 엄격히 증가하며 끝값과 중점 1/2을 보존한다.\n생성과 분해를 끄고 네 이웃의 전송쌍을 합하면 각 유출항과 도착항이 상쇄된다. 주기 경계 또는 넘친 양을 돌려주는 반사 경계에서 성립한다. 0≤d≤1/4이면 잔류량 (1−4Dᵢ)Sᵢ와 유입량이 모두 음수가 아니다. 두 세포만 교환하고 d>0이면 SCR과 JKD가 켜진 쪽의 유출 dx/2가 반대쪽 dy와 같아 x=2y이다. 엄격한 문턱 판정의 분리는 y≤k<2y일 때에만 일어난다. d=0에서는 평형비가 강제되지 않는다.",
+    "audit": "인쇄식에서 γ=1이어도 0과 1이 그대로 유지되지 않는다. 두 끝값으로 다시 정규화하면 정확히 복원된다.",
+    "summary": "뿌리 줄기세포 모형의 연속 스위치가 1을 넘는 반례를 찾아 양 끝을 보정했다. 이동률이 절반인 세포에서 신호가 두 배가 되는 조건도 구했다."
+  }
+}

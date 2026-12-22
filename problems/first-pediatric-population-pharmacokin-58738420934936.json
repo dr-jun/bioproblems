@@ -1,0 +1,154 @@
+{
+  "id": "first-pediatric-population-pharmacokin-58738420934936",
+  "title": "The first study in pediatric: Population pharmacokinetics of sirolimus and its application in Chinese children with immune cytopenia",
+  "title_ko": "소아 시롤리무스 소실 속도에서 체중과 빌리루빈의 영향 구분",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Xiaoling Cheng et al. (2020), The first study in pediatric: Population pharmacokinetics of sirolimus and its application in Chinese children with immune cytopenia, International journal of immunopathology and pharmacology",
+    "authors": [
+      "Xiaoling Cheng",
+      "Yiming Zhao",
+      "Hao Gu",
+      "Libo Zhao",
+      "Yannan Zang"
+    ],
+    "year": 2020,
+    "doi": "10.1177/2058738420934936",
+    "arxiv": null,
+    "url": "https://doi.org/10.1177/2058738420934936",
+    "target_ref": "International journal of immunopathology and pharmacology · PMID:32720540 · PMC7388097, Eq. (5), Table 3 and Figs. 2–3"
+  },
+  "biological_context": "The narrow therapeutic index and large inter-individual variability in sirolimus pharmacokinetics (PK) make therapeutic drug monitoring (TDM) necessary. Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with immune cytopenia.",
+  "biological_context_ko": "시롤리무스 모형에서 두 공변량의 영향이 상쇄되는 곡선과 반응 방향의 정확한 경계를 구했다. 식의 −0.32와 0.5를 유리수로 대조했다. 부호 불일치는 확인되지 않았다.",
+  "mathematical_statement": "Personalized dosage regimens were provided based on Bayesian method.",
+  "equations": [
+    "CL/F=5.63(TBIL/11.29)^(−0.32)(WT/28.50)^0.5 exp(η)"
+  ],
+  "open_question": "Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with immune cytopenia.",
+  "open_question_ko": "소아 환자에서 시롤리무스 약물동태 차이를 어떤 요인으로 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "로그 변화량이 각각 25와 16이면 두 효과가 상쇄된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SirolimusCovariateMap.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SirolimusCovariateMap.lean"
+    ],
+    "certificate_script": "certificates/first-pediatric-population-pharmacokin-58738420934936/verify.py",
+    "certificate_json": "certificates/first-pediatric-population-pharmacokin-58738420934936/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with immune cytopenia.",
+      "label_ko": "소아 환자에서 시롤리무스 약물동태 차이를 어떤 요인으로 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "시롤리무스 모형에서 두 공변량의 영향이 상쇄되는 곡선과 반응 방향의 정확한 경계를 구했다. 환자별 원자료에 대한 재적합, 외부 검증 및 개인별 예측 오차의 정량화"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SirolimusCovariateMap",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SirolimusCovariateMap.lean",
+      "note": "로그 변화의 가법성, 보상 경로와 엄격한 방향 전환, 교차항과 개인차의 상쇄"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/first-pediatric-population-pharmacokin-58738420934936/verify.py",
+      "note": "원래 멱함수의 탄력성 및 곡률, 스케일 불변성, 분산 전개"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "시롤리무스 모형에서 두 공변량의 영향이 상쇄되는 곡선과 반응 방향의 정확한 경계를 구했다. 식의 −0.32와 0.5를 유리수로 대조했다. 부호 불일치는 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "환자별 원자료에 대한 재적합, 외부 검증 및 개인별 예측 오차의 정량화"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1177/2058738420934936",
+    "upstream_url": "https://doi.org/10.1177/2058738420934936",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 시롤리무스 모형에서 두 공변량의 영향이 상쇄되는 곡선과 반응 방향의 정확한 경계를 구했다. 환자별 원자료에 대한 재적합, 외부 검증 및 개인별 예측 오차의 정량화 docs/TrackB95Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xiaoling Cheng et al. (2020), The first study in pediatric: Population pharmacokinetics of sirolimus and its application in Chinese children with immune cytopenia, International journal of immunopathology and pharmacology",
+      "authors": [
+        "Xiaoling Cheng",
+        "Yiming Zhao",
+        "Hao Gu",
+        "Libo Zhao",
+        "Yannan Zang"
+      ],
+      "year": 2020,
+      "doi": "10.1177/2058738420934936",
+      "arxiv": null,
+      "url": "https://doi.org/10.1177/2058738420934936",
+      "target_ref": "International journal of immunopathology and pharmacology · PMID:32720540"
+    },
+    "original_question": "Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with immune cytopenia.",
+    "original_statement": "Personalized dosage regimens were provided based on Bayesian method.",
+    "location": "PMC7388097, Eq. (5), Table 3 and Figs. 2–3",
+    "scope": "체중과 총빌리루빈의 양수 범위, 개인차와 겉보기 청소율, 모형 적합 및 실제 관측 예측력을 구분한다.",
+    "original_record_sha256": "a615ef996dc6605f4d0c53c94adbc5e589eb73e928554285e6ca5cdd5a71823c",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7388097/",
+    "source_sha256": "f008e435111e682e82941804e362c02f67f5d32e64bf6c671695fcf0099d9fec",
+    "impact": {
+      "citations": 8,
+      "rcr": 0.5958957695008167,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32720540"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB95Analysis_v1.0.0.md",
+    "remaining": "환자별 원자료에 대한 재적합, 외부 검증 및 개인별 예측 오차의 정량화",
+    "formal_scope": "로그 변화의 가법성, 보상 경로와 엄격한 방향 전환, 교차항과 개인차의 상쇄",
+    "certificate_scope": "원래 멱함수의 탄력성 및 곡률, 스케일 불변성, 분산 전개",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "양수인 정규화 총빌리루빈 b와 체중 w의 로그를 x와 y로 두면 log((CL/F)/5.63)=−8x/25+y/2+η이다. 두 공변량의 로그 증분이 a와 b′이면 같은 개인효과에서 증가할 필요충분조건은 25b′>16a이다. 등호일 때 원변수를 u²⁵, u¹⁶배 하면 모든 u>0에서 같은 값이 된다. η를 자유롭게 바꾸면 다른 증분도 상쇄 가능하다.\n중심화한 로그 공변량에 유한한 이차 모멘트가 있으면 공변량 기여의 분산은 64Var(x)/625+Var(y)/4−8Cov(x,y)/25이다. 개인효과를 더할 때 독립성이 없다면 추가 공분산 항이 필요하다. 영인 입력에서는 로그 표현을 사용하지 않는다.",
+    "audit": "식의 −0.32와 0.5를 유리수로 대조했다. 부호 불일치는 확인되지 않았다.",
+    "summary": "시롤리무스 모형에서 두 공변량의 영향이 상쇄되는 곡선과 반응 방향의 정확한 경계를 구했다."
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "discovery-drug-synergies-gastric-nalpcbi1004426",
+  "title": "Discovery of Drug Synergies in Gastric Cancer Cells Predicted by Logical Modeling",
+  "title_ko": "위암 세포의 신호망에서 두 표적을 함께 억제할 때 나타나는 상승효과",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Åsmund Flobak et al. (2015), Discovery of Drug Synergies in Gastric Cancer Cells Predicted by Logical Modeling, PLoS computational biology",
+    "authors": [
+      "Åsmund Flobak",
+      "Anaïs Baudot",
+      "Elisabeth Remy",
+      "Liv Thommesen",
+      "Denis Thieffry"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pcbi.1004426",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1004426",
+    "target_ref": "PLoS computational biology · PMID:26317215 · PMC4567168, Figs. 3–4, S3 Dataset pcbi.1004426.s004.zginml, logical model simulation and growth definition"
+  },
+  "biological_context": "Discovery of efficient anti-cancer drug combinations is a major challenge, since experimental testing of all possible combinations is clearly impossible. Recent efforts to computationally predict drug combination responses retain this experimental search space, as model definitions typically rely on extensive drug perturbation data.",
+  "biological_context_ko": "위암 AGS 축소망에서 단일 표적 7개와 모든 21쌍을 계산해 성장 지표를 양쪽 단독보다 더 낮추는 5쌍을 분리했다. 동점은 제외했다. 축소망의 5개 예측과 저자가 실험에서 확인한 4개는 구별된다. 대조 범위에서 산식 오식은 확인되지 않았다.",
+  "mathematical_statement": "Discovery of efficient anti-cancer drug combinations is a major challenge, since experimental testing of all possible combinations is clearly impossible.",
+  "equations": [
+    "growth=Prosurvival−Antisurvival",
+    "growth(i,j)<min(growth(i),growth(j))"
+  ],
+  "open_question": "Discovery of efficient anti-cancer drug combinations is a major challenge, since experimental testing of all possible combinations is clearly impossible.",
+  "open_question_ko": "위암 세포에서 두 표적을 같이 억제하면 각각을 억제할 때보다 성장이 더 줄어드는 조합은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단독 점수 3, 4에서 병용 점수 1은 두 값보다 작다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GastricNetworkAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GastricNetworkAudit.lean"
+    ],
+    "certificate_script": "certificates/discovery-drug-synergies-gastric-nalpcbi1004426/verify.py",
+    "certificate_json": "certificates/discovery-drug-synergies-gastric-nalpcbi1004426/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Discovery of efficient anti-cancer drug combinations is a major challenge, since experimental testing of all possible combinations is clearly impossible.",
+      "label_ko": "위암 세포에서 두 표적을 같이 억제하면 각각을 억제할 때보다 성장이 더 줄어드는 조합은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "위암 AGS 축소망에서 단일 표적 7개와 모든 21쌍을 계산해 성장 지표를 양쪽 단독보다 더 낮추는 5쌍을 분리했다. 전체 신호망 및 다른 세포주에서 조합 탐색의 효율과 실제 반응의 일반화"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GastricNetworkAudit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GastricNetworkAudit.lean",
+      "note": "말단 성분의 유일성 원리, 평균의 교차곱 비교, 21쌍의 엄격 부등식 전수 판정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/discovery-drug-synergies-gastric-nalpcbi1004426/verify.py",
+      "note": "공개 논리 규칙의 전사본에서 29개 전이 그래프의 모든 상태와 말단 성분, 정확한 평균"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "위암 AGS 축소망에서 단일 표적 7개와 모든 21쌍을 계산해 성장 지표를 양쪽 단독보다 더 낮추는 5쌍을 분리했다. 동점은 제외했다. 축소망의 5개 예측과 저자가 실험에서 확인한 4개는 구별된다. 대조 범위에서 산식 오식은 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 신호망 및 다른 세포주에서 조합 탐색의 효율과 실제 반응의 일반화"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1004426",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1004426",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 위암 AGS 축소망에서 단일 표적 7개와 모든 21쌍을 계산해 성장 지표를 양쪽 단독보다 더 낮추는 5쌍을 분리했다. 전체 신호망 및 다른 세포주에서 조합 탐색의 효율과 실제 반응의 일반화 docs/TrackB95Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Åsmund Flobak et al. (2015), Discovery of Drug Synergies in Gastric Cancer Cells Predicted by Logical Modeling, PLoS computational biology",
+      "authors": [
+        "Åsmund Flobak",
+        "Anaïs Baudot",
+        "Elisabeth Remy",
+        "Liv Thommesen",
+        "Denis Thieffry"
+      ],
+      "year": 2015,
+      "doi": "10.1371/journal.pcbi.1004426",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1004426",
+      "target_ref": "PLoS computational biology · PMID:26317215"
+    },
+    "original_question": "Discovery of efficient anti-cancer drug combinations is a major challenge, since experimental testing of all possible combinations is clearly impossible.",
+    "original_statement": "Discovery of efficient anti-cancer drug combinations is a major challenge, since experimental testing of all possible combinations is clearly impossible.",
+    "location": "PMC4567168, Figs. 3–4, S3 Dataset pcbi.1004426.s004.zginml, logical model simulation and growth definition",
+    "scope": "공개 축소 모형의 일곱 표적과 모든 21쌍, ERK와 두 판독값, 기본 입력, 비동기 단위 전이, 모든 말단 성분의 평균과 엄격한 비교를 보존한다. 전체 신호망과 실제 측정은 구분한다.",
+    "original_record_sha256": "160259f9bead0747ae722d9459ecc211bd3c26a12d9a9290fa993d4377b77a66",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4567168/",
+    "source_sha256": "0e77beb19a26c761ab263435fa1c2aae78e3835a50974e185f00926da79feeca",
+    "impact": {
+      "citations": 90,
+      "rcr": 2.646681096959447,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=26317215"
+    },
+    "bucket": "drug_pharma",
+    "supplement_sha256": "b649f8e87cb75edfc9040bd911bbbf93bb327bc164a36656b13616f3f65b2aa5",
+    "analysis": "docs/TrackB95Analysis_v1.0.0.md",
+    "remaining": "전체 신호망 및 다른 세포주에서 조합 탐색의 효율과 실제 반응의 일반화",
+    "formal_scope": "말단 성분의 유일성 원리, 평균의 교차곱 비교, 21쌍의 엄격 부등식 전수 판정",
+    "certificate_scope": "공개 논리 규칙의 전사본에서 29개 전이 그래프의 모든 상태와 말단 성분, 정확한 평균",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "보충자료 S3 축소망에서 MEK, ERK, TAK1, p38, AKT, PI3K, GSK3, β-catenin을 이진 변수로, 사멸 및 생존 판독을 각각 0부터 3까지로 둔다. GSK3=0, β-catenin=1에서 출발하며 차단하면 해당 값을 0에 고정한다. ERK는 동적으로 갱신하되 표적 목록에서는 뺀다. 기본 1024상태에서 차단별로 고정값과 양립하는 상태만 사용한다. 목표값과 다른 한 좌표를 한 단계 이동하는 모든 전이를 만든다.\n각 경우 한 상태 v를 골라 순방향 도달 집합 C와 역방향 집합을 구한다. 인증서에서 역방향 집합이 유효 상태 전체이며 C의 모든 출구가 C 안이다. 그러므로 C 안의 모든 상태는 v와 상호 도달한다. 다른 말단 성분이 있다면 v로 가는 경로가 그 성분을 벗어나므로 모순이다. 평균은 말단 상태마다 동일 가중치를 준다. 임의 전이율의 정상분포로 해석하지 않는다.\n생존에서 사멸을 뺀 평균은 위 순서에서 ERK를 제외하면 3/2, 3, 3, 2, 1, 3, −1이다. 두 단일값보다 모두 작은 경우는 MEK와 p38에서 1, MEK와 AKT 및 MEK와 PI3K에서 각각 1/2, TAK1과 AKT에서 1, TAK1과 PI3K에서 0이다. 나머지 열여섯은 적어도 한 단독값 이상이다. 이 판정은 해당 모형의 기준에 한정된다.",
+    "audit": "동점은 제외했다. 축소망의 5개 예측과 저자가 실험에서 확인한 4개는 구별된다. 대조 범위에서 산식 오식은 확인되지 않았다.",
+    "summary": "위암 AGS 축소망에서 단일 표적 7개와 모든 21쌍을 계산해 성장 지표를 양쪽 단독보다 더 낮추는 5쌍을 분리했다."
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "physiologically-based-pharmacokinetic-0antib11020028",
+  "title": "A Physiologically Based Pharmacokinetic Framework for Quantifying Antibody Distribution Gradients from Tumors to Tumor-Draining Lymph Nodes",
+  "title_ko": "종양과 배액 림프절에서 항체의 자유량과 결합량",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Eric Salgado & Yanguang Cao (2022), A Physiologically Based Pharmacokinetic Framework for Quantifying Antibody Distribution Gradients from Tumors to Tumor-Draining Lymph Nodes, Antibodies (Basel, Switzerland)",
+    "authors": [
+      "Eric Salgado",
+      "Yanguang Cao"
+    ],
+    "year": 2022,
+    "doi": "10.3390/antib11020028",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/antib11020028",
+    "target_ref": "Antibodies (Basel, Switzerland) · PMID:35466281 · PMC9036243, Appendix A Eqs. (A1)–(A15) and SUV"
+  },
+  "biological_context": "Immune checkpoint blockades prescribed in the neoadjuvant setting are now under active investigation for many types of tumors, and many have shown early success. The primary tumor (PT) and tumor-draining lymph node (TDLN) immune factors, along with adequate therapeutic antibody distributions to the PT and TDLN, are critical for optimal immune activation and anti-tumor efficacy in neoadjuvant immunotherapy.",
+  "biological_context_ko": "항체 결합식에서 물리적으로 가능한 유리 항체 농도가 하나뿐임을 보이고 유입량과 수용체량에 따른 방향을 분리했다. 양의 제곱근을 택하는 부호와 분율을 대조했다. 상쇄 오차를 줄이는 동치식도 확인했다.",
+  "mathematical_statement": "However, it remains largely unknown how much of the antibody can be distributed into the PT-TDLN axis at different clinical scenarios.",
+  "equations": [
+    "f=(C−R−K+√((C−R−K)²+4CK))/2",
+    "AR=Rf/(K+f)"
+  ],
+  "open_question": "However, it remains largely unknown how much of the antibody can be distributed into the PT-TDLN axis at different clinical scenarios.",
+  "open_question_ko": "임상 조건에 따라 종양과 그 배액 림프절에 항체가 얼마나 분포하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "총량과 수용체가 각각 2이고 해리 상수가 1이면 유리량은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AntibodyNodePartition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AntibodyNodePartition.lean"
+    ],
+    "certificate_script": "certificates/physiologically-based-pharmacokinetic-0antib11020028/verify.py",
+    "certificate_json": "certificates/physiologically-based-pharmacokinetic-0antib11020028/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains largely unknown how much of the antibody can be distributed into the PT-TDLN axis at different clinical scenarios.",
+      "label_ko": "임상 조건에 따라 종양과 그 배액 림프절에 항체가 얼마나 분포하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "항체 결합식에서 물리적으로 가능한 유리 항체 농도가 하나뿐임을 보이고 유입량과 수용체량에 따른 방향을 분리했다. 전 구획의 시간별 해와 종양·림프 조직 자료 적합, 내부화 및 재순환 매개변수별 예측"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "AntibodyNodePartition",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AntibodyNodePartition.lean",
+      "note": "이차방정식 근의 대입, 질량 보존과 상한, 비음수 해의 유일성, 내부 유속 소거"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physiologically-based-pharmacokinetic-0antib11020028/verify.py",
+      "note": "켤레식, 민감도 세 항, 결합 분율과 경계식"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "항체 결합식에서 물리적으로 가능한 유리 항체 농도가 하나뿐임을 보이고 유입량과 수용체량에 따른 방향을 분리했다. 양의 제곱근을 택하는 부호와 분율을 대조했다. 상쇄 오차를 줄이는 동치식도 확인했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전 구획의 시간별 해와 종양·림프 조직 자료 적합, 내부화 및 재순환 매개변수별 예측"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/antib11020028",
+    "upstream_url": "https://doi.org/10.3390/antib11020028",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 항체 결합식에서 물리적으로 가능한 유리 항체 농도가 하나뿐임을 보이고 유입량과 수용체량에 따른 방향을 분리했다. 전 구획의 시간별 해와 종양·림프 조직 자료 적합, 내부화 및 재순환 매개변수별 예측 docs/TrackB95Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Eric Salgado & Yanguang Cao (2022), A Physiologically Based Pharmacokinetic Framework for Quantifying Antibody Distribution Gradients from Tumors to Tumor-Draining Lymph Nodes, Antibodies (Basel, Switzerland)",
+      "authors": [
+        "Eric Salgado",
+        "Yanguang Cao"
+      ],
+      "year": 2022,
+      "doi": "10.3390/antib11020028",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/antib11020028",
+      "target_ref": "Antibodies (Basel, Switzerland) · PMID:35466281"
+    },
+    "original_question": "However, it remains largely unknown how much of the antibody can be distributed into the PT-TDLN axis at different clinical scenarios.",
+    "original_statement": "However, it remains largely unknown how much of the antibody can be distributed into the PT-TDLN axis at different clinical scenarios.",
+    "location": "PMC9036243, Appendix A Eqs. (A1)–(A15) and SUV",
+    "scope": "혈장과 조직 유입·유출, 양쪽 수용체와 항체량, 해리 상수, 내부화와 재순환 및 실제 시나리오의 농도 예측을 보존한다.",
+    "original_record_sha256": "321e4010c99d710770cc38a8903c728691192fa5aa165bddef2ff753d10f1362",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9036243/",
+    "source_sha256": "9c5a6a4c3b67113b98a0116da8727e5f8fb44dcae545dd3032bca18766a0292c",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.18528766896361648,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35466281"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB95Analysis_v1.0.0.md",
+    "remaining": "전 구획의 시간별 해와 종양·림프 조직 자료 적합, 내부화 및 재순환 매개변수별 예측",
+    "formal_scope": "이차방정식 근의 대입, 질량 보존과 상한, 비음수 해의 유일성, 내부 유속 소거",
+    "certificate_scope": "켤레식, 민감도 세 항, 결합 분율과 경계식",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "총량 C≥0, 수용체 R≥0, 해리 상수 K>0일 때 f+Rf/(K+f)는 0에서 0이고 C에서 C 이상이며 미분은 1+RK/(K+f)²>0이다. 따라서 유일한 f∈[0,C]가 있다. z=C−R−K, D=√(z²+4CK)로 두면 f=(z+D)/2이다. C=0일 때 0, R=0일 때 C이다. z<0이면 2CK/(D−z)가 같은 값을 준다.\n암묵미분하면 C, R, K 순서로 (K+f)/D, −f/D, (C−f)/D이다. K가 0으로 내려갈 때 극한은 max(C−R,0)이며 K=0인 식에서 직접 0으로 나누지 않는다. 결합량은 R 이하이고 큰 C에서는 R로 수렴한다. 구획별 농도를 양으로 환산하고 같은 내부 흐름을 한 번 더하고 한 번 빼면 외부 유입과 제거만 남는다. 이 구조만으로 개별 조직 농도가 정해지지는 않는다.",
+    "audit": "양의 제곱근을 택하는 부호와 분율을 대조했다. 상쇄 오차를 줄이는 동치식도 확인했다.",
+    "summary": "항체 결합식에서 물리적으로 가능한 유리 항체 농도가 하나뿐임을 보이고 유입량과 수용체량에 따른 방향을 분리했다."
+  }
+}

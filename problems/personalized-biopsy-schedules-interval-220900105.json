@@ -1,0 +1,143 @@
+{
+  "id": "personalized-biopsy-schedules-interval-220900105",
+  "title": "Personalized Biopsy Schedules Using an Interval-censored Cause-specific Joint Model",
+  "title_ko": "전립선암 추적 검사 횟수와 발견 지연을 함께 줄이는 일정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Zhenwei Yang et al. (2022), Personalized Biopsy Schedules Using an Interval-censored Cause-specific Joint Model, arXiv (stat.ME, stat.AP)",
+    "authors": [
+      "Zhenwei Yang",
+      "Dimitris Rizopoulos",
+      "Eveline A. M. Heijnsdijk",
+      "Lisa F. Newcomb",
+      "Nicole S. Erler"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2209.00105",
+    "url": "https://arxiv.org/abs/2209.00105",
+    "target_ref": "arXiv:2209.00105 (stat.ME, stat.AP) · arXiv 2209.00105, Personalized Biopsy Schedules, Generation of Personalized Schedules, threshold objective and visit rule"
+  },
+  "biological_context": "Active surveillance (AS), where biopsies are conducted to detect cancer progression, has been acknowledged as an efficient way to reduce the overtreatment of prostate cancer. Most AS cohorts use fixed biopsy schedules for all patients.",
+  "biological_context_ko": "전립선암 감시 모형의 연속 위험 문턱 전체에서 최적 검사 일정을 유한 개의 후보만으로 정확히 찾을 수 있음을 증명했다. 진행 조건부 질량의 분모에는 기한 내 진행 확률이 필요하다. 진행 질량 1/2과 다른 사건 1/4을 합쳐 나누면 총합이 2/3이 된다. 진행 확률만 쓰면 1로 복원된다.",
+  "mathematical_statement": "However, the ideal test frequency remains unknown, and the routine use of such invasive tests burdens the patients.",
+  "equations": [
+    "Rᵢⱼ=(Fⱼ−Fᵢ)/(1−Fᵢ)",
+    "Rᵢⱼ≥φ",
+    "J=√(λ₁(E[N]−1)²+λ₂E[D]²)"
+  ],
+  "open_question": "However, the ideal test frequency remains unknown, and the routine use of such invasive tests burdens the patients.",
+  "open_question_ko": "환자별 진행 위험이 주어졌을 때 기대 검사 수와 발견 지연을 함께 고려한 최적 검사 빈도는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "위험과 문턱이 모두 1/2인 두 방문은 모두 선택된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BiopsyThresholdPartition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BiopsyThresholdPartition.lean"
+    ],
+    "certificate_script": "certificates/personalized-biopsy-schedules-interval-220900105/verify.py",
+    "certificate_json": "certificates/personalized-biopsy-schedules-interval-220900105/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the ideal test frequency remains unknown, and the routine use of such invasive tests burdens the patients.",
+      "label_ko": "환자별 진행 위험이 주어졌을 때 기대 검사 수와 발견 지연을 함께 고려한 최적 검사 빈도는 무엇인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "전립선암 감시 모형의 연속 위험 문턱 전체에서 최적 검사 일정을 유한 개의 후보만으로 정확히 찾을 수 있음을 증명했다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BiopsyThresholdPartition",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BiopsyThresholdPartition.lean",
+      "note": "문턱 올림의 비교 보존, 재귀 일정 일치, 임의 일정 손실의 전역 최소, 조건부 갱신과 정규화 반례"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/personalized-biopsy-schedules-interval-220900105/verify.py",
+      "note": "다섯 누적분포의 구간 경계와 동점, 조기 포화와 평탄 구간, 적분 및 유한 예시의 손실"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB95Analysis_v1.0.0.md",
+      "note": "전립선암 감시 모형의 연속 위험 문턱 전체에서 최적 검사 일정을 유한 개의 후보만으로 정확히 찾을 수 있음을 증명했다. 진행 조건부 질량의 분모에는 기한 내 진행 확률이 필요하다. 진행 질량 1/2과 다른 사건 1/4을 합쳐 나누면 총합이 2/3이 된다. 진행 확률만 쓰면 1로 복원된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2209.00105",
+    "upstream_url": "https://arxiv.org/abs/2209.00105",
+    "note": "논문의 일정 최적화에 대한 새 수학적 해법이다. 저자가 별도로 제시한 미해결 추측의 해결로 집계하지 않는다. 전립선암 감시 모형의 연속 위험 문턱 전체에서 최적 검사 일정을 유한 개의 후보만으로 정확히 찾을 수 있음을 증명했다.  docs/TrackB95Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhenwei Yang et al. (2022), Personalized Biopsy Schedules Using an Interval-censored Cause-specific Joint Model, arXiv (stat.ME, stat.AP)",
+      "authors": [
+        "Zhenwei Yang",
+        "Dimitris Rizopoulos",
+        "Eveline A. M. Heijnsdijk",
+        "Lisa F. Newcomb",
+        "Nicole S. Erler"
+      ],
+      "year": 2022,
+      "doi": null,
+      "arxiv": "2209.00105",
+      "url": "https://arxiv.org/abs/2209.00105",
+      "target_ref": "arXiv:2209.00105 (stat.ME, stat.AP)"
+    },
+    "original_question": "However, the ideal test frequency remains unknown, and the routine use of such invasive tests burdens the patients.",
+    "original_statement": "However, the ideal test frequency remains unknown, and the routine use of such invasive tests burdens the patients.",
+    "location": "arXiv 2209.00105, Personalized Biopsy Schedules, Generation of Personalized Schedules, threshold objective and visit rule",
+    "scope": "현재 검진에서 구한 조기치료 없는 누적 위험, 유한 방문 시점, 마지막 검사 의무, 재검 전 음성 가정, 연속 임계값 [0,1]과 등호, 기한 내 진행 조건부 목적, 재계획·동점·영확률과 지연 상한을 모두 다룬다. 추정 위험의 타당성과 최적화는 구분한다.",
+    "original_record_sha256": "2e64a0fbc69d5c021de65e16dc47c93bf2b45c0406466df3f8e795a003e06617",
+    "full_text": "https://arxiv.org/abs/2209.00105",
+    "source_sha256": "9ab9fc80dded2e276eb1284855b14d9d312b7235ae76ec139fd6ce196868bdd8",
+    "impact": {
+      "citations": 11,
+      "url": "https://openalex.org/W4410756339",
+      "rcr": null
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB95Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "문턱 올림의 비교 보존, 재귀 일정 일치, 임의 일정 손실의 전역 최소, 조건부 갱신과 정규화 반례",
+    "certificate_scope": "다섯 누적분포의 구간 경계와 동점, 조기 포화와 평탄 구간, 적분 및 유한 예시의 손실",
+    "study_type": "논문의 일정 최적화에 대한 새 수학적 해법이다. 저자가 별도로 제시한 미해결 추측의 해결로 집계하지 않는다.",
+    "reasoning": "현재 검사 이후 조기치료가 없는 조건에서 주어진 누적 진행위험을 F라 하자. F₀=0, 0≤Fᵢ≤Fⱼ≤1이며 가능한 방문 시각은 유한하다. 마지막 방문은 강제한다. 이전 음성 검사 i 이후 j에서 검사하는 조건은 Rᵢⱼ=(Fⱼ−Fᵢ)/(1−Fᵢ)≥φ이다. Fᵢ=1 이후의 음성 경로는 영확률이므로 임의의 공통 표시값 1을 두어도 기댓값이 바뀌지 않는다. 마지막 방문 역시 비교값을 1로 둔다. 사용하지 않는 인덱스는 0으로 확장한다.\n0, 1과 모든 가능한 비교값을 중복 없이 모아 S를 만든다. 임의의 φ∈[0,1]에 대해 S에서 φ 이상인 최소 c가 존재한다. 모든 비교값 r에 대해 r≥φ와 r≥c가 동치이므로 첫 방문부터 선택과 다음 기준 인덱스가 항상 같다. 귀납하면 전체 일정이 같다. 정렬된 S에서 0은 별도이며 연속한 두 값 a<b 사이 (a,b] 전체는 b의 일정과 같다. 따라서 S에서 손실 최소인 모든 대표와 이 구간을 돌려주면 동점도 빠뜨리지 않는다. 가능한 위험 비교는 방문 수 V에 대해 최대 V(V+1)/2개이다.\n선택 시점을 u₁,…,uₘ=tᵥ로 쓰면 u₀는 현재이다. 기한까지 진행한 경우의 검사 횟수 평균은 Σⱼ j(F(uⱼ)−F(uⱼ₋₁))/F(tᵥ), 지연 평균은 Σⱼ ∫(uⱼ−s)dF(s)/F(tᵥ)이다. 적분은 (uⱼ₋₁,uⱼ]에서 취하므로 경계 질량도 한 번만 포함된다. F(tᵥ)=0이면 조건부 목적 자체가 정의되지 않는다. 치료나 검열을 지연 0인 진행 사례로 넣지 않는다.\n가중 제곱합의 제곱근은 두 평균만으로 정해지므로 위 대표에서 최소가 존재한다. 비음수 가중치가 0이어도 성립하고 원문의 두 가중치 1을 포함한다. 지연 상한이 있으면 만족하는 대표만 남긴다. 비어 있으면 실행 가능 일정이 없다. 새 자료가 오면 현재 조건부 위험으로 같은 증명을 다시 적용한다. 주어진 예측분포에서 논문의 문턱 정책군을 최적화한 결과이며, 관측되지 않은 미래의 분포나 임상 우월성을 가정하지 않는다.",
+    "audit": "진행 조건부 질량의 분모에는 기한 내 진행 확률이 필요하다. 진행 질량 1/2과 다른 사건 1/4을 합쳐 나누면 총합이 2/3이 된다. 진행 확률만 쓰면 1로 복원된다.",
+    "summary": "전립선암 감시 모형의 연속 위험 문턱 전체에서 최적 검사 일정을 유한 개의 후보만으로 정확히 찾을 수 있음을 증명했다."
+  }
+}
