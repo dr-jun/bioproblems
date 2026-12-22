@@ -1,0 +1,165 @@
+{
+  "id": "quantifying-cellular-autonomy-multi-241012081",
+  "title": "Quantifying cellular autonomy in multi-cue environments",
+  "title_ko": "암세포 이동에서 화학 신호와 물리 신호의 선택",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Louis Gonzalez et al. (2024), Quantifying cellular autonomy in multi-cue environments, arXiv (physics.bio-ph, q-bio.MN)",
+    "authors": [
+      "Louis Gonzalez",
+      "Hogyeong Gwak",
+      "Bumsoo Han",
+      "Andrew Mugler"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2410.12081",
+    "url": "https://arxiv.org/abs/2410.12081",
+    "target_ref": "arXiv:2410.12081 (physics.bio-ph, q-bio.MN) · 2410.12081 · LaTeX Pchem1, Pmech, Pchem2, PCIL and Fig. 3"
+  },
+  "biological_context": "A cell routinely responds to one of many competing environmental cues. A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+  "biological_context_ko": "논문이 비교한 세 신호 조합의 우열·동률 경계를 구했다. 감지 정밀도의 비례상수를 모를 때도 우선순위가 바뀌지 않는 조건과 바뀌는 조건을 구분했다.",
+  "mathematical_statement": "A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+  "equations": [
+    "Pauto∼ε√(εντ/(ε+ρa²L))",
+    "Pmech∼q√(Nkτ)",
+    "Pexo∼G√(Dτ/a²)",
+    "PCIL∼√(D₂c₂τ)"
+  ],
+  "open_question": "A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+  "open_question_ko": "암세포가 신호를 고를 때 외부 정보의 정밀도와 세포 내부의 우선순위 중 무엇이 지배하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "명목 제곱 정밀도 비가 3/2여도 첫 정밀도의 비례상수가 절반이면 비는 3/8로 뒤집힌다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CompetingCueRatios.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CompetingCueRatios.lean"
+    ],
+    "certificate_script": "certificates/quantifying-cellular-autonomy-multi-241012081/verify.py",
+    "certificate_json": "certificates/quantifying-cellular-autonomy-multi-241012081/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+      "label_ko": "암세포가 신호를 고를 때 외부 정보의 정밀도와 세포 내부의 우선순위 중 무엇이 지배하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB137Analysis_v1.0.0.md",
+      "note": "논문이 비교한 세 신호 조합의 우열·동률 경계를 구했다. 감지 정밀도의 비례상수를 모를 때도 우선순위가 바뀌지 않는 조건과 바뀌는 조건을 구분했다. 실제 세포의 신호별 보정 계수와 관측 오차를 반영해 세포 내부 우선순위가 원인인지를 판별하는 부분이 남는다."
+    },
+    {
+      "id": "formal137",
+      "parent": "root",
+      "label": "CompetingCueRatios",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CompetingCueRatios.lean",
+      "note": "자가 화학 신호와 유동 신호의 전환 조건, 전환이 없는 영역, 외부 화학 신호 비교식, 비례상수 불확실성에 대한 강건성 경계를 증명했다."
+    },
+    {
+      "id": "certificate137",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantifying-cellular-autonomy-multi-241012081/certificate.json",
+      "note": "세 정밀도 비, 공통 시간의 소거, 밀도와 배경 농도에 따른 단조성, 극한과 순위 역전 예를 검산했다."
+    },
+    {
+      "id": "analysis137",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB137Analysis_v1.0.0.md",
+      "note": "논문이 비교한 세 신호 조합의 우열·동률 경계를 구했다. 감지 정밀도의 비례상수를 모를 때도 우선순위가 바뀌지 않는 조건과 바뀌는 조건을 구분했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 세포의 신호별 보정 계수와 관측 오차를 반영해 세포 내부 우선순위가 원인인지를 판별하는 부분이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2410.12081",
+    "upstream_url": "https://arxiv.org/abs/2410.12081",
+    "note": "논문이 비교한 세 신호 조합의 우열·동률 경계를 구했다. 감지 정밀도의 비례상수를 모를 때도 우선순위가 바뀌지 않는 조건과 바뀌는 조건을 구분했다. docs/TrackB137Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "quantifying-cellular-autonomy-multi-241012081",
+    "module": "CompetingCueRatios",
+    "bucket": "drug_pharma",
+    "title": "암세포 이동에서 화학 신호와 물리 신호의 선택",
+    "reference": "LaTeX Pchem1, Pmech, Pchem2, PCIL and Fig. 3",
+    "question_ko": "암세포가 신호를 고를 때 외부 정보의 정밀도와 세포 내부의 우선순위 중 무엇이 지배하는가?",
+    "assumptions_and_target": "Three cue competitions, all thresholds including ties and inactive cues, unknown scaling constants, empirical evidence of autonomy.",
+    "eq": [
+      "Pauto∼ε√(εντ/(ε+ρa²L))",
+      "Pmech∼q√(Nkτ)",
+      "Pexo∼G√(Dτ/a²)",
+      "PCIL∼√(D₂c₂τ)"
+    ],
+    "pinned": {
+      "open_question": "A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+      "mathematical_statement": "A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+      "equations": [],
+      "source": {
+        "citation": "Louis Gonzalez et al. (2024), Quantifying cellular autonomy in multi-cue environments, arXiv (physics.bio-ph, q-bio.MN)",
+        "authors": [
+          "Louis Gonzalez",
+          "Hogyeong Gwak",
+          "Bumsoo Han",
+          "Andrew Mugler"
+        ],
+        "year": 2024,
+        "doi": null,
+        "arxiv": "2410.12081",
+        "url": "https://arxiv.org/abs/2410.12081",
+        "target_ref": "arXiv:2410.12081 (physics.bio-ph, q-bio.MN)"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most external information.",
+          "label_ko": "[발달] 미해결 목표: A fundamental question is whether the cell follows the cue prioritized by its internal signaling network or the cue that carries the most ex",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://arxiv.org/abs/2410.12081 (arXiv:2410.12081 (physics.bio-ph, q-bio.MN)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "5b93d5003659e5b6efb595a058921395a52b8ed64d734138f43e326c70a7b456",
+    "url": "https://arxiv.org/src/2410.12081",
+    "source": "2410.12081",
+    "citations": 4
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "effect-curvature-collective-behaviour-cells-160807108",
+  "title": "Modelling the effect of curvature on the collective behaviour of cells growing new tissue",
+  "title_ko": "상처 경계의 굽음과 세포 밀도가 회복 속도에 미치는 영향",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Almie Alias & Pascal R Buenzli (2016), Modelling the effect of curvature on the collective behaviour of cells growing new tissue, arXiv:1608.07108",
+    "authors": [
+      "Almie Alias",
+      "Pascal R Buenzli"
+    ],
+    "year": 2016,
+    "doi": null,
+    "arxiv": "1608.07108",
+    "url": "https://arxiv.org/abs/1608.07108",
+    "target_ref": "arXiv:1608.07108 (q-bio.TO, physics.bio-ph) · 1608.07108 · LaTeX eqnV, rho_t3, kform2, mcf-circle, calibration1, eqn13bis"
+  },
+  "biological_context": "The growth of several biological tissues is known to be controlled in part by local geometrical features, such as the curvature of the tissue interface. This control leads to changes in tissue shape that in turn can affect the tissue's evolution.",
+  "biological_context_ko": "원형 결손이 유한 시간에 닫히려면 초기 경계 속도의 두 배가 활성 세포 소실률과 초기 반지름의 곱보다 커야 한다. 등호이면 반지름은 0에 가까워지지만 유한 시간에는 닫히지 않는다.",
+  "mathematical_statement": "While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor remains poorly understood. We propose a cell-based mathematical model of tissue growth to investigate the systematic influence of curvature on the collective crowding or spreading of tissue-synthesising cells induced by changes in local tissue surface area during the motion of the interface.",
+  "equations": [
+    "v=kρ",
+    "∂⊥ρ=−ρvκ+Dρℓℓ−Aρ",
+    "λ(t)=k⁰ N₀ exp(−At)/(2π)"
+  ],
+  "open_question": "While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor remains poorly understood.",
+  "open_question_ko": "상피 결손 등의 경계에서 세포 수와 개별 세포의 조직 생성 능력은 곡률에 따라 어떻게 작용하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기 반지름 2, L=4, 소실률 1에서 제곱 반지름이 0에 도달하는 시각은 log 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TissueClosureLaw.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TissueClosureLaw.lean"
+    ],
+    "certificate_script": "certificates/effect-curvature-collective-behaviour-cells-160807108/verify.py",
+    "certificate_json": "certificates/effect-curvature-collective-behaviour-cells-160807108/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor remains poorly understood.",
+      "label_ko": "상피 결손 등의 경계에서 세포 수와 개별 세포의 조직 생성 능력은 곡률에 따라 어떻게 작용하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB137Analysis_v1.0.0.md",
+      "note": "원형 결손이 유한 시간에 닫히려면 초기 경계 속도의 두 배가 활성 세포 소실률과 초기 반지름의 곱보다 커야 한다. 등호이면 반지름은 0에 가까워지지만 유한 시간에는 닫히지 않는다. 임의의 비원형 경계, 곡률 부호가 바뀌는 구간과 경계가 서로 만나는 순간까지 포함한 형상 변화의 분류가 남는다."
+    },
+    {
+      "id": "formal137",
+      "parent": "root",
+      "label": "TissueClosureLaw",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TissueClosureLaw.lean",
+      "note": "국소 밀도가 증가하는 곡률 조건, 반지름 제곱의 미분방정식과 폐쇄 필요충분조건, 경계·장시간 극한, 소실률 0 및 생성 능력과 밀도의 교환 관계를 증명했다."
+    },
+    {
+      "id": "certificate137",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/effect-curvature-collective-behaviour-cells-160807108/certificate.json",
+      "note": "초기값, 반지름과 속도 변화, 소실률이 0으로 갈 때의 연속성, 유한 폐쇄 시각과 임계 궤적을 확인했다."
+    },
+    {
+      "id": "analysis137",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB137Analysis_v1.0.0.md",
+      "note": "원형 결손이 유한 시간에 닫히려면 초기 경계 속도의 두 배가 활성 세포 소실률과 초기 반지름의 곱보다 커야 한다. 등호이면 반지름은 0에 가까워지지만 유한 시간에는 닫히지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "임의의 비원형 경계, 곡률 부호가 바뀌는 구간과 경계가 서로 만나는 순간까지 포함한 형상 변화의 분류가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1608.07108",
+    "upstream_url": "https://arxiv.org/abs/1608.07108",
+    "note": "원형 결손이 유한 시간에 닫히려면 초기 경계 속도의 두 배가 활성 세포 소실률과 초기 반지름의 곱보다 커야 한다. 등호이면 반지름은 0에 가까워지지만 유한 시간에는 닫히지 않는다. docs/TrackB137Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "effect-curvature-collective-behaviour-cells-160807108",
+    "module": "TissueClosureLaw",
+    "bucket": "skin_derm",
+    "title": "상처 경계의 굽음과 세포 밀도가 회복 속도에 미치는 영향",
+    "reference": "LaTeX eqnV, rho_t3, kform2, mcf-circle, calibration1, eqn13bis",
+    "question_ko": "상피 결손 등의 경계에서 세포 수와 개별 세포의 조직 생성 능력은 곡률에 따라 어떻게 작용하는가?",
+    "assumptions_and_target": "Local density and normal motion, arbitrary shapes, diffusion and active cell loss A≥0, finite closure versus asymptotic closure and no closure.",
+    "eq": [
+      "v=kρ",
+      "∂⊥ρ=−ρvκ+Dρℓℓ−Aρ",
+      "λ(t)=k⁰ N₀ exp(−At)/(2π)"
+    ],
+    "pinned": {
+      "open_question": "While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor remains poorly understood.",
+      "mathematical_statement": "While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor remains poorly understood. We propose a cell-based mathematical model of tissue growth to investigate the systematic influence of curvature on the collective crowding or spreading of tissue-synthesising cells induced by changes in local tissue surface area during the motion of the interface.",
+      "equations": [],
+      "source": {
+        "citation": "Almie Alias & Pascal R Buenzli (2016), Modelling the effect of curvature on the collective behaviour of cells growing new tissue, arXiv:1608.07108",
+        "authors": [
+          "Almie Alias",
+          "Pascal R Buenzli"
+        ],
+        "year": 2016,
+        "doi": null,
+        "arxiv": "1608.07108",
+        "url": "https://arxiv.org/abs/1608.07108",
+        "target_ref": "arXiv:1608.07108 (q-bio.TO, physics.bio-ph)"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor remains poorly understood.",
+          "label_ko": "[발달] 원 논문 미해결 목표: While previous models have proposed geometrical relationships between tissue growth and curvature, the role of cell density and cell vigor r",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://arxiv.org/abs/1608.07108 (arXiv:1608.07108 (q-bio.TO, physics.bio-ph)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "02310610c82fca4e7253fa4da927bdf4a915b6f1677a54b4368516b791a8716b",
+    "url": "https://arxiv.org/src/1608.07108",
+    "source": "1608.07108",
+    "citations": 64
+  }
+}
