@@ -1,0 +1,153 @@
+{
+  "id": "metabolic-control-cell-fate-bifurcations-01111imcb12040",
+  "title": "Metabolic control of cell fate bifurcations in a hematopoietic progenitor population",
+  "title_ko": "조혈 전구세포 분열 뒤 두 딸세포의 표지 불균형",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "biochemistry",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Kratchmarov R et al. (2018), Metabolic control of cell fate bifurcations in a hematopoietic progenitor population, Immunology and cell biology",
+    "authors": [
+      "Kratchmarov R",
+      "Viragova S",
+      "Kim MJ",
+      "Rothman NJ",
+      "Liu K",
+      "Reizis B",
+      "Reiner SL"
+    ],
+    "year": 2018,
+    "doi": "10.1111/imcb.12040",
+    "arxiv": null,
+    "url": "https://doi.org/10.1111/imcb.12040",
+    "target_ref": "Immunology and cell biology · PMID:29570858 · PMC6146018 · Results, imaging analysis and asymmetry cutoff"
+  },
+  "biological_context": "Growth signals drive hematopoietic progenitor cells to proliferate and branch into divergent cell fates, but how unequal outcomes arise from a common progenitor is not fully understood. We used steady-state analysis of in vivo hematopoiesis and Fms-related tyrosine kinase 3 ligand (Flt3L)-induced in vitro differentiation of dendritic cells (DCs) to determine how growth signals regulate lineage bias.",
+  "biological_context_ko": "논문의 부호 있는 불균형 지표는 딸세포 순서에 의존한다. 큰 쪽을 먼저 쓰거나 절댓값을 취하면 형광의 큰 값이 작은 값의 1.5배를 엄격히 넘을 때만 비대칭으로 분류된다.",
+  "mathematical_statement": "Sibling daughter cells of dividing DC progenitors exhibited unequal expression of the transcription factor interferon regulatory factor 8, which correlated with clonal divergence in FoxO3a signaling and population-level bifurcation of cell fate.",
+  "equations": [
+    "A = (F₁−F₂)/(F₁+F₂), A > 0.2"
+  ],
+  "open_question": "Sibling daughter cells of dividing DC progenitors exhibited unequal expression of the transcription factor interferon regulatory factor 8, which correlated with clonal divergence in FoxO3a signaling and population-level bifurcation of cell fate.",
+  "open_question_ko": "조혈 전구세포가 갈라진 직후 IRF8 양이 다른 두 딸세포에서 FoxO3a 신호와 세포 운명이 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "형광 3과 2의 지표는 정확히 0.2이므로 비대칭 판정에서 빠진다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProgenitorDaughterAsymmetry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProgenitorDaughterAsymmetry.lean"
+    ],
+    "certificate_script": "certificates/metabolic-control-cell-fate-bifurcations-01111imcb12040/verify.py",
+    "certificate_json": "certificates/metabolic-control-cell-fate-bifurcations-01111imcb12040/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Sibling daughter cells of dividing DC progenitors exhibited unequal expression of the transcription factor interferon regulatory factor 8, which correlated with clonal divergence in FoxO3a signaling and population-level bifurcation of cell fate.",
+      "label_ko": "조혈 전구세포가 갈라진 직후 IRF8 양이 다른 두 딸세포에서 FoxO3a 신호와 세포 운명이 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600DAnalysis_v1.0.0.md",
+      "note": "논문의 부호 있는 불균형 지표는 딸세포 순서에 의존한다. 큰 쪽을 먼저 쓰거나 절댓값을 취하면 형광의 큰 값이 작은 값의 1.5배를 엄격히 넘을 때만 비대칭으로 분류된다. 표지별 세포 순서와 배경 보정, 관측된 IRF8과 FoxO3a의 동시 분포와 운명 분기를 연결하는 실증 근거가 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "표지별 세포 순서와 배경 보정, 관측된 IRF8과 FoxO3a의 동시 분포와 운명 분기를 연결하는 실증 근거가 남아 있다."
+    },
+    {
+      "id": "formal20261222T1600D",
+      "parent": "root",
+      "label": "ProgenitorDaughterAsymmetry",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProgenitorDaughterAsymmetry.lean",
+      "note": "부호가 있는 판정과 순서 독립 판정의 필요충분조건, 공통 배경값 효과, 엄격 경계와 두 신호가 모두 0인 예외."
+    },
+    {
+      "id": "check20261222T1600D",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/metabolic-control-cell-fate-bifurcations-01111imcb12040/verify.py",
+      "note": "부호 반전, 큰 쪽의 몫, 비율 복원, 공통 배경 감쇠 및 경계 예시."
+    },
+    {
+      "id": "analysis20261222T1600D",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600DAnalysis_v1.0.0.md",
+      "note": "논문의 부호 있는 불균형 지표는 딸세포 순서에 의존한다. 큰 쪽을 먼저 쓰거나 절댓값을 취하면 형광의 큰 값이 작은 값의 1.5배를 엄격히 넘을 때만 비대칭으로 분류된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1111/imcb.12040",
+    "upstream_url": "https://doi.org/10.1111/imcb.12040",
+    "note": "논문의 부호 있는 불균형 지표는 딸세포 순서에 의존한다. 큰 쪽을 먼저 쓰거나 절댓값을 취하면 형광의 큰 값이 작은 값의 1.5배를 엄격히 넘을 때만 비대칭으로 분류된다. docs/TrackB20261222T1600DAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kratchmarov R et al. (2018), Metabolic control of cell fate bifurcations in a hematopoietic progenitor population, Immunology and cell biology",
+      "authors": [
+        "Kratchmarov R",
+        "Viragova S",
+        "Kim MJ",
+        "Rothman NJ",
+        "Liu K",
+        "Reizis B",
+        "Reiner SL"
+      ],
+      "year": 2018,
+      "doi": "10.1111/imcb.12040",
+      "arxiv": null,
+      "url": "https://doi.org/10.1111/imcb.12040",
+      "target_ref": "Immunology and cell biology · PMID:29570858"
+    },
+    "original_question": "Sibling daughter cells of dividing DC progenitors exhibited unequal expression of the transcription factor interferon regulatory factor 8, which correlated with clonal divergence in FoxO3a signaling and population-level bifurcation of cell fate.",
+    "original_statement": "Sibling daughter cells of dividing DC progenitors exhibited unequal expression of the transcription factor interferon regulatory factor 8, which correlated with clonal divergence in FoxO3a signaling and population-level bifurcation of cell fate.",
+    "location": "PMC6146018 · Results, imaging analysis and asymmetry cutoff",
+    "scope": "두 딸세포의 IRF8 비대칭, FoxO3a 신호 차이 및 집단의 운명 분기 사이 관계를 묻는다. 0.2 초과, 동률, 순서 교환, 분모 0을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6146018/",
+    "source_sha256": "d7dc71a107c0460102d9384694ee2474d7eec053b65e823cde94f1463797d822",
+    "impact": {
+      "citations": 44,
+      "url": "https://europepmc.org/article/MED/29570858"
+    },
+    "analysis": "docs/TrackB20261222T1600DAnalysis_v1.0.0.md",
+    "remaining": "표지별 세포 순서와 배경 보정, 관측된 IRF8과 FoxO3a의 동시 분포와 운명 분기를 연결하는 실증 근거가 남아 있다.",
+    "formal_scope": "부호가 있는 판정과 순서 독립 판정의 필요충분조건, 공통 배경값 효과, 엄격 경계와 두 신호가 모두 0인 예외.",
+    "certificate_scope": "부호 반전, 큰 쪽의 몫, 비율 복원, 공통 배경 감쇠 및 경계 예시.",
+    "study_type": "기존 영상 정량 지표의 대칭성 감사",
+    "reasoning": "논문의 부호 있는 불균형 지표는 딸세포 순서에 의존한다. 큰 쪽을 먼저 쓰거나 절댓값을 취하면 형광의 큰 값이 작은 값의 1.5배를 엄격히 넘을 때만 비대칭으로 분류된다."
+  }
+}
