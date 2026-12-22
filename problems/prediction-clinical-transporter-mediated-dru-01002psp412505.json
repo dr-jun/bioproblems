@@ -1,0 +1,123 @@
+{
+  "id": "prediction-clinical-transporter-mediated-dru-01002psp412505",
+  "title": "Prediction of Clinical Transporter-Mediated Drug-Drug Interactions via Comeasurement of Pitavastatin and Eltrombopag in Human Hepatocyte Models",
+  "title_ko": "두 약물의 동시 측정과 수송체 억제 예측",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Carter SJ et al. (2020), Prediction of Clinical Transporter-Mediated Drug-Drug Interactions via Comeasurement of Pitavastatin and Eltrombopag in Human Hepatocyte Models, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Carter SJ",
+      "Chouhan B",
+      "Sharma P",
+      "Chappell MJ"
+    ],
+    "year": 2020,
+    "doi": "10.1002/psp4.12505",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12505",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:32142598 · PMC7179958 · Study Highlights, Tables 1 and 3, Eqs. (2)–(4) · Europe PMC 인용 1회"
+  },
+  "biological_context": "A structurally identifiable micro-rate constant mechanistic model was used to describe the interaction between pitavastatin and eltrombopag, with improved goodness-of-fit values through comeasurement of pitavastatin and eltrombopag. Transporter association and dissociation rate constants and passive rates out of the cell were similar between pitavastatin and eltrombopag.",
+  "biological_context_ko": "기질 단독·동시 측정의 모형별 식별성, 적합도와 수송체 기여율, 정적 예측 경계 및 생리 기반 모형 예측의 차이를 검토한다.",
+  "mathematical_statement": "A structurally identifiable micro-rate constant mechanistic model was used to describe the interaction between pitavastatin and eltrombopag, with improved goodness-of-fit values through comeasurement of pitavastatin and eltrombopag. A semimechanistic physiologically-based pharmacokinetic (PBPK) model was developed to evaluate the potential for clinical drug-drug interactions (DDIs).",
+  "equations": [
+    "R=1+fu Iin,max/KI",
+    "Iin,max=Cmax+Fa Fg Ka Dose/(QH Rb)",
+    "FT=CLup/(CLup+Pdif)"
+  ],
+  "open_question": "The use of structural identifiability supporting experimental design combined with robust micro-rate constant parameter estimates and a semimechanistic PBPK model gave more informed predictions of transporter-mediated DDIs.",
+  "open_question_ko": "기질 단독·동시 측정의 모형별 식별성, 적합도와 수송체 기여율, 정적 예측 경계 및 생리 기반 모형 예측의 차이를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "risk 1 1 1 1 1 20 = 11/10"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TransporterIdentifiability.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TransporterIdentifiability.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/prediction-clinical-transporter-mediated-dru-01002psp412505/verify.py",
+    "certificate_json": "certificates/prediction-clinical-transporter-mediated-dru-01002psp412505/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The use of structural identifiability supporting experimental design combined with robust micro-rate constant parameter estimates and a semimechanistic PBPK model gave more informed predictions of transporter-mediated DDIs.",
+      "label_ko": "두 약물의 동시 측정과 수송체 억제 예측",
+      "note": "표 3의 평균 0.97시간은 병기된 0.82–0.95시간 범위를 벗어난다. 평균을 포함하는 구간이라면 상한은 적어도 0.97이어야 한다. 올바른 원자료 값은 알 수 없다.",
+      "artifact": "docs/TrackB116TransporterIdentifiability_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "정적 경고 경계를 곱셈 부등식으로 바꾸고 수송체 기여율이 정하는 비율과 공통 배율 비식별성을 증명했다. 표 3의 노출량 비와 최고 농도 시각의 표기 모순도 확인했다.",
+      "note": "정적 경고 경계를 곱셈 부등식으로 바꾸고 수송체 기여율이 정하는 비율과 공통 배율 비식별성을 증명했다. 표 3의 노출량 비와 최고 농도 시각의 표기 모순도 확인했다.",
+      "artifact": "lean/BioProblems/Proofs/TransporterIdentifiability.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "표 1에서 단독·동시 측정의 각 후보군 안에서만 베이즈 정보 기준(BIC) 가중치를 계산하고 표 3의 평균 노출량과 최고 농도 비를 검산했다.",
+      "note": "표 1에서 단독·동시 측정의 각 후보군 안에서만 베이즈 정보 기준(BIC) 가중치를 계산하고 표 3의 평균 노출량과 최고 농도 비를 검산했다.",
+      "artifact": "certificates/prediction-clinical-transporter-mediated-dru-01002psp412505/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "q=QH Rb, g=Fa Fg Ka라 두면 R≥1.1은 10 fu(Cmax q+g Dose)≥KI q와 동치다. 표의 정적 1.06–1.07과 생리 기반 약동학 모형의 평균 곡선하면적 비 119/49≈2.43은 경계의 반대편에 있다. 평균의 비는 개인별 비의 평균과 다를 수 있다. 임상 관측으로 해석하지 않는다.",
+      "note": "q=QH Rb, g=Fa Fg Ka라 두면 R≥1.1은 10 fu(Cmax q+g Dose)≥KI q와 동치다. 표의 정적 1.06–1.07과 생리 기반 약동학 모형의 평균 곡선하면적 비 119/49≈2.43은 경계의 반대편에 있다. 평균의 비는 개인별 비의 평균과 다를 수 있다. 임상 관측으로 해석하지 않는다.",
+      "artifact": "docs/TrackB116TransporterIdentifiability_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "모든 미시 속도상수의 개별 식별성, 개인별 노출 예측과 실제 상호작용에 대한 우월성은 미해결이다.",
+      "note": "모든 미시 속도상수의 개별 식별성, 개인별 노출 예측과 실제 상호작용에 대한 우월성은 미해결이다.",
+      "artifact": "docs/TrackB116TransporterIdentifiability_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/psp4.12505",
+    "upstream_url": "https://doi.org/10.1002/psp4.12505",
+    "note": "표 3의 평균 0.97시간은 병기된 0.82–0.95시간 범위를 벗어난다. 평균을 포함하는 구간이라면 상한은 적어도 0.97이어야 한다. 올바른 원자료 값은 알 수 없다. docs/TrackB116TransporterIdentifiability_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "e7f250e2ebb97248da0f64d1f65d65ebad7a5452f1057987cdccc4bd520a00f1",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7179958.1/PMC7179958.1.xml",
+    "frozen_scope": "기질 단독·동시 측정의 모형별 식별성, 적합도와 수송체 기여율, 정적 예측 경계 및 생리 기반 모형 예측의 차이를 검토한다.",
+    "original_status": "open",
+    "finding": "표 3의 평균 0.97시간은 병기된 0.82–0.95시간 범위를 벗어난다. 평균을 포함하는 구간이라면 상한은 적어도 0.97이어야 한다. 올바른 원자료 값은 알 수 없다.",
+    "metric": "Europe PMC",
+    "citations": 1
+  }
+}

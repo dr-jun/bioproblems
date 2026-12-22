@@ -1,0 +1,125 @@
+{
+  "id": "quantitative-collective-migration-sing-0ijms232012372",
+  "title": "Quantitative Analysis of Collective Migration by Single-Cell Tracking Aimed at Understanding Cancer Metastasis",
+  "title_ko": "암세포 집단의 이동 경로와 선도 세포의 역할",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Zhuohan Xin et al. (2022), Quantitative Analysis of Collective Migration by Single-Cell Tracking Aimed at Understanding Cancer Metastasis, International journal of molecular sciences",
+    "authors": [
+      "Zhuohan Xin",
+      "Keiko Deguchi",
+      "Shin-Ichiro Suye",
+      "Satoshi Fujita"
+    ],
+    "year": 2022,
+    "doi": "10.3390/ijms232012372",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/ijms232012372",
+    "target_ref": "International journal of molecular sciences · PMID:36293228 · PMC9604284 · §2.3.2, Figs. 5–6 and Eqs. (1)–(3) · Europe PMC 인용 3회"
+  },
+  "biological_context": "Metastasis is a major complication of cancer treatments. Studies of the migratory behavior of cells are needed to investigate and control metastasis.",
+  "biological_context_ko": "기록된 좌표에서 중심과 직진성을 구하고 정지, 길이 척도, 진행 방향, 선도·추종 세포의 상호작용을 분리할 수 있는지 검토한다.",
+  "mathematical_statement": "However, the interactions between these cells are not well understood.",
+  "equations": [
+    "C=4πS/P²",
+    "M=Σ(xᵢ,yᵢ)/n",
+    "Sₜ=dEuclid/dTotal"
+  ],
+  "open_question": "However, the interactions between these cells are not well understood.",
+  "open_question_ko": "기록된 좌표에서 중심과 직진성을 구하고 정지, 길이 척도, 진행 방향, 선도·추종 세포의 상호작용을 분리할 수 있는지 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "straight 22 40 = 0.55"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CollectivePathAmbiguity.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CollectivePathAmbiguity.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/quantitative-collective-migration-sing-0ijms232012372/verify.py",
+    "certificate_json": "certificates/quantitative-collective-migration-sing-0ijms232012372/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the interactions between these cells are not well understood.",
+      "label_ko": "암세포 집단의 이동 경로와 선도 세포의 역할",
+      "note": "§2.3.2의 직진성에 붙은 μm는 식 (3)과 맞지 않는다. 길이 단위를 1000배 바꾸어도 22/40=0.55는 그대로다.",
+      "artifact": "docs/TrackB116CollectivePathAmbiguity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "직진성의 범위와 등호 조건, 길이 단위 변경 불변성을 증명했다. 반대 방향의 두 궤적은 같은 직진성을, 상대운동이 다른 두 세포는 같은 중심 궤적을 만들 수 있다.",
+      "note": "직진성의 범위와 등호 조건, 길이 단위 변경 불변성을 증명했다. 반대 방향의 두 궤적은 같은 직진성을, 상대운동이 다른 두 세포는 같은 중심 궤적을 만들 수 있다.",
+      "artifact": "lean/BioProblems/Proofs/CollectivePathAmbiguity.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "반사한 경로의 길이와 순변위, 되돌아온 비율과 손실의 관계, 중심과 원형도의 불변량을 검산했다.",
+      "note": "반사한 경로의 길이와 순변위, 되돌아온 비율과 손실의 관계, 중심과 원형도의 불변량을 검산했다.",
+      "artifact": "certificates/quantitative-collective-migration-sing-0ijms232012372/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "전체 거리 L>0이면 삼각부등식으로 순변위 d는 0≤d≤L이고 직진성 d/L=1은 d=L일 때뿐이다. 모든 움직임이 한 반직선 방향이면 이 등식이 성립한다. L=0이면 비율은 정의되지 않는다. 31만큼 전진 후 9만큼 후진하는 궤적과 그 반사는 방향이 반대라도 직진성이 같다. 각 시점에서 세포 위치에 q(t)와 −q(t)를 더해도 중심은 유지된다. 식 (1)의 원형도 역시 길이 변경 시 면적과 둘레 제곱의 배수가 상쇄된다. 논문에서 따로 각도를 측정한 이유와 양립한다.",
+      "note": "전체 거리 L>0이면 삼각부등식으로 순변위 d는 0≤d≤L이고 직진성 d/L=1은 d=L일 때뿐이다. 모든 움직임이 한 반직선 방향이면 이 등식이 성립한다. L=0이면 비율은 정의되지 않는다. 31만큼 전진 후 9만큼 후진하는 궤적과 그 반사는 방향이 반대라도 직진성이 같다. 각 시점에서 세포 위치에 q(t)와 −q(t)를 더해도 중심은 유지된다. 식 (1)의 원형도 역시 길이 변경 시 면적과 둘레 제곱의 배수가 상쇄된다. 논문에서 따로 각도를 측정한 이유와 양립한다.",
+      "artifact": "docs/TrackB116CollectivePathAmbiguity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "조성별 선도·추종 세포의 상호작용을 확정하려면 개별 궤적과 세포 사이의 상대 위치 및 방향별 변화가 남는다.",
+      "note": "조성별 선도·추종 세포의 상호작용을 확정하려면 개별 궤적과 세포 사이의 상대 위치 및 방향별 변화가 남는다.",
+      "artifact": "docs/TrackB116CollectivePathAmbiguity_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/ijms232012372",
+    "upstream_url": "https://doi.org/10.3390/ijms232012372",
+    "note": "§2.3.2의 직진성에 붙은 μm는 식 (3)과 맞지 않는다. 길이 단위를 1000배 바꾸어도 22/40=0.55는 그대로다. docs/TrackB116CollectivePathAmbiguity_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "b62bcdbcdeaf7d2238fcc7e6d477f7b1593c33f2010c0589fb32225160ef22c8",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9604284.1/PMC9604284.1.xml",
+    "frozen_scope": "기록된 좌표에서 중심과 직진성을 구하고 정지, 길이 척도, 진행 방향, 선도·추종 세포의 상호작용을 분리할 수 있는지 검토한다.",
+    "original_status": "open",
+    "finding": "§2.3.2의 직진성에 붙은 μm는 식 (3)과 맞지 않는다. 길이 단위를 1000배 바꾸어도 22/40=0.55는 그대로다.",
+    "metric": "Europe PMC",
+    "citations": 3
+  }
+}

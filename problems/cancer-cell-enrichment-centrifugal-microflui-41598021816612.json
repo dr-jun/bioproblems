@@ -1,0 +1,122 @@
+{
+  "id": "cancer-cell-enrichment-centrifugal-microflui-41598021816612",
+  "title": "Cancer cell enrichment on a centrifugal microfluidic platform using hydrodynamic and magnetophoretic techniques",
+  "title_ko": "순환 암세포 분리 장치의 회수율과 순도",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Shamloo A et al. (2021), Cancer cell enrichment on a centrifugal microfluidic platform using hydrodynamic and magnetophoretic techniques, Scientific reports",
+    "authors": [
+      "Shamloo A",
+      "Naghdloo A",
+      "Besanjideh M"
+    ],
+    "year": 2021,
+    "doi": "10.1038/s41598-021-81661-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-021-81661-2",
+    "target_ref": "Scientific reports · PMID:33479404 · PMC7820336 · Eqs. (1)–(11), Figs. 6, 9–10 and Conclusion · NIH iCite 인용 19회"
+  },
+  "biological_context": "Isolation of rare cancer cells is one of the important and valuable stages of cancer research. Regarding the rarity of cancer cells in blood samples, it is important to invent an efficient separation device for cell enrichment.",
+  "biological_context_ko": "입자 크기와 상대속도에 따른 항력, 수동식과 혼합식의 두 세포 회수율 및 초기 조성에 따른 순도, 회전 속도별 모사와 실험을 대조한다.",
+  "mathematical_statement": "The first design (passive plan) employs a contraction-expansion array (CEA) microchannel which is connected to a bifurcation region. This device is able to isolate the target cells through inertial effects and bifurcation law.",
+  "equations": [
+    "Reₚ=ρdₚ∥V−Vₚ∥/μ",
+    "τₚ=4ρₚdₚ²/(3μ Cᴅ Reₚ)",
+    "Cᴅ=(24/Reₚ)(1+0.15Reₚ^0.678)"
+  ],
+  "open_question": "The first design (passive plan) employs a contraction-expansion array (CEA) microchannel which is connected to a bifurcation region.",
+  "open_question_ko": "입자 크기와 상대속도에 따른 항력, 수동식과 혼합식의 두 세포 회수율 및 초기 조성에 따른 순도, 회전 속도별 모사와 실험을 대조한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "purity (1/2) 76 40 = 19/29"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CentrifugalPurity.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CentrifugalPurity.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/cancer-cell-enrichment-centrifugal-microflui-41598021816612/verify.py",
+    "certificate_json": "certificates/cancer-cell-enrichment-centrifugal-microflui-41598021816612/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The first design (passive plan) employs a contraction-expansion array (CEA) microchannel which is connected to a bifurcation region.",
+      "label_ko": "순환 암세포 분리 장치의 회수율과 순도",
+      "note": "회수율 85%는 순도 85%를 뜻하지 않는다. 그림 10의 실험값과 모사에서의 순도 100%는 별개다. 식 (6)–(7)의 영속도에서는 원식을 그대로 나눌 수 없다.",
+      "artifact": "docs/TrackB116CentrifugalPurity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "원문 대표 회수율에서 초기 암세포 비중이 0과 1 사이면 혼합식의 순도가 항상 높다. 과반의 필요충분조건, 양 끝 조성, 항력식 약분과 정지 극한의 보정값을 증명했다.",
+      "note": "원문 대표 회수율에서 초기 암세포 비중이 0과 1 사이면 혼합식의 순도가 항상 높다. 과반의 필요충분조건, 양 끝 조성, 항력식 약분과 정지 극한의 보정값을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/CentrifugalPurity.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "양의 레이놀즈수에서 항력 계수를 대입하고 0으로 보낼 때의 연속 연장, 두 방식의 순도 차이와 과반 경계, 희소 조성 예를 정확한 유리수로 확인했다.",
+      "note": "양의 레이놀즈수에서 항력 계수를 대입하고 0으로 보낼 때의 연속 연장, 두 방식의 순도 차이와 과반 경계, 희소 조성 예를 정확한 유리수로 확인했다.",
+      "artifact": "certificates/cancer-cell-enrichment-centrifugal-microflui-41598021816612/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "대상 세포 초기 비중 x, 대상·비대상 회수율 a,b를 같은 단위로 쓰면 순도는 ax/(ax+b(1−x))다. 수동식 (76,40)과 혼합식 (85,18)의 차이는 분모가 양수일 때 2032x(1−x)에 비례한다. 과반 조건은 x>b/(a+b)다. x=0.01에서 혼합식의 순도는 85/1867이므로 5%에도 못 미친다. 이는 두 장치에서 보고된 서로 다른 대표 운전점의 비교이며 임의의 회전 속도로 확장할 수 없다.",
+      "note": "대상 세포 초기 비중 x, 대상·비대상 회수율 a,b를 같은 단위로 쓰면 순도는 ax/(ax+b(1−x))다. 수동식 (76,40)과 혼합식 (85,18)의 차이는 분모가 양수일 때 2032x(1−x)에 비례한다. 과반 조건은 x>b/(a+b)다. x=0.01에서 혼합식의 순도는 85/1867이므로 5%에도 못 미친다. 이는 두 장치에서 보고된 서로 다른 대표 운전점의 비교이며 임의의 회전 속도로 확장할 수 없다.",
+      "artifact": "docs/TrackB116CentrifugalPurity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "수동식의 분기 유선과 회전 속도에 따른 입자 궤적, 전체 속도별 회수율 및 모사와 실험 차이의 원인은 남아 있다.",
+      "note": "수동식의 분기 유선과 회전 속도에 따른 입자 궤적, 전체 속도별 회수율 및 모사와 실험 차이의 원인은 남아 있다.",
+      "artifact": "docs/TrackB116CentrifugalPurity_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-021-81661-2",
+    "upstream_url": "https://doi.org/10.1038/s41598-021-81661-2",
+    "note": "회수율 85%는 순도 85%를 뜻하지 않는다. 그림 10의 실험값과 모사에서의 순도 100%는 별개다. 식 (6)–(7)의 영속도에서는 원식을 그대로 나눌 수 없다. docs/TrackB116CentrifugalPurity_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "5c9a40bf9c594318c0a1538f8af8cd57afa1ad373bca7f869b5d767ab7657904",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7820336.1/PMC7820336.1.xml",
+    "frozen_scope": "입자 크기와 상대속도에 따른 항력, 수동식과 혼합식의 두 세포 회수율 및 초기 조성에 따른 순도, 회전 속도별 모사와 실험을 대조한다.",
+    "original_status": "open",
+    "finding": "회수율 85%는 순도 85%를 뜻하지 않는다. 그림 10의 실험값과 모사에서의 순도 100%는 별개다. 식 (6)–(7)의 영속도에서는 원식을 그대로 나눌 수 없다.",
+    "metric": "NIH iCite",
+    "citations": 19
+  }
+}
