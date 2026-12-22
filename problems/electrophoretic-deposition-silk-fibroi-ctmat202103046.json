@@ -1,0 +1,147 @@
+{
+  "id": "electrophoretic-deposition-silk-fibroi-ctmat202103046",
+  "title": "Electrophoretic deposition of silk fibroin coatings with pre-defined architecture to facilitate precise control over drug delivery",
+  "title_ko": "실크 코팅의 약물 방출 시간을 조절할 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Xian Cheng et al. (2021), Electrophoretic deposition of silk fibroin coatings with pre-defined architecture to facilitate precise control over drug delivery, Bioactive materials",
+    "authors": [
+      "Xian Cheng",
+      "Dingpei Long",
+      "Lili Chen",
+      "John A Jansen",
+      "Sander C G Leeuwenburgh"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.bioactmat.2021.03.046",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.bioactmat.2021.03.046",
+    "target_ref": "Bioactive materials · PMID:33997504 · PMC8102429 · Measurement of drug release profiles (1)–(3), Fig. 5a–j"
+  },
+  "biological_context": "The therapeutic precision and clinical applicability of drug-eluting coatings can be substantially improved by facilitating tunable drug delivery. However, the design of coatings which allows for precise control over drug release kinetics is still a major challenge.",
+  "biological_context_ko": "세 모형에서 목표 방출 시간의 역식을 구했다. 속도 계수가 농도에 선형으로 변해도 방출 시간은 비선형일 수 있다.",
+  "mathematical_statement": "However, the design of coatings which allows for precise control over drug release kinetics is still a major challenge.",
+  "equations": [
+    "−ln(1−Q)=aT+b, Q=c√T+d, Q=kTⁿ"
+  ],
+  "open_question": "However, the design of coatings which allows for precise control over drug release kinetics is still a major challenge.",
+  "open_question_ko": "세 방출식과 농도에 따른 계수 변화, 90% 도달 시간, 최대 방출량과 공정 설계의 예측·재현성. 시간·백분율·적합 구간 경계를 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단위 속도와 영 절편에서 초기 분율은 0이고 90% 도달 시간은 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SilkReleaseInverse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SilkReleaseInverse.lean"
+    ],
+    "certificate_script": "certificates/electrophoretic-deposition-silk-fibroi-ctmat202103046/verify.py",
+    "certificate_json": "certificates/electrophoretic-deposition-silk-fibroi-ctmat202103046/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the design of coatings which allows for precise control over drug release kinetics is still a major challenge.",
+      "label_ko": "세 방출식과 농도에 따른 계수 변화, 90% 도달 시간, 최대 방출량과 공정 설계의 예측·재현성. 시간·백분율·적합 구간 경계를 포함한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "세 모형에서 목표 방출 시간의 역식을 구했다. 속도 계수가 농도에 선형으로 변해도 방출 시간은 비선형일 수 있다. 농도·코팅 두께의 허용 범위에서 실제 최대량과 도달 시간의 동시 예측 오차, 독립 시편 내 재현성 및 적합 구간 외 방출 기전은 미해결이다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SilkReleaseInverse",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SilkReleaseInverse.lean",
+      "note": "백분율의 정의역 반례, 자연로그 보정, 1차·Higuchi 도달식, 역수 시간의 엄격한 중점 부등식."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/electrophoretic-deposition-silk-fibroi-ctmat202103046/verify.py",
+      "note": "세 역식의 재대입, 미분과 단위 변환, 농도별 시간의 곡률을 검증했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "세 모형에서 목표 방출 시간의 역식을 구했다. 속도 계수가 농도에 선형으로 변해도 방출 시간은 비선형일 수 있다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "농도·코팅 두께의 허용 범위에서 실제 최대량과 도달 시간의 동시 예측 오차, 독립 시편 내 재현성 및 적합 구간 외 방출 기전은 미해결이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.bioactmat.2021.03.046",
+    "upstream_url": "https://doi.org/10.1016/j.bioactmat.2021.03.046",
+    "note": "세 모형에서 목표 방출 시간의 역식을 구했다. 속도 계수가 농도에 선형으로 변해도 방출 시간은 비선형일 수 있다. docs/TrackB153Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xian Cheng et al. (2021), Electrophoretic deposition of silk fibroin coatings with pre-defined architecture to facilitate precise control over drug delivery, Bioactive materials",
+      "authors": [
+        "Xian Cheng",
+        "Dingpei Long",
+        "Lili Chen",
+        "John A Jansen",
+        "Sander C G Leeuwenburgh"
+      ],
+      "year": 2021,
+      "doi": "10.1016/j.bioactmat.2021.03.046",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.bioactmat.2021.03.046",
+      "target_ref": "Bioactive materials · PMID:33997504"
+    },
+    "original_question": "However, the design of coatings which allows for precise control over drug release kinetics is still a major challenge.",
+    "original_statement": "However, the design of coatings which allows for precise control over drug release kinetics is still a major challenge.",
+    "location": "PMC8102429 · Measurement of drug release profiles (1)–(3), Fig. 5a–j",
+    "scope": "세 방출식과 농도에 따른 계수 변화, 90% 도달 시간, 최대 방출량과 공정 설계의 예측·재현성. 시간·백분율·적합 구간 경계를 포함한다.",
+    "source_sha256": "784b0ed00e681d1a6f00026fe273261ca59418ac6998dee275359cbf6b635860",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8102429/",
+    "impact": {
+      "citations": 18,
+      "url": "https://europepmc.org/article/MED/33997504"
+    },
+    "analysis": "docs/TrackB153Analysis_v1.0.0.md",
+    "remaining": "농도·코팅 두께의 허용 범위에서 실제 최대량과 도달 시간의 동시 예측 오차, 독립 시편 내 재현성 및 적합 구간 외 방출 기전은 미해결이다.",
+    "formal_scope": "백분율의 정의역 반례, 자연로그 보정, 1차·Higuchi 도달식, 역수 시간의 엄격한 중점 부등식.",
+    "certificate_scope": "세 역식의 재대입, 미분과 단위 변환, 농도별 시간의 곡률을 검증했다.",
+    "study_type": "기존 방출 모형의 역문제와 단위 표기 감사다.",
+    "reasoning": "세 모형에서 목표 방출 시간의 역식을 구했다. 속도 계수가 농도에 선형으로 변해도 방출 시간은 비선형일 수 있다.",
+    "bucket": "drug_pharma"
+  }
+}

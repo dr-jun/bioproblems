@@ -1,0 +1,133 @@
+{
+  "id": "statistical-identifiability-surrogate-endpoi-0420200901380x",
+  "title": "Statistical identifiability and the surrogate endpoint problem, with application to vaccine trials",
+  "title_ko": "백신 임상시험에서 대리지표별 위험을 알아낼 조건",
+  "discipline": "epidemiology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Wolfson J & Gilbert P (2010), Statistical identifiability and the surrogate endpoint problem, with application to vaccine trials, Biometrics",
+    "authors": [
+      "Wolfson J",
+      "Gilbert P"
+    ],
+    "year": 2010,
+    "doi": "10.1111/j.1541-0420.2009.01380.x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1111/j.1541-0420.2009.01380.x",
+    "target_ref": "Biometrics · PMID:20105158 · PMC3597127 · §§2–3 Eqs. (4)–(9), Props. 1–3, Table 1"
+  },
+  "biological_context": "Given a randomized treatment Z, a clinical outcome Y, and a biomarker S measured some fixed time after Z is administered, we may be interested in addressing the surrogate endpoint problem by evaluating whether S can be used to reliably predict the effect of Z on Y. Several recent proposals for the statistical evaluation of surrogate value have been based on the framework of principal stratification.",
+  "biological_context_ko": "조기 사건에 대한 단조성만으로도 위약군 주변 위험에 가중합 제약이 생긴다. 종료 후 측정까지 해도 두 범주 중 어느 쪽의 결합 위험도 고정되지 않는 경우가 있다.",
+  "mathematical_statement": "Joint risks measure causal associations (CAs) of treatment effects on S and Y, providing insight into the surrogate value of the biomarker, but are not statistically identifiable from vaccine trial data. Although marginal risks do not measure CAs of treatment effects, they nevertheless provide guidance for future research, and we describe a data collection scheme and assumptions under which the marginal risks are statistically identifiable.",
+  "equations": [
+    "mⱼ=P(Y₁ᵀ=0,S₁=j), R₀ⱼ=P(Y₀=1|Y₀ᵀ=Y₁ᵀ=0,S₁=j), R₀ᵐⱼ=P(Y₀=1|Y₁ᵀ=0,S₁=j)"
+  ],
+  "open_question": "We show how different sets of assumptions affect the identifiability of these estimands; in particular, we depart from previous work by considering the consequences of relaxing the assumption of no individual treatment effects on Y before S is measured.",
+  "open_question_ko": "기준변수 W를 고정하고 J개 범주, CB 및 A1–2하에 조기 사건의 제한 없음·단조성·개인별 동일성, 종료 후 측정 A5–6 유무에 따른 네 위험 모두의 식별과 경계, 자유도 해석.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "총질량 6, 처치 사건 3, 위약 무사건 2인 범주에서 양쪽 조기 무사건 질량 3과 5가 모두 가능하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SurrogateRiskFibers.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SurrogateRiskFibers.lean"
+    ],
+    "certificate_script": "certificates/statistical-identifiability-surrogate-endpoi-0420200901380x/verify.py",
+    "certificate_json": "certificates/statistical-identifiability-surrogate-endpoi-0420200901380x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We show how different sets of assumptions affect the identifiability of these estimands; in particular, we depart from previous work by considering the consequences of relaxing the assumption of no individual treatment effects on Y before S is measured.",
+      "label_ko": "기준변수 W를 고정하고 J개 범주, CB 및 A1–2하에 조기 사건의 제한 없음·단조성·개인별 동일성, 종료 후 측정 A5–6 유무에 따른 네 위험 모두의 식별과 경계, 자유도 해석.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "조기 사건에 대한 단조성만으로도 위약군 주변 위험에 가중합 제약이 생긴다. 종료 후 측정까지 해도 두 범주 중 어느 쪽의 결합 위험도 고정되지 않는 경우가 있다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SurrogateRiskFibers",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SurrogateRiskFibers.lean",
+      "note": "범주별 결합 위험 구간과 양 끝의 실현, 교차표 채우기, 가중합, 두 범주의 반례와 조기 사건 동일성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/statistical-identifiability-surrogate-endpoi-0420200901380x/verify.py",
+      "note": "동일한 종료 후 측정값을 내는 두 완전 자료표에서 네 결합 위험 좌표가 모두 달라짐을 계산하고 자유도를 야코비 행렬로 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "조기 사건에 대한 단조성만으로도 위약군 주변 위험에 가중합 제약이 생긴다. 종료 후 측정까지 해도 두 범주 중 어느 쪽의 결합 위험도 고정되지 않는 경우가 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1111/j.1541-0420.2009.01380.x",
+    "upstream_url": "https://doi.org/10.1111/j.1541-0420.2009.01380.x",
+    "note": "조기 사건에 대한 단조성만으로도 위약군 주변 위험에 가중합 제약이 생긴다. 종료 후 측정까지 해도 두 범주 중 어느 쪽의 결합 위험도 고정되지 않는 경우가 있다. docs/TrackB153Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wolfson J & Gilbert P (2010), Statistical identifiability and the surrogate endpoint problem, with application to vaccine trials, Biometrics",
+      "authors": [
+        "Wolfson J",
+        "Gilbert P"
+      ],
+      "year": 2010,
+      "doi": "10.1111/j.1541-0420.2009.01380.x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1111/j.1541-0420.2009.01380.x",
+      "target_ref": "Biometrics · PMID:20105158"
+    },
+    "original_question": "We show how different sets of assumptions affect the identifiability of these estimands; in particular, we depart from previous work by considering the consequences of relaxing the assumption of no individual treatment effects on Y before S is measured.",
+    "original_statement": "Joint risks measure causal associations (CAs) of treatment effects on S and Y, providing insight into the surrogate value of the biomarker, but are not statistically identifiable from vaccine trial data. Although marginal risks do not measure CAs of treatment effects, they nevertheless provide guidance for future research, and we describe a data collection scheme and assumptions under which the marginal risks are statistically identifiable.",
+    "location": "PMC3597127 · §§2–3 Eqs. (4)–(9), Props. 1–3, Table 1",
+    "scope": "기준변수 W를 고정하고 J개 범주, CB 및 A1–2하에 조기 사건의 제한 없음·단조성·개인별 동일성, 종료 후 측정 A5–6 유무에 따른 네 위험 모두의 식별과 경계, 자유도 해석.",
+    "source_sha256": "471d9f43c75c7a73c84422f04b96b99a60cebf1c55e39d1036902088878ee0f7",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3597127/",
+    "impact": {
+      "citations": 41,
+      "url": "https://europepmc.org/article/MED/20105158"
+    },
+    "analysis": "docs/TrackB153Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "범주별 결합 위험 구간과 양 끝의 실현, 교차표 채우기, 가중합, 두 범주의 반례와 조기 사건 동일성.",
+    "certificate_scope": "동일한 종료 후 측정값을 내는 두 완전 자료표에서 네 결합 위험 좌표가 모두 달라짐을 계산하고 자유도를 야코비 행렬로 확인했다.",
+    "study_type": "기존 정리의 재검증과 Table 1의 자유도 해석 보정이다. 저자가 미결로 남긴 추측으로 분류하지 않는다.",
+    "reasoning": "조기 사건에 대한 단조성만으로도 위약군 주변 위험에 가중합 제약이 생긴다. 종료 후 측정까지 해도 두 범주 중 어느 쪽의 결합 위험도 고정되지 않는 경우가 있다.",
+    "bucket": "drug_pharma"
+  }
+}

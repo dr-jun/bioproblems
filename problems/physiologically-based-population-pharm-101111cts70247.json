@@ -1,0 +1,147 @@
+{
+  "id": "physiologically-based-population-pharm-101111cts70247",
+  "title": "Physiologically Based and Population Pharmacokinetic Modeling of Midazolam in Children With Obesity Using Real-World Data",
+  "title_ko": "소아 미다졸람 청소율의 체중 효과와 개인차",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Sean McCann et al. (2025), Physiologically Based and Population Pharmacokinetic Modeling of Midazolam in Children With Obesity Using Real-World Data, Clinical and translational science",
+    "authors": [
+      "Sean McCann",
+      "Victória E Helfer",
+      "Stephen J Balevic",
+      "William J Muller",
+      "John N van den Anker"
+    ],
+    "year": 2025,
+    "doi": "10.1111/cts.70247",
+    "arxiv": null,
+    "url": "https://doi.org/10.1111/cts.70247",
+    "target_ref": "Clinical and translational science · PMID:40364501 · PMC12075740 · §2.2, Table 2, supplemental equations S1–S2"
+  },
+  "biological_context": "Children represent a highly complex and variable population for treatment, including interindividual differences in drug dose-exposure. Midazolam has been used as a sedative for hospitalized children on- and off-label; however, factors affecting interindividual variability (IIV) in observed clearance for this population are not fully understood and can result in extreme under- or overexposure.",
+  "biological_context_ko": "같은 개인차 배율에서 체중이 커지면 절대 청소율은 증가하고 체중당 청소율은 감소한다. 체중에 비례하는 입력의 총 노출은 체중의 1/4승에 비례한다.",
+  "mathematical_statement": "Midazolam has been used as a sedative for hospitalized children on- and off-label; however, factors affecting interindividual variability (IIV) in observed clearance for this population are not fully understood and can result in extreme under- or overexposure.",
+  "equations": [
+    "Pᵢⱼ=θⱼexp(ηᵢⱼ), Pᵢⱼ=θⱼ(Wᵢ/Wₛ)ᵝ, β_CL=3/4, β_V=1"
+  ],
+  "open_question": "Midazolam has been used as a sedative for hospitalized children on- and off-label; however, factors affecting interindividual variability (IIV) in observed clearance for this population are not fully understood and can result in extreme under- or overexposure.",
+  "open_question_ko": "모든 양의 체중에서 총체중 보정 2구획 모형의 절대·체중당 청소율과 노출의 개인차, 잠재변수와 실제 공변량 원인 규명. 임상 노출의 양극단 포함.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기준 체중 70 kg, 개인차 배율 1에서 표 2의 청소율 14.9 L/h가 복원된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MidazolamMassScaling.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MidazolamMassScaling.lean"
+    ],
+    "certificate_script": "certificates/physiologically-based-population-pharm-101111cts70247/verify.py",
+    "certificate_json": "certificates/physiologically-based-population-pharm-101111cts70247/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Midazolam has been used as a sedative for hospitalized children on- and off-label; however, factors affecting interindividual variability (IIV) in observed clearance for this population are not fully understood and can result in extreme under- or overexposure.",
+      "label_ko": "모든 양의 체중에서 총체중 보정 2구획 모형의 절대·체중당 청소율과 노출의 개인차, 잠재변수와 실제 공변량 원인 규명. 임상 노출의 양극단 포함.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "같은 개인차 배율에서 체중이 커지면 절대 청소율은 증가하고 체중당 청소율은 감소한다. 체중에 비례하는 입력의 총 노출은 체중의 1/4승에 비례한다. 관찰된 청소율 변이를 실제로 유발하는 공변량의 식별, 개인별 노출 극단과 관측·생리 기반 모형 간 차이의 설명은 남아 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MidazolamMassScaling",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MidazolamMassScaling.lean",
+      "note": "임의 양의 체중에서 정규화와 노출의 역수 관계, 청소율의 반대 순서, 두 구획 적분 수지."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physiologically-based-population-pharm-101111cts70247/verify.py",
+      "note": "두 구획 행렬의 안정성·역행렬과 총 노출, 로그정규 변이계수의 역변환을 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "같은 개인차 배율에서 체중이 커지면 절대 청소율은 증가하고 체중당 청소율은 감소한다. 체중에 비례하는 입력의 총 노출은 체중의 1/4승에 비례한다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB153Analysis_v1.0.0.md",
+      "note": "관찰된 청소율 변이를 실제로 유발하는 공변량의 식별, 개인별 노출 극단과 관측·생리 기반 모형 간 차이의 설명은 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1111/cts.70247",
+    "upstream_url": "https://doi.org/10.1111/cts.70247",
+    "note": "같은 개인차 배율에서 체중이 커지면 절대 청소율은 증가하고 체중당 청소율은 감소한다. 체중에 비례하는 입력의 총 노출은 체중의 1/4승에 비례한다. docs/TrackB153Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sean McCann et al. (2025), Physiologically Based and Population Pharmacokinetic Modeling of Midazolam in Children With Obesity Using Real-World Data, Clinical and translational science",
+      "authors": [
+        "Sean McCann",
+        "Victória E Helfer",
+        "Stephen J Balevic",
+        "William J Muller",
+        "John N van den Anker"
+      ],
+      "year": 2025,
+      "doi": "10.1111/cts.70247",
+      "arxiv": null,
+      "url": "https://doi.org/10.1111/cts.70247",
+      "target_ref": "Clinical and translational science · PMID:40364501"
+    },
+    "original_question": "Midazolam has been used as a sedative for hospitalized children on- and off-label; however, factors affecting interindividual variability (IIV) in observed clearance for this population are not fully understood and can result in extreme under- or overexposure.",
+    "original_statement": "Midazolam has been used as a sedative for hospitalized children on- and off-label; however, factors affecting interindividual variability (IIV) in observed clearance for this population are not fully understood and can result in extreme under- or overexposure.",
+    "location": "PMC12075740 · §2.2, Table 2, supplemental equations S1–S2",
+    "scope": "모든 양의 체중에서 총체중 보정 2구획 모형의 절대·체중당 청소율과 노출의 개인차, 잠재변수와 실제 공변량 원인 규명. 임상 노출의 양극단 포함.",
+    "source_sha256": "f79ce5d8ae7d689ec01f986fc111e95c014ae5c4cde9b4de7b9ca6dd6bb7887f",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12075740/",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/40364501"
+    },
+    "analysis": "docs/TrackB153Analysis_v1.0.0.md",
+    "remaining": "관찰된 청소율 변이를 실제로 유발하는 공변량의 식별, 개인별 노출 극단과 관측·생리 기반 모형 간 차이의 설명은 남아 있다.",
+    "formal_scope": "임의 양의 체중에서 정규화와 노출의 역수 관계, 청소율의 반대 순서, 두 구획 적분 수지.",
+    "certificate_scope": "두 구획 행렬의 안정성·역행렬과 총 노출, 로그정규 변이계수의 역변환을 확인했다.",
+    "study_type": "기존 집단 약동학 모형의 재검증이다. 약물 사용 지침을 도출하지 않는다.",
+    "reasoning": "같은 개인차 배율에서 체중이 커지면 절대 청소율은 증가하고 체중당 청소율은 감소한다. 체중에 비례하는 입력의 총 노출은 체중의 1/4승에 비례한다.",
+    "bucket": "drug_pharma"
+  }
+}
