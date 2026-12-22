@@ -1,0 +1,126 @@
+{
+  "id": "methylation-kinetics-cpg-island-18617456150814",
+  "title": "Methylation kinetics and CpG-island methylator phenotype status in colorectal cancer cell lines",
+  "title_ko": "대장암 세포에서 메틸화가 다시 시작되는 시점",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Dominik Wodarz et al. (2013), Methylation kinetics and CpG-island methylator phenotype status in colorectal cancer cell lines, Biology direct",
+    "authors": [
+      "Dominik Wodarz",
+      "C Richard Boland",
+      "Ajay Goel",
+      "Natalia L Komarova"
+    ],
+    "year": 2013,
+    "doi": "10.1186/1745-6150-8-14",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1745-6150-8-14",
+    "target_ref": "Biology direct · PMID:23758948 · PMC3691599 · Results, mathematical model of de novo methylation, Fig. 4a,b · NIH iCite 인용 5회"
+  },
+  "biological_context": "Hypermethylation of CpG islands is thought to contribute to carcinogenesis through the inactivation of tumor suppressor genes. Tumor cells with relatively high levels of CpG island methylation are considered CpG island methylator phenotypes (CIMP).",
+  "biological_context_ko": "양의 속도상수와 유한한 효소 소실률에서 약물 제거 후 두 집단의 즉시·지연 회복, 센서 정지와 재메틸화 수준을 대조한다. 조절 기전의 식별을 포함한다.",
+  "mathematical_statement": "We quantify and compare de novo methylation kinetics in CIMP and non-CIMP colon cancer cell lines in the context of different loci, following 5-aza-2'deoxycytidine (5-AZA)-mediated de-methylation of cells.",
+  "equations": [
+    "x′=λyₙ(1−x/k₁)−a₁x",
+    "w′=γyₙ(1−w/k₂)−a₂w",
+    "ηprod=η(c−w)₊ or η, yₙ′=qyₙ₋₁−byₙ"
+  ],
+  "open_question": "The mechanisms that are responsible for regulating the activity of de novo methylation are not well understood.",
+  "open_question_ko": "양의 속도상수와 유한한 효소 소실률에서 약물 제거 후 두 집단의 즉시·지연 회복, 센서 정지와 재메틸화 수준을 대조한다. 조절 기전의 식별을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "input 2 10 10 = 0 ∧ rate 80 (1/4000) 10 100 = 9/500"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColonMethylationSwitch.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColonMethylationSwitch.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/methylation-kinetics-cpg-island-18617456150814/verify.py",
+    "certificate_json": "certificates/methylation-kinetics-cpg-island-18617456150814/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The mechanisms that are responsible for regulating the activity of de novo methylation are not well understood.",
+      "label_ko": "대장암 세포에서 메틸화가 다시 시작되는 시점",
+      "note": "그림 4의 문턱 정지를 유한한 소실률에서 정확한 등식으로 해석하면 반례가 있다. 생산 중단과 잔존 활성 소실은 서로 다른 시점이다.",
+      "artifact": "docs/TrackB114ColonMethylationSwitch_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "효소 활성이 양수이고 센서가 포화 전이면 생산이 멎어도 메틸화는 계속된다. 비포화 좌위의 지연 조건, 세 단계 총량식과 관측의 스케일 대칭을 증명했다.",
+      "note": "효소 활성이 양수이고 센서가 포화 전이면 생산이 멎어도 메틸화는 계속된다. 비포화 좌위의 지연 조건, 세 단계 총량식과 관측의 스케일 대칭을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/ColonMethylationSwitch.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "신호 전달 사슬의 망원합, 활성 소실 후 누적 노출, 포화 경계와 일정 활성의 평형을 검산했다.",
+      "note": "신호 전달 사슬의 망원합, 활성 소실 후 누적 노출, 포화 경계와 일정 활성의 평형을 검산했다.",
+      "artifact": "certificates/methylation-kinetics-cpg-island-18617456150814/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "약물 제거 후 센서 w=c<k₂, yₙ>0이면 w′=γyₙ(1−c/k₂)>0이다. 그림 4의 g를 본문의 γ로 읽고 yₙ=1/4000인 상태를 대입하면 w′=9/500이다. 이는 허용 상태의 반례로 그림의 수치 궤적 자체를 복제한 값은 아니다.",
+      "note": "약물 제거 후 센서 w=c<k₂, yₙ>0이면 w′=γyₙ(1−c/k₂)>0이다. 그림 4의 g를 본문의 γ로 읽고 yₙ=1/4000인 상태를 대입하면 w′=9/500이다. 이는 허용 상태의 반례로 그림의 수치 궤적 자체를 복제한 값은 아니다.",
+      "artifact": "docs/TrackB114ColonMethylationSwitch_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "관측된 세포주별 지연과 회복 수준에서 실제 되먹임 구조 및 속도상수를 유일하게 복원하는 문제는 남는다.",
+      "note": "관측된 세포주별 지연과 회복 수준에서 실제 되먹임 구조 및 속도상수를 유일하게 복원하는 문제는 남는다.",
+      "artifact": "docs/TrackB114ColonMethylationSwitch_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/1745-6150-8-14",
+    "upstream_url": "https://doi.org/10.1186/1745-6150-8-14",
+    "note": "그림 4의 문턱 정지를 유한한 소실률에서 정확한 등식으로 해석하면 반례가 있다. 생산 중단과 잔존 활성 소실은 서로 다른 시점이다. docs/TrackB114ColonMethylationSwitch_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "c9e354a8e13cd2e807c1612941473f04c8d91049f56d5409963be4d6ae79a744",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3691599.1/PMC3691599.1.xml",
+    "frozen_scope": "양의 속도상수와 유한한 효소 소실률에서 약물 제거 후 두 집단의 즉시·지연 회복, 센서 정지와 재메틸화 수준을 대조한다. 조절 기전의 식별을 포함한다.",
+    "original_status": "open",
+    "finding": "그림 4의 문턱 정지를 유한한 소실률에서 정확한 등식으로 해석하면 반례가 있다. 생산 중단과 잔존 활성 소실은 서로 다른 시점이다.",
+    "metric": "NIH iCite",
+    "citations": 5
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "nanoparticle-induced-lipid-membrane-6jbpj202510030",
+  "title": "Nanoparticle-induced lipid membrane deformation influences the design of biomedicine",
+  "title_ko": "나노입자 흡착과 세포막 면적 회복",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Isaac Pincus & Qin M Qi (2026), Nanoparticle-induced lipid membrane deformation influences the design of biomedicine, Biophysical journal",
+    "authors": [
+      "Isaac Pincus",
+      "Qin M Qi"
+    ],
+    "year": 2026,
+    "doi": "10.1016/j.bpj.2025.10.030",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.bpj.2025.10.030",
+    "target_ref": "Biophysical journal · PMID:41261520 · PMC13862823 · Eqs. (1)–(11), Surface adsorption isotherms and endocytosis · Europe PMC 인용 1회"
+  },
+  "biological_context": "Controlling the physicochemical properties of nanoparticles is important for their performance as drug carriers, pharmaceuticals, or imaging contrast agents in nanomedicine. Predictive models can accelerate experimental designs at reduced time and costs compared with a brute force approach conventionally used.",
+  "biological_context_ko": "두 영역 면적 보존과 제한된 입자수에서 흡착 평형, 피복·이탈과 두 단계 막 장력 회복을 다룬다. 일정 면적 단계와 변동 단계를 구분한다.",
+  "mathematical_statement": "However, physical principles underlying particle-cell interactions are still poorly understood due to their large size contrast, hindering the model development.",
+  "equations": [
+    "SA/(1+αA)+SB/(1+αB)=S₀",
+    "log(βσ/(1−σ))=−ΔE/(kBT)+log x",
+    "α′=−(α−αᵢ)/τ"
+  ],
+  "open_question": "However, physical principles underlying particle-cell interactions are still poorly understood due to their large size contrast, hindering the model development.",
+  "open_question_ko": "두 영역 면적 보존과 제한된 입자수에서 흡착 평형, 피복·이탈과 두 단계 막 장력 회복을 다룬다. 일정 면적 단계와 변동 단계를 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "gap 1 2 1 1 (1/2) = 0 ∧ (0:ℝ)<1-(1:ℝ)/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MembraneReservoirBalance.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MembraneReservoirBalance.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/nanoparticle-induced-lipid-membrane-6jbpj202510030/verify.py",
+    "certificate_json": "certificates/nanoparticle-induced-lipid-membrane-6jbpj202510030/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, physical principles underlying particle-cell interactions are still poorly understood due to their large size contrast, hindering the model development.",
+      "label_ko": "나노입자 흡착과 세포막 면적 회복",
+      "note": "식 (11)은 총면적 고정 조건에서 식 (10)과 일치한다. 총면적이 변할 때는 기준 면적 변화율에 S₀S′/S가 더해진다.",
+      "artifact": "docs/TrackB114MembraneReservoirBalance_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "결합 에너지를 고정하면 입자 소진과 표면 포화 사이에서 평형이 존재하고 단조성으로 유일하다. 가변 면적의 추가항과 일정 면적에서 90% 회복 조건을 증명했다.",
+      "note": "결합 에너지를 고정하면 입자 소진과 표면 포화 사이에서 평형이 존재하고 단조성으로 유일하다. 가변 면적의 추가항과 일정 면적에서 90% 회복 조건을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/MembraneReservoirBalance.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "입자 보존을 넣은 잔차의 기울기·경계, 총면적 고정 시 정확해와 초깃값, 면적 변동 보정과 회복 잔차를 검산했다.",
+      "note": "입자 보존을 넣은 잔차의 기울기·경계, 총면적 고정 시 정확해와 초깃값, 면적 변동 보정과 회복 잔차를 검산했다.",
+      "artifact": "certificates/nanoparticle-induced-lipid-membrane-6jbpj202510030/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "식 (6)–(7)에서 n을 총 입자수, h를 포화 입자수, a를 입자 부피/용액 부피에 exp(−ΔE/kBT)를 곱한 값, b를 β라 두자. 모두 양수다. 허용 구간은 0<σ<min(1,n/h)다. 잔차 bσ−a(1−σ)(n−hσ)는 양 끝에서 음·양이고 구간 내 엄격히 증가한다. n=0은 로그식의 해가 없고 빈 표면은 극한으로 해석한다. ΔE가 σ에 의존하면 단조성 증명을 바로 쓸 수 없다.",
+      "note": "식 (6)–(7)에서 n을 총 입자수, h를 포화 입자수, a를 입자 부피/용액 부피에 exp(−ΔE/kBT)를 곱한 값, b를 β라 두자. 모두 양수다. 허용 구간은 0<σ<min(1,n/h)다. 잔차 bσ−a(1−σ)(n−hσ)는 양 끝에서 음·양이고 구간 내 엄격히 증가한다. n=0은 로그식의 해가 없고 빈 표면은 극한으로 해석한다. ΔE가 σ에 의존하면 단조성 증명을 바로 쓸 수 없다.",
+      "artifact": "docs/TrackB114MembraneReservoirBalance_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "피복각과 점유율에 따른 자유에너지 최소화, 전단 이탈, 첫 단계의 시간과 입자 크기별 전체 흡수율은 남는다.",
+      "note": "피복각과 점유율에 따른 자유에너지 최소화, 전단 이탈, 첫 단계의 시간과 입자 크기별 전체 흡수율은 남는다.",
+      "artifact": "docs/TrackB114MembraneReservoirBalance_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.bpj.2025.10.030",
+    "upstream_url": "https://doi.org/10.1016/j.bpj.2025.10.030",
+    "note": "식 (11)은 총면적 고정 조건에서 식 (10)과 일치한다. 총면적이 변할 때는 기준 면적 변화율에 S₀S′/S가 더해진다. docs/TrackB114MembraneReservoirBalance_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "f7310dfc8d63683de2fcafd11ab26469ac02bca0531602c9cf6240ece6a212ad",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13862823.1/PMC13862823.1.xml",
+    "frozen_scope": "두 영역 면적 보존과 제한된 입자수에서 흡착 평형, 피복·이탈과 두 단계 막 장력 회복을 다룬다. 일정 면적 단계와 변동 단계를 구분한다.",
+    "original_status": "open",
+    "finding": "식 (11)은 총면적 고정 조건에서 식 (10)과 일치한다. 총면적이 변할 때는 기준 면적 변화율에 S₀S′/S가 더해진다.",
+    "metric": "Europe PMC",
+    "citations": 1
+  }
+}
