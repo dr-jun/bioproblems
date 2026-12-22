@@ -1,0 +1,168 @@
+{
+  "id": "pca-based-respiratory-motion-01002acm270652",
+  "title": "PCA-based respiratory motion modeling for individualized PTV margin optimization in NSCLC radiotherapy",
+  "title_ko": "폐종양 호흡 이동과 방사선 치료 여유 폭",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Huy Dang Quang et al. (2026), PCA-based respiratory motion modeling for individualized PTV margin optimization in NSCLC radiotherapy, Journal of applied clinical medical physics",
+    "authors": [
+      "Huy Dang Quang",
+      "Cong Nguyen Thanh",
+      "Trang Hoang Thi Kieu",
+      "Tao Chau Van"
+    ],
+    "year": 2026,
+    "doi": "10.1002/acm2.70652",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/acm2.70652",
+    "target_ref": "Journal of applied clinical medical physics · PMID:42252531 · PMC13243196 · Eqs. (1)–(10), Tables 1–7, Supplement S1"
+  },
+  "biological_context": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing. This study aimed to develop and validate a clinically implementable, individualized PTV margin strategy by integrating principal component analysis (PCA) with key clinical predictors.",
+  "biological_context_ko": "같은 61명의 상하 이동 15 mm 이상 환자 수가 표 2의 분류별로 7·7·9·7·11명이다. 반올림을 허용해도 일부 평균과 표준편차가 양립하지 않는다.",
+  "mathematical_statement": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing.",
+  "equations": [
+    "Xc=UΣVᵀ",
+    "β=2.5Σ+0.7σ",
+    "M²=(2.5Σ)²+(0.7σ)²+(αFpos FT Amean)²"
+  ],
+  "open_question": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing.",
+  "open_question_ko": "호흡 중 움직임을 반영한 방사선 조사 범위가 표적을 덮으면서 정상 조직 노출을 줄이는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "설정 오차 항 3과 4에서 운동 항이 0이면 폭은 5, 6이면 제곱 폭은 61이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LungMotion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LungMotion.lean"
+    ],
+    "certificate_script": "certificates/pca-based-respiratory-motion-01002acm270652/verify.py",
+    "certificate_json": "certificates/pca-based-respiratory-motion-01002acm270652/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing.",
+      "label_ko": "호흡 중 움직임을 반영한 방사선 조사 범위가 표적을 덮으면서 정상 조직 노출을 줄이는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "같은 61명의 상하 이동 15 mm 이상 환자 수가 표 2의 분류별로 7·7·9·7·11명이다. 반올림을 허용해도 일부 평균과 표준편차가 양립하지 않는다. 원자료 정정, 10개 위상의 세 주성분 재구성과 개별 표적 피복 동등성 및 정상 조직 보호 여부."
+    },
+    {
+      "id": "formal133",
+      "parent": "root",
+      "label": "LungMotion",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LungMotion.lean",
+      "note": "제곱합 여유 폭의 두 비교 조건, 분할별 환자 수 보존과 반례, 반올림한 평균과 꼬리 분산의 모순."
+    },
+    {
+      "id": "certificate133",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pca-based-respiratory-motion-01002acm270652/certificate.json",
+      "note": "세 방향의 다섯 분할, 위치·병기 조합, 계획 표적 부피와 폐 노출 지표의 변화를 검산했다."
+    },
+    {
+      "id": "analysis133",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "같은 61명의 상하 이동 15 mm 이상 환자 수가 표 2의 분류별로 7·7·9·7·11명이다. 반올림을 허용해도 일부 평균과 표준편차가 양립하지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원자료 정정, 10개 위상의 세 주성분 재구성과 개별 표적 피복 동등성 및 정상 조직 보호 여부."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/acm2.70652",
+    "upstream_url": "https://doi.org/10.1002/acm2.70652",
+    "note": "같은 61명의 상하 이동 15 mm 이상 환자 수가 표 2의 분류별로 7·7·9·7·11명이다. 반올림을 허용해도 일부 평균과 표준편차가 양립하지 않는다. docs/TrackB133Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "pca-based-respiratory-motion-01002acm270652",
+    "module": "LungMotion",
+    "bucket": "drug_pharma",
+    "title": "폐종양 호흡 이동과 방사선 치료 여유 폭",
+    "reference": "Eqs. (1)–(10), Tables 1–7, Supplement S1",
+    "question_ko": "호흡 중 움직임을 반영한 방사선 조사 범위가 표적을 덮으면서 정상 조직 노출을 줄이는가?",
+    "assumptions_and_target": "Ten phases, 3 axes and 3 retained modes, N=61, α=.5, both position and stage factors, setup and residual motion, comparison of target coverage and organ burden.",
+    "eq": [
+      "Xc=UΣVᵀ",
+      "β=2.5Σ+0.7σ",
+      "M²=(2.5Σ)²+(0.7σ)²+(αFpos FT Amean)²"
+    ],
+    "pinned": {
+      "open_question": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing.",
+      "mathematical_statement": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing.",
+      "equations": [],
+      "source": {
+        "citation": "Huy Dang Quang et al. (2026), PCA-based respiratory motion modeling for individualized PTV margin optimization in NSCLC radiotherapy, Journal of applied clinical medical physics",
+        "authors": [
+          "Huy Dang Quang",
+          "Cong Nguyen Thanh",
+          "Trang Hoang Thi Kieu",
+          "Tao Chau Van"
+        ],
+        "year": 2026,
+        "doi": "10.1002/acm2.70652",
+        "arxiv": null,
+        "url": "https://doi.org/10.1002/acm2.70652",
+        "target_ref": "Journal of applied clinical medical physics · PMID:42252531"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between target coverage and normal tissue sparing.",
+          "label_ko": "[종양] 미해결 목표: Respiratory motion remains a major challenge in radiotherapy for non-small cell lung cancer (NSCLC), often requiring a balance between targe",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1002/acm2.70652 (Journal of applied clinical medical physics · PMID:42252531). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "e08f48599a4f3cdaaa0743d86258cf245fe0704a568d2e71fddaae9101bf691b",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13243196.1/PMC13243196.1.xml",
+    "source": "PMC13243196",
+    "citations": 0,
+    "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13243196.1/ACM2-27-e70652-s001.docx",
+    "supplement_sha": "af9400209996e97de8284055e4f27b1649435b2e02d154e431f3bd8db291c72a"
+  }
+}

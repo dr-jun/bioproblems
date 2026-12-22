@@ -1,0 +1,170 @@
+{
+  "id": "drug-drug-interaction-paroxetine-syt20251538996",
+  "title": "Drug-drug interaction of paroxetine on olanzapine and initial dosage optimization in patients with major depressive disorder based on population pharmacokinetics",
+  "title_ko": "파록세틴 병용과 올란자핀의 혈중 노출",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Cun Zhang et al. (2025), Drug-drug interaction of paroxetine on olanzapine and initial dosage optimization in patients with major depressive disorder based on population pharmacokinetics, Frontiers in psychiatry",
+    "authors": [
+      "Cun Zhang",
+      "Liang Chen",
+      "Yin-Yin Duan",
+      "Su-Mei He",
+      "Ya-Li Tian"
+    ],
+    "year": 2025,
+    "doi": "10.3389/fpsyt.2025.1538996",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fpsyt.2025.1538996",
+    "target_ref": "Frontiers in psychiatry · PMID:40433178 · PMC12107830 · Eqs. (1)–(7), Tables 3–4, Figs. 3–4 and S1"
+  },
+  "biological_context": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people using olanzapine and its initial dosage remains unknown. The present study aims to explore the effect of DDI on olanzapine.",
+  "biological_context_ko": "병용 시 모형의 청소율은 기준의 71.1%다. 논문이 명시한 대칭성·분산만 고정하면 목표 농도에 들어갈 확률을 가장 높이는 후보 집합도 달라진다.",
+  "mathematical_statement": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people using olanzapine and its initial dosage remains unknown.",
+  "equations": [
+    "CL/F=19.6(W/70)^0.75(1−0.289 PAR)",
+    "V/F=197(W/70)",
+    "ka=0.861"
+  ],
+  "open_question": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people using olanzapine and its initial dosage remains unknown.",
+  "open_question_ko": "병용이 체중별 청소율·최저 농도와 초기 요법의 목표 도달 확률에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "지수 인자가 2일 때 두 분할과 한 번의 커널 차이는 1/6이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CoMedication.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CoMedication.lean"
+    ],
+    "certificate_script": "certificates/drug-drug-interaction-paroxetine-syt20251538996/verify.py",
+    "certificate_json": "certificates/drug-drug-interaction-paroxetine-syt20251538996/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people using olanzapine and its initial dosage remains unknown.",
+      "label_ko": "병용이 체중별 청소율·최저 농도와 초기 요법의 목표 도달 확률에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "병용 시 모형의 청소율은 기준의 71.1%다. 논문이 명시한 대칭성·분산만 고정하면 목표 농도에 들어갈 확률을 가장 높이는 후보 집합도 달라진다. 실제 임의효과 분포와 잔차, 투여 초기 경과 및 환자별 임상 반응을 포함한 검증."
+    },
+    {
+      "id": "formal133",
+      "parent": "root",
+      "label": "CoMedication",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CoMedication.lean",
+      "note": "청소율과 노출량의 역비례, 두 등분의 최저 농도 증가를 결정하는 지수식 차분, 두 오차 분포의 모멘트 일치."
+    },
+    {
+      "id": "certificate133",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/drug-drug-interaction-paroxetine-syt20251538996/certificate.json",
+      "note": "흡수율과 제거율이 같은 경계의 극한과 체중·병용·횟수·연구 용량 280조합을 검토했다. 두 분포에서 278조합의 확률이 달랐다."
+    },
+    {
+      "id": "analysis133",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "병용 시 모형의 청소율은 기준의 71.1%다. 논문이 명시한 대칭성·분산만 고정하면 목표 농도에 들어갈 확률을 가장 높이는 후보 집합도 달라진다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 임의효과 분포와 잔차, 투여 초기 경과 및 환자별 임상 반응을 포함한 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fpsyt.2025.1538996",
+    "upstream_url": "https://doi.org/10.3389/fpsyt.2025.1538996",
+    "note": "병용 시 모형의 청소율은 기준의 71.1%다. 논문이 명시한 대칭성·분산만 고정하면 목표 농도에 들어갈 확률을 가장 높이는 후보 집합도 달라진다. docs/TrackB133Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "drug-drug-interaction-paroxetine-syt20251538996",
+    "module": "CoMedication",
+    "bucket": "drug_pharma",
+    "title": "파록세틴 병용과 올란자핀의 혈중 노출",
+    "reference": "Eqs. (1)–(7), Tables 3–4, Figs. 3–4 and S1",
+    "question_ko": "병용이 체중별 청소율·최저 농도와 초기 요법의 목표 도달 확률에 어떤 영향을 주는가?",
+    "assumptions_and_target": "One compartment, first-order oral absorption, 40–100 kg, binary co-medication, one or two intervals per day, 20–80 ng/mL, random effects and simulation targets.",
+    "eq": [
+      "CL/F=19.6(W/70)^0.75(1−0.289 PAR)",
+      "V/F=197(W/70)",
+      "ka=0.861"
+    ],
+    "pinned": {
+      "open_question": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people using olanzapine and its initial dosage remains unknown.",
+      "mathematical_statement": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people using olanzapine and its initial dosage remains unknown.",
+      "equations": [],
+      "source": {
+        "citation": "Cun Zhang et al. (2025), Drug-drug interaction of paroxetine on olanzapine and initial dosage optimization in patients with major depressive disorder based on population pharmacokinetics, Frontiers in psychiatry",
+        "authors": [
+          "Cun Zhang",
+          "Liang Chen",
+          "Yin-Yin Duan",
+          "Su-Mei He",
+          "Ya-Li Tian"
+        ],
+        "year": 2025,
+        "doi": "10.3389/fpsyt.2025.1538996",
+        "arxiv": null,
+        "url": "https://doi.org/10.3389/fpsyt.2025.1538996",
+        "target_ref": "Frontiers in psychiatry · PMID:40433178"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an effect on the pharmacokinetics of people us",
+          "label_ko": "[약리] 미해결 목표: Olanzapine is already used to treat patients with major depressive disorder; however, whether complex drug-drug interaction (DDI) has an eff",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.3389/fpsyt.2025.1538996 (Frontiers in psychiatry · PMID:40433178). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "7ebea9b5b1f404343c4a68956933b43b1f7b31b776f367816af4be6725f62587",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12107830.1/PMC12107830.1.xml",
+    "source": "PMC12107830",
+    "citations": 4,
+    "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12107830.1/Table1.docx",
+    "supplement_sha": "8f7f3908c9deb43c5eb8989a3cb581207b751ec900aa8e79be2536ca1315bf52"
+  }
+}

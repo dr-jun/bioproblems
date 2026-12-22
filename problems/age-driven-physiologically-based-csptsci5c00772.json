@@ -1,0 +1,163 @@
+{
+  "id": "age-driven-physiologically-based-csptsci5c00772",
+  "title": "Age-Driven Physiologically Based Pharmacokinetic Modeling of Empagliflozin: Toward Precision Dosing in Youth",
+  "title_ko": "소아 체중과 엠파글리플로진 노출 비교",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Gabriela Pereira Milhm et al. (2026), Age-Driven Physiologically Based Pharmacokinetic Modeling of Empagliflozin: Toward Precision Dosing in Youth, ACS pharmacology & translational science",
+    "authors": [
+      "Gabriela Pereira Milhm",
+      "Fernanda de Lima Moreira",
+      "Bárbara de Azevedo Abrahim-Vieira"
+    ],
+    "year": 2026,
+    "doi": "10.1021/acsptsci.5c00772",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acsptsci.5c00772",
+    "target_ref": "ACS pharmacology & translational science · PMID:42312170 · PMC13270446 · Equation (1), Table 3, Supporting Information Tables S6–S7"
+  },
+  "biological_context": "Type 2 diabetes mellitus (T2DM) is a multifactorial disease that affects both adults and children. Treating T2DM in children poses a challenge because of the difficulties in conducting clinical trials in this special population.",
+  "biological_context_ko": "보충표 S7에서 노출 면적과 최고 농도 비율 12개 모두 열 제목의 역수로 재현된다. 비만군의 성인 기준도 표 3의 25 mg 값과 일치한다.",
+  "mathematical_statement": "Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+  "equations": [
+    "relative error=100 SD/mean Cmax",
+    "fold ratios of observed and simulated AUC and Cmax"
+  ],
+  "open_question": "Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+  "open_question_ko": "소아 연령·체중별 약물 노출을 성인과 비교한 결과가 적정 용량을 결정하기에 충분한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정규화 지표가 1과 3이면 최적 배율 1/2에서 최대 오차가 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PediatricRatios.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PediatricRatios.lean"
+    ],
+    "certificate_script": "certificates/age-driven-physiologically-based-csptsci5c00772/verify.py",
+    "certificate_json": "certificates/age-driven-physiologically-based-csptsci5c00772/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+      "label_ko": "소아 연령·체중별 약물 노출을 성인과 비교한 결과가 적정 용량을 결정하기에 충분한가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "보충표 S7에서 노출 면적과 최고 농도 비율 12개 모두 열 제목의 역수로 재현된다. 비만군의 성인 기준도 표 3의 25 mg 값과 일치한다. 노출의 비례성 검증, 최고점 시각과 개인별 변동, 임상 효능 및 안전성을 반영한 소아 최적화."
+    },
+    {
+      "id": "formal133",
+      "parent": "root",
+      "label": "PediatricRatios",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PediatricRatios.lean",
+      "note": "양의 비율의 역수 관계, 두 노출 지표를 동시에 맞출 조건, 최대 상대오차를 최소화하는 배율의 유일성과 본문 수치 반례."
+    },
+    {
+      "id": "certificate133",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/age-driven-physiologically-based-csptsci5c00772/certificate.json",
+      "note": "표 S6의 10–18세 연령열 네 개와 S7의 두 지표를 세 연령군·두 체중군 전체에서 비교했다."
+    },
+    {
+      "id": "analysis133",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "보충표 S7에서 노출 면적과 최고 농도 비율 12개 모두 열 제목의 역수로 재현된다. 비만군의 성인 기준도 표 3의 25 mg 값과 일치한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "노출의 비례성 검증, 최고점 시각과 개인별 변동, 임상 효능 및 안전성을 반영한 소아 최적화."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1021/acsptsci.5c00772",
+    "upstream_url": "https://doi.org/10.1021/acsptsci.5c00772",
+    "note": "보충표 S7에서 노출 면적과 최고 농도 비율 12개 모두 열 제목의 역수로 재현된다. 비만군의 성인 기준도 표 3의 25 mg 값과 일치한다. docs/TrackB133Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "age-driven-physiologically-based-csptsci5c00772",
+    "module": "PediatricRatios",
+    "bucket": "drug_pharma",
+    "title": "소아 체중과 엠파글리플로진 노출 비교",
+    "reference": "Equation (1), Table 3, Supporting Information Tables S6–S7",
+    "question_ko": "소아 연령·체중별 약물 노출을 성인과 비교한 결과가 적정 용량을 결정하기에 충분한가?",
+    "assumptions_and_target": "Individual 10–18 year series and three age groups for healthy and obese weight, 10 mg study comparisons, Cmax, AUC, timing, relative error and target consistency, adult 10 and 25 mg references.",
+    "eq": [
+      "relative error=100 SD/mean Cmax",
+      "fold ratios of observed and simulated AUC and Cmax"
+    ],
+    "pinned": {
+      "open_question": "Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+      "mathematical_statement": "Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+      "equations": [],
+      "source": {
+        "citation": "Gabriela Pereira Milhm et al. (2026), Age-Driven Physiologically Based Pharmacokinetic Modeling of Empagliflozin: Toward Precision Dosing in Youth, ACS pharmacology & translational science",
+        "authors": [
+          "Gabriela Pereira Milhm",
+          "Fernanda de Lima Moreira",
+          "Bárbara de Azevedo Abrahim-Vieira"
+        ],
+        "year": 2026,
+        "doi": "10.1021/acsptsci.5c00772",
+        "arxiv": null,
+        "url": "https://doi.org/10.1021/acsptsci.5c00772",
+        "target_ref": "ACS pharmacology & translational science · PMID:42312170"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+          "label_ko": "[약리] 미해결 목표: Despite its therapeutic advantages, the most appropriate dose for the treatment of T2DM in children is still unknown.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1021/acsptsci.5c00772 (ACS pharmacology & translational science · PMID:42312170). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "d7278625baa4a777e87eae647a8b6765980daf7778648bcd3afaaa046700e0e4",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13270446.1/PMC13270446.1.xml",
+    "source": "PMC13270446",
+    "citations": 0,
+    "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13270446.1/pt5c00772_si_001.pdf",
+    "supplement_sha": "d515690c46c8942a6a725cbcf7626e0b1b4e3b61a88436a1064db1ef7c30c93c"
+  }
+}

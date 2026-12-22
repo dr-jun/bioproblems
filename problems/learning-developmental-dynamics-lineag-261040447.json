@@ -1,0 +1,165 @@
+{
+  "id": "learning-developmental-dynamics-lineag-261040447",
+  "title": "Learning developmental dynamics from lineage context",
+  "title_ko": "발생 중 전구세포의 자매·사촌 계통 정보와 분화 예측",
+  "discipline": "development",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Gokul Gowri et al. (2026), Learning developmental dynamics from lineage context, arXiv (q-bio.QM, cs.LG)",
+    "authors": [
+      "Gokul Gowri",
+      "Nic Fishman",
+      "William N. Colgan",
+      "Minming Wang",
+      "Yusuke Kijima"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2610.40447",
+    "url": "https://arxiv.org/abs/2610.40447",
+    "target_ref": "arXiv:2610.40447 (q-bio.QM, cs.LG) · 2610.40447 · Lineage inpainting, randomized-order metric propositions, binary energy expansion and feature-table bias–variance; synthetic fork and PEtracer"
+  },
+  "biological_context": "A central goal of biology is to predict the dynamics of multicellular systems. Lineage context (the states of a cell's sisters, cousins, etc.) could inform these predictions, but how best to leverage it remains unclear.",
+  "biological_context_ko": "세포 단독 상태와 모든 두 세포 분포가 같아도 두 자매를 함께 관찰할 때 모세포 예측 오차가 1에서 0으로 달라지는 계통을 구성했다.",
+  "mathematical_statement": "Here we introduce lineage inpainting, a generative modeling approach that uses lineage context with tree-structured transformers and stochastic interpolants to model cell state dynamics across lineage trees.",
+  "equations": [
+    "dmin=W₁(Pord,Qord)",
+    "Dᴇ=Σ γN,r (mP(A)−mQ(A))²"
+  ],
+  "open_question": "Lineage context (the states of a cell's sisters, cousins, etc.) could inform these predictions, but how best to leverage it remains unclear.",
+  "open_question_ko": "어떤 계통 정보까지 보아야 개별 세포 상태로 구분할 수 없는 전구세포의 분화 경로를 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "계수 1이면 두 딸이 모두 +1일 때 모세포 +1의 결합확률은 1/4이고 −1은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LineageContext.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LineageContext.lean"
+    ],
+    "certificate_script": "certificates/learning-developmental-dynamics-lineag-261040447/verify.py",
+    "certificate_json": "certificates/learning-developmental-dynamics-lineag-261040447/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Lineage context (the states of a cell's sisters, cousins, etc.) could inform these predictions, but how best to leverage it remains unclear.",
+      "label_ko": "어떤 계통 정보까지 보아야 개별 세포 상태로 구분할 수 없는 전구세포의 분화 경로를 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "세포 단독 상태와 모든 두 세포 분포가 같아도 두 자매를 함께 관찰할 때 모세포 예측 오차가 1에서 0으로 달라지는 계통을 구성했다. 실측 계통의 표지 누락과 불규칙한 위상에서 정보 선택 및 실제 분화 동역학 추론의 정확성."
+    },
+    {
+      "id": "formal133",
+      "parent": "root",
+      "label": "LineageContext",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LineageContext.lean",
+      "note": "삼중 분포의 주변화와 조건부 제곱오차 분해, 순열에 대한 균일합 불변성과 운송비 하한, 표본 편향 보정."
+    },
+    {
+      "id": "certificate133",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/learning-developmental-dynamics-lineag-261040447/certificate.json",
+      "note": "이진 세포 세 개의 모든 상태를 열거해 삼차 모멘트와 에너지 거리, 위험도 및 계수 공식을 확인했다."
+    },
+    {
+      "id": "analysis133",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB133Analysis_v1.0.0.md",
+      "note": "세포 단독 상태와 모든 두 세포 분포가 같아도 두 자매를 함께 관찰할 때 모세포 예측 오차가 1에서 0으로 달라지는 계통을 구성했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 계통의 표지 누락과 불규칙한 위상에서 정보 선택 및 실제 분화 동역학 추론의 정확성."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2610.40447",
+    "upstream_url": "https://arxiv.org/abs/2610.40447",
+    "note": "세포 단독 상태와 모든 두 세포 분포가 같아도 두 자매를 함께 관찰할 때 모세포 예측 오차가 1에서 0으로 달라지는 계통을 구성했다. docs/TrackB133Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "learning-developmental-dynamics-lineag-261040447",
+    "module": "LineageContext",
+    "bucket": "stem_cell",
+    "title": "발생 중 전구세포의 자매·사촌 계통 정보와 분화 예측",
+    "reference": "Lineage inpainting, randomized-order metric propositions, binary energy expansion and feature-table bias–variance; synthetic fork and PEtracer",
+    "question_ko": "어떤 계통 정보까지 보아야 개별 세포 상태로 구분할 수 없는 전구세포의 분화 경로를 구분할 수 있는가?",
+    "assumptions_and_target": "Unordered fixed topology, fair independent child permutations, finite first moments, binary decorated fork and all N-node parity moments, bias and variance of compressed observations, reconstruction of actual developmental dynamics.",
+    "eq": [
+      "dmin=W₁(Pord,Qord)",
+      "Dᴇ=Σ γN,r (mP(A)−mQ(A))²"
+    ],
+    "pinned": {
+      "open_question": "Lineage context (the states of a cell's sisters, cousins, etc.) could inform these predictions, but how best to leverage it remains unclear.",
+      "mathematical_statement": "Here we introduce lineage inpainting, a generative modeling approach that uses lineage context with tree-structured transformers and stochastic interpolants to model cell state dynamics across lineage trees.",
+      "equations": [],
+      "source": {
+        "citation": "Gokul Gowri et al. (2026), Learning developmental dynamics from lineage context, arXiv (q-bio.QM, cs.LG)",
+        "authors": [
+          "Gokul Gowri",
+          "Nic Fishman",
+          "William N. Colgan",
+          "Minming Wang",
+          "Yusuke Kijima"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2610.40447",
+        "url": "https://arxiv.org/abs/2610.40447",
+        "target_ref": "arXiv:2610.40447 (q-bio.QM, cs.LG)"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Lineage context (the states of a cell's sisters, cousins, etc.) could inform these predictions, but how best to leverage it remains unclear.",
+          "label_ko": "[발달] 미해결 목표: Lineage context (the states of a cell's sisters, cousins, etc.) could inform these predictions, but how best to leverage it remains unclear.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://arxiv.org/abs/2610.40447 (arXiv:2610.40447 (q-bio.QM, cs.LG)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "e48702fb9b3e70e2849f1b301a1bc91d7b18ace9a282582fc575b1b9e72ea3fd",
+    "url": "https://arxiv.org/src/2610.40447",
+    "source": "2610.40447",
+    "citations": 0
+  }
+}
