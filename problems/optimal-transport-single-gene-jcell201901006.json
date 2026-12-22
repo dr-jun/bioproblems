@@ -1,0 +1,156 @@
+{
+  "id": "optimal-transport-single-gene-jcell201901006",
+  "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+  "title_ko": "줄기세포 역분화에서 세포의 증식과 계통 추적",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "development",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Geoffrey Schiebinger et al. (2019), Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming, Cell",
+    "authors": [
+      "Geoffrey Schiebinger",
+      "Jian Shu",
+      "Marcin Tabaka",
+      "Brian Cleary",
+      "Vidya Subramanian"
+    ],
+    "year": 2019,
+    "doi": "10.1016/j.cell.2019.01.006",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cell.2019.01.006",
+    "target_ref": "Cell · PMID:30712874 · PMC6402800, STAR Methods, Estimating growth and death rates and computing transport maps, Figs. 1–2"
+  },
+  "biological_context": "Understanding the molecular programs that guide differentiation during development is a major challenge. Here, we introduce Waddington-OT, an approach for studying developmental time courses to infer ancestor-descendant fates and model the regulatory programs that underlie them.",
+  "biological_context_ko": "출생과 소멸을 함께 고려하면 허용된 가장 짧은 평균 배가시간은 약 11.88시간이다. 시점별 세포 비율만으로는 조상과 자손의 연결이 유일하지 않다. STAR Methods의 9.6~55시간은 개별 반응률만 쓴 근사이다. 순증식 배가시간에 그대로 적용할 수 없다. 출생률과 사망률이 같으면 유한한 배가시간이 없다.",
+  "mathematical_statement": "Understanding the molecular programs that guide differentiation during development is a major challenge.",
+  "equations": [
+    "τ=ln(2)/(β−δ)",
+    "E[N(t)]=N(0)exp((β−δ)t)",
+    "ε=0.05, λ₁=1, λ₂=50"
+  ],
+  "open_question": "Understanding the molecular programs that guide differentiation during development is a major challenge.",
+  "open_question_ko": "시점별 단일세포 자료에서 증식과 소멸을 반영하면 역분화 계통과 조절 프로그램을 어느 범위까지 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "출생률과 사망률이 모두 1이면 한 시점 뒤의 기대 개체수는 처음과 같다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ReprogrammingTemporalCouplings.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ReprogrammingTemporalCouplings.lean"
+    ],
+    "certificate_script": "certificates/optimal-transport-single-gene-jcell201901006/verify.py",
+    "certificate_json": "certificates/optimal-transport-single-gene-jcell201901006/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Understanding the molecular programs that guide differentiation during development is a major challenge.",
+      "label_ko": "시점별 단일세포 자료에서 증식과 소멸을 반영하면 역분화 계통과 조절 프로그램을 어느 범위까지 복원할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "출생과 소멸을 함께 고려하면 허용된 가장 짧은 평균 배가시간은 약 11.88시간이다. 시점별 세포 비율만으로는 조상과 자손의 연결이 유일하지 않다. 실제 18일 발현 자료의 비균형 수송, 세 차례 성장률 갱신과 계통별 조절 프로그램, 실험적 검증"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ReprogrammingTemporalCouplings",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ReprogrammingTemporalCouplings.lean",
+      "note": "순증식률 상한, 배가시간 공식과 불가능 조건, 동일한 증가율, 두 집단의 모든 결합과 수송 비용 및 합성"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-transport-single-gene-jcell201901006/verify.py",
+      "note": "출생·사망 평균식, 결합의 주변합과 비용 기울기, 로그 2의 유리수 상하한"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "출생과 소멸을 함께 고려하면 허용된 가장 짧은 평균 배가시간은 약 11.88시간이다. 시점별 세포 비율만으로는 조상과 자손의 연결이 유일하지 않다. STAR Methods의 9.6~55시간은 개별 반응률만 쓴 근사이다. 순증식 배가시간에 그대로 적용할 수 없다. 출생률과 사망률이 같으면 유한한 배가시간이 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 18일 발현 자료의 비균형 수송, 세 차례 성장률 갱신과 계통별 조절 프로그램, 실험적 검증"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.cell.2019.01.006",
+    "upstream_url": "https://doi.org/10.1016/j.cell.2019.01.006",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 출생과 소멸을 함께 고려하면 허용된 가장 짧은 평균 배가시간은 약 11.88시간이다. 시점별 세포 비율만으로는 조상과 자손의 연결이 유일하지 않다. 실제 18일 발현 자료의 비균형 수송, 세 차례 성장률 갱신과 계통별 조절 프로그램, 실험적 검증 docs/TrackB97Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Geoffrey Schiebinger et al. (2019), Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming, Cell",
+      "authors": [
+        "Geoffrey Schiebinger",
+        "Jian Shu",
+        "Marcin Tabaka",
+        "Brian Cleary",
+        "Vidya Subramanian"
+      ],
+      "year": 2019,
+      "doi": "10.1016/j.cell.2019.01.006",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.cell.2019.01.006",
+      "target_ref": "Cell · PMID:30712874"
+    },
+    "original_question": "Understanding the molecular programs that guide differentiation during development is a major challenge.",
+    "original_statement": "Understanding the molecular programs that guide differentiation during development is a major challenge.",
+    "location": "PMC6402800, STAR Methods, Estimating growth and death rates and computing transport maps, Figs. 1–2",
+    "scope": "출생률과 사망률 각 0.3~1.7, 배가·반감시간, 시간 간격, 비균형 수송과 조상·자손 분포, 18일 자료의 조절 프로그램 및 검증을 유지한다.",
+    "original_record_sha256": "04e93f542f24ce564d762c19d32cf526f73a2b54f2b0d3a0b7bb13fbcb73a38d",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6402800/",
+    "source_sha256": "616ec866db8b4d6161398a973e6463a393dd6a935e03d49043470195813f60de",
+    "impact": {
+      "citations": 505,
+      "rcr": 14.398766734080363,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30712874"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB97Analysis_v1.0.0.md",
+    "remaining": "실제 18일 발현 자료의 비균형 수송, 세 차례 성장률 갱신과 계통별 조절 프로그램, 실험적 검증",
+    "formal_scope": "순증식률 상한, 배가시간 공식과 불가능 조건, 동일한 증가율, 두 집단의 모든 결합과 수송 비용 및 합성",
+    "certificate_scope": "출생·사망 평균식, 결합의 주변합과 비용 기울기, 로그 2의 유리수 상하한",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "일정한 출생률 β와 사망률 δ에서 기대 세포수는 n exp((β−δ)t)이다. n>0일 때 β>δ이면 배가시간은 ln 2/(β−δ), β<δ이면 반감시간은 ln 2/(δ−β)이다. 두 비율이 같으면 둘 다 유한하지 않다. 두 비율 모두 하루 0.3에서 1.7 사이이면 순변화율의 절댓값은 1.4 이하이다. 최소 시간은 24 ln 2/1.4시간이고 순변화율이 0으로 다가가면 상한이 없다. 순변화가 없는 β=δ=1.7이 바로 반례이다. 개별 출생 과정의 시간과 순증식을 구별하면 모순이 사라진다.\n두 시점에 총량을 1로 고정하고 첫 집단 비율을 각각 p와 q라고 하자. 가능한 두 행은 (z,p−z)와 (q−z,1−p−q+z)이며 max(0,p+q−1)≤z≤min(p,q) 전체가 가능하다. p=q=1/2인 경우 완전 유지와 완전 교환이 모두 가능하다. 앞 시점 좌표가 (±1,0), 뒤가 (0,±1)이면 거리 제곱도 모두 2라 선형 수송비는 같다. 일반 비용 a,b,c,d의 경우 z의 계수가 a−b−c+d라서 그 부호로 최적 끝점을 결정한다. 이는 주변분포만으로 참 계통을 식별할 수 없다는 결과이며, 정규화된 알고리즘이 반환하는 해의 유일성과 별개이다.\n두 상태 전이에서 첫 시점의 두 조건부 확률이 a,b이고 다음 전이가 c,d이면 최종 차이는 (a−b)(c−d)이다. 한 단계에서 두 행이 일치하면 이후 합성으로 소실된 차이를 되찾을 수 없다. 과거를 현재 상태에 조건화해 생략하는 본문 가정에서의 결과이다.",
+    "audit": "STAR Methods의 9.6~55시간은 개별 반응률만 쓴 근사이다. 순증식 배가시간에 그대로 적용할 수 없다. 출생률과 사망률이 같으면 유한한 배가시간이 없다.",
+    "summary": "출생과 소멸을 함께 고려하면 허용된 가장 짧은 평균 배가시간은 약 11.88시간이다. 시점별 세포 비율만으로는 조상과 자손의 연결이 유일하지 않다."
+  }
+}

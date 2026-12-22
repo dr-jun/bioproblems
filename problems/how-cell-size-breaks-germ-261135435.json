@@ -1,0 +1,153 @@
+{
+  "id": "how-cell-size-breaks-germ-261135435",
+  "title": "How cell size breaks germ-soma symmetry in a gene regulatory network: a mathematical model of \\textit{Volvox carteri} cell differentiation",
+  "title_ko": "세포 크기 신호가 생식세포와 체세포의 운명을 나누는 경계",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Yuanxiao Gao et al. (2026), How cell size breaks germ-soma symmetry in a gene regulatory network: a mathematical model of \\textit{Volvox carteri} cell differentiation, arXiv:2611.35435",
+    "authors": [
+      "Yuanxiao Gao",
+      "Tian Zhang",
+      "Leijing Qiu",
+      "Hui Cao"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2611.35435",
+    "url": "https://arxiv.org/abs/2611.35435",
+    "target_ref": "arXiv:2611.35435 (q-bio.MN) · arXiv:2611.35435, Eq. full_system, parameter table, Results S is necessary for cell-fate bistability and Fig. 2"
+  },
+  "biological_context": "\\textit{Volvox carteri} has one of the simplest germ-soma systems: large germ cells and small somatic cells arise from a common pool, but how cell size controls these two fates is unclear. We built a four-variable ordinary differential equation model in which the HSP70A module $H$ drives a cell-size signal $S$, which controls the mutually inhibitory determinants \\textit{lag} ($L$) and \\textit{regA} ($R$); both also have self-activation.",
+  "biological_context_ko": "기준 매개변수의 모든 고정 크기 신호에서 평형 개수와 두 운명의 유역을 분류했다. 대칭이 깨지는 임계값은 0.1884316과 0.1884317 사이이다. 원문의 약 0.19와 세 예시를 재현했다. 시간에 따라 변하는 입력의 문턱 통과와 고정 입력의 평형 분기를 구분했다.",
+  "mathematical_statement": "We built a four-variable ordinary differential equation model in which the HSP70A module $H$ drives a cell-size signal $S$, which controls the mutually inhibitory determinants \\textit{lag} ($L$) and \\textit{regA} ($R$); both also have self-activation. Using bifurcation analysis, Morris screening, Sobol sensitivity analysis and experimentally constrained simulations, we study how $S$ controls the germ-soma decision and predict the \\textit{lag} expression ratio.",
+  "equations": [
+    "L′/γ=0.01+A(S)(10+2L²/(0.25+L²))/(1+8R³)−L",
+    "R′/γ=0.01+A(S)(10+2R²/(0.25+R²))/(1+8L³)−R",
+    "A(S)=8S³/(1+8S³)"
+  ],
+  "open_question": "Using bifurcation analysis, Morris screening, Sobol sensitivity analysis and experimentally constrained simulations, we study how $S$ controls the germ-soma decision and predict the \\textit{lag} expression ratio.",
+  "open_question_ko": "크기 신호 S가 어떻게 생식·체세포 운명을 가르고 lag 발현비를 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "S=1/2에서 활성화율은 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VolvoxSizeBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VolvoxSizeBifurcation.lean"
+    ],
+    "certificate_script": "certificates/how-cell-size-breaks-germ-261135435/verify.py",
+    "certificate_json": "certificates/how-cell-size-breaks-germ-261135435/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Using bifurcation analysis, Morris screening, Sobol sensitivity analysis and experimentally constrained simulations, we study how $S$ controls the germ-soma decision and predict the \\textit{lag} expression ratio.",
+      "label_ko": "크기 신호 S가 어떻게 생식·체세포 운명을 가르고 lag 발현비를 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "기준 매개변수의 모든 고정 크기 신호에서 평형 개수와 두 운명의 유역을 분류했다. 대칭이 깨지는 임계값은 0.1884316과 0.1884317 사이이다. 비대칭 매개변수와 시간 교란, 전체 민감도 분석, 보정된 40시간 궤적 및 표본별 lag 발현비 예측"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "VolvoxSizeBifurcation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VolvoxSizeBifurcation.lean",
+      "note": "크기 입력의 증가성, 정상식 변환, 소거 관계, 에너지 감소와 등호, 크기 경계 및 상부 모듈 도함수"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/how-cell-size-breaks-germ-261135435/verify.py",
+      "note": "정확한 유리수 다항식 소거, 판별식과 공통근, 실근 개수와 임계 구간, 세 검산점, 퍼텐셜의 혼합미분과 감소식"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "기준 매개변수의 모든 고정 크기 신호에서 평형 개수와 두 운명의 유역을 분류했다. 대칭이 깨지는 임계값은 0.1884316과 0.1884317 사이이다. 원문의 약 0.19와 세 예시를 재현했다. 시간에 따라 변하는 입력의 문턱 통과와 고정 입력의 평형 분기를 구분했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "비대칭 매개변수와 시간 교란, 전체 민감도 분석, 보정된 40시간 궤적 및 표본별 lag 발현비 예측"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2611.35435",
+    "upstream_url": "https://arxiv.org/abs/2611.35435",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 기준 매개변수의 모든 고정 크기 신호에서 평형 개수와 두 운명의 유역을 분류했다. 대칭이 깨지는 임계값은 0.1884316과 0.1884317 사이이다. 비대칭 매개변수와 시간 교란, 전체 민감도 분석, 보정된 40시간 궤적 및 표본별 lag 발현비 예측 docs/TrackB97Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yuanxiao Gao et al. (2026), How cell size breaks germ-soma symmetry in a gene regulatory network: a mathematical model of \\textit{Volvox carteri} cell differentiation, arXiv:2611.35435",
+      "authors": [
+        "Yuanxiao Gao",
+        "Tian Zhang",
+        "Leijing Qiu",
+        "Hui Cao"
+      ],
+      "year": 2026,
+      "doi": null,
+      "arxiv": "2611.35435",
+      "url": "https://arxiv.org/abs/2611.35435",
+      "target_ref": "arXiv:2611.35435 (q-bio.MN)"
+    },
+    "original_question": "Using bifurcation analysis, Morris screening, Sobol sensitivity analysis and experimentally constrained simulations, we study how $S$ controls the germ-soma decision and predict the \\textit{lag} expression ratio.",
+    "original_statement": "We built a four-variable ordinary differential equation model in which the HSP70A module $H$ drives a cell-size signal $S$, which controls the mutually inhibitory determinants \\textit{lag} ($L$) and \\textit{regA} ($R$); both also have self-activation. Using bifurcation analysis, Morris screening, Sobol sensitivity analysis and experimentally constrained simulations, we study how $S$ controls the germ-soma decision and predict the \\textit{lag} expression ratio.",
+    "location": "arXiv:2611.35435, Eq. full_system, parameter table, Results S is necessary for cell-fate bistability and Fig. 2",
+    "scope": "대칭 기준 매개변수의 고정 S≥0 평형·안정성과 경계, H와 S도 변하는 네 변수 모형, Morris와 Sobol 민감도 및 실험 제약 발현비를 보존한다.",
+    "original_record_sha256": "5ec800d6a430e0c22b16c682d67d3548b3b6eac29c2fe4d7abac6fa5ccbb3b56",
+    "full_text": "https://arxiv.org/abs/2611.35435",
+    "source_sha256": "916e18db3d7b0b80af0a23e3f28a5f6e769511eaa2bd6092331dfad007767868",
+    "impact": {
+      "citations": 0,
+      "url": "https://openalex.org/W7241644261",
+      "rcr": null
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB97Analysis_v1.0.0.md",
+    "remaining": "비대칭 매개변수와 시간 교란, 전체 민감도 분석, 보정된 40시간 궤적 및 표본별 lag 발현비 예측",
+    "formal_scope": "크기 입력의 증가성, 정상식 변환, 소거 관계, 에너지 감소와 등호, 크기 경계 및 상부 모듈 도함수",
+    "certificate_scope": "정확한 유리수 다항식 소거, 판별식과 공통근, 실근 개수와 임계 구간, 세 검산점, 퍼텐셜의 혼합미분과 감소식",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "원문 표의 대칭 모수에 한정한다. 시간을 γ로 환산하고 x=L, y=R, b=0.01, u=8S³/(1+8S³), h(x)=1+8x³, a(x)=(x−b)(1+4x²), B(x)=10+48x², m=a/B로 둔다. 정상식은 F=a(x)h(y)−uB(x)=0과 바꿔 쓴 G=0이다. u=0은 x=y=b로 가는 선형계이다. u>0이면 평형에서 x,y>b이다. m′의 분자는 2400x⁴+900x²+2x+125이고 분모는 50(24x²+5)²이다. 따라서 m(x)h(x)=u의 대칭근은 하나이다.\n대칭근의 대칭방향 고유값은 음수다. 반대칭방향의 부호는 g=m/h의 미분 부호와 반대이다. g′ 분자의 유일한 양의 근 x₀는 0.3848768과 0.3848769 사이이다. u₀=m(x₀)h(x₀)에서 안정성 전환이 일어난다. 인증서는 E=F(x,x)와 g′ 분자의 소거다항식 Z가 7차이며 [0,1]에서 근이 하나이고, u(0.1884316)과 u(0.1884317) 사이임을 유리수 실근 계수로 보인다.\n비대칭 가지를 빠짐없이 세기 위해 F와 G에서 y를 소거한 후 E를 나눈 12차 다항식 Q를 썼다. 최고계수는 상수이고 Q(b,u)는 영이 아닌 상수에 u²을 곱한 값이다. Q의 x 판별식과 E,Q의 소거식에서 [0,1]의 영점은 각각 0과 u₀뿐이다. 그러므로 x>b의 실근 수는 각 열린 구간에서 일정하다. S=0.1과 0.3에서 각각 0개와 2개이다. S=0.3에서 두 비대칭 좌표는 약 0.03294814와 2.12229270이며 대칭 좌표는 0.64500860이다. S=5에서는 각각 0.01072368과 11.99442780, 1.07458116이다. 단순 실근은 실제 평형을 준다. x>b에서 y에 관한 두 식의 최고계수가 사라지지 않으며 비실수 공통근이 있다면 켤레근까지 있어 소거행렬의 영공간 차원이 적어도 2가 되어 단순근에 모순이다. 실수 공통근은 G에 의해 y>b이고 E와 겹치지 않는다.\n임계점에서는 아래쪽 구간에 근이 없으므로 Q의 모든 내부 실근은 중근이어야 한다. 판별식은 u₀에서 단순 영점이므로 서로 다른 중근이 두 개 있을 수 없다. 이는 Q와 그 미분의 소거행렬이 두 차원 이상 퇴화하면 행렬식의 일차 미분도 0이 되기 때문이다. 비대칭 평형은 순서를 바꾸면 서로 다른 두 근을 만들므로 임계점에는 없다. 따라서 고정 입력에서 임계점까지 평형은 하나이고 이후에는 정확히 세 개이다.\n비음수 사분면에서 각 속도는 아래로 b−x, 위로 b+12−x에 의해 제어된다. y도 같으므로 양의 유계 영역으로 들어간다. 퍼텐셜의 x 편미분을 h′(x)(m(x)−u/h(y))/h(x)², y 편미분을 대칭식으로 두면 혼합미분이 같다. 궤적을 따른 도함수는 각 잔차 제곱에 음의 계수를 곱한 합이며 평형에서만 0이다. 따라서 극한집합은 유한한 평형 집합 안에 있고 연결성이 있어 한 점이다. 문턱 위에서 대각선은 불변이다. 안장점 근처에서 (x′−y′)/(x−y)는 양의 반대칭 고유값으로 연속 연장되므로 대각선 밖에서 그 점으로 수렴할 수 없다. 각 반평면은 내부의 해당 운명으로 수렴한다.\n표의 기본 동적 모형에서는 S≤0.19일 때 S′≥0.036이므로 아래에서 반드시 통과한다. 평형 S는 0.55 이상 9.55 미만이다. t=8S³일 때 H의 정상값은 10t(27+t)/((1+t)(27+21t))이다. 도함수 부호를 주는 729+54t−519t²는 t≥1.331에서 음수다. S의 정상값은 H에 따라 증가하므로 교점은 하나이다. 보정된 비대칭 실험의 모수는 따로 주어져 있다. 대칭 모형에서 두 안정점은 좌표를 바꾼 쌍이므로 regA 발현비를 1000으로 두면 lag 발현비도 1000이다. 분기 구조만으로는 비대칭 모형의 발현비까지 정할 수 없다.",
+    "audit": "원문의 약 0.19와 세 예시를 재현했다. 시간에 따라 변하는 입력의 문턱 통과와 고정 입력의 평형 분기를 구분했다.",
+    "summary": "기준 매개변수의 모든 고정 크기 신호에서 평형 개수와 두 운명의 유역을 분류했다. 대칭이 깨지는 임계값은 0.1884316과 0.1884317 사이이다."
+  }
+}

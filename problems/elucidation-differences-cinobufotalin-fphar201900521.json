@@ -1,0 +1,155 @@
+{
+  "id": "elucidation-differences-cinobufotalin-fphar201900521",
+  "title": "Elucidation of the Differences in Cinobufotalin's Pharmacokinetics Between Normal and Diethylnitrosamine-Injured Rats: The Role of P-Glycoprotein",
+  "title_ko": "간 손상 모형의 두 구획 약물농도와 제거율",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Xiaojing Zhang et al. (2019), Elucidation of the Differences in Cinobufotalin's Pharmacokinetics Between Normal and Diethylnitrosamine-Injured Rats: The Role of P-Glycoprotein, Frontiers in pharmacology",
+    "authors": [
+      "Xiaojing Zhang",
+      "Tong Liu",
+      "Yidan Zhang",
+      "Fanye Liu",
+      "Haiying Li"
+    ],
+    "year": 2019,
+    "doi": "10.3389/fphar.2019.00521",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2019.00521",
+    "target_ref": "Frontiers in pharmacology · PMID:31156437 · PMC6533572, Eq. (3), Eqs. (4)–(6), Tables 4–5"
+  },
+  "biological_context": "Cinobufotalin is one of the major anti-tumor components isolated from toad venom and has been used in the clinical therapy of hepatocellular carcinoma (HCC), known as Cinobufacini injection. However, the pharmacokinetic (PK) behaviors of cinobufotalin in vivo with HCC are still unknown.",
+  "biological_context_ko": "네 번의 등간격 농도 측정으로 두 지수 성분을 정확히 구분하는 조건을 증명했다. 본문에 잘못 대응한 표 5의 수송 지표도 대조했다. 본문이 MDCK-MDR1에 대응한 33.82와 35.9는 비율 2.2를 만들지 않는다. 표 5의 19.4와 42.4를 사용하면 2.2와 순수송비 2.1을 재현한다.",
+  "mathematical_statement": "However, the pharmacokinetic (PK) behaviors of cinobufotalin in vivo with HCC are still unknown.",
+  "equations": [
+    "C(t)=A exp(−αt)+B exp(−βt)",
+    "ER=Papp,BA/Papp,AB",
+    "net ratio=ER₁/ER₀"
+  ],
+  "open_question": "However, the pharmacokinetic (PK) behaviors of cinobufotalin in vivo with HCC are still unknown.",
+  "open_question_ko": "간 손상군과 정상군의 약물동태 차이를 두 구획 모형과 수송 지표로 어떻게 구별하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 가중치 1과 감쇠인자 1/2, 1/4에서 첫 간격 후 농도는 3/4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CarcinomaBiexponentialRecovery.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CarcinomaBiexponentialRecovery.lean"
+    ],
+    "certificate_script": "certificates/elucidation-differences-cinobufotalin-fphar201900521/verify.py",
+    "certificate_json": "certificates/elucidation-differences-cinobufotalin-fphar201900521/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the pharmacokinetic (PK) behaviors of cinobufotalin in vivo with HCC are still unknown.",
+      "label_ko": "간 손상군과 정상군의 약물동태 차이를 두 구획 모형과 수송 지표로 어떻게 구별하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "네 번의 등간격 농도 측정으로 두 지수 성분을 정확히 구분하는 조건을 증명했다. 본문에 잘못 대응한 표 5의 수송 지표도 대조했다. 두 실험군에서 개체별 농도 오차를 반영한 추정, 질환 효과 및 수송 기전의 인과 검증"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CarcinomaBiexponentialRecovery",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CarcinomaBiexponentialRecovery.lean",
+      "note": "네 관측의 행렬식과 두 근의 합·곱, 순서에 따른 유일성, 가중치, 중복근과 수송비 보정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/elucidation-differences-cinobufotalin-fphar201900521/verify.py",
+      "note": "두 지수의 점화식, 구획 이동률 항등식, 표 5의 두 순수송비 판정"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "네 번의 등간격 농도 측정으로 두 지수 성분을 정확히 구분하는 조건을 증명했다. 본문에 잘못 대응한 표 5의 수송 지표도 대조했다. 본문이 MDCK-MDR1에 대응한 33.82와 35.9는 비율 2.2를 만들지 않는다. 표 5의 19.4와 42.4를 사용하면 2.2와 순수송비 2.1을 재현한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 실험군에서 개체별 농도 오차를 반영한 추정, 질환 효과 및 수송 기전의 인과 검증"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2019.00521",
+    "upstream_url": "https://doi.org/10.3389/fphar.2019.00521",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 네 번의 등간격 농도 측정으로 두 지수 성분을 정확히 구분하는 조건을 증명했다. 본문에 잘못 대응한 표 5의 수송 지표도 대조했다. 두 실험군에서 개체별 농도 오차를 반영한 추정, 질환 효과 및 수송 기전의 인과 검증 docs/TrackB97Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xiaojing Zhang et al. (2019), Elucidation of the Differences in Cinobufotalin's Pharmacokinetics Between Normal and Diethylnitrosamine-Injured Rats: The Role of P-Glycoprotein, Frontiers in pharmacology",
+      "authors": [
+        "Xiaojing Zhang",
+        "Tong Liu",
+        "Yidan Zhang",
+        "Fanye Liu",
+        "Haiying Li"
+      ],
+      "year": 2019,
+      "doi": "10.3389/fphar.2019.00521",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2019.00521",
+      "target_ref": "Frontiers in pharmacology · PMID:31156437"
+    },
+    "original_question": "However, the pharmacokinetic (PK) behaviors of cinobufotalin in vivo with HCC are still unknown.",
+    "original_statement": "However, the pharmacokinetic (PK) behaviors of cinobufotalin in vivo with HCC are still unknown.",
+    "location": "PMC6533572, Eq. (3), Eqs. (4)–(6), Tables 4–5",
+    "scope": "정맥주입 후 이중 지수, 두 분포 속도와 제거율, 동일 속도와 단일 항의 경계, 개체별 불확실성 및 관측된 수송 비율을 유지한다.",
+    "original_record_sha256": "afdeed2246026324d049228269106f27ab4e46faa3c4a6b9cd7fa30db87a6039",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6533572/",
+    "source_sha256": "3a9d9146b2cb9da1ebbf4d3f2e49e50077f32b88957349fe1168d5c00897e134",
+    "impact": {
+      "citations": 10,
+      "rcr": 0.5214372320867878,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=31156437"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB97Analysis_v1.0.0.md",
+    "remaining": "두 실험군에서 개체별 농도 오차를 반영한 추정, 질환 효과 및 수송 기전의 인과 검증",
+    "formal_scope": "네 관측의 행렬식과 두 근의 합·곱, 순서에 따른 유일성, 가중치, 중복근과 수송비 보정",
+    "certificate_scope": "두 지수의 점화식, 구획 이동률 항등식, 표 5의 두 순수송비 판정",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "양의 간격 Δ에서 cᵢ=A xⁱ+B yⁱ라 두자. x=exp(−αΔ), y=exp(−βΔ)이며 α>β>0, A,B>0이면 0<x<y<1이다. D=c₀c₂−c₁²=AB(x−y)²>0이다. 두 근의 합은 (c₀c₃−c₁c₂)/D이고 곱은 (c₁c₃−c₂²)/D이다. 따라서 이차방정식의 순서 있는 두 근이 유일하다. A=(c₁−yc₀)/(x−y), B=c₀−A이며 각각의 감쇠율은 음의 로그를 Δ로 나눈 값이다. D=0이면 한 항이 사라지거나 같은 지수로 합쳐져 두 성분의 분리는 불가능하다. 잡음이 있어 D가 작은 상황의 정밀도까지 이 논증으로 보장되지 않는다.\n중심구획에서 제거되는 선형 두 구획 모형은 k₂₁=(Aβ+Bα)/(A+B), k₁₀=αβ/k₂₁, k₁₂=(α−k₂₁)(k₂₁−β)/k₂₁이다. 이는 총 면적과 특성식의 계수로부터 따르며 k₂₁이 두 속도 사이이므로 비음수이다. 군 평균을 대입한 값은 개인별 계산의 평균과 달라질 수 있다.\n본문의 두 수를 그대로 쓰면 35.9/33.82<1.1이다. 표 5에서 기준 세포의 값은 35.9/33.8이고 다른 열의 값은 42.4/19.4이다. 후자를 전자로 나누면 약 2.058로 반올림하면 2.1이다. 해당 표의 비교 조건에서는 (34.5/32.1)/(24.8/23.4)<2이다. 표기된 평균의 모형 판정을 검산한 것이다.",
+    "audit": "본문이 MDCK-MDR1에 대응한 33.82와 35.9는 비율 2.2를 만들지 않는다. 표 5의 19.4와 42.4를 사용하면 2.2와 순수송비 2.1을 재현한다.",
+    "summary": "네 번의 등간격 농도 측정으로 두 지수 성분을 정확히 구분하는 조건을 증명했다. 본문에 잘못 대응한 표 5의 수송 지표도 대조했다."
+  }
+}

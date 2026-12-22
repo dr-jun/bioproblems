@@ -1,0 +1,148 @@
+{
+  "id": "multi-context-modeling-driver-nalpcbi1013349",
+  "title": "Multi-context modeling of driver pathways reveals common and specific mechanisms across 23 cancer types",
+  "title_ko": "암종별 공통 돌연변이와 특이 경로를 구별하는 점수",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Zhou W & Zhang J (2025), Multi-context modeling of driver pathways reveals common and specific mechanisms across 23 cancer types, PLoS computational biology",
+    "authors": [
+      "Zhou W",
+      "Zhang J"
+    ],
+    "year": 2025,
+    "doi": "10.1371/journal.pcbi.1013349",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1013349",
+    "target_ref": "PLoS computational biology · PMID:40768543 · PMC12349879, Methods, EntCDP and ModSDP, Eqs. (1)–(2)"
+  },
+  "biological_context": "Discovery of cancer driver pathways is essential for targeted therapies, since these pathways govern tumor progression and treatment resistance. However, their context-specific patterns across populations remain poorly understood.",
+  "biological_context_ko": "공통 경로 점수의 엔트로피가 커져도 암종별 관측률의 절대 차이는 더 커질 수 있다. 특이 경로의 감점이 사라지는 두 상황도 분리했다. 식 (1) 뒤의 변동 감소는 정규화한 비율로 한정해야 한다. 식 (2)는 K=1에서 정의되지 않으며 별도 규칙 없이 점수를 부여하지 않았다.",
+  "mathematical_statement": "However, their context-specific patterns across populations remain poorly understood.",
+  "equations": [
+    "Cₘ=ω Σᵣ(2 coverageᵣ−hitsᵣ)",
+    "Sₘ=mean_A(2 coverage−hits)−mean_B((K coverage−hits)/(K−1))"
+  ],
+  "open_question": "However, their context-specific patterns across populations remain poorly understood.",
+  "open_question_ko": "여러 환자군의 공통 암 유발 경로와 특정 집단에만 두드러진 경로를 점수로 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세 유전자 중 하나가 변이된 환자의 비교군 감점은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DriverPathwayContexts.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DriverPathwayContexts.lean"
+    ],
+    "certificate_script": "certificates/multi-context-modeling-driver-nalpcbi1013349/verify.py",
+    "certificate_json": "certificates/multi-context-modeling-driver-nalpcbi1013349/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, their context-specific patterns across populations remain poorly understood.",
+      "label_ko": "여러 환자군의 공통 암 유발 경로와 특정 집단에만 두드러진 경로를 점수로 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "공통 경로 점수의 엔트로피가 커져도 암종별 관측률의 절대 차이는 더 커질 수 있다. 특이 경로의 감점이 사라지는 두 상황도 분리했다. 전체 암종별 원행렬의 조합 최적화, 결손 열 영향 및 무작위화 검정과 실제 공통·특이 경로 재현"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "DriverPathwayContexts",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DriverPathwayContexts.lean",
+      "note": "엔트로피와 절대 격차의 반례, 총합이 같을 때의 격차 순서, 비교군 감점의 양 끝과 감소량"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-context-modeling-driver-nalpcbi1013349/verify.py",
+      "note": "환자별 점수 분해, 정규화의 배율 불변성, 중복 변이에서 감점 소실과 음의 공통 기여"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB97Analysis_v1.0.0.md",
+      "note": "공통 경로 점수의 엔트로피가 커져도 암종별 관측률의 절대 차이는 더 커질 수 있다. 특이 경로의 감점이 사라지는 두 상황도 분리했다. 식 (1) 뒤의 변동 감소는 정규화한 비율로 한정해야 한다. 식 (2)는 K=1에서 정의되지 않으며 별도 규칙 없이 점수를 부여하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 암종별 원행렬의 조합 최적화, 결손 열 영향 및 무작위화 검정과 실제 공통·특이 경로 재현"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1013349",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1013349",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 공통 경로 점수의 엔트로피가 커져도 암종별 관측률의 절대 차이는 더 커질 수 있다. 특이 경로의 감점이 사라지는 두 상황도 분리했다. 전체 암종별 원행렬의 조합 최적화, 결손 열 영향 및 무작위화 검정과 실제 공통·특이 경로 재현 docs/TrackB97Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhou W & Zhang J (2025), Multi-context modeling of driver pathways reveals common and specific mechanisms across 23 cancer types, PLoS computational biology",
+      "authors": [
+        "Zhou W",
+        "Zhang J"
+      ],
+      "year": 2025,
+      "doi": "10.1371/journal.pcbi.1013349",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1013349",
+      "target_ref": "PLoS computational biology · PMID:40768543"
+    },
+    "original_question": "However, their context-specific patterns across populations remain poorly understood.",
+    "original_statement": "However, their context-specific patterns across populations remain poorly understood.",
+    "location": "PMC12349879, Methods, EntCDP and ModSDP, Eqs. (1)–(2)",
+    "scope": "군별 이진 행렬, 유전자 합집합과 결손 열, 표본수와 포괄률, 엔트로피 가중, 경로 크기 K 및 유의성 검정과 실제 암종별 패턴을 보존한다.",
+    "original_record_sha256": "6500c0c4ea3f52a7d5acf0fb4d68eb0c2c9004337173d49238dbec9c10060a92",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12349879/",
+    "source_sha256": "e31b789e593d5ca4c58106f74bf2564c3b3d80ef1a667510d23487dbed309e67",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.3591841272496821,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40768543"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB97Analysis_v1.0.0.md",
+    "remaining": "전체 암종별 원행렬의 조합 최적화, 결손 열 영향 및 무작위화 검정과 실제 공통·특이 경로 재현",
+    "formal_scope": "엔트로피와 절대 격차의 반례, 총합이 같을 때의 격차 순서, 비교군 감점의 양 끝과 감소량",
+    "certificate_scope": "환자별 점수 분해, 정규화의 배율 불변성, 중복 변이에서 감점 소실과 음의 공통 기여",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "두 암종의 포괄률이 (0.01,0.02)에서 (0.4,0.6)으로 바뀌면 정규화한 작은 쪽의 몫은 1/3에서 2/5로 증가한다. 엔트로피 증가를 확인하는 부등식은 3²⁴<5¹⁵·2⁴와 동치이다. 그러나 원래 포괄률의 차이는 0.01에서 0.2로 커진다. 총합 s를 같게 두면 0<x≤1/2에서 이진 엔트로피 도함수 ln((1−x)/x)는 음수가 아니고 원래 격차는 s(1−2x)라서 이 경우 감소한다. 한 군이 0이면 연속 확장으로 그 엔트로피 항은 0이고 전부 0이면 정규화가 정의되지 않는다.\n한 환자에게서 경로의 K개 유전자 중 j개가 변이되었다고 하자. 목표군 기여는 j=0이면 0, 그 밖에는 2−j이다. 따라서 세 개 이상이면 음수이다. 비교군의 감점은 j=0이면 0이고, 1≤j≤K에서는 (K−j)/(K−1)이다. K≥2일 때 1부터 0까지 한 단계마다 1/(K−1)씩 줄어든다. 아예 변이가 없을 때와 모두 함께 변이될 때가 같은 감점을 받으므로 특정 질환과의 연관성은 이 점수 하나만으로 결정되지 않는다.",
+    "audit": "식 (1) 뒤의 변동 감소는 정규화한 비율로 한정해야 한다. 식 (2)는 K=1에서 정의되지 않으며 별도 규칙 없이 점수를 부여하지 않았다.",
+    "summary": "공통 경로 점수의 엔트로피가 커져도 암종별 관측률의 절대 차이는 더 커질 수 있다. 특이 경로의 감점이 사라지는 두 상황도 분리했다."
+  }
+}
