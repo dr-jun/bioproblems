@@ -1,0 +1,137 @@
+{
+  "id": "simulating-heterogeneous-populations-boolean-s1291801805919",
+  "title": "Simulating heterogeneous populations using Boolean models",
+  "title_ko": "암세포 집단의 드문 상태까지 추적하는 불리언 모형",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Ross BC et al. (2018), Simulating heterogeneous populations using Boolean models, BMC systems biology",
+    "authors": [
+      "Ross BC",
+      "Boguslav M",
+      "Weeks H",
+      "Costello JC"
+    ],
+    "year": 2018,
+    "doi": "10.1186/s12918-018-0591-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-018-0591-9",
+    "target_ref": "BMC systems biology · PMID:29879983 · PMC5992775 · Product basis definitions, Eqs. 1–9, asynchronous extension and Eq. 10"
+  },
+  "biological_context": "Background Certain biological processes, such as the development of cancer and immune activation, can be controlled by rare cellular events that are difficult to capture computationally through simulations of individual cells. Information about such rare events can be gleaned from an attractor analysis, for which a variety of methods exist (in particular for Boolean models).",
+  "biological_context_ko": "가능하다. 곱 관측량 전체가 원래 상태 질량을 유일하게 결정한다. 초기 혼합과 무관한 선형 연산자 하나로 매 시점의 모든 질량을 복원할 수 있다. 조건부 독립이 없는 동시 갱신에는 결합 전이를 써야 한다.",
+  "mathematical_statement": "Information about such rare events can be gleaned from an attractor analysis, for which a variety of methods exist (in particular for Boolean models). Results Here we show that when cellular states are described using a Boolean network model, one can exactly simulate the dynamics of non-interacting, highly heterogeneous populations directly, without having to model the various subpopulations.",
+  "equations": [
+    "m(A)=Σ_{S⊇A} p(S), F=Z P Z⁻¹, mₙ=Fⁿm₀"
+  ],
+  "open_question": "However, explicitly simulating a defined mixed population of cells in a way that tracks even the rarest subpopulations remains an open challenge.",
+  "open_question_ko": "비상호작용 세포의 불리언 모형에서 극히 드문 하위 집단까지 혼합 전체를 직접 추적할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 비트 중 참 비트 하나만 켜진 상태에 1/1000의 질량을 주면 해당 관측량도 1/1000이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RarePopulationLift.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RarePopulationLift.lean"
+    ],
+    "certificate_script": "certificates/simulating-heterogeneous-populations-boolean-s1291801805919/verify.py",
+    "certificate_json": "certificates/simulating-heterogeneous-populations-boolean-s1291801805919/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, explicitly simulating a defined mixed population of cells in a way that tracks even the rarest subpopulations remains an open challenge.",
+      "label_ko": "비상호작용 세포의 불리언 모형에서 극히 드문 하위 집단까지 혼합 전체를 직접 추적할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "가능하다. 곱 관측량 전체가 원래 상태 질량을 유일하게 결정한다. 초기 혼합과 무관한 선형 연산자 하나로 매 시점의 모든 질량을 복원할 수 있다. 조건부 독립이 없는 동시 갱신에는 결합 전이를 써야 한다. "
+    },
+    {
+      "id": "formal78",
+      "parent": "root",
+      "label": "RarePopulationLift",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RarePopulationLift.lean",
+      "note": "모든 유한 비트 집합에서 포함 사건의 차감, 원자 질량 복원, 선형 전단사, 모든 시각에서의 변환 연산자 존재 및 혼합 보존을 증명했다. 동시 점프에 대한 교차항과 반례도 포함한다."
+    },
+    {
+      "id": "check78",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simulating-heterogeneous-populations-boolean-s1291801805919/verify.py",
+      "note": "0–5비트 역행렬, 본문 세 비트 예의 모든 상태와 닫힌 여섯 관측량, 확률 생성행렬과 한 비트 점프 64항, 10⁻²⁴ 질량의 복원을 정확 연산으로 확인했다."
+    },
+    {
+      "id": "analysis78",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "가능하다. 곱 관측량 전체가 원래 상태 질량을 유일하게 결정한다. 초기 혼합과 무관한 선형 연산자 하나로 매 시점의 모든 질량을 복원할 수 있다. 조건부 독립이 없는 동시 갱신에는 결합 전이를 써야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12918-018-0591-9",
+    "upstream_url": "https://doi.org/10.1186/s12918-018-0591-9",
+    "note": "가능하다. 곱 관측량 전체가 원래 상태 질량을 유일하게 결정한다. 초기 혼합과 무관한 선형 연산자 하나로 매 시점의 모든 질량을 복원할 수 있다. 조건부 독립이 없는 동시 갱신에는 결합 전이를 써야 한다. docs/TrackB78Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ross BC et al. (2018), Simulating heterogeneous populations using Boolean models, BMC systems biology",
+      "authors": [
+        "Ross BC",
+        "Boguslav M",
+        "Weeks H",
+        "Costello JC"
+      ],
+      "year": 2018,
+      "doi": "10.1186/s12918-018-0591-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12918-018-0591-9",
+      "target_ref": "BMC systems biology · PMID:29879983"
+    },
+    "original_question": "However, explicitly simulating a defined mixed population of cells in a way that tracks even the rarest subpopulations remains an open challenge.",
+    "original_statement": "Information about such rare events can be gleaned from an attractor analysis, for which a variety of methods exist (in particular for Boolean models). Results Here we show that when cellular states are described using a Boolean network model, one can exactly simulate the dynamics of non-interacting, highly heterogeneous populations directly, without having to model the various subpopulations.",
+    "location": "PMC5992775 · Product basis definitions, Eqs. 1–9, asynchronous extension and Eq. 10",
+    "scope": "유한 불리언 상태, 비상호작용 세포의 임의 초기 혼합과 임의 시각, 모든 드문 상태와 필요한 부분 관측량. 확률 모형은 원문처럼 분포 또는 극한 평균을 대상으로 하며 연속시간 확장을 별도 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5992775/",
+    "source_sha256": "713ad9a86c45818addabfdab283f81c6df1d541a9211b9716e9bc898356fd1a1",
+    "impact": {
+      "citations": 1,
+      "rcr": 0.04194642790876305,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29879983"
+    },
+    "analysis": "docs/TrackB78Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "모든 유한 비트 집합에서 포함 사건의 차감, 원자 질량 복원, 선형 전단사, 모든 시각에서의 변환 연산자 존재 및 혼합 보존을 증명했다. 동시 점프에 대한 교차항과 반례도 포함한다.",
+    "certificate_scope": "0–5비트 역행렬, 본문 세 비트 예의 모든 상태와 닫힌 여섯 관측량, 확률 생성행렬과 한 비트 점프 64항, 10⁻²⁴ 질량의 복원을 정확 연산으로 확인했다.",
+    "study_type": "원논문의 정확 시뮬레이션 정리를 재검증했다. 희귀 집단 추적의 정보 보존을 모든 유한 차원에서 증명했다. 저자의 새 미해결 추측을 해결한 건으로 집계하지 않는다.",
+    "reasoning": "가능하다. 곱 관측량 전체가 원래 상태 질량을 유일하게 결정한다. 초기 혼합과 무관한 선형 연산자 하나로 매 시점의 모든 질량을 복원할 수 있다. 조건부 독립이 없는 동시 갱신에는 결합 전이를 써야 한다."
+  }
+}

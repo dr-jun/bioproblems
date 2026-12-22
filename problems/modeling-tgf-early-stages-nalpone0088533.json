@@ -1,0 +1,160 @@
+{
+  "id": "modeling-tgf-early-stages-nalpone0088533",
+  "title": "Modeling TGF-β in early stages of cancer tissue dynamics",
+  "title_ko": "같은 신호가 유방암 성장에 반대 효과를 내는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Gianluca Ascolani & Pietro Liò (2014), Modeling TGF-β in early stages of cancer tissue dynamics, PloS one",
+    "authors": [
+      "Gianluca Ascolani",
+      "Pietro Liò"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0088533",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0088533",
+    "target_ref": "PloS one · PMID:24586338 · PMC3930754 · Eqs. 1–6, Fig. 3 and tissue model"
+  },
+  "biological_context": "Recent works have highlighted a double role for the Transforming Growth Factor β (TGF-β): it inhibits cancer in healthy cells and potentiates tumor progression during late stage of tumorigenicity, respectively; therefore it has been termed the \"Jekyll and Hyde\" of cancer or, alternatively, an \"excellent servant but a bad master\". It remains unclear how this molecule could have the two opposite behaviours.",
+  "biological_context_ko": "식 6과 표 2처럼 증식·사멸의 지수가 같으면 지수의 부호에 따라 직접 효과가 반전된다. 두 지수가 모두 0이면 직접 효과가 사라진다. 결합·교환 항의 부호에서 확정 오식은 확인하지 못했다.",
+  "mathematical_statement": "In this work, we propose a TGF-β multi scale mathematical model at molecular, cellular and tissue scales.",
+  "equations": [
+    "F(x)=A/x^g − d x^g − q, F(x)>0 ⇔ d(x^g)²+q x^g<A"
+  ],
+  "open_question": "It remains unclear how this molecule could have the two opposite behaviours.",
+  "open_question_ko": "같은 TGF-β 신호가 유방암 세포 성장에 서로 반대인 직접 효과를 보이는 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A=2, d=q=1, x=1이면 직접 순성장은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorSignalBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorSignalBalance.lean"
+    ],
+    "certificate_script": "certificates/modeling-tgf-early-stages-nalpone0088533/verify.py",
+    "certificate_json": "certificates/modeling-tgf-early-stages-nalpone0088533/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unclear how this molecule could have the two opposite behaviours.",
+      "label_ko": "같은 TGF-β 신호가 유방암 세포 성장에 서로 반대인 직접 효과를 보이는 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "식 6과 표 2처럼 증식·사멸의 지수가 같으면 지수의 부호에 따라 직접 효과가 반전된다. 두 지수가 모두 0이면 직접 효과가 사라진다. 결합·교환 항의 부호에서 확정 오식은 확인하지 못했다. 표현형이 변할 때의 유입과 밀도 변화, 세포 밖 신호에서 시작하는 간접 효과와 뼈 조직 모형까지 결합한 전체 설명은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "표현형이 변할 때의 유입과 밀도 변화, 세포 밖 신호에서 시작하는 간접 효과와 뼈 조직 모형까지 결합한 전체 설명은 남는다."
+    },
+    {
+      "id": "formal78",
+      "parent": "root",
+      "label": "TumorSignalBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorSignalBalance.lean",
+      "note": "증식 여력이 비음수일 때 양·음·영 지수의 순서, 순성장의 정확한 경계, 두 집단의 신호 교환 수지와 결합 항을 증명했다."
+    },
+    {
+      "id": "check78",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-tgf-early-stages-nalpone0088533/verify.py",
+      "note": "결합식의 동일·상이 초기량 해, 교환, 양의 신호에서 성장률 미분과 지수 0 및 밀도 포화의 한계를 검사했다."
+    },
+    {
+      "id": "analysis78",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "식 6과 표 2처럼 증식·사멸의 지수가 같으면 지수의 부호에 따라 직접 효과가 반전된다. 두 지수가 모두 0이면 직접 효과가 사라진다. 결합·교환 항의 부호에서 확정 오식은 확인하지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0088533",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0088533",
+    "note": "식 6과 표 2처럼 증식·사멸의 지수가 같으면 지수의 부호에 따라 직접 효과가 반전된다. 두 지수가 모두 0이면 직접 효과가 사라진다. 결합·교환 항의 부호에서 확정 오식은 확인하지 못했다. docs/TrackB78Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gianluca Ascolani & Pietro Liò (2014), Modeling TGF-β in early stages of cancer tissue dynamics, PloS one",
+      "authors": [
+        "Gianluca Ascolani",
+        "Pietro Liò"
+      ],
+      "year": 2014,
+      "doi": "10.1371/journal.pone.0088533",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0088533",
+      "target_ref": "PloS one · PMID:24586338"
+    },
+    "original_question": "It remains unclear how this molecule could have the two opposite behaviours.",
+    "original_statement": "In this work, we propose a TGF-β multi scale mathematical model at molecular, cellular and tissue scales.",
+    "location": "PMC3930754 · Eqs. 1–6, Fig. 3 and tissue model",
+    "scope": "표현형별 수용체와 세포외 신호, 결합·교환과 밀도 의존 성장 및 사멸, 조직과 뼈의 다중 규모 연결을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3930754/",
+    "source_sha256": "22cd40825cd5f10d902294e68481bd63e4ac6d9fb750d9f91d034443d998587d",
+    "impact": {
+      "citations": 6,
+      "rcr": 0.16913612832438119,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24586338"
+    },
+    "equation_image_sha256": {
+      "pone.0088533.e114.jpg": "785fef1fcfeeb32cff8f1af8d3ed7ff53c566e4537ad53ecadffec6485cc5bc2",
+      "pone.0088533.e115.jpg": "d8c11893114e6311c43716b5261b539288eeef71631af2502ad05f08e26360a3",
+      "pone.0088533.e204.jpg": "03c470d76bb506ec99107d92eb94c2b84ba9df75b8404a484cbdc796f931ef13",
+      "pone.0088533.e205.jpg": "d27dd16992cb27b0f4a060b93efb8b8bdf4b8147f4e50306b1b7290e1b16a638",
+      "pone.0088533.e206.jpg": "db433d35a434573c2de71ed6ca45d3c1f944f24c2f0a3ed085bfecdcb5f38803",
+      "pone.0088533.e207.jpg": "9f3a41600482c9873ccd28c6adf9d543a272f4b0b8195d57a24d74b48a0bf4ae",
+      "pone.0088533.e397.jpg": "ccd39dfde6021947f40cf12e8e85343e165a9b17554bb389185836f2358fddde",
+      "pone.0088533.e485.jpg": "f6437464adc914ac20a0a53b39f1542c96e9e546b5fc777fcd8ac3ff9cd275f5",
+      "pone.0088533.e486.jpg": "9918f3b20d92d2d6ce6fe06b08b10931fb04f5a1d0f016d5f93681535f3f33d8",
+      "pone.0088533.e487.jpg": "ab0d8089b6a04fe8bde550e84784b1fdaef4f9f29f34bdf3823d901833895268",
+      "pone.0088533.e488.jpg": "78f7dc2e8971b89b97ada90141a9e3435447db474b3d5c2e35c7dc7163c4d108",
+      "pone.0088533.e489.jpg": "e20db17c342a1f33df05b2ac548890ad43f69e10342ab4729c6cd7fec6707360",
+      "pone.0088533.e490.jpg": "9fdd27171c9ecef91e877a6e590fffa311f224b5b63c688d4ba1e1510d715564",
+      "pone.0088533.e491.jpg": "1808f41e725d8bcf35a62d37e462d9900eac4d0e88e1b4567225ecff84eb1fa4",
+      "pone.0088533.e492.jpg": "437b000253ef2befe13ee52afec28d4f3d35cf5e06f398259db8eae32e5442a2",
+      "pone.0088533.e493.jpg": "093aab0ff0225d37d60be709f760289046c7038e4c341f53da95a054d30aac17",
+      "pone.0088533.e494.jpg": "0a1f34d3b2e3dd05670ec690be4f205e531e7306296440e38c45e53f37fc883d"
+    },
+    "analysis": "docs/TrackB78Analysis_v1.0.0.md",
+    "remaining": "표현형이 변할 때의 유입과 밀도 변화, 세포 밖 신호에서 시작하는 간접 효과와 뼈 조직 모형까지 결합한 전체 설명은 남는다.",
+    "formal_scope": "증식 여력이 비음수일 때 양·음·영 지수의 순서, 순성장의 정확한 경계, 두 집단의 신호 교환 수지와 결합 항을 증명했다.",
+    "certificate_scope": "결합식의 동일·상이 초기량 해, 교환, 양의 신호에서 성장률 미분과 지수 0 및 밀도 포화의 한계를 검사했다.",
+    "study_type": "출판 모형의 두 반대 효과가 생기는 국소적 조건을 증명했다.",
+    "reasoning": "식 6과 표 2처럼 증식·사멸의 지수가 같으면 지수의 부호에 따라 직접 효과가 반전된다. 두 지수가 모두 0이면 직접 효과가 사라진다. 결합·교환 항의 부호에서 확정 오식은 확인하지 못했다."
+  }
+}

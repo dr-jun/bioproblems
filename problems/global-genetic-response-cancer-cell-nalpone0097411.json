@@ -1,0 +1,152 @@
+{
+  "id": "global-genetic-response-cancer-cell-nalpone0097411",
+  "title": "Global genetic response in a cancer cell: self-organized coherent expression dynamics",
+  "title_ko": "유방암 세포의 발현 변동과 집단 분기 판정",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Tsuchiya M et al. (2014), Global genetic response in a cancer cell: self-organized coherent expression dynamics, PloS one",
+    "authors": [
+      "Tsuchiya M",
+      "Hashimoto M",
+      "Takenaka Y",
+      "Motoike IN",
+      "Yoshikawa K"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0097411",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0097411",
+    "target_ref": "PloS one · PMID:24831017 · PMC4022610 · Eq. 1, Fig. 1, Methods and expression grouping"
+  },
+  "biological_context": "Understanding the basic mechanism of the spatio-temporal self-control of genome-wide gene expression engaged with the complex epigenetic molecular assembly is one of major challenges in current biological science. In this study, the genome-wide dynamical profile of gene expression was analyzed for MCF-7 breast cancer cells induced by two distinct ErbB receptor ligands: epidermal growth factor (EGF) and heregulin (HRG), which drive cell proliferation and differentiation, respectively.",
+  "biological_context_ko": "식 1의 변동 폭은 시간 순서를 바꿔도 같다. 같은 변동 폭과 평균을 가진 18점 자료에서도 집단 상관이 정반대가 된다. 식의 분모 T+1은 초기 시점 포함과 일치한다.",
+  "mathematical_statement": "These expression groups showed characteristic time-dependent correlations, indicating the existence of collective behaviors on the ensemble of genes with respect to mRNA expression and also to temporal changes in expression. The emergence of time-dependent collective behaviors of expression occurred through bifurcation of a coherent expression state (CES).",
+  "equations": [
+    "RMSF² = Σᵢ(xᵢ−x̄)²/n = Σᵢⱼ(xᵢ−xⱼ)²/(2n²)"
+  ],
+  "open_question": "The emergence of time-dependent collective behaviors of expression occurred through bifurcation of a coherent expression state (CES).",
+  "open_question_ko": "유방암 세포에서 변동 폭에 따라 묶은 유전자 집단의 시간 상관과 집단 상태의 분기를 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 수준 2와 3의 제곱 변동 폭은 1/4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorRmsBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorRmsBifurcation.lean"
+    ],
+    "certificate_script": "certificates/global-genetic-response-cancer-cell-nalpone0097411/verify.py",
+    "certificate_json": "certificates/global-genetic-response-cancer-cell-nalpone0097411/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The emergence of time-dependent collective behaviors of expression occurred through bifurcation of a coherent expression state (CES).",
+      "label_ko": "유방암 세포에서 변동 폭에 따라 묶은 유전자 집단의 시간 상관과 집단 상태의 분기를 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "식 1의 변동 폭은 시간 순서를 바꿔도 같다. 같은 변동 폭과 평균을 가진 18점 자료에서도 집단 상관이 정반대가 된다. 식의 분모 T+1은 초기 시점 포함과 일치한다. 원자료의 시간 순서를 보존한 군집별 상관, 전환점의 재현 및 동역학적 분기 여부는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원자료의 시간 순서를 보존한 군집별 상관, 전환점의 재현 및 동역학적 분기 여부는 남는다."
+    },
+    {
+      "id": "formal78",
+      "parent": "root",
+      "label": "TumorRmsBifurcation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorRmsBifurcation.lean",
+      "note": "임의의 유한 표본에서 중심제곱합을 전개하고 두 수준 변화의 분산 분해, 집단 평균에서 소실되는 조건과 반례를 증명했다."
+    },
+    {
+      "id": "check78",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/global-genetic-response-cancer-cell-nalpone0097411/verify.py",
+      "note": "원문의 18개 시점 크기에서 순열, 동일·역상관 궤적, 상수 신호, 두 시점 사이 차이로 쓴 분산 항등식을 검산했다."
+    },
+    {
+      "id": "analysis78",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "식 1의 변동 폭은 시간 순서를 바꿔도 같다. 같은 변동 폭과 평균을 가진 18점 자료에서도 집단 상관이 정반대가 된다. 식의 분모 T+1은 초기 시점 포함과 일치한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pone.0097411",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0097411",
+    "note": "식 1의 변동 폭은 시간 순서를 바꿔도 같다. 같은 변동 폭과 평균을 가진 18점 자료에서도 집단 상관이 정반대가 된다. 식의 분모 T+1은 초기 시점 포함과 일치한다. docs/TrackB78Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Tsuchiya M et al. (2014), Global genetic response in a cancer cell: self-organized coherent expression dynamics, PloS one",
+      "authors": [
+        "Tsuchiya M",
+        "Hashimoto M",
+        "Takenaka Y",
+        "Motoike IN",
+        "Yoshikawa K"
+      ],
+      "year": 2014,
+      "doi": "10.1371/journal.pone.0097411",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0097411",
+      "target_ref": "PloS one · PMID:24831017"
+    },
+    "original_question": "The emergence of time-dependent collective behaviors of expression occurred through bifurcation of a coherent expression state (CES).",
+    "original_statement": "These expression groups showed characteristic time-dependent correlations, indicating the existence of collective behaviors on the ensemble of genes with respect to mRNA expression and also to temporal changes in expression. The emergence of time-dependent collective behaviors of expression occurred through bifurcation of a coherent expression state (CES).",
+    "location": "PMC4022610 · Eq. 1, Fig. 1, Methods and expression grouping",
+    "scope": "18개 시점, 유전자별 시간 평균과 변동, 집단별 동적 상관, 실제 집단 상태의 분기 해석을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4022610/",
+    "source_sha256": "8ea07508950287849349a5827746fa3c6f66b276d9c9cbb5ee77caff85a91a11",
+    "impact": {
+      "citations": 14,
+      "rcr": 0.3784763398829584,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24831017"
+    },
+    "equation_image_sha256": {
+      "pone.0097411.e001.jpg": "ea6525471d79d6ceb23d1c22abaae4fee9ba0d2b4685c9f80884fb8753e77f33"
+    },
+    "analysis": "docs/TrackB78Analysis_v1.0.0.md",
+    "remaining": "원자료의 시간 순서를 보존한 군집별 상관, 전환점의 재현 및 동역학적 분기 여부는 남는다.",
+    "formal_scope": "임의의 유한 표본에서 중심제곱합을 전개하고 두 수준 변화의 분산 분해, 집단 평균에서 소실되는 조건과 반례를 증명했다.",
+    "certificate_scope": "원문의 18개 시점 크기에서 순열, 동일·역상관 궤적, 상수 신호, 두 시점 사이 차이로 쓴 분산 항등식을 검산했다.",
+    "study_type": "기존 측정량의 정보 한계를 보이는 구성적 검증이다.",
+    "reasoning": "식 1의 변동 폭은 시간 순서를 바꿔도 같다. 같은 변동 폭과 평균을 가진 18점 자료에서도 집단 상관이 정반대가 된다. 식의 분모 T+1은 초기 시점 포함과 일치한다."
+  }
+}

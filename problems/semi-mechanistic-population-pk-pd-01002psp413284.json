@@ -1,0 +1,151 @@
+{
+  "id": "semi-mechanistic-population-pk-pd-01002psp413284",
+  "title": "Semi-mechanistic population PK/PD model to aid clinical understanding of myelodysplastic syndromes following treatment with Venetoclax and Azacitidine",
+  "title_ko": "골수형성이상증후군에서 세포 밀집과 혈구 회복 구별",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Thakre N et al. (2025), Semi-mechanistic population PK/PD model to aid clinical understanding of myelodysplastic syndromes following treatment with Venetoclax and Azacitidine, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Thakre N",
+      "Maier C",
+      "Zha J",
+      "Engelhardt B",
+      "Wolff JE",
+      "Mensing S"
+    ],
+    "year": 2025,
+    "doi": "10.1002/psp4.13284",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.13284",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:39654391 · PMC11919261 · Model development, hematopoiesis feedback and MDS crowding equations"
+  },
+  "biological_context": "Myelodysplastic syndromes (MDS) represent a group of bone marrow disorders involving cytopenias, hypercellular bone marrow, and dysplastic hematopoietic progenitors. MDS remains a challenge to treat due to the complex interplay between disease-induced and treatment-related cytopenias.",
+  "biological_context_ko": "질환 세포 감소분이 다른 네 구획의 증가분보다 클 때에만 양의 지수로 정의된 밀집 계수가 감소한다. 본문 설명에 필요한 보상 조건을 보완했다. 식 자체에서 확정 오식은 확인하지 못했다.",
+  "mathematical_statement": "We present an integrated semi-mechanistic pharmacokinetic/pharmacodynamic (PK/PD) model developed using preliminary clinical data from an ongoing Phase 1b study evaluating the safety and efficacy of venetoclax in combination with azacitidine in treatment-naïve patients with higher-risk MDS. Longitudinal data from 57 patients were used to develop the model, which accounted for venetoclax PK and azacitidine treatment to describe time dynamics of bone marrow blasts, neutrophils, red blood cells, and platelets.",
+  "equations": [
+    "f=[(M+O)/(M₀+O₀)]^γ < 1 ⇔ O−O₀ < M₀−M, γ>0"
+  ],
+  "open_question": "MDS remains a challenge to treat due to the complex interplay between disease-induced and treatment-related cytopenias.",
+  "open_question_ko": "질환 세포와 치료가 함께 혈구 수에 영향을 줄 때 골수의 밀집 완화와 회복을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "질환 세포 1과 나머지 4를 기준 총수 5로 나누면 밀집 계수는 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowCrowdingBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowCrowdingBalance.lean"
+    ],
+    "certificate_script": "certificates/semi-mechanistic-population-pk-pd-01002psp413284/verify.py",
+    "certificate_json": "certificates/semi-mechanistic-population-pk-pd-01002psp413284/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "MDS remains a challenge to treat due to the complex interplay between disease-induced and treatment-related cytopenias.",
+      "label_ko": "질환 세포와 치료가 함께 혈구 수에 영향을 줄 때 골수의 밀집 완화와 회복을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "질환 세포 감소분이 다른 네 구획의 증가분보다 클 때에만 양의 지수로 정의된 밀집 계수가 감소한다. 본문 설명에 필요한 보상 조건을 보완했다. 식 자체에서 확정 오식은 확인하지 못했다. 57명 시계열의 약물 노출, 각 혈구 계열의 지연, 질환과 치료에 의한 감소 효과의 분리 및 독립 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "57명 시계열의 약물 노출, 각 혈구 계열의 지연, 질환과 치료에 의한 감소 효과의 분리 및 독립 검증이 남는다."
+    },
+    {
+      "id": "formal78",
+      "parent": "root",
+      "label": "MarrowCrowdingBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowCrowdingBalance.lean",
+      "note": "합과 양의 거듭제곱의 정확한 경계, 감소분보다 큰 보상에 대한 반례, 동일한 밀집을 만드는 재배치 및 공통 손실 아래의 성장률 순서를 증명했다."
+    },
+    {
+      "id": "check78",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/semi-mechanistic-population-pk-pd-01002psp413284/verify.py",
+      "note": "기준값과 상쇄, 밀집의 편미분·탄력성, 보상 정도에 따른 세 예 및 정상·질환 구획 차이를 검산했다."
+    },
+    {
+      "id": "analysis78",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "질환 세포 감소분이 다른 네 구획의 증가분보다 클 때에만 양의 지수로 정의된 밀집 계수가 감소한다. 본문 설명에 필요한 보상 조건을 보완했다. 식 자체에서 확정 오식은 확인하지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/psp4.13284",
+    "upstream_url": "https://doi.org/10.1002/psp4.13284",
+    "note": "질환 세포 감소분이 다른 네 구획의 증가분보다 클 때에만 양의 지수로 정의된 밀집 계수가 감소한다. 본문 설명에 필요한 보상 조건을 보완했다. 식 자체에서 확정 오식은 확인하지 못했다. docs/TrackB78Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Thakre N et al. (2025), Semi-mechanistic population PK/PD model to aid clinical understanding of myelodysplastic syndromes following treatment with Venetoclax and Azacitidine, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "Thakre N",
+        "Maier C",
+        "Zha J",
+        "Engelhardt B",
+        "Wolff JE",
+        "Mensing S"
+      ],
+      "year": 2025,
+      "doi": "10.1002/psp4.13284",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.13284",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:39654391"
+    },
+    "original_question": "MDS remains a challenge to treat due to the complex interplay between disease-induced and treatment-related cytopenias.",
+    "original_statement": "We present an integrated semi-mechanistic pharmacokinetic/pharmacodynamic (PK/PD) model developed using preliminary clinical data from an ongoing Phase 1b study evaluating the safety and efficacy of venetoclax in combination with azacitidine in treatment-naïve patients with higher-risk MDS. Longitudinal data from 57 patients were used to develop the model, which accounted for venetoclax PK and azacitidine treatment to describe time dynamics of bone marrow blasts, neutrophils, red blood cells, and platelets.",
+    "location": "PMC11919261 · Model development, hematopoiesis feedback and MDS crowding equations",
+    "scope": "기준 총수와 관측 혈구수가 양수일 때의 밀집, 분화와 증식, 질환과 약물의 관측 효과 구분 및 실제 환자 자료를 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11919261/",
+    "source_sha256": "c0f5050519e7489a8a591cf41e178c237e462a18b13bdcc156185148b361578d",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.7709955097216072,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39654391"
+    },
+    "analysis": "docs/TrackB78Analysis_v1.0.0.md",
+    "remaining": "57명 시계열의 약물 노출, 각 혈구 계열의 지연, 질환과 치료에 의한 감소 효과의 분리 및 독립 검증이 남는다.",
+    "formal_scope": "합과 양의 거듭제곱의 정확한 경계, 감소분보다 큰 보상에 대한 반례, 동일한 밀집을 만드는 재배치 및 공통 손실 아래의 성장률 순서를 증명했다.",
+    "certificate_scope": "기준값과 상쇄, 밀집의 편미분·탄력성, 보상 정도에 따른 세 예 및 정상·질환 구획 차이를 검산했다.",
+    "study_type": "원문의 밀집 해석에 필요한 조건과 관측 한계를 도출했다.",
+    "reasoning": "질환 세포 감소분이 다른 네 구획의 증가분보다 클 때에만 양의 지수로 정의된 밀집 계수가 감소한다. 본문 설명에 필요한 보상 조건을 보완했다. 식 자체에서 확정 오식은 확인하지 못했다."
+  }
+}

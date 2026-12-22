@@ -1,0 +1,153 @@
+{
+  "id": "silico-shear-stress-energy-dissipation-3stcltmszag094",
+  "title": "In silico modeling of shear stress and energy dissipation rate effects on human pluripotent stem cell proliferation in vertical-wheel bioreactors",
+  "title_ko": "다능성 줄기세포의 성장과 집합체 크기 변화 구별",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Avikpe FR et al. (2026), In silico modeling of shear stress and energy dissipation rate effects on human pluripotent stem cell proliferation in vertical-wheel bioreactors, Stem cells translational medicine",
+    "authors": [
+      "Avikpe FR",
+      "Alibhai FJ",
+      "Romero DA",
+      "Mostofinejad A",
+      "Bauer JES",
+      "Montague EC",
+      "Laflamme MA",
+      "Amon CH"
+    ],
+    "year": 2026,
+    "doi": "10.1093/stcltm/szag094",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/stcltm/szag094",
+    "target_ref": "Stem cells translational medicine · PMID:43072751 · PMC13792786 · Eqs. 1–20, model discrimination and parameter identifiability"
+  },
+  "biological_context": "Background Human pluripotent stem cells (hPSCs) can be expanded as aggregates in vertical-wheel bioreactors (VWBRs), where the agitation rate sets the shear stress and energy dissipation rate (EDR) experienced by the cells. Methods This study developed a mechanistic model of hPSC proliferation in VWBRs that includes the effects of shear stress and EDR on cell growth and aggregate size.",
+  "biological_context_ko": "세포 수와 영양소·대사물 변화율에서 공통 성장 항을 제거했다. 두 수율은 정규화 가능한 서로 다른 영양소 농도가 있으면 구분되지만 한 농도에서는 구분되지 않는다. 식 1–10의 항 소거에서 확정 오식은 확인하지 못했다.",
+  "mathematical_statement": "Methods This study developed a mechanistic model of hPSC proliferation in VWBRs that includes the effects of shear stress and EDR on cell growth and aggregate size. Six model variants with these effects and a model without them were compared through calibration, model selection, identifiability analysis and validation.",
+  "equations": [
+    "G′+ZL′+YX′=−YκX, μ=X′/X+κ, f_EDR=αμ−A′"
+  ],
+  "open_question": "Six model variants with these effects and a model without them were compared through calibration, model selection, identifiability analysis and validation.",
+  "open_question_ko": "줄기세포 성장과 집합체 크기에 작용하는 두 물리 효과를 관측량으로 분리할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "모든 계수와 상태가 1인 대수식에서 영양소 변화율은 −2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PluripotentGrowthObservables.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PluripotentGrowthObservables.lean"
+    ],
+    "certificate_script": "certificates/silico-shear-stress-energy-dissipation-3stcltmszag094/verify.py",
+    "certificate_json": "certificates/silico-shear-stress-energy-dissipation-3stcltmszag094/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Six model variants with these effects and a model without them were compared through calibration, model selection, identifiability analysis and validation.",
+      "label_ko": "줄기세포 성장과 집합체 크기에 작용하는 두 물리 효과를 관측량으로 분리할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "세포 수와 영양소·대사물 변화율에서 공통 성장 항을 제거했다. 두 수율은 정규화 가능한 서로 다른 영양소 농도가 있으면 구분되지만 한 농도에서는 구분되지 않는다. 식 1–10의 항 소거에서 확정 오식은 확인하지 못했다. 일곱 모형의 매개변수 제약을 반영한 동시 식별성, 이산 관측에서의 오차와 모형별 외부 검증은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "일곱 모형의 매개변수 제약을 반영한 동시 식별성, 이산 관측에서의 오차와 모형별 외부 검증은 남는다."
+    },
+    {
+      "id": "formal78",
+      "parent": "root",
+      "label": "PluripotentGrowthObservables",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PluripotentGrowthObservables.lean",
+      "note": "관측량의 수지 항등식, 죽음률을 알 때의 성장과 집합체 변화 복원, 두 농도 조건의 유일성 및 한 농도 반례, 모형 선택 기준의 경계식을 증명했다."
+    },
+    {
+      "id": "check78",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/silico-shear-stress-energy-dissipation-3stcltmszag094/verify.py",
+      "note": "시간에 따라 감소하는 손실의 적분과 상수 성장 단면의 해, 수율 행렬식과 동일 관측 쌍, 정보 기준 차이를 검산했다."
+    },
+    {
+      "id": "analysis78",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB78Analysis_v1.0.0.md",
+      "note": "세포 수와 영양소·대사물 변화율에서 공통 성장 항을 제거했다. 두 수율은 정규화 가능한 서로 다른 영양소 농도가 있으면 구분되지만 한 농도에서는 구분되지 않는다. 식 1–10의 항 소거에서 확정 오식은 확인하지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1093/stcltm/szag094",
+    "upstream_url": "https://doi.org/10.1093/stcltm/szag094",
+    "note": "세포 수와 영양소·대사물 변화율에서 공통 성장 항을 제거했다. 두 수율은 정규화 가능한 서로 다른 영양소 농도가 있으면 구분되지만 한 농도에서는 구분되지 않는다. 식 1–10의 항 소거에서 확정 오식은 확인하지 못했다. docs/TrackB78Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Avikpe FR et al. (2026), In silico modeling of shear stress and energy dissipation rate effects on human pluripotent stem cell proliferation in vertical-wheel bioreactors, Stem cells translational medicine",
+      "authors": [
+        "Avikpe FR",
+        "Alibhai FJ",
+        "Romero DA",
+        "Mostofinejad A",
+        "Bauer JES",
+        "Montague EC",
+        "Laflamme MA",
+        "Amon CH"
+      ],
+      "year": 2026,
+      "doi": "10.1093/stcltm/szag094",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/stcltm/szag094",
+      "target_ref": "Stem cells translational medicine · PMID:43072751"
+    },
+    "original_question": "Six model variants with these effects and a model without them were compared through calibration, model selection, identifiability analysis and validation.",
+    "original_statement": "Methods This study developed a mechanistic model of hPSC proliferation in VWBRs that includes the effects of shear stress and EDR on cell growth and aggregate size. Six model variants with these effects and a model without them were compared through calibration, model selection, identifiability analysis and validation.",
+    "location": "PMC13792786 · Eqs. 1–20, model discrimination and parameter identifiability",
+    "scope": "양의 세포수와 비음수 상태, 연속 관측과 이산 자료, 전단과 에너지 소산 효과를 포함한 일곱 모형 및 식별성·검증을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13792786/",
+    "source_sha256": "0b2c8602adb20c60c05a4562f0fadc94ce33f474c20634b283342bcbd3c2172b",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=43072751"
+    },
+    "analysis": "docs/TrackB78Analysis_v1.0.0.md",
+    "remaining": "일곱 모형의 매개변수 제약을 반영한 동시 식별성, 이산 관측에서의 오차와 모형별 외부 검증은 남는다.",
+    "formal_scope": "관측량의 수지 항등식, 죽음률을 알 때의 성장과 집합체 변화 복원, 두 농도 조건의 유일성 및 한 농도 반례, 모형 선택 기준의 경계식을 증명했다.",
+    "certificate_scope": "시간에 따라 감소하는 손실의 적분과 상수 성장 단면의 해, 수율 행렬식과 동일 관측 쌍, 정보 기준 차이를 검산했다.",
+    "study_type": "기존 방정식의 관측 가능성과 매개변수의 구분 조건을 도출했다.",
+    "reasoning": "세포 수와 영양소·대사물 변화율에서 공통 성장 항을 제거했다. 두 수율은 정규화 가능한 서로 다른 영양소 농도가 있으면 구분되지만 한 농도에서는 구분되지 않는다. 식 1–10의 항 소거에서 확정 오식은 확인하지 못했다."
+  }
+}
