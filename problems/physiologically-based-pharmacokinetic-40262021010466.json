@@ -1,0 +1,165 @@
+{
+  "id": "physiologically-based-pharmacokinetic-40262021010466",
+  "title": "Physiologically Based Pharmacokinetic Modeling of Meropenem in Preterm and Term Infants",
+  "title_ko": "신생아 메로페넴 모형의 목표 도달률",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Samit Ganguly et al. (2021), Physiologically Based Pharmacokinetic Modeling of Meropenem in Preterm and Term Infants, Clinical pharmacokinetics",
+    "authors": [
+      "Samit Ganguly",
+      "Andrea N Edginton",
+      "Jacqueline G Gerhart",
+      "Michael Cohen-Wolkowiez",
+      "Rachel G Greenberg"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s40262-021-01046-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40262-021-01046-6",
+    "target_ref": "Clinical pharmacokinetics · PMID:34155614 · PMC8616812 · Eqs. (2)–(5), Dosing simulations, Fig. 5"
+  },
+  "biological_context": "Meropenem is a broad-spectrum carbapenem antibiotic approved by the US Food and Drug Administration for use in pediatric patients, including treating complicated intra-abdominal infections in infants 50% of the dosing interval following product label-recommended dosing. Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+  "biological_context_ko": "그림 5의 각 연령군 1,000명에서 90%를 초과하려면 901명 이상이 기준을 충족해야 한다. 같은 10백분위수라도 산출 방식과 경계 동률에 따라 결론이 달라진다. 두 배설 경로의 합만으로는 개별 기여도를 정할 수 없다.",
+  "mathematical_statement": "Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+  "equations": [
+    "m=Aʰ/(Aʰ+TM50ʰ)",
+    "CLrenal=u(gG+sS)",
+    "AFE=10^(mean log₁₀(predicted/observed))"
+  ],
+  "open_question": "Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+  "open_question_ko": "생후 3개월 미만 네 집단에서 모형의 목표 도달률이 논문의 결론을 뒷받침하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "성숙 변수와 반포화 변수가 같으면 1/2이고 두 배설 성분을 각각 1로 둔 합은 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InfantMaturation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InfantMaturation.lean"
+    ],
+    "certificate_script": "certificates/physiologically-based-pharmacokinetic-40262021010466/verify.py",
+    "certificate_json": "certificates/physiologically-based-pharmacokinetic-40262021010466/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+      "label_ko": "생후 3개월 미만 네 집단에서 모형의 목표 도달률이 논문의 결론을 뒷받침하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "그림 5의 각 연령군 1,000명에서 90%를 초과하려면 901명 이상이 기준을 충족해야 한다. 같은 10백분위수라도 산출 방식과 경계 동률에 따라 결론이 달라진다. 두 배설 경로의 합만으로는 개별 기여도를 정할 수 없다. 원문 그림 5의 네 연령군별 개인 농도 궤적과 백분위수 계산 규칙을 확보해 각 기준을 넘은 실제 인원과 전체 모형 적합성을 재현해야 한다."
+    },
+    {
+      "id": "formal131",
+      "parent": "root",
+      "label": "InfantMaturation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InfantMaturation.lean",
+      "note": "성숙 함수의 단조성, 두 경로의 동일 청소율 조건, 독립적인 두 측정의 유일성, 목표 도달 인원과 순서통계량의 경계를 증명했다."
+    },
+    {
+      "id": "certificate131",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physiologically-based-pharmacokinetic-40262021010466/certificate.json",
+      "note": "모형의 배설 경로 교환, 645개 관측의 같은 평균 오차에 숨는 차이, 보간과 동률 및 서로 다른 두 목표를 각각 달성하는 집단의 반례를 확인했다."
+    },
+    {
+      "id": "analysis131",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "그림 5의 각 연령군 1,000명에서 90%를 초과하려면 901명 이상이 기준을 충족해야 한다. 같은 10백분위수라도 산출 방식과 경계 동률에 따라 결론이 달라진다. 두 배설 경로의 합만으로는 개별 기여도를 정할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문 그림 5의 네 연령군별 개인 농도 궤적과 백분위수 계산 규칙을 확보해 각 기준을 넘은 실제 인원과 전체 모형 적합성을 재현해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40262-021-01046-6",
+    "upstream_url": "https://doi.org/10.1007/s40262-021-01046-6",
+    "note": "그림 5의 각 연령군 1,000명에서 90%를 초과하려면 901명 이상이 기준을 충족해야 한다. 같은 10백분위수라도 산출 방식과 경계 동률에 따라 결론이 달라진다. 두 배설 경로의 합만으로는 개별 기여도를 정할 수 없다. docs/TrackB131Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "physiologically-based-pharmacokinetic-40262021010466",
+    "module": "InfantMaturation",
+    "bucket": "drug_pharma",
+    "title": "신생아 메로페넴 모형의 목표 도달률",
+    "reference": "Eqs. (2)–(5), Dosing simulations, Fig. 5",
+    "question_ko": "생후 3개월 미만 네 집단에서 모형의 목표 도달률이 논문의 결론을 뒷받침하는가?",
+    "assumptions_and_target": "Renal maturation and unbound scaling, exposure distributions under all published strata. Assess each MIC 4 and 2 mg/L, respectively 50% and 75% time, strict vs inclusive 90%, reported AFE and population support.",
+    "eq": [
+      "m=Aʰ/(Aʰ+TM50ʰ)",
+      "CLrenal=u(gG+sS)",
+      "AFE=10^(mean log₁₀(predicted/observed))"
+    ],
+    "pinned": {
+      "open_question": "Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+      "mathematical_statement": "Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+      "equations": [],
+      "source": {
+        "citation": "Samit Ganguly et al. (2021), Physiologically Based Pharmacokinetic Modeling of Meropenem in Preterm and Term Infants, Clinical pharmacokinetics",
+        "authors": [
+          "Samit Ganguly",
+          "Andrea N Edginton",
+          "Jacqueline G Gerhart",
+          "Michael Cohen-Wolkowiez",
+          "Rachel G Greenberg"
+        ],
+        "year": 2021,
+        "doi": "10.1007/s40262-021-01046-6",
+        "arxiv": null,
+        "url": "https://doi.org/10.1007/s40262-021-01046-6",
+        "target_ref": "Clinical pharmacokinetics · PMID:34155614"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+          "label_ko": "[약리] 미해결 목표: Our PBPK model supports the meropenem dosing regimens recommended in the product label for infants <3 months of age.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1007/s40262-021-01046-6 (Clinical pharmacokinetics · PMID:34155614). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "f9b4cd413b98a909b11cf5d3349ef887e2649bd39ab20eb084cb9015cca66232",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8616812.1/PMC8616812.1.xml",
+    "source": "PMC8616812",
+    "citations": 30
+  }
+}

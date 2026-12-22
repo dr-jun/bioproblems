@@ -1,0 +1,163 @@
+{
+  "id": "population-pharmacokinetic-model-cefaz-41598021991627",
+  "title": "Population pharmacokinetic model of cefazolin in total hip arthroplasty",
+  "title_ko": "체중과 신장 기능에 따른 세파졸린 농도",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Julien Lanoiselée et al. (2021), Population pharmacokinetic model of cefazolin in total hip arthroplasty, Scientific Reports",
+    "authors": [
+      "Julien Lanoiselée",
+      "Robin Chaux",
+      "Sophie Hodin",
+      "S. Bourayou",
+      "Audrick Gibert"
+    ],
+    "year": 2021,
+    "doi": "10.1038/s41598-021-99162-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-021-99162-7",
+    "target_ref": "Scientific Reports · PMID:34611213 · PMC8492877 · PK simulations, Tables 2–3, Figs. 4–5"
+  },
+  "biological_context": "Cefazolin is an antibiotic recommended for infection prevention in total hip arthroplasty (THA). However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+  "biological_context_ko": "두 구획 모형에서 전체 구간의 농도 조건은 처음과 끝 두 부등식으로 판정할 수 있다. 표 2 대표값에서 신장 기능 네 수준의 4시간 농도는 모두 하한을 넘었다. 이 결과만으로 비만 환자별 필요량을 결정할 수 없다.",
+  "mathematical_statement": "However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+  "equations": [
+    "CL=2.86(CrCL/80)^0.79 exp η",
+    "Vc=5.2, Vp=4.56, Q=10.9 (typical)"
+  ],
+  "open_question": "However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+  "open_question_ko": "비만 환자에서 목표 농도 유지에 필요한 요법과 체중 조정 효과는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 속도 세 개와 두 지수의 가중치 1/2에서 초기 상대 농도는 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HipTwoPool.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HipTwoPool.lean"
+    ],
+    "certificate_script": "certificates/population-pharmacokinetic-model-cefaz-41598021991627/verify.py",
+    "certificate_json": "certificates/population-pharmacokinetic-model-cefaz-41598021991627/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+      "label_ko": "비만 환자에서 목표 농도 유지에 필요한 요법과 체중 조정 효과는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "두 구획 모형에서 전체 구간의 농도 조건은 처음과 끝 두 부등식으로 판정할 수 있다. 표 2 대표값에서 신장 기능 네 수준의 4시간 농도는 모두 하한을 넘었다. 이 결과만으로 비만 환자별 필요량을 결정할 수 없다. 표 3의 집단 확률과 그림 5의 비만 환자 5명에 대한 개인별 추정값, 단백질 결합률과 실제 수술 부위의 노출을 대조해야 한다."
+    },
+    {
+      "id": "formal131",
+      "parent": "root",
+      "label": "HipTwoPool",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HipTwoPool.lean",
+      "note": "두 지수의 위치와 양의 가중치, 전 시간의 엄격한 감소, 하한과 상한의 동시 충족 조건, 두 차례 투여량을 함께 배수로 바꿀 때의 선형성을 증명했다."
+    },
+    {
+      "id": "certificate131",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/population-pharmacokinetic-model-cefaz-41598021991627/certificate.json",
+      "note": "구획식과 시간 미분을 검산하고 표 2의 대표 매개변수에서 네 신장 기능 수준과 두 시점의 농도를 유리수 구간으로 감쌌다."
+    },
+    {
+      "id": "analysis131",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "두 구획 모형에서 전체 구간의 농도 조건은 처음과 끝 두 부등식으로 판정할 수 있다. 표 2 대표값에서 신장 기능 네 수준의 4시간 농도는 모두 하한을 넘었다. 이 결과만으로 비만 환자별 필요량을 결정할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "표 3의 집단 확률과 그림 5의 비만 환자 5명에 대한 개인별 추정값, 단백질 결합률과 실제 수술 부위의 노출을 대조해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41598-021-99162-7",
+    "upstream_url": "https://doi.org/10.1038/s41598-021-99162-7",
+    "note": "두 구획 모형에서 전체 구간의 농도 조건은 처음과 끝 두 부등식으로 판정할 수 있다. 표 2 대표값에서 신장 기능 네 수준의 4시간 농도는 모두 하한을 넘었다. 이 결과만으로 비만 환자별 필요량을 결정할 수 없다. docs/TrackB131Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "population-pharmacokinetic-model-cefaz-41598021991627",
+    "module": "HipTwoPool",
+    "bucket": "drug_pharma",
+    "title": "체중과 신장 기능에 따른 세파졸린 농도",
+    "reference": "PK simulations, Tables 2–3, Figs. 4–5",
+    "question_ko": "비만 환자에서 목표 농도 유지에 필요한 요법과 체중 조정 효과는 무엇인가?",
+    "assumptions_and_target": "Two-compartment bolus model, positive rates, all four CrCL profiles, 2.01 and 4 h, threshold total 20, free 4. Include repeat boluses, 360 upper reference, individual variability and obese subgroup, not just a median subject.",
+    "eq": [
+      "CL=2.86(CrCL/80)^0.79 exp η",
+      "Vc=5.2, Vp=4.56, Q=10.9 (typical)"
+    ],
+    "pinned": {
+      "open_question": "However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+      "mathematical_statement": "However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+      "equations": [],
+      "source": {
+        "citation": "Julien Lanoiselée et al. (2021), Population pharmacokinetic model of cefazolin in total hip arthroplasty, Scientific Reports",
+        "authors": [
+          "Julien Lanoiselée",
+          "Robin Chaux",
+          "Sophie Hodin",
+          "S. Bourayou",
+          "Audrick Gibert"
+        ],
+        "year": 2021,
+        "doi": "10.1038/s41598-021-99162-7",
+        "arxiv": null,
+        "url": "https://doi.org/10.1038/s41598-021-99162-7",
+        "target_ref": "Scientific Reports · PMID:34611213"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+          "label_ko": "[약리] 미해결 목표: However, the dosing regimen necessary to achieve therapeutic concentrations in obese patients remains unclear.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1038/s41598-021-99162-7 (Scientific Reports · PMID:34611213). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "8be9e4983b6020b87aee691f67692635b42503fac8bd7a96e51d6e113b2a9873",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8492877.1/PMC8492877.1.xml",
+    "source": "PMC8492877",
+    "citations": 18
+  }
+}

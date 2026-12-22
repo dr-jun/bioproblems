@@ -1,0 +1,163 @@
+{
+  "id": "mechanistic-intracellular-pk-pd-inform-omtn2025102516",
+  "title": "Mechanistic intracellular PK/PD modeling to inform development strategies for small interfering RNA therapeutics",
+  "title_ko": "세포 분열과 작은 간섭 RNA의 유전자 억제 한계",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Chen L et al. (2025), Mechanistic intracellular PK/PD modeling to inform development strategies for small interfering RNA therapeutics, Molecular therapy. Nucleic acids",
+    "authors": [
+      "Chen L",
+      "Bosmajian C",
+      "Woo S"
+    ],
+    "year": 2025,
+    "doi": "10.1016/j.omtn.2025.102516",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.omtn.2025.102516",
+    "target_ref": "Molecular therapy. Nucleic acids · PMID:40242045 · PMC12002994 · Eqs. (1), (5)–(16), Figs. 1–4"
+  },
+  "biological_context": "Small interfering RNA (siRNA) therapeutics provide a targeted approach to silence disease-related genes, with notable success in liver-targeting applications. However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene silencing, particularly for extrahepatic targets, remain poorly understood.",
+  "biological_context_ko": "식 (1)의 최저 잔존율은 유한 결합에서 일반적으로 달성되지 않는 하한이다. 식 (11)~(15)의 이중·삼중 복합체를 별도 분자로 세면 인쇄된 결합 속도가 음수가 될 수 있어 보정식을 제시했다.",
+  "mathematical_statement": "However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene silencing, particularly for extrahepatic targets, remain poorly understood. To identify determinants influencing gene knockdown extent and duration, we developed a mechanistic intracellular pharmacokinetic/pharmacodynamic (PK/PD) model for RNAiMAX-delivered siRNA, based on cytoplasmic siRNA disposition, RISC-loaded siRNA exposure, and mRNA knockdown...",
+  "equations": [
+    "REmin=(g+d)/(g+d+c)",
+    "T=M+SRMfast+SRMslow",
+    "RE=T/M₀"
+  ],
+  "open_question": "However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene silencing, particularly for extrahepatic targets, remain poorly understood.",
+  "open_question_ko": "작은 간섭 RNA의 안정성·결합력과 세포 증식·표적 분해·양이 억제 깊이와 지속 시간에 주는 효과는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "회전율 1과 절단률 3의 하한은 1/4이다. 이중 복합체 1, 삼중 복합체 2이면 인쇄된 결합 항이 음수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SilencingLimit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SilencingLimit.lean"
+    ],
+    "certificate_script": "certificates/mechanistic-intracellular-pk-pd-inform-omtn2025102516/verify.py",
+    "certificate_json": "certificates/mechanistic-intracellular-pk-pd-inform-omtn2025102516/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene silencing, particularly for extrahepatic targets, remain poorly understood.",
+      "label_ko": "작은 간섭 RNA의 안정성·결합력과 세포 증식·표적 분해·양이 억제 깊이와 지속 시간에 주는 효과는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "식 (1)의 최저 잔존율은 유한 결합에서 일반적으로 달성되지 않는 하한이다. 식 (11)~(15)의 이중·삼중 복합체를 별도 분자로 세면 인쇄된 결합 속도가 음수가 될 수 있어 보정식을 제시했다. 실제 세포별 안정성과 두 결합 친화도가 세포 내 유입·소실에 미치는 효과 및 억제 지속시간과 실측 농도곡선을 함께 검증해야 한다."
+    },
+    {
+      "id": "formal131",
+      "parent": "root",
+      "label": "SilencingLimit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SilencingLimit.lean",
+      "note": "두 경로를 더한 물질수지, 정상상태 하한과 등호 조건, 시간에 따른 하한의 유지 및 회전율 효과, 음의 결합 항과 보정식을 증명했다."
+    },
+    {
+      "id": "certificate131",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mechanistic-intracellular-pk-pd-inform-omtn2025102516/certificate.json",
+      "note": "결합 항 소거, 자유 복합체가 유한할 때의 잔존율, 무한 결합과 무결합 경계, 수용체 수지와 민감도를 확인했다."
+    },
+    {
+      "id": "analysis131",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "식 (1)의 최저 잔존율은 유한 결합에서 일반적으로 달성되지 않는 하한이다. 식 (11)~(15)의 이중·삼중 복합체를 별도 분자로 세면 인쇄된 결합 속도가 음수가 될 수 있어 보정식을 제시했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 세포별 안정성과 두 결합 친화도가 세포 내 유입·소실에 미치는 효과 및 억제 지속시간과 실측 농도곡선을 함께 검증해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.omtn.2025.102516",
+    "upstream_url": "https://doi.org/10.1016/j.omtn.2025.102516",
+    "note": "식 (1)의 최저 잔존율은 유한 결합에서 일반적으로 달성되지 않는 하한이다. 식 (11)~(15)의 이중·삼중 복합체를 별도 분자로 세면 인쇄된 결합 속도가 음수가 될 수 있어 보정식을 제시했다. docs/TrackB131Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "mechanistic-intracellular-pk-pd-inform-omtn2025102516",
+    "module": "SilencingLimit",
+    "bucket": "drug_pharma",
+    "title": "세포 분열과 작은 간섭 RNA의 유전자 억제 한계",
+    "reference": "Eqs. (1), (5)–(16), Figs. 1–4",
+    "question_ko": "작은 간섭 RNA의 안정성·결합력과 세포 증식·표적 분해·양이 억제 깊이와 지속 시간에 주는 효과는 무엇인가?",
+    "assumptions_and_target": "Nonnegative concentrations, positive synthesis and turnover, fast and slow complexes, full time course including unstimulated, steady and washout limits. Check (1) as lower bound vs attainment and consistency of species definitions. Preserve validation across cell lines.",
+    "eq": [
+      "REmin=(g+d)/(g+d+c)",
+      "T=M+SRMfast+SRMslow",
+      "RE=T/M₀"
+    ],
+    "pinned": {
+      "open_question": "However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene silencing, particularly for extrahepatic targets, remain poorly understood.",
+      "mathematical_statement": "However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene silencing, particularly for extrahepatic targets, remain poorly understood. To identify determinants influencing gene knockdown extent and duration, we developed a mechanistic intracellular pharmacokinetic/pharmacodynamic (PK/PD) model for RNAiMAX-delivered siRNA, based on cytoplasmic siRNA disposition, RISC-loaded siRNA exposure, and mRNA knockdown...",
+      "equations": [],
+      "source": {
+        "citation": "Chen L et al. (2025), Mechanistic intracellular PK/PD modeling to inform development strategies for small interfering RNA therapeutics, Molecular therapy. Nucleic acids",
+        "authors": [
+          "Chen L",
+          "Bosmajian C",
+          "Woo S"
+        ],
+        "year": 2025,
+        "doi": "10.1016/j.omtn.2025.102516",
+        "arxiv": null,
+        "url": "https://doi.org/10.1016/j.omtn.2025.102516",
+        "target_ref": "Molecular therapy. Nucleic acids · PMID:40242045"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation, mRNA turnover, and abundance, on gene ",
+          "label_ko": "[약리] 원 논문 미해결 목표: However, the quantitative effects of siRNA properties, such as stability and affinity, as well as biological factors like cell proliferation",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1016/j.omtn.2025.102516 (Molecular therapy. Nucleic acids · PMID:40242045). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "9e0da52f2241220c6c32444de31d6430a756b04d1cb4f8ae7dcec77f2333c6ec",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12002994.1/PMC12002994.1.xml",
+    "source": "PMC12002994",
+    "citations": 11
+  }
+}

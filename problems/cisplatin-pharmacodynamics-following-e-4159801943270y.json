@@ -1,0 +1,155 @@
+{
+  "id": "cisplatin-pharmacodynamics-following-e-4159801943270y",
+  "title": "Cisplatin Pharmacodynamics Following Endobronchial Ultrasound-Guided Transbronchial Needle Injection into Lung Tumors",
+  "title_ko": "폐종양 내 시스플라틴 주입 위치와 횟수",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Vitor Mori et al. (2019), Cisplatin Pharmacodynamics Following Endobronchial Ultrasound-Guided Transbronchial Needle Injection into Lung Tumors, Scientific reports",
+    "authors": [
+      "Vitor Mori",
+      "Gregory S Roy",
+      "Jason H T Bates",
+      "C Matthew Kinsey"
+    ],
+    "year": 2019,
+    "doi": "10.1038/s41598-019-43270-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-019-43270-y",
+    "target_ref": "Scientific reports · PMID:31048709 · PMC6497642 · Eqs. (2)–(17), Optimizing injection strategies, Figs. 3–5"
+  },
+  "biological_context": "Intratumoral delivery of cisplatin by endobronchial ultrasound-guided transbronchial needle injection (EBUS-TBNI) has recently emerged as a therapy for treating peribronchial lung cancers. It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+  "biological_context_ko": "원문에 명시된 엄격한 농도 조건에서는 1곳부터 6곳까지 어떤 배치도 최소 총량을 달성하지 못한다. 저자가 실제로 쓴 등호 환산은 하한을 계산한다. 3차원 확산식의 정규화와 시간 적분 부호도 보정했다.",
+  "mathematical_statement": "It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+  "equations": [
+    "(5) denominator √(4π(Dt)³)",
+    "(7) difference of weighted erfc terms",
+    "(16) Σ kᵢmⱼ exp(−2αβ)/(D rⱼ), φᵢ>φₜ"
+  ],
+  "open_question": "It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+  "open_question_ko": "종양 전체의 기준 농도를 넘기며 총량을 최소화하는 위치와 주입 횟수가 존재하며 어디인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "최저 단위 반응 1, 다른 지점의 반응 2, 역치 1, 총량 2인 양의 예를 구성했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourCoverage.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourCoverage.lean"
+    ],
+    "certificate_script": "certificates/cisplatin-pharmacodynamics-following-e-4159801943270y/verify.py",
+    "certificate_json": "certificates/cisplatin-pharmacodynamics-following-e-4159801943270y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+      "label_ko": "종양 전체의 기준 농도를 넘기며 총량을 최소화하는 위치와 주입 횟수가 존재하며 어디인가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "원문에 명시된 엄격한 농도 조건에서는 1곳부터 6곳까지 어떤 배치도 최소 총량을 달성하지 못한다. 저자가 실제로 쓴 등호 환산은 하한을 계산한다. 3차원 확산식의 정규화와 시간 적분 부호도 보정했다."
+    },
+    {
+      "id": "formal131",
+      "parent": "root",
+      "label": "TumourCoverage",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourCoverage.lean",
+      "note": "최저 반응의 존재와 상한 절단의 보존식, 엄격한 조건의 모든 허용량에 대한 개선 구성, 등호 허용 시 필요충분조건과 위치 비교, 정규화·부호·유량의 오류를 검증했다."
+    },
+    {
+      "id": "certificate131",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cisplatin-pharmacodynamics-following-e-4159801943270y/certificate.json",
+      "note": "열방정식과 공간 적분, 두 시간 적분식의 미분, 혈중 유입과 속도 일치 경계, 그림의 역치 비율과 1~6개 지점의 엄격한 개선 예를 확인했다."
+    },
+    {
+      "id": "analysis131",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "원문에 명시된 엄격한 농도 조건에서는 1곳부터 6곳까지 어떤 배치도 최소 총량을 달성하지 못한다. 저자가 실제로 쓴 등호 환산은 하한을 계산한다. 3차원 확산식의 정규화와 시간 적분 부호도 보정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-019-43270-y",
+    "upstream_url": "https://doi.org/10.1038/s41598-019-43270-y",
+    "note": "원문에 명시된 엄격한 농도 조건에서는 1곳부터 6곳까지 어떤 배치도 최소 총량을 달성하지 못한다. 저자가 실제로 쓴 등호 환산은 하한을 계산한다. 3차원 확산식의 정규화와 시간 적분 부호도 보정했다. docs/TrackB131Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "cisplatin-pharmacodynamics-following-e-4159801943270y",
+    "module": "TumourCoverage",
+    "bucket": "drug_pharma",
+    "title": "폐종양 내 시스플라틴 주입 위치와 횟수",
+    "reference": "Eqs. (2)–(17), Optimizing injection strategies, Figs. 3–5",
+    "question_ko": "종양 전체의 기준 농도를 넘기며 총량을 최소화하는 위치와 주입 횟수가 존재하며 어디인가?",
+    "assumptions_and_target": "Point-source infinite-space model, bounded closed tumour with interior or finite voxel sample. Positive constants, threshold >0, N=1,…,6. Test strict pointwise inequality, equality scaling, equal doses and general apportionment. Keep actual CT geometry and reported comparison distinct. Audit heat kernel, uptake and blood fit.",
+    "eq": [
+      "(5) denominator √(4π(Dt)³)",
+      "(7) difference of weighted erfc terms",
+      "(16) Σ kᵢmⱼ exp(−2αβ)/(D rⱼ), φᵢ>φₜ"
+    ],
+    "pinned": {
+      "open_question": "It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+      "mathematical_statement": "It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+      "equations": [],
+      "source": {
+        "citation": "Vitor Mori et al. (2019), Cisplatin Pharmacodynamics Following Endobronchial Ultrasound-Guided Transbronchial Needle Injection into Lung Tumors, Scientific reports",
+        "authors": [
+          "Vitor Mori",
+          "Gregory S Roy",
+          "Jason H T Bates",
+          "C Matthew Kinsey"
+        ],
+        "year": 2019,
+        "doi": "10.1038/s41598-019-43270-y",
+        "arxiv": null,
+        "url": "https://doi.org/10.1038/s41598-019-43270-y",
+        "target_ref": "Scientific reports · PMID:31048709"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain empirical.",
+          "label_ko": "[종양] 미해결 목표: It remains unclear, however, where best to inject drug into a tumor, and at how many sites, so current cisplatin delivery strategies remain ",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1038/s41598-019-43270-y (Scientific reports · PMID:31048709). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "1abc71973c4454157c9abc35a793a33f96b4685de7925295ea4ccf720a8d46d7",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6497642.1/PMC6497642.1.xml",
+    "source": "PMC6497642",
+    "citations": 21
+  }
+}

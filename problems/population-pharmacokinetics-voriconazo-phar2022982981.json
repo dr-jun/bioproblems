@@ -1,0 +1,168 @@
+{
+  "id": "population-pharmacokinetics-voriconazo-phar2022982981",
+  "title": "Population pharmacokinetics of voriconazole and initial dosage optimization in patients with talaromycosis",
+  "title_ko": "보리코나졸 혈중농도의 개인차와 염증",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Zhiwen Jiang et al. (2022), Population pharmacokinetics of voriconazole and initial dosage optimization in patients with talaromycosis, Frontiers in pharmacology",
+    "authors": [
+      "Zhiwen Jiang",
+      "Yinyi Wei",
+      "Weie Huang",
+      "Bingkun Li",
+      "Siru Zhou"
+    ],
+    "year": 2022,
+    "doi": "10.3389/fphar.2022.982981",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2022.982981",
+    "target_ref": "Frontiers in pharmacology · PMID:36225581 · PMC9549404 · Eqs. (1)–(9), Table 2, final population model"
+  },
+  "biological_context": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration. The aim of this study was to develop a population pharmacokinetics (PPK) model of VRC and identify the factors influencing VRC PPK in patients with talaromycosis.",
+  "biological_context_ko": "식 (6)과 (7)에 인쇄된 상수 지수는 표 2의 대표값을 재현하지 못한다. 식 (1)의 개인별 무작위 효과로 복원하면 염증 지표가 높을 때 같은 개인의 총 노출량이 증가하되 개인 간 순서는 뒤집힐 수 있다.",
+  "mathematical_statement": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration.",
+  "equations": [
+    "Pᵢ=P̂ exp ηᵢ",
+    "CL=4.34 exp(−0.135 CRP/43.6) exp(1.01)",
+    "V=97.4 exp(0.0973), ka=1.1, F=.951"
+  ],
+  "open_question": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration.",
+  "open_question_ko": "염증 지표와 개인차가 보리코나졸 농도의 변동과 예측에 미치는 영향은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "염증 지표와 무작위 효과를 0으로 놓으면 청소율 4.34와 분포용적 97.4가 복원된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InflammationVariance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InflammationVariance.lean"
+    ],
+    "certificate_script": "certificates/population-pharmacokinetics-voriconazo-phar2022982981/verify.py",
+    "certificate_json": "certificates/population-pharmacokinetics-voriconazo-phar2022982981/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration.",
+      "label_ko": "염증 지표와 개인차가 보리코나졸 농도의 변동과 예측에 미치는 영향은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "식 (6)과 (7)에 인쇄된 상수 지수는 표 2의 대표값을 재현하지 못한다. 식 (1)의 개인별 무작위 효과로 복원하면 염증 지표가 높을 때 같은 개인의 총 노출량이 증가하되 개인 간 순서는 뒤집힐 수 있다. 원본 추정 코드와 개인별 잔차·흡수 자료로 농도 분포 및 예측 확률을 다시 계산해야 한다. 표 2의 재표집 구간은 염증 효과 0도 포함한다."
+    },
+    {
+      "id": "formal131",
+      "parent": "root",
+      "label": "InflammationVariance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InflammationVariance.lean",
+      "note": "두 상수 배율의 반례, 무작위 효과의 곱셈 법칙, 동일 청소율을 만드는 연속적인 매개변수 조합과 노출량의 엄격한 증가를 증명했다."
+    },
+    {
+      "id": "certificate131",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/population-pharmacokinetics-voriconazo-phar2022982981/certificate.json",
+      "note": "표 2의 개인차 제곱값, 1구획 흡수식과 동일 속도 극한, 총 노출 적분 및 염증 구간 경계를 검사했다."
+    },
+    {
+      "id": "analysis131",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB131Analysis_v1.0.0.md",
+      "note": "식 (6)과 (7)에 인쇄된 상수 지수는 표 2의 대표값을 재현하지 못한다. 식 (1)의 개인별 무작위 효과로 복원하면 염증 지표가 높을 때 같은 개인의 총 노출량이 증가하되 개인 간 순서는 뒤집힐 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원본 추정 코드와 개인별 잔차·흡수 자료로 농도 분포 및 예측 확률을 다시 계산해야 한다. 표 2의 재표집 구간은 염증 효과 0도 포함한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2022.982981",
+    "upstream_url": "https://doi.org/10.3389/fphar.2022.982981",
+    "note": "식 (6)과 (7)에 인쇄된 상수 지수는 표 2의 대표값을 재현하지 못한다. 식 (1)의 개인별 무작위 효과로 복원하면 염증 지표가 높을 때 같은 개인의 총 노출량이 증가하되 개인 간 순서는 뒤집힐 수 있다. docs/TrackB131Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "population-pharmacokinetics-voriconazo-phar2022982981",
+    "module": "InflammationVariance",
+    "bucket": "drug_pharma",
+    "title": "보리코나졸 혈중농도의 개인차와 염증",
+    "reference": "Eqs. (1)–(9), Table 2, final population model",
+    "question_ko": "염증 지표와 개인차가 보리코나졸 농도의 변동과 예측에 미치는 영향은 무엇인가?",
+    "assumptions_and_target": "First-order absorption and elimination, CRP≥0, exponential individual effects and residual noise. Distinguish numerical exponents from distributional variance, relative exposure and concentration uncertainty with the original population.",
+    "eq": [
+      "Pᵢ=P̂ exp ηᵢ",
+      "CL=4.34 exp(−0.135 CRP/43.6) exp(1.01)",
+      "V=97.4 exp(0.0973), ka=1.1, F=.951"
+    ],
+    "pinned": {
+      "open_question": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration.",
+      "mathematical_statement": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration.",
+      "equations": [],
+      "source": {
+        "citation": "Zhiwen Jiang et al. (2022), Population pharmacokinetics of voriconazole and initial dosage optimization in patients with talaromycosis, Frontiers in pharmacology",
+        "authors": [
+          "Zhiwen Jiang",
+          "Yinyi Wei",
+          "Weie Huang",
+          "Bingkun Li",
+          "Siru Zhou"
+        ],
+        "year": 2022,
+        "doi": "10.3389/fphar.2022.982981",
+        "arxiv": null,
+        "url": "https://doi.org/10.3389/fphar.2022.982981",
+        "target_ref": "Frontiers in pharmacology · PMID:36225581"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administration.",
+          "label_ko": "[약리] 미해결 목표: The high variability and unpredictability of the plasma concentration of voriconazole (VRC) pose a major challenge for clinical administrati",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.3389/fphar.2022.982981 (Frontiers in pharmacology · PMID:36225581). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "61db704524d538761ffd56c7860e1ca80b662521c5bf666ccb158911b9880902",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9549404.1/PMC9549404.1.xml",
+    "source": "PMC9549404",
+    "citations": 19
+  }
+}
