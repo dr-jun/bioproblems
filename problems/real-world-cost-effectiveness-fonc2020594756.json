@@ -1,0 +1,138 @@
+{
+  "id": "real-world-cost-effectiveness-fonc2020594756",
+  "title": "Real-World Cost-Effectiveness Analysis of Gemcitabine and Cisplatin Compared to Docetaxel and Cisplatin Plus Fluorouracil Induction Chemotherapy in Locoregionally Advanced Nasopharyngeal Carcinoma",
+  "title_ko": "비인두암 병용요법의 질병 상태별 비용효과",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Jiangping Yang et al. (2020), Real-World Cost-Effectiveness Analysis of Gemcitabine and Cisplatin Compared to Docetaxel and Cisplatin Plus Fluorouracil Induction Chemotherapy in Locoregionally Advanced Nasopharyngeal Carcinoma, Frontiers in",
+    "authors": [
+      "Jiangping Yang",
+      "Jiaqi Han",
+      "Jinlan He",
+      "Baofeng Duan",
+      "Qiheng Gou"
+    ],
+    "year": 2020,
+    "doi": "10.3389/fonc.2020.594756",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fonc.2020.594756",
+    "target_ref": "Frontiers in oncology · PMID:33425747 · PMC7786365 · Model structure and Base-Case Analysis, Table 4"
+  },
+  "biological_context": "Addition of gemcitabine and cisplatin (GP) or docetaxel and cisplatin plus fluorouracil (TPF) to concurrent chemoradiotherapy (CCRT) signiﬁcantly improved survival in locoregionally advanced nasopharyngeal carcinoma (NPC). However, an economic evaluation of these regimens remains unknown.",
+  "biological_context_ko": "10년간 GP는 TPF보다 3,821.99달러가 더 들고 생존년은 0.67, 질보정생존년은 0.42 늘어난다. 질보정생존년당 9,099.98달러로 논문의 기준 31,008.16달러보다 낮다.",
+  "mathematical_statement": "A comprehensive Markov model was developed to evaluate the health and economic outcomes of GP versus TPF regimen for patients with locoregionally advanced NPC.",
+  "equations": [
+    "Base-Case Analysis, Table 4. ICER=(37368.55−33546.56)/(5.66−5.24). Total cost and effect are sums of DFS and PD components."
+  ],
+  "open_question": "However, an economic evaluation of these regimens remains unknown.",
+  "open_question_ko": "국소 진행 비인두암에서 두 항암 병용요법의 질병 상태별 비용과 생존 이득을 합치면 어느 쪽이 유리한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "지불한도 0에서 총비용 기준 TPF가 GP보다 저렴하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NasopharynxStateTotals.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NasopharynxStateTotals.lean"
+    ],
+    "certificate_script": "certificates/real-world-cost-effectiveness-fonc2020594756/verify.py",
+    "certificate_json": "certificates/real-world-cost-effectiveness-fonc2020594756/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, an economic evaluation of these regimens remains unknown.",
+      "label_ko": "국소 진행 비인두암에서 두 항암 병용요법의 질병 상태별 비용과 생존 이득을 합치면 어느 쪽이 유리한가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800BAnalysis_v1.0.0.md",
+      "note": "10년간 GP는 TPF보다 3,821.99달러가 더 들고 생존년은 0.67, 질보정생존년은 0.42 늘어난다. 질보정생존년당 9,099.98달러로 논문의 기준 31,008.16달러보다 낮다. "
+    },
+    {
+      "id": "formal20261222T1800B",
+      "parent": "root",
+      "label": "NasopharynxStateTotals",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NasopharynxStateTotals.lean",
+      "note": "무질병과 진행 상태의 순편익 합산, 두 상태 및 전체의 비용효과 경계와 동률, 논문 기준에서의 우위를 증명했다."
+    },
+    {
+      "id": "check20261222T1800B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/real-world-cost-effectiveness-fonc2020594756/verify.py",
+      "note": "두 요법에서 상태별 비용·생존년·질보정생존년의 합을 각각 대조하고 생존년당 및 질보정생존년당 비용비를 센트 단위로 복원했다."
+    },
+    {
+      "id": "analysis20261222T1800B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800BAnalysis_v1.0.0.md",
+      "note": "10년간 GP는 TPF보다 3,821.99달러가 더 들고 생존년은 0.67, 질보정생존년은 0.42 늘어난다. 질보정생존년당 9,099.98달러로 논문의 기준 31,008.16달러보다 낮다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fonc.2020.594756",
+    "upstream_url": "https://doi.org/10.3389/fonc.2020.594756",
+    "note": "10년간 GP는 TPF보다 3,821.99달러가 더 들고 생존년은 0.67, 질보정생존년은 0.42 늘어난다. 질보정생존년당 9,099.98달러로 논문의 기준 31,008.16달러보다 낮다. docs/TrackB20261222T1800BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jiangping Yang et al. (2020), Real-World Cost-Effectiveness Analysis of Gemcitabine and Cisplatin Compared to Docetaxel and Cisplatin Plus Fluorouracil Induction Chemotherapy in Locoregionally Advanced Nasopharyngeal Carcinoma, Frontiers in",
+      "authors": [
+        "Jiangping Yang",
+        "Jiaqi Han",
+        "Jinlan He",
+        "Baofeng Duan",
+        "Qiheng Gou"
+      ],
+      "year": 2020,
+      "doi": "10.3389/fonc.2020.594756",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fonc.2020.594756",
+      "target_ref": "Frontiers in oncology · PMID:33425747"
+    },
+    "original_question": "However, an economic evaluation of these regimens remains unknown.",
+    "original_statement": "A comprehensive Markov model was developed to evaluate the health and economic outcomes of GP versus TPF regimen for patients with locoregionally advanced NPC.",
+    "location": "PMC7786365 · Model structure and Base-Case Analysis, Table 4",
+    "scope": "10년 마르코프 모형의 두 요법과 질병 없는 상태·진행 상태에 대해 비용과 생존년 및 질보정생존년의 합산, 비용효과비와 31008.16 달러 경계를 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7786365/",
+    "source_sha256": "abc0c967a251b6efe7446bb983332d265146aedb1b69e4a7fe4b791aa86b55f3",
+    "impact": {
+      "citations": 18,
+      "url": "https://europepmc.org/article/MED/33425747"
+    },
+    "analysis": "docs/TrackB20261222T1800BAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "무질병과 진행 상태의 순편익 합산, 두 상태 및 전체의 비용효과 경계와 동률, 논문 기준에서의 우위를 증명했다.",
+    "certificate_scope": "두 요법에서 상태별 비용·생존년·질보정생존년의 합을 각각 대조하고 생존년당 및 질보정생존년당 비용비를 센트 단위로 복원했다.",
+    "study_type": "기존 마르코프 연구의 상태별 총량과 경제성 판정을 재검증했다.",
+    "reasoning": "10년간 GP는 TPF보다 3,821.99달러가 더 들고 생존년은 0.67, 질보정생존년은 0.42 늘어난다. 질보정생존년당 9,099.98달러로 논문의 기준 31,008.16달러보다 낮다."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "cost-effectiveness-sacituzumab-govitec-12913023097286",
+  "title": "Cost-effectiveness of sacituzumab govitecan versus chemotherapy in patients with relapsed or refractory metastatic triple-negative breast cancer",
+  "title_ko": "삼중음성 유방암 치료비와 가격 인하 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Jiao Xie et al. (2023), Cost-effectiveness of sacituzumab govitecan versus chemotherapy in patients with relapsed or refractory metastatic triple-negative breast cancer, BMC health services research",
+    "authors": [
+      "Jiao Xie",
+      "SiNi Li",
+      "YaMin Li",
+      "JianHe Li"
+    ],
+    "year": 2023,
+    "doi": "10.1186/s12913-023-09728-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12913-023-09728-6",
+    "target_ref": "BMC health services research · PMID:37386633 · PMC10308729 · Base-case analysis, Table 2, supplementary eTable 4"
+  },
+  "biological_context": "The effectiveness of sacituzumab govitecan for metastatic triple-negative breast cancer (TNBC) has been reported in recent research, however, the value of the effectiveness and cost of sacituzumab govitecan is still unclear. A microsimulation model was developed using data from the ASCENT trial to assess the cost-effectiveness of sacituzumab govitecan for patients with relapsed or refractory metastatic TNBC over a lifetime.",
+  "biological_context_ko": "표 2에서는 두 집단 모두 기준을 넘는 추가 비용이 든다. 부록의 열 가지 가정 중 약가 80% 인하 때만 순편익 차이가 양수다. 원문 식 1은 감소하는 생존함수에서 음의 전이확률을 만든다.",
+  "mathematical_statement": "The effectiveness of sacituzumab govitecan for metastatic triple-negative breast cancer (TNBC) has been reported in recent research, however, the value of the effectiveness and cost of sacituzumab govitecan is still unclear.",
+  "equations": [
+    "Clinical data inputs, Eqs. (1)–(3). Printed Eq. (1) uses 1−S(t−u)/S(t), S(t)=1/(1+(t/λ)^γ). Conditional event probability is 1−S(t)/S(t−u)."
+  ],
+  "open_question": "The effectiveness of sacituzumab govitecan for metastatic triple-negative breast cancer (TNBC) has been reported in recent research, however, the value of the effectiveness and cost of sacituzumab govitecan is still unclear.",
+  "open_question_ko": "삼중음성 유방암에서 사시투주맙 고비테칸과 단일 항암제의 비용과 효과를 어떻게 비교할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "지불한도 0에서는 전체 집단의 표준 항암제 비용이 더 낮다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TripleNegativePricing.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TripleNegativePricing.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-sacituzumab-govitec-12913023097286/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-sacituzumab-govitec-12913023097286/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The effectiveness of sacituzumab govitecan for metastatic triple-negative breast cancer (TNBC) has been reported in recent research, however, the value of the effectiveness and cost of sacituzumab govitecan is still unclear.",
+      "label_ko": "삼중음성 유방암에서 사시투주맙 고비테칸과 단일 항암제의 비용과 효과를 어떻게 비교할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800BAnalysis_v1.0.0.md",
+      "note": "표 2에서는 두 집단 모두 기준을 넘는 추가 비용이 든다. 부록의 열 가지 가정 중 약가 80% 인하 때만 순편익 차이가 양수다. 원문 식 1은 감소하는 생존함수에서 음의 전이확률을 만든다. 인쇄된 전이식과 실제 프로그램의 일치 여부가 불명확하다. 보정한 생존함수에서 원래 두 집단의 10년 상태별 비용과 효과가 재현되는지 확인해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "인쇄된 전이식과 실제 프로그램의 일치 여부가 불명확하다. 보정한 생존함수에서 원래 두 집단의 10년 상태별 비용과 효과가 재현되는지 확인해야 한다."
+    },
+    {
+      "id": "formal20261222T1800B",
+      "parent": "root",
+      "label": "TripleNegativePricing",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TripleNegativePricing.lean",
+      "note": "두 집단과 열 가지 시나리오의 모든 지불한도, 손익분기 절감액, 식 1의 음수 반례·보정식·연속 구간 결합, 식 2의 척도 해석을 증명했다."
+    },
+    {
+      "id": "check20261222T1800B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-sacituzumab-govitec-12913023097286/verify.py",
+      "note": "두 집단 생존년과 비용·효과, 부록 시나리오의 판정과 반올림 범위, 전이확률 분자·분모의 방향과 척도 반례를 검산했다."
+    },
+    {
+      "id": "analysis20261222T1800B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800BAnalysis_v1.0.0.md",
+      "note": "표 2에서는 두 집단 모두 기준을 넘는 추가 비용이 든다. 부록의 열 가지 가정 중 약가 80% 인하 때만 순편익 차이가 양수다. 원문 식 1은 감소하는 생존함수에서 음의 전이확률을 만든다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12913-023-09728-6",
+    "upstream_url": "https://doi.org/10.1186/s12913-023-09728-6",
+    "note": "표 2에서는 두 집단 모두 기준을 넘는 추가 비용이 든다. 부록의 열 가지 가정 중 약가 80% 인하 때만 순편익 차이가 양수다. 원문 식 1은 감소하는 생존함수에서 음의 전이확률을 만든다. docs/TrackB20261222T1800BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jiao Xie et al. (2023), Cost-effectiveness of sacituzumab govitecan versus chemotherapy in patients with relapsed or refractory metastatic triple-negative breast cancer, BMC health services research",
+      "authors": [
+        "Jiao Xie",
+        "SiNi Li",
+        "YaMin Li",
+        "JianHe Li"
+      ],
+      "year": 2023,
+      "doi": "10.1186/s12913-023-09728-6",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12913-023-09728-6",
+      "target_ref": "BMC health services research · PMID:37386633"
+    },
+    "original_question": "The effectiveness of sacituzumab govitecan for metastatic triple-negative breast cancer (TNBC) has been reported in recent research, however, the value of the effectiveness and cost of sacituzumab govitecan is still unclear.",
+    "original_statement": "The effectiveness of sacituzumab govitecan for metastatic triple-negative breast cancer (TNBC) has been reported in recent research, however, the value of the effectiveness and cost of sacituzumab govitecan is still unclear.",
+    "location": "PMC10308729 · Base-case analysis, Table 2, supplementary eTable 4",
+    "scope": "미국 기준 15만 달러로 전체와 뇌전이 없는 집단의 비용, 생존년, 질보정생존년을 비교하고 네 시나리오의 열 가지 변형과 가격 인하 경계를 대조한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308729/",
+    "source_sha256": "32d0b5215212453db49aa267d8c22004b64cba9ebae1fd2ab31fed5d823c312e",
+    "impact": {
+      "citations": 17,
+      "url": "https://europepmc.org/article/MED/37386633"
+    },
+    "analysis": "docs/TrackB20261222T1800BAnalysis_v1.0.0.md",
+    "remaining": "인쇄된 전이식과 실제 프로그램의 일치 여부가 불명확하다. 보정한 생존함수에서 원래 두 집단의 10년 상태별 비용과 효과가 재현되는지 확인해야 한다.",
+    "formal_scope": "두 집단과 열 가지 시나리오의 모든 지불한도, 손익분기 절감액, 식 1의 음수 반례·보정식·연속 구간 결합, 식 2의 척도 해석을 증명했다.",
+    "certificate_scope": "두 집단 생존년과 비용·효과, 부록 시나리오의 판정과 반올림 범위, 전이확률 분자·분모의 방향과 척도 반례를 검산했다.",
+    "study_type": "원문 전이식에 대한 반례와 보정이다. 집계표의 순편익 비교는 해결했고 연구의 전체 경제성은 부분 해결이다.",
+    "reasoning": "표 2에서는 두 집단 모두 기준을 넘는 추가 비용이 든다. 부록의 열 가지 가정 중 약가 80% 인하 때만 순편익 차이가 양수다. 원문 식 1은 감소하는 생존함수에서 음의 전이확률을 만든다."
+  }
+}
