@@ -1,0 +1,163 @@
+{
+  "id": "engineering-morphogenesis-cell-clusters-diff-240706295",
+  "title": "Engineering morphogenesis of cell clusters with differentiable programming",
+  "title_ko": "오가노이드에서 위치별 세포 분열을 고르게 만드는 조건",
+  "discipline": "development",
+  "cross_disciplines": [
+    "epidemiology",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Ramya Deshpande et al. (2024), Engineering morphogenesis of cell clusters with differentiable programming, arXiv:2407.06295",
+    "authors": [
+      "Ramya Deshpande",
+      "Francesco Mottes",
+      "Ariana-Dalia Vlad",
+      "Michael P. Brenner",
+      "Alma dal Co"
+    ],
+    "year": 2024,
+    "doi": "10.1038/s43588-025-00851-4",
+    "arxiv": "2407.06295",
+    "url": "https://arxiv.org/abs/2407.06295",
+    "target_ref": "arXiv:2407.06295 (q-bio.CB, cs.LG) · 2407.06295 · Balancing cell types and spatially uniform growth, division probability and CV loss"
+  },
+  "biological_context": "Understanding the rules underlying organismal development is a major unsolved problem in biology. Each cell in a developing organism responds to signals in its local environment by dividing, excreting, consuming, or reorganizing, yet how these individual actions coordinate over a macroscopic number of cells to grow complex structures with exquisite functionality is unknown.",
+  "biological_context_ko": "외부 신호가 거리 제곱에 반비례할 때 고른 분열 확률을 만드는 내부 출력은 거리 제곱에 비례한다. 총 세포 수가 홀수이면 두 종류의 수 차이를 0으로 만들 수 없다.",
+  "mathematical_statement": "Here we use recent advances in automatic differentiation to discover local interaction rules and genetic networks that yield emergent, systems-level characteristics in a model of development. Each cell has an internal genetic network that is used to make decisions based on the cell's local environment.",
+  "equations": [
+    "dᵢ=cgᵢ/rᵢ², pᵢ=dᵢ/Σdⱼ, CV²=NΣ(pᵢ−1/N)²"
+  ],
+  "open_question": "Understanding the rules underlying organismal development is a major unsolved problem in biology.",
+  "open_question_ko": "다세포 발생 과정에서 세포별 국소 규칙은 어떻게 세포 종류의 비율과 조직의 고른 성장을 만들어 내는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "동일한 분열 성향 2를 가진 두 세포의 편차 제곱합은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OrganoidRadial.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OrganoidRadial.lean"
+    ],
+    "certificate_script": "certificates/engineering-morphogenesis-cell-clusters-diff-240706295/verify.py",
+    "certificate_json": "certificates/engineering-morphogenesis-cell-clusters-diff-240706295/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Understanding the rules underlying organismal development is a major unsolved problem in biology.",
+      "label_ko": "다세포 발생 과정에서 세포별 국소 규칙은 어떻게 세포 종류의 비율과 조직의 고른 성장을 만들어 내는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB142Analysis_v1.0.0.md",
+      "note": "외부 신호가 거리 제곱에 반비례할 때 고른 분열 확률을 만드는 내부 출력은 거리 제곱에 비례한다. 총 세포 수가 홀수이면 두 종류의 수 차이를 0으로 만들 수 없다. 국소 신호만을 사용하는 동적 유전자 회로가 발생 궤적 내내 목표를 구현하는지와 실제 오가노이드 모양의 재현성이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "국소 신호만을 사용하는 동적 유전자 회로가 발생 궤적 내내 목표를 구현하는지와 실제 오가노이드 모양의 재현성이 남는다."
+    },
+    {
+      "id": "formal142",
+      "parent": "root",
+      "label": "OrganoidRadial",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OrganoidRadial.lean",
+      "note": "세포 수 차이의 최적 하한과 달성, 분산이 0인 조건, 반지름 보상 법칙과 분열 확률의 제곱편차 합을 증명했다."
+    },
+    {
+      "id": "check142",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/engineering-morphogenesis-cell-clusters-diff-240706295/verify.py",
+      "note": "확률 정규화, 공통 배율의 소거, 세포 3개의 변동계수와 작은 집단의 홀짝 하한을 대조했다."
+    },
+    {
+      "id": "analysis142",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB142Analysis_v1.0.0.md",
+      "note": "외부 신호가 거리 제곱에 반비례할 때 고른 분열 확률을 만드는 내부 출력은 거리 제곱에 비례한다. 총 세포 수가 홀수이면 두 종류의 수 차이를 0으로 만들 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2407.06295",
+    "upstream_url": "https://arxiv.org/abs/2407.06295",
+    "note": "외부 신호가 거리 제곱에 반비례할 때 고른 분열 확률을 만드는 내부 출력은 거리 제곱에 비례한다. 총 세포 수가 홀수이면 두 종류의 수 차이를 0으로 만들 수 없다. docs/TrackB142Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ramya Deshpande et al. (2024), Engineering morphogenesis of cell clusters with differentiable programming, arXiv:2407.06295",
+      "authors": [
+        "Ramya Deshpande",
+        "Francesco Mottes",
+        "Ariana-Dalia Vlad",
+        "Michael P. Brenner",
+        "Alma dal Co"
+      ],
+      "year": 2024,
+      "doi": "10.1038/s43588-025-00851-4",
+      "arxiv": "2407.06295",
+      "url": "https://arxiv.org/abs/2407.06295",
+      "target_ref": "arXiv:2407.06295 (q-bio.CB, cs.LG)"
+    },
+    "original_question": "Understanding the rules underlying organismal development is a major unsolved problem in biology.",
+    "original_statement": "Here we use recent advances in automatic differentiation to discover local interaction rules and genetic networks that yield emergent, systems-level characteristics in a model of development. Each cell has an internal genetic network that is used to make decisions based on the cell's local environment.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Understanding the rules underlying organismal development is a major unsolved problem in biology.",
+        "label_ko": "[발달] 원 논문 미해결 목표: Understanding the rules underlying organismal development is a major unsolved problem in biology.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2407.06295 (arXiv:2407.06295 (q-bio.CB, cs.LG)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "2407.06295 · Balancing cell types and spatially uniform growth, division probability and CV loss",
+    "scope": "세포 수 보존·홀짝, 양의 반지름·비음수 분열 성향, 시간별 제어와 실제 다세포 발생을 구분한다.",
+    "bucket": "stem_cell",
+    "full_text": "https://arxiv.org/src/2407.06295",
+    "source_sha256": "cf89e729af210f3eb8195309d2df8aa91188d36aa69f8fd306f0cdddb11e5ec2",
+    "impact": {
+      "citations": 16,
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2407.06295"
+    },
+    "analysis": "docs/TrackB142Analysis_v1.0.0.md",
+    "remaining": "국소 신호만을 사용하는 동적 유전자 회로가 발생 궤적 내내 목표를 구현하는지와 실제 오가노이드 모양의 재현성이 남는다.",
+    "formal_scope": "세포 수 차이의 최적 하한과 달성, 분산이 0인 조건, 반지름 보상 법칙과 분열 확률의 제곱편차 합을 증명했다.",
+    "certificate_scope": "확률 정규화, 공통 배율의 소거, 세포 3개의 변동계수와 작은 집단의 홀짝 하한을 대조했다.",
+    "study_type": "원문 손실함수의 전역 최솟값과 달성 조건",
+    "reasoning": "외부 신호가 거리 제곱에 반비례할 때 고른 분열 확률을 만드는 내부 출력은 거리 제곱에 비례한다. 총 세포 수가 홀수이면 두 종류의 수 차이를 0으로 만들 수 없다."
+  }
+}

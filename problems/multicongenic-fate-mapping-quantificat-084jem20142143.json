@@ -1,0 +1,160 @@
+{
+  "id": "multicongenic-fate-mapping-quantificat-084jem20142143",
+  "title": "Multicongenic fate mapping quantification of dynamics of thymus colonization",
+  "title_ko": "흉선으로 들어오는 혈액 전구세포의 자리 수",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Natalia Ziętara et al. (2015), Multicongenic fate mapping quantification of dynamics of thymus colonization, The Journal of experimental medicine",
+    "authors": [
+      "Natalia Ziętara",
+      "Marcin Łyszkiewicz",
+      "Jacek Puchałka",
+      "Katrin Witzlau",
+      "Annika Reinhardt"
+    ],
+    "year": 2015,
+    "doi": "10.1084/jem.20142143",
+    "arxiv": null,
+    "url": "https://doi.org/10.1084/jem.20142143",
+    "target_ref": "The Journal of experimental medicine · PMID:26347471 · PMC4577840 · Quantification of intrathymic niches and Statistical analysis, missing-tag simulation"
+  },
+  "biological_context": "Postnatal T cell development depends on continuous colonization of the thymus by BM-derived T lineage progenitors. Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+  "biological_context_ko": "독립 점유 모형에서 누락된 표지 수의 평균은 자리 수가 늘면 엄격히 감소한다. 모의실험의 연속 5회 무검출은 가능한 자리 수의 상한을 증명하지 못한다.",
+  "mathematical_statement": "Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+  "equations": [
+    "E[Mₙ]=Σᵢ(1−pᵢ)ⁿ, E[binom(Mₙ,j)]=Σ_{|A|=j}(1−Σᵢ∈A pᵢ)ⁿ"
+  ],
+  "open_question": "Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+  "open_question_ko": "얼마나 많은 혈액 전구세포가 흉선에 자리를 잡으며, 이 과정은 어떻게 조절되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "같은 비율의 두 표지가 두 자리를 독립적으로 채우면 누락된 종류 수의 평균은 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SeedingOccupancy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SeedingOccupancy.lean"
+    ],
+    "certificate_script": "certificates/multicongenic-fate-mapping-quantificat-084jem20142143/verify.py",
+    "certificate_json": "certificates/multicongenic-fate-mapping-quantificat-084jem20142143/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+      "label_ko": "얼마나 많은 혈액 전구세포가 흉선에 자리를 잡으며, 이 과정은 어떻게 조절되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB142Analysis_v1.0.0.md",
+      "note": "독립 점유 모형에서 누락된 표지 수의 평균은 자리 수가 늘면 엄격히 감소한다. 모의실험의 연속 5회 무검출은 가능한 자리 수의 상한을 증명하지 못한다. 정착 기전, 표지별 정착 확률의 차이, 검출 오차와 반복 주입에 의한 실제 자리 수 변화가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "정착 기전, 표지별 정착 확률의 차이, 검출 오차와 반복 주입에 의한 실제 자리 수 변화가 남는다."
+    },
+    {
+      "id": "formal142",
+      "parent": "root",
+      "label": "SeedingOccupancy",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SeedingOccupancy.lean",
+      "note": "평균의 엄격한 단조성, 서로 다른 두 표지 누락의 비양의 공분산, 유한 모멘트에 의한 분포 결정과 조기 종료 확률의 양성을 증명했다."
+    },
+    {
+      "id": "check142",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multicongenic-fate-mapping-quantificat-084jem20142143/verify.py",
+      "note": "세 표지의 불균등 혼합에서 1–5개 자리를 전수 열거하고 누락수 분포의 이항 모멘트 공식과 평균, 조합 수를 대조했다."
+    },
+    {
+      "id": "analysis142",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB142Analysis_v1.0.0.md",
+      "note": "독립 점유 모형에서 누락된 표지 수의 평균은 자리 수가 늘면 엄격히 감소한다. 모의실험의 연속 5회 무검출은 가능한 자리 수의 상한을 증명하지 못한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1084/jem.20142143",
+    "upstream_url": "https://doi.org/10.1084/jem.20142143",
+    "note": "독립 점유 모형에서 누락된 표지 수의 평균은 자리 수가 늘면 엄격히 감소한다. 모의실험의 연속 5회 무검출은 가능한 자리 수의 상한을 증명하지 못한다. docs/TrackB142Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Natalia Ziętara et al. (2015), Multicongenic fate mapping quantification of dynamics of thymus colonization, The Journal of experimental medicine",
+      "authors": [
+        "Natalia Ziętara",
+        "Marcin Łyszkiewicz",
+        "Jacek Puchałka",
+        "Katrin Witzlau",
+        "Annika Reinhardt"
+      ],
+      "year": 2015,
+      "doi": "10.1084/jem.20142143",
+      "arxiv": null,
+      "url": "https://doi.org/10.1084/jem.20142143",
+      "target_ref": "The Journal of experimental medicine · PMID:26347471"
+    },
+    "original_question": "Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+    "original_statement": "Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+        "label_ko": "[줄기세포] 미해결 목표: Both quantitative parameters and the mechanisms of thymus seeding remain poorly understood.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1084/jem.20142143 (The Journal of experimental medicine · PMID:26347471). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC4577840 · Quantification of intrathymic niches and Statistical analysis, missing-tag simulation",
+    "scope": "표지 빈도에 비례한 독립 점유, 표지 누락수의 분포와 반복 표집 종료 기준, 40개 미만 검출 기준 및 실제 흉선 정착 기전을 구분한다.",
+    "bucket": "stem_cell",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4577840.1/PMC4577840.1.xml",
+    "source_sha256": "6981e72208172556e65f89402da190cd56a13e2535083cd9409f5ad0a3101af9",
+    "impact": {
+      "citations": 30,
+      "url": "https://europepmc.org/article/MED/26347471"
+    },
+    "analysis": "docs/TrackB142Analysis_v1.0.0.md",
+    "remaining": "정착 기전, 표지별 정착 확률의 차이, 검출 오차와 반복 주입에 의한 실제 자리 수 변화가 남는다.",
+    "formal_scope": "평균의 엄격한 단조성, 서로 다른 두 표지 누락의 비양의 공분산, 유한 모멘트에 의한 분포 결정과 조기 종료 확률의 양성을 증명했다.",
+    "certificate_scope": "세 표지의 불균등 혼합에서 1–5개 자리를 전수 열거하고 누락수 분포의 이항 모멘트 공식과 평균, 조합 수를 대조했다.",
+    "study_type": "기존 모의실험을 대체할 수 있는 유한 분포식과 종료 조건 감사",
+    "reasoning": "독립 점유 모형에서 누락된 표지 수의 평균은 자리 수가 늘면 엄격히 감소한다. 모의실험의 연속 5회 무검출은 가능한 자리 수의 상한을 증명하지 못한다."
+  }
+}

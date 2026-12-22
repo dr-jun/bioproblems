@@ -1,0 +1,156 @@
+{
+  "id": "topological-approximate-bayesian-compu-210811640",
+  "title": "Topological Approximate Bayesian Computation for Parameter Inference of an Angiogenesis Model",
+  "title_ko": "종양 혈관 영상에서 유도 신호를 구별하는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Thomas Thorne et al. (2021), Topological Approximate Bayesian Computation for Parameter Inference of an Angiogenesis Model, arXiv (q-bio.QM, stat.ME)",
+    "authors": [
+      "Thomas Thorne",
+      "Paul D. W. Kirk",
+      "Heather A. Harrington"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2108.11640",
+    "url": "https://arxiv.org/abs/2108.11640",
+    "target_ref": "arXiv:2108.11640 (q-bio.QM, stat.ME) · 2108.11640 · Anderson–Chaplain model, Eq e:persist, TABC"
+  },
+  "biological_context": "Inferring the parameters of models describing biological systems is an important problem in the reverse engineering of the mechanisms underlying these systems. Much work has focused on parameter inference of stochastic and ordinary differential equation models using Approximate Bayesian Computation (ABC).",
+  "biological_context_ko": "고정 등간격 격자에 가우스 함숫값을 저장하면, 두 그림을 합쳐 각 축에서 서로 다른 좌표가 50개 이하일 때 영상으로 원래의 가중 점 집합을 유일하게 구별할 수 있다.",
+  "mathematical_statement": "Much work has focused on parameter inference of stochastic and ordinary differential equation models using Approximate Bayesian Computation (ABC).",
+  "equations": [
+    "f(x,y)=Σg(b,p)h(x,y;b,p), h∝exp(−((x−b)²+(y−p)²)/2)"
+  ],
+  "open_question": "While there is some recent work on inference in spatial models, this remains an open problem.",
+  "open_question_ko": "종양 혈관처럼 공간 무늬를 만드는 모형의 매개변수를 관측 영상으로부터 어떻게 추정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "가우스 지수부는 중심점 (2,3)에서 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VesselMoments.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VesselMoments.lean"
+    ],
+    "certificate_script": "certificates/topological-approximate-bayesian-compu-210811640/verify.py",
+    "certificate_json": "certificates/topological-approximate-bayesian-compu-210811640/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While there is some recent work on inference in spatial models, this remains an open problem.",
+      "label_ko": "종양 혈관처럼 공간 무늬를 만드는 모형의 매개변수를 관측 영상으로부터 어떻게 추정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB142Analysis_v1.0.0.md",
+      "note": "고정 등간격 격자에 가우스 함숫값을 저장하면, 두 그림을 합쳐 각 축에서 서로 다른 좌표가 50개 이하일 때 영상으로 원래의 가중 점 집합을 유일하게 구별할 수 있다. 실제 여과와 픽셀 구현에서의 안정성, 서로 다른 혈관망의 위상 요약 충돌, 두 이동계수의 사후분포 식별이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 여과와 픽셀 구현에서의 안정성, 서로 다른 혈관망의 위상 요약 충돌, 두 이동계수의 사후분포 식별이 남는다."
+    },
+    {
+      "id": "formal142",
+      "parent": "root",
+      "label": "VesselMoments",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VesselMoments.lean",
+      "note": "가우스 함수의 지수 분해, 좌표 지수화의 단사성, 모든 유한 크기에서 두 축의 모멘트로부터 계수 복원을 증명했다."
+    },
+    {
+      "id": "check142",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/topological-approximate-bayesian-compu-210811640/verify.py",
+      "note": "가우스 표본의 이웃 비율, 2·3개 점의 반데르몽드 행렬식과 중복 좌표 퇴화를 확인했다."
+    },
+    {
+      "id": "analysis142",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB142Analysis_v1.0.0.md",
+      "note": "고정 등간격 격자에 가우스 함숫값을 저장하면, 두 그림을 합쳐 각 축에서 서로 다른 좌표가 50개 이하일 때 영상으로 원래의 가중 점 집합을 유일하게 구별할 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2108.11640",
+    "upstream_url": "https://arxiv.org/abs/2108.11640",
+    "note": "고정 등간격 격자에 가우스 함숫값을 저장하면, 두 그림을 합쳐 각 축에서 서로 다른 좌표가 50개 이하일 때 영상으로 원래의 가중 점 집합을 유일하게 구별할 수 있다. docs/TrackB142Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Thomas Thorne et al. (2021), Topological Approximate Bayesian Computation for Parameter Inference of an Angiogenesis Model, arXiv (q-bio.QM, stat.ME)",
+      "authors": [
+        "Thomas Thorne",
+        "Paul D. W. Kirk",
+        "Heather A. Harrington"
+      ],
+      "year": 2021,
+      "doi": null,
+      "arxiv": "2108.11640",
+      "url": "https://arxiv.org/abs/2108.11640",
+      "target_ref": "arXiv:2108.11640 (q-bio.QM, stat.ME)"
+    },
+    "original_question": "While there is some recent work on inference in spatial models, this remains an open problem.",
+    "original_statement": "Much work has focused on parameter inference of stochastic and ordinary differential equation models using Approximate Bayesian Computation (ABC).",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "While there is some recent work on inference in spatial models, this remains an open problem.",
+        "label_ko": "[종양] 미해결 목표: While there is some recent work on inference in spatial models, this remains an open problem.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://arxiv.org/abs/2108.11640 (arXiv:2108.11640 (q-bio.QM, stat.ME)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "2108.11640 · Anderson–Chaplain model, Eq e:persist, TABC",
+    "scope": "201×201 격자, 두 유도계수와 50×50 가우스 요약량, 이산화·거리·식별 및 실제 매개변수 추정을 구분한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://arxiv.org/src/2108.11640",
+    "source_sha256": "876e2d3adf4a127cf9f610614b89b90666e0f30429a8cf6e7ec48827821bf3ec",
+    "impact": {
+      "citations": 15,
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2108.11640"
+    },
+    "analysis": "docs/TrackB142Analysis_v1.0.0.md",
+    "remaining": "실제 여과와 픽셀 구현에서의 안정성, 서로 다른 혈관망의 위상 요약 충돌, 두 이동계수의 사후분포 식별이 남는다.",
+    "formal_scope": "가우스 함수의 지수 분해, 좌표 지수화의 단사성, 모든 유한 크기에서 두 축의 모멘트로부터 계수 복원을 증명했다.",
+    "certificate_scope": "가우스 표본의 이웃 비율, 2·3개 점의 반데르몽드 행렬식과 중복 좌표 퇴화를 확인했다.",
+    "study_type": "기존 영상 요약의 조건부 역산 정리",
+    "reasoning": "고정 등간격 격자에 가우스 함숫값을 저장하면, 두 그림을 합쳐 각 축에서 서로 다른 좌표가 50개 이하일 때 영상으로 원래의 가중 점 집합을 유일하게 구별할 수 있다."
+  }
+}
