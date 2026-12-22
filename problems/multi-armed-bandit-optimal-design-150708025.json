@@ -1,0 +1,133 @@
+{
+  "id": "multi-armed-bandit-optimal-design-150708025",
+  "title": "Multi-armed Bandit Models for the Optimal Design of Clinical Trials: Benefits and Challenges",
+  "title_ko": "항암제 다군 시험에서 대조군을 보장하는 배정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Sofía S. Villar et al. (2015), Multi-armed Bandit Models for the Optimal Design of Clinical Trials: Benefits and Challenges, arXiv:1507.08025",
+    "authors": [
+      "Sofía S. Villar",
+      "Jack Bowden",
+      "James Wason"
+    ],
+    "year": 2015,
+    "doi": "10.1214/14-STS504",
+    "arxiv": "1507.08025",
+    "url": "https://arxiv.org/abs/1507.08025",
+    "target_ref": "arXiv:1507.08025 (stat.ME) · 1507.08025 · §§2–4, Controlled Gittins Index Approach and Tables 6–7"
+  },
+  "biological_context": "Multi-armed bandit problems (MABPs) are a special type of optimal control problem well suited to model resource allocation under uncertainty in a wide variety of contexts. Since the first publication of the optimal solution of the classic MABP by a dynamic index rule, the bandit literature quickly diversified and emerged as an active research topic.",
+  "biological_context_ko": "임상시험에서 대조군을 먼저 보장할 때 최적 배정의 재귀식과 기대 성공 수의 정확한 한계를 구했다. 저자가 제안한 배정법의 검정력 개선은 시험 규모와 검정법에 따라 달랐다.",
+  "mathematical_statement": "Multi-armed bandit problems (MABPs) are a special type of optimal control problem well suited to model resource allocation under uncertainty in a wide variety of contexts. Since the first publication of the optimal solution of the classic MABP by a dynamic index rule, the bandit literature quickly diversified and emerged as an active research topic.",
+  "equations": [
+    "pᵢ=(sᵢ+sᵢ₀)/(sᵢ+sᵢ₀+fᵢ+fᵢ₀), V*=sup E Σ dᵗ p_{Aₜ}"
+  ],
+  "open_question": "Multi-armed bandit problems (MABPs) are a special type of optimal control problem well suited to model resource allocation under uncertainty in a wide variety of contexts.",
+  "open_question_ko": "독립 베타 사전분포와 베르누이 반응에서 유한·할인 무한 시험의 최적 보상, 고정 대조군을 둔 저자의 신규 규칙에서 성공 수와 검정력의 관계를 평가한다. 동점과 잔여 인원을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "균일한 두 베타 사전분포와 환자 2명에서 적응 배정의 최적 기대 성공 수는 13/12다. 정해 둔 두 배정의 기댓값은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BanditControlReserve.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BanditControlReserve.lean"
+    ],
+    "certificate_script": "certificates/multi-armed-bandit-optimal-design-150708025/verify.py",
+    "certificate_json": "certificates/multi-armed-bandit-optimal-design-150708025/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-armed bandit problems (MABPs) are a special type of optimal control problem well suited to model resource allocation under uncertainty in a wide variety of contexts.",
+      "label_ko": "독립 베타 사전분포와 베르누이 반응에서 유한·할인 무한 시험의 최적 보상, 고정 대조군을 둔 저자의 신규 규칙에서 성공 수와 검정력의 관계를 평가한다. 동점과 잔여 인원을 포함한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "임상시험에서 대조군을 먼저 보장할 때 최적 배정의 재귀식과 기대 성공 수의 정확한 한계를 구했다. 저자가 제안한 배정법의 검정력 개선은 시험 규모와 검정법에 따라 달랐다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BanditControlReserve",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BanditControlReserve.lean",
+      "note": "베타 사후 평균의 보존, 한 단계 오차 전파, 유한 최대점 존재, 대조군 할당 비용과 귀무가설 등식"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-armed-bandit-optimal-design-150708025/verify.py",
+      "note": "작은 시험의 벨먼 재귀를 모든 배정에 적용하고 표 6·7의 귀무 평균, 성공 수 상한과 검정력 범위를 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "임상시험에서 대조군을 먼저 보장할 때 최적 배정의 재귀식과 기대 성공 수의 정확한 한계를 구했다. 저자가 제안한 배정법의 검정력 개선은 시험 규모와 검정법에 따라 달랐다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1507.08025",
+    "upstream_url": "https://arxiv.org/abs/1507.08025",
+    "note": "임상시험에서 대조군을 먼저 보장할 때 최적 배정의 재귀식과 기대 성공 수의 정확한 한계를 구했다. 저자가 제안한 배정법의 검정력 개선은 시험 규모와 검정법에 따라 달랐다. docs/TrackB155Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sofía S. Villar et al. (2015), Multi-armed Bandit Models for the Optimal Design of Clinical Trials: Benefits and Challenges, arXiv:1507.08025",
+      "authors": [
+        "Sofía S. Villar",
+        "Jack Bowden",
+        "James Wason"
+      ],
+      "year": 2015,
+      "doi": "10.1214/14-STS504",
+      "arxiv": "1507.08025",
+      "url": "https://arxiv.org/abs/1507.08025",
+      "target_ref": "arXiv:1507.08025 (stat.ME)"
+    },
+    "original_question": "Multi-armed bandit problems (MABPs) are a special type of optimal control problem well suited to model resource allocation under uncertainty in a wide variety of contexts.",
+    "original_statement": "Multi-armed bandit problems (MABPs) are a special type of optimal control problem well suited to model resource allocation under uncertainty in a wide variety of contexts. Since the first publication of the optimal solution of the classic MABP by a dynamic index rule, the bandit literature quickly diversified and emerged as an active research topic.",
+    "location": "1507.08025 · §§2–4, Controlled Gittins Index Approach and Tables 6–7",
+    "scope": "독립 베타 사전분포와 베르누이 반응에서 유한·할인 무한 시험의 최적 보상, 고정 대조군을 둔 저자의 신규 규칙에서 성공 수와 검정력의 관계를 평가한다. 동점과 잔여 인원을 포함한다.",
+    "source_sha256": "320fa11b496dabfbb91fb6ad17c09c2fedd8e7f9e551d1bb1fee926be233a555",
+    "full_text": "https://arxiv.org/abs/1507.08025",
+    "impact": {
+      "citations": 557,
+      "url": "https://openalex.org/W1916369423"
+    },
+    "analysis": "docs/TrackB155Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "베타 사후 평균의 보존, 한 단계 오차 전파, 유한 최대점 존재, 대조군 할당 비용과 귀무가설 등식",
+    "certificate_scope": "작은 시험의 벨먼 재귀를 모든 배정에 적용하고 표 6·7의 귀무 평균, 성공 수 상한과 검정력 범위를 확인했다.",
+    "study_type": "신규 제안인 대조군 고정 배정의 독립 분석과 기존 최적화 결과 재검증",
+    "reasoning": "임상시험에서 대조군을 먼저 보장할 때 최적 배정의 재귀식과 기대 성공 수의 정확한 한계를 구했다. 저자가 제안한 배정법의 검정력 개선은 시험 규모와 검정법에 따라 달랐다.",
+    "bucket": "drug_pharma"
+  }
+}

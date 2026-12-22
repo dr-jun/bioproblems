@@ -1,0 +1,137 @@
+{
+  "id": "hierarchical-bayesian-modelling-diseas-13023020016637",
+  "title": "Hierarchical Bayesian modelling of disease progression to inform clinical trial design in centronuclear myopathy",
+  "title_ko": "희귀 근육병 신약시험의 세 번 측정과 반응 판정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Eve Fouarge et al. (2021), Hierarchical Bayesian modelling of disease progression to inform clinical trial design in centronuclear myopathy, Orphanet journal of rare diseases",
+    "authors": [
+      "Eve Fouarge",
+      "Arnaud Monseur",
+      "Bruno Boulanger",
+      "Mélanie Annoussamy",
+      "Andreea M Seferian"
+    ],
+    "year": 2021,
+    "doi": "10.1186/s13023-020-01663-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13023-020-01663-7",
+    "target_ref": "Orphanet journal of rare diseases · PMID:33407688 · PMC7789189 · Bayesian disease progression model, formulas a–c, Figs. 2–4 and Sample size computation"
+  },
+  "biological_context": "Centronuclear myopathies are severe rare congenital diseases. The clinical variability and genetic heterogeneity of these myopathies result in major challenges in clinical trial design.",
+  "biological_context_ko": "세 방문의 예측 꼬리확률을 동시에 비교하면 무치료 반응률이 지표와 무관하다는 주장은 일반적으로 틀린다. 개인별 예측분포를 반영해 임의 표본수에서 오탐률과 검정력을 정확하게 보정하는 식을 도출했다.",
+  "mathematical_statement": "Alternative strategies to large placebo-controlled trials that have been used in other rare diseases (e.g., the use of surrogate markers or of historical controls) have limitations that Bayesian statistics may address.",
+  "equations": [
+    "a=μν, b=(1−μ)ν, logit(μ)=αᵢ+βᵢ(T+tⱼ)"
+  ],
+  "open_question": "The clinical variability and genetic heterogeneity of these myopathies result in major challenges in clinical trial design.",
+  "open_question_ko": "개인별 베타 모형에서 무치료 예측과 3회 공동 꼬리 0.01 규칙, 지표에 따른 반응률 불변 주장과 12·24명 시험의 0.91 사후확률 및 5% 오류 보정을 판정한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "독립인 세 베타 점수와 환자별 절편을 공유하는 두 베타 집단에서 같은 0.01 규칙이 각각 16% 초과와 16% 미만의 반응률을 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RareTrialJointTail.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RareTrialJointTail.lean"
+    ],
+    "certificate_script": "certificates/hierarchical-bayesian-modelling-diseas-13023020016637/verify.py",
+    "certificate_json": "certificates/hierarchical-bayesian-modelling-diseas-13023020016637/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The clinical variability and genetic heterogeneity of these myopathies result in major challenges in clinical trial design.",
+      "label_ko": "개인별 베타 모형에서 무치료 예측과 3회 공동 꼬리 0.01 규칙, 지표에 따른 반응률 불변 주장과 12·24명 시험의 0.91 사후확률 및 5% 오류 보정을 판정한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "세 방문의 예측 꼬리확률을 동시에 비교하면 무치료 반응률이 지표와 무관하다는 주장은 일반적으로 틀린다. 개인별 예측분포를 반영해 임의 표본수에서 오탐률과 검정력을 정확하게 보정하는 식을 도출했다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RareTrialJointTail",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RareTrialJointTail.lean",
+      "note": "로짓 평균 범위, 베타 평균, 독립 꼬리 증폭과 혼합 상계의 엄격한 차이, 12명·24명 이산 경계"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/hierarchical-bayesian-modelling-diseas-13023020016637/verify.py",
+      "note": "꼬리분포 미분, 유리수 지수함수 경계, 두 표본수의 이항질량과 기각확률 도함수"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "세 방문의 예측 꼬리확률을 동시에 비교하면 무치료 반응률이 지표와 무관하다는 주장은 일반적으로 틀린다. 개인별 예측분포를 반영해 임의 표본수에서 오탐률과 검정력을 정확하게 보정하는 식을 도출했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13023-020-01663-7",
+    "upstream_url": "https://doi.org/10.1186/s13023-020-01663-7",
+    "note": "세 방문의 예측 꼬리확률을 동시에 비교하면 무치료 반응률이 지표와 무관하다는 주장은 일반적으로 틀린다. 개인별 예측분포를 반영해 임의 표본수에서 오탐률과 검정력을 정확하게 보정하는 식을 도출했다. docs/TrackB155Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Eve Fouarge et al. (2021), Hierarchical Bayesian modelling of disease progression to inform clinical trial design in centronuclear myopathy, Orphanet journal of rare diseases",
+      "authors": [
+        "Eve Fouarge",
+        "Arnaud Monseur",
+        "Bruno Boulanger",
+        "Mélanie Annoussamy",
+        "Andreea M Seferian"
+      ],
+      "year": 2021,
+      "doi": "10.1186/s13023-020-01663-7",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s13023-020-01663-7",
+      "target_ref": "Orphanet journal of rare diseases · PMID:33407688"
+    },
+    "original_question": "The clinical variability and genetic heterogeneity of these myopathies result in major challenges in clinical trial design.",
+    "original_statement": "Alternative strategies to large placebo-controlled trials that have been used in other rare diseases (e.g., the use of surrogate markers or of historical controls) have limitations that Bayesian statistics may address.",
+    "location": "PMC7789189 · Bayesian disease progression model, formulas a–c, Figs. 2–4 and Sample size computation",
+    "scope": "개인별 베타 모형에서 무치료 예측과 3회 공동 꼬리 0.01 규칙, 지표에 따른 반응률 불변 주장과 12·24명 시험의 0.91 사후확률 및 5% 오류 보정을 판정한다.",
+    "source_sha256": "4eb2f3dabd51053461a83280bf500721528fe0e56867911c8973d7c5bdda0a14",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7789189/",
+    "impact": {
+      "citations": 28,
+      "url": "https://europepmc.org/article/MED/33407688"
+    },
+    "analysis": "docs/TrackB155Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "로짓 평균 범위, 베타 평균, 독립 꼬리 증폭과 혼합 상계의 엄격한 차이, 12명·24명 이산 경계",
+    "certificate_scope": "꼬리분포 미분, 유리수 지수함수 경계, 두 표본수의 이항질량과 기각확률 도함수",
+    "study_type": "기존 모형의 공동 꼬리 해석 반례와 오류 보정법",
+    "reasoning": "세 방문의 예측 꼬리확률을 동시에 비교하면 무치료 반응률이 지표와 무관하다는 주장은 일반적으로 틀린다. 개인별 예측분포를 반영해 임의 표본수에서 오탐률과 검정력을 정확하게 보정하는 식을 도출했다.",
+    "bucket": "drug_pharma"
+  }
+}

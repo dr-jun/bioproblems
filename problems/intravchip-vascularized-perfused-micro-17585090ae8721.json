@@ -1,0 +1,147 @@
+{
+  "id": "intravchip-vascularized-perfused-micro-17585090ae8721",
+  "title": "IntravChip: a vascularized and perfused microfluidic model of the primary tumor microenvironment to collect intravasated tumor cells",
+  "title_ko": "전이 암세포의 혈관 진입과 포집 편향",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Floryan M et al. (2026), IntravChip: a vascularized and perfused microfluidic model of the primary tumor microenvironment to collect intravasated tumor cells, Biofabrication",
+    "authors": [
+      "Floryan M",
+      "Cordiale A",
+      "Jensen H",
+      "Chen J",
+      "Guo Z"
+    ],
+    "year": 2026,
+    "doi": "10.1088/1758-5090/ae8721",
+    "arxiv": null,
+    "url": "https://doi.org/10.1088/1758-5090/ae8721",
+    "target_ref": "Biofabrication · PMID:42413554 · PMC13389255 · Computer simulations for vessels and collection chamber, Results, Eq. for rcc, Fig. 1C"
+  },
+  "biological_context": "Hematogenous metastasis is initiated when tumor cells (TCs) intravasate into the vasculature, yet intravasation remains poorly understood because it is difficult to observe in vivo and intravasated TCs are challenging to isolate. To address these challenges, we developed IntravChip, a continuously perfused microfluidic platform containing a vascularized primary tumor microenvironment (TME) enabling the observation of TC intravasation, and a downstream...",
+  "biological_context_ko": "암세포 침강과 체류 시간의 경계를 유도하고, 포집률이 세포 특성에 따라 달라지면 실제 혈관 진입 수와 영상 표본의 분포를 분리하기 어렵다는 조건을 증명했다.",
+  "mathematical_statement": "Our devices enabled high-quality STochastic Optical Reconstruction Microscopy imaging, which revealed that H3K9me3 nanodomains are significantly differentially distributed in intravasated MDA-MB-231 TCs compared to those residing in the TME.",
+  "equations": [
+    "rcc>√(9μQ/(2πg rcell²(ρcell−ρmedium))), Pcollection=Nsettled/Nenter"
+  ],
+  "open_question": "Hematogenous metastasis is initiated when tumor cells (TCs) intravasate into the vasculature, yet intravasation remains poorly understood because it is difficult to observe in vivo and intravasated TCs are challenging to isolate.",
+  "open_question_ko": "포집 반경과 입자 분포 경계, 크기·밀도별 선택 편향 및 포집된 암세포 수와 영상에서 원래 혈관 진입 기전을 구분할 수 있는지 묻는다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "100개의 절반과 200개의 4분의 1이 포집되면 같은 50개가 관측된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IntravChipCaptureBound.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IntravChipCaptureBound.lean"
+    ],
+    "certificate_script": "certificates/intravchip-vascularized-perfused-micro-17585090ae8721/verify.py",
+    "certificate_json": "certificates/intravchip-vascularized-perfused-micro-17585090ae8721/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Hematogenous metastasis is initiated when tumor cells (TCs) intravasate into the vasculature, yet intravasation remains poorly understood because it is difficult to observe in vivo and intravasated TCs are challenging to isolate.",
+      "label_ko": "포집 반경과 입자 분포 경계, 크기·밀도별 선택 편향 및 포집된 암세포 수와 영상에서 원래 혈관 진입 기전을 구분할 수 있는지 묻는다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "암세포 침강과 체류 시간의 경계를 유도하고, 포집률이 세포 특성에 따라 달라지면 실제 혈관 진입 수와 영상 표본의 분포를 분리하기 어렵다는 조건을 증명했다. 크기·밀도별 실제 포집률과 영상 선택 과정, 혈관 진입 전후의 동일 세포 변화 및 기전은 미확정이다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "IntravChipCaptureBound",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/IntravChipCaptureBound.lean",
+      "note": "시간·반경 부등식의 동치, 부력과 등호 경계, 크기·밀도 상쇄, 관측 수 역산과 유형별 분포 왜곡"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/intravchip-vascularized-perfused-micro-17585090ae8721/verify.py",
+      "note": "침강·체류 시간 비, 밀도와 크기 비례식, 가중치 복원과 지지집합 누락"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "암세포 침강과 체류 시간의 경계를 유도하고, 포집률이 세포 특성에 따라 달라지면 실제 혈관 진입 수와 영상 표본의 분포를 분리하기 어렵다는 조건을 증명했다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB155Analysis_v1.0.0.md",
+      "note": "크기·밀도별 실제 포집률과 영상 선택 과정, 혈관 진입 전후의 동일 세포 변화 및 기전은 미확정이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1088/1758-5090/ae8721",
+    "upstream_url": "https://doi.org/10.1088/1758-5090/ae8721",
+    "note": "암세포 침강과 체류 시간의 경계를 유도하고, 포집률이 세포 특성에 따라 달라지면 실제 혈관 진입 수와 영상 표본의 분포를 분리하기 어렵다는 조건을 증명했다. docs/TrackB155Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Floryan M et al. (2026), IntravChip: a vascularized and perfused microfluidic model of the primary tumor microenvironment to collect intravasated tumor cells, Biofabrication",
+      "authors": [
+        "Floryan M",
+        "Cordiale A",
+        "Jensen H",
+        "Chen J",
+        "Guo Z"
+      ],
+      "year": 2026,
+      "doi": "10.1088/1758-5090/ae8721",
+      "arxiv": null,
+      "url": "https://doi.org/10.1088/1758-5090/ae8721",
+      "target_ref": "Biofabrication · PMID:42413554"
+    },
+    "original_question": "Hematogenous metastasis is initiated when tumor cells (TCs) intravasate into the vasculature, yet intravasation remains poorly understood because it is difficult to observe in vivo and intravasated TCs are challenging to isolate.",
+    "original_statement": "Our devices enabled high-quality STochastic Optical Reconstruction Microscopy imaging, which revealed that H3K9me3 nanodomains are significantly differentially distributed in intravasated MDA-MB-231 TCs compared to those residing in the TME.",
+    "location": "PMC13389255 · Computer simulations for vessels and collection chamber, Results, Eq. for rcc, Fig. 1C",
+    "scope": "포집 반경과 입자 분포 경계, 크기·밀도별 선택 편향 및 포집된 암세포 수와 영상에서 원래 혈관 진입 기전을 구분할 수 있는지 묻는다.",
+    "source_sha256": "3223c08829cc8f5b7df107392a490168e12eb2df0baf22a68f997e9ffd86e2b2",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13389255/",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/42413554"
+    },
+    "analysis": "docs/TrackB155Analysis_v1.0.0.md",
+    "remaining": "크기·밀도별 실제 포집률과 영상 선택 과정, 혈관 진입 전후의 동일 세포 변화 및 기전은 미확정이다.",
+    "formal_scope": "시간·반경 부등식의 동치, 부력과 등호 경계, 크기·밀도 상쇄, 관측 수 역산과 유형별 분포 왜곡",
+    "certificate_scope": "침강·체류 시간 비, 밀도와 크기 비례식, 가중치 복원과 지지집합 누락",
+    "study_type": "모형 기반 측정 편향 및 역문제 분석",
+    "reasoning": "암세포 침강과 체류 시간의 경계를 유도하고, 포집률이 세포 특성에 따라 달라지면 실제 혈관 진입 수와 영상 표본의 분포를 분리하기 어렵다는 조건을 증명했다.",
+    "bucket": "drug_pharma"
+  }
+}
