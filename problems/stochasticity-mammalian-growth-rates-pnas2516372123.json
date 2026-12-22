@@ -1,0 +1,125 @@
+{
+  "id": "stochasticity-mammalian-growth-rates-pnas2516372123",
+  "title": "Stochasticity in mammalian cell growth rates drives cell-to-cell variability independently of cell size and divisions",
+  "title_ko": "백혈병 세포 성장 변동에서 연속 잡음과 분열의 기여",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Levien E et al. (2026), Stochasticity in mammalian cell growth rates drives cell-to-cell variability independently of cell size and divisions, Proceedings of the National Academy of Sciences of the United States of America",
+    "authors": [
+      "Levien E",
+      "Kang JH",
+      "Biswas K",
+      "Manalis SR",
+      "Amir A"
+    ],
+    "year": 2026,
+    "doi": "10.1073/pnas.2516372123",
+    "arxiv": null,
+    "url": "https://doi.org/10.1073/pnas.2516372123",
+    "target_ref": "Proceedings of the National Academy of Sciences of the United States of America · PMID:41774806 · PMC12974516 · L1210, Eqs. [9]–[13] and [15]–[18], Fig. 5 · Europe PMC 인용 3회"
+  },
+  "biological_context": "Cell growth rates exhibit cell-intrinsic cell-to-cell variability, which influences cell fitness and size homeostasis from bacteria to cancer. It remains unclear whether this variability arises from stochasticity in cell growth or division processes, or from cell-size-dependent growth regulation.",
+  "biological_context_ko": "평균 회귀율이 양수인 세포 주기에서 성장률 평균의 변동, 분열 잡음·크기 의존성·시간 구간별 식별과 관측된 원인의 관계를 검토한다.",
+  "mathematical_statement": "It remains unclear whether this variability arises from stochasticity in cell growth or division processes, or from cell-size-dependent growth regulation.",
+  "equations": [
+    "dλ=−γλdt+√(2D)dW",
+    "Var(λ̄t)=σc,t²+σd,t²",
+    "σc,t²≈2D/(γ²t)",
+    "σd,t²≈σz²/(γt)²"
+  ],
+  "open_question": "It remains unclear whether this variability arises from stochasticity in cell growth or division processes, or from cell-size-dependent growth regulation.",
+  "open_question_ko": "평균 회귀율이 양수인 세포 주기에서 성장률 평균의 변동, 분열 잡음·크기 의존성·시간 구간별 식별과 관측된 원인의 관계를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "kernel 0=0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LeukemiaGrowthNoise.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LeukemiaGrowthNoise.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/stochasticity-mammalian-growth-rates-pnas2516372123/verify.py",
+    "certificate_json": "certificates/stochasticity-mammalian-growth-rates-pnas2516372123/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unclear whether this variability arises from stochasticity in cell growth or division processes, or from cell-size-dependent growth regulation.",
+      "label_ko": "백혈병 세포 성장 변동에서 연속 잡음과 분열의 기여",
+      "note": "보충자료 식 [1]에서 M(tᵢ)를 이미 분열 직후 질량으로 정의했으므로 log 2를 한 번 더 빼면 출생 시각부터 어긋난다. 식 [11] 직전의 평균 정의에도 1/t가 필요하다. 식 [11]–[12]의 분산 계산에는 평균 인자가 반영돼 있다.",
+      "artifact": "docs/TrackB120LeukemiaGrowthNoise_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "두 시점의 계수행렬이 가역일 때 두 잡음 분산이 유일하고 한 시점에서는 서로 상쇄됨을 증명했다. 행렬식의 부호에 필요한 지수함수 부등식과 보충식의 질량·시간 정규화 반례도 증명했다.",
+      "note": "두 시점의 계수행렬이 가역일 때 두 잡음 분산이 유일하고 한 시점에서는 서로 상쇄됨을 증명했다. 행렬식의 부호에 필요한 지수함수 부등식과 보충식의 질량·시간 정규화 반례도 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/LeukemiaGrowthNoise.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "보충자료의 공분산을 적분해 유한 시간 분산, 짧은 시간과 긴 시간 극한, 두 기저함수 비의 도함수를 확인했다.",
+      "note": "보충자료의 공분산을 적분해 유한 시간 분산, 짧은 시간과 긴 시간 극한, 두 기저함수 비의 도함수를 확인했다.",
+      "artifact": "certificates/stochasticity-mammalian-growth-rates-pnas2516372123/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "보충자료 §1, 2–3쪽, 식 [1]–[13]을 대조했다. https://pmc-oa-opendata.s3.amazonaws.com/PMC12974516.1/pnas.2516372123.sapp.pdf 에서 확인한 대칭 분열의 정확한 식은 log M(t)=log M(tᵢ)+∫λ이고 분열 전 질량을 쓸 때만 log 2를 뺀다. 2시간 동안 성장률이 3이면 적분은 6이고 평균은 3이다. 완화시간 5시간은 γ⁻¹=5 h, 즉 γ=0.2 h⁻¹이다. 보충자료 모의실험 설명에서 γ와 시간을 같은 차원으로 표기한 부분도 이 구분이 필요하다.",
+      "note": "보충자료 §1, 2–3쪽, 식 [1]–[13]을 대조했다. https://pmc-oa-opendata.s3.amazonaws.com/PMC12974516.1/pnas.2516372123.sapp.pdf 에서 확인한 대칭 분열의 정확한 식은 log M(t)=log M(tᵢ)+∫λ이고 분열 전 질량을 쓸 때만 log 2를 뺀다. 2시간 동안 성장률이 3이면 적분은 6이고 평균은 3이다. 완화시간 5시간은 γ⁻¹=5 h, 즉 γ=0.2 h⁻¹이다. 보충자료 모의실험 설명에서 γ와 시간을 같은 차원으로 표기한 부분도 이 구분이 필요하다.",
+      "artifact": "docs/TrackB120LeukemiaGrowthNoise_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실측 계통별 크기 의존성과 분열 시점의 선택 효과까지 포함하여 세 원인의 실제 기여도를 결정하는 문제는 남는다.",
+      "note": "실측 계통별 크기 의존성과 분열 시점의 선택 효과까지 포함하여 세 원인의 실제 기여도를 결정하는 문제는 남는다.",
+      "artifact": "docs/TrackB120LeukemiaGrowthNoise_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1073/pnas.2516372123",
+    "upstream_url": "https://doi.org/10.1073/pnas.2516372123",
+    "note": "보충자료 식 [1]에서 M(tᵢ)를 이미 분열 직후 질량으로 정의했으므로 log 2를 한 번 더 빼면 출생 시각부터 어긋난다. 식 [11] 직전의 평균 정의에도 1/t가 필요하다. 식 [11]–[12]의 분산 계산에는 평균 인자가 반영돼 있다. docs/TrackB120LeukemiaGrowthNoise_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "afb0b366251541ba6b8ec5522f4cf02662ede554a9bec1bdcfff8c7f6260ad66",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12974516.1/PMC12974516.1.xml",
+    "frozen_scope": "평균 회귀율이 양수인 세포 주기에서 성장률 평균의 변동, 분열 잡음·크기 의존성·시간 구간별 식별과 관측된 원인의 관계를 검토한다.",
+    "original_status": "open",
+    "finding": "보충자료 식 [1]에서 M(tᵢ)를 이미 분열 직후 질량으로 정의했으므로 log 2를 한 번 더 빼면 출생 시각부터 어긋난다. 식 [11] 직전의 평균 정의에도 1/t가 필요하다. 식 [11]–[12]의 분산 계산에는 평균 인자가 반영돼 있다.",
+    "metric": "Europe PMC",
+    "citations": 3
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "elucidating-tumor-stromal-metabolic-ymben202111006",
+  "title": "Elucidating tumor-stromal metabolic crosstalk in colorectal cancer through integration of constraint-based models and LC-MS metabolomics",
+  "title_ko": "대장암과 기질세포 사이 대사 흐름의 식별",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Junmin Wang et al. (2022), Elucidating tumor-stromal metabolic crosstalk in colorectal cancer through integration of constraint-based models and LC-MS metabolomics, Metabolic engineering",
+    "authors": [
+      "Junmin Wang",
+      "Alireza Delfarah",
+      "Patrick E Gelbach",
+      "Emma Fong",
+      "Paul Macklin"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.ymben.2021.11.006",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.ymben.2021.11.006",
+    "target_ref": "Metabolic engineering · PMID:34838998 · PMC8818109 · Eqs. (1)–(4), upFBA and gene deletion analysis · Europe PMC 인용 19회"
+  },
+  "biological_context": "Colorectal cancer (CRC) is a major cause of morbidity and mortality in the United States. Tumor-stromal metabolic crosstalk in the tumor microenvironment promotes CRC development and progression, but exactly how stromal cells, in particular cancer-associated fibroblasts (CAFs), affect the metabolism of tumor cells remains unknown.",
+  "biological_context_ko": "0시간과 24시간의 일곱 대사물질 비율과 초기 농도 범위, 고정 수송, 절댓값 합 최소화에서 유일한 대사 흐름과 유전자 결손 효과를 검토한다.",
+  "mathematical_statement": "Tumor-stromal metabolic crosstalk in the tumor microenvironment promotes CRC development and progression, but exactly how stromal cells, in particular cancer-associated fibroblasts (CAFs), affect the metabolism of tumor cells remains unknown.",
+  "equations": [
+    "Bij=cij(Si,24/Si,0−1)",
+    "bj=(B₁ⱼ,…,B₇ⱼ,0,…,0)ᵀ",
+    "min ‖v‖₁"
+  ],
+  "open_question": "Tumor-stromal metabolic crosstalk in the tumor microenvironment promotes CRC development and progression, but exactly how stromal cells, in particular cancer-associated fibroblasts (CAFs), affect the metabolism of tumor cells remains unknown.",
+  "open_question_ko": "0시간과 24시간의 일곱 대사물질 비율과 초기 농도 범위, 고정 수송, 절댓값 합 최소화에서 유일한 대사 흐름과 유전자 결손 효과를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "delta 4 2 3 = 2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StromalFluxCertificate.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StromalFluxCertificate.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/elucidating-tumor-stromal-metabolic-ymben202111006/verify.py",
+    "certificate_json": "certificates/elucidating-tumor-stromal-metabolic-ymben202111006/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Tumor-stromal metabolic crosstalk in the tumor microenvironment promotes CRC development and progression, but exactly how stromal cells, in particular cancer-associated fibroblasts (CAFs), affect the metabolism of tumor cells remains unknown.",
+      "label_ko": "대장암과 기질세포 사이 대사 흐름의 식별",
+      "note": "식 (2)는 24시간 누적 농도 차이다. 시간당 흐름과 직접 비교하려면 24로 나누거나 흐름을 적분해야 한다. 세포 부피를 적은 μM³는 농도 단위의 세제곱이라서 μm³로 읽어야 한다.",
+      "artifact": "docs/TrackB120StromalFluxCertificate_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "신호의 배율과 대사물질 변화량, 시간 단위 환산 및 절댓값 합을 최소화해도 같은 관측을 만족하는 최적 경로가 연속적으로 남는 예를 증명했다.",
+      "note": "신호의 배율과 대사물질 변화량, 시간 단위 환산 및 절댓값 합을 최소화해도 같은 관측을 만족하는 최적 경로가 연속적으로 남는 예를 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/StromalFluxCertificate.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "신호 단위의 불변성, 시간 환산, 관측행렬의 영공간과 최솟값 하한을 달성하는 서로 다른 세 흐름을 검산했다.",
+      "note": "신호 단위의 불변성, 시간 환산, 관측행렬의 영공간과 최솟값 하한을 달성하는 서로 다른 세 흐름을 검산했다.",
+      "artifact": "certificates/elucidating-tumor-stromal-metabolic-ymben202111006/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "초기 신호 S₀>0에서 c+B=cS₂₄/S₀이다. 두 신호에 같은 양의 수를 곱해도 B는 불변이나 c의 범위는 그대로 불확실성으로 남는다. 식 (1)의 엄격한 하한·상한은 변화율이 양수일 때 그대로, 음수일 때 순서를 바꿔 곱한다. 변화가 없으면 B=0이다. 농도 차이 24 mM은 24시간 동안 일정한 속도 1 mM/h에 해당한다. 1000 μm³는 10⁻¹² L이다. 구현이 내부에서 이미 단위 환산을 했는지는 이 수식만으로 확인되지 않는다.",
+      "note": "초기 신호 S₀>0에서 c+B=cS₂₄/S₀이다. 두 신호에 같은 양의 수를 곱해도 B는 불변이나 c의 범위는 그대로 불확실성으로 남는다. 식 (1)의 엄격한 하한·상한은 변화율이 양수일 때 그대로, 음수일 때 순서를 바꿔 곱한다. 변화가 없으면 B=0이다. 농도 차이 24 mM은 24시간 동안 일정한 속도 1 mM/h에 해당한다. 1000 μm³는 10⁻¹² L이다. 구현이 내부에서 이미 단위 환산을 했는지는 이 수식만으로 확인되지 않는다.",
+      "artifact": "docs/TrackB120StromalFluxCertificate_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실제 대장암 대사망의 최적해 전체에서 유지되는 반응 방향, 기질세포의 효과 및 개별 유전자 결손 결과는 남는다.",
+      "note": "실제 대장암 대사망의 최적해 전체에서 유지되는 반응 방향, 기질세포의 효과 및 개별 유전자 결손 결과는 남는다.",
+      "artifact": "docs/TrackB120StromalFluxCertificate_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.ymben.2021.11.006",
+    "upstream_url": "https://doi.org/10.1016/j.ymben.2021.11.006",
+    "note": "식 (2)는 24시간 누적 농도 차이다. 시간당 흐름과 직접 비교하려면 24로 나누거나 흐름을 적분해야 한다. 세포 부피를 적은 μM³는 농도 단위의 세제곱이라서 μm³로 읽어야 한다. docs/TrackB120StromalFluxCertificate_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "d279369959249b02bbdc5ee3ddcd8aa205521b0ff696901c56696e8e7458e5a4",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8818109.1/PMC8818109.1.xml",
+    "frozen_scope": "0시간과 24시간의 일곱 대사물질 비율과 초기 농도 범위, 고정 수송, 절댓값 합 최소화에서 유일한 대사 흐름과 유전자 결손 효과를 검토한다.",
+    "original_status": "open",
+    "finding": "식 (2)는 24시간 누적 농도 차이다. 시간당 흐름과 직접 비교하려면 24로 나누거나 흐름을 적분해야 한다. 세포 부피를 적은 μM³는 농도 단위의 세제곱이라서 μm³로 읽어야 한다.",
+    "metric": "Europe PMC",
+    "citations": 19
+  }
+}

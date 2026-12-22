@@ -1,0 +1,126 @@
+{
+  "id": "mechanistic-lys745-sulfonylation-egfr-c797s-acsjcim2c01586",
+  "title": "Mechanistic Modeling of Lys745 Sulfonylation in EGFR C797S Reveals Chemical Determinants for Inhibitor Activity and Discriminates Reversible from Irreversible Agents",
+  "title_ko": "내성 폐암 표적 EGFR의 반응 경로 좌표",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Arafet K et al. (2023), Mechanistic Modeling of Lys745 Sulfonylation in EGFR C797S Reveals Chemical Determinants for Inhibitor Activity and Discriminates Reversible from Irreversible Agents, Journal of chemical information and modeling",
+    "authors": [
+      "Arafet K",
+      "Scalvini L",
+      "Galvani F",
+      "Martí S",
+      "Moliner V",
+      "Mor M",
+      "Lodola A"
+    ],
+    "year": 2023,
+    "doi": "10.1021/acs.jcim.2c01586",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.jcim.2c01586",
+    "target_ref": "Journal of chemical information and modeling · PMID:36762429 · PMC9976278 · Path collective variables, Eqs. (1),(2) of Methods and Figs. 8–10 · NIH iCite 인용 21회"
+  },
+  "biological_context": "Targeted covalent inhibitors hold promise for drug discovery, particularly for kinases. Targeting the catalytic lysine of epidermal growth factor receptor (EGFR) has attracted attention as a new strategy to overcome resistance due to the emergence of C797S mutation.",
+  "biological_context_ko": "양의 평활 계수와 40개 기준 구조에서 진행도·경로 이탈 좌표의 첨자, 좌표가 구별할 수 있는 반응 경로와 억제제별 에너지 순서를 점검한다.",
+  "mathematical_statement": "Targeting the catalytic lysine of epidermal growth factor receptor (EGFR) has attracted attention as a new strategy to overcome resistance due to the emergence of C797S mutation. Sulfonyl fluoride derivatives able to inhibit EGFR L858R/T790M/C797S by sulfonylation of Lys745 have been reported.",
+  "equations": [
+    "S=Σ(i wi)/Σwi (i=0…P)",
+    "Z=−ln(Σwi)/λ (i=1…P)",
+    "wi=exp(−λ‖R−R(i)‖²)"
+  ],
+  "open_question": "However, atomistic details of this process are still poorly understood.",
+  "open_question_ko": "양의 평활 계수와 40개 기준 구조에서 진행도·경로 이탈 좌표의 첨자, 좌표가 구별할 수 있는 반응 경로와 억제제별 에너지 순서를 점검한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "prog 1 1 1 = 1/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EgfrReactionCoordinate.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EgfrReactionCoordinate.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/mechanistic-lys745-sulfonylation-egfr-c797s-acsjcim2c01586/verify.py",
+    "certificate_json": "certificates/mechanistic-lys745-sulfonylation-egfr-c797s-acsjcim2c01586/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, atomistic details of this process are still poorly understood.",
+      "label_ko": "내성 폐암 표적 EGFR의 반응 경로 좌표",
+      "note": "식 (1)은 0부터, 식 (2)는 1부터 합산한다. 같은 점들을 쓰려면 두 합의 첨자를 맞춰야 한다. 40개 점을 0에서 1로 배치할 때 진행 좌표는 i/39이다.",
+      "artifact": "docs/TrackB120EgfrReactionCoordinate_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "기준점을 하나 제외하면 이탈 좌표가 엄격히 증가하는 반례와 정확한 차이, 순서 반전 시 진행도 대칭 및 40점 정규화를 증명했다.",
+      "note": "기준점을 하나 제외하면 이탈 좌표가 엄격히 증가하는 반례와 정확한 차이, 순서 반전 시 진행도 대칭 및 40점 정규화를 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/EgfrReactionCoordinate.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "양 끝의 가중치 교환, 지수합의 로그 차이, 동일 가중치에서 원래 첨자와 정규화된 진행도의 차이, 그림의 에너지와 억제 순위를 검산했다.",
+      "note": "양 끝의 가중치 교환, 지수합의 로그 차이, 동일 가중치에서 원래 첨자와 정규화된 진행도의 차이, 그림의 에너지와 억제 순위를 검산했다.",
+      "artifact": "certificates/mechanistic-lys745-sulfonylation-egfr-c797s-acsjcim2c01586/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "PMC XML의 식 그림 ci2c01586_m001과 m002를 대조했다. 첫 가중치 a와 나머지의 합 s가 모두 양수이면 첫 점을 빠뜨린 Z에서 전체 Z를 뺀 값은 log(1+a/s)/λ이다. a=s=1이면 차이는 log 2/λ로 사라지지 않는다. 두 식 모두 0,…,39를 쓰고 S의 분자는 (i/39)wᵢ를 합산하면 모든 양의 가중치에서 0<S<1이다. 같은 가중치에서 정수 첨자를 그대로 쓰면 평균은 19.5가 된다. 구현이 연속 좌표를 사용했는지는 별도 확인 사항이다.",
+      "note": "PMC XML의 식 그림 ci2c01586_m001과 m002를 대조했다. 첫 가중치 a와 나머지의 합 s가 모두 양수이면 첫 점을 빠뜨린 Z에서 전체 Z를 뺀 값은 log(1+a/s)/λ이다. a=s=1이면 차이는 log 2/λ로 사라지지 않는다. 두 식 모두 0,…,39를 쓰고 S의 분자는 (i/39)wᵢ를 합산하면 모든 양의 가중치에서 0<S<1이다. 같은 가중치에서 정수 첨자를 그대로 쓰면 평균은 19.5가 된다. 구현이 연속 좌표를 사용했는지는 별도 확인 사항이다.",
+      "artifact": "docs/TrackB120EgfrReactionCoordinate_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "개별 억제제의 실제 원자 경로, 반응속도 및 가역성을 구분하는 자유에너지 실측과 계산의 일치는 남는다.",
+      "note": "개별 억제제의 실제 원자 경로, 반응속도 및 가역성을 구분하는 자유에너지 실측과 계산의 일치는 남는다.",
+      "artifact": "docs/TrackB120EgfrReactionCoordinate_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1021/acs.jcim.2c01586",
+    "upstream_url": "https://doi.org/10.1021/acs.jcim.2c01586",
+    "note": "식 (1)은 0부터, 식 (2)는 1부터 합산한다. 같은 점들을 쓰려면 두 합의 첨자를 맞춰야 한다. 40개 점을 0에서 1로 배치할 때 진행 좌표는 i/39이다. docs/TrackB120EgfrReactionCoordinate_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "62e4fa6f5c4b27ef485993397bfe8e083ecef7abab91b837a89770311db308a9",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9976278.1/PMC9976278.1.xml",
+    "frozen_scope": "양의 평활 계수와 40개 기준 구조에서 진행도·경로 이탈 좌표의 첨자, 좌표가 구별할 수 있는 반응 경로와 억제제별 에너지 순서를 점검한다.",
+    "original_status": "open",
+    "finding": "식 (1)은 0부터, 식 (2)는 1부터 합산한다. 같은 점들을 쓰려면 두 합의 첨자를 맞춰야 한다. 40개 점을 0에서 1로 배치할 때 진행 좌표는 i/39이다.",
+    "metric": "NIH iCite",
+    "citations": 21
+  }
+}

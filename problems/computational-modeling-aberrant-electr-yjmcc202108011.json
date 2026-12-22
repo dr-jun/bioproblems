@@ -1,0 +1,125 @@
+{
+  "id": "computational-modeling-aberrant-electr-yjmcc202108011",
+  "title": "Computational modeling of aberrant electrical activity following remuscularization with intramyocardially injected pluripotent stem cell-derived cardiomyocytes",
+  "title_ko": "줄기세포 유래 심근 이식 후 박동 동기화와 이상 박동",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Joseph K Yu et al. (2022), Computational modeling of aberrant electrical activity following remuscularization with intramyocardially injected pluripotent stem cell-derived cardiomyocytes, Journal of molecular and cellular cardiology",
+    "authors": [
+      "Joseph K Yu",
+      "Jialiu A Liang",
+      "Seth H Weinberg",
+      "Natalia A Trayanova"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.yjmcc.2021.08.011",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.yjmcc.2021.08.011",
+    "target_ref": "Journal of molecular and cellular cardiology · PMID:34487753 · PMC8766907 · Quantification of synchrony, instantaneous phase and Z statistic · NIH iCite 인용 20회"
+  },
+  "biological_context": "Acute engraftment arrhythmias (EAs) remain a serious complication of remuscularization therapy. Preliminary evidence suggests that a focal source underlies these EAs stemming from the automaticity of immature pluripotent stem cell-derived cardiomyocytes (PSC-CMs) in nascent myocardial grafts.",
+  "biological_context_ko": "양의 세포 수와 시간 표본에서 위상벡터 통계량의 범위와 시간 평균, 동일한 동기화 값이 다른 이식 조직의 박동을 구별하는지 검토한다.",
+  "mathematical_statement": "How these EAs arise though during early engraftment remains unclear.",
+  "equations": [
+    "Z=Σt zt [인쇄식]",
+    "zt=abs(Σj exp(iθj))/N",
+    "θj=2πxj"
+  ],
+  "open_question": "How these EAs arise though during early engraftment remains unclear.",
+  "open_question_ko": "양의 세포 수와 시간 표본에서 위상벡터 통계량의 범위와 시간 평균, 동일한 동기화 값이 다른 이식 조직의 박동을 구별하는지 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "coher (fun _ => 1) 2=1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GraftBeatCoherence.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GraftBeatCoherence.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/computational-modeling-aberrant-electr-yjmcc202108011/verify.py",
+    "certificate_json": "certificates/computational-modeling-aberrant-electr-yjmcc202108011/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "How these EAs arise though during early engraftment remains unclear.",
+      "label_ko": "줄기세포 유래 심근 이식 후 박동 동기화와 이상 박동",
+      "note": "본문은 시간 평균이라고 설명하지만 표시식에는 1/T가 빠져 있다. 완전히 동기화된 두 시점에서 표시식은 2이고 평균은 1이다. 실제 분석 코드에 이 오류가 있었는지는 확인되지 않았다.",
+      "artifact": "docs/TrackB120GraftBeatCoherence_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "두 시점의 동기화 합이 2가 되는 반례, 올바른 평균의 범위와 동기 상태의 값, 위상 회전 불변성과 반대 위상의 상쇄를 증명했다.",
+      "note": "두 시점의 동기화 합이 2가 되는 반례, 올바른 평균의 범위와 동기 상태의 값, 위상 회전 불변성과 반대 위상의 상쇄를 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/GraftBeatCoherence.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "두 위상벡터의 합 항등식과 여러 균등 분할의 상쇄, 시간 표본 수가 바뀔 때 합과 평균의 차이를 검산했다.",
+      "note": "두 위상벡터의 합 항등식과 여러 균등 분할의 상쇄, 시간 표본 수가 바뀔 때 합과 평균의 차이를 검산했다.",
+      "artifact": "certificates/computational-modeling-aberrant-electr-yjmcc202108011/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "N>0개 단위 복소수의 합은 삼각부등식에 의해 크기가 N 이하이고 같은 위상에서 N이다. 따라서 0≤zₜ≤1이며 T>0인 등간격 표본의 시간 평균은 Σzₜ/T이다. 불균등 간격이면 각 지속시간으로 가중한다. 그림 2의 값도 무차원 평균과 일관된다.",
+      "note": "N>0개 단위 복소수의 합은 삼각부등식에 의해 크기가 N 이하이고 같은 위상에서 N이다. 따라서 0≤zₜ≤1이며 T>0인 등간격 표본의 시간 평균은 Σzₜ/T이다. 불균등 간격이면 각 지속시간으로 가중한다. 그림 2의 값도 무차원 평균과 일관된다.",
+      "artifact": "docs/TrackB120GraftBeatCoherence_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "초기 이식 단계의 이상 박동 기원과 나트륨 통로 위치, 이식 조직 크기 및 전기 결합의 동시 효과는 남는다.",
+      "note": "초기 이식 단계의 이상 박동 기원과 나트륨 통로 위치, 이식 조직 크기 및 전기 결합의 동시 효과는 남는다.",
+      "artifact": "docs/TrackB120GraftBeatCoherence_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.yjmcc.2021.08.011",
+    "upstream_url": "https://doi.org/10.1016/j.yjmcc.2021.08.011",
+    "note": "본문은 시간 평균이라고 설명하지만 표시식에는 1/T가 빠져 있다. 완전히 동기화된 두 시점에서 표시식은 2이고 평균은 1이다. 실제 분석 코드에 이 오류가 있었는지는 확인되지 않았다. docs/TrackB120GraftBeatCoherence_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "3e25801bb4de2b2a211aa224ed26914567c0e7af93362096833b5bd8e7a19219",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8766907.1/PMC8766907.1.xml",
+    "frozen_scope": "양의 세포 수와 시간 표본에서 위상벡터 통계량의 범위와 시간 평균, 동일한 동기화 값이 다른 이식 조직의 박동을 구별하는지 검토한다.",
+    "original_status": "open",
+    "finding": "본문은 시간 평균이라고 설명하지만 표시식에는 1/T가 빠져 있다. 완전히 동기화된 두 시점에서 표시식은 2이고 평균은 1이다. 실제 분석 코드에 이 오류가 있었는지는 확인되지 않았다.",
+    "metric": "NIH iCite",
+    "citations": 20
+  }
+}
