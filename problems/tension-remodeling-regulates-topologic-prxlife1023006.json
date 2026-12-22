@@ -1,0 +1,141 @@
+{
+  "id": "tension-remodeling-regulates-topologic-prxlife1023006",
+  "title": "Tension Remodeling Regulates Topological Transitions in Epithelial Tissues",
+  "title_ko": "상피세포가 한 점에 모여 접합을 유지하는 조건",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Fernanda Pérez-Verdugo & Shiladitya Banerjee (2023), Tension Remodeling Regulates Topological Transitions in Epithelial Tissues, PRX life",
+    "authors": [
+      "Fernanda Pérez-Verdugo",
+      "Shiladitya Banerjee"
+    ],
+    "year": 2023,
+    "doi": "10.1103/prxlife.1.023006",
+    "arxiv": null,
+    "url": "https://doi.org/10.1103/prxlife.1.023006",
+    "target_ref": "PRX life · PMID:39450340 · PMC11500814 · Eqs. (1)–(5), Figs. 1–4, Implementation of T1 transitions"
+  },
+  "biological_context": "Cell neighbor exchanges play a critical role in regulating tissue fluidity during epithelial morphogenesis and repair. In vivo, these neighbor exchanges are often hindered by the formation of transiently stable fourfold vertices, which can develop into complex multicellular rosettes where five or more cell junctions meet.",
+  "biological_context_ko": "그림 1의 대칭 두 접합에서 수치로 찾은 불안정 임계값을 닫힌 식으로 구했다. 두 이완률 중 어느 쪽이 커져도 임계값은 엄격히 증가한다. 선형화한 식에서 부호 모순은 발견하지 않았다.",
+  "mathematical_statement": "Despite their importance, the mechanical origins of multicellular rosettes have remained elusive, and current cellular models lack the ability to explain their formation and maintenance.",
+  "equations": [
+    "k*=(a+b)(a+ℓ)(b+ℓ)/[2(a+b+ℓ)]"
+  ],
+  "open_question": "Despite their importance, the mechanical origins of multicellular rosettes have remained elusive, and current cellular models lack the ability to explain their formation and maintenance.",
+  "open_question_ko": "상피세포 사이 접합의 장력과 길이 이완은 언제 불안정성을 일으키며 여러 세포가 만나는 점은 어떻게 유지되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "a=2, b=ℓ=1에서 임계 재조정률은 9/4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/JunctionRelaxationLimit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/JunctionRelaxationLimit.lean"
+    ],
+    "certificate_script": "certificates/tension-remodeling-regulates-topologic-prxlife1023006/verify.py",
+    "certificate_json": "certificates/tension-remodeling-regulates-topologic-prxlife1023006/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite their importance, the mechanical origins of multicellular rosettes have remained elusive, and current cellular models lack the ability to explain their formation and maintenance.",
+      "label_ko": "상피세포 사이 접합의 장력과 길이 이완은 언제 불안정성을 일으키며 여러 세포가 만나는 점은 어떻게 유지되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB80Analysis_v1.0.0.md",
+      "note": "그림 1의 대칭 두 접합에서 수치로 찾은 불안정 임계값을 닫힌 식으로 구했다. 두 이완률 중 어느 쪽이 커져도 임계값은 엄격히 증가한다. 선형화한 식에서 부호 모순은 발견하지 않았다. 잡음과 양의 변형 문턱을 둔 다각형 조직에서 접합점의 생성 확률·지속시간과 실제 고차 접합의 유지 조건은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "잡음과 양의 변형 문턱을 둔 다각형 조직에서 접합점의 생성 확률·지속시간과 실제 고차 접합의 유지 조건은 남는다."
+    },
+    {
+      "id": "formal80",
+      "parent": "root",
+      "label": "JunctionRelaxationLimit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/JunctionRelaxationLimit.lean",
+      "note": "특성다항식의 안정성 부등식과 임계값의 동치, 임계 인수분해, 이완률에 대한 단조성, 제거된 장력의 분배 합."
+    },
+    {
+      "id": "check80",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tension-remodeling-regulates-topologic-prxlife1023006/verify.py",
+      "note": "야코비 행렬의 행렬식, 두 편도함수, 이완률 0에서의 인수분해와 임계 수치 사례."
+    },
+    {
+      "id": "analysis80",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB80Analysis_v1.0.0.md",
+      "note": "그림 1의 대칭 두 접합에서 수치로 찾은 불안정 임계값을 닫힌 식으로 구했다. 두 이완률 중 어느 쪽이 커져도 임계값은 엄격히 증가한다. 선형화한 식에서 부호 모순은 발견하지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1103/prxlife.1.023006",
+    "upstream_url": "https://doi.org/10.1103/prxlife.1.023006",
+    "note": "그림 1의 대칭 두 접합에서 수치로 찾은 불안정 임계값을 닫힌 식으로 구했다. 두 이완률 중 어느 쪽이 커져도 임계값은 엄격히 증가한다. 선형화한 식에서 부호 모순은 발견하지 않았다. docs/TrackB80Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Fernanda Pérez-Verdugo & Shiladitya Banerjee (2023), Tension Remodeling Regulates Topological Transitions in Epithelial Tissues, PRX life",
+      "authors": [
+        "Fernanda Pérez-Verdugo",
+        "Shiladitya Banerjee"
+      ],
+      "year": 2023,
+      "doi": "10.1103/prxlife.1.023006",
+      "arxiv": null,
+      "url": "https://doi.org/10.1103/prxlife.1.023006",
+      "target_ref": "PRX life · PMID:39450340"
+    },
+    "original_question": "Despite their importance, the mechanical origins of multicellular rosettes have remained elusive, and current cellular models lack the ability to explain their formation and maintenance.",
+    "original_statement": "Despite their importance, the mechanical origins of multicellular rosettes have remained elusive, and current cellular models lack the ability to explain their formation and maintenance.",
+    "location": "PMC11500814 · Eqs. (1)–(5), Figs. 1–4, Implementation of T1 transitions",
+    "scope": "두 접합의 선형 안정성부터 다중 접합의 생성·유지까지 힘과 장력 변화가 미치는 영향을 묻는다. 잡음, 임계 변형률과 고차 접합을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11500814/",
+    "source_sha256": "ed483df5461144bc79c77bb451a56c8c436115b0f8dc268ef2745ce8904bb9cd",
+    "impact": {
+      "citations": 17,
+      "rcr": 1.6228195565033585,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39450340"
+    },
+    "analysis": "docs/TrackB80Analysis_v1.0.0.md",
+    "remaining": "잡음과 양의 변형 문턱을 둔 다각형 조직에서 접합점의 생성 확률·지속시간과 실제 고차 접합의 유지 조건은 남는다.",
+    "formal_scope": "특성다항식의 안정성 부등식과 임계값의 동치, 임계 인수분해, 이완률에 대한 단조성, 제거된 장력의 분배 합.",
+    "certificate_scope": "야코비 행렬의 행렬식, 두 편도함수, 이완률 0에서의 인수분해와 임계 수치 사례.",
+    "study_type": "논문이 수치 대각화한 한계 모형에서 임계식을 별도로 유도했다. 일반적인 조직 전체의 임계식으로 확대하지 않았다.",
+    "reasoning": "그림 1의 대칭 두 접합에서 수치로 찾은 불안정 임계값을 닫힌 식으로 구했다. 두 이완률 중 어느 쪽이 커져도 임계값은 엄격히 증가한다. 선형화한 식에서 부호 모순은 발견하지 않았다."
+  }
+}

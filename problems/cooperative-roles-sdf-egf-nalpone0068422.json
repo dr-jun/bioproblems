@@ -1,0 +1,158 @@
+{
+  "id": "cooperative-roles-sdf-egf-nalpone0068422",
+  "title": "Cooperative roles of SDF-1α and EGF gradients on tumor cell migration revealed by a robust 3D microfluidic model",
+  "title_ko": "유방암 세포가 농도 기울기를 따라 이동하는 속도",
+  "discipline": "development",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Beum Jun Kim et al. (2013), Cooperative roles of SDF-1α and EGF gradients on tumor cell migration revealed by a robust 3D microfluidic model, PloS one",
+    "authors": [
+      "Beum Jun Kim",
+      "Pimkhuan Hannanta-anan",
+      "Michelle Chau",
+      "Yoon Soo Kim",
+      "Melody A Swartz"
+    ],
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0068422",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0068422",
+    "target_ref": "PloS one · PMID:23869217 · PMC3711811 · Figs. 1, 3A, 4 and 5, inline equations e015 and e027"
+  },
+  "biological_context": "Chemokine-mediated directed tumor cell migration within a three dimensional (3D) matrix, or chemoinvasion, is an important early step in cancer metastasis. Despite its clinical importance, it is largely unknown how cytokine and growth factor gradients within the tumor microenvironment regulate chemoinvasion.",
+  "biological_context_ko": "그림 3A의 속도 정점은 평균 농도와 기울기가 함께 변할 때 나타난다. 양의 매개변수로는 그림 5의 역방향을 재현할 수 없다. 두 신호의 실험을 단일 신호 식의 오식으로 보지 않았다.",
+  "mathematical_statement": "When subjected to SDF-1α gradients alone, MDA-MB-231 cells migrated up the gradient, and the measured chemosensitivity (defined as the average cell velocity along the direction of the gradient) followed the ligand - receptor (SDF-1α - CXCR4) binding kinetics.",
+  "equations": [
+    "v(g)=Ag/(B+hg)², B=K_D+b, h=0.45 mm"
+  ],
+  "open_question": "Despite its clinical importance, it is largely unknown how cytokine and growth factor gradients within the tumor microenvironment regulate chemoinvasion.",
+  "open_question_ko": "유방암 세포는 신호의 기울기와 평균 농도에 따라 어떻게 이동하고, 신호 하나의 결합식만으로 이동 방향의 반전을 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A=B=h=1일 때 g=1에서 1/4, g=2에서 2/9이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GradientOccupancyPeak.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GradientOccupancyPeak.lean"
+    ],
+    "certificate_script": "certificates/cooperative-roles-sdf-egf-nalpone0068422/verify.py",
+    "certificate_json": "certificates/cooperative-roles-sdf-egf-nalpone0068422/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite its clinical importance, it is largely unknown how cytokine and growth factor gradients within the tumor microenvironment regulate chemoinvasion.",
+      "label_ko": "유방암 세포는 신호의 기울기와 평균 농도에 따라 어떻게 이동하고, 신호 하나의 결합식만으로 이동 방향의 반전을 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB80Analysis_v1.0.0.md",
+      "note": "그림 3A의 속도 정점은 평균 농도와 기울기가 함께 변할 때 나타난다. 양의 매개변수로는 그림 5의 역방향을 재현할 수 없다. 두 신호의 실험을 단일 신호 식의 오식으로 보지 않았다. 개별 세포의 원자료에 대한 단일 신호 적합도와 EGF 동시 노출에서 신호가 결합되는 생물학적 기전은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개별 세포의 원자료에 대한 단일 신호 적합도와 EGF 동시 노출에서 신호가 결합되는 생물학적 기전은 남는다."
+    },
+    {
+      "id": "formal80",
+      "parent": "root",
+      "label": "GradientOccupancyPeak",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GradientOccupancyPeak.lean",
+      "note": "속도의 상한과 등호 조건, 같은 속도를 내는 두 기울기의 곱, 양의 기울기에서의 부호."
+    },
+    {
+      "id": "check80",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cooperative-roles-sdf-egf-nalpone0068422/verify.py",
+      "note": "도함수와 최댓값, 대칭 관계, 고정 평균의 기울기, 채널 간격 환산, 유한한 앞뒤 수용체 점유 차."
+    },
+    {
+      "id": "analysis80",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB80Analysis_v1.0.0.md",
+      "note": "그림 3A의 속도 정점은 평균 농도와 기울기가 함께 변할 때 나타난다. 양의 매개변수로는 그림 5의 역방향을 재현할 수 없다. 두 신호의 실험을 단일 신호 식의 오식으로 보지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0068422",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0068422",
+    "note": "그림 3A의 속도 정점은 평균 농도와 기울기가 함께 변할 때 나타난다. 양의 매개변수로는 그림 5의 역방향을 재현할 수 없다. 두 신호의 실험을 단일 신호 식의 오식으로 보지 않았다. docs/TrackB80Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Beum Jun Kim et al. (2013), Cooperative roles of SDF-1α and EGF gradients on tumor cell migration revealed by a robust 3D microfluidic model, PloS one",
+      "authors": [
+        "Beum Jun Kim",
+        "Pimkhuan Hannanta-anan",
+        "Michelle Chau",
+        "Yoon Soo Kim",
+        "Melody A Swartz"
+      ],
+      "year": 2013,
+      "doi": "10.1371/journal.pone.0068422",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0068422",
+      "target_ref": "PloS one · PMID:23869217"
+    },
+    "original_question": "Despite its clinical importance, it is largely unknown how cytokine and growth factor gradients within the tumor microenvironment regulate chemoinvasion.",
+    "original_statement": "When subjected to SDF-1α gradients alone, MDA-MB-231 cells migrated up the gradient, and the measured chemosensitivity (defined as the average cell velocity along the direction of the gradient) followed the ligand - receptor (SDF-1α - CXCR4) binding kinetics.",
+    "location": "PMC3711811 · Figs. 1, 3A, 4 and 5, inline equations e015 and e027",
+    "scope": "SDF-1α의 기울기와 평균 농도를 따로 두고 단독·복합 신호에서 방향성 이동의 크기와 부호, 단독 결합 모형의 관측 적합성을 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3711811/",
+    "source_sha256": "3e2a827513dfbc07ab2ee521c962e9954e6aa9b34a1dddabb5896f4a9b0a3565",
+    "impact": {
+      "citations": 85,
+      "rcr": 2.422442538974506,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=23869217"
+    },
+    "equation_image_sha256": {
+      "pone.0068422.e015.jpg": "3f39495ee005f3069d56dc126d9673141f3b1ebdb4d00f9ec1265506bc7f4d99",
+      "pone.0068422.e026.jpg": "1de0f1d677e92b13dd412d9e3d29f55bf72e6179b1e0e47465b9fa32673b4eb7",
+      "pone.0068422.e027.jpg": "615ccd70cdb0008784f0d0256e89a7ca751ecf48b34404eef381df0de2b39c07",
+      "pone.0068422.e028.jpg": "5bfa37c4bd08a41626175be5a29b97dfb7ef680e5f7b5c120ecab5570ac89230",
+      "pone.0068422.e029.jpg": "651e5fdadcc5a81be4ed8271e621f8f9dc26c655ef97e50f251ee30f88581540",
+      "pone.0068422.e030.jpg": "eba832e9cecb0fbc8c7a10fe18a83ea69917c09064e5b3121a3e9cb74b113488",
+      "pone.0068422.e031.jpg": "eba832e9cecb0fbc8c7a10fe18a83ea69917c09064e5b3121a3e9cb74b113488"
+    },
+    "analysis": "docs/TrackB80Analysis_v1.0.0.md",
+    "remaining": "개별 세포의 원자료에 대한 단일 신호 적합도와 EGF 동시 노출에서 신호가 결합되는 생물학적 기전은 남는다.",
+    "formal_scope": "속도의 상한과 등호 조건, 같은 속도를 내는 두 기울기의 곱, 양의 기울기에서의 부호.",
+    "certificate_scope": "도함수와 최댓값, 대칭 관계, 고정 평균의 기울기, 채널 간격 환산, 유한한 앞뒤 수용체 점유 차.",
+    "study_type": "원문 그림의 재검증과 한 신호 식의 적용 범위에 대한 독립적 판정이다.",
+    "reasoning": "그림 3A의 속도 정점은 평균 농도와 기울기가 함께 변할 때 나타난다. 양의 매개변수로는 그림 5의 역방향을 재현할 수 없다. 두 신호의 실험을 단일 신호 식의 오식으로 보지 않았다."
+  }
+}
