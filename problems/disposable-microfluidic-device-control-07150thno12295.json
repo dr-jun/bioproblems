@@ -1,0 +1,163 @@
+{
+  "id": "disposable-microfluidic-device-control-07150thno12295",
+  "title": "A Disposable Microfluidic Device for Controlled Drug Release from Thermal-Sensitive Liposomes by High Intensity Focused Ultrasound",
+  "title_ko": "초음파에 의한 항암제 방출과 전단응력",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Long Meng et al. (2015), A Disposable Microfluidic Device for Controlled Drug Release from Thermal-Sensitive Liposomes by High Intensity Focused Ultrasound, Theranostics",
+    "authors": [
+      "Long Meng",
+      "Zhiting Deng",
+      "Lili Niu",
+      "Fei Li",
+      "Fei Yan"
+    ],
+    "year": 2015,
+    "doi": "10.7150/thno.12295",
+    "arxiv": null,
+    "url": "https://doi.org/10.7150/thno.12295",
+    "target_ref": "Theranostics · PMID:26379786 · PMC4568448 · Eqs. (1)–(2) in fluorescence and PIV methods, Figs. 3B–D and 8"
+  },
+  "biological_context": "The drug release triggered thermally by high intensity focused ultrasound (HIFU) has been considered a promising drug delivery strategy due to its localized energy and non-invasive characters. However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+  "biological_context_ko": "입자영상 유속계의 식 (2)는 강체 회전만 있어도 양수다. 뉴턴 유체의 전단응력으로 해석할 때 필요한 보정식과 두 값이 일치하는 조건을 구했다.",
+  "mathematical_statement": "However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+  "equations": [
+    "fraction=(Iₜ−I₀)/(I₁₀₀−I₀)",
+    "τ=η√((∂yu)²+(∂xv)²)"
+  ],
+  "open_question": "However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+  "open_question_ko": "온도가 같아도 초음파로 약물 방출이 늘어나는 현상을 유동장과 전단응력만으로 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "점도 1에서 두 교차 미분이 1과 −1이면 식 (2)의 제곱은 2이고 물리적 전단 성분은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StreamingStress.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StreamingStress.lean"
+    ],
+    "certificate_script": "certificates/disposable-microfluidic-device-control-07150thno12295/verify.py",
+    "certificate_json": "certificates/disposable-microfluidic-device-control-07150thno12295/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+      "label_ko": "온도가 같아도 초음파로 약물 방출이 늘어나는 현상을 유동장과 전단응력만으로 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB134Analysis_v1.0.0.md",
+      "note": "입자영상 유속계의 식 (2)는 강체 회전만 있어도 양수다. 뉴턴 유체의 전단응력으로 해석할 때 필요한 보정식과 두 값이 일치하는 조건을 구했다. 실측 속도장의 교차 미분 부호, 온도 이력, 방출량 및 세포 흡수에 대한 기계적 원인의 독립 기여."
+    },
+    {
+      "id": "formal134",
+      "parent": "root",
+      "label": "StreamingStress",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StreamingStress.lean",
+      "note": "두 교차 미분 중 하나가 0일 때만 성립하는 일치 조건, 강체 회전과 순수 전단의 반례, 날카로운 상한 및 방출률 보정식."
+    },
+    {
+      "id": "certificate134",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/disposable-microfluidic-device-control-07150thno12295/certificate.json",
+      "note": "속도장에 미분을 적용하고 그림 3의 온도 일치 비교, 신호의 선형 보정 불변성과 응력 단위를 검산했다."
+    },
+    {
+      "id": "analysis134",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB134Analysis_v1.0.0.md",
+      "note": "입자영상 유속계의 식 (2)는 강체 회전만 있어도 양수다. 뉴턴 유체의 전단응력으로 해석할 때 필요한 보정식과 두 값이 일치하는 조건을 구했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 속도장의 교차 미분 부호, 온도 이력, 방출량 및 세포 흡수에 대한 기계적 원인의 독립 기여."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7150/thno.12295",
+    "upstream_url": "https://doi.org/10.7150/thno.12295",
+    "note": "입자영상 유속계의 식 (2)는 강체 회전만 있어도 양수다. 뉴턴 유체의 전단응력으로 해석할 때 필요한 보정식과 두 값이 일치하는 조건을 구했다. docs/TrackB134Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "disposable-microfluidic-device-control-07150thno12295",
+    "module": "StreamingStress",
+    "bucket": "drug_pharma",
+    "title": "초음파에 의한 항암제 방출과 전단응력",
+    "reference": "Eqs. (1)–(2) in fluorescence and PIV methods, Figs. 3B–D and 8",
+    "question_ko": "온도가 같아도 초음파로 약물 방출이 늘어나는 현상을 유동장과 전단응력만으로 설명할 수 있는가?",
+    "assumptions_and_target": "Two-dimensional velocity field, viscosity, release fraction, 42 °C at 3 min, distinguish rigid rotation from strain, contributions to cellular delivery.",
+    "eq": [
+      "fraction=(Iₜ−I₀)/(I₁₀₀−I₀)",
+      "τ=η√((∂yu)²+(∂xv)²)"
+    ],
+    "pinned": {
+      "open_question": "However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+      "mathematical_statement": "However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+      "equations": [],
+      "source": {
+        "citation": "Long Meng et al. (2015), A Disposable Microfluidic Device for Controlled Drug Release from Thermal-Sensitive Liposomes by High Intensity Focused Ultrasound, Theranostics",
+        "authors": [
+          "Long Meng",
+          "Zhiting Deng",
+          "Lili Niu",
+          "Fei Li",
+          "Fei Yan"
+        ],
+        "year": 2015,
+        "doi": "10.7150/thno.12295",
+        "arxiv": null,
+        "url": "https://doi.org/10.7150/thno.12295",
+        "target_ref": "Theranostics · PMID:26379786"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+          "label_ko": "[약리] 미해결 목표: However, the mechanism underlying the HIFU-mediated drug delivery remains unclear due to its complexity at the cellular level.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.7150/thno.12295 (Theranostics · PMID:26379786). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "a0fd1e05505c01942fd64d273ee8c565867f56cb8158fde1f8fdae263aaea8a9",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4568448.1/PMC4568448.1.xml",
+    "source": "PMC4568448",
+    "citations": 30
+  }
+}

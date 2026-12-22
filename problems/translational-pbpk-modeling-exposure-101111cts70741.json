@@ -1,0 +1,163 @@
+{
+  "id": "translational-pbpk-modeling-exposure-101111cts70741",
+  "title": "Translational PBPK Modeling and Exposure-Response Analysis of AT-RvD1 for Treating Sjögren's Disease",
+  "title_ko": "쇼그렌병 모형의 침샘 약물 노출과 분비 반응",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yellepeddi VK et al. (2026), Translational PBPK Modeling and Exposure-Response Analysis of AT-RvD1 for Treating Sjögren's Disease, Clinical and translational science",
+    "authors": [
+      "Yellepeddi VK",
+      "Nam K",
+      "Maslow FM",
+      "Baker OJ"
+    ],
+    "year": 2026,
+    "doi": "10.1111/cts.70741",
+    "arxiv": null,
+    "url": "https://doi.org/10.1111/cts.70741",
+    "target_ref": "Clinical and translational science · PMID:42847668 · PMC13648163 · Exposure-response equation, Figs. 2–5 and Table 2"
+  },
+  "biological_context": "Sjögren's disease (SD) is an autoimmune condition characterized by chronic inflammation and impaired secretory function of the salivary glands (SG). The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions remain poorly understood.",
+  "biological_context_ko": "2·4·8주 누적 노출과 평균 침 분비량으로 개체별 노출 반응을 유일하게 정할 수 없다. 침샘의 평균 배수오차가 기준 안에 있어도 개별 예측은 두 배를 넘을 수 있다.",
+  "mathematical_statement": "The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions remain poorly understood.",
+  "equations": [
+    "Δ%=100(T−V)/V",
+    "Cavg=AUC(0,t)/t"
+  ],
+  "open_question": "The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions remain poorly understood.",
+  "open_question_ko": "침샘 누적 노출과 분비 반응 자료가 조직별 약동학과 인체 노출 예측을 어느 범위까지 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "대조군 평균이 2이고 처리군 평균이 3이면 증가율은 50%다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SalivaryExposure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SalivaryExposure.lean"
+    ],
+    "certificate_script": "certificates/translational-pbpk-modeling-exposure-101111cts70741/verify.py",
+    "certificate_json": "certificates/translational-pbpk-modeling-exposure-101111cts70741/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions remain poorly understood.",
+      "label_ko": "침샘 누적 노출과 분비 반응 자료가 조직별 약동학과 인체 노출 예측을 어느 범위까지 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB134Analysis_v1.0.0.md",
+      "note": "2·4·8주 누적 노출과 평균 침 분비량으로 개체별 노출 반응을 유일하게 정할 수 없다. 침샘의 평균 배수오차가 기준 안에 있어도 개별 예측은 두 배를 넘을 수 있다. 조직별 개체 내 농도와 침 분비의 결합 관측, 장기 약동학과 인체 노출 예측 검증."
+    },
+    {
+      "id": "formal134",
+      "parent": "root",
+      "label": "SalivaryExposure",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SalivaryExposure.lean",
+      "note": "평균 노출의 증가 조건, 대조군 가중치, 관측값 짝짓기 반례와 세 시점 보간의 비유일성, 배수 요약치 복원."
+    },
+    {
+      "id": "certificate134",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/translational-pbpk-modeling-exposure-101111cts70741/certificate.json",
+      "note": "표 2의 여섯 구획에서 배수오차의 양립 조건 및 반올림 영향을 확인하고, 면적이 같은 서로 다른 곡선을 검산했다."
+    },
+    {
+      "id": "analysis134",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB134Analysis_v1.0.0.md",
+      "note": "2·4·8주 누적 노출과 평균 침 분비량으로 개체별 노출 반응을 유일하게 정할 수 없다. 침샘의 평균 배수오차가 기준 안에 있어도 개별 예측은 두 배를 넘을 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "조직별 개체 내 농도와 침 분비의 결합 관측, 장기 약동학과 인체 노출 예측 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1111/cts.70741",
+    "upstream_url": "https://doi.org/10.1111/cts.70741",
+    "note": "2·4·8주 누적 노출과 평균 침 분비량으로 개체별 노출 반응을 유일하게 정할 수 없다. 침샘의 평균 배수오차가 기준 안에 있어도 개별 예측은 두 배를 넘을 수 있다. docs/TrackB134Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "translational-pbpk-modeling-exposure-101111cts70741",
+    "module": "SalivaryExposure",
+    "bucket": "drug_pharma",
+    "title": "쇼그렌병 모형의 침샘 약물 노출과 분비 반응",
+    "reference": "Exposure-response equation, Figs. 2–5 and Table 2",
+    "question_ko": "침샘 누적 노출과 분비 반응 자료가 조직별 약동학과 인체 노출 예측을 어느 범위까지 결정하는가?",
+    "assumptions_and_target": "Six tissue/serum error summaries, positive reference secretion, cumulative averages and AUC at weeks 2, 4 and 8 in separate cohorts, extrapolation from mice to humans.",
+    "eq": [
+      "Δ%=100(T−V)/V",
+      "Cavg=AUC(0,t)/t"
+    ],
+    "pinned": {
+      "open_question": "The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions remain poorly understood.",
+      "mathematical_statement": "The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions remain poorly understood.",
+      "equations": [],
+      "source": {
+        "citation": "Yellepeddi VK et al. (2026), Translational PBPK Modeling and Exposure-Response Analysis of AT-RvD1 for Treating Sjögren's Disease, Clinical and translational science",
+        "authors": [
+          "Yellepeddi VK",
+          "Nam K",
+          "Maslow FM",
+          "Baker OJ"
+        ],
+        "year": 2026,
+        "doi": "10.1111/cts.70741",
+        "arxiv": null,
+        "url": "https://doi.org/10.1111/cts.70741",
+        "target_ref": "Clinical and translational science · PMID:42847668"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relationships, and human dose predictions rema",
+          "label_ko": "[생리] 미해결 목표: The proresolving lipid mediator AT-RvD1 restores SG function in SD-like mice; however, its tissue pharmacokinetics, exposure-response relati",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1111/cts.70741 (Clinical and translational science · PMID:42847668). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "eee8f2f36e7a2b02278a08558c2673f808c136380577a46091acf8b34c975dcc",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13648163.1/PMC13648163.1.xml",
+    "source": "PMC13648163",
+    "citations": 0
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "simulation-application-enhancing-precl-1334602501974x",
+  "title": "From simulation to application: enhancing preclinical evaluation of dissolvable microarray patches through PBPK modelling",
+  "title_ko": "녹는 미세침 패치의 피부층 이동과 노출 예측",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Maja Railic et al. (2026), From simulation to application: enhancing preclinical evaluation of dissolvable microarray patches through PBPK modelling, Drug delivery and translational research",
+    "authors": [
+      "Maja Railic",
+      "Wilhelmus E A de Witte",
+      "Stephan Schaller",
+      "Sarah Toluwanimi Agboola",
+      "Ziad Sartawi"
+    ],
+    "year": 2026,
+    "doi": "10.1007/s13346-025-01974-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s13346-025-01974-x",
+    "target_ref": "Drug delivery and translational research · PMID:41073847 · PMC13038671 · Dermal model Eqs. (1)–(5), Figs. 5–7, Tables 2–4"
+  },
+  "biological_context": "Dissolvable microarray patches (MAP) represent a promising drug delivery platform; however, the absence of standardised protocols for their preclinical evaluation poses a significant barrier to regulatory approval and clinical translation. Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro and in vivo studies such as…",
+  "biological_context_ko": "식 (2)–(5)를 각 층의 순축적률로 해석하면 닫힌 계에서 질량이 늘 수 있다. 계면 유량으로 해석하고 유입·유출을 양쪽에 반대 부호로 넣으면 보존된다. 첫 24시간 예측은 관측의 2.90배다.",
+  "mathematical_statement": "Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro and in vivo studies such as experimental variability, complex study design, and data extrapolating across different populations.",
+  "equations": [
+    "J=A·pq(rC₁−C₂)/(p+rq)",
+    "Jout=AD C/dh or Ak dh C"
+  ],
+  "open_question": "Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro and in vivo studies such as experimental variability, complex study design, and data extrapolating across different populations.",
+  "open_question_ko": "피부층 사이의 약물 이동 모형이 질량과 농도를 보존하면서 시험관과 동물 실험의 노출량을 예측하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "농도 (1,0,0)에 계면계수를 모두 1로 두면 첫 유량은 1/2이다. 이를 첫 구획 순증가량으로 넣으면 총량이 늘어난다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SkinFluxBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SkinFluxBalance.lean"
+    ],
+    "certificate_script": "certificates/simulation-application-enhancing-precl-1334602501974x/verify.py",
+    "certificate_json": "certificates/simulation-application-enhancing-precl-1334602501974x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro and in vivo studies such as experimental variability, complex study design, and data extrapolating across different populations.",
+      "label_ko": "피부층 사이의 약물 이동 모형이 질량과 농도를 보존하면서 시험관과 동물 실험의 노출량을 예측하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB134Analysis_v1.0.0.md",
+      "note": "식 (2)–(5)를 각 층의 순축적률로 해석하면 닫힌 계에서 질량이 늘 수 있다. 계면 유량으로 해석하고 유입·유출을 양쪽에 반대 부호로 넣으면 보존된다. 첫 24시간 예측은 관측의 2.90배다. 실제 소프트웨어의 내부 수지 처리, 분할층 전체의 실측 입력·잔류량, 시간대별 예측 오차와 외삽 검증."
+    },
+    {
+      "id": "formal134",
+      "parent": "root",
+      "label": "SkinFluxBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SkinFluxBalance.lean",
+      "note": "계면의 직렬 저항 표현, 순축적률 해석 반례, 수지식과 가중 에너지 항등식, 유출이 있는 무입력 계의 유일 평형 및 두 유출식의 일치 조건."
+    },
+    {
+      "id": "certificate134",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simulation-application-enhancing-precl-1334602501974x/certificate.json",
+      "note": "세 층과 수용체의 질량수지, 농도 0 경계의 부호, 표 4의 노출 면적·최고 농도·도달 시각을 검산했다."
+    },
+    {
+      "id": "analysis134",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB134Analysis_v1.0.0.md",
+      "note": "식 (2)–(5)를 각 층의 순축적률로 해석하면 닫힌 계에서 질량이 늘 수 있다. 계면 유량으로 해석하고 유입·유출을 양쪽에 반대 부호로 넣으면 보존된다. 첫 24시간 예측은 관측의 2.90배다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 소프트웨어의 내부 수지 처리, 분할층 전체의 실측 입력·잔류량, 시간대별 예측 오차와 외삽 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s13346-025-01974-x",
+    "upstream_url": "https://doi.org/10.1007/s13346-025-01974-x",
+    "note": "식 (2)–(5)를 각 층의 순축적률로 해석하면 닫힌 계에서 질량이 늘 수 있다. 계면 유량으로 해석하고 유입·유출을 양쪽에 반대 부호로 넣으면 보존된다. 첫 24시간 예측은 관측의 2.90배다. docs/TrackB134Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "simulation-application-enhancing-precl-1334602501974x",
+    "module": "SkinFluxBalance",
+    "bucket": "drug_pharma",
+    "title": "녹는 미세침 패치의 피부층 이동과 노출 예측",
+    "reference": "Dermal model Eqs. (1)–(5), Figs. 5–7, Tables 2–4",
+    "question_ko": "피부층 사이의 약물 이동 모형이 질량과 농도를 보존하면서 시험관과 동물 실험의 노출량을 예측하는가?",
+    "assumptions_and_target": "Positive layer geometry, three layers and sublayers, partition, diffusion and sink variants, LOR/CPM in vitro, ITZ in vivo and prediction discrepancy.",
+    "eq": [
+      "J=A·pq(rC₁−C₂)/(p+rq)",
+      "Jout=AD C/dh or Ak dh C"
+    ],
+    "pinned": {
+      "open_question": "Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro and in vivo studies such as experimental variability, complex study design, and data extrapolating across different populations.",
+      "mathematical_statement": "Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro and in vivo studies such as experimental variability, complex study design, and data extrapolating across different populations.",
+      "equations": [],
+      "source": {
+        "citation": "Maja Railic et al. (2026), From simulation to application: enhancing preclinical evaluation of dissolvable microarray patches through PBPK modelling, Drug delivery and translational research",
+        "authors": [
+          "Maja Railic",
+          "Wilhelmus E A de Witte",
+          "Stephan Schaller",
+          "Sarah Toluwanimi Agboola",
+          "Ziad Sartawi"
+        ],
+        "year": 2026,
+        "doi": "10.1007/s13346-025-01974-x",
+        "arxiv": null,
+        "url": "https://doi.org/10.1007/s13346-025-01974-x",
+        "target_ref": "Drug delivery and translational research · PMID:41073847"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing key challenges associated with in vitro",
+          "label_ko": "[약리] 미해결 목표: Physiologically Based Pharmacokinetic (PBPK) modelling is a powerful tool for predicting drug kinetics following MAP application, addressing",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1007/s13346-025-01974-x (Drug delivery and translational research · PMID:41073847). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "cdb3766c7761415b8fc2fb0ae4c1415e6cb731fba62c521450c0360c497e9ecb",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13038671.1/PMC13038671.1.xml",
+    "source": "PMC13038671",
+    "citations": 3
+  }
+}
