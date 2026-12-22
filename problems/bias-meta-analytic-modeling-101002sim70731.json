@@ -1,0 +1,115 @@
+{
+  "id": "bias-meta-analytic-modeling-101002sim70731",
+  "title": "Bias in Meta-Analytic Modeling of Surrogate Endpoints in Cancer Screening Trials",
+  "title_ko": "암 검진 대리평가지표의 회귀 편향",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "James P Long et al. (2026), Bias in Meta-Analytic Modeling of Surrogate Endpoints in Cancer Screening Trials, Statistics in medicine",
+    "authors": [
+      "James P Long",
+      "Abhishikta Roy",
+      "Ehsan Irajizad",
+      "Kim-Anh Do",
+      "Yu Shen"
+    ],
+    "year": 2026,
+    "doi": "10.1002/sim.70731",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.70731",
+    "target_ref": "Statistics in medicine · PMID:42705867 · PMC13549800 · Eqs. (1)–(6), Thms. 1–2, Tables 1–2, Appendix A1–A3 and confidence sets · Europe PMC 인용 0회"
+  },
+  "biological_context": "In meta-analytic modeling, the functional relationship between a primary and surrogate endpoint is estimated using summary data from a set of completed clinical trials. Parameters in the meta-analytic model are used to assess the quality of the proposed surrogate.",
+  "biological_context_ko": "두 독립군과 시험 간 변이를 포함해, 말기 발생률·사망률의 추정 불확실성이 대리성 평가의 기울기와 상관에 미치는 영향을 판정한다. 빈 분모, 무변이, 경계 확률, 표본비, 조건부 치사율 순서와 신뢰영역을 포함한다.",
+  "mathematical_statement": "A major challenge in meta-analytic models is that uncertainty of trial-level estimates affects the evaluation of surrogacy, since each trial provides only estimates of the primary and surrogate endpoints rather than their true parameter values.",
+  "equations": [
+    "S=1−u/l, M=1−v/d",
+    "A=P(L∩D)−ld, B=P_s(L∩D)−uv",
+    "Σ₁₂=uvA/(ld)²+kB/(ld)",
+    "Σ₁₁=u²(1−l)/l³+ku(1−u)/l²"
+  ],
+  "open_question": "A major challenge in meta-analytic models is that uncertainty of trial-level estimates affects the evaluation of surrogacy, since each trial provides only estimates of the primary and surrogate endpoints rather than their true parameter values.",
+  "open_question_ko": "두 독립군과 시험 간 변이를 포함해, 말기 발생률·사망률의 추정 불확실성이 대리성 평가의 기울기와 상관에 미치는 영향을 판정한다. 빈 분모, 무변이, 경계 확률, 표본비, 조건부 치사율 순서와 신뢰영역을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "red (1/2) (1/8)=3/4 ∧ 0<joint 1 1 1 1 1 1 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TrialRatioCovariance.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TrialRatioCovariance.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/bias-meta-analytic-modeling-101002sim70731/verify.py",
+    "certificate_json": "certificates/bias-meta-analytic-modeling-101002sim70731/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major challenge in meta-analytic models is that uncertainty of trial-level estimates affects the evaluation of surrogacy, since each trial provides only estimates of the primary and surrogate endpoints rather than their true parameter values.",
+      "label_ko": "암 검진 대리평가지표의 회귀 편향",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB111Analysis_v1.0.0.md",
+      "note": "정해진 시험 집합과 모집단 모두에서 관측 기울기가 커지거나 작아지거나 그대로일 필요충분조건을 구했다. 실제 효과에 변이가 없어도 표본 기울기가 1이 되는 합법적인 예가 있다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "비율의 양쪽 도함수, 사망률 순서와 양의 공분산, 분산 보정, 신뢰영역 척도, 최소제곱 유일성·퇴화, 편향의 부호와 표 1의 반례.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TrialRatioCovariance.lean",
+      "note": "비율의 양쪽 도함수, 사망률 순서와 양의 공분산, 분산 보정, 신뢰영역 척도, 최소제곱 유일성·퇴화, 편향의 부호와 표 1의 반례."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "두 다항분포의 야코비안과 공분산 전개, 표 1 네 시나리오, 거짓 연관 및 유한 이항표본의 조건부 편향.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bias-meta-analytic-modeling-101002sim70731/certificate.json",
+      "note": "두 다항분포의 야코비안과 공분산 전개, 표 1 네 시나리오, 거짓 연관 및 유한 이항표본의 조건부 편향."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "정해진 시험 집합과 모집단 모두에서 관측 기울기가 커지거나 작아지거나 그대로일 필요충분조건을 구했다. 실제 효과에 변이가 없어도 표본 기울기가 1이 되는 합법적인 예가 있다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB111Analysis_v1.0.0.md",
+      "note": "정해진 시험 집합과 모집단 모두에서 관측 기울기가 커지거나 작아지거나 그대로일 필요충분조건을 구했다. 실제 효과에 변이가 없어도 표본 기울기가 1이 되는 합법적인 예가 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/sim.70731",
+    "upstream_url": "https://doi.org/10.1002/sim.70731",
+    "note": "정해진 시험 집합과 모집단 모두에서 관측 기울기가 커지거나 작아지거나 그대로일 필요충분조건을 구했다. 실제 효과에 변이가 없어도 표본 기울기가 1이 되는 합법적인 예가 있다. docs/TrackB111Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "두 독립군과 시험 간 변이를 포함해, 말기 발생률·사망률의 추정 불확실성이 대리성 평가의 기울기와 상관에 미치는 영향을 판정한다. 빈 분모, 무변이, 경계 확률, 표본비, 조건부 치사율 순서와 신뢰영역을 포함한다.",
+    "source_sha256": "b3e472b95d0ecfc1da4dd5f4cb071d77919ecb3ecad73cd8ac33bd3d82af48e7",
+    "equations_checked": "S=1−u/l, M=1−v/d|A=P(L∩D)−ld, B=P_s(L∩D)−uv|Σ₁₂=uvA/(ld)²+kB/(ld)|Σ₁₁=u²(1−l)/l³+ku(1−u)/l²",
+    "finding": "부록 A2 뒤 두 경사의 부호가 함께 반대여서 공분산에서는 상쇄된다. 분산의 첫 항은 도함수를 제곱해야 하며 A2 척도의 신뢰영역에 n이 필요하다. 표 1의 반올림된 값과 목표값을 구분했다.",
+    "original_status": "open",
+    "argument": "docs/TrackB111Analysis_v1.0.0.md",
+    "remaining": ""
+  }
+}
