@@ -1,0 +1,163 @@
+{
+  "id": "differential-regulatory-network-based-nalpcbi1007435",
+  "title": "Differential regulatory network-based quantification and prioritization of key genes underlying cancer drug resistance based on time-course RNA-seq data",
+  "title_ko": "항암제 내성 유전자 순위의 신뢰 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Jiajun Zhang et al. (2019), Differential regulatory network-based quantification and prioritization of key genes underlying cancer drug resistance based on time-course RNA-seq data, PLoS Computational Biology",
+    "authors": [
+      "Jiajun Zhang",
+      "Wenbo Zhu",
+      "Qianliang Wang",
+      "Jiayu Gu",
+      "Lei Frank Huang"
+    ],
+    "year": 2019,
+    "doi": "10.1371/journal.pcbi.1007435",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1007435",
+    "target_ref": "PLoS Computational Biology · PMID:31682596 · PMC6827891 · Eqs 4–11, differential network and adaptation score"
+  },
+  "biological_context": "Drug resistance is a major cause for the failure of cancer chemotherapy or targeted therapy. However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+  "biological_context_ko": "같은 관측과 같은 최소 손실을 내는 조절계수들이 서로 다른 연결 엔트로피를 낼 수 있다. 대조군 변화가 0인 유전자의 적응 순위는 정의되지 않는다.",
+  "mathematical_statement": "However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+  "equations": [
+    "L=2(2−x−y)²+4(|x|+|y|), D=R내성/R대조"
+  ],
+  "open_question": "However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+  "open_question_ko": "항암제 내성 발현 자료에서 유전자 조절 방향과 적응 순위를 얼마나 특정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "계수 (0,1)과 (1/2,1/2)는 손실 6을 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ResistanceRanks.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ResistanceRanks.lean"
+    ],
+    "certificate_script": "certificates/differential-regulatory-network-based-nalpcbi1007435/verify.py",
+    "certificate_json": "certificates/differential-regulatory-network-based-nalpcbi1007435/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+      "label_ko": "항암제 내성 발현 자료에서 유전자 조절 방향과 적응 순위를 얼마나 특정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB139Analysis_v1.0.0.md",
+      "note": "같은 관측과 같은 최소 손실을 내는 조절계수들이 서로 다른 연결 엔트로피를 낼 수 있다. 대조군 변화가 0인 유전자의 적응 순위는 정의되지 않는다. 실제 시계열에서 조절 방향의 식별과 검증된 개입별 내성 변화를 설명해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 시계열에서 조절 방향의 식별과 검증된 개입별 내성 변화를 설명해야 한다."
+    },
+    {
+      "id": "formal139",
+      "parent": "root",
+      "label": "ResistanceRanks",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ResistanceRanks.lean",
+      "note": "중복 예측변수에서 최소화 해 전체의 필요충분조건과 두 군의 변화율 비가 정의되는 조건을 증명했다."
+    },
+    {
+      "id": "check139",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/differential-regulatory-network-based-nalpcbi1007435/verify.py",
+      "note": "중복 열, 목적함수 차이, 한 연결과 두 연결의 엔트로피 및 순위 합을 확인했다."
+    },
+    {
+      "id": "analysis139",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB139Analysis_v1.0.0.md",
+      "note": "같은 관측과 같은 최소 손실을 내는 조절계수들이 서로 다른 연결 엔트로피를 낼 수 있다. 대조군 변화가 0인 유전자의 적응 순위는 정의되지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1007435",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1007435",
+    "note": "같은 관측과 같은 최소 손실을 내는 조절계수들이 서로 다른 연결 엔트로피를 낼 수 있다. 대조군 변화가 0인 유전자의 적응 순위는 정의되지 않는다. docs/TrackB139Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jiajun Zhang et al. (2019), Differential regulatory network-based quantification and prioritization of key genes underlying cancer drug resistance based on time-course RNA-seq data, PLoS Computational Biology",
+      "authors": [
+        "Jiajun Zhang",
+        "Wenbo Zhu",
+        "Qianliang Wang",
+        "Jiayu Gu",
+        "Lei Frank Huang"
+      ],
+      "year": 2019,
+      "doi": "10.1371/journal.pcbi.1007435",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1007435",
+      "target_ref": "PLoS Computational Biology · PMID:31682596"
+    },
+    "original_question": "However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+    "original_statement": "However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+        "label_ko": "[종양] 미해결 목표: However, the molecular regulatory mechanisms controlling the dynamic evolvement of drug resistance remain poorly understood.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pcbi.1007435 (PLoS Computational Biology · PMID:31682596). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC6827891 · Eqs 4–11, differential network and adaptation score",
+    "scope": "발현 시계열에서 방향과 적응도를 추정하고 세 가지 순위를 합산한다. 기저값과 대조 변화량 0, 중복 예측변수 및 실제 내성 조절을 포함한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6827891.1/PMC6827891.1.xml",
+    "source_sha256": "e6f2c0f8c7c3912411e739cb1e4cbb811766850d74bf82aa136c00e74ee922de",
+    "impact": {
+      "citations": 22,
+      "url": "https://europepmc.org/article/MED/31682596"
+    },
+    "analysis": "docs/TrackB139Analysis_v1.0.0.md",
+    "remaining": "실제 시계열에서 조절 방향의 식별과 검증된 개입별 내성 변화를 설명해야 한다.",
+    "formal_scope": "중복 예측변수에서 최소화 해 전체의 필요충분조건과 두 군의 변화율 비가 정의되는 조건을 증명했다.",
+    "certificate_scope": "중복 열, 목적함수 차이, 한 연결과 두 연결의 엔트로피 및 순위 합을 확인했다.",
+    "study_type": "정규화 회귀와 순위 지표의 식별성 감사",
+    "reasoning": "같은 관측과 같은 최소 손실을 내는 조절계수들이 서로 다른 연결 엔트로피를 낼 수 있다. 대조군 변화가 0인 유전자의 적응 순위는 정의되지 않는다."
+  }
+}

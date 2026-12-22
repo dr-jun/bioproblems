@@ -1,0 +1,167 @@
+{
+  "id": "detecting-critical-transition-signals-single-1093nargkac452",
+  "title": "Detecting critical transition signals from single-cell transcriptomes to infer lineage-determining transcription factors",
+  "title_ko": "혈액과 혈관으로 갈리는 세포의 전환 신호",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "development",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Yang XH et al. (2022), Detecting critical transition signals from single-cell transcriptomes to infer lineage-determining transcription factors, Nucleic acids research",
+    "authors": [
+      "Yang XH",
+      "Goldstein A",
+      "Sun Y",
+      "Wang Z",
+      "Wei M",
+      "Moskowitz IP",
+      "Cunningham JM"
+    ],
+    "year": 2022,
+    "doi": "10.1093/nar/gkac452",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/nar/gkac452",
+    "target_ref": "Nucleic acids research · PMID:35640613 · PMC9458468 · Eqs 2–5, BioTIP Step C, Fig 6"
+  },
+  "biological_context": "Analyzing single-cell transcriptomes promises to decipher the plasticity, heterogeneity, and rapid switches in developmental cellular state transitions. Such analyses require the identification of gene markers for semi-stable transition states.",
+  "biological_context_ko": "표본 상관을 평균 쪽으로 줄이면 비대각 평균은 보존된다. 유전자 상관은 0 쪽으로 줄어들어 세포군 점수 순서가 바뀔 수 있다.",
+  "mathematical_statement": "Such analyses require the identification of gene markers for semi-stable transition states. However, there are nontrivial challenges such as unexplainable stochasticity, variable population sizes, and alternative trajectory constructions.",
+  "equations": [
+    "Ic.shrink=(1−λg)A/B, Δ=최대 점수−두 번째 점수"
+  ],
+  "open_question": "We detect the established regulator Etv2 whose expression change drives the haemato-endothelial bifurcation, and its targets together in CTS across three datasets.",
+  "open_question_ko": "혈액과 혈관 계통이 갈릴 때 세 자료에서 Etv2와 표적들을 같은 전환 신호로 검출할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "0과 1/2을 평균 1/4 쪽으로 절반 줄이면 1/8과 3/8이 된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/Etv2Delta.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/Etv2Delta.lean"
+    ],
+    "certificate_script": "certificates/detecting-critical-transition-signals-single-1093nargkac452/verify.py",
+    "certificate_json": "certificates/detecting-critical-transition-signals-single-1093nargkac452/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We detect the established regulator Etv2 whose expression change drives the haemato-endothelial bifurcation, and its targets together in CTS across three datasets.",
+      "label_ko": "혈액과 혈관 계통이 갈릴 때 세 자료에서 Etv2와 표적들을 같은 전환 신호로 검출할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB139Analysis_v1.0.0.md",
+      "note": "표본 상관을 평균 쪽으로 줄이면 비대각 평균은 보존된다. 유전자 상관은 0 쪽으로 줄어들어 세포군 점수 순서가 바뀔 수 있다. 세 자료에서의 실제 Etv2 표적 동시 검출과 재표집 유의성, 발현 변화의 인과성을 확인해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세 자료에서의 실제 Etv2 표적 동시 검출과 재표집 유의성, 발현 변화의 인과성을 확인해야 한다."
+    },
+    {
+      "id": "formal139",
+      "parent": "root",
+      "label": "Etv2Delta",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/Etv2Delta.lean",
+      "note": "임의 길이 평균의 보존, 절댓값 배율, 순위 역전과 최대 두 점수 차이의 안정 경계를 증명했다."
+    },
+    {
+      "id": "check139",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/detecting-critical-transition-signals-single-1093nargkac452/verify.py",
+      "note": "비율 오차 항등식, 비교용 영 표적의 배율과 순위 역전 예를 대조했다."
+    },
+    {
+      "id": "analysis139",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB139Analysis_v1.0.0.md",
+      "note": "표본 상관을 평균 쪽으로 줄이면 비대각 평균은 보존된다. 유전자 상관은 0 쪽으로 줄어들어 세포군 점수 순서가 바뀔 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1093/nar/gkac452",
+    "upstream_url": "https://doi.org/10.1093/nar/gkac452",
+    "note": "표본 상관을 평균 쪽으로 줄이면 비대각 평균은 보존된다. 유전자 상관은 0 쪽으로 줄어들어 세포군 점수 순서가 바뀔 수 있다. docs/TrackB139Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yang XH et al. (2022), Detecting critical transition signals from single-cell transcriptomes to infer lineage-determining transcription factors, Nucleic acids research",
+      "authors": [
+        "Yang XH",
+        "Goldstein A",
+        "Sun Y",
+        "Wang Z",
+        "Wei M",
+        "Moskowitz IP",
+        "Cunningham JM"
+      ],
+      "year": 2022,
+      "doi": "10.1093/nar/gkac452",
+      "arxiv": null,
+      "url": "https://doi.org/10.1093/nar/gkac452",
+      "target_ref": "Nucleic acids research · PMID:35640613"
+    },
+    "original_question": "We detect the established regulator Etv2 whose expression change drives the haemato-endothelial bifurcation, and its targets together in CTS across three datasets.",
+    "original_statement": "Such analyses require the identification of gene markers for semi-stable transition states. However, there are nontrivial challenges such as unexplainable stochasticity, variable population sizes, and alternative trajectory constructions.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "We detect the established regulator Etv2 whose expression change drives the haemato-endothelial bifurcation, and its targets together in CTS across three datasets.",
+        "label_ko": "[유전체] 원 논문 미해결 목표: We detect the established regulator Etv2 whose expression change drives the haemato-endothelial bifurcation, and its targets together in CTS",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1093/nar/gkac452 (Nucleic acids research · PMID:35640613). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC9458468 · Eqs 2–5, BioTIP Step C, Fig 6",
+    "scope": "세 자료의 Etv2와 표적 동시 검출, 두 상관행렬의 서로 다른 수축률, 군별 비율과 최대 차이, 영분모 및 시료 수 영향을 포함한다.",
+    "bucket": "stem_cell",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9458468.1/PMC9458468.1.xml",
+    "source_sha256": "6d474a2b579a950fc0f61d2cf2edcbd68ee55b3cc9de22ad85589d9b49654fa5",
+    "impact": {
+      "citations": 23,
+      "url": "https://europepmc.org/article/MED/35640613"
+    },
+    "analysis": "docs/TrackB139Analysis_v1.0.0.md",
+    "remaining": "세 자료에서의 실제 Etv2 표적 동시 검출과 재표집 유의성, 발현 변화의 인과성을 확인해야 한다.",
+    "formal_scope": "임의 길이 평균의 보존, 절댓값 배율, 순위 역전과 최대 두 점수 차이의 안정 경계를 증명했다.",
+    "certificate_scope": "비율 오차 항등식, 비교용 영 표적의 배율과 순위 역전 예를 대조했다.",
+    "study_type": "BioTIP 점수 재검증과 오차 경계",
+    "reasoning": "표본 상관을 평균 쪽으로 줄이면 비대각 평균은 보존된다. 유전자 상관은 0 쪽으로 줄어들어 세포군 점수 순서가 바뀔 수 있다."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "conditional-success-adaptive-therapy-role-20250213638061",
+  "title": "Conditional Success of Adaptive Therapy: The Role of Treatment-Holiday Thresholds and Non-Existence of Optimal Strategies Revealed by Mathematical Modelling and Optimal Control",
+  "title_ko": "종양 진행을 가장 늦추려면 무한히 쉬어야 하는가",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Sun L et al. (2025), Conditional Success of Adaptive Therapy: The Role of Treatment-Holiday Thresholds and Non-Existence of Optimal Strategies Revealed by Mathematical Modelling and Optimal Control, bioRxiv",
+    "authors": [
+      "Sun L",
+      "Zhang H",
+      "Kang K",
+      "Wang X",
+      "Zhang L",
+      "Cai Y",
+      "Zhuge C",
+      "Zhang L"
+    ],
+    "year": 2025,
+    "doi": "10.1101/2025.02.13.638061",
+    "arxiv": null,
+    "url": "https://doi.org/10.1101/2025.02.13.638061",
+    "target_ref": "bioRxiv · DOI:10.1101/2025.02.13.638061 · arXiv:2502.09392v3 · Theorem 1, Eqs 9–19, bioRxiv v3 p. 15 and arXiv v3 final Euler comparison"
+  },
+  "biological_context": "Adaptive therapy improves cancer treatment by controlling the competition between sensitive and resistant cells through treatment holidays. This study highlights the critical role of treatmentholiday thresholds in adaptive therapy for tumors composed of drug-sensitive and resistant cells.",
+  "biological_context_ko": "두 조건에서 모두 반례가 있다. 최대량을 계속 투여하는 연속 함수가 최초 진행 시각을 전역으로 최대화한다. 마지막 휴약 구간의 일차항은 논문이 제시한 개선과 반대 부호다.",
+  "mathematical_statement": "Adaptive therapy improves cancer treatment by controlling the competition between sensitive and resistant cells through treatment holidays. This study highlights the critical role of treatmentholiday thresholds in adaptive therapy for tumors composed of drug-sensitive and resistant cells.",
+  "equations": [
+    "S′=((1−S−λR)(1−2u)−1/4)S, R′=(3/4−λS−R)R"
+  ],
+  "open_question": "Crucially, this work establishes an optimal control problem for time-to-progression and mathematically proves that under biological constraints like neutral competition or low initial burden, the theoretically optimal strategy is unrealizable as it requires infinitely many treatment holidays, rendering it clinically impractical.",
+  "open_question_ko": "중립 경쟁이거나 초기 종양이 충분히 작으면 진행 시간을 최대화하는 모든 투약 함수에 불연속점이 무한히 많은가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "λ=1과 λ=2에서 S₀=1/20, R₀=1/5, ε=1/100이고 휴약 시 두 초기 성장률이 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HolidayBarrier.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HolidayBarrier.lean"
+    ],
+    "certificate_script": "certificates/conditional-success-adaptive-therapy-role-20250213638061/verify.py",
+    "certificate_json": "certificates/conditional-success-adaptive-therapy-role-20250213638061/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Crucially, this work establishes an optimal control problem for time-to-progression and mathematically proves that under biological constraints like neutral competition or low initial burden, the theoretically optimal strategy is unrealizable as it requires infinitely many treatment holidays, rendering it clinically impractical.",
+      "label_ko": "중립 경쟁이거나 초기 종양이 충분히 작으면 진행 시간을 최대화하는 모든 투약 함수에 불연속점이 무한히 많은가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB139Analysis_v1.0.0.md",
+      "note": "두 조건에서 모두 반례가 있다. 최대량을 계속 투여하는 연속 함수가 최초 진행 시각을 전역으로 최대화한다. 마지막 휴약 구간의 일차항은 논문이 제시한 개선과 반대 부호다. "
+    },
+    {
+      "id": "formal139",
+      "parent": "root",
+      "label": "HolidayBarrier",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HolidayBarrier.lean",
+      "note": "허용 초기값, 최대 투여의 성장률 하한과 도달시간, 비교계의 항등식·계수 범위, 적분 부등식의 양성, 최초 도달시간 비교와 누락된 일차항을 증명했다."
+    },
+    {
+      "id": "check139",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/conditional-success-adaptive-therapy-role-20250213638061/verify.py",
+      "note": "두 경쟁계수의 초기 미분값, 두 단계 오일러 전개, 변환계와 시간 여유를 원식에서 독립 계산했다."
+    },
+    {
+      "id": "analysis139",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB139Analysis_v1.0.0.md",
+      "note": "두 조건에서 모두 반례가 있다. 최대량을 계속 투여하는 연속 함수가 최초 진행 시각을 전역으로 최대화한다. 마지막 휴약 구간의 일차항은 논문이 제시한 개선과 반대 부호다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1101/2025.02.13.638061",
+    "upstream_url": "https://doi.org/10.1101/2025.02.13.638061",
+    "note": "두 조건에서 모두 반례가 있다. 최대량을 계속 투여하는 연속 함수가 최초 진행 시각을 전역으로 최대화한다. 마지막 휴약 구간의 일차항은 논문이 제시한 개선과 반대 부호다. docs/TrackB139Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Sun L et al. (2025), Conditional Success of Adaptive Therapy: The Role of Treatment-Holiday Thresholds and Non-Existence of Optimal Strategies Revealed by Mathematical Modelling and Optimal Control, bioRxiv",
+      "authors": [
+        "Sun L",
+        "Zhang H",
+        "Kang K",
+        "Wang X",
+        "Zhang L",
+        "Cai Y",
+        "Zhuge C",
+        "Zhang L"
+      ],
+      "year": 2025,
+      "doi": "10.1101/2025.02.13.638061",
+      "arxiv": null,
+      "url": "https://doi.org/10.1101/2025.02.13.638061",
+      "target_ref": "bioRxiv · DOI:10.1101/2025.02.13.638061"
+    },
+    "original_question": "Crucially, this work establishes an optimal control problem for time-to-progression and mathematically proves that under biological constraints like neutral competition or low initial burden, the theoretically optimal strategy is unrealizable as it requires infinitely many treatment holidays, rendering it clinically impractical.",
+    "original_statement": "Adaptive therapy improves cancer treatment by controlling the competition between sensitive and resistant cells through treatment holidays. This study highlights the critical role of treatmentholiday thresholds in adaptive therapy for tumors composed of drug-sensitive and resistant cells.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Crucially, this work establishes an optimal control problem for time-to-progression and mathematically proves that under biological constraints like neutral competition or low init",
+        "label_ko": "[종양] 원 논문 미해결 목표: Crucially, this work establishes an optimal control problem for time-to-progression and mathematically proves that under biological constrai",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1101/2025.02.13.638061 (bioRxiv · DOI:10.1101/2025.02.13.638061). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "arXiv:2502.09392v3 · Theorem 1, Eqs 9–19, bioRxiv v3 p. 15 and arXiv v3 final Euler comparison",
+    "scope": "허용 범위 내 임의 투약, 최초 등호까지 그 전은 엄격한 부등식. 양의 두 초기 성장률, 중립 경쟁 또는 1≤β≤α 및 낮은 초기량 아래 모든 최적 제어에 불연속점이 무한히 많다는 주장. 두 경우 모두 검사한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://arxiv.org/src/2502.09392v3",
+    "source_sha256": "04620206b6ad5fe3ee2178c81d5f43519533646dee428139424cf14a8420182e",
+    "impact": {
+      "citations": 2,
+      "url": "https://api.openalex.org/works/https://doi.org/10.1101/2025.02.13.638061"
+    },
+    "supplement": "https://www.biorxiv.org/content/10.1101/2025.02.13.638061v3.full.pdf#page=15",
+    "supplement_sha256": "a3cbb67e7e6959656204f15553d1189e4cd82d7370543d19cef34e9a7fb9d0c1",
+    "analysis": "docs/TrackB139Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "허용 초기값, 최대 투여의 성장률 하한과 도달시간, 비교계의 항등식·계수 범위, 적분 부등식의 양성, 최초 도달시간 비교와 누락된 일차항을 증명했다.",
+    "certificate_scope": "두 경쟁계수의 초기 미분값, 두 단계 오일러 전개, 변환계와 시간 여유를 원식에서 독립 계산했다.",
+    "study_type": "반증 · 등록된 프리프린트 정리 1의 두 경우에 대한 반례와 보정 정리",
+    "reasoning": "두 조건에서 모두 반례가 있다. 최대량을 계속 투여하는 연속 함수가 최초 진행 시각을 전역으로 최대화한다. 마지막 휴약 구간의 일차항은 논문이 제시한 개선과 반대 부호다."
+  }
+}
