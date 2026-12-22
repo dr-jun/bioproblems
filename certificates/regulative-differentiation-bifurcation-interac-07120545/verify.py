@@ -1,12 +1,34 @@
-#!/usr/bin/env python3
-"""
-Tier L2 Symbolic Certificate: Nakajima & Kaneko (2007) Regulative Stem-Cell Differentiation Bifurcation
-Problem ID: regulative-differentiation-bifurcation-interac-07120545
-Source: Nakajima A, Kaneko K (2007), arXiv:0712.0545 (q-bio.CB).
-"""
+"""Independent mathematical checks. 0712.0545, Sections 2–6, Eqs. 1, 4, 12 and Discussion, existing H1–H3."""
 import hashlib
 import json
 from pathlib import Path
+import sympy as s
+from sympy import Rational as Q
+
+checks = []
+def check(label, condition):
+    if not bool(condition):
+        raise ArithmeticError(label)
+    checks.append(dict(name=label, ok=True))
+
+def same(label, lhs, rhs):
+    check(label, s.simplify(lhs-rhs) == 0)
+
+z, t, a, b, g, h, r, u, v, K, B, k = s.symbols('z t a b g h r u v K B k', positive=True)
+f=u**2/(K**2+u**2+v**2)-u
+same('intracellular slope',s.diff(f,u),2*u*(K**2+v**2)/(K**2+u**2+v**2)**2-1)
+same('signal coupling',s.diff(f,v),-2*v*u**2/(K**2+u**2+v**2)**2)
+same('Hill slope',s.diff(u**B/(k**B+u**B),u),B*k**B*u**(B-1)/(k**B+u**B)**2)
+M=s.Matrix([[a/t,0,-b/t],[0,g/t,-h/t],[u,v,-r]])
+P=(t*z-a)*(t*z-g)*(z+r)+b*u*(t*z-g)+h*v*(t*z-a)
+same('two-cluster collective characteristic polynomial', (z*s.eye(3)-M).det()*t**2,P)
+same('identical slopes recover transverse mode',P.subs(g,a),(t*z-a)*((t*z-a)*(z+r)+b*u+h*v))
+same('synchronous imaginary crossing',((t*z-a)*(z+r)+b*u).subs({a:t*r,z:s.I*h}),b*u-t*(h**2+r**2))
+x=s.symbols('x')
+F=x**2/(Q(1,100)+x**2+Q(4,25))-x+Q(1,25)
+f0=s.together(F).as_numer_denom()[0]
+check('three distinct benchmark roots in the invariant interval',s.Poly(f0,x).count_roots(Q(1,25),Q(26,25))==3)
+
 import sympy as sp
 
 
@@ -75,6 +97,8 @@ def main() -> None:
             },
         ],
     }
+    payload["checks"].extend(checks)
+    payload["source_sha256"] = "a7d2521ba5679a94053fccd1f8f51285a75ff2588648dc18fb9d4e08c7661fc7"
     raw = json.dumps(payload, sort_keys=True, indent=2)
     payload["sha256"] = hashlib.sha256(raw.encode()).hexdigest()
     (Path(__file__).parent / "certificate.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

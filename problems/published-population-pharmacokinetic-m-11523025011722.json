@@ -1,0 +1,126 @@
+{
+  "id": "published-population-pharmacokinetic-m-11523025011722",
+  "title": "Published Population Pharmacokinetic Models of Imatinib Perform Poorly on TDM Data from Pediatric Patients",
+  "title_ko": "소아·성인 이매티닙 농도 예측의 정확도",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Tianwu Yang et al. (2025), Published Population Pharmacokinetic Models of Imatinib Perform Poorly on TDM Data from Pediatric Patients, Targeted oncology",
+    "authors": [
+      "Tianwu Yang",
+      "Anna Sofie Buhl Rasmussen",
+      "Allan Weimann",
+      "Maria Thastrup",
+      "Cecilie Utke Rank"
+    ],
+    "year": 2025,
+    "doi": "10.1007/s11523-025-01172-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11523-025-01172-2",
+    "target_ref": "Targeted oncology · PMID:40920292 · PMC12454585 · Eqs. 1–6, Table 3, Fig. 1, prediction, simulation and Bayesian forecasting diagnostics · NIH iCite 2회"
+  },
+  "biological_context": "Population pharmacokinetic models can potentially provide suggestions for an initial dose and the magnitude of dose adjustment during therapeutic drug monitoring procedures of imatinib. Several population pharmacokinetic models for imatinib have been developed over the last two decades.",
+  "biological_context_ko": "원 논문의 외부 표본 39명, 모약물 122개·대사체 100개 농도에서 양의 체중·관측 농도, 15개 원 모형과 보정 가능 모형, 대사체, 소아와 성인 하위군 및 세 진단 방식을 유지한다. 사전 문턱은 절대 MDPE≤15%, MDAPE≤30%, F20≥35%, F30≥50%이다.",
+  "mathematical_statement": "A systematic review through PubMed was conducted to identify qualified population-pharmacokinetic models for external evaluation (i.e., prediction-based, simulation-based, and Bayesian forecasting diagnostics).",
+  "equations": [
+    "CL=CL₀w^(3/4), V=V₀w, w=TBW/70",
+    "PE=100(P−O)/O",
+    "RMSE²=Σ(P−O)²/N"
+  ],
+  "open_question": "However, their predictive performance is still unknown when extrapolated to different populations, especially children.",
+  "open_question_ko": "원 논문의 외부 표본 39명, 모약물 122개·대사체 100개 농도에서 양의 체중·관측 농도, 15개 원 모형과 보정 가능 모형, 대사체, 소아와 성인 하위군 및 세 진단 방식을 유지한다. 사전 문턱은 절대 MDPE≤15%, MDAPE≤30%, F20≥35%, F30≥50%이다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": acceptable 15 30 (35/100) (1/2) := by norm_num [acceptable]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ImatinibValidationEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ImatinibValidationEnvelope.lean"
+    ],
+    "certificate_script": "certificates/published-population-pharmacokinetic-m-11523025011722/verify.py",
+    "certificate_json": "certificates/published-population-pharmacokinetic-m-11523025011722/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, their predictive performance is still unknown when extrapolated to different populations, especially children.",
+      "label_ko": "소아·성인 이매티닙 농도 예측의 정확도",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB98Analysis_v1.0.0.md",
+      "note": "표 3의 모약물 원 모형 15개, 보정 13개와 대사체 2개가 모두 사전 기준을 놓친다. 보정 전후를 짝지을 수 있는 13개는 합산 RMSE가 모두 감소했다. 남은 범위는 소아·성인 및 진단별 원 관측값, 모의 예측 구간과 25명의 베이지안 개별 예측을 독립 재산출하지 못했다."
+    },
+    {
+      "id": "proof98",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "체중 보정 비율, 반올림에도 유지되는 탈락 조건, 하위군 오차 역전의 가능 범위",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ImatinibValidationEnvelope.lean",
+      "note": "체중 보정 비율, 반올림에도 유지되는 탈락 조건, 하위군 오차 역전의 가능 범위"
+    },
+    {
+      "id": "certificate98",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "표 3의 전체 30열 조합에서 네 기준 동시 충족 여부와 짝지은 RMSE, 원 모형 편향 통과 개수",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/published-population-pharmacokinetic-m-11523025011722/certificate.json",
+      "note": "표 3의 전체 30열 조합에서 네 기준 동시 충족 여부와 짝지은 RMSE, 원 모형 편향 통과 개수"
+    },
+    {
+      "id": "argument98",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "표 3의 모약물 원 모형 15개, 보정 13개와 대사체 2개가 모두 사전 기준을 놓친다. 보정 전후를 짝지을 수 있는 13개는 합산 RMSE가 모두 감소했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB98Analysis_v1.0.0.md",
+      "note": "표 3의 모약물 원 모형 15개, 보정 13개와 대사체 2개가 모두 사전 기준을 놓친다. 보정 전후를 짝지을 수 있는 13개는 합산 RMSE가 모두 감소했다."
+    },
+    {
+      "id": "open98",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "소아·성인 및 진단별 원 관측값, 모의 예측 구간과 25명의 베이지안 개별 예측을 독립 재산출하지 못했다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "소아·성인 및 진단별 원 관측값, 모의 예측 구간과 25명의 베이지안 개별 예측을 독립 재산출하지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s11523-025-01172-2",
+    "upstream_url": "https://doi.org/10.1007/s11523-025-01172-2",
+    "note": "Source-based mathematical audit. See docs/TrackB98Analysis_v1.0.0.md. 표 3의 모약물 원 모형 15개, 보정 13개와 대사체 2개가 모두 사전 기준을 놓친다. 보정 전후를 짝지을 수 있는 13개는 합산 RMSE가 모두 감소했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "원 논문의 외부 표본 39명, 모약물 122개·대사체 100개 농도에서 양의 체중·관측 농도, 15개 원 모형과 보정 가능 모형, 대사체, 소아와 성인 하위군 및 세 진단 방식을 유지한다. 사전 문턱은 절대 MDPE≤15%, MDAPE≤30%, F20≥35%, F30≥50%이다.",
+    "equations_checked": "CL=CL₀w^(3/4), V=V₀w, w=TBW/70 | PE=100(P−O)/O | RMSE²=Σ(P−O)²/N",
+    "source_sha256": "9c6a10355dfe96c77d6378156e889aa48ad8ecc618f0c48b15ae15058fe78c2c",
+    "finding": "표 3의 F20·F30은 0~1 비율이다. 본문 %와 단위를 맞춰 비교했다. 제곱근 오차가 낮아져도 절대 상대오차 순위는 다를 수 있다.",
+    "remaining": "소아·성인 및 진단별 원 관측값, 모의 예측 구간과 25명의 베이지안 개별 예측을 독립 재산출하지 못했다.",
+    "argument": "docs/TrackB98Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}
