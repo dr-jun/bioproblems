@@ -1,0 +1,158 @@
+{
+  "id": "are-metastases-metastases-clinical-nalpone0035689",
+  "title": "Are metastases from metastases clinical relevant? Computer modelling of cancer spread in a case of hepatocellular carcinoma",
+  "title_ko": "전이암이 다시 전이를 만드는 경로의 기여도",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Anja Bethge et al. (2012), Are metastases from metastases clinical relevant? Computer modelling of cancer spread in a case of hepatocellular carcinoma, PloS one",
+    "authors": [
+      "Anja Bethge",
+      "Udo Schumacher",
+      "Andreas Wree",
+      "Gero Wedemann"
+    ],
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0035689",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0035689",
+    "target_ref": "PloS one · PMID:22539992 · PMC3335074, Eqs. (1)–(3), Table 1 scenarios A, B, AR and BR"
+  },
+  "biological_context": "Metastasis formation remains an enigmatic process and one of the main questions recently asked is whether metastases are able to generate further metastases. Different models have been proposed to answer this question; however, their clinical significance remains unclear.",
+  "biological_context_ko": "재전이를 허용할 때 세대별 병변 수의 상하한과 원발 종양을 제거한 뒤에도 새 병변이 생기는 조건을 얻었다. 식 (2)는 지수 전체가 1−exp(−at)일 때 초기값과 포화값이 모두 일치한다. 독립 병변과 재전이 시나리오를 구분했다.",
+  "mathematical_statement": "Different models have been proposed to answer this question; however, their clinical significance remains unclear.",
+  "equations": [
+    "x(0)=1",
+    "x(t)=b^(1−exp(−at))",
+    "β(x)=m x^α"
+  ],
+  "open_question": "Different models have been proposed to answer this question; however, their clinical significance remains unclear.",
+  "open_question_ko": "전이 병변의 재전이가 임상적으로 얼마나 중요한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정착 계수 1, 가중치 2, 병변 3개인 예의 유입률은 6이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MetastaticRenewal.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MetastaticRenewal.lean"
+    ],
+    "certificate_script": "certificates/are-metastases-metastases-clinical-nalpone0035689/verify.py",
+    "certificate_json": "certificates/are-metastases-metastases-clinical-nalpone0035689/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Different models have been proposed to answer this question; however, their clinical significance remains unclear.",
+      "label_ko": "전이 병변의 재전이가 임상적으로 얼마나 중요한가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB94Analysis_v1.0.0.md",
+      "note": "재전이를 허용할 때 세대별 병변 수의 상하한과 원발 종양을 제거한 뒤에도 새 병변이 생기는 조건을 얻었다. 간암 사례에서 검출 크기와 재전이율을 함께 추정하고 실제 생존 및 제거 시점의 임상적 차이를 판정하는 부분"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MetastaticRenewal",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MetastaticRenewal.lean",
+      "note": "양의 재전이 기여, 성장 범위, 세대별 계수 비교와 제거 뒤의 엄격 증가"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/are-metastases-metastases-clinical-nalpone0035689/verify.py",
+      "note": "곰페르츠 성장식, 정착률의 도함수, 첫 다섯 세대 적분과 상수율 해"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB94Analysis_v1.0.0.md",
+      "note": "재전이를 허용할 때 세대별 병변 수의 상하한과 원발 종양을 제거한 뒤에도 새 병변이 생기는 조건을 얻었다. 식 (2)는 지수 전체가 1−exp(−at)일 때 초기값과 포화값이 모두 일치한다. 독립 병변과 재전이 시나리오를 구분했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "간암 사례에서 검출 크기와 재전이율을 함께 추정하고 실제 생존 및 제거 시점의 임상적 차이를 판정하는 부분"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0035689",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0035689",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 재전이를 허용할 때 세대별 병변 수의 상하한과 원발 종양을 제거한 뒤에도 새 병변이 생기는 조건을 얻었다. 간암 사례에서 검출 크기와 재전이율을 함께 추정하고 실제 생존 및 제거 시점의 임상적 차이를 판정하는 부분 docs/TrackB94Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Anja Bethge et al. (2012), Are metastases from metastases clinical relevant? Computer modelling of cancer spread in a case of hepatocellular carcinoma, PloS one",
+      "authors": [
+        "Anja Bethge",
+        "Udo Schumacher",
+        "Andreas Wree",
+        "Gero Wedemann"
+      ],
+      "year": 2012,
+      "doi": "10.1371/journal.pone.0035689",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0035689",
+      "target_ref": "PloS one · PMID:22539992"
+    },
+    "original_question": "Different models have been proposed to answer this question; however, their clinical significance remains unclear.",
+    "original_statement": "Different models have been proposed to answer this question; however, their clinical significance remains unclear.",
+    "location": "PMC3335074, Eqs. (1)–(3), Table 1 scenarios A, B, AR and BR",
+    "scope": "곰페르츠 성장, 일차 및 이차 정착률, 원발 종양 제거 유무, 관찰 한계와 환자 사례의 실제 종양 부담을 보존한다.",
+    "original_record_sha256": "6328624a06140bcda3e641d76e6f85e101703cdfdb968746330129853fd3f2d2",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3335074/",
+    "source_sha256": "4285a02d175cc0fd68aac8bdb34c22696159feacdcc821ce86c47eb0b80b212a",
+    "impact": {
+      "citations": 15,
+      "rcr": 0.36718600586312955,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=22539992"
+    },
+    "bucket": "drug_pharma",
+    "embedded_equation_hashes": {
+      "eq25059_1.jpg": "197b4512134a1bf6fb76610b519ce9fb8598bf46809d2ef73b2fada2d63c09ab",
+      "eq25059_2.jpg": "c092bf3f9ec2ec81b1fec4c03206e45e65fdaafe81113c5db91339d0e42b521d",
+      "eq25059_3.jpg": "8f70674e27b96c68e8f07cd9a2fa394a9b8bd7130d3cb5fe66d1bc16be03eec3"
+    },
+    "analysis": "docs/TrackB94Analysis_v1.0.0.md",
+    "remaining": "간암 사례에서 검출 크기와 재전이율을 함께 추정하고 실제 생존 및 제거 시점의 임상적 차이를 판정하는 부분",
+    "formal_scope": "양의 재전이 기여, 성장 범위, 세대별 계수 비교와 제거 뒤의 엄격 증가",
+    "certificate_scope": "곰페르츠 성장식, 정착률의 도함수, 첫 다섯 세대 적분과 상수율 해",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "a,m>0, b≥1, α≥0에서 나이 t인 병변의 기대 정착률 K(t)=m b^(α(1−exp(−at)))은 m 이상 M=m b^α 이하이다. 각 병변이 같은 나이별 평균율을 갖는 원문 연속 성장 모형에서 첫 세대의 유입은 K, 다음 세대는 이전 유입과 K의 합성곱이다. 비음수 적분으로 귀납하면 n세대까지가 아니라 정확히 n번째 세대의 누적 기대수는 (mt)ⁿ/n!과 (Mt)ⁿ/n! 사이이다. 따라서 총수가 유한하고, 재전이로만 더해지는 부분은 exp(mt)−1−mt 이상 exp(Mt)−1−Mt 이하이다. t>0이면 하한은 양수다.\n상수율이면 시점 r에서 원발 종양만 제거한 뒤 t≥r인 때에 이미 생긴 병변과 그 자손의 기대수는 (exp(mr)−1)exp(m(t−r))이다. 재전이가 없으면 mr로 고정된다. m=0 또는 r=0이면 제거 전에 생긴 병변은 없다. 이 값들은 관측 크기에 못 미치는 병변까지 센 것이다. 관측 지연 d가 고정이면 t−d 이전의 유입만 합산해야 한다. 환자별 시뮬레이션의 실제 검출 수와 같은 값으로 해석하지 않는다.",
+    "audit": "식 (2)는 지수 전체가 1−exp(−at)일 때 초기값과 포화값이 모두 일치한다. 독립 병변과 재전이 시나리오를 구분했다.",
+    "summary": "재전이를 허용할 때 세대별 병변 수의 상하한과 원발 종양을 제거한 뒤에도 새 병변이 생기는 조건을 얻었다."
+  }
+}

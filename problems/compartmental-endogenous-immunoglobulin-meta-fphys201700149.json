@@ -1,0 +1,166 @@
+{
+  "id": "compartmental-endogenous-immunoglobulin-meta-fphys201700149",
+  "title": "Analysis of a Compartmental Model of Endogenous Immunoglobulin G Metabolism with Application to Multiple Myeloma",
+  "title_ko": "다발골수종의 항체 반감기에서 대사 속도를 복원하는 조건",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Kendrick F et al. (2017), Analysis of a Compartmental Model of Endogenous Immunoglobulin G Metabolism with Application to Multiple Myeloma, Frontiers in physiology",
+    "authors": [
+      "Kendrick F",
+      "Evans ND",
+      "Arnulf B",
+      "Avet-Loiseau H",
+      "Decaux O",
+      "Dejoie T",
+      "Fouquet G",
+      "Guidez S",
+      "Harel S",
+      "Hebraud B"
+    ],
+    "year": 2017,
+    "doi": "10.3389/fphys.2017.00149",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphys.2017.00149",
+    "target_ref": "Frontiers in physiology · PMID:28367126 · PMC5355465, Eqs. (1)–(27), sections 2.2–3.3, Figs. 6 and 8"
+  },
+  "biological_context": "Immunoglobulin G (IgG) metabolism has received much attention in the literature for two reasons: (i) IgG homeostasis is regulated by the neonatal Fc receptor (FcRn), by a pH-dependent and saturable recycling process, which presents an interesting biological system; (ii) the IgG-FcRn interaction may be exploitable as a means for extending the plasma half-life of therapeutic monoclonal antibodies, which are primarily IgG-based. A less-studied problem is the importance of endogenous IgG metabolism in IgG multiple...",
+  "biological_context_ko": "항체 반감기를 서로 다른 다섯 농도에서 오차 없이 알면 양의 속도 상수 다섯 개가 유일하게 정해짐을 증명했다. 한 근만 비교하던 원 논증의 빈틈을 메웠다. 식 (3)의 미분항과 식 (4)가 맞지 않는다. 식 (23)에서 한 근의 일치만으로 계수 전체가 같지는 않다. 농도를 바꾼 역함수로 증명한다.",
+  "mathematical_statement": "In order to investigate the dynamics of IgG in this setting, a mathematical model characterizing the metabolism of endogenous IgG in humans is required. A number of authors have proposed a two-compartment nonlinear model of IgG metabolism in which saturable recycling is described using Michaelis-Menten kinetics; however it may be difficult to estimate the model parameters from the limited experimental data that are available.",
+  "equations": [
+    "F(x)=k31−Vmax/(KM+x)",
+    "x′=I−(k21+F(x))x+k12 y",
+    "y′=k21 x−k12 y",
+    "μ²−(k12+k21+F)μ+k12 F=0"
+  ],
+  "open_question": "In order to achieve this aim we linearize the model and use several methods of model and parameter validation: stability analysis, structural identifiability analysis, and sensitivity analysis based on traditional sensitivity functions and generalized sensitivity functions.",
+  "open_question_ko": "제한된 항체 측정에서 대사 모형은 안정적이며 어떤 상수를 구분해 추정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "k31=3, KM=1, Vmax=2, 농도 1에서 순소실률은 2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IgGInverseClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IgGInverseClock.lean"
+    ],
+    "certificate_script": "certificates/compartmental-endogenous-immunoglobulin-meta-fphys201700149/verify.py",
+    "certificate_json": "certificates/compartmental-endogenous-immunoglobulin-meta-fphys201700149/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In order to achieve this aim we linearize the model and use several methods of model and parameter validation: stability analysis, structural identifiability analysis, and sensitivity analysis based on traditional sensitivity functions and generalized sensitivity functions.",
+      "label_ko": "제한된 항체 측정에서 대사 모형은 안정적이며 어떤 상수를 구분해 추정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB94Analysis_v1.0.0.md",
+      "note": "항체 반감기를 서로 다른 다섯 농도에서 오차 없이 알면 양의 속도 상수 다섯 개가 유일하게 정해짐을 증명했다. 한 근만 비교하던 원 논증의 빈틈을 메웠다. 실제 시계열의 오차 가중치와 환자별 측정값으로 실질적 추정 정밀도, 민감도 곡선과 상관 수치를 재검증하는 부분"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "IgGInverseClock",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/IgGInverseClock.lean",
+      "note": "선형화 오차, 안정성 부호, 두 실근의 분리, 역함수 다항식, 소거 불가능성과 계수 복원"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/compartmental-endogenous-immunoglobulin-meta-fphys201700149/verify.py",
+      "note": "두 전달함수, 야코비안과 행렬식, 역함수 분자·분모의 종결식, 민감도와 복원 계수의 행렬식"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB94Analysis_v1.0.0.md",
+      "note": "항체 반감기를 서로 다른 다섯 농도에서 오차 없이 알면 양의 속도 상수 다섯 개가 유일하게 정해짐을 증명했다. 한 근만 비교하던 원 논증의 빈틈을 메웠다. 식 (3)의 미분항과 식 (4)가 맞지 않는다. 식 (23)에서 한 근의 일치만으로 계수 전체가 같지는 않다. 농도를 바꾼 역함수로 증명한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 시계열의 오차 가중치와 환자별 측정값으로 실질적 추정 정밀도, 민감도 곡선과 상관 수치를 재검증하는 부분"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fphys.2017.00149",
+    "upstream_url": "https://doi.org/10.3389/fphys.2017.00149",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 항체 반감기를 서로 다른 다섯 농도에서 오차 없이 알면 양의 속도 상수 다섯 개가 유일하게 정해짐을 증명했다. 한 근만 비교하던 원 논증의 빈틈을 메웠다. 실제 시계열의 오차 가중치와 환자별 측정값으로 실질적 추정 정밀도, 민감도 곡선과 상관 수치를 재검증하는 부분 docs/TrackB94Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kendrick F et al. (2017), Analysis of a Compartmental Model of Endogenous Immunoglobulin G Metabolism with Application to Multiple Myeloma, Frontiers in physiology",
+      "authors": [
+        "Kendrick F",
+        "Evans ND",
+        "Arnulf B",
+        "Avet-Loiseau H",
+        "Decaux O",
+        "Dejoie T",
+        "Fouquet G",
+        "Guidez S",
+        "Harel S",
+        "Hebraud B"
+      ],
+      "year": 2017,
+      "doi": "10.3389/fphys.2017.00149",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphys.2017.00149",
+      "target_ref": "Frontiers in physiology · PMID:28367126"
+    },
+    "original_question": "In order to achieve this aim we linearize the model and use several methods of model and parameter validation: stability analysis, structural identifiability analysis, and sensitivity analysis based on traditional sensitivity functions and generalized sensitivity functions.",
+    "original_statement": "In order to investigate the dynamics of IgG in this setting, a mathematical model characterizing the metabolism of endogenous IgG in humans is required. A number of authors have proposed a two-compartment nonlinear model of IgG metabolism in which saturable recycling is described using Michaelis-Menten kinetics; however it may be difficult to estimate the model parameters from the limited experimental data that are available.",
+    "location": "PMC5355465, Eqs. (1)–(27), sections 2.2–3.3, Figs. 6 and 8",
+    "scope": "양의 속도와 k31>Vmax/KM, 비음수 상태·입력, 정상상태와 미량 추적자 선형화, 두 시계열·소실률·말단 반감기, 구조적 식별성과 전통 및 일반화 민감도, 제한된 측정에서의 실질 추정을 구분한다.",
+    "original_record_sha256": "2dadcf5281f5ff3c3d14ee5bd9da11ba1265a6204ec358e9380f0f6ca75f8a33",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5355465/",
+    "source_sha256": "3bb641868d5fb86aa3ee0f5a3271c59e81e787d1cfbd8caf7a9beca52a1b8d66",
+    "impact": {
+      "citations": 20,
+      "rcr": 0.7026713695591369,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28367126"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB94Analysis_v1.0.0.md",
+    "remaining": "실제 시계열의 오차 가중치와 환자별 측정값으로 실질적 추정 정밀도, 민감도 곡선과 상관 수치를 재검증하는 부분",
+    "formal_scope": "선형화 오차, 안정성 부호, 두 실근의 분리, 역함수 다항식, 소거 불가능성과 계수 복원",
+    "certificate_scope": "두 전달함수, 야코비안과 행렬식, 역함수 분자·분모의 종결식, 민감도와 복원 계수의 행렬식",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "a=k12, b=k21, c=k31, v=Vmax, k=KM, F(x)=c−v/(k+x)라 쓴다. 양의 상수와 c>v/k에서 g=xF는 0부터 무한대까지 엄격히 증가한다. g′=c−kv/(k+x)²>0이다. 일정한 I≥0에서 평형은 g(x*)=I, y*=bx*/a로 유일하다. I=0이면 원점이다. 비음수 사분면의 두 축에서 벡터장은 밖으로 나가지 않는다. 편차 X,Y에 대해 (bX²+aY²)/2의 도함수는 −(bX−aY)²−bX(g(x)−g(x*))이다. 원점 이외 음수이고 준위집합이 유계이므로 전역 점근 안정이다. 인쇄식 (3)의 첫 대각 원소를 −b−c+kv/(k+x*)²로 고쳐야 (4)가 된다. 인쇄식과의 차이는 v/(k+x*)이며 위 예에서 1이다.\n농도가 고정된 미량 추적자의 전달함수는 공통 분모 s²+(a+b+F)s+aF, 분자는 s+a, s+a+b이다. 첫 분자의 영점에서 분모는 −ab이므로 소거되지 않는다. 두 출력은 a,b,F를 정한다. x가 알려져도 c=F+v/(k+x)를 유지하는 작은 v,k 변동은 허용된다. 반대로 F 자체를 세 다른 x에서 측정하면 두 유리함수의 차의 분자는 2차 이하로 세 영점을 갖는다. 따라서 c, 극점 −k, 잔차 −v가 일치한다.\n말단 반감기에서 μ=log(2)/T½를 얻는다. μ는 u²−(a+b+F)u+aF의 작은 근이다. 0에서 양수, a에서 −ab이므로 0<μ<a이고 근은 단순하다. 암묵미분하면 dμ/dF=(a−μ)/(a+b+F−2μ)>0이다. 두 다항식 (u−1)(u−2)와 (u−1)(u−3)은 작은 근이 같아도 계수가 다르다. 원문의 결론에는 다음 추가 논증이 필요하다.\nP(u)=u²−(a+b+c)u+ac, N(u)=v(a−u)−kP(u)라 두면 x=N(μ)/P(μ)이고 P(a)=−ab이다. 공통근이면 u=a여야 하므로 약분은 불가능하다. 다섯 다른 x는 서로 다른 μ를 낳고 두 후보의 교차곱 차는 4차 이하로 다섯 점에서 사라진다. 기약형과 분모 최고차계수 1 때문에 P,N이 각각 같다. N의 최고차계수로 k, N+kP에서 v와 a, P의 상수항에서 c, 일차항에서 b를 순서대로 구한다. 다섯은 충분조건이다. v=0이나 교환이 막힌 경우는 원래 양수 가정에 속하지 않는다.\n민감도 측면에서도 다섯 관측값의 미분이 모두 0인 방향이면 δN·P−N·δP가 항등 0이다. 서로소성과 deg δP<2에서 δP=δN=0이고 계수 복원에 따라 모든 매개변수 변화가 0이다. 따라서 양의 가중치의 정보행렬은 정확한 산술에서 가역이다. 식 (26)의 마지막 누적값은 F⁻¹F의 대각으로 모두 1이다. 반면 x들이 서로 가까워지면 관측 행렬의 행들이 같아져 최소 특이값이 0으로 수렴한다. 이 사실은 이론적 식별성과 실제 역행렬 계산의 불안정성이 공존하는 이유를 설명한다.",
+    "audit": "식 (3)의 미분항과 식 (4)가 맞지 않는다. 식 (23)에서 한 근의 일치만으로 계수 전체가 같지는 않다. 농도를 바꾼 역함수로 증명한다.",
+    "summary": "항체 반감기를 서로 다른 다섯 농도에서 오차 없이 알면 양의 속도 상수 다섯 개가 유일하게 정해짐을 증명했다. 한 근만 비교하던 원 논증의 빈틈을 메웠다."
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "wishbone-identifies-bifurcating-developmenta-i101038nbt3569",
+  "title": "Wishbone identifies bifurcating developmental trajectories from single-cell data",
+  "title_ko": "혈액 전구세포가 두 계통으로 갈라지는 시점 찾기",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "development",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "Setty M et al. (2016), Wishbone identifies bifurcating developmental trajectories from single-cell data, Nature biotechnology",
+    "authors": [
+      "Setty M",
+      "Tadmor MD",
+      "Reich-Zeliger S",
+      "Angel O",
+      "Salame TM",
+      "Kathail P",
+      "Choi K",
+      "Bendall S",
+      "Friedman N",
+      "Pe'er D"
+    ],
+    "year": 2016,
+    "doi": "10.1038/nbt.3569",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/nbt.3569",
+    "target_ref": "Nature biotechnology · PMID:27136076 · PMC4900897, Online Methods, Eqs. (1)–(14), lymphoid progenitor example"
+  },
+  "biological_context": "Recent single-cell analysis technologies offer an unprecedented opportunity to elucidate developmental pathways. Here we present Wishbone, an algorithm for positioning single cells along bifurcating developmental trajectories with high resolution.",
+  "biological_context_ko": "이상적인 나무에서 두 계통을 가르는 거리 행렬을 정확히 계산했다. 원문의 음수 쪽 정규화가 계통의 부호를 지우는 경우도 찾았다. 식 (8)은 음수 성분을 음수 최댓값으로 나누므로 부호가 뒤집힌다. 부호별 절댓값의 최댓값으로 나누면 보존된다.",
+  "mathematical_statement": "Wishbone uses multi-dimensional single-cell data, such as mass cytometry or RNA-Seq data, as input and orders cells according to their developmental progression, and it pinpoints bifurcation points by labeling each cell as pre-bifurcation or as one of two post-bifurcation cell fates. Using 30-channel mass cytometry data, we show that Wishbone accurately recovers the known stages of T-cell development in the mouse thymus, including the bifurcation point.",
+  "equations": [
+    "Qᵢⱼ=abs(Pᵢⱼ−τⱼ)",
+    "τᵢ=Σw Pwi Wwi",
+    "BASᵢ=Σw Wwi v₂w,norm"
+  ],
+  "open_question": "Wishbone uses multi-dimensional single-cell data, such as mass cytometry or RNA-Seq data, as input and orders cells according to their developmental progression, and it pinpoints bifurcation points by labeling each cell as pre-bifurcation or as one of two post-bifurcation cell fates.",
+  "open_question_ko": "단일세포 자료에서 분화 순서와 분기점을 얼마나 정확히 찾을 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 시점 1과 3의 거리 4에서 잔차는 2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WishboneBranchKernel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WishboneBranchKernel.lean"
+    ],
+    "certificate_script": "certificates/wishbone-identifies-bifurcating-developmenta-i101038nbt3569/verify.py",
+    "certificate_json": "certificates/wishbone-identifies-bifurcating-developmenta-i101038nbt3569/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Wishbone uses multi-dimensional single-cell data, such as mass cytometry or RNA-Seq data, as input and orders cells according to their developmental progression, and it pinpoints bifurcation points by labeling each cell as pre-bifurcation or as one of two post-bifurcation cell fates.",
+      "label_ko": "단일세포 자료에서 분화 순서와 분기점을 얼마나 정확히 찾을 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB94Analysis_v1.0.0.md",
+      "note": "이상적인 나무에서 두 계통을 가르는 거리 행렬을 정확히 계산했다. 원문의 음수 쪽 정규화가 계통의 부호를 지우는 경우도 찾았다. 잡음과 지름길이 있는 단일세포 자료에서 반복 순서의 수렴, 실제 분기점과 흉선 발달 단계의 재현"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "WishboneBranchKernel",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WishboneBranchKernel.lean",
+      "note": "같은 가지와 다른 가지의 거리 잔차, 음수 점수 반례와 보정, 상수값을 보존하는 가중 평균"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/wishbone-identifies-bifurcating-developmenta-i101038nbt3569/verify.py",
+      "note": "분기 행렬의 고유벡터, 동점과 부호, 기준점 가중치의 재정규화"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB94Analysis_v1.0.0.md",
+      "note": "이상적인 나무에서 두 계통을 가르는 거리 행렬을 정확히 계산했다. 원문의 음수 쪽 정규화가 계통의 부호를 지우는 경우도 찾았다. 식 (8)은 음수 성분을 음수 최댓값으로 나누므로 부호가 뒤집힌다. 부호별 절댓값의 최댓값으로 나누면 보존된다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "잡음과 지름길이 있는 단일세포 자료에서 반복 순서의 수렴, 실제 분기점과 흉선 발달 단계의 재현"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/nbt.3569",
+    "upstream_url": "https://doi.org/10.1038/nbt.3569",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 이상적인 나무에서 두 계통을 가르는 거리 행렬을 정확히 계산했다. 원문의 음수 쪽 정규화가 계통의 부호를 지우는 경우도 찾았다. 잡음과 지름길이 있는 단일세포 자료에서 반복 순서의 수렴, 실제 분기점과 흉선 발달 단계의 재현 docs/TrackB94Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Setty M et al. (2016), Wishbone identifies bifurcating developmental trajectories from single-cell data, Nature biotechnology",
+      "authors": [
+        "Setty M",
+        "Tadmor MD",
+        "Reich-Zeliger S",
+        "Angel O",
+        "Salame TM",
+        "Kathail P",
+        "Choi K",
+        "Bendall S",
+        "Friedman N",
+        "Pe'er D"
+      ],
+      "year": 2016,
+      "doi": "10.1038/nbt.3569",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/nbt.3569",
+      "target_ref": "Nature biotechnology · PMID:27136076"
+    },
+    "original_question": "Wishbone uses multi-dimensional single-cell data, such as mass cytometry or RNA-Seq data, as input and orders cells according to their developmental progression, and it pinpoints bifurcation points by labeling each cell as pre-bifurcation or as one of two post-bifurcation cell fates.",
+    "original_statement": "Wishbone uses multi-dimensional single-cell data, such as mass cytometry or RNA-Seq data, as input and orders cells according to their developmental progression, and it pinpoints bifurcation points by labeling each cell as pre-bifurcation or as one of two post-bifurcation cell fates. Using 30-channel mass cytometry data, we show that Wishbone accurately recovers the known stages of T-cell development in the mouse thymus, including the bifurcation point.",
+    "location": "PMC4900897, Online Methods, Eqs. (1)–(14), lymphoid progenitor example",
+    "scope": "최단거리와 기준세포, 두 가지와 공통 줄기, 초기·반복 순서, 점수·분기 분류, 실제 흉선 측정의 정확도를 분리한다.",
+    "original_record_sha256": "9b76770e133fb36e8f5eda5cfa58ab5047bfa105c768776ab0cf5bff4e0112a2",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4900897/",
+    "source_sha256": "070a37f491ba7e4168cd2c2a8ea2e26737e9a6993743ce64e15a64d1ab4a201b",
+    "impact": {
+      "citations": 411,
+      "rcr": 9.872606686589034,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=27136076"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB94Analysis_v1.0.0.md",
+    "remaining": "잡음과 지름길이 있는 단일세포 자료에서 반복 순서의 수렴, 실제 분기점과 흉선 발달 단계의 재현",
+    "formal_scope": "같은 가지와 다른 가지의 거리 잔차, 음수 점수 반례와 보정, 상수값을 보존하는 가중 평균",
+    "certificate_scope": "분기 행렬의 고유벡터, 동점과 부호, 기준점 가중치의 재정규화",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "시작점에서의 최단거리 τ와 두 기준점의 거리 D에 대해 삼각부등식으로 D≥abs(τᵢ−τⱼ)이다. 식 (2),(5)를 함께 사용하면 Qᵢⱼ=D−abs(τᵢ−τⱼ)이다. 동점에서도 성립한다. 뿌리가 같은 나무의 한 경로 위에서는 0, 서로 다른 가지에서 분기점 이후의 거리가 x,y이면 2min(x,y)이다. 줄기 행과 열은 0이고 가지 사이 블록은 Bᵢⱼ=2min(xᵢ,yⱼ)이다. 두 끝점 집합이 모두 양의 길이를 가지면 B의 모든 항이 양수이다. 따라서 BBᵀ의 가장 큰 고유값은 단순하고 양의 특이벡터 쌍 u,v가 존재한다. 대칭 행렬에서 (u,−v)는 가장 음의 고유값을 갖고, (u,v)는 가장 양의 고유값을 갖는다. 두 벡터의 절댓값 고유순위가 동점이므로 단순히 두 번째라는 표현보다 음의 쪽을 선택해야 부호가 갈린다. 이상적인 반대 가지 간 최단경로의 최소 τ는 공통 분기점의 τ이다.\n음수 성분 하나가 −2라면 식 (8)의 인쇄식은 −2/(−2)=1이 된다. 각 부호 집합에서 절댓값의 최댓값으로 나누고 0은 0으로 둔다. 식 (3)은 한 기준점에서 모든 세포로 정규화하는데 (4)는 기준점에 대해 더한다. 단일 기준점에 대한 두 커널 값이 1과 1/2이면 첫 세포에서 상수 3을 평균해도 2만 얻는다. 각 세포의 기준점 합으로 다시 나누면 상수가 보존된다. 감쇠가 끝난 뒤에도 같은 조건이 필요하다. 출판식의 반례와 실제 구현의 작동 여부는 구분한다.",
+    "audit": "식 (8)은 음수 성분을 음수 최댓값으로 나누므로 부호가 뒤집힌다. 부호별 절댓값의 최댓값으로 나누면 보존된다.",
+    "summary": "이상적인 나무에서 두 계통을 가르는 거리 행렬을 정확히 계산했다. 원문의 음수 쪽 정규화가 계통의 부호를 지우는 경우도 찾았다."
+  }
+}
