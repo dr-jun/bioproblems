@@ -1,0 +1,131 @@
+{
+  "id": "patient-recruitment-forecasting-clinical-trial-241117393",
+  "title": "Patient recruitment forecasting in clinical trials using time-dependent Poisson-gamma model and homogeneity testing criteria",
+  "title_ko": "여러 임상시험 기관의 환자 모집 수 예측",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Volodymyr Anisimov & Lucas Oliver (2024), Patient recruitment forecasting in clinical trials using time-dependent Poisson-gamma model and homogeneity testing criteria, arXiv:2411.17393",
+    "authors": [
+      "Volodymyr Anisimov",
+      "Lucas Oliver"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2411.17393",
+    "url": "https://arxiv.org/abs/2411.17393",
+    "target_ref": "arXiv:2411.17393 (stat.ME) · 2411.17393 · §§2–4, Lemmas 1–2, E,S²,A,B and Poisson test"
+  },
+  "biological_context": "Clinical trials in the modern era are characterized by their complexity and high costs and usually involve hundreds/thousands of patients to be recruited across multiple clinical centres in many countries, as typically a rather large sample size is required in order to prove the efficiency of a particular drug. As the imperative to recruit vast numbers of patients across multiple clinical centres has become a major challenge, an accurate forecasting of patient recruitment is one of key factors for the...",
+  "biological_context_ko": "기관별 모집 수를 합친 정확한 예측분포와 오차 한계를 구했다. 단일 감마 근사는 모집에 기여하는 기관의 척도가 모두 같을 때만 정확하며, 한쪽 검정의 기각 실패만으로 반대 방향을 결론 낼 수 없다.",
+  "mathematical_statement": "Clinical trials in the modern era are characterized by their complexity and high costs and usually involve hundreds/thousands of patients to be recruited across multiple clinical centres in many countries, as typically a rather large sample size is required in order to prove the efficiency of a particular drug. A classic Poisson-gamma (PG) recruitment model assumes time-homogeneous recruitment rates.",
+  "equations": [
+    "E=ΣmᵢRᵢ, S²=Σsᵢ²Rᵢ², A=E²/S², B=E/S²"
+  ],
+  "open_question": "As the imperative to recruit vast numbers of patients across multiple clinical centres has become a major challenge, an accurate forecasting of patient recruitment is one of key factors for the operational success of clinical trials.",
+  "open_question_ko": "유한 기관의 독립 감마 모집률과 비음 시간 노출에서 모든 시점의 조건부·무조건부 모집 수 분포, 예측 오차, 일정 모집률 검정. 영노출과 동일 척도를 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "형상이 각각 1이고 노출을 율 모수로 나눈 값이 1, 2인 두 기관과 영노출 경계를 사용했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RecruitmentGammaForecast.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RecruitmentGammaForecast.lean"
+    ],
+    "certificate_script": "certificates/patient-recruitment-forecasting-clinical-trial-241117393/verify.py",
+    "certificate_json": "certificates/patient-recruitment-forecasting-clinical-trial-241117393/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "As the imperative to recruit vast numbers of patients across multiple clinical centres has become a major challenge, an accurate forecasting of patient recruitment is one of key factors for the operational success of clinical trials.",
+      "label_ko": "유한 기관의 독립 감마 모집률과 비음 시간 노출에서 모든 시점의 조건부·무조건부 모집 수 분포, 예측 오차, 일정 모집률 검정. 영노출과 동일 척도를 포함한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "기관별 모집 수를 합친 정확한 예측분포와 오차 한계를 구했다. 단일 감마 근사는 모집에 기여하는 기관의 척도가 모두 같을 때만 정확하며, 한쪽 검정의 기각 실패만으로 반대 방향을 결론 낼 수 없다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RecruitmentGammaForecast",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RecruitmentGammaForecast.lean",
+      "note": "두 기관의 3차 차이 인수분해와 등호 조건, 모멘트 일치, 노출비와 대조 분산, 양쪽 꼬리 및 방향 판정 반례"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/patient-recruitment-forecasting-clinical-trial-241117393/verify.py",
+      "note": "정확한 확률생성함수 전개 0~10명과 재귀 비교, 0명 확률 반례와 잔여 질량"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "기관별 모집 수를 합친 정확한 예측분포와 오차 한계를 구했다. 단일 감마 근사는 모집에 기여하는 기관의 척도가 모두 같을 때만 정확하며, 한쪽 검정의 기각 실패만으로 반대 방향을 결론 낼 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2411.17393",
+    "upstream_url": "https://arxiv.org/abs/2411.17393",
+    "note": "기관별 모집 수를 합친 정확한 예측분포와 오차 한계를 구했다. 단일 감마 근사는 모집에 기여하는 기관의 척도가 모두 같을 때만 정확하며, 한쪽 검정의 기각 실패만으로 반대 방향을 결론 낼 수 없다. docs/TrackB154Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Volodymyr Anisimov & Lucas Oliver (2024), Patient recruitment forecasting in clinical trials using time-dependent Poisson-gamma model and homogeneity testing criteria, arXiv:2411.17393",
+      "authors": [
+        "Volodymyr Anisimov",
+        "Lucas Oliver"
+      ],
+      "year": 2024,
+      "doi": null,
+      "arxiv": "2411.17393",
+      "url": "https://arxiv.org/abs/2411.17393",
+      "target_ref": "arXiv:2411.17393 (stat.ME)"
+    },
+    "original_question": "As the imperative to recruit vast numbers of patients across multiple clinical centres has become a major challenge, an accurate forecasting of patient recruitment is one of key factors for the operational success of clinical trials.",
+    "original_statement": "Clinical trials in the modern era are characterized by their complexity and high costs and usually involve hundreds/thousands of patients to be recruited across multiple clinical centres in many countries, as typically a rather large sample size is required in order to prove the efficiency of a particular drug. A classic Poisson-gamma (PG) recruitment model assumes time-homogeneous recruitment rates.",
+    "location": "2411.17393 · §§2–4, Lemmas 1–2, E,S²,A,B and Poisson test",
+    "scope": "유한 기관의 독립 감마 모집률과 비음 시간 노출에서 모든 시점의 조건부·무조건부 모집 수 분포, 예측 오차, 일정 모집률 검정. 영노출과 동일 척도를 포함한다.",
+    "source_sha256": "c0568d55b24d4b316235b774bbae0e920f5bac77b8ab1be7e9eff08b8c085fc1",
+    "full_text": "https://arxiv.org/abs/2411.17393",
+    "impact": {
+      "citations": 2,
+      "url": "https://openalex.org/W4404970350"
+    },
+    "analysis": "docs/TrackB154Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "두 기관의 3차 차이 인수분해와 등호 조건, 모멘트 일치, 노출비와 대조 분산, 양쪽 꼬리 및 방향 판정 반례",
+    "certificate_scope": "정확한 확률생성함수 전개 0~10명과 재귀 비교, 0명 확률 반례와 잔여 질량",
+    "study_type": "기존 예측 모형 재검증 및 정확 분포·근사 등호 조건 도출",
+    "reasoning": "기관별 모집 수를 합친 정확한 예측분포와 오차 한계를 구했다. 단일 감마 근사는 모집에 기여하는 기관의 척도가 모두 같을 때만 정확하며, 한쪽 검정의 기각 실패만으로 반대 방향을 결론 낼 수 없다.",
+    "bucket": "drug_pharma"
+  }
+}

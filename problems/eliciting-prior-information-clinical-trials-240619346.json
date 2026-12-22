@@ -1,0 +1,135 @@
+{
+  "id": "eliciting-prior-information-clinical-trials-240619346",
+  "title": "Eliciting prior information from clinical trials via calibrated Bayes factor",
+  "title_ko": "흑색종 시험에서 과거 자료의 가중치 선택",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Roberto Macrì Demartino et al. (2024), Eliciting prior information from clinical trials via calibrated Bayes factor, arXiv:2406.19346",
+    "authors": [
+      "Roberto Macrì Demartino",
+      "Leonardo Egidi",
+      "Nicola Torelli",
+      "Ioannis Ntzoufras"
+    ],
+    "year": 2024,
+    "doi": "10.1016/j.csda.2025.108180",
+    "arxiv": "2406.19346",
+    "url": "https://arxiv.org/abs/2406.19346",
+    "target_ref": "arXiv:2406.19346 (stat.ME, stat.AP) · 2406.19346 · §§2–3, Selection criterion, Algorithm 1, Binomial appendix"
+  },
+  "biological_context": "In the Bayesian framework power prior distributions are increasingly adopted in clinical trials and similar studies to incorporate external and past information, typically to inform the parameter associated to a treatment effect. Their use is particularly effective in scenarios with small sample sizes and where robust prior information is actually available.",
+  "biological_context_ko": "가중치 후보를 고르는 규칙에서 모든 점수가 0이어도 양의 번호가 반환되는 반례를 구했다. 기준 후보를 포함한 선택 규칙과 사전에 정한 후보 확률을 갱신하는 완전 베이지안 해법을 각각 도출했다.",
+  "mathematical_statement": "In the Bayesian framework power prior distributions are increasingly adopted in clinical trials and similar studies to incorporate external and past information, typically to inform the parameter associated to a treatment effect. Although various strategies exist for its determination, eliciting the prior distribution of the weight parameter according to a full Bayesian approach remains a challenge.",
+  "equations": [
+    "BF₀ᵢ=mᵢ(y)/m₀(y), scoreᵢ=1{Sᵢ>1/2}Sᵢ1{log BFobs∈HPDI}log BFobs"
+  ],
+  "open_question": "Although various strategies exist for its determination, eliciting the prior distribution of the weight parameter according to a full Bayesian approach remains a challenge.",
+  "open_question_ko": "양의 베타 형상 모수, 정규화 가능한 사전분포, 유한 격자에서 관측·복제 베이즈 인자에 따른 가중치 사전분포 선택. 동점·빈 후보·자료 충돌과 완전 베이지안 해석 포함.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "과거 2명 중 1명 반응, 대칭 베타 사전분포, 새 환자 1명인 경우 모든 예측확률이 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BorrowingGridDecision.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BorrowingGridDecision.lean"
+    ],
+    "certificate_script": "certificates/eliciting-prior-information-clinical-trials-240619346/verify.py",
+    "certificate_json": "certificates/eliciting-prior-information-clinical-trials-240619346/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although various strategies exist for its determination, eliciting the prior distribution of the weight parameter according to a full Bayesian approach remains a challenge.",
+      "label_ko": "양의 베타 형상 모수, 정규화 가능한 사전분포, 유한 격자에서 관측·복제 베이즈 인자에 따른 가중치 사전분포 선택. 동점·빈 후보·자료 충돌과 완전 베이지안 해석 포함.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "가중치 후보를 고르는 규칙에서 모든 점수가 0이어도 양의 번호가 반환되는 반례를 구했다. 기준 후보를 포함한 선택 규칙과 사전에 정한 후보 확률을 갱신하는 완전 베이지안 해법을 각각 도출했다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BorrowingGridDecision",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BorrowingGridDecision.lean",
+      "note": "양의 점수 필요충분조건, 유한 격자 최대값 존재, 기준 후보 복귀와 동점 반례, 대칭 예측과 혼합 정규화"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/eliciting-prior-information-clinical-trials-240619346/verify.py",
+      "note": "세 베타 밀도 적분, 엄격한 경계와 동점, 혼합 확률"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "가중치 후보를 고르는 규칙에서 모든 점수가 0이어도 양의 번호가 반환되는 반례를 구했다. 기준 후보를 포함한 선택 규칙과 사전에 정한 후보 확률을 갱신하는 완전 베이지안 해법을 각각 도출했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2406.19346",
+    "upstream_url": "https://arxiv.org/abs/2406.19346",
+    "note": "가중치 후보를 고르는 규칙에서 모든 점수가 0이어도 양의 번호가 반환되는 반례를 구했다. 기준 후보를 포함한 선택 규칙과 사전에 정한 후보 확률을 갱신하는 완전 베이지안 해법을 각각 도출했다. docs/TrackB154Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Roberto Macrì Demartino et al. (2024), Eliciting prior information from clinical trials via calibrated Bayes factor, arXiv:2406.19346",
+      "authors": [
+        "Roberto Macrì Demartino",
+        "Leonardo Egidi",
+        "Nicola Torelli",
+        "Ioannis Ntzoufras"
+      ],
+      "year": 2024,
+      "doi": "10.1016/j.csda.2025.108180",
+      "arxiv": "2406.19346",
+      "url": "https://arxiv.org/abs/2406.19346",
+      "target_ref": "arXiv:2406.19346 (stat.ME, stat.AP)"
+    },
+    "original_question": "Although various strategies exist for its determination, eliciting the prior distribution of the weight parameter according to a full Bayesian approach remains a challenge.",
+    "original_statement": "In the Bayesian framework power prior distributions are increasingly adopted in clinical trials and similar studies to incorporate external and past information, typically to inform the parameter associated to a treatment effect. Although various strategies exist for its determination, eliciting the prior distribution of the weight parameter according to a full Bayesian approach remains a challenge.",
+    "location": "2406.19346 · §§2–3, Selection criterion, Algorithm 1, Binomial appendix",
+    "scope": "양의 베타 형상 모수, 정규화 가능한 사전분포, 유한 격자에서 관측·복제 베이즈 인자에 따른 가중치 사전분포 선택. 동점·빈 후보·자료 충돌과 완전 베이지안 해석 포함.",
+    "source_sha256": "eb095ac384f7cb51f3f66316128f9ed736cf29022adb4a5bc128ae3482a24b10",
+    "full_text": "https://arxiv.org/abs/2406.19346",
+    "impact": {
+      "citations": 7,
+      "url": "https://openalex.org/W4409088665"
+    },
+    "analysis": "docs/TrackB154Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "양의 점수 필요충분조건, 유한 격자 최대값 존재, 기준 후보 복귀와 동점 반례, 대칭 예측과 혼합 정규화",
+    "certificate_scope": "세 베타 밀도 적분, 엄격한 경계와 동점, 혼합 확률",
+    "study_type": "기존 알고리즘의 기호 오류 교정 및 사전분포 선택 문제 분석",
+    "reasoning": "가중치 후보를 고르는 규칙에서 모든 점수가 0이어도 양의 번호가 반환되는 반례를 구했다. 기준 후보를 포함한 선택 규칙과 사전에 정한 후보 확률을 갱신하는 완전 베이지안 해법을 각각 도출했다.",
+    "bucket": "drug_pharma"
+  }
+}

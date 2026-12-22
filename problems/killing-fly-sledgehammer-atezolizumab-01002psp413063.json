@@ -1,0 +1,150 @@
+{
+  "id": "killing-fly-sledgehammer-atezolizumab-01002psp413063",
+  "title": "Killing a fly with a sledgehammer: Atezolizumab exposure in real-world lung cancer patients",
+  "title_ko": "폐암 항체치료의 농도 기준과 청소율 변화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Marolleau S et al. (2023), Killing a fly with a sledgehammer: Atezolizumab exposure in real-world lung cancer patients, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Marolleau S",
+      "Mogenet A",
+      "Boeri C",
+      "Hamimed M",
+      "Ciccolini J"
+    ],
+    "year": 2023,
+    "doi": "10.1002/psp4.13063",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.13063",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:38011601 · PMC10681534 · PK Methods, time-varying CL, Results Table 2, Figs. 1–3"
+  },
+  "biological_context": "Atezolizumab is an anti-PDL1 approved for treating lung cancer. A threshold of 6 μg/mL in plasma has been associated with target engagement.",
+  "biological_context_ko": "보충표의 27명 첫 주기 모형 최저농도는 기준의 6.61~22.46배였다. 청소율 변화의 T50은 로그 척도 중점이며 농도 기준 초과만으로 독성을 판정할 수 없다.",
+  "mathematical_statement": "The extent to which patients could be overexposed with the standard 1200 mg q3w dosing remains unknown.",
+  "equations": [
+    "CL(t)=CLini exp(−Tmax t^γ/(T50^γ+t^γ))"
+  ],
+  "open_question": "The extent to which patients could be overexposed with the standard 1200 mg q3w dosing remains unknown.",
+  "open_question_ko": "표준 일정의 27명 첫 주기 최저농도와 기준 6 μg/mL 초과 정도, 시간 가변 청소율의 절반 변화, 후속 농도 및 실제 과다노출 해석을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "최솟값 39.66, 기준 6과 최대 로그 변화 log 4의 반례를 사용했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AtezolizumabClearanceClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AtezolizumabClearanceClock.lean"
+    ],
+    "certificate_script": "certificates/killing-fly-sledgehammer-atezolizumab-01002psp413063/verify.py",
+    "certificate_json": "certificates/killing-fly-sledgehammer-atezolizumab-01002psp413063/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The extent to which patients could be overexposed with the standard 1200 mg q3w dosing remains unknown.",
+      "label_ko": "표준 일정의 27명 첫 주기 최저농도와 기준 6 μg/mL 초과 정도, 시간 가변 청소율의 절반 변화, 후속 농도 및 실제 과다노출 해석을 구분한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "보충표의 27명 첫 주기 모형 최저농도는 기준의 6.61~22.46배였다. 청소율 변화의 T50은 로그 척도 중점이며 농도 기준 초과만으로 독성을 판정할 수 없다. 전체 주기의 개별 실제 노출과 과다노출에 따른 임상 영향은 첫 주기 예측이나 표적 농도만으로 확정되지 않는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "AtezolizumabClearanceClock",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AtezolizumabClearanceClock.lean",
+      "note": "기하평균 항등식, 산술평균 반례, 시간 역변환, 범위와 극값 순서 및 검체 수 대조"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/killing-fly-sledgehammer-atezolizumab-01002psp413063/verify.py",
+      "note": "보충표 S2의 27개 농도와 도달 시간, 평균·중앙값·범위, 로그와 산술 중점 차이"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "보충표의 27명 첫 주기 모형 최저농도는 기준의 6.61~22.46배였다. 청소율 변화의 T50은 로그 척도 중점이며 농도 기준 초과만으로 독성을 판정할 수 없다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "전체 주기의 개별 실제 노출과 과다노출에 따른 임상 영향은 첫 주기 예측이나 표적 농도만으로 확정되지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/psp4.13063",
+    "upstream_url": "https://doi.org/10.1002/psp4.13063",
+    "note": "보충표의 27명 첫 주기 모형 최저농도는 기준의 6.61~22.46배였다. 청소율 변화의 T50은 로그 척도 중점이며 농도 기준 초과만으로 독성을 판정할 수 없다. docs/TrackB154Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Marolleau S et al. (2023), Killing a fly with a sledgehammer: Atezolizumab exposure in real-world lung cancer patients, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "Marolleau S",
+        "Mogenet A",
+        "Boeri C",
+        "Hamimed M",
+        "Ciccolini J"
+      ],
+      "year": 2023,
+      "doi": "10.1002/psp4.13063",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.13063",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:38011601"
+    },
+    "original_question": "The extent to which patients could be overexposed with the standard 1200 mg q3w dosing remains unknown.",
+    "original_statement": "The extent to which patients could be overexposed with the standard 1200 mg q3w dosing remains unknown.",
+    "location": "PMC10681534 · PK Methods, time-varying CL, Results Table 2, Figs. 1–3",
+    "scope": "표준 일정의 27명 첫 주기 최저농도와 기준 6 μg/mL 초과 정도, 시간 가변 청소율의 절반 변화, 후속 농도 및 실제 과다노출 해석을 구분한다.",
+    "source_sha256": "4ac942ac24f4c362b10a110a4099dc2cd60bbc6dd505c296ca68684f9a04be5d",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681534/",
+    "impact": {
+      "citations": 7,
+      "url": "https://europepmc.org/article/MED/38011601"
+    },
+    "analysis": "docs/TrackB154Analysis_v1.0.0.md",
+    "remaining": "전체 주기의 개별 실제 노출과 과다노출에 따른 임상 영향은 첫 주기 예측이나 표적 농도만으로 확정되지 않는다.",
+    "formal_scope": "기하평균 항등식, 산술평균 반례, 시간 역변환, 범위와 극값 순서 및 검체 수 대조",
+    "certificate_scope": "보충표 S2의 27개 농도와 도달 시간, 평균·중앙값·범위, 로그와 산술 중점 차이",
+    "study_type": "약동학 식 재검증과 본문·보충표 교차 감사",
+    "reasoning": "보충표의 27명 첫 주기 모형 최저농도는 기준의 6.61~22.46배였다. 청소율 변화의 T50은 로그 척도 중점이며 농도 기준 초과만으로 독성을 판정할 수 없다.",
+    "bucket": "drug_pharma"
+  }
+}

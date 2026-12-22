@@ -1,0 +1,139 @@
+{
+  "id": "dynamic-clinical-trial-success-41467025645522",
+  "title": "Dynamic clinical trial success rates for drugs in the 21st century",
+  "title_ko": "신약 임상시험 성공률의 시기별 변화",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Ying Zhou et al. (2025), Dynamic clinical trial success rates for drugs in the 21st century, Nature communications",
+    "authors": [
+      "Ying Zhou",
+      "Yintao Zhang",
+      "Hangwei Xu",
+      "Zhen Chen",
+      "Shijie Huang"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41467-025-64552-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-025-64552-2",
+    "target_ref": "Nature communications · PMID:41162353 · PMC12572394 · §§2.1–2.2 rate definitions, Fig. 2a–b and Source Data"
+  },
+  "biological_context": "In clinical drug development, two fundamental questions must be addressed: what is the success rate of drugs in clinical trial; how does such rate change over time. Here, a dynamic strategy for calculating clinical trial success rate (ClinSR) is proposed, which identifies that: the ClinSR has been declining since the early 21st century, yet it hits a plateau and recently starts to increase; the ClinSR for repurposed drugs is unexpectedly lower than that…",
+  "biological_context_ko": "논문이 정의한 15개 시간창의 두 종류 전체 성공률을 모두 검증했다. 양쪽 모두 저점 뒤 반등했지만 마지막 두 구간에서는 하락했다. 단계별 주변비율로 동일 진입 집단의 승인 확률은 식별되지 않는다.",
+  "mathematical_statement": "In clinical drug development, two fundamental questions must be addressed: what is the success rate of drugs in clinical trial; how does such rate change over time.",
+  "equations": [
+    "Pᵢ=Sᵢ/(Sᵢ+Fᵢ), OSR=P₁P₂P₃"
+  ],
+  "open_question": "In clinical drug development, two fundamental questions must be addressed: what is the success rate of drugs in clinical trial; how does such rate change over time.",
+  "open_question_ko": "원논문 15개 시간창에서 프로그램과 분자 각각의 3단계 비율·전체 곱과 변화, 실제 동일 진입 집단의 승인 확률 해석. 분모 0, 반올림, 미결정 처리 포함.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단계마다 성공과 실패가 하나인 예에서 곱은 1/8이나 최초 두 프로그램의 실제 승인 비율은 0 또는 1/2가 가능하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TrialWindowProduct.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TrialWindowProduct.lean"
+    ],
+    "certificate_script": "certificates/dynamic-clinical-trial-success-41467025645522/verify.py",
+    "certificate_json": "certificates/dynamic-clinical-trial-success-41467025645522/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In clinical drug development, two fundamental questions must be addressed: what is the success rate of drugs in clinical trial; how does such rate change over time.",
+      "label_ko": "원논문 15개 시간창에서 프로그램과 분자 각각의 3단계 비율·전체 곱과 변화, 실제 동일 진입 집단의 승인 확률 해석. 분모 0, 반올림, 미결정 처리 포함.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "논문이 정의한 15개 시간창의 두 종류 전체 성공률을 모두 검증했다. 양쪽 모두 저점 뒤 반등했지만 마지막 두 구간에서는 하락했다. 단계별 주변비율로 동일 진입 집단의 승인 확률은 식별되지 않는다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TrialWindowProduct",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TrialWindowProduct.lean",
+      "note": "연결된 집단의 곱 소거, 비율 비교, 시간 변화 분해, 미결정 범위, 양수 반올림 구간, 미연결 반례"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamic-clinical-trial-success-41467025645522/verify.py",
+      "note": "그림 2 원자료 15행의 두 단위별 곱 범위 30개, 극값·상대 순위·마지막 두 구간의 변화 전수 확인"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB154Analysis_v1.0.0.md",
+      "note": "논문이 정의한 15개 시간창의 두 종류 전체 성공률을 모두 검증했다. 양쪽 모두 저점 뒤 반등했지만 마지막 두 구간에서는 하락했다. 단계별 주변비율로 동일 진입 집단의 승인 확률은 식별되지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41467-025-64552-2",
+    "upstream_url": "https://doi.org/10.1038/s41467-025-64552-2",
+    "note": "논문이 정의한 15개 시간창의 두 종류 전체 성공률을 모두 검증했다. 양쪽 모두 저점 뒤 반등했지만 마지막 두 구간에서는 하락했다. 단계별 주변비율로 동일 진입 집단의 승인 확률은 식별되지 않는다. docs/TrackB154Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ying Zhou et al. (2025), Dynamic clinical trial success rates for drugs in the 21st century, Nature communications",
+      "authors": [
+        "Ying Zhou",
+        "Yintao Zhang",
+        "Hangwei Xu",
+        "Zhen Chen",
+        "Shijie Huang"
+      ],
+      "year": 2025,
+      "doi": "10.1038/s41467-025-64552-2",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41467-025-64552-2",
+      "target_ref": "Nature communications · PMID:41162353"
+    },
+    "original_question": "In clinical drug development, two fundamental questions must be addressed: what is the success rate of drugs in clinical trial; how does such rate change over time.",
+    "original_statement": "In clinical drug development, two fundamental questions must be addressed: what is the success rate of drugs in clinical trial; how does such rate change over time.",
+    "location": "PMC12572394 · §§2.1–2.2 rate definitions, Fig. 2a–b and Source Data",
+    "scope": "원논문 15개 시간창에서 프로그램과 분자 각각의 3단계 비율·전체 곱과 변화, 실제 동일 진입 집단의 승인 확률 해석. 분모 0, 반올림, 미결정 처리 포함.",
+    "source_sha256": "35e588029188725514f25cf384b7e02f0720f37db3b24f6d50adf2a69104eee9",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12572394/",
+    "impact": {
+      "citations": 13,
+      "url": "https://europepmc.org/article/MED/41162353"
+    },
+    "analysis": "docs/TrackB154Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "연결된 집단의 곱 소거, 비율 비교, 시간 변화 분해, 미결정 범위, 양수 반올림 구간, 미연결 반례",
+    "certificate_scope": "그림 2 원자료 15행의 두 단위별 곱 범위 30개, 극값·상대 순위·마지막 두 구간의 변화 전수 확인",
+    "study_type": "출판 지표 전수 재검증 및 서로 다른 모집단의 식별 한계",
+    "reasoning": "논문이 정의한 15개 시간창의 두 종류 전체 성공률을 모두 검증했다. 양쪽 모두 저점 뒤 반등했지만 마지막 두 구간에서는 하락했다. 단계별 주변비율로 동일 진입 집단의 승인 확률은 식별되지 않는다.",
+    "bucket": "drug_pharma"
+  }
+}
