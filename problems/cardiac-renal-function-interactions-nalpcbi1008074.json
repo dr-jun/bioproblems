@@ -1,0 +1,163 @@
+{
+  "id": "cardiac-renal-function-interactions-nalpcbi1008074",
+  "title": "Cardiac and renal function interactions in heart failure with reduced ejection fraction: A mathematical modeling analysis",
+  "title_ko": "심부전 약물 반응을 결정하는 조직액과 심실 압력",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Hongtao Yu et al. (2020), Cardiac and renal function interactions in heart failure with reduced ejection fraction: A mathematical modeling analysis, PLoS computational biology",
+    "authors": [
+      "Hongtao Yu",
+      "Sanchita Basu",
+      "K Melissa Hallow"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pcbi.1008074",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1008074",
+    "target_ref": "PLoS computational biology · PMID:32804929 · PMC7451992 · Eqs. (1)–(14), capillary filtration and hypertrophy parameters, dapagliflozin simulations"
+  },
+  "biological_context": "Congestive heart failure is characterized by suppressed cardiac output and arterial filling pressure, leading to renal retention of salt and water, contributing to further volume overload. Mathematical modeling provides a means to investigate the integrated function and dysfunction of heart and kidney in heart failure.",
+  "biological_context_ko": "표의 부호까지 식 (11)–(12)에 대입하면 조직액 15 L 경계에서 압력이 불연속이고 여과량이 약 5.58 mL/min 뛴다. 경계의 압력과 기울기를 보존하는 대안식을 구성했다.",
+  "mathematical_statement": "The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, which has been shown to reduce heart failure events in HF-rEF patients in the recent DAPAHF clinical trial by incompletely understood mechanisms.",
+  "equations": [
+    "Φ=Kf(Pc−Pif−Δπ)",
+    "Pex=Aex exp(Bex V)−Cex",
+    "Pcon=−Acon/exp(Bcon(V−12))+Ccon"
+  ],
+  "open_question": "The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, which has been shown to reduce heart failure events in HF-rEF patients in the recent DAPAHF clinical trial by incompletely understood mechanisms.",
+  "open_question_ko": "다파글리플로진의 심부전 혈역학 효과가 모형의 조직액 압력과 심실 재형성에서 어떻게 나오는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표의 수축식은 조직액 12 L에서 199.079 mmHg를 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CardioRenalCurve.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CardioRenalCurve.lean"
+    ],
+    "certificate_script": "certificates/cardiac-renal-function-interactions-nalpcbi1008074/verify.py",
+    "certificate_json": "certificates/cardiac-renal-function-interactions-nalpcbi1008074/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, which has been shown to reduce heart failure events in HF-rEF patients in the recent DAPAHF clinical trial by incompletely understood mechanisms.",
+      "label_ko": "다파글리플로진의 심부전 혈역학 효과가 모형의 조직액 압력과 심실 재형성에서 어떻게 나오는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "표의 부호까지 식 (11)–(12)에 대입하면 조직액 15 L 경계에서 압력이 불연속이고 여과량이 약 5.58 mL/min 뛴다. 경계의 압력과 기울기를 보존하는 대안식을 구성했다. 저자가 구현한 계수 부호와 측정 자료의 대조, 신장·심실 전체 순환을 포함한 약물 반응의 정량 검증."
+    },
+    {
+      "id": "formal135",
+      "parent": "root",
+      "label": "CardioRenalCurve",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CardioRenalCurve.lean",
+      "note": "수축 구간의 감소성, 불연속에 따른 여과량 변화 하한, 연결 대안의 단조성, 압력 감소 조건 및 심실 재형성의 상한."
+    },
+    {
+      "id": "certificate135",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cardiac-renal-function-interactions-nalpcbi1008074/certificate.json",
+      "note": "경계 양쪽 극한, 값과 미분계수의 일치, 일정 부하에서의 이완해와 단백질 삼투압의 할선 기울기를 검산했다."
+    },
+    {
+      "id": "analysis135",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "표의 부호까지 식 (11)–(12)에 대입하면 조직액 15 L 경계에서 압력이 불연속이고 여과량이 약 5.58 mL/min 뛴다. 경계의 압력과 기울기를 보존하는 대안식을 구성했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "저자가 구현한 계수 부호와 측정 자료의 대조, 신장·심실 전체 순환을 포함한 약물 반응의 정량 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1008074",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1008074",
+    "note": "표의 부호까지 식 (11)–(12)에 대입하면 조직액 15 L 경계에서 압력이 불연속이고 여과량이 약 5.58 mL/min 뛴다. 경계의 압력과 기울기를 보존하는 대안식을 구성했다. docs/TrackB135Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "cardiac-renal-function-interactions-nalpcbi1008074",
+    "module": "CardioRenalCurve",
+    "bucket": "drug_pharma",
+    "title": "심부전 약물 반응을 결정하는 조직액과 심실 압력",
+    "reference": "Eqs. (1)–(14), capillary filtration and hypertrophy parameters, dapagliflozin simulations",
+    "question_ko": "다파글리플로진의 심부전 혈역학 효과가 모형의 조직액 압력과 심실 재형성에서 어떻게 나오는가?",
+    "assumptions_and_target": "Reduced ejection fraction, changes in fluid volume across 15 L, LV diameter and length feedback, predicted pressure reduction, uncertainty in joint renal and cardiac response.",
+    "eq": [
+      "Φ=Kf(Pc−Pif−Δπ)",
+      "Pex=Aex exp(Bex V)−Cex",
+      "Pcon=−Acon/exp(Bcon(V−12))+Ccon"
+    ],
+    "pinned": {
+      "open_question": "The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, which has been shown to reduce heart failure events in HF-rEF patients in the recent DAPAHF clinical trial by incompletely understood mechanisms.",
+      "mathematical_statement": "The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, which has been shown to reduce heart failure events in HF-rEF patients in the recent DAPAHF clinical trial by incompletely understood mechanisms.",
+      "equations": [],
+      "source": {
+        "citation": "Hongtao Yu et al. (2020), Cardiac and renal function interactions in heart failure with reduced ejection fraction: A mathematical modeling analysis, PLoS computational biology",
+        "authors": [
+          "Hongtao Yu",
+          "Sanchita Basu",
+          "K Melissa Hallow"
+        ],
+        "year": 2020,
+        "doi": "10.1371/journal.pcbi.1008074",
+        "arxiv": null,
+        "url": "https://doi.org/10.1371/journal.pcbi.1008074",
+        "target_ref": "PLoS computational biology · PMID:32804929"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, which has been shown to reduce heart failur",
+          "label_ko": "[생리] 미해결 목표: The model was then applied to prospectively predict the response to the sodium-glucose co-transporter 2 (SGLT2) inhibitor dapagliflozin, whi",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1371/journal.pcbi.1008074 (PLoS computational biology · PMID:32804929). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "8a03cf74a84af2b459c6388d9a02a4b057481c12e2c51100f361b25a3a3567e5",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7451992.1/PMC7451992.1.xml",
+    "source": "PMC7451992",
+    "citations": 16
+  }
+}

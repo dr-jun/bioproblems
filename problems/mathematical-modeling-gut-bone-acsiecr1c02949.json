@@ -1,0 +1,165 @@
+{
+  "id": "mathematical-modeling-gut-bone-acsiecr1c02949",
+  "title": "Mathematical Modeling of the Gut-Bone Axis and Implications of Butyrate Treatment on Osteoimmunology",
+  "title_ko": "부티르산이 조절 T세포와 골 형성 신호에 미치는 영향",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Mohammad Aminul Islam et al. (2021), Mathematical Modeling of the Gut-Bone Axis and Implications of Butyrate Treatment on Osteoimmunology, Industrial & engineering chemistry research",
+    "authors": [
+      "Mohammad Aminul Islam",
+      "Carley V Cook",
+      "Brenda J Smith",
+      "Ashlee N Ford Versypt"
+    ],
+    "year": 2021,
+    "doi": "10.1021/acs.iecr.1c02949",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.iecr.1c02949",
+    "target_ref": "Industrial & engineering chemistry research · PMID:34992331 · PMC8730472 · Eqs. (1)–(20), Tables 1–2, Figs. 9–10"
+  },
+  "biological_context": "Butyrate, a short-chain fatty acid produced by the gut microbiota, has pivotal roles in the regulation of the immune system. Recent studies have revealed that butyrate increases the differentiation of peripheral regulatory T cells in the gut-bone axis and promotes osteoblasts' bone forming activity.",
+  "biological_context_ko": "표의 반올림 계수를 쓰면 장내 변화 −0.11부터 0.20 μM까지 골수 신호 분모가 모든 시점에서 양수다. 평형식을 연장하면 0.29141과 0.29142 μM 사이에 특이점이 하나 있다.",
+  "mathematical_statement": "Here, we develop a multicompartment mathematical model to quantitatively predict the contribution of butyrate on the expansion of regulatory T cells in the gut, blood, and bone compartments.",
+  "equations": [
+    "B₂=A₁₂B₁/(μB+A₂₃)",
+    "Tᵢ=(dᵢNᵢ+inflow)/(μT+outflow rate)",
+    "X′=μ(1−X)+Vz/(k−z)"
+  ],
+  "open_question": "However, the mechanism of the therapeutic benefit of butyrate in bone remodeling remains incompletely understood.",
+  "open_question_ko": "장내 부티르산 변화가 골수 조절 T세포와 골 형성 신호를 얼마나 바꾸며 모형이 적용되는 경계는 어디인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 계수 예에서 분화 유입은 입력 0에서 1이고 입력 1에서 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BoneSignalPole.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BoneSignalPole.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modeling-gut-bone-acsiecr1c02949/verify.py",
+    "certificate_json": "certificates/mathematical-modeling-gut-bone-acsiecr1c02949/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the mechanism of the therapeutic benefit of butyrate in bone remodeling remains incompletely understood.",
+      "label_ko": "장내 부티르산 변화가 골수 조절 T세포와 골 형성 신호를 얼마나 바꾸며 모형이 적용되는 경계는 어디인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "표의 반올림 계수를 쓰면 장내 변화 −0.11부터 0.20 μM까지 골수 신호 분모가 모든 시점에서 양수다. 평형식을 연장하면 0.29141과 0.29142 μM 사이에 특이점이 하나 있다. 28일과 100일에 측정한 실제 궤적, 반올림 이전 계수 및 골 형성의 인과 기전과 모형 외삽 타당성."
+    },
+    {
+      "id": "formal135",
+      "parent": "root",
+      "label": "BoneSignalPole",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BoneSignalPole.lean",
+      "note": "분화 유입의 증가성, 기관 사이의 순서 보존, 과도 오차 상한, 세 조절 T세포 상한 경계의 안쪽 방향, 신호 분모와 유한해 조건."
+    },
+    {
+      "id": "certificate135",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modeling-gut-bone-acsiecr1c02949/certificate.json",
+      "note": "표 1–2로 평형을 역산해 특이점의 부호 구간을 유리수로 판정하고 그림 9–10의 입력과 기준 초기값 차이를 검산했다."
+    },
+    {
+      "id": "analysis135",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "표의 반올림 계수를 쓰면 장내 변화 −0.11부터 0.20 μM까지 골수 신호 분모가 모든 시점에서 양수다. 평형식을 연장하면 0.29141과 0.29142 μM 사이에 특이점이 하나 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "28일과 100일에 측정한 실제 궤적, 반올림 이전 계수 및 골 형성의 인과 기전과 모형 외삽 타당성."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1021/acs.iecr.1c02949",
+    "upstream_url": "https://doi.org/10.1021/acs.iecr.1c02949",
+    "note": "표의 반올림 계수를 쓰면 장내 변화 −0.11부터 0.20 μM까지 골수 신호 분모가 모든 시점에서 양수다. 평형식을 연장하면 0.29141과 0.29142 μM 사이에 특이점이 하나 있다. docs/TrackB135Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "mathematical-modeling-gut-bone-acsiecr1c02949",
+    "module": "BoneSignalPole",
+    "bucket": "drug_pharma",
+    "title": "부티르산이 조절 T세포와 골 형성 신호에 미치는 영향",
+    "reference": "Eqs. (1)–(20), Tables 1–2, Figs. 9–10",
+    "question_ko": "장내 부티르산 변화가 골수 조절 T세포와 골 형성 신호를 얼마나 바꾸며 모형이 적용되는 경계는 어디인가?",
+    "assumptions_and_target": "Three serial sites, constant gut change, published parameter estimates, negative and positive changes −0.11 to 0.20 μM, Treg equilibrium, 28-day dynamics, TGF-β and Wnt-10b.",
+    "eq": [
+      "B₂=A₁₂B₁/(μB+A₂₃)",
+      "Tᵢ=(dᵢNᵢ+inflow)/(μT+outflow rate)",
+      "X′=μ(1−X)+Vz/(k−z)"
+    ],
+    "pinned": {
+      "open_question": "However, the mechanism of the therapeutic benefit of butyrate in bone remodeling remains incompletely understood.",
+      "mathematical_statement": "Here, we develop a multicompartment mathematical model to quantitatively predict the contribution of butyrate on the expansion of regulatory T cells in the gut, blood, and bone compartments.",
+      "equations": [],
+      "source": {
+        "citation": "Mohammad Aminul Islam et al. (2021), Mathematical Modeling of the Gut-Bone Axis and Implications of Butyrate Treatment on Osteoimmunology, Industrial & engineering chemistry research",
+        "authors": [
+          "Mohammad Aminul Islam",
+          "Carley V Cook",
+          "Brenda J Smith",
+          "Ashlee N Ford Versypt"
+        ],
+        "year": 2021,
+        "doi": "10.1021/acs.iecr.1c02949",
+        "arxiv": null,
+        "url": "https://doi.org/10.1021/acs.iecr.1c02949",
+        "target_ref": "Industrial & engineering chemistry research · PMID:34992331"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "However, the mechanism of the therapeutic benefit of butyrate in bone remodeling remains incompletely understood.",
+          "label_ko": "[면역] 미해결 목표: However, the mechanism of the therapeutic benefit of butyrate in bone remodeling remains incompletely understood.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1021/acs.iecr.1c02949 (Industrial & engineering chemistry research · PMID:34992331). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "8760034fa08304f4040b9a26803dd1db23a6d197260b058504d2cdfc6f1fccda",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8730472.1/PMC8730472.1.xml",
+    "source": "PMC8730472",
+    "citations": 14
+  }
+}

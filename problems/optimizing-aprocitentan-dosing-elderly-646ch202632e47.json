@@ -1,0 +1,168 @@
+{
+  "id": "optimizing-aprocitentan-dosing-elderly-646ch202632e47",
+  "title": "Optimizing aprocitentan dosing in elderly Chinese patients with resistant hypertension: a PBPK/PD-circadian rhythm modeling study",
+  "title_ko": "고혈압 약물의 투여 시각과 하루 혈압 변동",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Jia M et al. (2026), Optimizing aprocitentan dosing in elderly Chinese patients with resistant hypertension: a PBPK/PD-circadian rhythm modeling study, Clinical hypertension",
+    "authors": [
+      "Jia M",
+      "Xu Z",
+      "Qian F",
+      "Zhang L",
+      "Xue H"
+    ],
+    "year": 2026,
+    "doi": "10.5646/ch.2026.32.e47",
+    "arxiv": null,
+    "url": "https://doi.org/10.5646/ch.2026.32.e47",
+    "target_ref": "Clinical hypertension · PMID:43010931 · PMC13747884 · Circadian model and dosing-time objective, model-predicted SBP profiles and sensitivity analysis"
+  },
+  "biological_context": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear. This study aimed to develop an integrated physiologically based pharmacokinetic (PBPK)/pharmacodynamic (PD)-circadian rhythm model to suggest precision dosing and administration-time optimization in this special population.",
+  "biological_context_ko": "24시간을 0.1시간 간격으로 비교한 최적점과 연속 시각의 최적점을 구분했다. 목표함수의 변화율과 수치 오차에 필요한 순위 보존 조건을 구했다.",
+  "mathematical_statement": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear.",
+  "equations": [
+    "Edrug=Emax C^γ/(EC50^γ+C^γ)",
+    "E=Ecircadian+Edrug",
+    "OFV=0.7 BPmax+0.3 BPV"
+  ],
+  "open_question": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear.",
+  "open_question_ko": "고령 중국인 환자의 하루 최고 수축기혈압과 변동을 동시에 고려할 때 모형의 최적 시각을 어디까지 확정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "수학 예시에서 최고값 120과 변동 지표 10을 대입하면 목적값은 87이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CircadianGrid.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CircadianGrid.lean"
+    ],
+    "certificate_script": "certificates/optimizing-aprocitentan-dosing-elderly-646ch202632e47/verify.py",
+    "certificate_json": "certificates/optimizing-aprocitentan-dosing-elderly-646ch202632e47/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear.",
+      "label_ko": "고령 중국인 환자의 하루 최고 수축기혈압과 변동을 동시에 고려할 때 모형의 최적 시각을 어디까지 확정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "24시간을 0.1시간 간격으로 비교한 최적점과 연속 시각의 최적점을 구분했다. 목표함수의 변화율과 수치 오차에 필요한 순위 보존 조건을 구했다. 각 시각의 수축기혈압 원곡선과 변동량 정의, 두 극소점의 비교와 노출 및 개인별 효능 검증."
+    },
+    {
+      "id": "formal135",
+      "parent": "root",
+      "label": "CircadianGrid",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CircadianGrid.lean",
+      "note": "가중치 7 대 3의 최적 조건, 오차 아래의 순위 안정성, 인접 격자에 의한 손실 상한, 격자 사이 반례와 약물 반응 기울기 상한."
+    },
+    {
+      "id": "certificate135",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimizing-aprocitentan-dosing-elderly-646ch202632e47/certificate.json",
+      "note": "하루 주기 항과 서로 다른 시각 240개, 양 끝을 포함한 241점 전부에서 사라지는 매끄러운 교란함수 및 변동 지표별 오차를 검산했다."
+    },
+    {
+      "id": "analysis135",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "24시간을 0.1시간 간격으로 비교한 최적점과 연속 시각의 최적점을 구분했다. 목표함수의 변화율과 수치 오차에 필요한 순위 보존 조건을 구했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "각 시각의 수축기혈압 원곡선과 변동량 정의, 두 극소점의 비교와 노출 및 개인별 효능 검증."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.5646/ch.2026.32.e47",
+    "upstream_url": "https://doi.org/10.5646/ch.2026.32.e47",
+    "note": "24시간을 0.1시간 간격으로 비교한 최적점과 연속 시각의 최적점을 구분했다. 목표함수의 변화율과 수치 오차에 필요한 순위 보존 조건을 구했다. docs/TrackB135Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "optimizing-aprocitentan-dosing-elderly-646ch202632e47",
+    "module": "CircadianGrid",
+    "bucket": "drug_pharma",
+    "title": "고혈압 약물의 투여 시각과 하루 혈압 변동",
+    "reference": "Circadian model and dosing-time objective, model-predicted SBP profiles and sensitivity analysis",
+    "question_ko": "고령 중국인 환자의 하루 최고 수축기혈압과 변동을 동시에 고려할 때 모형의 최적 시각을 어디까지 확정할 수 있는가?",
+    "assumptions_and_target": "PK/PD response plus 3 harmonics, full 24 h with 0.1 h spacing, two minima, level and time optimization, definition of BPV and patient applicability.",
+    "eq": [
+      "Edrug=Emax C^γ/(EC50^γ+C^γ)",
+      "E=Ecircadian+Edrug",
+      "OFV=0.7 BPmax+0.3 BPV"
+    ],
+    "pinned": {
+      "open_question": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear.",
+      "mathematical_statement": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear.",
+      "equations": [],
+      "source": {
+        "citation": "Jia M et al. (2026), Optimizing aprocitentan dosing in elderly Chinese patients with resistant hypertension: a PBPK/PD-circadian rhythm modeling study, Clinical hypertension",
+        "authors": [
+          "Jia M",
+          "Xu Z",
+          "Qian F",
+          "Zhang L",
+          "Xue H"
+        ],
+        "year": 2026,
+        "doi": "10.5646/ch.2026.32.e47",
+        "arxiv": null,
+        "url": "https://doi.org/10.5646/ch.2026.32.e47",
+        "target_ref": "Clinical hypertension · PMID:43010931"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese patients remains unclear.",
+          "label_ko": "[약리] 미해결 목표: Background Aprocitentan is a dual endothelin receptor antagonist for resistant hypertension (RH), but its optimal use in elderly Chinese pat",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.5646/ch.2026.32.e47 (Clinical hypertension · PMID:43010931). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "4504a90f15382de7058707b39f661691b2387957b2f7519d57ebe54c1e93c794",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13747884.1/PMC13747884.1.xml",
+    "source": "PMC13747884",
+    "citations": 0
+  }
+}

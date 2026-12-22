@@ -1,0 +1,166 @@
+{
+  "id": "pharmacodynamic-genome-wide-associatio-01038tpj201483",
+  "title": "Pharmacodynamic genome-wide association study identifies new responsive loci for glucocorticoid intervention in asthma",
+  "title_ko": "천식 약물 반응의 유전형별 차이와 통계 검정",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "pharmacology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Y Wang et al. (2015), Pharmacodynamic genome-wide association study identifies new responsive loci for glucocorticoid intervention in asthma, The pharmacogenomics journal",
+    "authors": [
+      "Y Wang",
+      "C Tong",
+      "Z Wang",
+      "Z Wang",
+      "D Mauger"
+    ],
+    "year": 2015,
+    "doi": "10.1038/tpj.2014.83",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/tpj.2014.83",
+    "target_ref": "The pharmacogenomics journal · PMID:25601762 · PMC6156797 · Pharmacodynamic model (1)–(6), DICE and Tables 1–4"
+  },
+  "biological_context": "Asthma is a chronic lung disease that has a high prevalence. The therapeutic intervention of this disease can be made more effective if genetic variability in patients' response to medications is implemented.",
+  "biological_context_ko": "식 (2)의 정규밀도 합은 독립 관측의 결합우도와 서로 다른 최적점을 낼 수 있다. 알려진 기저값에서 등비 간격의 세 양성 농도로 반응곡선의 세 매개변수를 식별할 조건을 구했다.",
+  "mathematical_statement": "However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+  "equations": [
+    "L=ΣⱼΣᵢ fⱼ(yᵢ) as printed",
+    "E=E₀+Emax Cᴴ/(EC50ᴴ+Cᴴ)"
+  ],
+  "open_question": "However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+  "open_question_ko": "천식 치료제의 용량별 반응에서 유전형 차이를 어떤 조건으로 식별하고 검정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "역반응의 상수항이 1이고 기하항이 2, 공비가 1/2이면 첫 두 역반응이 3과 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GenotypeHill.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GenotypeHill.lean"
+    ],
+    "certificate_script": "certificates/pharmacodynamic-genome-wide-associatio-01038tpj201483/verify.py",
+    "certificate_json": "certificates/pharmacodynamic-genome-wide-associatio-01038tpj201483/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+      "label_ko": "천식 치료제의 용량별 반응에서 유전형 차이를 어떤 조건으로 식별하고 검정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "식 (2)의 정규밀도 합은 독립 관측의 결합우도와 서로 다른 최적점을 낼 수 있다. 알려진 기저값에서 등비 간격의 세 양성 농도로 반응곡선의 세 매개변수를 식별할 조건을 구했다. DICE 개인별 공변량·용량·반응으로 재적합한 뒤 유전체 연관성과 다중검정 결과를 확인해야 한다."
+    },
+    {
+      "id": "formal135",
+      "parent": "root",
+      "label": "GenotypeHill",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GenotypeHill.lean",
+      "note": "두 기준의 순위 역전, 로그우도의 순서 보존, 연속 역반응 차분비, 세 점의 유일성 및 두 점의 반례."
+    },
+    {
+      "id": "certificate135",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pharmacodynamic-genome-wide-associatio-01038tpj201483/certificate.json",
+      "note": "실제 정규분포에서 역전 예시를 만들고 식 (5)의 기하급수 변환과 두 모형의 세 번째 농도 차이, 검정 차원을 검산했다."
+    },
+    {
+      "id": "analysis135",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "식 (2)의 정규밀도 합은 독립 관측의 결합우도와 서로 다른 최적점을 낼 수 있다. 알려진 기저값에서 등비 간격의 세 양성 농도로 반응곡선의 세 매개변수를 식별할 조건을 구했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "DICE 개인별 공변량·용량·반응으로 재적합한 뒤 유전체 연관성과 다중검정 결과를 확인해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/tpj.2014.83",
+    "upstream_url": "https://doi.org/10.1038/tpj.2014.83",
+    "note": "식 (2)의 정규밀도 합은 독립 관측의 결합우도와 서로 다른 최적점을 낼 수 있다. 알려진 기저값에서 등비 간격의 세 양성 농도로 반응곡선의 세 매개변수를 식별할 조건을 구했다. docs/TrackB135Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "pharmacodynamic-genome-wide-associatio-01038tpj201483",
+    "module": "GenotypeHill",
+    "bucket": "drug_pharma",
+    "title": "천식 약물 반응의 유전형별 차이와 통계 검정",
+    "reference": "Pharmacodynamic model (1)–(6), DICE and Tables 1–4",
+    "question_ko": "천식 치료제의 용량별 반응에서 유전형 차이를 어떤 조건으로 식별하고 검정할 수 있는가?",
+    "assumptions_and_target": "Three genotype classes, within-person Gaussian covariance, independent participants, Emax, EC50 and Hill slope, six-parameter contrast, actual genomic associations.",
+    "eq": [
+      "L=ΣⱼΣᵢ fⱼ(yᵢ) as printed",
+      "E=E₀+Emax Cᴴ/(EC50ᴴ+Cᴴ)"
+    ],
+    "pinned": {
+      "open_question": "However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+      "mathematical_statement": "However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+      "equations": [],
+      "source": {
+        "citation": "Y Wang et al. (2015), Pharmacodynamic genome-wide association study identifies new responsive loci for glucocorticoid intervention in asthma, The pharmacogenomics journal",
+        "authors": [
+          "Y Wang",
+          "C Tong",
+          "Z Wang",
+          "Z Wang",
+          "D Mauger"
+        ],
+        "year": 2015,
+        "doi": "10.1038/tpj.2014.83",
+        "arxiv": null,
+        "url": "https://doi.org/10.1038/tpj.2014.83",
+        "target_ref": "The pharmacogenomics journal · PMID:25601762"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+          "label_ko": "[유전체] 미해결 목표: However, a clear picture of the genetic architecture of asthma intervention response remains elusive.",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1038/tpj.2014.83 (The pharmacogenomics journal · PMID:25601762). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "3b006820e11bab8eba5fb138bdd2d9578101b08a56ab591dd47789ff54661fb0",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6156797.1/PMC6156797.1.xml",
+    "source": "PMC6156797",
+    "citations": 22
+  }
+}

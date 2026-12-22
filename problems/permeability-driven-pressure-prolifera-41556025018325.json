@@ -1,0 +1,171 @@
+{
+  "id": "permeability-driven-pressure-prolifera-41556025018325",
+  "title": "Permeability-driven pressure and cell proliferation control lumen morphogenesis in pancreatic organoids",
+  "title_ko": "췌장 오가노이드 내강의 형태와 압력",
+  "discipline": "development",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Lee BH et al. (2026), Permeability-driven pressure and cell proliferation control lumen morphogenesis in pancreatic organoids, Nature cell biology",
+    "authors": [
+      "Lee BH",
+      "Fuji K",
+      "Petzold H",
+      "Seymour P",
+      "Yennek S"
+    ],
+    "year": 2026,
+    "doi": "10.1038/s41556-025-01832-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41556-025-01832-5",
+    "target_ref": "Nature cell biology · PMID:41419573 · PMC12807866 · Methods, morphological features, Fig. 2, Supplementary Information (21), pp. 4–5"
+  },
+  "biological_context": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear. Here we study how lumina develop spherical or complex structures using pancreatic organoids.",
+  "biological_context_ko": "구형도 식은 같은 구를 확대해도 값이 변한다. 보충자료의 두 압력 절편을 각각 쓰면 압력비가 약 2.21과 3.71로 갈리며 어느 쪽도 제시된 2.9가 나오지 않는다.",
+  "mathematical_statement": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear.",
+  "equations": [
+    "S=3√(4πV)/A^(3/2)",
+    "ΔP₂=0.68ξ−0.0055",
+    "ΔP₃=2ΔP₂",
+    "τV V′=Vbar−V"
+  ],
+  "open_question": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear.",
+  "open_question_ko": "췌장 오가노이드에서 압력과 세포 증식이 내강의 분지 또는 구형 형성을 어떻게 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "부피 8배·면적 4배 변환은 원식의 제곱을 1/8로 낮추며 보정 지표는 유지한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LumenScale.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LumenScale.lean"
+    ],
+    "certificate_script": "certificates/permeability-driven-pressure-prolifera-41556025018325/verify.py",
+    "certificate_json": "certificates/permeability-driven-pressure-prolifera-41556025018325/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear.",
+      "label_ko": "췌장 오가노이드에서 압력과 세포 증식이 내강의 분지 또는 구형 형성을 어떻게 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "구형도 식은 같은 구를 확대해도 값이 변한다. 보충자료의 두 압력 절편을 각각 쓰면 압력비가 약 2.21과 3.71로 갈리며 어느 쪽도 제시된 2.9가 나오지 않는다. 실제 영상 분석 코드의 지표 정의와 원 압력 적합값, 분열 방향과 압력이 결정하는 전체 분지 경계."
+    },
+    {
+      "id": "formal135",
+      "parent": "root",
+      "label": "LumenScale",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LumenScale.lean",
+      "note": "인쇄식 제곱의 크기 의존성, 구에서 1인 보정 지표의 불변성, 압력 절편 오류와 보정식, 대표값 및 입력 범위 부등식."
+    },
+    {
+      "id": "certificate135",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/permeability-driven-pressure-prolifera-41556025018325/certificate.json",
+      "note": "압력비와 양 끝값의 정확한 분수, 내강 점유율과 구형도의 크기 의존성, 표적 부피 이완과 반지름 미분을 검산했다."
+    },
+    {
+      "id": "analysis135",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB135Analysis_v1.0.0.md",
+      "note": "구형도 식은 같은 구를 확대해도 값이 변한다. 보충자료의 두 압력 절편을 각각 쓰면 압력비가 약 2.21과 3.71로 갈리며 어느 쪽도 제시된 2.9가 나오지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 영상 분석 코드의 지표 정의와 원 압력 적합값, 분열 방향과 압력이 결정하는 전체 분지 경계."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41556-025-01832-5",
+    "upstream_url": "https://doi.org/10.1038/s41556-025-01832-5",
+    "note": "구형도 식은 같은 구를 확대해도 값이 변한다. 보충자료의 두 압력 절편을 각각 쓰면 압력비가 약 2.21과 3.71로 갈리며 어느 쪽도 제시된 2.9가 나오지 않는다. docs/TrackB135Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "permeability-driven-pressure-prolifera-41556025018325",
+    "module": "LumenScale",
+    "bucket": "stem_cell",
+    "title": "췌장 오가노이드 내강의 형태와 압력",
+    "reference": "Methods, morphological features, Fig. 2, Supplementary Information (21), pp. 4–5",
+    "question_ko": "췌장 오가노이드에서 압력과 세포 증식이 내강의 분지 또는 구형 형성을 어떻게 결정하는가?",
+    "assumptions_and_target": "Volume, surface and occupancy, target volume relaxation, 2D and 3D hydrostatic pressure map, observed and fitted pressure ratio and division phase boundary.",
+    "eq": [
+      "S=3√(4πV)/A^(3/2)",
+      "ΔP₂=0.68ξ−0.0055",
+      "ΔP₃=2ΔP₂",
+      "τV V′=Vbar−V"
+    ],
+    "pinned": {
+      "open_question": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear.",
+      "mathematical_statement": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear.",
+      "equations": [],
+      "source": {
+        "citation": "Lee BH et al. (2026), Permeability-driven pressure and cell proliferation control lumen morphogenesis in pancreatic organoids, Nature cell biology",
+        "authors": [
+          "Lee BH",
+          "Fuji K",
+          "Petzold H",
+          "Seymour P",
+          "Yennek S"
+        ],
+        "year": 2026,
+        "doi": "10.1038/s41556-025-01832-5",
+        "arxiv": null,
+        "url": "https://doi.org/10.1038/s41556-025-01832-5",
+        "target_ref": "Nature cell biology · PMID:41419573"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen shape remains unclear.",
+          "label_ko": "[발달] 미해결 목표: Lumen formation in organ epithelia involves processes such as polarization, secretion, exocytosis and contractility, but what controls lumen",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1038/s41556-025-01832-5 (Nature cell biology · PMID:41419573). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "e627a3d0a9890f9a753e452c3c8a454e9b1e55ebe1c6b3f5bdf8f70fe1a6be16",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807866.1/PMC12807866.1.xml",
+    "source": "PMC12807866",
+    "citations": 12,
+    "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12807866.1/41556_2025_1832_MOESM1_ESM.pdf",
+    "supplement_sha": "2c58a5dde731f3227d08b4c272a9ab5587d483d3d914e3e0c6f42e29001b3b71"
+  }
+}
