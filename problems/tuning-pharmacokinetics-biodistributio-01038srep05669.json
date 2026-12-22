@@ -1,0 +1,148 @@
+{
+  "id": "tuning-pharmacokinetics-biodistributio-01038srep05669",
+  "title": "Tuning pharmacokinetics and biodistribution of a targeted drug delivery system through incorporation of a passive targeting component",
+  "title_ko": "췌장암 나노약물의 반감기와 체내 노출",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Rachel A Kudgus et al. (2014), Tuning pharmacokinetics and biodistribution of a targeted drug delivery system through incorporation of a passive targeting component, Scientific reports",
+    "authors": [
+      "Rachel A Kudgus",
+      "Chad A Walden",
+      "Renee M McGovern",
+      "Joel M Reid",
+      "J David Robertson"
+    ],
+    "year": 2014,
+    "doi": "10.1038/srep05669",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/srep05669",
+    "target_ref": "Scientific reports · PMID:25011609 · PMC4092331 · Pharmacokinetic analysis, Figs. 2–4 and Table 2"
+  },
+  "biological_context": "Major challenges in the development of drug delivery systems (DDSs) have been the short half-life, poor bioavailability, insufficient accumulation and penetration of the DDSs into the tumor tissue. Understanding the pharmacokinetic (PK) parameters of the DDS is essential to overcome these challenges.",
+  "biological_context_ko": "표 2에서 다섯 행은 노출량과 청소율의 곱이 448과 450 사이지만 PEG 결합 정맥 투여 행만 44.982 미만이다. 표기 단위와 숫자 척도를 분리하면 보정값을 조건별로 유일하게 정할 수 있다.",
+  "mathematical_statement": "Major challenges in the development of drug delivery systems (DDSs) have been the short half-life, poor bioavailability, insufficient accumulation and penetration of the DDSs into the tumor tissue.",
+  "equations": [
+    "t₁/₂ = 0.693/λz, AUC₀–∞ = AUC₀–₂₄ + Cₜ/λz, CLp = dose/AUC₀–∞"
+  ],
+  "open_question": "Major challenges in the development of drug delivery systems (DDSs) have been the short half-life, poor bioavailability, insufficient accumulation and penetration of the DDSs into the tumor tissue.",
+  "open_question_ko": "나노 전달체의 짧은 반감기와 낮은 이용률, 종양 내 축적 및 침투 부족을 제형 변화로 극복할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "측정구간 넓이 4, 마지막 농도 6, 기울기 크기 2이면 전체 넓이는 7이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GoldCarrierExposure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GoldCarrierExposure.lean"
+    ],
+    "certificate_script": "certificates/tuning-pharmacokinetics-biodistributio-01038srep05669/verify.py",
+    "certificate_json": "certificates/tuning-pharmacokinetics-biodistributio-01038srep05669/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Major challenges in the development of drug delivery systems (DDSs) have been the short half-life, poor bioavailability, insufficient accumulation and penetration of the DDSs into the tumor tissue.",
+      "label_ko": "나노 전달체의 짧은 반감기와 낮은 이용률, 종양 내 축적 및 침투 부족을 제형 변화로 극복할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+      "note": "표 2에서 다섯 행은 노출량과 청소율의 곱이 448과 450 사이지만 PEG 결합 정맥 투여 행만 44.982 미만이다. 표기 단위와 숫자 척도를 분리하면 보정값을 조건별로 유일하게 정할 수 있다. 실제 원시 농도 단위, 경로별 흡수율, 금 입자와 유리 약물의 분리, 종양 조직 분포와 침투 효과는 추가 자료가 필요하다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 원시 농도 단위, 경로별 흡수율, 금 입자와 유리 약물의 분리, 종양 조직 분포와 침투 효과는 추가 자료가 필요하다."
+    },
+    {
+      "id": "formal20261222T1600C",
+      "parent": "root",
+      "label": "GoldCarrierExposure",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GoldCarrierExposure.lean",
+      "note": "말기 반감기와 노출량의 관계, 동일 노출량을 주는 서로 다른 곡선 요약값, 여섯 행 비교, 반올림으로 해소되지 않는 모순과 보정의 유일성."
+    },
+    {
+      "id": "check20261222T1600C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tuning-pharmacokinetics-biodistributio-01038srep05669/verify.py",
+      "note": "말기 기울기에 대한 청소율 미분, 정맥 투여 세 행의 역산 용량 및 보정 곱."
+    },
+    {
+      "id": "analysis20261222T1600C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+      "note": "표 2에서 다섯 행은 노출량과 청소율의 곱이 448과 450 사이지만 PEG 결합 정맥 투여 행만 44.982 미만이다. 표기 단위와 숫자 척도를 분리하면 보정값을 조건별로 유일하게 정할 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/srep05669",
+    "upstream_url": "https://doi.org/10.1038/srep05669",
+    "note": "표 2에서 다섯 행은 노출량과 청소율의 곱이 448과 450 사이지만 PEG 결합 정맥 투여 행만 44.982 미만이다. 표기 단위와 숫자 척도를 분리하면 보정값을 조건별로 유일하게 정할 수 있다. docs/TrackB20261222T1600CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Rachel A Kudgus et al. (2014), Tuning pharmacokinetics and biodistribution of a targeted drug delivery system through incorporation of a passive targeting component, Scientific reports",
+      "authors": [
+        "Rachel A Kudgus",
+        "Chad A Walden",
+        "Renee M McGovern",
+        "Joel M Reid",
+        "J David Robertson"
+      ],
+      "year": 2014,
+      "doi": "10.1038/srep05669",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/srep05669",
+      "target_ref": "Scientific reports · PMID:25011609"
+    },
+    "original_question": "Major challenges in the development of drug delivery systems (DDSs) have been the short half-life, poor bioavailability, insufficient accumulation and penetration of the DDSs into the tumor tissue.",
+    "original_statement": "Major challenges in the development of drug delivery systems (DDSs) have been the short half-life, poor bioavailability, insufficient accumulation and penetration of the DDSs into the tumor tissue.",
+    "location": "PMC4092331 · Pharmacokinetic analysis, Figs. 2–4 and Table 2",
+    "scope": "세 제형과 두 투여 경로에서 말기 기울기, 노출량, 청소율의 일관성을 감사하고 약물 이용률, 종양 축적과 침투까지 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4092331/",
+    "source_sha256": "e81ac5606bde6df23034bf1bd298405ff4d14bf726d236df6c61c5ea9988e8b8",
+    "impact": {
+      "citations": 36,
+      "url": "https://europepmc.org/article/MED/25011609"
+    },
+    "analysis": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+    "remaining": "실제 원시 농도 단위, 경로별 흡수율, 금 입자와 유리 약물의 분리, 종양 조직 분포와 침투 효과는 추가 자료가 필요하다.",
+    "formal_scope": "말기 반감기와 노출량의 관계, 동일 노출량을 주는 서로 다른 곡선 요약값, 여섯 행 비교, 반올림으로 해소되지 않는 모순과 보정의 유일성.",
+    "certificate_scope": "말기 기울기에 대한 청소율 미분, 정맥 투여 세 행의 역산 용량 및 보정 곱.",
+    "study_type": "기존 비구획 약동학 식과 표의 단위·자리수 독립 감사",
+    "reasoning": "표 2에서 다섯 행은 노출량과 청소율의 곱이 448과 450 사이지만 PEG 결합 정맥 투여 행만 44.982 미만이다. 표기 단위와 숫자 척도를 분리하면 보정값을 조건별로 유일하게 정할 수 있다."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "significance-multiple-bioactivation-pa-24dmd120000254",
+  "title": "Significance of Multiple Bioactivation Pathways for Meclofenamate as Revealed through Modeling and Reaction Kinetics",
+  "title_ko": "소염제 메클로페나메이트의 대사 경로별 기여율",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Mary Alexandra Schleiff et al. (2021), Significance of Multiple Bioactivation Pathways for Meclofenamate as Revealed through Modeling and Reaction Kinetics, Drug metabolism and disposition: the biological fate of chemicals",
+    "authors": [
+      "Mary Alexandra Schleiff",
+      "Noah R Flynn",
+      "Sasin Payakachat",
+      "Benjamin Mark Schleiff",
+      "Anna O Pinson"
+    ],
+    "year": 2021,
+    "doi": "10.1124/dmd.120.000254",
+    "arxiv": null,
+    "url": "https://doi.org/10.1124/dmd.120.000254",
+    "target_ref": "Drug metabolism and disposition: the biological fate of chemicals · PMID:33239334 · PMC7841419 · Results fractional bioactivation, Tables 1 and 2, Discussion"
+  },
+  "biological_context": "Meclofenamate is a nonsteroidal anti-inflammatory drug used in the treatment of mild-to-moderate pain yet poses a rare risk of hepatotoxicity through an unknown mechanism. Nonsteroidal anti-inflammatory drug (NSAID) bioactivation is a common molecular initiating event for hepatotoxicity.",
+  "biological_context_ko": "결과 본문에서 효율 수치 3.8과 5.0을 백분율로 사용해 네 항이 9.3%에 그친다. 효율을 소실 효율로 나누면 표 2의 5.3%, 7.0%, 0.2%, 0.3%가 복원되고 합은 12.8%다.",
+  "mathematical_statement": "We describe the first reported bioactivation kinetics for meclofenamate and relative importance of those pathways using human liver microsomes.",
+  "equations": [
+    "fba = (Vmax/Km or Vmax/Kh)bioactivation / (Vmax/Km)depletion"
+  ],
+  "open_question": "Meclofenamate is a nonsteroidal anti-inflammatory drug used in the treatment of mild-to-moderate pain yet poses a rare risk of hepatotoxicity through an unknown mechanism.",
+  "open_question_ko": "메클로페나메이트의 네 대사 경로가 전체 생체활성화에 기여하는 비율은 얼마이며 간독성 위험과 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "경로 효율 1과 소실 효율 2에서 분율은 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MeclofenamateShares.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MeclofenamateShares.lean"
+    ],
+    "certificate_script": "certificates/significance-multiple-bioactivation-pa-24dmd120000254/verify.py",
+    "certificate_json": "certificates/significance-multiple-bioactivation-pa-24dmd120000254/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Meclofenamate is a nonsteroidal anti-inflammatory drug used in the treatment of mild-to-moderate pain yet poses a rare risk of hepatotoxicity through an unknown mechanism.",
+      "label_ko": "메클로페나메이트의 네 대사 경로가 전체 생체활성화에 기여하는 비율은 얼마이며 간독성 위험과 어떻게 연결되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+      "note": "결과 본문에서 효율 수치 3.8과 5.0을 백분율로 사용해 네 항이 9.3%에 그친다. 효율을 소실 효율로 나누면 표 2의 5.3%, 7.0%, 0.2%, 0.3%가 복원되고 합은 12.8%다. 경로별 생체 내 노출량, 실제 농도별 분기율과 임상 간독성 사이의 인과기전은 확정되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "경로별 생체 내 노출량, 실제 농도별 분기율과 임상 간독성 사이의 인과기전은 확정되지 않았다."
+    },
+    {
+      "id": "formal20261222T1600C",
+      "parent": "root",
+      "label": "MeclofenamateShares",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MeclofenamateShares.lean",
+      "note": "같은 분모의 합산, 잘못된 합과 보정 합, 반올림 구간 및 Hill 지수 1.2 경로의 저농도 상한과 극한."
+    },
+    {
+      "id": "check20261222T1600C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/significance-multiple-bioactivation-pa-24dmd120000254/verify.py",
+      "note": "네 효율비와 총합을 유리수로 재산출하고 Michaelis–Menten 및 세 Hill 지수의 극한과 도함수를 확인했다."
+    },
+    {
+      "id": "analysis20261222T1600C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+      "note": "결과 본문에서 효율 수치 3.8과 5.0을 백분율로 사용해 네 항이 9.3%에 그친다. 효율을 소실 효율로 나누면 표 2의 5.3%, 7.0%, 0.2%, 0.3%가 복원되고 합은 12.8%다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1124/dmd.120.000254",
+    "upstream_url": "https://doi.org/10.1124/dmd.120.000254",
+    "note": "결과 본문에서 효율 수치 3.8과 5.0을 백분율로 사용해 네 항이 9.3%에 그친다. 효율을 소실 효율로 나누면 표 2의 5.3%, 7.0%, 0.2%, 0.3%가 복원되고 합은 12.8%다. docs/TrackB20261222T1600CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Mary Alexandra Schleiff et al. (2021), Significance of Multiple Bioactivation Pathways for Meclofenamate as Revealed through Modeling and Reaction Kinetics, Drug metabolism and disposition: the biological fate of chemicals",
+      "authors": [
+        "Mary Alexandra Schleiff",
+        "Noah R Flynn",
+        "Sasin Payakachat",
+        "Benjamin Mark Schleiff",
+        "Anna O Pinson"
+      ],
+      "year": 2021,
+      "doi": "10.1124/dmd.120.000254",
+      "arxiv": null,
+      "url": "https://doi.org/10.1124/dmd.120.000254",
+      "target_ref": "Drug metabolism and disposition: the biological fate of chemicals · PMID:33239334"
+    },
+    "original_question": "Meclofenamate is a nonsteroidal anti-inflammatory drug used in the treatment of mild-to-moderate pain yet poses a rare risk of hepatotoxicity through an unknown mechanism.",
+    "original_statement": "We describe the first reported bioactivation kinetics for meclofenamate and relative importance of those pathways using human liver microsomes.",
+    "location": "PMC7841419 · Results fractional bioactivation, Tables 1 and 2, Discussion",
+    "scope": "네 경로의 대사 효율과 소실 대비 분율, 협동성에 따른 저농도 한계, 간독성 기전까지 유지한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841419/",
+    "source_sha256": "045b6dd8dcd223989563485620e01085714ab50617f002f770435eccfa45da37",
+    "impact": {
+      "citations": 6,
+      "url": "https://europepmc.org/article/MED/33239334"
+    },
+    "analysis": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+    "remaining": "경로별 생체 내 노출량, 실제 농도별 분기율과 임상 간독성 사이의 인과기전은 확정되지 않았다.",
+    "formal_scope": "같은 분모의 합산, 잘못된 합과 보정 합, 반올림 구간 및 Hill 지수 1.2 경로의 저농도 상한과 극한.",
+    "certificate_scope": "네 효율비와 총합을 유리수로 재산출하고 Michaelis–Menten 및 세 Hill 지수의 극한과 도함수를 확인했다.",
+    "study_type": "기존 대사 모형의 수치 반례와 표기 보정",
+    "reasoning": "결과 본문에서 효율 수치 3.8과 5.0을 백분율로 사용해 네 항이 9.3%에 그친다. 효율을 소실 효율로 나누면 표 2의 5.3%, 7.0%, 0.2%, 0.3%가 복원되고 합은 12.8%다."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "comparative-assessment-free-energy-acsjcim6c00083",
+  "title": "Comparative Assessment of Free Energy Computational Methods for Revealing the Interactions Driving PARP1 Selective Inhibition",
+  "title_ko": "항암제의 두 PARP 단백질 선택성과 예측 오차",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Alejandro Feito et al. (2026), Comparative Assessment of Free Energy Computational Methods for Revealing the Interactions Driving PARP1 Selective Inhibition, Journal of chemical information and modeling",
+    "authors": [
+      "Alejandro Feito",
+      "Natàlia DeMoya-Valenzuela",
+      "Cristian Privat",
+      "Andrés R Tejedor",
+      "Marco DelValle-Carrillo"
+    ],
+    "year": 2026,
+    "doi": "10.1021/acs.jcim.6c00083",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.jcim.6c00083",
+    "target_ref": "Journal of chemical information and modeling · PMID:41999312 · PMC13169362 · Eqs. 7–10 and Results and Discussion, four inhibitors"
+  },
+  "biological_context": "Accurate prediction of inhibitor selectivity across protein paralogues remains a central challenge in computational drug discovery. Here, we perform a comparative assessment of three computational methods─Molecular Mechanics/Poisson-Boltzmann Surface Area (MM/PBSA), Absolute Binding Free Energy (ABFE) and Umbrella Sampling (US) calculations─in their ability to recapitulate PARP1 versus PARP2 selectivity for eight clinically relevant PARP enzyme…",
+  "biological_context_ko": "논문의 농도 기반 기준값에 따르면 네 억제제의 선택성 순서는 엄격하다. 각 농도에 독립적인 상대 오차를 허용할 때 부호가 유지되는 정확한 경계는 두 농도 차의 절댓값을 합으로 나눈 값이다. 올라파립은 10%에서 동률이 가능하다.",
+  "mathematical_statement": "Accurate prediction of inhibitor selectivity across protein paralogues remains a central challenge in computational drug discovery.",
+  "equations": [
+    "ΔΔG = ΔG₁−ΔG₂, ΔGᵢ = RT ln(IC₅₀,ᵢ in M), D² = Σ(yfit−ydata)²/n"
+  ],
+  "open_question": "Accurate prediction of inhibitor selectivity across protein paralogues remains a central challenge in computational drug discovery.",
+  "open_question_ko": "구조가 가까운 PARP1과 PARP2를 억제제가 얼마나 구별하는지 여러 계산법으로 정확히 예측할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 농도가 모두 1이고 양의 계수가 1이면 에너지 차는 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ParpSelectivityMargin.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ParpSelectivityMargin.lean"
+    ],
+    "certificate_script": "certificates/comparative-assessment-free-energy-acsjcim6c00083/verify.py",
+    "certificate_json": "certificates/comparative-assessment-free-energy-acsjcim6c00083/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Accurate prediction of inhibitor selectivity across protein paralogues remains a central challenge in computational drug discovery.",
+      "label_ko": "구조가 가까운 PARP1과 PARP2를 억제제가 얼마나 구별하는지 여러 계산법으로 정확히 예측할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+      "note": "논문의 농도 기반 기준값에 따르면 네 억제제의 선택성 순서는 엄격하다. 각 농도에 독립적인 상대 오차를 허용할 때 부호가 유지되는 정확한 경계는 두 농도 차의 절댓값을 합으로 나눈 값이다. 올라파립은 10%에서 동률이 가능하다. 개별 계산법의 원시 예측치와 오차 공분산, 실험 간 변동, 네 억제제 밖에서의 실제 예측력은 해결되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개별 계산법의 원시 예측치와 오차 공분산, 실험 간 변동, 네 억제제 밖에서의 실제 예측력은 해결되지 않았다."
+    },
+    {
+      "id": "formal20261222T1600C",
+      "parent": "root",
+      "label": "ParpSelectivityMargin",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ParpSelectivityMargin.lean",
+      "note": "양의 온도 계수에서 에너지 차의 부호, 직사각형 오차 범위의 필요충분조건, 네 비의 순서와 두 표적 오차가 선택성 오차에 미치는 상한."
+    },
+    {
+      "id": "check20261222T1600C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/comparative-assessment-free-energy-acsjcim6c00083/verify.py",
+      "note": "네 농도쌍의 부호, 인접 순서와 동률 경계, 공통 오프셋 상쇄 및 오차 제곱 전개."
+    },
+    {
+      "id": "analysis20261222T1600C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+      "note": "논문의 농도 기반 기준값에 따르면 네 억제제의 선택성 순서는 엄격하다. 각 농도에 독립적인 상대 오차를 허용할 때 부호가 유지되는 정확한 경계는 두 농도 차의 절댓값을 합으로 나눈 값이다. 올라파립은 10%에서 동률이 가능하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1021/acs.jcim.6c00083",
+    "upstream_url": "https://doi.org/10.1021/acs.jcim.6c00083",
+    "note": "논문의 농도 기반 기준값에 따르면 네 억제제의 선택성 순서는 엄격하다. 각 농도에 독립적인 상대 오차를 허용할 때 부호가 유지되는 정확한 경계는 두 농도 차의 절댓값을 합으로 나눈 값이다. 올라파립은 10%에서 동률이 가능하다. docs/TrackB20261222T1600CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Alejandro Feito et al. (2026), Comparative Assessment of Free Energy Computational Methods for Revealing the Interactions Driving PARP1 Selective Inhibition, Journal of chemical information and modeling",
+      "authors": [
+        "Alejandro Feito",
+        "Natàlia DeMoya-Valenzuela",
+        "Cristian Privat",
+        "Andrés R Tejedor",
+        "Marco DelValle-Carrillo"
+      ],
+      "year": 2026,
+      "doi": "10.1021/acs.jcim.6c00083",
+      "arxiv": null,
+      "url": "https://doi.org/10.1021/acs.jcim.6c00083",
+      "target_ref": "Journal of chemical information and modeling · PMID:41999312"
+    },
+    "original_question": "Accurate prediction of inhibitor selectivity across protein paralogues remains a central challenge in computational drug discovery.",
+    "original_statement": "Accurate prediction of inhibitor selectivity across protein paralogues remains a central challenge in computational drug discovery.",
+    "location": "PMC13169362 · Eqs. 7–10 and Results and Discussion, four inhibitors",
+    "scope": "네 억제제의 농도비 기반 선택성, 불확도 아래 순서와 동률, 자유에너지 추정법들의 오차와 실제 예측 성능을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169362/",
+    "source_sha256": "b76aadc03ed1a3e444e665459fd16da6cc3710113ebd9554141ddf3deefbebf4",
+    "impact": {
+      "citations": 3,
+      "url": "https://europepmc.org/article/MED/41999312"
+    },
+    "analysis": "docs/TrackB20261222T1600CAnalysis_v1.0.0.md",
+    "remaining": "개별 계산법의 원시 예측치와 오차 공분산, 실험 간 변동, 네 억제제 밖에서의 실제 예측력은 해결되지 않았다.",
+    "formal_scope": "양의 온도 계수에서 에너지 차의 부호, 직사각형 오차 범위의 필요충분조건, 네 비의 순서와 두 표적 오차가 선택성 오차에 미치는 상한.",
+    "certificate_scope": "네 농도쌍의 부호, 인접 순서와 동률 경계, 공통 오프셋 상쇄 및 오차 제곱 전개.",
+    "study_type": "출판된 비교식 재검증과 강건성 경계 도출",
+    "reasoning": "논문의 농도 기반 기준값에 따르면 네 억제제의 선택성 순서는 엄격하다. 각 농도에 독립적인 상대 오차를 허용할 때 부호가 유지되는 정확한 경계는 두 농도 차의 절댓값을 합으로 나눈 값이다. 올라파립은 10%에서 동률이 가능하다."
+  }
+}
