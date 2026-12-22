@@ -1,0 +1,122 @@
+{
+  "id": "quantitative-18f-fluorocholine-positro-s1355001702690",
+  "title": "Quantitative 18F-fluorocholine positron emission tomography for prostate cancer: correlation between kinetic parameters and Gleason scoring",
+  "title_ko": "전립선암의 콜린 흡수량과 병리 등급 구분",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Joshua D Schaefferkoetter et al. (2017), Quantitative 18F-fluorocholine positron emission tomography for prostate cancer: correlation between kinetic parameters and Gleason scoring, EJNMMI research",
+    "authors": [
+      "Joshua D Schaefferkoetter",
+      "Ziting Wang",
+      "Mary C Stephenson",
+      "Sharmili Roy",
+      "Maurizio Conti"
+    ],
+    "year": 2017,
+    "doi": "10.1186/s13550-017-0269-0",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13550-017-0269-0",
+    "target_ref": "EJNMMI research · PMID:28324340 · PMC5360745 · Two-tissue tracer flux, Tables 1 and 2, Figs. 4–5 · Europe PMC 인용 18회"
+  },
+  "biological_context": "The use of radiolabeled choline as a positron emission tomography (PET) agent for imaging primary tumors in the prostate has been evaluated extensively over the past two decades. There are, however, conflicting reports of its sensitivity and the relationship between choline PET imaging and disease staging is not fully understood.",
+  "biological_context_ko": "공개된 반올림 자료에서 추적자 유입률과 Patlak 기울기의 상관, 환자 내 비교, 병리 등급별 분리 및 검출 민감도를 구분한다.",
+  "mathematical_statement": "There are, however, conflicting reports of its sensitivity and the relationship between choline PET imaging and disease staging is not fully understood.",
+  "equations": [
+    "Ki=K₁k₃/(k₂+k₃)"
+  ],
+  "open_question": "There are, however, conflicting reports of its sensitivity and the relationship between choline PET imaging and disease staging is not fully understood.",
+  "open_question_ko": "공개된 반올림 자료에서 추적자 유입률과 Patlak 기울기의 상관, 환자 내 비교, 병리 등급별 분리 및 검출 민감도를 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "flux 0.25 0.17 0.23=0.14375"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CholinePetSeparation.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CholinePetSeparation.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/quantitative-18f-fluorocholine-positro-s1355001702690/verify.py",
+    "certificate_json": "certificates/quantitative-18f-fluorocholine-positro-s1355001702690/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "There are, however, conflicting reports of its sensitivity and the relationship between choline PET imaging and disease staging is not fully understood.",
+      "label_ko": "전립선암의 콜린 흡수량과 병리 등급 구분",
+      "note": "4번과 7번 환자의 유입률 0.14와 기울기 0.12는 같지만 글리슨 합계는 각각 7과 8이다. 두 영상 지표의 높은 상관이 병리 등급의 일대일 구분을 보장하지 않는다.",
+      "artifact": "docs/TrackB121CholinePetSeparation_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "표시된 유입률과 Patlak 기울기가 같아도 등급이 다른 두 환자가 존재하며, 하나의 유입률을 만드는 속도상수는 연속적으로 많음을 증명했다.",
+      "note": "표시된 유입률과 Patlak 기울기가 같아도 등급이 다른 두 환자가 존재하며, 하나의 유입률을 만드는 속도상수는 연속적으로 많음을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/CholinePetSeparation.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "표 2의 종양 일곱 사례에서 유입률과 Patlak 기울기의 피어슨 상관계수 제곱은 0.9578, 유입률과 표준섭취값은 0.7994였다. 양쪽 조직이 모두 있는 여섯 사례의 차이도 검산했다.",
+      "note": "표 2의 종양 일곱 사례에서 유입률과 Patlak 기울기의 피어슨 상관계수 제곱은 0.9578, 유입률과 표준섭취값은 0.7994였다. 양쪽 조직이 모두 있는 여섯 사례의 차이도 검산했다.",
+      "artifact": "certificates/quantitative-18f-fluorocholine-positro-s1355001702690/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "결측치가 있는 환자는 분석마다 따로 처리했다. 종양 관측은 1,3,4,6,7,8,10번이다. 대응하는 정상 조직까지 관측된 환자는 8번을 제외한 여섯 명이다. 표 2의 반올림 수치에서 기울기와 표준섭취값은 여섯 명 모두 종양에서 크다. 유입률은 다섯 명이 크고 한 명은 같다. 독립적이고 두 방향이 같은 확률이라는 영가설에서 동률을 뺀 양측 부호검정은 각각 1/32와 1/16이다. 이 검산은 원논문의 다른 검정 결과에 대한 반증이 아니다.",
+      "note": "결측치가 있는 환자는 분석마다 따로 처리했다. 종양 관측은 1,3,4,6,7,8,10번이다. 대응하는 정상 조직까지 관측된 환자는 8번을 제외한 여섯 명이다. 표 2의 반올림 수치에서 기울기와 표준섭취값은 여섯 명 모두 종양에서 크다. 유입률은 다섯 명이 크고 한 명은 같다. 독립적이고 두 방향이 같은 확률이라는 영가설에서 동률을 뺀 양측 부호검정은 각각 1/32와 1/16이다. 이 검산은 원논문의 다른 검정 결과에 대한 반증이 아니다.",
+      "artifact": "docs/TrackB121CholinePetSeparation_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "원자료 정밀도에서의 검출 민감도와 병기별 일반화, 다른 시간 구간의 측정 오차 영향을 평가하는 과제가 남는다.",
+      "note": "원자료 정밀도에서의 검출 민감도와 병기별 일반화, 다른 시간 구간의 측정 오차 영향을 평가하는 과제가 남는다.",
+      "artifact": "docs/TrackB121CholinePetSeparation_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13550-017-0269-0",
+    "upstream_url": "https://doi.org/10.1186/s13550-017-0269-0",
+    "note": "4번과 7번 환자의 유입률 0.14와 기울기 0.12는 같지만 글리슨 합계는 각각 7과 8이다. 두 영상 지표의 높은 상관이 병리 등급의 일대일 구분을 보장하지 않는다. docs/TrackB121CholinePetSeparation_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "7e7e3492efad8461172048a3d4e272bb6c30a43092dda4754a209c3dc378b1dc",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5360745.1/PMC5360745.1.xml",
+    "frozen_scope": "공개된 반올림 자료에서 추적자 유입률과 Patlak 기울기의 상관, 환자 내 비교, 병리 등급별 분리 및 검출 민감도를 구분한다.",
+    "original_status": "open",
+    "finding": "4번과 7번 환자의 유입률 0.14와 기울기 0.12는 같지만 글리슨 합계는 각각 7과 8이다. 두 영상 지표의 높은 상관이 병리 등급의 일대일 구분을 보장하지 않는다.",
+    "metric": "Europe PMC",
+    "citations": 18
+  }
+}

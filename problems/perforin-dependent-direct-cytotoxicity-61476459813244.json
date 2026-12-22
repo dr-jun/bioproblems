@@ -1,0 +1,126 @@
+{
+  "id": "perforin-dependent-direct-cytotoxicity-61476459813244",
+  "title": "Perforin-dependent direct cytotoxicity in natural killer cells induces considerable knockdown of spontaneous lung metastases and computer modelling-proven tumor cell dormancy in a HT29 human colon cancer xenograft mouse model",
+  "title_ko": "자연살해세포와 폐 전이의 성장 지연 구분",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Tobias Brodbeck et al. (2014), Perforin-dependent direct cytotoxicity in natural killer cells induces considerable knockdown of spontaneous lung metastases and computer modelling-proven tumor cell dormancy in a HT29 human colon cancer xenog",
+    "authors": [
+      "Tobias Brodbeck",
+      "Nina Nehmann",
+      "Anja Bethge",
+      "Gero Wedemann",
+      "Udo Schumacher"
+    ],
+    "year": 2014,
+    "doi": "10.1186/1476-4598-13-244",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1476-4598-13-244",
+    "target_ref": "Molecular cancer · PMID:25373310 · PMC4239380 · Methods, PMC XML Equ1–Equ3 and matched full-text PDF · Europe PMC 인용 56회"
+  },
+  "biological_context": "For long, natural killer (NK) cells have been suspected to play a critical role in suppressing the development of spontaneous metastases in cancer patients. Despite a wide range of studies it remains unclear so far to what extent primary tumor growth together with formation of distant metastases and NK cell activity influence each other.",
+  "biological_context_ko": "포화 세포수 b>1과 양의 성장률에서 초기값의 역산, 휴면 기간, 전이 정착률과 자연살해세포 효과의 식별을 검토한다.",
+  "mathematical_statement": "Despite a wide range of studies it remains unclear so far to what extent primary tumor growth together with formation of distant metastases and NK cell activity influence each other.",
+  "equations": [
+    "x(t)=b^(1−exp(−a(t+t₀)))",
+    "β(x)=m x^α, α=0.663",
+    "x(t)=b^(1−exp(−a(t+t₀−td−tld)))"
+  ],
+  "open_question": "Despite a wide range of studies it remains unclear so far to what extent primary tumor growth together with formation of distant metastases and NK cell activity influence each other.",
+  "open_question_ko": "포화 세포수 b>1과 양의 성장률에서 초기값의 역산, 휴면 기간, 전이 정착률과 자연살해세포 효과의 식별을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "logSize 1 1 0 0 0 0=0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MetastasisDormancyClock.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MetastasisDormancyClock.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/perforin-dependent-direct-cytotoxicity-61476459813244/verify.py",
+    "certificate_json": "certificates/perforin-dependent-direct-cytotoxicity-61476459813244/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite a wide range of studies it remains unclear so far to what extent primary tumor growth together with formation of distant metastases and NK cell activity influence each other.",
+      "label_ko": "자연살해세포와 폐 전이의 성장 지연 구분",
+      "note": "원문은 휴면 중 세포 수를 고정하고 이후에만 지연식을 사용한다. 재개 후 크기만으로 초기 휴면과 후기 휴면의 길이를 따로 정할 수 없다.",
+      "artifact": "docs/TrackB121MetastasisDormancyClock_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "곰페르츠 성장식의 초기 크기 역산과 두 휴면 시간의 합이 같을 필요충분조건, 휴면 구간에 지연식을 그대로 쓸 때의 경계 위반을 증명했다.",
+      "note": "곰페르츠 성장식의 초기 크기 역산과 두 휴면 시간의 합이 같을 필요충분조건, 휴면 구간에 지연식을 그대로 쓸 때의 경계 위반을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/MetastasisDormancyClock.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "로그 성장의 도함수와 포화 극한, 단일 세포의 시작값, 휴면 구분의 모호성, 정착률의 크기 탄력성을 검산했다.",
+      "note": "로그 성장의 도함수와 포화 극한, 단일 세포의 시작값, 휴면 구분의 모호성, 정착률의 크기 탄력성을 검산했다.",
+      "artifact": "certificates/perforin-dependent-direct-cytotoxicity-61476459813244/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "PMC XML의 Equ1–Equ3 그림과 동일 논문 PDF(https://pmc-oa-opendata.s3.amazonaws.com/PMC4239380.1/PMC4239380.1.pdf)의 Methods를 대조했다. 세포수로 환산한 포화 크기를 b>1이라 하고 B=log b로 두면 로그 크기는 B(1−exp(−a(t+t₀−td−tld)))이다. 1≤x₀<b이면 시작시각 보정은 t₀=−log(1−log(x₀)/B)/a이다. x₀=1이면 0이고 b는 유한한 시간에 도달하지 않는다.",
+      "note": "PMC XML의 Equ1–Equ3 그림과 동일 논문 PDF(https://pmc-oa-opendata.s3.amazonaws.com/PMC4239380.1/PMC4239380.1.pdf)의 Methods를 대조했다. 세포수로 환산한 포화 크기를 b>1이라 하고 B=log b로 두면 로그 크기는 B(1−exp(−a(t+t₀−td−tld)))이다. 1≤x₀<b이면 시작시각 보정은 t₀=−log(1−log(x₀)/B)/a이다. x₀=1이면 0이고 b는 유한한 시간에 도달하지 않는다.",
+      "artifact": "docs/TrackB121MetastasisDormancyClock_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "자연살해세포의 제거 효과, 원발암 성장과 전이 정착을 직접 구분할 수 있는 시간별 측정 및 실제 모형의 결합 추정이 남는다.",
+      "note": "자연살해세포의 제거 효과, 원발암 성장과 전이 정착을 직접 구분할 수 있는 시간별 측정 및 실제 모형의 결합 추정이 남는다.",
+      "artifact": "docs/TrackB121MetastasisDormancyClock_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/1476-4598-13-244",
+    "upstream_url": "https://doi.org/10.1186/1476-4598-13-244",
+    "note": "원문은 휴면 중 세포 수를 고정하고 이후에만 지연식을 사용한다. 재개 후 크기만으로 초기 휴면과 후기 휴면의 길이를 따로 정할 수 없다. docs/TrackB121MetastasisDormancyClock_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "41b069c12cf245349c463387d4a439fcc6198a398de80f05044d36f9aa1e3858",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4239380.1/PMC4239380.1.xml",
+    "frozen_scope": "포화 세포수 b>1과 양의 성장률에서 초기값의 역산, 휴면 기간, 전이 정착률과 자연살해세포 효과의 식별을 검토한다.",
+    "original_status": "open",
+    "finding": "원문은 휴면 중 세포 수를 고정하고 이후에만 지연식을 사용한다. 재개 후 크기만으로 초기 휴면과 후기 휴면의 길이를 따로 정할 수 없다.",
+    "metric": "Europe PMC",
+    "citations": 56
+  }
+}

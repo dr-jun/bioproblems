@@ -1,0 +1,126 @@
+{
+  "id": "network-modelling-reveals-mechanism-01038srep14739",
+  "title": "Network modelling reveals the mechanism underlying colitis-associated colon cancer and identifies novel combinatorial anti-cancer targets",
+  "title_ko": "결장염 관련 대장암에서 증식 신호가 반복되는 조건",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Junyan Lu et al. (2015), Network modelling reveals the mechanism underlying colitis-associated colon cancer and identifies novel combinatorial anti-cancer targets, Scientific reports",
+    "authors": [
+      "Junyan Lu",
+      "Hanlin Zeng",
+      "Zhongjie Liang",
+      "Limin Chen",
+      "Liyi Zhang"
+    ],
+    "year": 2015,
+    "doi": "10.1038/srep14739",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/srep14739",
+    "target_ref": "Scientific reports · PMID:26446703 · PMC4597205 · Fig. 3b, Boolean model and Supplementary Tables S5–S7 · NIH iCite 인용 30회"
+  },
+  "biological_context": "The connection between inflammation and tumourigenesis has been well established. However, the detailed molecular mechanism underlying inflammation-associated tumourigenesis remains unknown because this process involves a complex interplay between immune microenvironments and epithelial cells.",
+  "biological_context_ko": "종양 촉진 조건에서 21개 이진 변수의 동기 갱신, 모든 초기 상태의 주기·유역 크기·증식 분류 및 다른 갱신법과 면역 환경의 효과를 구분한다.",
+  "mathematical_statement": "However, the detailed molecular mechanism underlying inflammation-associated tumourigenesis remains unknown because this process involves a complex interplay between immune microenvironments and epithelial cells.",
+  "equations": [
+    "AKT′=¬PTEN",
+    "JAK′=¬SOCS",
+    "SOCS′=STAT3",
+    "STAT3′=JAK",
+    "Proliferation′=CYCLIND1 ∧ ¬P21"
+  ],
+  "open_question": "However, the detailed molecular mechanism underlying inflammation-associated tumourigenesis remains unknown because this process involves a complex interplay between immune microenvironments and epithelial cells.",
+  "open_question_ko": "종양 촉진 조건에서 21개 이진 변수의 동기 갱신, 모든 초기 상태의 주기·유역 크기·증식 분류 및 다른 갱신법과 면역 환경의 효과를 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "(pack true true false false false false).prol = true"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColitisAttractorNetwork.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColitisAttractorNetwork.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/network-modelling-reveals-mechanism-01038srep14739/verify.py",
+    "certificate_json": "certificates/network-modelling-reveals-mechanism-01038srep14739/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the detailed molecular mechanism underlying inflammation-associated tumourigenesis remains unknown because this process involves a complex interplay between immune microenvironments and epithelial cells.",
+      "label_ko": "결장염 관련 대장암에서 증식 신호가 반복되는 조건",
+      "note": "보충표 S5대로 동시에 갱신하면 주기 궤도는 12개다. S6의 28개와 다르다. 정지·제한 증식·계속 증식은 각각 6·4·2개다. 이 불일치는 축약계의 해당 표에 한정된다.",
+      "artifact": "docs/TrackB121ColitisAttractorNetwork_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "보충표 S5의 21개 갱신식, 주기 상태를 표현하는 여섯 이진 변수의 전이와 일대일 대응의 단사 방향, 고정점 배제, 음성 되먹임의 주기와 분류별 가중 합을 증명했다. 이 축약계의 주기 궤도는 12개다.",
+      "note": "보충표 S5의 21개 갱신식, 주기 상태를 표현하는 여섯 이진 변수의 전이와 일대일 대응의 단사 방향, 고정점 배제, 음성 되먹임의 주기와 분류별 가중 합을 증명했다. 이 축약계의 주기 궤도는 12개다.",
+      "artifact": "lean/BioProblems/Proofs/ColitisAttractorNetwork.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "NumPy로 2,097,152개 초기 상태를 모두 추적하고 별도 여섯 변수 모형과 주기 상태 64개가 정확히 일치함을 검사했다. SymPy로 세 변수의 반전 관계와 초기 상태 비율을 확인했다.",
+      "note": "NumPy로 2,097,152개 초기 상태를 모두 추적하고 별도 여섯 변수 모형과 주기 상태 64개가 정확히 일치함을 검사했다. SymPy로 세 변수의 반전 관계와 초기 상태 비율을 확인했다.",
+      "artifact": "certificates/network-modelling-reveals-mechanism-01038srep14739/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "원문 그림 3b, 보충자료 11–12쪽 S5–S6를 대조했다. https://pmc-oa-opendata.s3.amazonaws.com/PMC4597205.1/srep14739-s1.pdf 에 실린 S5의 순서대로 비트를 붙이고 모든 우변을 이전 시각에서 읽었다. S5와 S6 중 어느 쪽이 저자의 의도인지 단정하지 않는다. 아래는 S5를 기준으로 보정한 S6이다.",
+      "note": "원문 그림 3b, 보충자료 11–12쪽 S5–S6를 대조했다. https://pmc-oa-opendata.s3.amazonaws.com/PMC4597205.1/srep14739-s1.pdf 에 실린 S5의 순서대로 비트를 붙이고 모든 우변을 이전 시각에서 읽었다. S5와 S6 중 어느 쪽이 저자의 의도인지 단정하지 않는다. 아래는 S5를 기준으로 보정한 S6이다.",
+      "artifact": "docs/TrackB121ColitisAttractorNetwork_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "다른 갱신 순서와 21개 변수로 줄이기 전의 전체 망, 면역 환경별 암 발생의 인과적 설명이 남는다.",
+      "note": "다른 갱신 순서와 21개 변수로 줄이기 전의 전체 망, 면역 환경별 암 발생의 인과적 설명이 남는다.",
+      "artifact": "docs/TrackB121ColitisAttractorNetwork_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/srep14739",
+    "upstream_url": "https://doi.org/10.1038/srep14739",
+    "note": "보충표 S5대로 동시에 갱신하면 주기 궤도는 12개다. S6의 28개와 다르다. 정지·제한 증식·계속 증식은 각각 6·4·2개다. 이 불일치는 축약계의 해당 표에 한정된다. docs/TrackB121ColitisAttractorNetwork_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "9b3a3916a2248b06715d0e8b9133d1c33f489e648f7f837e5a7251b248c1d397",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4597205.1/PMC4597205.1.xml",
+    "frozen_scope": "종양 촉진 조건에서 21개 이진 변수의 동기 갱신, 모든 초기 상태의 주기·유역 크기·증식 분류 및 다른 갱신법과 면역 환경의 효과를 구분한다.",
+    "original_status": "open",
+    "finding": "보충표 S5대로 동시에 갱신하면 주기 궤도는 12개다. S6의 28개와 다르다. 정지·제한 증식·계속 증식은 각각 6·4·2개다. 이 불일치는 축약계의 해당 표에 한정된다.",
+    "metric": "NIH iCite",
+    "citations": 30
+  }
+}
