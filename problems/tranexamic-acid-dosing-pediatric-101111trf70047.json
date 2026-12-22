@@ -1,0 +1,149 @@
+{
+  "id": "tranexamic-acid-dosing-pediatric-101111trf70047",
+  "title": "Tranexamic acid dosing in pediatric trauma: Dose simulation based on population pharmacokinetic modeling in adult trauma patients",
+  "title_ko": "체중이 두 구획 약동학의 시간과 노출에 미치는 영향",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Stitt G et al. (2026), Tranexamic acid dosing in pediatric trauma: Dose simulation based on population pharmacokinetic modeling in adult trauma patients, Transfusion",
+    "authors": [
+      "Stitt G",
+      "Downes K",
+      "Zuppa A",
+      "Leeper C",
+      "Watt K"
+    ],
+    "year": 2026,
+    "doi": "10.1111/trf.70047",
+    "arxiv": null,
+    "url": "https://doi.org/10.1111/trf.70047",
+    "target_ref": "Transfusion · PMID:41432711 · PMC12794529 · Eqs. 1–4 and simulations"
+  },
+  "biological_context": "Background Trauma is the most common cause of death in children >1 year of age, with hemorrhage being the most common preventable cause of death after injury. Antifibrinolytics like tranexamic acid (TXA) are a key aspect of trauma management in children, but optimal dosing remains unknown.",
+  "biological_context_ko": "식 1–4에서 다른 공변량을 고정하면 시간은 체중비의 4제곱근에 비례해 늘어난다. 총 노출과 고정 시간창의 노출은 서로 다른 변환을 따른다. 지수와 차원에서 확정 오식은 확인하지 못했다.",
+  "mathematical_statement": "Antifibrinolytics like tranexamic acid (TXA) are a key aspect of trauma management in children, but optimal dosing remains unknown.",
+  "equations": [
+    "A(w)=A(1)/w, H_w(p)=H_1(wp)/w³, w=(WT/WT₀)^(1/4)"
+  ],
+  "open_question": "Antifibrinolytics like tranexamic acid (TXA) are a key aspect of trauma management in children, but optimal dosing remains unknown.",
+  "open_question_ko": "두 구획 약동학 모형에서 체중에 따른 시간과 노출 변화가 소아의 최적 투여 문제를 어디까지 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 부피와 두 청소율이 모두 1이면 특성다항식의 상수항은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TwoCompartmentClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TwoCompartmentClock.lean"
+    ],
+    "certificate_script": "certificates/tranexamic-acid-dosing-pediatric-101111trf70047/verify.py",
+    "certificate_json": "certificates/tranexamic-acid-dosing-pediatric-101111trf70047/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Antifibrinolytics like tranexamic acid (TXA) are a key aspect of trauma management in children, but optimal dosing remains unknown.",
+      "label_ko": "두 구획 약동학 모형에서 체중에 따른 시간과 노출 변화가 소아의 최적 투여 문제를 어디까지 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB76Analysis_v1.0.0.md",
+      "note": "식 1–4에서 다른 공변량을 고정하면 시간은 체중비의 4제곱근에 비례해 늘어난다. 총 노출과 고정 시간창의 노출은 서로 다른 변환을 따른다. 지수와 차원에서 확정 오식은 확인하지 못했다. 원문의 가상 개체별 공변량과 임의효과, 시간창별 시뮬레이션 분포 및 임상 유효성·안전성에 따른 최적성은 미해결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 가상 개체별 공변량과 임의효과, 시간창별 시뮬레이션 분포 및 임상 유효성·안전성에 따른 최적성은 미해결이다."
+    },
+    {
+      "id": "formal76",
+      "parent": "root",
+      "label": "TwoCompartmentClock",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TwoCompartmentClock.lean",
+      "note": "물질 수지, 두 동역학 방정식과 특성다항식의 시간 변환, 두 실근의 분리와 음수성, 총 노출 비례식을 증명했다."
+    },
+    {
+      "id": "check76",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tranexamic-acid-dosing-pediatric-101111trf70047/verify.py",
+      "note": "전달함수와 0차·1차 적분 모멘트, 분포 교환의 상쇄 및 체중 지수를 대조했다."
+    },
+    {
+      "id": "analysis76",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB76Analysis_v1.0.0.md",
+      "note": "식 1–4에서 다른 공변량을 고정하면 시간은 체중비의 4제곱근에 비례해 늘어난다. 총 노출과 고정 시간창의 노출은 서로 다른 변환을 따른다. 지수와 차원에서 확정 오식은 확인하지 못했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1111/trf.70047",
+    "upstream_url": "https://doi.org/10.1111/trf.70047",
+    "note": "식 1–4에서 다른 공변량을 고정하면 시간은 체중비의 4제곱근에 비례해 늘어난다. 총 노출과 고정 시간창의 노출은 서로 다른 변환을 따른다. 지수와 차원에서 확정 오식은 확인하지 못했다. docs/TrackB76Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Stitt G et al. (2026), Tranexamic acid dosing in pediatric trauma: Dose simulation based on population pharmacokinetic modeling in adult trauma patients, Transfusion",
+      "authors": [
+        "Stitt G",
+        "Downes K",
+        "Zuppa A",
+        "Leeper C",
+        "Watt K"
+      ],
+      "year": 2026,
+      "doi": "10.1111/trf.70047",
+      "arxiv": null,
+      "url": "https://doi.org/10.1111/trf.70047",
+      "target_ref": "Transfusion · PMID:41432711"
+    },
+    "original_question": "Antifibrinolytics like tranexamic acid (TXA) are a key aspect of trauma management in children, but optimal dosing remains unknown.",
+    "original_statement": "Antifibrinolytics like tranexamic acid (TXA) are a key aspect of trauma management in children, but optimal dosing remains unknown.",
+    "location": "PMC12794529 · Eqs. 1–4 and simulations",
+    "scope": "양의 체중·공변량, 두 구획의 선형 동역학, 시간창·노출 및 개체차와 임상 목표를 구분한다. 관측식만으로 최적성을 가정하지 않는다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794529/",
+    "source_sha256": "8465ea327ad58050e765ea79a98692b231c77ad2008eea9c86eff3f75d735d1b",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=41432711"
+    },
+    "analysis": "docs/TrackB76Analysis_v1.0.0.md",
+    "remaining": "원문의 가상 개체별 공변량과 임의효과, 시간창별 시뮬레이션 분포 및 임상 유효성·안전성에 따른 최적성은 미해결이다.",
+    "formal_scope": "물질 수지, 두 동역학 방정식과 특성다항식의 시간 변환, 두 실근의 분리와 음수성, 총 노출 비례식을 증명했다.",
+    "certificate_scope": "전달함수와 0차·1차 적분 모멘트, 분포 교환의 상쇄 및 체중 지수를 대조했다.",
+    "study_type": "기존 모형에 대한 조건부 수학적 유도다. 환자별 투여량을 제안하지 않는다.",
+    "reasoning": "식 1–4에서 다른 공변량을 고정하면 시간은 체중비의 4제곱근에 비례해 늘어난다. 총 노출과 고정 시간창의 노출은 서로 다른 변환을 따른다. 지수와 차원에서 확정 오식은 확인하지 못했다."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "reservoir-style-polymeric-drug-3390ph15101226",
+  "title": "Reservoir-Style Polymeric Drug Delivery Systems: Empirical and Predictive Models for Implant Design",
+  "title_ko": "막 면적과 제형에 따른 방출량 예측",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Linying Li et al. (2022), Reservoir-Style Polymeric Drug Delivery Systems: Empirical and Predictive Models for Implant Design, Pharmaceuticals (Basel, Switzerland)",
+    "authors": [
+      "Linying Li",
+      "Chanhwa Lee",
+      "Daniela F Cruz",
+      "Sai Archana Krovi",
+      "Michael G Hudgens"
+    ],
+    "year": 2022,
+    "doi": "10.3390/ph15101226",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/ph15101226",
+    "target_ref": "Pharmaceuticals (Basel, Switzerland) · PMID:36297338 · PMC9610229 · Eqs. 1–4, Figs. 4–5"
+  },
+  "biological_context": "Controlled drug delivery systems can provide sustained release profiles, favorable pharmacokinetics, and improved patient adherence. Here, a reservoir-style implant comprising a biodegradable polymer, poly(ε-caprolactone) (PCL), was developed to deliver drugs subcutaneously.",
+  "biological_context_ko": "식 2가 정의한 단위면적당 유속을 쓰면 식 4는 면적당 누적량이다. 총량에는 면적이 필요하다. 확산계수와 분배계수는 곱까지만 식별되며 포화 선형 구간은 잔량 한계를 넘을 수 없다.",
+  "mathematical_statement": "By leveraging experimental observations, we propose a mathematical model that predicts the empirical parameters describing the drug diffusion and partitioning processes based on the physicochemical properties of the drug.",
+  "equations": [
+    "J=DkC/L, M(t)=AJt, t≤W/(AJ)"
+  ],
+  "open_question": "This work addresses a key challenge when designing these implantable drug delivery systems, namely the accurate prediction of drug release profiles when using different formulations or form factors of the implant.",
+  "open_question_ko": "제형과 크기가 달라질 때 저장소형 이식체의 누적 방출량을 어떻게 예측할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "면적 2이고 나머지 양이 모두 1이면 총량 2와 단위면적당 양 1이 구별된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ReservoirAreaMass.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ReservoirAreaMass.lean"
+    ],
+    "certificate_script": "certificates/reservoir-style-polymeric-drug-3390ph15101226/verify.py",
+    "certificate_json": "certificates/reservoir-style-polymeric-drug-3390ph15101226/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This work addresses a key challenge when designing these implantable drug delivery systems, namely the accurate prediction of drug release profiles when using different formulations or form factors of the implant.",
+      "label_ko": "제형과 크기가 달라질 때 저장소형 이식체의 누적 방출량을 어떻게 예측할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB76Analysis_v1.0.0.md",
+      "note": "식 2가 정의한 단위면적당 유속을 쓰면 식 4는 면적당 누적량이다. 총량에는 면적이 필요하다. 확산계수와 분배계수는 곱까지만 식별되며 포화 선형 구간은 잔량 한계를 넘을 수 없다. 그림 5에서 초기 급방출과 고갈이 나타나는 비선형 제형, 형상에 따른 유효 면적과 제형 간 예측오차의 독립 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "그림 5에서 초기 급방출과 고갈이 나타나는 비선형 제형, 형상에 따른 유효 면적과 제형 간 예측오차의 독립 검증이 남는다."
+    },
+    {
+      "id": "formal76",
+      "parent": "root",
+      "label": "ReservoirAreaMass",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ReservoirAreaMass.lean",
+      "note": "면적 2인 반례, 면적 보정과 일치 조건, 계수 곱에 대한 필요충분조건 및 고갈 경계와 회귀 지수의 산술을 증명했다."
+    },
+    {
+      "id": "check76",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/reservoir-style-polymeric-drug-3390ph15101226/verify.py",
+      "note": "식 1과 3의 농도 탄력성, 면적과 두께 변화, 고갈 시각과 두 배 시각의 질량 수지를 대조했다."
+    },
+    {
+      "id": "analysis76",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB76Analysis_v1.0.0.md",
+      "note": "식 2가 정의한 단위면적당 유속을 쓰면 식 4는 면적당 누적량이다. 총량에는 면적이 필요하다. 확산계수와 분배계수는 곱까지만 식별되며 포화 선형 구간은 잔량 한계를 넘을 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/ph15101226",
+    "upstream_url": "https://doi.org/10.3390/ph15101226",
+    "note": "식 2가 정의한 단위면적당 유속을 쓰면 식 4는 면적당 누적량이다. 총량에는 면적이 필요하다. 확산계수와 분배계수는 곱까지만 식별되며 포화 선형 구간은 잔량 한계를 넘을 수 없다. docs/TrackB76Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Linying Li et al. (2022), Reservoir-Style Polymeric Drug Delivery Systems: Empirical and Predictive Models for Implant Design, Pharmaceuticals (Basel, Switzerland)",
+      "authors": [
+        "Linying Li",
+        "Chanhwa Lee",
+        "Daniela F Cruz",
+        "Sai Archana Krovi",
+        "Michael G Hudgens"
+      ],
+      "year": 2022,
+      "doi": "10.3390/ph15101226",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/ph15101226",
+      "target_ref": "Pharmaceuticals (Basel, Switzerland) · PMID:36297338"
+    },
+    "original_question": "This work addresses a key challenge when designing these implantable drug delivery systems, namely the accurate prediction of drug release profiles when using different formulations or form factors of the implant.",
+    "original_statement": "By leveraging experimental observations, we propose a mathematical model that predicts the empirical parameters describing the drug diffusion and partitioning processes based on the physicochemical properties of the drug.",
+    "location": "PMC9610229 · Eqs. 1–4, Figs. 4–5",
+    "scope": "균일 포화막의 면적과 두께가 양수인 경우, 초기 시간과 고갈 경계 및 제형별 비선형 구간을 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610229/",
+    "source_sha256": "f7f594e0c58f759e2eb290f2eda2b51d891d64a3cd775f6b5f28fea4e1e25f14",
+    "impact": {
+      "citations": 7,
+      "rcr": 0.8437358160223001,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36297338"
+    },
+    "analysis": "docs/TrackB76Analysis_v1.0.0.md",
+    "remaining": "그림 5에서 초기 급방출과 고갈이 나타나는 비선형 제형, 형상에 따른 유효 면적과 제형 간 예측오차의 독립 검증이 남는다.",
+    "formal_scope": "면적 2인 반례, 면적 보정과 일치 조건, 계수 곱에 대한 필요충분조건 및 고갈 경계와 회귀 지수의 산술을 증명했다.",
+    "certificate_scope": "식 1과 3의 농도 탄력성, 면적과 두께 변화, 고갈 시각과 두 배 시각의 질량 수지를 대조했다.",
+    "study_type": "기존 식의 차원 검산과 역문제의 식별 가능 범위를 증명했다.",
+    "reasoning": "식 2가 정의한 단위면적당 유속을 쓰면 식 4는 면적당 누적량이다. 총량에는 면적이 필요하다. 확산계수와 분배계수는 곱까지만 식별되며 포화 선형 구간은 잔량 한계를 넘을 수 없다."
+  }
+}
