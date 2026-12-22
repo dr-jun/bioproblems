@@ -1,0 +1,127 @@
+{
+  "id": "kinetic-growth-activity-enlarging-089thy20190396",
+  "title": "Kinetic Analysis of Growth Activity in Enlarging Papillary Thyroid Microcarcinomas",
+  "title_ko": "갑상선 미세암의 직경 기준과 부피 기준이 갈리는 경우",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yasuhiro Ito et al. (2019), Kinetic Analysis of Growth Activity in Enlarging Papillary Thyroid Microcarcinomas, Thyroid : official journal of the American Thyroid Association",
+    "authors": [
+      "Yasuhiro Ito",
+      "Akira Miyauchi",
+      "Takumi Kudo",
+      "Takuya Higashiyama",
+      "Hiroo Masuoka"
+    ],
+    "year": 2019,
+    "doi": "10.1089/thy.2019.0396",
+    "arxiv": null,
+    "url": "https://doi.org/10.1089/thy.2019.0396",
+    "target_ref": "Thyroid : official journal of the American Thyroid Association · PMID:31650907 · PMC6918870 · Methods, enlargement points PE-M and PE-V, TDR formula, pre/post comparisons · Europe PMC 인용 47회"
+  },
+  "biological_context": "Background: Although papillary thyroid microcarcinoma (PMC) is generally stable on active surveillance, conversion surgery is recommended for enlarging tumors. However, it remains unclear which enlargement threshold should be considered sufficient to trigger surgery.",
+  "biological_context_ko": "직경 3 mm와 부피 50% 증가 사건을 타원체와 닮은꼴 성장에서 대조하고, 기울기 추정식과 전후 추세가 중재 판단을 유일하게 정하는지 점검한다.",
+  "mathematical_statement": "However, it remains unclear which enlargement threshold should be considered sufficient to trigger surgery.",
+  "equations": [
+    "V=πD₁D₂D₃/6",
+    "PE-M: ΔD₁≥3 mm",
+    "PE-V: V′≥1.5 V",
+    "TDR=a/log 2"
+  ],
+  "open_question": "However, it remains unclear which enlargement threshold should be considered sufficient to trigger surgery.",
+  "open_question_ko": "직경 3 mm와 부피 50% 증가 사건을 타원체와 닮은꼴 성장에서 대조하고, 기울기 추정식과 전후 추세가 중재 판단을 유일하게 정하는지 점검한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "diamEvent 10 13 ∧ volumeEvent 1000 (13^3)"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThyroidGrowthCutoffs.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThyroidGrowthCutoffs.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/kinetic-growth-activity-enlarging-089thy20190396/verify.py",
+    "certificate_json": "certificates/kinetic-growth-activity-enlarging-089thy20190396/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains unclear which enlargement threshold should be considered sufficient to trigger surgery.",
+      "label_ko": "갑상선 미세암의 직경 기준과 부피 기준이 갈리는 경우",
+      "note": "등록된 두 확대 기준은 동치가 아니다. XML 기울기 분모에는 제곱합 앞 표본수 n이 누락돼 있다. 관측 시점을 0과 1로 두면 인쇄식 분모가 0이 된다.",
+      "artifact": "docs/TrackB118ThyroidGrowthCutoffs_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "최장 직경과 부피가 각각 한쪽 기준만 넘는 두 사례를 구성했다. 닮은꼴 변화에 대한 경계와 두 시점의 올바른 로그 기울기도 증명했다.",
+      "note": "최장 직경과 부피가 각각 한쪽 기준만 넘는 두 사례를 구성했다. 닮은꼴 변화에 대한 경계와 두 시점의 올바른 로그 기울기도 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/ThyroidGrowthCutoffs.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "직경과 부피 비율의 삼차 관계, 깊이를 두 번째 축으로 대신할 때의 배율, 두 측정 시점에서의 분모를 검산했다.",
+      "note": "직경과 부피 비율의 삼차 관계, 깊이를 두 번째 축으로 대신할 때의 배율, 두 측정 시점에서의 분모를 검산했다.",
+      "artifact": "certificates/kinetic-growth-activity-enlarging-089thy20190396/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "타원체에서 직경들이 10,8,8에서 13,8,8로 바뀌면 최장 축은 3 늘고 부피는 30%만 는다. 10,10,10에서 12,12,12가 되면 2만 늘어도 부피는 72.8% 증가한다. 닮은꼴 배율 r일 때 부피 기준은 r³≥1.5이고 직경 기준은 r≥1+3/d이다. 등호도 확대에 포함된다. 측정하지 않은 깊이가 시간에 따라 달라지면 단면 비율로 계산한 부피 증가율도 달라진다.",
+      "note": "타원체에서 직경들이 10,8,8에서 13,8,8로 바뀌면 최장 축은 3 늘고 부피는 30%만 는다. 10,10,10에서 12,12,12가 되면 2만 늘어도 부피는 72.8% 증가한다. 닮은꼴 배율 r일 때 부피 기준은 r³≥1.5이고 직경 기준은 r≥1+3/d이다. 등호도 확대에 포함된다. 측정하지 않은 깊이가 시간에 따라 달라지면 단면 비율로 계산한 부피 증가율도 달라진다.",
+      "artifact": "docs/TrackB118ThyroidGrowthCutoffs_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "병기 진행과 임상 결과를 함께 반영해 어느 기준이 중재에 충분한지 판정하는 문제는 남는다. 이 분석은 수술 권고가 아니다.",
+      "note": "병기 진행과 임상 결과를 함께 반영해 어느 기준이 중재에 충분한지 판정하는 문제는 남는다. 이 분석은 수술 권고가 아니다.",
+      "artifact": "docs/TrackB118ThyroidGrowthCutoffs_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1089/thy.2019.0396",
+    "upstream_url": "https://doi.org/10.1089/thy.2019.0396",
+    "note": "등록된 두 확대 기준은 동치가 아니다. XML 기울기 분모에는 제곱합 앞 표본수 n이 누락돼 있다. 관측 시점을 0과 1로 두면 인쇄식 분모가 0이 된다. docs/TrackB118ThyroidGrowthCutoffs_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "1695e389dcaa1f676158bc8edb3ad7880c67bcc7a58a85c700915f61bc2d4d74",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6918870.1/PMC6918870.1.xml",
+    "frozen_scope": "직경 3 mm와 부피 50% 증가 사건을 타원체와 닮은꼴 성장에서 대조하고, 기울기 추정식과 전후 추세가 중재 판단을 유일하게 정하는지 점검한다.",
+    "original_status": "open",
+    "finding": "등록된 두 확대 기준은 동치가 아니다. XML 기울기 분모에는 제곱합 앞 표본수 n이 누락돼 있다. 관측 시점을 0과 1로 두면 인쇄식 분모가 0이 된다.",
+    "metric": "Europe PMC",
+    "citations": 47
+  }
+}

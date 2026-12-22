@@ -1,0 +1,122 @@
+{
+  "id": "three-dimensional-computational-model-nalpone0111896",
+  "title": "A three-dimensional computational model of collagen network mechanics",
+  "title_ko": "종양 주위 콜라겐 섬유와 연결부의 국소 변형",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Byoungkoo Lee et al. (2014), A three-dimensional computational model of collagen network mechanics, PloS one",
+    "authors": [
+      "Byoungkoo Lee",
+      "Xin Zhou",
+      "Kristin Riching",
+      "Kevin W Eliceiri",
+      "Patricia J Keely"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0111896",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0111896",
+    "target_ref": "PloS one · PMID:25386649 · PMC4227658 · Fiber network model, Eq. (1), imposed displacement and strain fields · Europe PMC 인용 53회"
+  },
+  "biological_context": "Extracellular matrix (ECM) strongly influences cellular behaviors, including cell proliferation, adhesion, and particularly migration. In cancer, the rigidity of the stromal collagen environment is thought to control tumor aggressiveness, and collagen alignment has been linked to tumor cell invasion.",
+  "biological_context_ko": "섬유와 가교의 양의 강성, 국소 변위에서 최소 에너지와 유효 강성, 개별 구조의 식별 및 전체 망의 국소 응답을 검토한다.",
+  "mathematical_statement": "While the mechanical properties of collagen at both the single fiber scale and the bulk gel scale are quite well studied, how the fiber network responds to local stress or deformation, both structurally and mechanically, is poorly understood.",
+  "equations": [
+    "U=Σᵢ kfiber ΔLᵢ²/2+Σⱼ kcrosslinker ΔLⱼ²/2"
+  ],
+  "open_question": "While the mechanical properties of collagen at both the single fiber scale and the bulk gel scale are quite well studied, how the fiber network responds to local stress or deformation, both structurally and mechanically, is poorly understood.",
+  "open_question_ko": "섬유와 가교의 양의 강성, 국소 변위에서 최소 에너지와 유효 강성, 개별 구조의 식별 및 전체 망의 국소 응답을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "share 2 2 1 = 1/2 ∧ stiffness 2 2 = 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CollagenLocalLoad.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CollagenLocalLoad.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/three-dimensional-computational-model-nalpone0111896/verify.py",
+    "certificate_json": "certificates/three-dimensional-computational-model-nalpone0111896/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While the mechanical properties of collagen at both the single fiber scale and the bulk gel scale are quite well studied, how the fiber network responds to local stress or deformation, both structurally and mechanically, is poorly understood.",
+      "label_ko": "종양 주위 콜라겐 섬유와 연결부의 국소 변형",
+      "note": "원문 식 (1)의 두 항은 각각 길이 변화의 제곱이다. 전체 강성 하나로 각 섬유나 가교가 받는 변형을 고유하게 역산할 수 없다.",
+      "artifact": "docs/TrackB118CollagenLocalLoad_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "섬유 하나와 가교 하나가 직렬인 국소 경로에서 에너지를 완전제곱으로 분해하고 유일한 변위 분배와 힘 평형을 증명했다. 같은 유효 강성에 다른 국소 변형이 가능하다.",
+      "note": "섬유 하나와 가교 하나가 직렬인 국소 경로에서 에너지를 완전제곱으로 분해하고 유일한 변위 분배와 힘 평형을 증명했다. 같은 유효 강성에 다른 국소 변형이 가능하다.",
+      "artifact": "lean/BioProblems/Proofs/CollagenLocalLoad.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "에너지의 일차·이차 미분, 고정 변위에서 최소 에너지와 가교가 매우 강하거나 약할 때의 극한을 검산했다.",
+      "note": "에너지의 일차·이차 미분, 고정 변위에서 최소 에너지와 가교가 매우 강하거나 약할 때의 극한을 검산했다.",
+      "artifact": "certificates/three-dimensional-computational-model-nalpone0111896/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "한 축의 총 연장 d에서 섬유 연장 x와 가교 연장 d−x, 양의 강성 a,b를 놓는다. U=(ax²+b(d−x)²)/2의 최소점은 x=bd/(a+b), 유효 강성은 ab/(a+b)다. (2,2)와 (3,3/2)는 같은 유효 강성 1이지만 섬유 연장은 각각 d/2와 d/3다. 한 강성이 0이면 그쪽에 전부 배분되고, 둘 다 0이면 분배가 정해지지 않는다. 이는 논문 에너지에서 축 방향만 남긴 경로의 결과다.",
+      "note": "한 축의 총 연장 d에서 섬유 연장 x와 가교 연장 d−x, 양의 강성 a,b를 놓는다. U=(ax²+b(d−x)²)/2의 최소점은 x=bd/(a+b), 유효 강성은 ab/(a+b)다. (2,2)와 (3,3/2)는 같은 유효 강성 1이지만 섬유 연장은 각각 d/2와 d/3다. 한 강성이 0이면 그쪽에 전부 배분되고, 둘 다 0이면 분배가 정해지지 않는다. 이는 논문 에너지에서 축 방향만 남긴 경로의 결과다.",
+      "artifact": "docs/TrackB118CollagenLocalLoad_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실제 3차원 연결망의 정렬, 굽힘과 비선형 기하 변화, 국소 힘에 따른 장거리 변위장은 미해결이다.",
+      "note": "실제 3차원 연결망의 정렬, 굽힘과 비선형 기하 변화, 국소 힘에 따른 장거리 변위장은 미해결이다.",
+      "artifact": "docs/TrackB118CollagenLocalLoad_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0111896",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0111896",
+    "note": "원문 식 (1)의 두 항은 각각 길이 변화의 제곱이다. 전체 강성 하나로 각 섬유나 가교가 받는 변형을 고유하게 역산할 수 없다. docs/TrackB118CollagenLocalLoad_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "608f74feb4a45d8fdde285e1eb29a7c19e469e151dac96e5c7bc69066e4bab10",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4227658.1/PMC4227658.1.xml",
+    "frozen_scope": "섬유와 가교의 양의 강성, 국소 변위에서 최소 에너지와 유효 강성, 개별 구조의 식별 및 전체 망의 국소 응답을 검토한다.",
+    "original_status": "open",
+    "finding": "원문 식 (1)의 두 항은 각각 길이 변화의 제곱이다. 전체 강성 하나로 각 섬유나 가교가 받는 변형을 고유하게 역산할 수 없다.",
+    "metric": "Europe PMC",
+    "citations": 53
+  }
+}

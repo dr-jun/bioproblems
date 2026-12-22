@@ -1,0 +1,125 @@
+{
+  "id": "immune-profiling-among-colorectal-45920242427936",
+  "title": "Immune Profiling among Colorectal Cancer Subtypes using Dependent Mixture Models",
+  "title_ko": "대장암 발병 연령별 면역세포 혼합 비율",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Yunshan Duan et al. (2025), Immune Profiling among Colorectal Cancer Subtypes using Dependent Mixture Models, Journal of the American Statistical Association",
+    "authors": [
+      "Yunshan Duan",
+      "Shuai Guo",
+      "Wenyi Wang",
+      "Peter Müller"
+    ],
+    "year": 2025,
+    "doi": "10.1080/01621459.2024.2427936",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/01621459.2024.2427936",
+    "target_ref": "Journal of the American Statistical Association · PMID:40822234 · PMC12356147 · Eqs. (1)–(10), (13)–(14), colorectal immune profiling · Europe PMC 인용 1회"
+  },
+  "biological_context": "Comparison of transcriptomic data across different conditions is of interest in many biomedical studies. In this paper, we consider comparative immune cell profiling for early-onset (EO) versus late-onset (LO) colorectal cancer (CRC).",
+  "biological_context_ko": "공통 군집 및 연령군별 기여의 혼합과 사전분포, 차이의 크기 및 관측치로 공통비와 병인을 구별할 수 있는지 검토한다.",
+  "mathematical_statement": "However, its etiology remains poorly understood.",
+  "equations": [
+    "Gⱼ=εF₀+(1−ε)Fⱼ",
+    "Fⱼ=Σℓ wℓⱼ F*ℓⱼ",
+    "ε∼Beta(a₀,b₀)"
+  ],
+  "open_question": "However, its etiology remains poorly understood.",
+  "open_question_ko": "공통 군집 및 연령군별 기여의 혼합과 사전분포, 차이의 크기 및 관측치로 공통비와 병인을 구별할 수 있는지 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "mixture (1/2) (1/2) 0 = 1/4"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CrcSharedImmuneMixture.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CrcSharedImmuneMixture.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/immune-profiling-among-colorectal-45920242427936/verify.py",
+    "certificate_json": "certificates/immune-profiling-among-colorectal-45920242427936/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, its etiology remains poorly understood.",
+      "label_ko": "대장암 발병 연령별 면역세포 혼합 비율",
+      "note": "같은 면역세포 비율을 서로 다른 공통비로 설명할 수 있다. 사전분포의 제약과 관측자료만으로 정해지는 범위를 구분해야 한다.",
+      "artifact": "docs/TrackB118CrcSharedImmuneMixture_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "공통 성분이 두 군의 차이에서 소거되어 관측 차이가 1−ε 이하가 됨을 증명했다. 공통비가 달라도 같은 두 관측분포를 주는 예와 완전 공유 경계를 구성했다.",
+      "note": "공통 성분이 두 군의 차이에서 소거되어 관측 차이가 1−ε 이하가 됨을 증명했다. 공통비가 달라도 같은 두 관측분포를 주는 예와 완전 공유 경계를 구성했다.",
+      "artifact": "lean/BioProblems/Proofs/CrcSharedImmuneMixture.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "두 군의 대비, 잔여분포의 역산과 정규화, 공통비 변화에 대한 민감도 및 베타 사전평균의 합을 확인했다.",
+      "note": "두 군의 대비, 잔여분포의 역산과 정규화, 공통비 변화에 대한 민감도 및 베타 사전평균의 합을 확인했다.",
+      "artifact": "certificates/immune-profiling-among-colorectal-45920242427936/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "사건 A에 대해 Gⱼ(A)=εc+(1−ε)uⱼ다. 두 군의 차이는 (1−ε)(u₁−u₂)이며 절댓값은 1−ε 이하다. ε=1에서는 두 군이 같고 ε=0이면 공통 성분은 관찰되지 않는다. 예컨대 두 관측 비율 1/4,3/4는 c=1/2에서 ε=1/2와 잔여비 0,1로도, ε=1/4과 잔여비 1/6,5/6으로도 얻어진다. 이 예는 식 (5)의 혼합 층에 관한 것이며 모든 연속형 성분 모형에 같은 비식별성이 있다는 증명은 아니다.",
+      "note": "사건 A에 대해 Gⱼ(A)=εc+(1−ε)uⱼ다. 두 군의 차이는 (1−ε)(u₁−u₂)이며 절댓값은 1−ε 이하다. ε=1에서는 두 군이 같고 ε=0이면 공통 성분은 관찰되지 않는다. 예컨대 두 관측 비율 1/4,3/4는 c=1/2에서 ε=1/2와 잔여비 0,1로도, ε=1/4과 잔여비 1/6,5/6으로도 얻어진다. 이 예는 식 (5)의 혼합 층에 관한 것이며 모든 연속형 성분 모형에 같은 비식별성이 있다는 증명은 아니다.",
+      "artifact": "docs/TrackB118CrcSharedImmuneMixture_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "모든 군집 제약과 원자료를 반영한 연령별 면역 구성 추정, 대장암 조기 발병의 기전 해석은 미해결이다.",
+      "note": "모든 군집 제약과 원자료를 반영한 연령별 면역 구성 추정, 대장암 조기 발병의 기전 해석은 미해결이다.",
+      "artifact": "docs/TrackB118CrcSharedImmuneMixture_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1080/01621459.2024.2427936",
+    "upstream_url": "https://doi.org/10.1080/01621459.2024.2427936",
+    "note": "같은 면역세포 비율을 서로 다른 공통비로 설명할 수 있다. 사전분포의 제약과 관측자료만으로 정해지는 범위를 구분해야 한다. docs/TrackB118CrcSharedImmuneMixture_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "836ac70fcf8fb9d2312ccc2278869634ccc880b6d512f9c3004f5ce389f1b379",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12356147.1/PMC12356147.1.xml",
+    "frozen_scope": "공통 군집 및 연령군별 기여의 혼합과 사전분포, 차이의 크기 및 관측치로 공통비와 병인을 구별할 수 있는지 검토한다.",
+    "original_status": "open",
+    "finding": "같은 면역세포 비율을 서로 다른 공통비로 설명할 수 있다. 사전분포의 제약과 관측자료만으로 정해지는 범위를 구분해야 한다.",
+    "metric": "Europe PMC",
+    "citations": 1
+  }
+}

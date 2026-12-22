@@ -1,0 +1,126 @@
+{
+  "id": "tumor-volume-kinetic-analyses-15520204652767",
+  "title": "Tumor Volume Kinetic Analyses Might Explain Excellent Prognoses in Young Patients with Papillary Thyroid Carcinoma",
+  "title_ko": "젊은 갑상선암 환자의 진단 전후 성장률 비교",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Toshihiko Kasahara et al. (2020), Tumor Volume Kinetic Analyses Might Explain Excellent Prognoses in Young Patients with Papillary Thyroid Carcinoma, Journal of thyroid research",
+    "authors": [
+      "Toshihiko Kasahara",
+      "Akira Miyauchi",
+      "Yasuhiro Ito",
+      "Takumi Kudo",
+      "Hiroo Masuoka"
+    ],
+    "year": 2020,
+    "doi": "10.1155/2020/4652767",
+    "arxiv": null,
+    "url": "https://doi.org/10.1155/2020/4652767",
+    "target_ref": "Journal of thyroid research · PMID:32733666 · PMC7383345 · Tumor volume-doubling rates, Eq. (1), hypothetical rate at birth, limitations · Europe PMC 인용 6회"
+  },
+  "biological_context": "Young patients with papillary thyroid carcinoma (PTC) generally have excellent prognoses despite their often-advanced disease status. The reasons for this excellent prognosis are poorly understood.",
+  "biological_context_ko": "양의 타원체 부피와 최소 두 번의 측정에서 최소제곱 정상식, 출생 시 단일 세포를 가정한 성장률과 실제 발병 시점, 감속과 예후의 연결을 검토한다.",
+  "mathematical_statement": "The reasons for this excellent prognosis are poorly understood.",
+  "equations": [
+    "V=πD₁D₂D₃/6",
+    "TV-DT=log(2)/α",
+    "TV-DR=α/log(2)"
+  ],
+  "open_question": "The reasons for this excellent prognosis are poorly understood.",
+  "open_question_ko": "양의 타원체 부피와 최소 두 번의 측정에서 최소제곱 정상식, 출생 시 단일 세포를 가정한 성장률과 실제 발병 시점, 감속과 예후의 연결을 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "growthFit 2 1 1 1 1 = 1"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EarlyTumourClock.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EarlyTumourClock.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/tumor-volume-kinetic-analyses-15520204652767/verify.py",
+    "certificate_json": "certificates/tumor-volume-kinetic-analyses-15520204652767/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The reasons for this excellent prognosis are poorly understood.",
+      "label_ko": "젊은 갑상선암 환자의 진단 전후 성장률 비교",
+      "note": "식 (1)에 표시된 분모는 측정 시점 1,2와 로그 부피 1,2에서 음의 기울기를 준다. 보정식은 기울기 1을 준다. 원문의 실제 계산기 동작은 이 예로 판정하지 않았다.",
+      "artifact": "docs/TrackB118EarlyTumourClock_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "절편을 포함한 로그 부피 회귀의 정상방정식과 최소해의 유일성, 시간 원점 불변성을 증명했다. 같은 초기·최종 부피라면 발병 시점이 늦을수록 평균 성장률은 커진다.",
+      "note": "절편을 포함한 로그 부피 회귀의 정상방정식과 최소해의 유일성, 시간 원점 불변성을 증명했다. 같은 초기·최종 부피라면 발병 시점이 늦을수록 평균 성장률은 커진다.",
+      "artifact": "lean/BioProblems/Proofs/EarlyTumourClock.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "두 정상식의 잔차, 시간축과 부피 단위의 이동, 발병 지연에 따른 성장률 차이와 구형 체적 배수를 검산했다.",
+      "note": "두 정상식의 잔차, 시간축과 부피 단위의 이동, 발병 지연에 따른 성장률 차이와 구형 체적 배수를 검산했다.",
+      "artifact": "certificates/tumor-volume-kinetic-analyses-15520204652767/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "시간 합 T, 시간 제곱합 U, 로그 부피 합 Y, 시간과 로그 부피의 곱 합 Z를 쓰면 분모 D=nU−T²는 모든 측정 시점 쌍의 차이 제곱합이다. D>0에서 기울기 m=(nZ−TY)/D, 절편 b=(Y−mT)/n이다. 잔차 제곱합의 변화량은 절편과 기울기의 변화량을 각각 h,k라고 할 때 nh²+2Thk+Uk²이다. n을 곱하면 (nh+Tk)²+Dk²이므로 해가 유일하다. D=0은 기울기를 식별할 수 없다. 성장률 m/log 2가 0이라면 유한 배가 시간은 없다.",
+      "note": "시간 합 T, 시간 제곱합 U, 로그 부피 합 Y, 시간과 로그 부피의 곱 합 Z를 쓰면 분모 D=nU−T²는 모든 측정 시점 쌍의 차이 제곱합이다. D>0에서 기울기 m=(nZ−TY)/D, 절편 b=(Y−mT)/n이다. 잔차 제곱합의 변화량은 절편과 기울기의 변화량을 각각 h,k라고 할 때 nh²+2Thk+Uk²이다. n을 곱하면 (nh+Tk)²+Dk²이므로 해가 유일하다. D=0은 기울기를 식별할 수 없다. 성장률 m/log 2가 0이라면 유한 배가 시간은 없다.",
+      "artifact": "docs/TrackB118EarlyTumourClock_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "초기 세포 크기와 발병 시점의 불확실성, 성장 감속과 양호한 예후의 인과관계는 남는다.",
+      "note": "초기 세포 크기와 발병 시점의 불확실성, 성장 감속과 양호한 예후의 인과관계는 남는다.",
+      "artifact": "docs/TrackB118EarlyTumourClock_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1155/2020/4652767",
+    "upstream_url": "https://doi.org/10.1155/2020/4652767",
+    "note": "식 (1)에 표시된 분모는 측정 시점 1,2와 로그 부피 1,2에서 음의 기울기를 준다. 보정식은 기울기 1을 준다. 원문의 실제 계산기 동작은 이 예로 판정하지 않았다. docs/TrackB118EarlyTumourClock_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "abfa0b2044ec2bdf189ead3f5d581fd72a9c034403a3dbe55cda22ef06ccd4e8",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7383345.1/PMC7383345.1.xml",
+    "frozen_scope": "양의 타원체 부피와 최소 두 번의 측정에서 최소제곱 정상식, 출생 시 단일 세포를 가정한 성장률과 실제 발병 시점, 감속과 예후의 연결을 검토한다.",
+    "original_status": "open",
+    "finding": "식 (1)에 표시된 분모는 측정 시점 1,2와 로그 부피 1,2에서 음의 기울기를 준다. 보정식은 기울기 1을 준다. 원문의 실제 계산기 동작은 이 예로 판정하지 않았다.",
+    "metric": "Europe PMC",
+    "citations": 6
+  }
+}
