@@ -1,0 +1,125 @@
+{
+  "id": "bitphylogeny-probabilistic-framework-r-s1305901505926",
+  "title": "BitPhylogeny: a probabilistic framework for reconstructing intra-tumor phylogenies",
+  "title_ko": "종양 클론의 계통수와 표지 변화 확률",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Ke Yuan et al. (2015), BitPhylogeny: a probabilistic framework for reconstructing intra-tumor phylogenies, Genome biology",
+    "authors": [
+      "Ke Yuan",
+      "Thomas Sakoparnig",
+      "Florian Markowetz",
+      "Niko Beerenwinkel"
+    ],
+    "year": 2015,
+    "doi": "10.1186/s13059-015-0592-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13059-015-0592-6",
+    "target_ref": "Genome biology · PMID:25786108 · PMC4359483 · BitPhylogeny, Eqs. (1)–(12), Tree-structured stick-breaking and the two transition models · NIH iCite 76회"
+  },
+  "biological_context": "Cancer has long been understood as a somatic evolutionary process, but many details of tumor progression remain elusive. Here, we present BitPhylogenyBitPhylogeny, a probabilistic framework to reconstruct intra-tumor evolutionary pathways.",
+  "biological_context_ko": "유한한 이진 표지 M개와 관측 N개에서 클론의 구성과 계통수를 동시에 추론한다. 깊이·폭이 무제한인 분할 사전분포, 표지의 가역·비가역 전이, 임계값 관측을 모두 구분한다.",
+  "mathematical_statement": "Using a full Bayesian approach, we jointly estimate the number and composition of clones in the sample as well as the most likely tree connecting them.",
+  "equations": [
+    "νᵥ∼Beta(1,α₀λ^depth)",
+    "E[Rₙ]=∏_{j<n}α₀λʲ/(1+α₀λʲ)",
+    "p=b+(a−b)w"
+  ],
+  "open_question": "Cancer has long been understood as a somatic evolutionary process, but many details of tumor progression remain elusive.",
+  "open_question_ko": "유한한 이진 표지 M개와 관측 N개에서 클론의 구성과 계통수를 동시에 추론한다. 깊이·폭이 무제한인 분할 사전분포, 표지의 가역·비가역 전이, 임계값 관측을 모두 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": leftover 4=81/2431 ∧ 0 < leftover 4 := by norm_num [leftover]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ClonalThresholdKernel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ClonalThresholdKernel.lean"
+    ],
+    "certificate_script": "certificates/bitphylogeny-probabilistic-framework-r-s1305901505926/verify.py",
+    "certificate_json": "certificates/bitphylogeny-probabilistic-framework-r-s1305901505926/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Cancer has long been understood as a somatic evolutionary process, but many details of tumor progression remain elusive.",
+      "label_ko": "종양 클론의 계통수와 표지 변화 확률",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB101Analysis_v1.0.0.md",
+      "note": "원문이 고정한 λ=2에서는 무한 계통수의 유한 노드들이 확률 1을 나누어 갖는다는 주장이 거짓이다. 평균 누락 질량의 양의 하한과 정상화 조건을 증명했다. 남은 범위는 수정한 사전분포에서 원자료의 클론 수·구성·최빈 계통수를 함께 재추정하고 기존 보고와 대조."
+    },
+    {
+      "id": "proof101",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "네 단계 이후 모든 깊이의 잔여량 하한과 정규화 실패, 보정 재귀의 수렴, 임계확률 혼합식의 반례와 역산",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ClonalThresholdKernel.lean",
+      "note": "네 단계 이후 모든 깊이의 잔여량 하한과 정규화 실패, 보정 재귀의 수렴, 임계확률 혼합식의 반례와 역산"
+    },
+    {
+      "id": "certificate101",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "형제 분할 보존, 꼬리 상한과 40단계 검산, 전이 반군과 혼합 가중치",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bitphylogeny-probabilistic-framework-r-s1305901505926/certificate.json",
+      "note": "형제 분할 보존, 꼬리 상한과 40단계 검산, 전이 반군과 혼합 가중치"
+    },
+    {
+      "id": "argument101",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "원문이 고정한 λ=2에서는 무한 계통수의 유한 노드들이 확률 1을 나누어 갖는다는 주장이 거짓이다. 평균 누락 질량의 양의 하한과 정상화 조건을 증명했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB101Analysis_v1.0.0.md",
+      "note": "원문이 고정한 λ=2에서는 무한 계통수의 유한 노드들이 확률 1을 나누어 갖는다는 주장이 거짓이다. 평균 누락 질량의 양의 하한과 정상화 조건을 증명했다."
+    },
+    {
+      "id": "open101",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "수정한 사전분포에서 원자료의 클론 수·구성·최빈 계통수를 함께 재추정하고 기존 보고와 대조.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "수정한 사전분포에서 원자료의 클론 수·구성·최빈 계통수를 함께 재추정하고 기존 보고와 대조."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13059-015-0592-6",
+    "upstream_url": "https://doi.org/10.1186/s13059-015-0592-6",
+    "note": "Source-based mathematical audit. See docs/TrackB101Analysis_v1.0.0.md. 원문이 고정한 λ=2에서는 무한 계통수의 유한 노드들이 확률 1을 나누어 갖는다는 주장이 거짓이다. 평균 누락 질량의 양의 하한과 정상화 조건을 증명했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "유한한 이진 표지 M개와 관측 N개에서 클론의 구성과 계통수를 동시에 추론한다. 깊이·폭이 무제한인 분할 사전분포, 표지의 가역·비가역 전이, 임계값 관측을 모두 구분한다.",
+    "equations_checked": "νᵥ∼Beta(1,α₀λ^depth) | E[Rₙ]=∏_{j<n}α₀λʲ/(1+α₀λʲ) | p=b+(a−b)w",
+    "source_sha256": "0fff4e117bee6a09c22ac3d0576875e85bc7750a846002479167eb8fa12e2e57",
+    "finding": "식 (1)·(2)의 정규화와 명시된 λ=2가 충돌한다. 식 (4)는 M개 표지마다 혼합 전체를 곱해야 한다. 식 (5)의 임계확률도 혼합계수와 일반적으로 다르다.",
+    "remaining": "수정한 사전분포에서 원자료의 클론 수·구성·최빈 계통수를 함께 재추정하고 기존 보고와 대조.",
+    "argument": "docs/TrackB101Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}

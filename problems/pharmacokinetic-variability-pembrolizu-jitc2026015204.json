@@ -1,0 +1,127 @@
+{
+  "id": "pharmacokinetic-variability-pembrolizu-jitc2026015204",
+  "title": "Pharmacokinetic variability with pembrolizumab dosage switching and its impact on immune-related adverse events in patients with non-small cell lung cancer",
+  "title_ko": "펨브롤리주맙 투여 간격 변경과 농도 변동",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Higashiyama RI et al. (2026), Pharmacokinetic variability with pembrolizumab dosage switching and its impact on immune-related adverse events in patients with non-small cell lung cancer, Journal for immunotherapy of cancer",
+    "authors": [
+      "Higashiyama RI",
+      "Yoshida T",
+      "Yagishita S",
+      "Ohuchi M",
+      "Masui Y"
+    ],
+    "year": 2026,
+    "doi": "10.1136/jitc-2026-015204",
+    "arxiv": null,
+    "url": "https://doi.org/10.1136/jitc-2026-015204",
+    "target_ref": "Journal for immunotherapy of cancer · PMID:42373128 · PMC13331044 · Determination and validation of the PK model, V and Cl equations, Fig. 3, Statistics · NIH iCite 0회"
+  },
+  "biological_context": "Background Pembrolizumab 400 mg every 6 weeks (Q6W) was approved based on population pharmacokinetic (pop-PK) modeling rather than pharmacokinetic measurements, leaving real-world concentrations insufficiently characterized. The impact of concentration changes when switching from 200 mg every 3 weeks (Q3W) to Q6W on immune-related adverse events (irAEs) remains unclear.",
+  "biological_context_ko": "3주에서 6주 간격으로 바뀐 66명의 단일 구획 모형, 알부민과 체표면적, 요법별 분포용적 및 개인 내 변동을 반영한다. 농도 변화와 실제 이상반응의 관련성을 구분한다.",
+  "mathematical_statement": "The impact of concentration changes when switching from 200 mg every 3 weeks (Q3W) to Q6W on immune-related adverse events (irAEs) remains unclear.",
+  "equations": [
+    "V=5339 A^−1.02 B^1.64 exp(ηV)",
+    "CL=110 A^−1.29 B^1.86 exp(ηCL)",
+    "q=exp(−τCL/V)"
+  ],
+  "open_question": "The impact of concentration changes when switching from 200 mg every 3 weeks (Q3W) to Q6W on immune-related adverse events (irAEs) remains unclear.",
+  "open_question_ko": "3주에서 6주 간격으로 바뀐 66명의 단일 구획 모형, 알부민과 체표면적, 요법별 분포용적 및 개인 내 변동을 반영한다. 농도 변화와 실제 이상반응의 관련성을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": peak 2 ((1/2)^2) > peak 1 (1/2) := by norm_num [peak]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PembrolizumabIntervalAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PembrolizumabIntervalAudit.lean"
+    ],
+    "certificate_script": "certificates/pharmacokinetic-variability-pembrolizu-jitc2026015204/verify.py",
+    "certificate_json": "certificates/pharmacokinetic-variability-pembrolizu-jitc2026015204/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The impact of concentration changes when switching from 200 mg every 3 weeks (Q3W) to Q6W on immune-related adverse events (irAEs) remains unclear.",
+      "label_ko": "펨브롤리주맙 투여 간격 변경과 농도 변동",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB101Analysis_v1.0.0.md",
+      "note": "투여 간격과 양이 함께 두 배가 되는 선형 모형에서 평균 노출이 같아도 최고 농도와 다음 투여 직전 농도가 반대로 변함을 증명했다. 남은 범위는 개인별 임의효과와 이상반응 발생시점, 투여 주기 안팎의 변화 및 보정 회귀분석 재현."
+    },
+    {
+      "id": "proof101",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "정상 최고·최저 농도비, 엄격한 방향 차이와 전환 직후 과도응답",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PembrolizumabIntervalAudit.lean",
+      "note": "정상 최고·최저 농도비, 엄격한 방향 차이와 전환 직후 과도응답"
+    },
+    {
+      "id": "certificate101",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "공변량 지수, 첫 최고 농도, 회복 점화식, 주입시간 보정 및 변동계수 불변성",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pharmacokinetic-variability-pembrolizu-jitc2026015204/certificate.json",
+      "note": "공변량 지수, 첫 최고 농도, 회복 점화식, 주입시간 보정 및 변동계수 불변성"
+    },
+    {
+      "id": "argument101",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "투여 간격과 양이 함께 두 배가 되는 선형 모형에서 평균 노출이 같아도 최고 농도와 다음 투여 직전 농도가 반대로 변함을 증명했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB101Analysis_v1.0.0.md",
+      "note": "투여 간격과 양이 함께 두 배가 되는 선형 모형에서 평균 노출이 같아도 최고 농도와 다음 투여 직전 농도가 반대로 변함을 증명했다."
+    },
+    {
+      "id": "open101",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "개인별 임의효과와 이상반응 발생시점, 투여 주기 안팎의 변화 및 보정 회귀분석 재현.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개인별 임의효과와 이상반응 발생시점, 투여 주기 안팎의 변화 및 보정 회귀분석 재현."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1136/jitc-2026-015204",
+    "upstream_url": "https://doi.org/10.1136/jitc-2026-015204",
+    "note": "Source-based mathematical audit. See docs/TrackB101Analysis_v1.0.0.md. 투여 간격과 양이 함께 두 배가 되는 선형 모형에서 평균 노출이 같아도 최고 농도와 다음 투여 직전 농도가 반대로 변함을 증명했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "3주에서 6주 간격으로 바뀐 66명의 단일 구획 모형, 알부민과 체표면적, 요법별 분포용적 및 개인 내 변동을 반영한다. 농도 변화와 실제 이상반응의 관련성을 구분한다.",
+    "equations_checked": "V=5339 A^−1.02 B^1.64 exp(ηV) | CL=110 A^−1.29 B^1.86 exp(ηCL) | q=exp(−τCL/V)",
+    "source_sha256": "9a7ca933d2dc03a2deab1c3114c40679c63bd5c62971334582f1c69ba458c299",
+    "finding": "V의 두 요법별 임의효과가 같을 때의 조건부 공식이다. 논문은 서로 다른 효과를 허용하므로 보편적인 환자별 증가율로 읽지 않았다.",
+    "remaining": "개인별 임의효과와 이상반응 발생시점, 투여 주기 안팎의 변화 및 보정 회귀분석 재현.",
+    "argument": "docs/TrackB101Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}
