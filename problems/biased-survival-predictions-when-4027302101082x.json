@@ -1,0 +1,145 @@
+{
+  "id": "biased-survival-predictions-when-4027302101082x",
+  "title": "Biased Survival Predictions When Appraising Health Technologies in Heterogeneous Populations",
+  "title_ko": "암 임상시험 추적 기간에 따른 생존 예측 편향",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Daniel Gallacher et al. (2022), Biased Survival Predictions When Appraising Health Technologies in Heterogeneous Populations, PharmacoEconomics",
+    "authors": [
+      "Daniel Gallacher",
+      "Peter Kimani",
+      "Nigel Stallard"
+    ],
+    "year": 2022,
+    "doi": "10.1007/s40273-021-01082-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40273-021-01082-x",
+    "target_ref": "PharmacoEconomics · PMID:34580839 · PMC8738626 · Seven scenarios, 30-year restricted mean, Discussion exponential fit"
+  },
+  "biological_context": "Time-to-event data from clinical trials are routinely extrapolated using parametric models to estimate the cost effectiveness of novel therapies, but how this approach performs in the presence of heterogeneous populations remains unknown. We performed a simulation study of seven scenarios with varying exponential distributions modelling treatment and prognostic effects across subgroup and complement populations, with follow-up typical of clinical trials…",
+  "biological_context_ko": "두 지수분포가 섞이면 유한한 독립 추적에서 단일 지수 적합은 극한 평균수명을 낮춘다. 제한 평균의 편향은 기간에 따라 한 번 방향이 바뀐다.",
+  "mathematical_statement": "Time-to-event data from clinical trials are routinely extrapolated using parametric models to estimate the cost effectiveness of novel therapies, but how this approach performs in the presence of heterogeneous populations remains unknown.",
+  "equations": [
+    "N=p(1−u)+(1−p)(1−v), D=p(1−u)/y+(1−p)(1−v)/z, M=p/y+(1−p)/z"
+  ],
+  "open_question": "Time-to-event data from clinical trials are routinely extrapolated using parametric models to estimate the cost effectiveness of novel therapies, but how this approach performs in the presence of heterogeneous populations remains unknown.",
+  "open_question_ko": "서로 다른 집단이 섞인 임상시험의 생존시간을 모수 모형으로 연장할 때 예측은 얼마나 치우치는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 집단이 절반씩이고 위험률이 1과 2이며 추적 시간이 log 2이면 극한 적합 위험률은 10/7, 완전 추적에서는 4/3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MixtureFollowupBias.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MixtureFollowupBias.lean"
+    ],
+    "certificate_script": "certificates/biased-survival-predictions-when-4027302101082x/verify.py",
+    "certificate_json": "certificates/biased-survival-predictions-when-4027302101082x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Time-to-event data from clinical trials are routinely extrapolated using parametric models to estimate the cost effectiveness of novel therapies, but how this approach performs in the presence of heterogeneous populations remains unknown.",
+      "label_ko": "서로 다른 집단이 섞인 임상시험의 생존시간을 모수 모형으로 연장할 때 예측은 얼마나 치우치는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB127Analysis_v1.0.0.md",
+      "note": "두 지수분포가 섞이면 유한한 독립 추적에서 단일 지수 적합은 극한 평균수명을 낮춘다. 제한 평균의 편향은 기간에 따라 한 번 방향이 바뀐다. 원문의 일곱 시나리오에서 30년 제한 평균의 실제 오차와 다른 일곱 분포 및 모형 선택법을 비교하는 과제가 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 일곱 시나리오에서 30년 제한 평균의 실제 오차와 다른 일곱 분포 및 모형 선택법을 비교하는 과제가 남아 있다."
+    },
+    {
+      "id": "formal127",
+      "parent": "root",
+      "label": "MixtureFollowupBias",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MixtureFollowupBias.lean",
+      "note": "위험률 차이의 인수분해와 엄격한 부등식, 검열 시점에서의 지수함수 순서."
+    },
+    {
+      "id": "check127",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/biased-survival-predictions-when-4027302101082x/verify.py",
+      "note": "사건수와 노출시간 항등식, 혼합 위험률의 감소, 시작과 끝의 차이, 유리수 예시."
+    },
+    {
+      "id": "analysis127",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB127Analysis_v1.0.0.md",
+      "note": "두 지수분포가 섞이면 유한한 독립 추적에서 단일 지수 적합은 극한 평균수명을 낮춘다. 제한 평균의 편향은 기간에 따라 한 번 방향이 바뀐다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40273-021-01082-x",
+    "upstream_url": "https://doi.org/10.1007/s40273-021-01082-x",
+    "note": "두 지수분포가 섞이면 유한한 독립 추적에서 단일 지수 적합은 극한 평균수명을 낮춘다. 제한 평균의 편향은 기간에 따라 한 번 방향이 바뀐다. docs/TrackB127Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Daniel Gallacher et al. (2022), Biased Survival Predictions When Appraising Health Technologies in Heterogeneous Populations, PharmacoEconomics",
+      "authors": [
+        "Daniel Gallacher",
+        "Peter Kimani",
+        "Nigel Stallard"
+      ],
+      "year": 2022,
+      "doi": "10.1007/s40273-021-01082-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s40273-021-01082-x",
+      "target_ref": "PharmacoEconomics · PMID:34580839"
+    },
+    "original_question": "Time-to-event data from clinical trials are routinely extrapolated using parametric models to estimate the cost effectiveness of novel therapies, but how this approach performs in the presence of heterogeneous populations remains unknown.",
+    "original_statement": "Time-to-event data from clinical trials are routinely extrapolated using parametric models to estimate the cost effectiveness of novel therapies, but how this approach performs in the presence of heterogeneous populations remains unknown.",
+    "location": "PMC8738626 · Seven scenarios, 30-year restricted mean, Discussion exponential fit",
+    "scope": "두 지수분포의 혼합과 추적 중단 시점에서의 극한 위험률, 평균 생존과 제한 평균의 차이 및 논문에 비교한 다른 적합법.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8738626/",
+    "source_sha256": "ad990a545011d3e01d77efe0d195a7f0d451100fa5a8ad8e59062c8c262e2a61",
+    "impact": {
+      "citations": 2,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:34580839%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8738626.1/PMC8738626.1.xml",
+    "analysis": "docs/TrackB127Analysis_v1.0.0.md",
+    "remaining": "원문의 일곱 시나리오에서 30년 제한 평균의 실제 오차와 다른 일곱 분포 및 모형 선택법을 비교하는 과제가 남아 있다.",
+    "formal_scope": "위험률 차이의 인수분해와 엄격한 부등식, 검열 시점에서의 지수함수 순서.",
+    "certificate_scope": "사건수와 노출시간 항등식, 혼합 위험률의 감소, 시작과 끝의 차이, 유리수 예시.",
+    "study_type": "기존 지수분포 결과의 재검증과 제한 평균에 대한 보충 논증이다.",
+    "reasoning": "두 지수분포가 섞이면 유한한 독립 추적에서 단일 지수 적합은 극한 평균수명을 낮춘다. 제한 평균의 편향은 기간에 따라 한 번 방향이 바뀐다."
+  }
+}

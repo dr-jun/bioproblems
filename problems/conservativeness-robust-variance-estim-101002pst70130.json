@@ -1,0 +1,137 @@
+{
+  "id": "conservativeness-robust-variance-estim-101002pst70130",
+  "title": "On the Conservativeness of Robust Variance Estimators in Propensity Score Weighted Cox Models",
+  "title_ko": "방광암 보조치료 분석과 가중 생존모형의 분산",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Hiroya Morita et al. (2026), On the Conservativeness of Robust Variance Estimators in Propensity Score Weighted Cox Models, Pharmaceutical statistics",
+    "authors": [
+      "Hiroya Morita",
+      "Shunichiro Orihara",
+      "Fumitaka Shimizu",
+      "Masataka Taguri"
+    ],
+    "year": 2026,
+    "doi": "10.1002/pst.70130",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/pst.70130",
+    "target_ref": "Pharmaceutical statistics · PMID:42806920 · PMC13621226 · General weights and corrected sandwich, Methods and Table 4"
+  },
+  "biological_context": "In propensity score weighted analysis, robust variance that does not account for weight estimation (hereafter, uncorrected variance) is commonly used. In propensity score weighted Cox models (CoxPSW), the uncorrected variance is known to be conservative when weights for the average treatment effect (ATE) are used, but it remains unclear whether this conservativeness also holds for other weighting schemes.",
+  "biological_context_ko": "그렇지 않다. 올바른 로지스틱 모형과 독립 검열을 함께 만족하는 한 모집단에서 보정 분산이 미보정 분산보다 처치군 평균효과에서 4/3, 중첩집단 효과에서 16/27 크다. 모두 표본 수를 곱한 점근분산이다.",
+  "mathematical_statement": "We conducted an asymptotic comparison between the uncorrected variance and a variance estimator that accounts for weight estimation under non-ATE weights.",
+  "equations": [
+    "Δ=(B²+2BC)/[e(1−e)(h/4)²], B=h′e(1−e)(d₁−d₀)/6−C"
+  ],
+  "open_question": "In propensity score weighted Cox models (CoxPSW), the uncorrected variance is known to be conservative when weights for the average treatment effect (ATE) are used, but it remains unclear whether this conservativeness also holds for other weighting schemes.",
+  "open_question_ko": "성향점수 가중 Cox 생존모형에서 가중치를 추정한 효과를 무시해도 평균처치효과 외의 가중법에서 분산이 항상 보수적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "e=1/4, d₀=−3/4, d₁=1/4에서 C=0이고 h=e이면 B=1/32다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CoxWeightCounterlaw.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CoxWeightCounterlaw.lean"
+    ],
+    "certificate_script": "certificates/conservativeness-robust-variance-estim-101002pst70130/verify.py",
+    "certificate_json": "certificates/conservativeness-robust-variance-estim-101002pst70130/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In propensity score weighted Cox models (CoxPSW), the uncorrected variance is known to be conservative when weights for the average treatment effect (ATE) are used, but it remains unclear whether this conservativeness also holds for other weighting schemes.",
+      "label_ko": "성향점수 가중 Cox 생존모형에서 가중치를 추정한 효과를 무시해도 평균처치효과 외의 가중법에서 분산이 항상 보수적인가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB127Analysis_v1.0.0.md",
+      "note": "그렇지 않다. 올바른 로지스틱 모형과 독립 검열을 함께 만족하는 한 모집단에서 보정 분산이 미보정 분산보다 처치군 평균효과에서 4/3, 중첩집단 효과에서 16/27 크다. 모두 표본 수를 곱한 점근분산이다. "
+    },
+    {
+      "id": "formal127",
+      "parent": "root",
+      "label": "CoxWeightCounterlaw",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CoxWeightCounterlaw.lean",
+      "note": "조건부 밀도의 양수성, 점수의 기울기와 공분산 분해, 두 제곱의 차 및 세 가중법의 정확한 반례 값."
+    },
+    {
+      "id": "check127",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/conservativeness-robust-variance-estim-101002pst70130/verify.py",
+      "note": "밀도 정규화, 생존 미분, 검열 후 사건 잔차의 적분, 기울기와 분산 차 및 반례 유리수."
+    },
+    {
+      "id": "analysis127",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB127Analysis_v1.0.0.md",
+      "note": "그렇지 않다. 올바른 로지스틱 모형과 독립 검열을 함께 만족하는 한 모집단에서 보정 분산이 미보정 분산보다 처치군 평균효과에서 4/3, 중첩집단 효과에서 16/27 크다. 모두 표본 수를 곱한 점근분산이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/pst.70130",
+    "upstream_url": "https://doi.org/10.1002/pst.70130",
+    "note": "그렇지 않다. 올바른 로지스틱 모형과 독립 검열을 함께 만족하는 한 모집단에서 보정 분산이 미보정 분산보다 처치군 평균효과에서 4/3, 중첩집단 효과에서 16/27 크다. 모두 표본 수를 곱한 점근분산이다. docs/TrackB127Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Hiroya Morita et al. (2026), On the Conservativeness of Robust Variance Estimators in Propensity Score Weighted Cox Models, Pharmaceutical statistics",
+      "authors": [
+        "Hiroya Morita",
+        "Shunichiro Orihara",
+        "Fumitaka Shimizu",
+        "Masataka Taguri"
+      ],
+      "year": 2026,
+      "doi": "10.1002/pst.70130",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/pst.70130",
+      "target_ref": "Pharmaceutical statistics · PMID:42806920"
+    },
+    "original_question": "In propensity score weighted Cox models (CoxPSW), the uncorrected variance is known to be conservative when weights for the average treatment effect (ATE) are used, but it remains unclear whether this conservativeness also holds for other weighting schemes.",
+    "original_statement": "We conducted an asymptotic comparison between the uncorrected variance and a variance estimator that accounts for weight estimation under non-ATE weights.",
+    "location": "PMC13621226 · General weights and corrected sandwich, Methods and Table 4",
+    "scope": "성향점수 추정의 불확실성을 무시한 분산이 항상 보수적인가. 독립 검열과 적절한 로지스틱 모형에서 일반 가중치와 ATT·ATO를 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13621226/",
+    "source_sha256": "2c8a38ea8837d2e1a742252ca150d867ba7b0f2ace75ae2f37006fe42a88477f",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42806920%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13621226.1/PMC13621226.1.xml",
+    "analysis": "docs/TrackB127Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "조건부 밀도의 양수성, 점수의 기울기와 공분산 분해, 두 제곱의 차 및 세 가중법의 정확한 반례 값.",
+    "certificate_scope": "밀도 정규화, 생존 미분, 검열 후 사건 잔차의 적분, 기울기와 분산 차 및 반례 유리수.",
+    "study_type": "반증. 논문이 본문과 보충자료에서 이미 부정한 보편 명제에 독립적인 해석적 반례를 준다. 논문 결론과 일치한다.",
+    "reasoning": "그렇지 않다. 올바른 로지스틱 모형과 독립 검열을 함께 만족하는 한 모집단에서 보정 분산이 미보정 분산보다 처치군 평균효과에서 4/3, 중첩집단 효과에서 16/27 크다. 모두 표본 수를 곱한 점근분산이다."
+  }
+}

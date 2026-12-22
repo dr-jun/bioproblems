@@ -1,0 +1,149 @@
+{
+  "id": "emerging-allee-is-critical-nalpcbi1004366",
+  "title": "An Emerging Allee Effect Is Critical for Tumor Initiation and Persistence",
+  "title_ko": "종양의 초기 세포 밀도와 지속 성장 전환",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Katrin Böttger et al. (2015), An Emerging Allee Effect Is Critical for Tumor Initiation and Persistence, PLoS computational biology",
+    "authors": [
+      "Katrin Böttger",
+      "Haralambos Hatzikirou",
+      "Anja Voss-Böhme",
+      "Elisabetta Ada Cavalcanti-Adam",
+      "Miguel A Herrero"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pcbi.1004366",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1004366",
+    "target_ref": "PLoS computational biology · PMID:26335202 · PMC4559422 · Eqs. (1)–(6), Fig. 2 and Fig. 5"
+  },
+  "biological_context": "Tumor cells develop different strategies to cope with changing microenvironmental conditions. A prominent example is the adaptive phenotypic switching between cell migration and proliferation.",
+  "biological_context_ko": "저밀도에서 감소하더라도 고밀도의 안정 상태가 반드시 생기지는 않는다. 식 (3)에 성장률 최대값 조건이 더 필요하다. 유한 격자에서 장기 생존과 관찰 기간 중의 생존도 구별했다.",
+  "mathematical_statement": "To address this problem, we formulate and study a mathematical model of spatio-temporal tumor dynamics which incorporates the microenvironmental influence through a local cell density dependence.",
+  "equations": [
+    "s=1/(1+exp(2κ(θ−x))), H=(1−x)s, F=Rᵦx(H−d), d=R𝒹/Rᵦ"
+  ],
+  "open_question": "While it has been shown that the migration-proliferation plasticity influences tumor spread, it remains unclear how this particular phenotypic plasticity affects overall tumor growth, in particular initiation and persistence.",
+  "open_question_ko": "세포의 이동과 분열 사이 전환이 종양의 시작과 지속에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "κ=100, θ=0.999, d=0.01에서 전 구간 H<d다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DensitySwitchAllee.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DensitySwitchAllee.lean"
+    ],
+    "certificate_script": "certificates/emerging-allee-is-critical-nalpcbi1004366/verify.py",
+    "certificate_json": "certificates/emerging-allee-is-critical-nalpcbi1004366/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While it has been shown that the migration-proliferation plasticity influences tumor spread, it remains unclear how this particular phenotypic plasticity affects overall tumor growth, in particular initiation and persistence.",
+      "label_ko": "세포의 이동과 분열 사이 전환이 종양의 시작과 지속에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB127Analysis_v1.0.0.md",
+      "note": "저밀도에서 감소하더라도 고밀도의 안정 상태가 반드시 생기지는 않는다. 식 (3)에 성장률 최대값 조건이 더 필요하다. 유한 격자에서 장기 생존과 관찰 기간 중의 생존도 구별했다. 밀도 의존 확산식의 공간적 개시 경계와 격자 초기 배치별 유한 시간 생존율의 정량 비교가 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "밀도 의존 확산식의 공간적 개시 경계와 격자 초기 배치별 유한 시간 생존율의 정량 비교가 남아 있다."
+    },
+    {
+      "id": "formal127",
+      "parent": "root",
+      "label": "DensitySwitchAllee",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DensitySwitchAllee.lean",
+      "note": "식 (1)의 지수함수 경계로 식 (3)의 보편적 해석을 반박하고, 내부 성장률이 충분하면 중간값 정리로 양의 두 평형을 증명했다."
+    },
+    {
+      "id": "check127",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/emerging-allee-is-critical-nalpcbi1004366/verify.py",
+      "note": "성장함수의 미분과 기울기 변화, 양 끝의 부호, 반례의 지수 하한과 평평한 전환의 평형."
+    },
+    {
+      "id": "analysis127",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB127Analysis_v1.0.0.md",
+      "note": "저밀도에서 감소하더라도 고밀도의 안정 상태가 반드시 생기지는 않는다. 식 (3)에 성장률 최대값 조건이 더 필요하다. 유한 격자에서 장기 생존과 관찰 기간 중의 생존도 구별했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1004366",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1004366",
+    "note": "저밀도에서 감소하더라도 고밀도의 안정 상태가 반드시 생기지는 않는다. 식 (3)에 성장률 최대값 조건이 더 필요하다. 유한 격자에서 장기 생존과 관찰 기간 중의 생존도 구별했다. docs/TrackB127Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Katrin Böttger et al. (2015), An Emerging Allee Effect Is Critical for Tumor Initiation and Persistence, PLoS computational biology",
+      "authors": [
+        "Katrin Böttger",
+        "Haralambos Hatzikirou",
+        "Anja Voss-Böhme",
+        "Elisabetta Ada Cavalcanti-Adam",
+        "Miguel A Herrero"
+      ],
+      "year": 2015,
+      "doi": "10.1371/journal.pcbi.1004366",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1004366",
+      "target_ref": "PLoS computational biology · PMID:26335202"
+    },
+    "original_question": "While it has been shown that the migration-proliferation plasticity influences tumor spread, it remains unclear how this particular phenotypic plasticity affects overall tumor growth, in particular initiation and persistence.",
+    "original_statement": "To address this problem, we formulate and study a mathematical model of spatio-temporal tumor dynamics which incorporates the microenvironmental influence through a local cell density dependence.",
+    "location": "PMC4559422 · Eqs. (1)–(6), Fig. 2 and Fig. 5",
+    "scope": "분열·이동 전환과 종양의 개시 및 지속을 균일 성장식, 확률 격자, 공간 확산식과 구분하고 계수 및 경계를 유지한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4559422/",
+    "source_sha256": "aba7801bb67a9e0f4b7dc51c2aa9e4242c6458be291baa9eb4611cb88abd23f1",
+    "impact": {
+      "citations": 60,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:26335202%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4559422.1/PMC4559422.1.xml",
+    "analysis": "docs/TrackB127Analysis_v1.0.0.md",
+    "remaining": "밀도 의존 확산식의 공간적 개시 경계와 격자 초기 배치별 유한 시간 생존율의 정량 비교가 남아 있다.",
+    "formal_scope": "식 (1)의 지수함수 경계로 식 (3)의 보편적 해석을 반박하고, 내부 성장률이 충분하면 중간값 정리로 양의 두 평형을 증명했다.",
+    "certificate_scope": "성장함수의 미분과 기울기 변화, 양 끝의 부호, 반례의 지수 하한과 평평한 전환의 평형.",
+    "study_type": "원문의 균일 모형을 재검증하고 두 안정 상태에 관한 조건을 보완했다. 그림 2의 특정 모의실험 자체를 반박하지 않는다.",
+    "reasoning": "저밀도에서 감소하더라도 고밀도의 안정 상태가 반드시 생기지는 않는다. 식 (3)에 성장률 최대값 조건이 더 필요하다. 유한 격자에서 장기 생존과 관찰 기간 중의 생존도 구별했다."
+  }
+}
