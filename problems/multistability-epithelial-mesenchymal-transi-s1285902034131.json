@@ -1,0 +1,142 @@
+{
+  "id": "multistability-epithelial-mesenchymal-transi-s1285902034131",
+  "title": "Multistability in the epithelial-mesenchymal transition network",
+  "title_ko": "상피세포가 전이 특성을 얻는 중간 상태의 개수",
+  "discipline": "development",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Xin Y et al. (2020), Multistability in the epithelial-mesenchymal transition network, BMC bioinformatics",
+    "authors": [
+      "Xin Y",
+      "Cummins B",
+      "Gedeon T",
+      "Gedeon T"
+    ],
+    "year": 2020,
+    "doi": "10.1186/s12859-020-3413-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12859-020-3413-1",
+    "target_ref": "BMC bioinformatics · PMID:32093616 · PMC7041120, Eq. (2), Figs. 2–7, parameter graphs and EMT model"
+  },
+  "biological_context": "Background The transitions between epithelial (E) and mesenchymal (M) cell phenotypes are essential in many biological processes like tissue development and cancer metastasis. Previous studies, both modeling and experimental, suggested that in addition to E and M states, the network responsible for these phenotypes exhibits intermediate phenotypes between E and M states.",
+  "biological_context_ko": "필수 영역 21,563,136곳은 모두 두 극단 상태를 가지며 평형은 최대 7개다. 전체 21,990,528,000개 영역을 묶어 세면 최대 8개다. 이 중 46,664곳에서는 8개 모두 중간 상태다. 식의 Zeb1 억제항 중 miR200의 표적 첨자는 g 대신 z여야 한다. 결과 절의 48%는 23층에서 가능한 비율에 가깝고 마지막 25층에서는 37.5%다.",
+  "mathematical_statement": "Previous studies, both modeling and experimental, suggested that in addition to E and M states, the network responsible for these phenotypes exhibits intermediate phenotypes between E and M states. Results Previous modeling efforts used traditional bifurcation analysis to explore the number of the steady states that correspond to E, M and intermediate states by varying one or two parameters at a time.",
+  "equations": [
+    "xᵢ′=−γᵢxᵢ+Λᵢ(σᵢⱼ)",
+    "E=FP(0,0,*,*,*,2), M=FP(3,3,*,*,*,0)"
+  ],
+  "open_question": "Results Previous modeling efforts used traditional bifurcation analysis to explore the number of the steady states that correspond to E, M and intermediate states by varying one or two parameters at a time.",
+  "open_question_ko": "조절 회로의 전체 매개변수에서 어떤 안정 상태들이 공존하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단일 좌표의 목표가 1이면 0에서 1로 전이할 수 있다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpithelialAttractors.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpithelialAttractors.lean"
+    ],
+    "certificate_script": "certificates/multistability-epithelial-mesenchymal-transi-s1285902034131/verify.py",
+    "certificate_json": "certificates/multistability-epithelial-mesenchymal-transi-s1285902034131/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Results Previous modeling efforts used traditional bifurcation analysis to explore the number of the steady states that correspond to E, M and intermediate states by varying one or two parameters at a time.",
+      "label_ko": "조절 회로의 전체 매개변수에서 어떤 안정 상태들이 공존하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB92Analysis_v1.0.0.md",
+      "note": "필수 영역 21,563,136곳은 모두 두 극단 상태를 가지며 평형은 최대 7개다. 전체 21,990,528,000개 영역을 묶어 세면 최대 8개다. 이 중 46,664곳에서는 8개 모두 중간 상태다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EpithelialAttractors",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpithelialAttractors.lean",
+      "note": "순서 보존 갱신에서 하한 불변성과 위로 나간 뒤 복귀 불가능성, 두 끝점, 첨자와 비율 보정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multistability-epithelial-mesenchymal-transi-s1285902034131/verify.py",
+      "note": "입력 가중치의 순서, 필수 인자와 네 일반 그래프의 모든 층, 전체 그래프를 중복 없이 합산한 평형 개수"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB92Analysis_v1.0.0.md",
+      "note": "필수 영역 21,563,136곳은 모두 두 극단 상태를 가지며 평형은 최대 7개다. 전체 21,990,528,000개 영역을 묶어 세면 최대 8개다. 이 중 46,664곳에서는 8개 모두 중간 상태다. 식의 Zeb1 억제항 중 miR200의 표적 첨자는 g 대신 z여야 한다. 결과 절의 48%는 23층에서 가능한 비율에 가깝고 마지막 25층에서는 37.5%다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12859-020-3413-1",
+    "upstream_url": "https://doi.org/10.1186/s12859-020-3413-1",
+    "note": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 필수 영역 21,563,136곳은 모두 두 극단 상태를 가지며 평형은 최대 7개다. 전체 21,990,528,000개 영역을 묶어 세면 최대 8개다. 이 중 46,664곳에서는 8개 모두 중간 상태다.  docs/TrackB92Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xin Y et al. (2020), Multistability in the epithelial-mesenchymal transition network, BMC bioinformatics",
+      "authors": [
+        "Xin Y",
+        "Cummins B",
+        "Gedeon T",
+        "Gedeon T"
+      ],
+      "year": 2020,
+      "doi": "10.1186/s12859-020-3413-1",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12859-020-3413-1",
+      "target_ref": "BMC bioinformatics · PMID:32093616"
+    },
+    "original_question": "Results Previous modeling efforts used traditional bifurcation analysis to explore the number of the steady states that correspond to E, M and intermediate states by varying one or two parameters at a time.",
+    "original_statement": "Previous studies, both modeling and experimental, suggested that in addition to E and M states, the network responsible for these phenotypes exhibits intermediate phenotypes between E and M states. Results Previous modeling efforts used traditional bifurcation analysis to explore the number of the steady states that correspond to E, M and intermediate states by varying one or two parameters at a time.",
+    "location": "PMC7041120, Eq. (2), Figs. 2–7, parameter graphs and EMT model",
+    "scope": "6개 노드와 12개 링크, 양의 계수와 서로 다른 출력 문턱, 등호가 배제된 구역, 필수·일반 그래프의 평형과 진동 유인자, 상피·간엽·중간 상태 수를 보존한다.",
+    "original_record_sha256": "6c480e4cc2019acf15503ecc0ad5e2ae4716afee980d10189cbc345296237dbd",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7041120/",
+    "source_sha256": "ce29a5722be8f44c646b8bbb1f1e526d37301f1707b1be56531578990c8fb213",
+    "impact": {
+      "citations": 25,
+      "rcr": 1.0210760740741105,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32093616"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB92Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "순서 보존 갱신에서 하한 불변성과 위로 나간 뒤 복귀 불가능성, 두 끝점, 첨자와 비율 보정",
+    "certificate_scope": "입력 가중치의 순서, 필수 인자와 네 일반 그래프의 모든 층, 전체 그래프를 중복 없이 합산한 평형 개수",
+    "study_type": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "분석 대상은 그림 2b의 독립적인 링크 12개를 사용하는 전환 모형이다. 인쇄된 z 식에서 m₂의 작용에 g 식과 같은 σgm₂를 다시 쓰면 독립적인 임계값 두 개를 표현하지 못한다. 다른 인자가 1이고 두 억제 출력이 2와 3이면 생성값부터 다르다. 표적별 σzm₂와 σgm₂로 분리했다. 이는 저자들이 쓴 42차원 모형 및 그래프 정의와 일치한다. 임계면 위의 불연속값이나 매끄러운 유한 힐 지수 모형까지 포함한 주장은 아니다.\ng,s,z는 원래 순서, o,m₁,m₂는 역순으로 놓으면 모든 조절이 단조 증가한다. 각 격자 상자의 목표 F는 생산량을 분해율로 나눈 값이 차지하는 구간의 지표다. 자기 링크가 없으므로 한 좌표를 목표 쪽으로 한 칸 움직이는 전이들로 기술된다. 종단 강연결 성분에서 좌표 합이 최소인 상태 x를 잡으면 내려갈 수 없으므로 x≤F(x)이다. 이후 도달하는 모든 y는 y≥x이다. 한 좌표가 위로 움직이면 그 좌표의 목표는 계속 x의 값보다 크므로 원상태로 돌아올 수 없다. 따라서 종단 성분은 한 고정점뿐이다. 각 고정 상자의 내부에는 지정된 선형식의 안정한 평형이 정확히 하나 있다. 중간의 비종단 순환을 배제하는 주장은 아니다.\n각 노드의 낮은 입력 곱을 기준으로 로그를 취하면 양의 가중치 log(U/L)의 부분합과 정렬된 출력 문턱의 비교가 된다. 입력이 세 개 이하면 가중치를 정렬한 뒤 남는 비자명한 비교는 가장 큰 하나와 나머지 둘의 합뿐이다. 각각 (2,3,4)와 (2,3,6)의 모든 순열로 가능한 순서를 얻는다. 동률은 출력 문턱과 일치하지 않는 한 조금 흔들어도 같은 논리표다. 각 순서에 비감소 구간 번호를 전부 배정하고 중복을 제거한다. 각 표의 실현 집합은 로그 좌표에서 엄격한 선형 부등식의 교집합이므로 연결된다.\n노드 순서 (z,s,g,o,m₁,m₂)에서 논리표 수는 (707,50,6,6,6,20)이다. 최저와 최고 출력 구간이 모두 사용되고 각 입력을 단독으로 바꾸어 출력을 바꿀 수 있어야 필수다. 이 조건을 적용하면 (382,14,2,1,2,7)이 남는다. 별도로 3!·3!·2!·2!=144개의 출력 문턱 순서를 적용한다. 필수 모형에서는 단조 좌표로 본 두 끝점이 모두 고정된다. 원래 좌표에서 이들이 E와 M이다.\n구체적인 집계 방법은 z와 s의 16가지 조합에서 o,m₁,m₂를 결정한 뒤 g를 결정하는 것이다. 나머지 z와 s가 각각 자기 목표와 일치하는 조합을 16비트 집합으로 만든다. 두 집합의 교집합 원소 수가 그 매개변수 영역의 전체 평형 수다. 같은 집합을 만드는 논리표의 중복도는 곱하고, 전체 노드 수와 합계를 대조한다. 표 자체의 원소 합에 1을 더하면 최저층부터의 층 번호다. 필수 모형에서는 정확히 11,960곳에서 평형 7개가 공존하고 이 중 5개가 중간 상태다.\nZeb1, Snail1, TGFβ, Ovol2 한 인자만 자유롭게 둔 그래프 순으로 영역 수는 39,908,736과 77,011,200과 64,689,408과 129,378,816이며 최대 평형 수는 각각 7,7,8,8이다. TGFβ의 8개짜리 2,252곳에는 E와 M이 함께 있고 Ovol2의 8개짜리 2,252곳에는 둘 중 하나만 있다. 인증서에는 네 그래프의 모든 층에 대해 평형 개수별 분포와 E 및 M의 출현 횟수를 담았다. TGFβ 최상층의 E 공존은 2,310,336/10,781,568이다. 이는 영역의 비율이며 환자 또는 세포주 표본 확률로 해석할 수 없다.\nZeb1 제23층에서는 225,792곳 중 단일 평형 117,360곳이므로 다른 상태도 가능한 비율은 약 48%다. 마지막 층에서는 56,448곳 전부에 M이 있고 그중 35,280곳이 단일 평형이다. 나머지 비율은 3/8이다. 추가로 네 투영 밖의 비필수 인자 조합도 세었다. 모든 인자를 풀어 놓으면 중간 상태만 8개인 46,664곳이 새로 확인된다. 이는 제한된 네 투영의 결과를 반박하는 수치가 아니다.",
+    "audit": "식의 Zeb1 억제항 중 miR200의 표적 첨자는 g 대신 z여야 한다. 결과 절의 48%는 23층에서 가능한 비율에 가깝고 마지막 25층에서는 37.5%다.",
+    "summary": "필수 영역 21,563,136곳은 모두 두 극단 상태를 가지며 평형은 최대 7개다. 전체 21,990,528,000개 영역을 묶어 세면 최대 8개다. 이 중 46,664곳에서는 8개 모두 중간 상태다."
+  }
+}

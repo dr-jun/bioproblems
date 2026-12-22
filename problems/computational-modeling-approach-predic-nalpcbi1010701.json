@@ -1,0 +1,150 @@
+{
+  "id": "computational-modeling-approach-predic-nalpcbi1010701",
+  "title": "A computational modeling approach for predicting multicell spheroid patterns based on signaling-induced differential adhesion",
+  "title_ko": "세포 신호와 접착이 다세포 덩어리의 무늬에 주는 영향",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Nikita Sivakumar et al. (2022), A computational modeling approach for predicting multicell spheroid patterns based on signaling-induced differential adhesion, PLoS computational biology",
+    "authors": [
+      "Nikita Sivakumar",
+      "Helen V Warner",
+      "Shayn M Peirce",
+      "Matthew J Lazzara"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1010701",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1010701",
+    "target_ref": "PLoS computational biology · PMID:36441822 · PMC9747056, induction, parameter sensitivity and discrepancy equations"
+  },
+  "biological_context": "Physiological and pathological processes including embryogenesis and tumorigenesis rely on the ability of individual cells to work collectively to form multicell patterns. In these heterogeneous multicell systems, cell-cell signaling induces differential adhesion between cells that leads to tissue-level patterning.",
+  "biological_context_ko": "세포 접촉 이력에 따른 누적 유도 확률을 구하고 민감도 지표가 변화 방향에 따라 부호를 뒤집는 예를 확인했다. 절대 차이 분모를 쓴 원 지표는 선형 증가 함수에도 반대 부호를 준다. 방향을 비교하려면 부호 있는 차분이 필요하다.",
+  "mathematical_statement": "However, the sensitivity of pattern formation to changes in the strengths of signaling or cell adhesion processes is not well understood.",
+  "equations": [
+    "p=1−exp(−cᵢ n/m), m∈{8,26}",
+    "E=(exp(Σⱼ abs(yⱼ−Yⱼ))−1)²"
+  ],
+  "open_question": "However, the sensitivity of pattern formation to changes in the strengths of signaling or cell adhesion processes is not well understood.",
+  "open_question_ko": "신호와 세포 접착 강도를 바꾸면 다세포 무늬의 민감도가 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "접촉이 없으면 유도 확률은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpheroidContactHazard.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpheroidContactHazard.lean"
+    ],
+    "certificate_script": "certificates/computational-modeling-approach-predic-nalpcbi1010701/verify.py",
+    "certificate_json": "certificates/computational-modeling-approach-predic-nalpcbi1010701/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the sensitivity of pattern formation to changes in the strengths of signaling or cell adhesion processes is not well understood.",
+      "label_ko": "신호와 세포 접착 강도를 바꾸면 다세포 무늬의 민감도가 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB92Analysis_v1.0.0.md",
+      "note": "세포 접촉 이력에 따른 누적 유도 확률을 구하고 민감도 지표가 변화 방향에 따라 부호를 뒤집는 예를 확인했다. 실제 부착 규칙에 따른 이웃 변화와 2·3차원 세포 무늬 통계의 공동 예측"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SpheroidContactHazard",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpheroidContactHazard.lean",
+      "note": "접촉 누적의 유한 곱, 배율 교환, 양방향 차분의 반례와 보정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-modeling-approach-predic-nalpcbi1010701/verify.py",
+      "note": "접촉 탄력성, 2차원과 3차원의 비율 일치 및 양방향 보정"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB92Analysis_v1.0.0.md",
+      "note": "세포 접촉 이력에 따른 누적 유도 확률을 구하고 민감도 지표가 변화 방향에 따라 부호를 뒤집는 예를 확인했다. 절대 차이 분모를 쓴 원 지표는 선형 증가 함수에도 반대 부호를 준다. 방향을 비교하려면 부호 있는 차분이 필요하다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 부착 규칙에 따른 이웃 변화와 2·3차원 세포 무늬 통계의 공동 예측"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1010701",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1010701",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 세포 접촉 이력에 따른 누적 유도 확률을 구하고 민감도 지표가 변화 방향에 따라 부호를 뒤집는 예를 확인했다. 실제 부착 규칙에 따른 이웃 변화와 2·3차원 세포 무늬 통계의 공동 예측 docs/TrackB92Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Nikita Sivakumar et al. (2022), A computational modeling approach for predicting multicell spheroid patterns based on signaling-induced differential adhesion, PLoS computational biology",
+      "authors": [
+        "Nikita Sivakumar",
+        "Helen V Warner",
+        "Shayn M Peirce",
+        "Matthew J Lazzara"
+      ],
+      "year": 2022,
+      "doi": "10.1371/journal.pcbi.1010701",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1010701",
+      "target_ref": "PLoS computational biology · PMID:36441822"
+    },
+    "original_question": "However, the sensitivity of pattern formation to changes in the strengths of signaling or cell adhesion processes is not well understood.",
+    "original_statement": "However, the sensitivity of pattern formation to changes in the strengths of signaling or cell adhesion processes is not well understood.",
+    "location": "PMC9747056, induction, parameter sensitivity and discrepancy equations",
+    "scope": "2·3차원 이웃 8개와 26개, 시간별 접촉, 유도 확률, 부착 상태와 정량적 무늬 통계의 연결을 유지한다.",
+    "original_record_sha256": "2ef127c939c2a5e22a783245cb678a164b72dc19a1a01e52be888c660f5ea42a",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9747056/",
+    "source_sha256": "ff59dbfdd1c6e5f63df714405ef579b8169bb6567a2b04db4213b17093e69d9b",
+    "impact": {
+      "citations": 6,
+      "rcr": 0.36911538570853203,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36441822"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB92Analysis_v1.0.0.md",
+    "remaining": "실제 부착 규칙에 따른 이웃 변화와 2·3차원 세포 무늬 통계의 공동 예측",
+    "formal_scope": "접촉 누적의 유한 곱, 배율 교환, 양방향 차분의 반례와 보정",
+    "certificate_scope": "접촉 탄력성, 2차원과 3차원의 비율 일치 및 양방향 보정",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "각 단계의 접촉 비율 qᵢ=nᵢ/m, m=8 또는 26을 고정한다. 아직 유도되지 않았다는 조건 아래 단계별 비유도 확률이 exp(−cqᵢ)이면 누적 유도 확률은 1−exp(−cΣqᵢ)이다. 접촉 이력이 확률적이면 이 조건부 결과를 해당 이력의 법칙으로 평균해야 한다. 평균 접촉값을 지수에 바로 대입할 수 없다. 4/8과 13/26은 같은 한 단계 확률을 주며, 허용된 접촉 범위 안에서는 c와 접촉량의 곱만 식별된다.\n기준값 x>0, y=x에서 입력을 1.1배로 올리면 원문의 민감도는 −1, 0.9배로 내리면 +1이다. 이를 기울기 부호로 해석할 수 없다. ((yₚ−yᵦ)/(xₚ−xᵦ))·xᵦ/yᵦ로 보정하면 두 경우 모두 1이다. 입력 변화가 0이거나 정규화 분모가 0이면 해당 비는 정의되지 않는다. 오차 지표 (exp(u)−1)²는 절대 편차 합 u≥0에서 엄격히 증가하므로 최소점의 순서는 보존된다.",
+    "audit": "절대 차이 분모를 쓴 원 지표는 선형 증가 함수에도 반대 부호를 준다. 방향을 비교하려면 부호 있는 차분이 필요하다.",
+    "summary": "세포 접촉 이력에 따른 누적 유도 확률을 구하고 민감도 지표가 변화 방향에 따라 부호를 뒤집는 예를 확인했다."
+  }
+}

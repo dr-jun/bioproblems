@@ -1,0 +1,154 @@
+{
+  "id": "computational-model-heterogeneity-mela-fonc2022857572",
+  "title": "Computational Model of Heterogeneity in Melanoma: Designing Therapies and Predicting Outcomes",
+  "title_ko": "흑색종의 세포 상태 변화와 약제 내성",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Arran Hodgkinson et al. (2022), Computational Model of Heterogeneity in Melanoma: Designing Therapies and Predicting Outcomes, Frontiers in oncology",
+    "authors": [
+      "Arran Hodgkinson",
+      "Dumitru Trucu",
+      "Matthieu Lacroix",
+      "Laurent Le Cam",
+      "Ovidiu Radulescu"
+    ],
+    "year": 2022,
+    "doi": "10.3389/fonc.2022.857572",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fonc.2022.857572",
+    "target_ref": "Frontiers in oncology · PMID:35494017 · PMC9046868, equation (1), Figs. 1–4"
+  },
+  "biological_context": "Cutaneous melanoma is a highly invasive tumor and, despite the development of recent therapies, most patients with advanced metastatic melanoma have a poor clinical outcome. The most frequent mutations in melanoma affect the BRAF oncogene, a protein kinase of the MAPK signaling pathway.",
+  "biological_context_ko": "흑색종 내성 집단의 비율이 상승하는 정확한 조건을 구하고 순증식과 상태 이동을 집단 크기만으로 구별할 수 없는 경우를 보였다. 두 영역의 공통 경계 법선은 반대다. 원식의 보존 부호에 오류는 발견되지 않았다.",
+  "mathematical_statement": "Genetic and non-genetic mechanisms associated with the strong heterogeneity and plasticity of melanoma cells have been suggested to favor drug resistance but are still poorly understood.",
+  "equations": [
+    "∂ₜc=−divₓ Fₓ−divᵧ Fᵧ+S"
+  ],
+  "open_question": "Genetic and non-genetic mechanisms associated with the strong heterogeneity and plasticity of melanoma cells have been suggested to favor drug resistance but are still poorly understood.",
+  "open_question_ko": "세포의 상태 이동과 선택 효과가 내성 세포 비율을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "순증식률 1, 집단 크기 2, 유입 3, 유출 4이면 변화율은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MelanomaFluxShare.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MelanomaFluxShare.lean"
+    ],
+    "certificate_script": "certificates/computational-model-heterogeneity-mela-fonc2022857572/verify.py",
+    "certificate_json": "certificates/computational-model-heterogeneity-mela-fonc2022857572/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Genetic and non-genetic mechanisms associated with the strong heterogeneity and plasticity of melanoma cells have been suggested to favor drug resistance but are still poorly understood.",
+      "label_ko": "세포의 상태 이동과 선택 효과가 내성 세포 비율을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB92Analysis_v1.0.0.md",
+      "note": "흑색종 내성 집단의 비율이 상승하는 정확한 조건을 구하고 순증식과 상태 이동을 집단 크기만으로 구별할 수 없는 경우를 보였다. 실제 형질 분포와 공간 이동의 복원, 처리 전후 관찰 자료에 대한 유전적 기여와 상태 전환의 분리"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MelanomaFluxShare",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MelanomaFluxShare.lean",
+      "note": "합계의 내부 이동 소거, 비율 도함수의 분자, 증가 조건과 동일한 관측치를 주는 변환"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-model-heterogeneity-mela-fonc2022857572/verify.py",
+      "note": "두 집단의 몫과 로그비 변화, 경계에서의 유입, 매개변수 교환"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB92Analysis_v1.0.0.md",
+      "note": "흑색종 내성 집단의 비율이 상승하는 정확한 조건을 구하고 순증식과 상태 이동을 집단 크기만으로 구별할 수 없는 경우를 보였다. 두 영역의 공통 경계 법선은 반대다. 원식의 보존 부호에 오류는 발견되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 형질 분포와 공간 이동의 복원, 처리 전후 관찰 자료에 대한 유전적 기여와 상태 전환의 분리"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fonc.2022.857572",
+    "upstream_url": "https://doi.org/10.3389/fonc.2022.857572",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 흑색종 내성 집단의 비율이 상승하는 정확한 조건을 구하고 순증식과 상태 이동을 집단 크기만으로 구별할 수 없는 경우를 보였다. 실제 형질 분포와 공간 이동의 복원, 처리 전후 관찰 자료에 대한 유전적 기여와 상태 전환의 분리 docs/TrackB92Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Arran Hodgkinson et al. (2022), Computational Model of Heterogeneity in Melanoma: Designing Therapies and Predicting Outcomes, Frontiers in oncology",
+      "authors": [
+        "Arran Hodgkinson",
+        "Dumitru Trucu",
+        "Matthieu Lacroix",
+        "Laurent Le Cam",
+        "Ovidiu Radulescu"
+      ],
+      "year": 2022,
+      "doi": "10.3389/fonc.2022.857572",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fonc.2022.857572",
+      "target_ref": "Frontiers in oncology · PMID:35494017"
+    },
+    "original_question": "Genetic and non-genetic mechanisms associated with the strong heterogeneity and plasticity of melanoma cells have been suggested to favor drug resistance but are still poorly understood.",
+    "original_statement": "Genetic and non-genetic mechanisms associated with the strong heterogeneity and plasticity of melanoma cells have been suggested to favor drug resistance but are still poorly understood.",
+    "location": "PMC9046868, equation (1), Figs. 1–4",
+    "scope": "공간과 세포 특성 축의 연속 모형, 내부 이동, 생성·소실, 복합 처리 전후의 자료와 유전적 기여를 구분한다.",
+    "original_record_sha256": "03138a00fd71d0aaf24d892b2a3b3cb67d3fb9bd4f8b800f1df74b213d419f76",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9046868/",
+    "source_sha256": "b5aa94f4c3b9b092958474a198bbdb684e43374a209e5335c3faf89bd35c7396",
+    "impact": {
+      "citations": 7,
+      "rcr": 0.4856527151272708,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35494017"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB92Analysis_v1.0.0.md",
+    "remaining": "실제 형질 분포와 공간 이동의 복원, 처리 전후 관찰 자료에 대한 유전적 기여와 상태 전환의 분리",
+    "formal_scope": "합계의 내부 이동 소거, 비율 도함수의 분자, 증가 조건과 동일한 관측치를 주는 변환",
+    "certificate_scope": "두 집단의 몫과 로그비 변화, 경계에서의 유입, 매개변수 교환",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "고정된 두 형질 영역에 보존식을 적분한다. 충분한 정칙성과 바깥 경계 무유출을 가정하거나 외부 유출입을 각 순생성량에 포함한다. 발산정리에 따라 저항성 집단 a와 감수성 집단 b는 a′=ga+F−J, b′=hb−F+J를 만족한다. F와 J는 공통 경계의 정방향과 역방향 유량이다. 양의 집단에서는 영역별 순생성량을 크기로 나누어 g,h를 정의한다.\na+b>0일 때 a/(a+b)의 도함수는 (F−J)/(a+b)+ab(g−h)/(a+b)²이다. 두 집단이 양수이면 증가 조건은 F−J>(h−g)ab/(a+b)이고 등호에서는 정지한다. 소실 경계에서는 원래 생성량을 직접 쓰며 로그비를 쓰지 않는다. b>0인 구간에서 g를 g−p로, h를 h+pa/b로, F를 F+pa로 바꾸면 두 변화율은 모두 같다. 허용 범위의 내부에서 충분히 작은 p를 쓰는 관측 수준의 비유일성이다. 임의의 고정된 미시적 계수 모형에서도 이 변환이 가능하다고 가정하지 않는다.",
+    "audit": "두 영역의 공통 경계 법선은 반대다. 원식의 보존 부호에 오류는 발견되지 않았다.",
+    "summary": "흑색종 내성 집단의 비율이 상승하는 정확한 조건을 구하고 순증식과 상태 이동을 집단 크기만으로 구별할 수 없는 경우를 보였다."
+  }
+}
