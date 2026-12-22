@@ -1,0 +1,150 @@
+{
+  "id": "pharmacokinetics-omega-fatty-acids-jclnu201903040",
+  "title": "Pharmacokinetics of omega-3 fatty acids in patients with severe sepsis compared with healthy volunteers: A prospective cohort study",
+  "title_ko": "오메가3의 흡수와 소실 반감기",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "biochemistry",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Radhika Parikh et al. (2020), Pharmacokinetics of omega-3 fatty acids in patients with severe sepsis compared with healthy volunteers: A prospective cohort study, Clinical nutrition (Edinburgh, Scotland)",
+    "authors": [
+      "Radhika Parikh",
+      "Jason H T Bates",
+      "Matthew E Poynter",
+      "Benjamin T Suratt",
+      "Polly E Parsons"
+    ],
+    "year": 2020,
+    "doi": "10.1016/j.clnu.2019.03.040",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.clnu.2019.03.040",
+    "target_ref": "Clinical nutrition (Edinburgh, Scotland) · PMID:31005335 · PMC6785383 · Appendix (A1)–(A3), Fig. 2 and Table 2"
+  },
+  "biological_context": "Pharmacokinetics (PK) of pharmaceuticals and pharmaconutrients are poorly understood in critically ill patients, and dosing is often based on healthy subject data. This might be particularly problematic with enteral medications due to metabolic abnormalities and impaired gastrointestinal tract absorption common in critically ill patients.",
+  "biological_context_ko": "기저를 뺀 반감기는 ln(2)/k이다. 부록 (A3)의 곱은 k=2에서 잔존율이 1/16으로 어긋난다. 흡수 종료 뒤 등간격 세 점의 식별 조건도 구했다.",
+  "mathematical_statement": "PK parameters were obtained based on single compartment models of EPA and DHA kinetics.",
+  "equations": [
+    "c′=a(t)+E−kc, a=A (0<t<T), 이후 0"
+  ],
+  "open_question": "Pharmacokinetics (PK) of pharmaceuticals and pharmaconutrients are poorly understood in critically ill patients, and dosing is often based on healthy subject data.",
+  "open_question_ko": "중환자와 건강한 지원자의 오메가3 농도에서 흡수와 소실 모수를 어떻게 구분할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "k=2, t=ln(2)/2에서 잔존율 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OmegaWashoutBaseline.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OmegaWashoutBaseline.lean"
+    ],
+    "certificate_script": "certificates/pharmacokinetics-omega-fatty-acids-jclnu201903040/verify.py",
+    "certificate_json": "certificates/pharmacokinetics-omega-fatty-acids-jclnu201903040/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Pharmacokinetics (PK) of pharmaceuticals and pharmaconutrients are poorly understood in critically ill patients, and dosing is often based on healthy subject data.",
+      "label_ko": "중환자와 건강한 지원자의 오메가3 농도에서 흡수와 소실 모수를 어떻게 구분할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB146Analysis_v1.0.0.md",
+      "note": "기저를 뺀 반감기는 ln(2)/k이다. 부록 (A3)의 곱은 k=2에서 잔존율이 1/16으로 어긋난다. 흡수 종료 뒤 등간격 세 점의 식별 조건도 구했다. 환자별 혈청·세포막 자료에서 투입 구간과 모수의 공동 식별, 관측 오차를 포함한 두 집단 차이의 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "환자별 혈청·세포막 자료에서 투입 구간과 모수의 공동 식별, 관측 오차를 포함한 두 집단 차이의 검증이 남는다."
+    },
+    {
+      "id": "formal146",
+      "parent": "root",
+      "label": "OmegaWashoutBaseline",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OmegaWashoutBaseline.lean",
+      "note": "잔존율 미분, 올바른 반감기의 동치, 인쇄식 일치의 필요충분조건과 반례, 등간격 세 점의 소실비·기저 관계와 평탄한 경우."
+    },
+    {
+      "id": "check146",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pharmacokinetics-omega-fatty-acids-jclnu201903040/verify.py",
+      "note": "(A1)–(A2)의 두 구간 대입과 연결, 초깃값과 기저 초과량 및 (A3) 반례."
+    },
+    {
+      "id": "analysis146",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB146Analysis_v1.0.0.md",
+      "note": "기저를 뺀 반감기는 ln(2)/k이다. 부록 (A3)의 곱은 k=2에서 잔존율이 1/16으로 어긋난다. 흡수 종료 뒤 등간격 세 점의 식별 조건도 구했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.clnu.2019.03.040",
+    "upstream_url": "https://doi.org/10.1016/j.clnu.2019.03.040",
+    "note": "기저를 뺀 반감기는 ln(2)/k이다. 부록 (A3)의 곱은 k=2에서 잔존율이 1/16으로 어긋난다. 흡수 종료 뒤 등간격 세 점의 식별 조건도 구했다. docs/TrackB146Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Radhika Parikh et al. (2020), Pharmacokinetics of omega-3 fatty acids in patients with severe sepsis compared with healthy volunteers: A prospective cohort study, Clinical nutrition (Edinburgh, Scotland)",
+      "authors": [
+        "Radhika Parikh",
+        "Jason H T Bates",
+        "Matthew E Poynter",
+        "Benjamin T Suratt",
+        "Polly E Parsons"
+      ],
+      "year": 2020,
+      "doi": "10.1016/j.clnu.2019.03.040",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.clnu.2019.03.040",
+      "target_ref": "Clinical nutrition (Edinburgh, Scotland) · PMID:31005335"
+    },
+    "original_question": "Pharmacokinetics (PK) of pharmaceuticals and pharmaconutrients are poorly understood in critically ill patients, and dosing is often based on healthy subject data.",
+    "original_statement": "PK parameters were obtained based on single compartment models of EPA and DHA kinetics.",
+    "location": "PMC6785383 · Appendix (A1)–(A3), Fig. 2 and Table 2",
+    "scope": "환자와 지원자의 EPA·DHA 혈청 및 세포막의 단일 구획 모형. 일정 유입 시작과 종료, 내인성 기저, 소실과 흡수의 식별 및 집단 차이를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6785383/",
+    "source_sha256": "d85c137e4dc774b8220ec6b3dcb1c63d6dbb0fcc9bc89dfc50c6bd8cdbbac707",
+    "impact": {
+      "citations": 14,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/31005335"
+    },
+    "analysis": "docs/TrackB146Analysis_v1.0.0.md",
+    "remaining": "환자별 혈청·세포막 자료에서 투입 구간과 모수의 공동 식별, 관측 오차를 포함한 두 집단 차이의 검증이 남는다.",
+    "formal_scope": "잔존율 미분, 올바른 반감기의 동치, 인쇄식 일치의 필요충분조건과 반례, 등간격 세 점의 소실비·기저 관계와 평탄한 경우.",
+    "certificate_scope": "(A1)–(A2)의 두 구간 대입과 연결, 초깃값과 기저 초과량 및 (A3) 반례.",
+    "study_type": "기존 모형 재검증과 출판식 보정.",
+    "reasoning": "기저를 뺀 반감기는 ln(2)/k이다. 부록 (A3)의 곱은 k=2에서 잔존율이 1/16으로 어긋난다. 흡수 종료 뒤 등간격 세 점의 식별 조건도 구했다."
+  }
+}

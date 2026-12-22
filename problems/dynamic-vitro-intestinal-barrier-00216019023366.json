@@ -1,0 +1,147 @@
+{
+  "id": "dynamic-vitro-intestinal-barrier-00216019023366",
+  "title": "Dynamic in vitro intestinal barrier model coupled to chip-based liquid chromatography mass spectrometry for oral bioavailability studies",
+  "title_ko": "장 장벽에서 약물이 통과하는 속도의 실시간 측정",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Milou J C Santbergen et al. (2020), Dynamic in vitro intestinal barrier model coupled to chip-based liquid chromatography mass spectrometry for oral bioavailability studies, Analytical and bioanalytical chemistry",
+    "authors": [
+      "Milou J C Santbergen",
+      "Meike van der Zande",
+      "Arjen Gerssen",
+      "Hans Bouwmeester",
+      "Michel W F Nielen"
+    ],
+    "year": 2020,
+    "doi": "10.1007/s00216-019-02336-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00216-019-02336-6",
+    "target_ref": "Analytical and bioanalytical chemistry · PMID:31865418 · PMC7007416 · Methods Equa, verapamil Table 1, epimer comparison"
+  },
+  "biological_context": "In oral bioavailability studies, evaluation of the absorption and transport of drugs and food components across the intestinal barrier is crucial. Advances in the field of organ-on-a-chip technology have resulted in a dynamic gut-on-a-chip model that better mimics the in vivo microenvironment of the intestine.",
+  "biological_context_ko": "유출량만으로 계산한 값의 오차는 검출 구획의 저장량 변화에 비례한다. 저장량을 포함한 관측창 복원식을 구했다. 원문의 투과도 정의에서 부호 오류는 발견되지 않았다.",
+  "mathematical_statement": "Despite a few recent integration attempts, ensuring a biologically relevant microenvironment while coupling with a fully online detection system still represents a major challenge.",
+  "equations": [
+    "P_app=(dQ/dt)/(A C₀)"
+  ],
+  "open_question": "Despite a few recent integration attempts, ensuring a biologically relevant microenvironment while coupling with a fully online detection system still represents a major challenge.",
+  "open_question_ko": "장 장벽의 환경을 유지하면서 약물 투과도를 실시간 신호에서 재구성할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "면적, 초기 농도, 부피, 유량, 농도, 농도 변화율이 모두 1이고 투과도 2인 수지."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IntestinalFluxReconstruction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IntestinalFluxReconstruction.lean"
+    ],
+    "certificate_script": "certificates/dynamic-vitro-intestinal-barrier-00216019023366/verify.py",
+    "certificate_json": "certificates/dynamic-vitro-intestinal-barrier-00216019023366/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite a few recent integration attempts, ensuring a biologically relevant microenvironment while coupling with a fully online detection system still represents a major challenge.",
+      "label_ko": "장 장벽의 환경을 유지하면서 약물 투과도를 실시간 신호에서 재구성할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB146Analysis_v1.0.0.md",
+      "note": "유출량만으로 계산한 값의 오차는 검출 구획의 저장량 변화에 비례한다. 저장량을 포함한 관측창 복원식을 구했다. 원문의 투과도 정의에서 부호 오류는 발견되지 않았다. 실제 장벽과 검출계가 보존하는 미세환경, 두 이성질체의 분리와 검출 지연, 세 측정법의 실험적 동등성 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 장벽과 검출계가 보존하는 미세환경, 두 이성질체의 분리와 검출 지연, 세 측정법의 실험적 동등성 검증이 남는다."
+    },
+    {
+      "id": "formal146",
+      "parent": "root",
+      "label": "IntestinalFluxReconstruction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/IntestinalFluxReconstruction.lean",
+      "note": "물질수지를 만족하는 순간·유한 시간창 복원식, 과소평가의 동치 조건, 유출 농도 한 값의 비식별성, 표 1의 비율."
+    },
+    {
+      "id": "check146",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamic-vitro-intestinal-barrier-00216019023366/verify.py",
+      "note": "추가한 완전 혼합식의 해와 누적 수지, 유량 0 극한, 표 1 평균비."
+    },
+    {
+      "id": "analysis146",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB146Analysis_v1.0.0.md",
+      "note": "유출량만으로 계산한 값의 오차는 검출 구획의 저장량 변화에 비례한다. 저장량을 포함한 관측창 복원식을 구했다. 원문의 투과도 정의에서 부호 오류는 발견되지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s00216-019-02336-6",
+    "upstream_url": "https://doi.org/10.1007/s00216-019-02336-6",
+    "note": "유출량만으로 계산한 값의 오차는 검출 구획의 저장량 변화에 비례한다. 저장량을 포함한 관측창 복원식을 구했다. 원문의 투과도 정의에서 부호 오류는 발견되지 않았다. docs/TrackB146Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Milou J C Santbergen et al. (2020), Dynamic in vitro intestinal barrier model coupled to chip-based liquid chromatography mass spectrometry for oral bioavailability studies, Analytical and bioanalytical chemistry",
+      "authors": [
+        "Milou J C Santbergen",
+        "Meike van der Zande",
+        "Arjen Gerssen",
+        "Hans Bouwmeester",
+        "Michel W F Nielen"
+      ],
+      "year": 2020,
+      "doi": "10.1007/s00216-019-02336-6",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s00216-019-02336-6",
+      "target_ref": "Analytical and bioanalytical chemistry · PMID:31865418"
+    },
+    "original_question": "Despite a few recent integration attempts, ensuring a biologically relevant microenvironment while coupling with a fully online detection system still represents a major challenge.",
+    "original_statement": "Despite a few recent integration attempts, ensuring a biologically relevant microenvironment while coupling with a fully online detection system still represents a major challenge.",
+    "location": "PMC7007416 · Methods Equa, verapamil Table 1, epimer comparison",
+    "scope": "연속 검출과 정적·동적 채취를 결합할 때 면적·초기 농도·시간별 수송량에 따른 겉보기 투과도와 생리적 장벽의 보존을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7007416/",
+    "source_sha256": "4bfba5f73b6648308fd5de9ab92fb80d7af6ffb04429d8bbc1da444eb27fa8fc",
+    "impact": {
+      "citations": 46,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/31865418"
+    },
+    "analysis": "docs/TrackB146Analysis_v1.0.0.md",
+    "remaining": "실제 장벽과 검출계가 보존하는 미세환경, 두 이성질체의 분리와 검출 지연, 세 측정법의 실험적 동등성 검증이 남는다.",
+    "formal_scope": "물질수지를 만족하는 순간·유한 시간창 복원식, 과소평가의 동치 조건, 유출 농도 한 값의 비식별성, 표 1의 비율.",
+    "certificate_scope": "추가한 완전 혼합식의 해와 누적 수지, 유량 0 극한, 표 1 평균비.",
+    "study_type": "원식의 재검증 및 추가 관측 모형의 조건부 결과.",
+    "reasoning": "유출량만으로 계산한 값의 오차는 검출 구획의 저장량 변화에 비례한다. 저장량을 포함한 관측창 복원식을 구했다. 원문의 투과도 정의에서 부호 오류는 발견되지 않았다."
+  }
+}
