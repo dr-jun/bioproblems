@@ -1,0 +1,148 @@
+{
+  "id": "influence-adjuvant-chemotherapy-dose-1288502210198y",
+  "title": "The influence of adjuvant chemotherapy dose intensity on overall survival in resected colon cancer: a multicentered retrospective analysis",
+  "title_ko": "대장암 보조 항암제의 누적 투여량과 생존",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Daniel Breadner et al. (2022), The influence of adjuvant chemotherapy dose intensity on overall survival in resected colon cancer: a multicentered retrospective analysis, BMC cancer",
+    "authors": [
+      "Daniel Breadner",
+      "Jonathan M Loree",
+      "Winson Y Cheung",
+      "Meghan Gipson",
+      "Suganija Lakkunarajah"
+    ],
+    "year": 2022,
+    "doi": "10.1186/s12885-022-10198-y",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12885-022-10198-y",
+    "target_ref": "BMC cancer · PMID:36319973 · PMC9628061 · Methods, Study procedures, Overall survival with dose intensity, Table 2"
+  },
+  "biological_context": "Colorectal cancer remains the second leading cause of cancer death in North America. Fluorouracil and oxaliplatin based adjuvant chemotherapy for resected colon cancer (CC) reduces cancer recurrence, but also causes significant toxicity requiring dose reductions.",
+  "biological_context_ko": "투여량 80% 초과 기준을 각 요법별로 계산했다. 같은 누적량에도 투여 기간이 달라질 수 있다. 비교 집단 사이에 관측되지 않은 생존 결과를 다르게 놓으면 같은 자료가 반대 방향의 인과 효과와 양립한다.",
+  "mathematical_statement": "The effect of dose intensity on survival outcomes is not fully understood and strengthening the evidence supports informed decision making between patients and oncologists.",
+  "equations": [
+    "Study procedures. DI=delivered cumulative amount/intended cumulative amount. FOLFOX combines 400 mg/m² bolus and 2400 mg/m² infusion per cycle."
+  ],
+  "open_question": "The effect of dose intensity on survival outcomes is not fully understood and strengthening the evidence supports informed decision making between patients and oncologists.",
+  "open_question_ko": "대장암 보조 항암제의 계획 대비 실제 투여 비율이 생존에 미치는 영향을 관찰 자료에서 어디까지 판단할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "주입량을 모두 받고 일시 주사량이 0인 계산 예에서는 합산 비율이 6/7이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColonDeliveredFraction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColonDeliveredFraction.lean"
+    ],
+    "certificate_script": "certificates/influence-adjuvant-chemotherapy-dose-1288502210198y/verify.py",
+    "certificate_json": "certificates/influence-adjuvant-chemotherapy-dose-1288502210198y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The effect of dose intensity on survival outcomes is not fully understood and strengthening the evidence supports informed decision making between patients and oncologists.",
+      "label_ko": "대장암 보조 항암제의 계획 대비 실제 투여 비율이 생존에 미치는 영향을 관찰 자료에서 어디까지 판단할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "투여량 80% 초과 기준을 각 요법별로 계산했다. 같은 누적량에도 투여 기간이 달라질 수 있다. 비교 집단 사이에 관측되지 않은 생존 결과를 다르게 놓으면 같은 자료가 반대 방향의 인과 효과와 양립한다. 논문의 생존곡선과 조정 위험비 재현, 추적 중단 및 시간에 따라 달라지는 치료 선택을 고려한 효과 판정은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "논문의 생존곡선과 조정 위험비 재현, 추적 중단 및 시간에 따라 달라지는 치료 선택을 고려한 효과 판정은 남는다."
+    },
+    {
+      "id": "formal20261222T1600B",
+      "parent": "root",
+      "label": "ColonDeliveredFraction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ColonDeliveredFraction.lean",
+      "note": "5-FU 합산의 필요충분조건과 지연의 영향, 고정 시점 생존 차이의 상하한 및 내부 확률에서 부호가 갈리는 조건을 증명했다."
+    },
+    {
+      "id": "check20261222T1600B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/influence-adjuvant-chemotherapy-dose-1288502210198y/verify.py",
+      "note": "CAPOX와 FOLFOX의 예정 총량, 80% 경계와 그 경계를 처음 넘는 완전 투여 주기 수, 5-FU 두 성분의 가중치를 검증했다."
+    },
+    {
+      "id": "analysis20261222T1600B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "투여량 80% 초과 기준을 각 요법별로 계산했다. 같은 누적량에도 투여 기간이 달라질 수 있다. 비교 집단 사이에 관측되지 않은 생존 결과를 다르게 놓으면 같은 자료가 반대 방향의 인과 효과와 양립한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12885-022-10198-y",
+    "upstream_url": "https://doi.org/10.1186/s12885-022-10198-y",
+    "note": "투여량 80% 초과 기준을 각 요법별로 계산했다. 같은 누적량에도 투여 기간이 달라질 수 있다. 비교 집단 사이에 관측되지 않은 생존 결과를 다르게 놓으면 같은 자료가 반대 방향의 인과 효과와 양립한다. docs/TrackB20261222T1600BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Daniel Breadner et al. (2022), The influence of adjuvant chemotherapy dose intensity on overall survival in resected colon cancer: a multicentered retrospective analysis, BMC cancer",
+      "authors": [
+        "Daniel Breadner",
+        "Jonathan M Loree",
+        "Winson Y Cheung",
+        "Meghan Gipson",
+        "Suganija Lakkunarajah"
+      ],
+      "year": 2022,
+      "doi": "10.1186/s12885-022-10198-y",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12885-022-10198-y",
+      "target_ref": "BMC cancer · PMID:36319973"
+    },
+    "original_question": "The effect of dose intensity on survival outcomes is not fully understood and strengthening the evidence supports informed decision making between patients and oncologists.",
+    "original_statement": "The effect of dose intensity on survival outcomes is not fully understood and strengthening the evidence supports informed decision making between patients and oncologists.",
+    "location": "PMC9628061 · Methods, Study procedures, Overall survival with dose intensity, Table 2",
+    "scope": "두 요법과 각 약물에서 예정 누적량 대비 실제량, 정확히 80%인 경계, 지연 및 생존과의 관계를 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9628061/",
+    "source_sha256": "b79a3a483dd2b863f9ba9acf9c9d01b5b2988c4ad1173c3cb71c66f2ff62524a",
+    "impact": {
+      "citations": 13,
+      "url": "https://europepmc.org/article/MED/36319973"
+    },
+    "analysis": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+    "remaining": "논문의 생존곡선과 조정 위험비 재현, 추적 중단 및 시간에 따라 달라지는 치료 선택을 고려한 효과 판정은 남는다.",
+    "formal_scope": "5-FU 합산의 필요충분조건과 지연의 영향, 고정 시점 생존 차이의 상하한 및 내부 확률에서 부호가 갈리는 조건을 증명했다.",
+    "certificate_scope": "CAPOX와 FOLFOX의 예정 총량, 80% 경계와 그 경계를 처음 넘는 완전 투여 주기 수, 5-FU 두 성분의 가중치를 검증했다.",
+    "study_type": "원논문 투여량 정의 검증과 추가적인 생존 효과 식별 분석",
+    "reasoning": "투여량 80% 초과 기준을 각 요법별로 계산했다. 같은 누적량에도 투여 기간이 달라질 수 있다. 비교 집단 사이에 관측되지 않은 생존 결과를 다르게 놓으면 같은 자료가 반대 방향의 인과 효과와 양립한다."
+  }
+}

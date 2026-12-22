@@ -1,0 +1,148 @@
+{
+  "id": "focal-dose-escalation-prostate-s1301401810368",
+  "title": "Focal dose escalation for prostate cancer using 68Ga-HBED-CC PSMA PET/CT and MRI: a planning study based on histology reference",
+  "title_ko": "전립선암 추가 방사선 조사 범위와 영상 결합",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Constantinos Zamboglou et al. (2018), Focal dose escalation for prostate cancer using 68Ga-HBED-CC PSMA PET/CT and MRI: a planning study based on histology reference, Radiation oncology (London, England)",
+    "authors": [
+      "Constantinos Zamboglou",
+      "Benedikt Thomann",
+      "Khodor Koubar",
+      "Peter Bronsert",
+      "Tobias Krauss"
+    ],
+    "year": 2018,
+    "doi": "10.1186/s13014-018-1036-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13014-018-1036-8",
+    "target_ref": "Radiation oncology (London, England) · PMID:29716617 · PMC5930745 · Generation of contours, IMRT planning, Results Fig. 2, Discussion"
+  },
+  "biological_context": "Focal radiation therapy has gained of interest in treatment of patients with primary prostate cancer (PCa). The question of how to define the intraprostatic boost volume is still open.",
+  "biological_context_ko": "두 영상에서 정한 모든 표적을 4 mm씩 넓혀 포함하는 최소 영역은 두 표적의 합집합을 4 mm 넓힌 것과 같다. 결과와 고찰의 PET·MRI 순서가 뒤바뀌어 있다.",
+  "mathematical_statement": "The question of how to define the intraprostatic boost volume is still open.",
+  "equations": [
+    "Generation of contours. GTV-union=GTV-PET∪GTV-MRI. All three receive an isotropic 4 mm margin. IMRT planning uses EQD2 at α/β=3 Gy."
+  ],
+  "open_question": "The question of how to define the intraprostatic boost volume is still open.",
+  "open_question_ko": "전립선암에서 두 영상이 다르게 보일 때 추가 조사할 종양 범위를 어떻게 정해야 하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정수 거리의 한 방향 예에서 1을 중심으로 4만큼 허용하면 3을 포함한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProstateBoostUnion.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProstateBoostUnion.lean"
+    ],
+    "certificate_script": "certificates/focal-dose-escalation-prostate-s1301401810368/verify.py",
+    "certificate_json": "certificates/focal-dose-escalation-prostate-s1301401810368/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The question of how to define the intraprostatic boost volume is still open.",
+      "label_ko": "전립선암에서 두 영상이 다르게 보일 때 추가 조사할 종양 범위를 어떻게 정해야 하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "두 영상에서 정한 모든 표적을 4 mm씩 넓혀 포함하는 최소 영역은 두 표적의 합집합을 4 mm 넓힌 것과 같다. 결과와 고찰의 PET·MRI 순서가 뒤바뀌어 있다. 장기별 손상 제약과 종양 제어를 함께 고려할 때 이 최소 영역을 선택하는 것이 최선인지와 환자별 영상 정합 오차가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "장기별 손상 제약과 종양 제어를 함께 고려할 때 이 최소 영역을 선택하는 것이 최선인지와 환자별 영상 정합 오차가 남는다."
+    },
+    {
+      "id": "formal20261222T1600B",
+      "parent": "root",
+      "label": "ProstateBoostUnion",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProstateBoostUnion.lean",
+      "note": "임의의 동일한 확장 관계에서 합집합과 확장이 교환되고, 두 확장 영역을 포함하는 최소 영역이 됨을 증명했다. 포함률 분해와 등가선량도 검산했다."
+    },
+    {
+      "id": "check20261222T1600B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/focal-dose-escalation-prostate-s1301401810368/verify.py",
+      "note": "각 점의 소속 여부 여덟 경우, 포함률과 분할선량 수치를 대조했다."
+    },
+    {
+      "id": "analysis20261222T1600B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "두 영상에서 정한 모든 표적을 4 mm씩 넓혀 포함하는 최소 영역은 두 표적의 합집합을 4 mm 넓힌 것과 같다. 결과와 고찰의 PET·MRI 순서가 뒤바뀌어 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13014-018-1036-8",
+    "upstream_url": "https://doi.org/10.1186/s13014-018-1036-8",
+    "note": "두 영상에서 정한 모든 표적을 4 mm씩 넓혀 포함하는 최소 영역은 두 표적의 합집합을 4 mm 넓힌 것과 같다. 결과와 고찰의 PET·MRI 순서가 뒤바뀌어 있다. docs/TrackB20261222T1600BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Constantinos Zamboglou et al. (2018), Focal dose escalation for prostate cancer using 68Ga-HBED-CC PSMA PET/CT and MRI: a planning study based on histology reference, Radiation oncology (London, England)",
+      "authors": [
+        "Constantinos Zamboglou",
+        "Benedikt Thomann",
+        "Khodor Koubar",
+        "Peter Bronsert",
+        "Tobias Krauss"
+      ],
+      "year": 2018,
+      "doi": "10.1186/s13014-018-1036-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s13014-018-1036-8",
+      "target_ref": "Radiation oncology (London, England) · PMID:29716617"
+    },
+    "original_question": "The question of how to define the intraprostatic boost volume is still open.",
+    "original_statement": "The question of how to define the intraprostatic boost volume is still open.",
+    "location": "PMC5930745 · Generation of contours, IMRT planning, Results Fig. 2, Discussion",
+    "scope": "PET 최대 신호 30% 기준과 MRI 등급 4 이상 영역의 합집합, 4 mm 확장, 병리조직 포함률, 80 및 95 Gy 계획의 제어와 부작용까지 구별한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5930745/",
+    "source_sha256": "bb1535df9876c1ac7cec368b6310a1c71040e5ff5dd29c31f761dd176468f12b",
+    "impact": {
+      "citations": 55,
+      "url": "https://europepmc.org/article/MED/29716617"
+    },
+    "analysis": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+    "remaining": "장기별 손상 제약과 종양 제어를 함께 고려할 때 이 최소 영역을 선택하는 것이 최선인지와 환자별 영상 정합 오차가 남는다.",
+    "formal_scope": "임의의 동일한 확장 관계에서 합집합과 확장이 교환되고, 두 확장 영역을 포함하는 최소 영역이 됨을 증명했다. 포함률 분해와 등가선량도 검산했다.",
+    "certificate_scope": "각 점의 소속 여부 여덟 경우, 포함률과 분할선량 수치를 대조했다.",
+    "study_type": "원논문 조사 영역의 최소성 증명 및 수치 불일치 감사",
+    "reasoning": "두 영상에서 정한 모든 표적을 4 mm씩 넓혀 포함하는 최소 영역은 두 표적의 합집합을 4 mm 넓힌 것과 같다. 결과와 고찰의 PET·MRI 순서가 뒤바뀌어 있다."
+  }
+}

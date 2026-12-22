@@ -1,0 +1,148 @@
+{
+  "id": "efficacy-relative-dose-intensity-21037tcr221604",
+  "title": "Efficacy of relative dose intensity of nab-paclitaxel for the short-term outcomes, survival, and quality of life in patients with advanced pancreatic cancer: a retrospective study",
+  "title_ko": "췌장암의 상대 투여 강도와 치료 성과",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Lian Lian et al. (2022), Efficacy of relative dose intensity of nab-paclitaxel for the short-term outcomes, survival, and quality of life in patients with advanced pancreatic cancer: a retrospective study, Translational cancer research",
+    "authors": [
+      "Lian Lian",
+      "Xiao-Ming Shen",
+      "Tie-Ao Huang",
+      "Da-Peng Li",
+      "Xian-Min Li"
+    ],
+    "year": 2022,
+    "doi": "10.21037/tcr-22-1604",
+    "arxiv": null,
+    "url": "https://doi.org/10.21037/tcr-22-1604",
+    "target_ref": "Translational cancer research · PMID:35966303 · PMC9372206 · Treatment regimen, Baseline characteristics and grouping, Fig. 4"
+  },
+  "biological_context": "To optimize treatment, choosing the appropriate relative dose intensity (RDI) of nab-paclitaxel is an important way to improve patient tolerance, therapeutic efficacy, and survival. However, few studies have focused on the efficacy of the RDI of nab-paclitaxel in patients with advanced pancreatic cancer, and whether the RDI of nab-paclitaxel could be employed as an index for treatment remains unknown.",
+  "biological_context_ko": "논문의 68.4% 경계에서 같은 총량도 기간이 하루 늘어나면 분류가 달라지는 사례를 구했다. 추적 중 새로 누적되는 용량에 따라 분류가 바뀌는 조건도 구했다.",
+  "mathematical_statement": "However, few studies have focused on the efficacy of the RDI of nab-paclitaxel in patients with advanced pancreatic cancer, and whether the RDI of nab-paclitaxel could be employed as an index for treatment remains unknown.",
+  "equations": [
+    "Treatment regimen. RDI=(total delivered dose/total chemotherapy time)/standard intensity. High RDI iff RDI≥0.684."
+  ],
+  "open_question": "However, few studies have focused on the efficacy of the RDI of nab-paclitaxel in patients with advanced pancreatic cancer, and whether the RDI of nab-paclitaxel could be employed as an index for treatment remains unknown.",
+  "open_question_ko": "췌장암에서 알부민 결합 파클리탁셀의 상대 투여 강도를 치료 성과의 지표로 쓸 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "총량 171, 기간 250, 표준 강도 1이라는 수학적 예에서는 정확히 경계라서 높은 군이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PancreasRdiSelection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PancreasRdiSelection.lean"
+    ],
+    "certificate_script": "certificates/efficacy-relative-dose-intensity-21037tcr221604/verify.py",
+    "certificate_json": "certificates/efficacy-relative-dose-intensity-21037tcr221604/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, few studies have focused on the efficacy of the RDI of nab-paclitaxel in patients with advanced pancreatic cancer, and whether the RDI of nab-paclitaxel could be employed as an index for treatment remains unknown.",
+      "label_ko": "췌장암에서 알부민 결합 파클리탁셀의 상대 투여 강도를 치료 성과의 지표로 쓸 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "논문의 68.4% 경계에서 같은 총량도 기간이 하루 늘어나면 분류가 달라지는 사례를 구했다. 추적 중 새로 누적되는 용량에 따라 분류가 바뀌는 조건도 구했다. 원자료에서 반응과 생존 및 삶의 질을 검증하고, 자료에서 선택된 경계의 외부 타당성과 시간에 따른 선택 편향을 평가해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원자료에서 반응과 생존 및 삶의 질을 검증하고, 자료에서 선택된 경계의 외부 타당성과 시간에 따른 선택 편향을 평가해야 한다."
+    },
+    {
+      "id": "formal20261222T1600B",
+      "parent": "root",
+      "label": "PancreasRdiSelection",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PancreasRdiSelection.lean",
+      "note": "양의 치료 기간과 표준 강도에서 고강도 분류의 동치식, 기간 가중 합산과 갱신 방향 및 30일과 31일 사이의 전환을 증명했다."
+    },
+    {
+      "id": "check20261222T1600B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/efficacy-relative-dose-intensity-21037tcr221604/verify.py",
+      "note": "지연에 따른 손실, 추가 기간이 바꾸는 가중치, 논문의 21일 주기를 이용한 경계 양쪽의 거리를 계산했다."
+    },
+    {
+      "id": "analysis20261222T1600B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "논문의 68.4% 경계에서 같은 총량도 기간이 하루 늘어나면 분류가 달라지는 사례를 구했다. 추적 중 새로 누적되는 용량에 따라 분류가 바뀌는 조건도 구했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.21037/tcr-22-1604",
+    "upstream_url": "https://doi.org/10.21037/tcr-22-1604",
+    "note": "논문의 68.4% 경계에서 같은 총량도 기간이 하루 늘어나면 분류가 달라지는 사례를 구했다. 추적 중 새로 누적되는 용량에 따라 분류가 바뀌는 조건도 구했다. docs/TrackB20261222T1600BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Lian Lian et al. (2022), Efficacy of relative dose intensity of nab-paclitaxel for the short-term outcomes, survival, and quality of life in patients with advanced pancreatic cancer: a retrospective study, Translational cancer research",
+      "authors": [
+        "Lian Lian",
+        "Xiao-Ming Shen",
+        "Tie-Ao Huang",
+        "Da-Peng Li",
+        "Xian-Min Li"
+      ],
+      "year": 2022,
+      "doi": "10.21037/tcr-22-1604",
+      "arxiv": null,
+      "url": "https://doi.org/10.21037/tcr-22-1604",
+      "target_ref": "Translational cancer research · PMID:35966303"
+    },
+    "original_question": "However, few studies have focused on the efficacy of the RDI of nab-paclitaxel in patients with advanced pancreatic cancer, and whether the RDI of nab-paclitaxel could be employed as an index for treatment remains unknown.",
+    "original_statement": "However, few studies have focused on the efficacy of the RDI of nab-paclitaxel in patients with advanced pancreatic cancer, and whether the RDI of nab-paclitaxel could be employed as an index for treatment remains unknown.",
+    "location": "PMC9372206 · Treatment regimen, Baseline characteristics and grouping, Fig. 4",
+    "scope": "실제 총량과 기간, 표준 강도, 자료로 선택된 68.4% 이상 기준, 반응·생존과 삶의 질 및 치료 지표로서의 타당성을 묻는다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9372206/",
+    "source_sha256": "365847204d43be4678e39323a49fa4a10782b7202b6e24ca9631a7f593e56206",
+    "impact": {
+      "citations": 6,
+      "url": "https://europepmc.org/article/MED/35966303"
+    },
+    "analysis": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+    "remaining": "원자료에서 반응과 생존 및 삶의 질을 검증하고, 자료에서 선택된 경계의 외부 타당성과 시간에 따른 선택 편향을 평가해야 한다.",
+    "formal_scope": "양의 치료 기간과 표준 강도에서 고강도 분류의 동치식, 기간 가중 합산과 갱신 방향 및 30일과 31일 사이의 전환을 증명했다.",
+    "certificate_scope": "지연에 따른 손실, 추가 기간이 바꾸는 가중치, 논문의 21일 주기를 이용한 경계 양쪽의 거리를 계산했다.",
+    "study_type": "원논문 분류 경계 검증과 시간 누적에 따른 전환 분석",
+    "reasoning": "논문의 68.4% 경계에서 같은 총량도 기간이 하루 늘어나면 분류가 달라지는 사례를 구했다. 추적 중 새로 누적되는 용량에 따라 분류가 바뀌는 조건도 구했다."
+  }
+}

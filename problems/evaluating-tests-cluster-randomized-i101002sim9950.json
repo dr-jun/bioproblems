@@ -1,0 +1,132 @@
+{
+  "id": "evaluating-tests-cluster-randomized-i101002sim9950",
+  "title": "Evaluating tests for cluster-randomized trials with few clusters under generalized linear mixed models with covariate adjustment: A simulation study",
+  "title_ko": "약물치료 유지 여부와 진료일 수의 소규모 군집 검정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Hongxiang Qiu et al. (2024), Evaluating tests for cluster-randomized trials with few clusters under generalized linear mixed models with covariate adjustment: A simulation study, Statistics in medicine",
+    "authors": [
+      "Hongxiang Qiu",
+      "Andrea J Cook",
+      "Jennifer F Bobb"
+    ],
+    "year": 2024,
+    "doi": "10.1002/sim.9950",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.9950",
+    "target_ref": "Statistics in medicine · PMID:37933766 · arXiv:2209.04364 · Methods, Problem setup, Methods compared, Simulation scenarios, PROUD trial"
+  },
+  "biological_context": "Generalized linear mixed models (GLMM) are commonly used to analyze clustered data, but when the number of clusters is small to moderate, standard statistical tests may produce elevated type I error rates. Small-sample corrections have been proposed for continuous or binary outcomes without covariate adjustment.",
+  "biological_context_ko": "원래 치료 배정 확률로 검정통계량의 꼬리를 계산하면 군집 수와 크기, 공변량 수, 동률에 관계없이 제1종 오류는 명목수준 이하이다. 경계에서 무작위화를 허용하면 수준을 정확히 맞출 수 있다.",
+  "mathematical_statement": "However, appropriate tests to use for count outcomes or under covariate-adjusted models remains unknown.",
+  "equations": [
+    "Methods. g(E[Yij | γi])=Xijᵀβ+Ziγi. Under the source null the treatment coefficient is zero for the Bernoulli-logit or Poisson-log random-intercept model."
+  ],
+  "open_question": "However, appropriate tests to use for count outcomes or under covariate-adjusted models remains unknown.",
+  "open_question_ko": "소수 군집을 무작위로 배정한 시험에서 계수형 결과나 공변량을 보정한 결과의 제1종 오류를 통제할 검정은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "균등한 세 배정에서 점수 0, 1, 2를 쓰면 1 이상 꼬리확률은 2/3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ClusterDrugNull.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ClusterDrugNull.lean"
+    ],
+    "certificate_script": "certificates/evaluating-tests-cluster-randomized-i101002sim9950/verify.py",
+    "certificate_json": "certificates/evaluating-tests-cluster-randomized-i101002sim9950/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, appropriate tests to use for count outcomes or under covariate-adjusted models remains unknown.",
+      "label_ko": "소수 군집을 무작위로 배정한 시험에서 계수형 결과나 공변량을 보정한 결과의 제1종 오류를 통제할 검정은 무엇인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "원래 치료 배정 확률로 검정통계량의 꼬리를 계산하면 군집 수와 크기, 공변량 수, 동률에 관계없이 제1종 오류는 명목수준 이하이다. 경계에서 무작위화를 허용하면 수준을 정확히 맞출 수 있다. "
+    },
+    {
+      "id": "formal20261222T1600B",
+      "parent": "root",
+      "label": "ClusterDrugNull",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ClusterDrugNull.lean",
+      "note": "유한한 모든 배정 집합, 임의의 비음수 가중치와 실수 통계량에 대해 기각 집합의 총질량 상한을 증명했다. 경계확률, 오즈 방향과 군집 크기 모형의 퇴화 경계도 증명했다."
+    },
+    {
+      "id": "check20261222T1600B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/evaluating-tests-cluster-randomized-i101002sim9950/verify.py",
+      "note": "군집 10개와 20개의 균형 배정 수, PROUD의 6쌍 배정 수와 5% 경계값, 동률 예제 및 비보정 오즈비를 확인했다."
+    },
+    {
+      "id": "analysis20261222T1600B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+      "note": "원래 치료 배정 확률로 검정통계량의 꼬리를 계산하면 군집 수와 크기, 공변량 수, 동률에 관계없이 제1종 오류는 명목수준 이하이다. 경계에서 무작위화를 허용하면 수준을 정확히 맞출 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/sim.9950",
+    "upstream_url": "https://doi.org/10.1002/sim.9950",
+    "note": "원래 치료 배정 확률로 검정통계량의 꼬리를 계산하면 군집 수와 크기, 공변량 수, 동률에 관계없이 제1종 오류는 명목수준 이하이다. 경계에서 무작위화를 허용하면 수준을 정확히 맞출 수 있다. docs/TrackB20261222T1600BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Hongxiang Qiu et al. (2024), Evaluating tests for cluster-randomized trials with few clusters under generalized linear mixed models with covariate adjustment: A simulation study, Statistics in medicine",
+      "authors": [
+        "Hongxiang Qiu",
+        "Andrea J Cook",
+        "Jennifer F Bobb"
+      ],
+      "year": 2024,
+      "doi": "10.1002/sim.9950",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/sim.9950",
+      "target_ref": "Statistics in medicine · PMID:37933766"
+    },
+    "original_question": "However, appropriate tests to use for count outcomes or under covariate-adjusted models remains unknown.",
+    "original_statement": "However, appropriate tests to use for count outcomes or under covariate-adjusted models remains unknown.",
+    "location": "arXiv:2209.04364 · Methods, Problem setup, Methods compared, Simulation scenarios, PROUD trial",
+    "scope": "이진·계수형 혼합모형에서 치료계수 영가설의 제1종 오류를 통제하는 검정을 찾는다. 모든 공변량 조정, 군집 수와 크기, 무작위배정 층, 동률과 추정 실패까지 포함한다. 지정된 자유도 보정의 모의실험 순위와 검정 존재 문제를 구분한다.",
+    "full_text": "https://arxiv.org/abs/2209.04364",
+    "source_sha256": "b8bf848900586cc5b49e3c022327750bc0d41f93e9a3f2d5f1476ad9aeb02cfe",
+    "impact": {
+      "citations": 15,
+      "url": "https://openalex.org/W4388463836"
+    },
+    "analysis": "docs/TrackB20261222T1600BAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "유한한 모든 배정 집합, 임의의 비음수 가중치와 실수 통계량에 대해 기각 집합의 총질량 상한을 증명했다. 경계확률, 오즈 방향과 군집 크기 모형의 퇴화 경계도 증명했다.",
+    "certificate_scope": "군집 10개와 20개의 균형 배정 수, PROUD의 6쌍 배정 수와 5% 경계값, 동률 예제 및 비보정 오즈비를 확인했다.",
+    "study_type": "등록된 검정 선택 질문에 대한 수학적 해답. 알려진 무작위배정 원리를 논문 모형에 적용했다.",
+    "reasoning": "원래 치료 배정 확률로 검정통계량의 꼬리를 계산하면 군집 수와 크기, 공변량 수, 동률에 관계없이 제1종 오류는 명목수준 이하이다. 경계에서 무작위화를 허용하면 수준을 정확히 맞출 수 있다."
+  }
+}
