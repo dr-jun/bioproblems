@@ -1,0 +1,138 @@
+{
+  "id": "inferring-clonal-composition-multiple-nalpcbi1003703",
+  "title": "Inferring clonal composition from multiple sections of a breast cancer",
+  "title_ko": "여러 유방암 조직의 클론 구성과 유전자형 역산",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Habil Zare et al. (2014), Inferring clonal composition from multiple sections of a breast cancer, PLoS computational biology",
+    "authors": [
+      "Habil Zare",
+      "Junfeng Wang",
+      "Alex Hu",
+      "Kris Weber",
+      "Josh Smith"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pcbi.1003703",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1003703",
+    "target_ref": "PLoS computational biology · PMID:25010360 · PMC4091710 · Clomial (1)–(14), generative model, E and M steps, convergence and model selection · Europe PMC 74회"
+  },
+  "biological_context": "Cancers arise from successive rounds of mutation and selection, generating clonal populations that vary in size, mutational content and drug responsiveness. Ascertaining the clonal composition of a tumor is therefore important both for prognosis and therapy.",
+  "biological_context_ko": "유한 변이 수·절편 수·주어진 클론 수, 정상 클론 0열과 정상 조직 혼입, 이형접합·이항 관측을 유지한다. 전체 우도의 전역해와 구별 가능한 유전자형·빈도의 범위, 해가 없는 경계까지 결정한다.",
+  "mathematical_statement": "Mutation counts and frequencies resulting from next-generation sequencing (NGS) potentially reflect a tumor's clonal composition; however, deconvolving NGS data to infer a tumor's clonal structure presents a major challenge.",
+  "equations": [
+    "πᵢⱼ=Σc Zᵢc Pcⱼ/2",
+    "Xᵢⱼ∼Bin(Rᵢⱼ,πᵢⱼ)",
+    "L=∏ᵢΣz wᵢ(z;μ)Bᵢ(z;P)"
+  ],
+  "open_question": "Mutation counts and frequencies resulting from next-generation sequencing (NGS) potentially reflect a tumor's clonal composition; however, deconvolving NGS data to infer a tumor's clonal structure presents a major challenge.",
+  "open_question_ko": "유한 변이 수·절편 수·주어진 클론 수, 정상 클론 0열과 정상 조직 혼입, 이형접합·이항 관측을 유지한다. 전체 우도의 전역해와 구별 가능한 유전자형·빈도의 범위, 해가 없는 경계까지 결정한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": alleles 1 1 (3/20) (2/20) = 1/8 := by norm_num [alleles]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourCloneLikelihood.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourCloneLikelihood.lean"
+    ],
+    "certificate_script": "certificates/inferring-clonal-composition-multiple-nalpcbi1003703/verify.py",
+    "certificate_json": "certificates/inferring-clonal-composition-multiple-nalpcbi1003703/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mutation counts and frequencies resulting from next-generation sequencing (NGS) potentially reflect a tumor's clonal composition; however, deconvolving NGS data to infer a tumor's ",
+      "label_ko": "여러 유방암 조직의 클론 구성과 유전자형 역산",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB103Analysis_v1.0.0.md",
+      "note": "원문이 고정한 클론 수에서 전체 우도 최대화 문제를 유한한 유전자형별 최적화로 환원하고 모든 해와 비달성 경계를 판정했다. 같은 최대우도를 내는 서로 다른 두 클론 구조를 구성했다."
+    },
+    {
+      "id": "proof103",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "임의 유한 혼합의 상한과 등호의 지지 조건, 두 클론 분해의 비유일성, 정지 부호 반례와 보정, 로그 입력 및 이항 미분 항등식",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourCloneLikelihood.lean",
+      "note": "임의 유한 혼합의 상한과 등호의 지지 조건, 두 클론 분해의 비유일성, 정지 부호 반례와 보정, 로그 입력 및 이항 미분 항등식"
+    },
+    {
+      "id": "certificate103",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "다른 두 전역 최대점의 읽기 확률, 사후확률과 로그 기대값, 단체의 경계 및 정지 판정",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/inferring-clonal-composition-multiple-nalpcbi1003703/certificate.json",
+      "note": "다른 두 전역 최대점의 읽기 확률, 사후확률과 로그 기대값, 단체의 경계 및 정지 판정"
+    },
+    {
+      "id": "argument103",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "원문이 고정한 클론 수에서 전체 우도 최대화 문제를 유한한 유전자형별 최적화로 환원하고 모든 해와 비달성 경계를 판정했다. 같은 최대우도를 내는 서로 다른 두 클론 구조를 구성했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB103Analysis_v1.0.0.md",
+      "note": "원문이 고정한 클론 수에서 전체 우도 최대화 문제를 유한한 유전자형별 최적화로 환원하고 모든 해와 비달성 경계를 판정했다. 같은 최대우도를 내는 서로 다른 두 클론 구조를 구성했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1003703",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1003703",
+    "note": "Source-based mathematical audit. See docs/TrackB103Analysis_v1.0.0.md. 원문이 고정한 클론 수에서 전체 우도 최대화 문제를 유한한 유전자형별 최적화로 환원하고 모든 해와 비달성 경계를 판정했다. 같은 최대우도를 내는 서로 다른 두 클론 구조를 구성했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "유한 변이 수·절편 수·주어진 클론 수, 정상 클론 0열과 정상 조직 혼입, 이형접합·이항 관측을 유지한다. 전체 우도의 전역해와 구별 가능한 유전자형·빈도의 범위, 해가 없는 경계까지 결정한다.",
+    "equations_checked": "πᵢⱼ=Σc Zᵢc Pcⱼ/2 | Xᵢⱼ∼Bin(Rᵢⱼ,πᵢⱼ) | L=∏ᵢΣz wᵢ(z;μ)Bᵢ(z;P)",
+    "source_sha256": "ffb01973cd8104559942f2fa99e013b2adb53f7b5fae7a6fad7cfbd995424e1b",
+    "finding": "식 (12)의 음수 분모와 식 (13)의 잠재 상태 기댓값 문제를 분리했다. 음의 기준값에 대한 정지 반례와 관측 우도 기반 보정식을 제시했다.",
+    "remaining": "",
+    "argument": "docs/TrackB103Analysis_v1.0.0.md",
+    "original_status": "open",
+    "supplement_sha256": {
+      "pcbi.1003703.e048.jpg": "91b859e8588cae04cd6ef8112c4e5ca809f5b6f90bc4cf9fbc362702155357ad",
+      "pcbi.1003703.e058.jpg": "3ee3d9fdcbb111c440956df9596837c9359d5c9df46e1d9ef1fc567e9a028655",
+      "pcbi.1003703.e074.jpg": "d508a757309ae1e5e804edac2ebbe3c5cec76fab8d0c22a832813280517c1cca",
+      "pcbi.1003703.e092.jpg": "d1e9c3e1f48666bf4a1d22b049ef3ef3f878b5a3de4c9b871146e728c60fb3fa",
+      "pcbi.1003703.e093.jpg": "a550c5da10c1b6c08842c929dd3487881483b8ac7883f9ad80b928593fc52f9d",
+      "pcbi.1003703.e106.jpg": "8101698e5a80a43eecfee69891f0ffb2ba43f9a454ac96877ce549b86a885409",
+      "pcbi.1003703.e108.jpg": "9da9758b2d4e6f473b4802542fef7b5e62cf75fbc8825e7e2f59f61bb0e94eeb",
+      "pcbi.1003703.e113.jpg": "3244fdd1c906c6ed13e22fa61d9085a4c88a7fa21aa4773c1a41c495aa67ef36",
+      "pcbi.1003703.e114.jpg": "91c4e02214edf22f51e701795120713b6fe1c8a309225e5ec4408cc929a8ea78",
+      "pcbi.1003703.e119.jpg": "c9d3a51eab6f323b037afefeb5c2a1ab430541e7e8134fa13c7fadbbd5247669",
+      "pcbi.1003703.e121.jpg": "6e92ba0a39c21f32043fda74bbd0ac5f1c395416c951abcdef37d79d37a5f8aa",
+      "pcbi.1003703.e127.jpg": "8f8701c7faf827e0323764dfa6051f5392f69b95b11a25ef482f7838b795b7ad",
+      "pcbi.1003703.e142.jpg": "3d9e34100df9fb41793dde6a9f5019a986e15c57c195d92275dcd5c4fee973de",
+      "pcbi.1003703.e152.jpg": "68814a7e3450d3b21100a6be5b39f5a5c2122e7be4d06eacbe2b08bd9c8e50cd",
+      "pcbi.1003703.e159.jpg": "cefec9abcf51c34e5a3eb014e0482dbb96377391a0842c4b58ba75cae1aeba72",
+      "pcbi.1003703.e165.jpg": "e6abc287964cd839d5175c1eb4eaed315b11b7319fe1acc9ff70ba5c5bb481f1",
+      "pcbi.1003703.e168.jpg": "57b2425bfdeb64867411708fce4605c1a0c80f7c7d7bb1eb9d6e08599e0857e9",
+      "pcbi.1003703.e180.jpg": "848f8130bab2f7110933fca977fc33552f08a80ac21a9ea8dc6f3db36b825f33",
+      "pcbi.1003703.e184.jpg": "0be7a5bc03a203a60bff812d28f4971b8b3679dbbd11a072ccd80f1f314c4032",
+      "pcbi.1003703.e224.jpg": "d73848d666d2375ce6a35477a4e1de666c9006a7da0a1d053b4844cc44e199d2",
+      "pcbi.1003703.e226.jpg": "1106be54cf40abf48ab9af08fa75d9689eef659d982332fdabed4dec4f0b4790",
+      "pcbi.1003703.e293.jpg": "0e10f5b45382df7ac660cc2903f37dc0c813c05356e7e26de04ba44f8c91ac7a"
+    }
+  }
+}

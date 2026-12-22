@@ -1,0 +1,128 @@
+{
+  "id": "varwalker-personalized-mutation-networ-nalpcbi1003460",
+  "title": "VarWalker: personalized mutation network analysis of putative cancer genes from next-generation sequencing data",
+  "title_ko": "암 돌연변이의 유전자 연결망 순위",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics",
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Peilin Jia & Zhongming Zhao (2014), VarWalker: personalized mutation network analysis of putative cancer genes from next-generation sequencing data, PLoS computational biology",
+    "authors": [
+      "Peilin Jia",
+      "Zhongming Zhao"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pcbi.1003460",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1003460",
+    "target_ref": "PLoS computational biology · PMID:24516372 · PMC3916227 · VarWalker, Methods steps 1–4, logit model and random walk with restart · Europe PMC 86회"
+  },
+  "biological_context": "A major challenge in interpreting the large volume of mutation data identified by next-generation sequencing (NGS) is to distinguish driver mutations from neutral passenger mutations to facilitate the identification of targetable genes and new drugs. Current approaches are primarily based on mutation frequencies of single-genes, which lack the power to detect infrequently mutated driver genes and ignore functional interconnection and regulation among…",
+  "biological_context_ko": "표본별 배경 변이 가중치와 열 정규화된 연결망, 재시작 확률 0.5, 정지 오차 10⁻⁶, 상위 10개 및 무작위 연결망 100개를 유지한다. 실제 원인 구별이 원래 목표다.",
+  "mathematical_statement": "A major challenge in interpreting the large volume of mutation data identified by next-generation sequencing (NGS) is to distinguish driver mutations from neutral passenger mutations to facilitate the identification of targetable genes and new drugs.",
+  "equations": [
+    "logit(π)=log(π/(1−π))",
+    "pₜ₊₁=(1−r)Wpₜ+rp₀",
+    "r=1/2"
+  ],
+  "open_question": "A major challenge in interpreting the large volume of mutation data identified by next-generation sequencing (NGS) is to distinguish driver mutations from neutral passenger mutations to facilitate the identification of targetable genes and new drugs.",
+  "open_question_ko": "표본별 배경 변이 가중치와 열 정규화된 연결망, 재시작 확률 0.5, 정지 오차 10⁻⁶, 상위 10개 및 무작위 연결망 100개를 유지한다. 실제 원인 구별이 원래 목표다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": walk 1 (1/2) 1 1 = 1 := by norm_num [walk]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PassengerRestartScores.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PassengerRestartScores.lean"
+    ],
+    "certificate_script": "certificates/varwalker-personalized-mutation-networ-nalpcbi1003460/verify.py",
+    "certificate_json": "certificates/varwalker-personalized-mutation-networ-nalpcbi1003460/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A major challenge in interpreting the large volume of mutation data identified by next-generation sequencing (NGS) is to distinguish driver mutations from neutral passenger mutatio",
+      "label_ko": "암 돌연변이의 유전자 연결망 순위",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB103Analysis_v1.0.0.md",
+      "note": "재시작 보행이 유일한 순위 점수로 수렴함을 보이고 상위 10개가 수치 오차에도 바뀌지 않는 조건을 계산했다. 무작위 비교와 발암 원인 식별을 분리했다. 남은 범위는 개별 암 환자의 배경 확률 적합과 연결망 무작위화의 타당성, 실제 원인 유전자와 동반 변이의 구별은 남아 있다."
+    },
+    {
+      "id": "proof103",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "확률합 보존, 기하급수적으로 감소하는 오차 상한, 잔차에서의 오차 한계, 순위 분리와 유의성 문턱",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PassengerRestartScores.lean",
+      "note": "확률합 보존, 기하급수적으로 감소하는 오차 상한, 잔차에서의 오차 한계, 순위 분리와 유의성 문턱"
+    },
+    {
+      "id": "certificate103",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "비대칭 열 정규화 예, 정확한 고정점, 양 끝 재시작률, 기하급수와 경험적 빈도",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/varwalker-personalized-mutation-networ-nalpcbi1003460/certificate.json",
+      "note": "비대칭 열 정규화 예, 정확한 고정점, 양 끝 재시작률, 기하급수와 경험적 빈도"
+    },
+    {
+      "id": "argument103",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "재시작 보행이 유일한 순위 점수로 수렴함을 보이고 상위 10개가 수치 오차에도 바뀌지 않는 조건을 계산했다. 무작위 비교와 발암 원인 식별을 분리했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB103Analysis_v1.0.0.md",
+      "note": "재시작 보행이 유일한 순위 점수로 수렴함을 보이고 상위 10개가 수치 오차에도 바뀌지 않는 조건을 계산했다. 무작위 비교와 발암 원인 식별을 분리했다."
+    },
+    {
+      "id": "open103",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "개별 암 환자의 배경 확률 적합과 연결망 무작위화의 타당성, 실제 원인 유전자와 동반 변이의 구별은 남아 있다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개별 암 환자의 배경 확률 적합과 연결망 무작위화의 타당성, 실제 원인 유전자와 동반 변이의 구별은 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1003460",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1003460",
+    "note": "Source-based mathematical audit. See docs/TrackB103Analysis_v1.0.0.md. 재시작 보행이 유일한 순위 점수로 수렴함을 보이고 상위 10개가 수치 오차에도 바뀌지 않는 조건을 계산했다. 무작위 비교와 발암 원인 식별을 분리했다."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "표본별 배경 변이 가중치와 열 정규화된 연결망, 재시작 확률 0.5, 정지 오차 10⁻⁶, 상위 10개 및 무작위 연결망 100개를 유지한다. 실제 원인 구별이 원래 목표다.",
+    "equations_checked": "logit(π)=log(π/(1−π)) | pₜ₊₁=(1−r)Wpₜ+rp₀ | r=1/2",
+    "source_sha256": "6e1fbd6eaad8cb443ac7241bc3bae22d43cff1b56e805fbcb4020e8a8301ccf9",
+    "finding": "열 정규화와 왼쪽 행렬 곱은 일치한다. 수렴 기준의 벡터 노름은 명시되지 않아 노름에 따른 경계를 분리했다.",
+    "remaining": "개별 암 환자의 배경 확률 적합과 연결망 무작위화의 타당성, 실제 원인 유전자와 동반 변이의 구별은 남아 있다.",
+    "argument": "docs/TrackB103Analysis_v1.0.0.md",
+    "original_status": "open",
+    "supplement_sha256": {
+      "pcbi.1003460.e001.jpg": "7fa95cc59a6b3f6c4bd1bd1f1ed361644c088f340850da6165d0ae83dbbbcaf9",
+      "pcbi.1003460.e004.jpg": "a52b1d5300253beda8527960c608ff25315b36c08f1f57431c27673754b10cfd"
+    }
+  }
+}

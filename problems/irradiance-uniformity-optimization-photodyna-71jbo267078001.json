@@ -1,0 +1,113 @@
+{
+  "id": "irradiance-uniformity-optimization-photodyna-71jbo267078001",
+  "title": "Irradiance uniformity optimization for a photodynamic therapy treatment device with 3D scanner",
+  "title_ko": "피부 병변의 모양에 맞춘 광원 세기 최적화",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Wang X et al. (2021), Irradiance uniformity optimization for a photodynamic therapy treatment device with 3D scanner, Journal of biomedical optics",
+    "authors": [
+      "Wang X",
+      "Kang WR",
+      "Hu XM",
+      "Li Q"
+    ],
+    "year": 2021,
+    "doi": "10.1117/1.jbo.26.7.078001",
+    "arxiv": null,
+    "url": "https://doi.org/10.1117/1.jbo.26.7.078001",
+    "target_ref": "Journal of biomedical optics · PMID:34269014 · PMC8280363 · Eqs. (1)–(6), Light Intensity Matrix, Figs. 3–6 and angle experiments · Europe PMC 2회"
+  },
+  "biological_context": "Significance The light dose in photodynamic therapy (PDT) has a considerable influence on its treatment effect, and irradiance uniformity is an issue of much concern for researchers. However, achieving intelligent and personalized dosimetry adjustments remains a challenge for current PDT instruments.",
+  "biological_context_ko": "환자별 3차원 표면과 각도·거리에서 225개 광원과 50개 대표점의 제한 최소제곱 문제를 푼다. 원문의 광원 상하한, 목표와 상한, 도달 불가·동점 및 실제 점별 균일성까지 구분한다.",
+  "mathematical_statement": "Aim To meet the requirements of intelligent and personalized dosimetry adjustments for the light dose on an irregular surface, a new PDT device with its optimal control method is proposed. Approach This research introduces a new PDT device that includes a 3D scanner, a light-emitting diode (LED) array, and a computer.",
+  "equations": [
+    "Aⱼᵢ=cos θⱼᵢ (cos φⱼᵢ)^mᵢ/rⱼᵢ²",
+    "mᵢ=−log 2/log(cos ψᵢ)",
+    "min ℓ≤x≤h ‖Ax−t‖²/2"
+  ],
+  "open_question": "However, achieving intelligent and personalized dosimetry adjustments remains a challenge for current PDT instruments.",
+  "open_question_ko": "환자별 3차원 표면과 각도·거리에서 225개 광원과 50개 대표점의 제한 최소제곱 문제를 푼다. 원문의 광원 상하한, 목표와 상한, 도달 불가·동점 및 실제 점별 균일성까지 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ": energy (fun _ : Fin 50 => (0:ℝ)) = 0 := by simp [energy]"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LesionPanelProjection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LesionPanelProjection.lean"
+    ],
+    "certificate_script": "certificates/irradiance-uniformity-optimization-photodyna-71jbo267078001/verify.py",
+    "certificate_json": "certificates/irradiance-uniformity-optimization-photodyna-71jbo267078001/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, achieving intelligent and personalized dosimetry adjustments remains a challenge for current PDT instruments.",
+      "label_ko": "피부 병변의 모양에 맞춘 광원 세기 최적화",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB103Analysis_v1.0.0.md",
+      "note": "광원 수와 환자별 형상 행렬의 계수에 상관없이 제한 최소제곱의 모든 해를 판정하는 필요충분조건을 제시했다. 목표 조도 달성 가능성과 상한 위반도 각각 판정한다."
+    },
+    {
+      "id": "proof103",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "임의 유한 관측에 대한 에너지 전개, 방향 미분 조건의 필요성과 충분성, 투영 출력의 유일성, 상한 반례 및 보정 최솟값, 표 2 대조",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LesionPanelProjection.lean",
+      "note": "임의 유한 관측에 대한 에너지 전개, 방향 미분 조건의 필요성과 충분성, 투영 출력의 유일성, 상한 반례 및 보정 최솟값, 표 2 대조"
+    },
+    {
+      "id": "certificate103",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "다중 행렬의 전개, 완전 도달·중복 광원·불가능 예, 상한 위반과 보정 및 거리 변화",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/irradiance-uniformity-optimization-photodyna-71jbo267078001/certificate.json",
+      "note": "다중 행렬의 전개, 완전 도달·중복 광원·불가능 예, 상한 위반과 보정 및 거리 변화"
+    },
+    {
+      "id": "argument103",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "광원 수와 환자별 형상 행렬의 계수에 상관없이 제한 최소제곱의 모든 해를 판정하는 필요충분조건을 제시했다. 목표 조도 달성 가능성과 상한 위반도 각각 판정한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB103Analysis_v1.0.0.md",
+      "note": "광원 수와 환자별 형상 행렬의 계수에 상관없이 제한 최소제곱의 모든 해를 판정하는 필요충분조건을 제시했다. 목표 조도 달성 가능성과 상한 위반도 각각 판정한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1117/1.jbo.26.7.078001",
+    "upstream_url": "https://doi.org/10.1117/1.jbo.26.7.078001",
+    "note": "Source-based mathematical audit. See docs/TrackB103Analysis_v1.0.0.md. 광원 수와 환자별 형상 행렬의 계수에 상관없이 제한 최소제곱의 모든 해를 판정하는 필요충분조건을 제시했다. 목표 조도 달성 가능성과 상한 위반도 각각 판정한다."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "환자별 3차원 표면과 각도·거리에서 225개 광원과 50개 대표점의 제한 최소제곱 문제를 푼다. 원문의 광원 상하한, 목표와 상한, 도달 불가·동점 및 실제 점별 균일성까지 구분한다.",
+    "equations_checked": "Aⱼᵢ=cos θⱼᵢ (cos φⱼᵢ)^mᵢ/rⱼᵢ² | mᵢ=−log 2/log(cos ψᵢ) | min ℓ≤x≤h ‖Ax−t‖²/2",
+    "source_sha256": "8d0509f89cbf361df8030dfcb881bbec497c1316bf7da3ded55d7cd00604b044",
+    "finding": "회전 비교의 본문은 110 mm, 표 2는 100 mm로 다르다. 설정을 혼용하지 않았다. 표 2의 실제 증가 폭은 9.50∼15.07%p다.",
+    "remaining": "",
+    "argument": "docs/TrackB103Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}
