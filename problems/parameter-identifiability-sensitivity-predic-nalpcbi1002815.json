@@ -1,0 +1,150 @@
+{
+  "id": "parameter-identifiability-sensitivity-predic-nalpcbi1002815",
+  "title": "Parameter identifiability and sensitivity analysis predict targets for enhancement of STAT1 activity in pancreatic cancer and stellate cells",
+  "title_ko": "췌장 별세포와 췌장암 세포의 신호 반응 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Rateitschak K et al. (2012), Parameter identifiability and sensitivity analysis predict targets for enhancement of STAT1 activity in pancreatic cancer and stellate cells, PLoS computational biology",
+    "authors": [
+      "Rateitschak K",
+      "Winter F",
+      "Lange F",
+      "Jaster R",
+      "Wolkenhauer O"
+    ],
+    "year": 2012,
+    "doi": "10.1371/journal.pcbi.1002815",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1002815",
+    "target_ref": "PLoS computational biology · PMID:23284277 · PMC3527226 · Eqs. (1)–(3), Figs. 3–4 and 7"
+  },
+  "biological_context": "The present work exemplifies how parameter identifiability analysis can be used to gain insights into differences in experimental systems and how uncertainty in parameter estimates can be handled. The case study, presented here, investigates interferon-gamma (IFNγ) induced STAT1 signalling in two cell types that play a key role in pancreatic cancer development: pancreatic stellate and cancer cells.",
+  "biological_context_ko": "그림 3·4에서 최적 추정치가 열 배 넘게 다르고 신뢰구간이 떨어져 있어도 허용되는 모든 쌍의 차이가 열 배를 넘는다고 보장할 수 없다. 식 (1)–(3) 자체의 오식은 확인되지 않았다.",
+  "mathematical_statement": "The present work exemplifies how parameter identifiability analysis can be used to gain insights into differences in experimental systems and how uncertainty in parameter estimates can be handled. We combined time-course experiments with mathematical modelling to focus on the common situation in which variations between profiles of experimental time series, from different cell types, are observed.",
+  "equations": [
+    "χ²=Σᵢⱼ((yᵢⱼ−xᵢⱼ)/σᵢⱼ)², χ²(θ)−χ²(best)<Δα"
+  ],
+  "open_question": "The present work exemplifies how parameter identifiability analysis can be used to gain insights into differences in experimental systems and how uncertainty in parameter estimates can be handled.",
+  "open_question_ko": "서로 다른 시간 반응에서 두 세포의 매개변수 차이를 추정 오차와 어떻게 구별하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "가중치가 모두 1이고 중심이 1,12인 두 손실의 공통 최소점은 6.5이고 손실 합은 60.5다. 각 허용 오차를 4로 놓으면 2와 11은 허용되는 추정값이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StellateProfilePenalty.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StellateProfilePenalty.lean"
+    ],
+    "certificate_script": "certificates/parameter-identifiability-sensitivity-predic-nalpcbi1002815/verify.py",
+    "certificate_json": "certificates/parameter-identifiability-sensitivity-predic-nalpcbi1002815/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The present work exemplifies how parameter identifiability analysis can be used to gain insights into differences in experimental systems and how uncertainty in parameter estimates can be handled.",
+      "label_ko": "서로 다른 시간 반응에서 두 세포의 매개변수 차이를 추정 오차와 어떻게 구별하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "그림 3·4에서 최적 추정치가 열 배 넘게 다르고 신뢰구간이 떨어져 있어도 허용되는 모든 쌍의 차이가 열 배를 넘는다고 보장할 수 없다. 식 (1)–(3) 자체의 오식은 확인되지 않았다. 전체 시간 자료에서 비선형 손실의 하한과 구간 끝을 독립 재현하고 두 세포군에서 구별 가능한 매개변수와 핵 유입의 원인을 확정하는 작업이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "StellateProfilePenalty",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StellateProfilePenalty.lean",
+      "note": "두 이차 손실의 완전제곱 분해와 공통값의 존재 필요충분조건, 비음수인 일반 손실에서 신뢰집합 분리의 함의 및 열 배 해석의 반례."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/parameter-identifiability-sensitivity-predic-nalpcbi1002815/verify.py",
+      "note": "공통값에서의 손실 증가, 도함수, 예시와 곱으로만 관측되는 두 인자의 재척도 불변성 및 야코비 행렬식."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "그림 3·4에서 최적 추정치가 열 배 넘게 다르고 신뢰구간이 떨어져 있어도 허용되는 모든 쌍의 차이가 열 배를 넘는다고 보장할 수 없다. 식 (1)–(3) 자체의 오식은 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 시간 자료에서 비선형 손실의 하한과 구간 끝을 독립 재현하고 두 세포군에서 구별 가능한 매개변수와 핵 유입의 원인을 확정하는 작업이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1002815",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1002815",
+    "note": "그림 3·4에서 최적 추정치가 열 배 넘게 다르고 신뢰구간이 떨어져 있어도 허용되는 모든 쌍의 차이가 열 배를 넘는다고 보장할 수 없다. 식 (1)–(3) 자체의 오식은 확인되지 않았다. 전체 시간 자료에서 비선형 손실의 하한과 구간 끝을 독립 재현하고 두 세포군에서 구별 가능한 매개변수와 핵 유입의 원인을 확정하는 작업이 남는다. docs/TrackB88Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Rateitschak K et al. (2012), Parameter identifiability and sensitivity analysis predict targets for enhancement of STAT1 activity in pancreatic cancer and stellate cells, PLoS computational biology",
+      "authors": [
+        "Rateitschak K",
+        "Winter F",
+        "Lange F",
+        "Jaster R",
+        "Wolkenhauer O"
+      ],
+      "year": 2012,
+      "doi": "10.1371/journal.pcbi.1002815",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1002815",
+      "target_ref": "PLoS computational biology · PMID:23284277"
+    },
+    "original_question": "The present work exemplifies how parameter identifiability analysis can be used to gain insights into differences in experimental systems and how uncertainty in parameter estimates can be handled.",
+    "original_statement": "The present work exemplifies how parameter identifiability analysis can be used to gain insights into differences in experimental systems and how uncertainty in parameter estimates can be handled. We combined time-course experiments with mathematical modelling to focus on the common situation in which variations between profiles of experimental time series, from different cell types, are observed.",
+    "location": "PMC3527226 · Eqs. (1)–(3), Figs. 3–4 and 7",
+    "scope": "STAT1 반응의 두 세포군별 적합, 신뢰영역의 열린 경계와 결합 추정, 관측되지 않은 변수와 상관성을 포함한다.",
+    "original_record_sha256": "fa2eaa680e6daa7cda9dbbe7cbbe9b0aaedf56b658e7a89a8b71462786c6cd97",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3527226/",
+    "source_sha256": "8291e585c48a61e8c646f716c14a0ef8d30dc397f4a59b0325ad00127a13858b",
+    "impact": {
+      "citations": 11,
+      "rcr": 0.2740491148535566,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=23284277"
+    },
+    "analysis": "docs/TrackB88Analysis_v1.0.0.md",
+    "remaining": "전체 시간 자료에서 비선형 손실의 하한과 구간 끝을 독립 재현하고 두 세포군에서 구별 가능한 매개변수와 핵 유입의 원인을 확정하는 작업이 남는다.",
+    "formal_scope": "두 이차 손실의 완전제곱 분해와 공통값의 존재 필요충분조건, 비음수인 일반 손실에서 신뢰집합 분리의 함의 및 열 배 해석의 반례.",
+    "certificate_scope": "공통값에서의 손실 증가, 도함수, 예시와 곱으로만 관측되는 두 인자의 재척도 불변성 및 야코비 행렬식.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "각 세포군에서 다른 매개변수를 자유롭게 바꾸고 관심 매개변수만 z로 고정했을 때의 최소 손실 증가분을 Pᵢ(z)라 하자. 최솟값이 없으면 하한을 쓰고 불가능한 z에는 무한대를 둔다. 두 군의 나머지 매개변수가 독립적으로 선택될 때 공통값을 강제한 손실 증가의 하한은 inf_z(P₁+P₂)다. 하한보다 큰 값에는 그 차이의 일부만큼 가까운 z와 각 군의 매개변수를 순차 선택할 수 있으므로 엄격한 허용치 t 미만의 해가 존재할 필요충분조건은 이 하한이 t보다 작다는 것이다. 등호에서는 허용되지 않는다. 각 한계가 t 이상이고 두 허용집합이 만나지 않으면 비음수성으로 공통 해가 없다. 반대 방향은 일반적으로 성립하지 않는다. 가중치 1, 중심 1과 3, t=2에서 두 개별 집합은 2를 포함해도 합의 최솟값이 정확히 2다. 양의 가중치 u,v와 중심 a,b에서 이 값은 uv(a−b)²/(u+v)이고 공통점은 (ua+vb)/(u+v)다. 별개 예에서 중심 1과 12, 한계 4, 양수 영역의 두 집합은 분리되지만 허용값 2와 11의 비는 5.5다. 원문의 수용체 활성·핵 유입 최적 추정치에 대한 관찰과 모순되지 않는다. 그림 7의 역상관을 해석할 때도 같은 주의가 필요하다. 관측이 두 변수 곱에만 의존하면 각 변수에 대한 민감도가 커도 한쪽을 늘리고 다른 쪽을 같은 배율로 줄이는 변화를 구별하지 못한다. 이는 상관의 예시이고 원래 신호계가 정확한 곱 모형이라는 가정은 하지 않았다."
+  }
+}

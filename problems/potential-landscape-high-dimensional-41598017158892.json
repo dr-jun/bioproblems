@@ -1,0 +1,148 @@
+{
+  "id": "potential-landscape-high-dimensional-41598017158892",
+  "title": "Potential landscape of high dimensional nonlinear stochastic dynamics with large noise",
+  "title_ko": "전립선암 세포 상태의 안정성과 점유 확률",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Ying Tang et al. (2017), Potential landscape of high dimensional nonlinear stochastic dynamics with large noise, Scientific reports",
+    "authors": [
+      "Ying Tang",
+      "Ruoshi Yuan",
+      "Gaowei Wang",
+      "Xiaomei Zhu",
+      "Ping Ao"
+    ],
+    "year": 2017,
+    "doi": "10.1038/s41598-017-15889-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-017-15889-2",
+    "target_ref": "Scientific reports · PMID:29150680 · PMC5693902 · Eqs. (3)–(7), (9)–(18), Figs. 2–3"
+  },
+  "biological_context": "Quantifying stochastic processes is essential to understand many natural phenomena, particularly in biology, including the cell-fate decision in developmental processes as well as the genesis and progression of cancers. While various attempts have been made to construct potential landscape in high dimensional systems and to estimate transition rates, they are practically limited to the cases where either noise is small or detailed balance condition holds.",
+  "biological_context_ko": "식 (15)가 주는 두 점의 밀도비가 1이어도 두 상태 영역의 확률비는 2가 될 수 있다. 식 자체의 오류는 없으며 밀도와 집단 비율을 구별해야 한다.",
+  "mathematical_statement": "Quantifying stochastic processes is essential to understand many natural phenomena, particularly in biology, including the cell-fate decision in developmental processes as well as the genesis and progression of cancers.",
+  "equations": [
+    "f=−(D+Q)∇φ, ρₜ=div((D+Q)(ρ∇φ+ε∇ρ))"
+  ],
+  "open_question": "A general and practical approach to investigate real-world nonequilibrium systems, which are typically high-dimensional and subject to large multiplicative noise and the breakdown of detailed balance, remains elusive.",
+  "open_question_ko": "상세균형이 깨지고 잡음의 크기가 상태에 따라 달라지는 고차원 계의 상태와 전이를 어떻게 정량화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "왼쪽 중심 −1과 오른쪽 중심 2에서 잠재함수 값이 0으로 같고 경계점 0에서 값은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProstateBasinMass.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProstateBasinMass.lean"
+    ],
+    "certificate_script": "certificates/potential-landscape-high-dimensional-41598017158892/verify.py",
+    "certificate_json": "certificates/potential-landscape-high-dimensional-41598017158892/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A general and practical approach to investigate real-world nonequilibrium systems, which are typically high-dimensional and subject to large multiplicative noise and the breakdown of detailed balance, remains elusive.",
+      "label_ko": "상세균형이 깨지고 잡음의 크기가 상태에 따라 달라지는 고차원 계의 상태와 전이를 어떻게 정량화하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "식 (15)가 주는 두 점의 밀도비가 1이어도 두 상태 영역의 확률비는 2가 될 수 있다. 식 자체의 오류는 없으며 밀도와 집단 비율을 구별해야 한다. 일반 확산의 전역 표현과 유한 잡음 전이율의 오차 한계, 원문의 안정점 10개 중 선택한 네 표현형과 안장점 사이의 실제 최적 경로가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ProstateBasinMass",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProstateBasinMass.lean",
+      "note": "서로 폭이 다른 두 우물의 좌표 항등식과 질량비 산술, 반대칭 항 소거와 에너지 소산, 전이 작용의 성분별 제곱차 항등식."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/potential-landscape-high-dimensional-41598017158892/verify.py",
+      "note": "경계의 함수값과 도함수, 좌표 변환의 배율, 정상 플럭스, 2차원 비등방 확산의 소산과 전이 작용 차이."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "식 (15)가 주는 두 점의 밀도비가 1이어도 두 상태 영역의 확률비는 2가 될 수 있다. 식 자체의 오류는 없으며 밀도와 집단 비율을 구별해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "일반 확산의 전역 표현과 유한 잡음 전이율의 오차 한계, 원문의 안정점 10개 중 선택한 네 표현형과 안장점 사이의 실제 최적 경로가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-017-15889-2",
+    "upstream_url": "https://doi.org/10.1038/s41598-017-15889-2",
+    "note": "식 (15)가 주는 두 점의 밀도비가 1이어도 두 상태 영역의 확률비는 2가 될 수 있다. 식 자체의 오류는 없으며 밀도와 집단 비율을 구별해야 한다. 일반 확산의 전역 표현과 유한 잡음 전이율의 오차 한계, 원문의 안정점 10개 중 선택한 네 표현형과 안장점 사이의 실제 최적 경로가 남는다. docs/TrackB88Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ying Tang et al. (2017), Potential landscape of high dimensional nonlinear stochastic dynamics with large noise, Scientific reports",
+      "authors": [
+        "Ying Tang",
+        "Ruoshi Yuan",
+        "Gaowei Wang",
+        "Xiaomei Zhu",
+        "Ping Ao"
+      ],
+      "year": 2017,
+      "doi": "10.1038/s41598-017-15889-2",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-017-15889-2",
+      "target_ref": "Scientific reports · PMID:29150680"
+    },
+    "original_question": "A general and practical approach to investigate real-world nonequilibrium systems, which are typically high-dimensional and subject to large multiplicative noise and the breakdown of detailed balance, remains elusive.",
+    "original_statement": "Quantifying stochastic processes is essential to understand many natural phenomena, particularly in biology, including the cell-fate decision in developmental processes as well as the genesis and progression of cancers.",
+    "location": "PMC5693902 · Eqs. (3)–(7), (9)–(18), Figs. 2–3",
+    "scope": "38변수 계의 네 표현형과 일반 이론, 점별 밀도·영역 확률·전이 작용을 구분하고 잡음이 유한한 경우를 포함한다.",
+    "original_record_sha256": "fe7923e45b6e18c79f6efe8440aac5ee10e5b5b3c27e46224340642193dff913",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693902/",
+    "source_sha256": "823cdfb5696265ad65427c2ba8db871eb7684e2540b78b5d1c9a48f9cebf2da8",
+    "impact": {
+      "citations": 17,
+      "rcr": 0.45329493738791754,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29150680"
+    },
+    "analysis": "docs/TrackB88Analysis_v1.0.0.md",
+    "remaining": "일반 확산의 전역 표현과 유한 잡음 전이율의 오차 한계, 원문의 안정점 10개 중 선택한 네 표현형과 안장점 사이의 실제 최적 경로가 남는다.",
+    "formal_scope": "서로 폭이 다른 두 우물의 좌표 항등식과 질량비 산술, 반대칭 항 소거와 에너지 소산, 전이 작용의 성분별 제곱차 항등식.",
+    "certificate_scope": "경계의 함수값과 도함수, 좌표 변환의 배율, 정상 플럭스, 2차원 비등방 확산의 소산과 전이 작용 차이.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "대칭 양의 준정부호 D와 반대칭 Q에 대해 결정론적 경로에서 dφ/dt=−∇φᵀD∇φ≤0이다. ε>0이고 적분 가능하면 exp(−φ/ε)를 정규화한 밀도는 식 (5)의 괄호 안을 0으로 만들어 영유속 경계에서도 정상해다. 이 식만으로 정상해의 유일성까지 얻지는 않는다. 한 축에 x≤0에서 (x²−1)², x>0에서 ((x/2)²−1)²인 연속 미분 가능한 함수를 놓는다. 원점 양측의 도함수가 0이라 경계에서 플럭스가 이어진다. 양의 반축에서 x=2u를 대입하면 같은 깊이의 음의 반축에 비해 적분이 정확히 두 배다. 나머지 37개 축에 제곱합을 더해도 적분의 공통 인자는 소거된다. 첫 축의 확산을 1+x²/(1+x²), 나머지를 1로 놓고 두 보조축 사이에 상수 반대칭 결합을 넣어도 결정론적으로 두 반공간이 보존되고 이 정상 확률비는 모든 ε>0에서 유지된다. 또 D가 양의 정부호이면 잡음 보정이 사라진 식 (9)의 제곱항에서 속도 v와 g=∇φ에 대해 v+(D+Q)g와 v−(D−Q)g의 D⁻¹ 가중 제곱차는 4vᵀg다. 적분하면 장벽 하한이 나오지만 등호에는 나머지 작용이 0인 연결 경로나 그 극한이 필요하다. 유한 잡음에서 보정항은 그대로 남는다. 특히 D가 양의 정부호인 전역 표현은 비정상 주기궤도를 허용하지 않는다. 한 주기의 음이 아닌 소산 적분이 0이면 연속성으로 g가 궤도 전체에서 0이어야 하기 때문이다. 이 예시는 원문 38변수 수치 결과를 재현했다는 의미가 없다."
+  }
+}

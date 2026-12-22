@@ -1,0 +1,148 @@
+{
+  "id": "p53-pulse-modulation-differentially-252msb20188685",
+  "title": "p53 pulse modulation differentially regulates target gene promoters to regulate cell fate decisions",
+  "title_ko": "암세포가 p53 신호의 세기와 길이를 읽는 방식",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Marie D Harton et al. (2019), p53 pulse modulation differentially regulates target gene promoters to regulate cell fate decisions, Molecular systems biology",
+    "authors": [
+      "Marie D Harton",
+      "Woo Seuk Koh",
+      "Amie D Bunker",
+      "Abhyudai Singh",
+      "Eric Batchelor"
+    ],
+    "year": 2019,
+    "doi": "10.15252/msb.20188685",
+    "arxiv": null,
+    "url": "https://doi.org/10.15252/msb.20188685",
+    "target_ref": "Molecular systems biology · PMID:31556489 · PMC6761572 · Fig. 3 and delayed Hill transcription model in Methods"
+  },
+  "biological_context": "The p53 tumor suppressor regulates distinct responses to cellular stresses. Although different stresses generate different p53 dynamics, the mechanisms by which cells decode p53 dynamics to differentially regulate target genes are not well understood.",
+  "biological_context_ko": "그림 3의 적합식에는 신호가 2와 3 사이일 때 양의 교차점이 정확히 하나 있다. 이 값은 두 반응의 반최대 농도 407과 490보다 훨씬 작다. 식의 오식은 확인되지 않았으며 작은 신호의 순위는 모형 외삽이다.",
+  "mathematical_statement": "Although different stresses generate different p53 dynamics, the mechanisms by which cells decode p53 dynamics to differentially regulate target genes are not well understood.",
+  "equations": [
+    "y′=k p(t−τ)^h/(K^h+p(t−τ)^h)−γy"
+  ],
+  "open_question": "Although different stresses generate different p53 dynamics, the mechanisms by which cells decode p53 dynamics to differentially regulate target genes are not well understood.",
+  "open_question_ko": "스트레스에 따른 p53 시간 패턴이 표적 유전자별 반응 차이를 어떻게 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "그림 3의 계수에서 p53 신호가 2일 때와 3일 때 두 생성률의 대소관계가 바뀐다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/P53PulseDecoder.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/P53PulseDecoder.lean"
+    ],
+    "certificate_script": "certificates/p53-pulse-modulation-differentially-252msb20188685/verify.py",
+    "certificate_json": "certificates/p53-pulse-modulation-differentially-252msb20188685/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although different stresses generate different p53 dynamics, the mechanisms by which cells decode p53 dynamics to differentially regulate target genes are not well understood.",
+      "label_ko": "스트레스에 따른 p53 시간 패턴이 표적 유전자별 반응 차이를 어떻게 만드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "그림 3의 적합식에는 신호가 2와 3 사이일 때 양의 교차점이 정확히 하나 있다. 이 값은 두 반응의 반최대 농도 407과 490보다 훨씬 작다. 식의 오식은 확인되지 않았으며 작은 신호의 순위는 모형 외삽이다. 두 번째 자극에 둔감해지는 현상, 세포별 이질성, 지연 차이와 실제 스트레스별 전사 반응까지 한 기전으로 설명하는 문제가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "P53PulseDecoder",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/P53PulseDecoder.lean",
+      "note": "제곱근 변수로 바꾼 교차식, 단조성 및 양의 근의 존재·유일성, 양끝의 정확한 정수 부등식, 한 주기 뒤 편차의 곱셈식."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/p53-pulse-modulation-differentially-252msb20188685/verify.py",
+      "note": "두 생성률 차이의 분자, 교차 구간, 반복 자극의 고정점과 수축률, 자극 시간 양끝 및 주기 적분."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "그림 3의 적합식에는 신호가 2와 3 사이일 때 양의 교차점이 정확히 하나 있다. 이 값은 두 반응의 반최대 농도 407과 490보다 훨씬 작다. 식의 오식은 확인되지 않았으며 작은 신호의 순위는 모형 외삽이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 번째 자극에 둔감해지는 현상, 세포별 이질성, 지연 차이와 실제 스트레스별 전사 반응까지 한 기전으로 설명하는 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.15252/msb.20188685",
+    "upstream_url": "https://doi.org/10.15252/msb.20188685",
+    "note": "그림 3의 적합식에는 신호가 2와 3 사이일 때 양의 교차점이 정확히 하나 있다. 이 값은 두 반응의 반최대 농도 407과 490보다 훨씬 작다. 식의 오식은 확인되지 않았으며 작은 신호의 순위는 모형 외삽이다. 두 번째 자극에 둔감해지는 현상, 세포별 이질성, 지연 차이와 실제 스트레스별 전사 반응까지 한 기전으로 설명하는 문제가 남는다. docs/TrackB88Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Marie D Harton et al. (2019), p53 pulse modulation differentially regulates target gene promoters to regulate cell fate decisions, Molecular systems biology",
+      "authors": [
+        "Marie D Harton",
+        "Woo Seuk Koh",
+        "Amie D Bunker",
+        "Abhyudai Singh",
+        "Eric Batchelor"
+      ],
+      "year": 2019,
+      "doi": "10.15252/msb.20188685",
+      "arxiv": null,
+      "url": "https://doi.org/10.15252/msb.20188685",
+      "target_ref": "Molecular systems biology · PMID:31556489"
+    },
+    "original_question": "Although different stresses generate different p53 dynamics, the mechanisms by which cells decode p53 dynamics to differentially regulate target genes are not well understood.",
+    "original_statement": "Although different stresses generate different p53 dynamics, the mechanisms by which cells decode p53 dynamics to differentially regulate target genes are not well understood.",
+    "location": "PMC6761572 · Fig. 3 and delayed Hill transcription model in Methods",
+    "scope": "MDM2와 CDKN1A의 Hill 계수와 지연, 분해율, 맥동의 높이·폭·빈도, 측정된 세포 반응을 구분한다.",
+    "original_record_sha256": "e523480e00e7fb5fd6c09ccda998ae75051bda1871af894b92ef6b3f1807023b",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6761572/",
+    "source_sha256": "5df034589713c5174208527c66f12b42fba5ea001c20f0abac5c9bcf9db52c4f",
+    "impact": {
+      "citations": 37,
+      "rcr": 1.0829236129952415,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=31556489"
+    },
+    "analysis": "docs/TrackB88Analysis_v1.0.0.md",
+    "remaining": "두 번째 자극에 둔감해지는 현상, 세포별 이질성, 지연 차이와 실제 스트레스별 전사 반응까지 한 기전으로 설명하는 문제가 남는다.",
+    "formal_scope": "제곱근 변수로 바꾼 교차식, 단조성 및 양의 근의 존재·유일성, 양끝의 정확한 정수 부등식, 한 주기 뒤 편차의 곱셈식.",
+    "certificate_scope": "두 생성률 차이의 분자, 교차 구간, 반복 자극의 고정점과 수축률, 자극 시간 양끝 및 주기 적분.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "동일한 지연 후 신호 p에서 두 생성률을 비교한다. x=√p, a=407⁷√407, b=490⁷이라 쓰면 MDM2 생성률에서 CDKN1A 생성률을 뺀 값의 분자는 x¹⁴(95x¹⁵+135bx−40a)다. p=0이면 두 값이 모두 0이다. 괄호는 음수에서 시작해 엄격히 증가하고 양수가 된다. p가 양수일 때 양변을 제곱해 p(95p⁷+135b)²와 1600·407¹⁵를 비교하면 2에서 전자가 작고 3에서 크다. 각 시점의 실제 출력은 지연된 생성률 A(s)를 사용해 y(0)exp(−γt)+∫₀ᵗexp(−γ(t−s))A(s)ds로 얻는다. γ>0인 이상적인 사각 자극에서 주기를 T>0, 폭을 0≤w≤T, 켜진 동안 생성률을 k, 꺼지면 0으로 놓으면 u=exp(−γw), v=exp(−γ(T−w))다. 자극 종료 값은 매 주기 uv배에 k(1−u)/γ를 더한 값으로 바뀐다. uv<1이므로 유일한 주기 해의 최고값은 k(1−u)/(γ(1−uv)), 최저값은 그 v배이고 평균은 kw/(γT)다. 폭이 0이면 모두 0이고 T이면 모두 k/γ다. 고정 지연은 주기 해의 위상만 옮긴다. 원문이 첫 15시간 분석에서 채택한 γ=0 근사에서는 주기 증가량이 kw이고 이것이 양수이면 주기 정상해가 없다. kw=0이면 초기값이 유지된다. 이 구분이 있어야 짧은 구간의 무분해 근사와 장기 반복 예측이 섞이지 않는다."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "development-multiphase-perfusion-model-s427570220150x",
+  "title": "Development of a multiphase perfusion model for biomimetic reduced-order dense tumors",
+  "title_ko": "혈관 구멍 크기에 따른 고형암의 혈장 유입 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Mohammad Mehedi Hasan Akash et al. (2023), Development of a multiphase perfusion model for biomimetic reduced-order dense tumors, Experimental and computational multiphase flow",
+    "authors": [
+      "Mohammad Mehedi Hasan Akash",
+      "Nilotpal Chakraborty",
+      "Jiyan Mohammad",
+      "Katie Reindl",
+      "Saikat Basu"
+    ],
+    "year": 2023,
+    "doi": "10.1007/s42757-022-0150-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s42757-022-0150-x",
+    "target_ref": "Experimental and computational multiphase flow · PMID:40191545 · PMC11970947 · Eqs. (2)–(7), Tables 1–2"
+  },
+  "biological_context": "Dense fibrous extracellular constitution of solid tumors exerts high resistance to diffusive transport into it; additionally, the scarcity of blood and lymphatic flows hinders convection. The complexity of fluidic transport mechanisms in such tumor environments still presents open questions with translational end goals.",
+  "biological_context_ko": "식 (3)의 Schiller–Naumann 분기 방향이 뒤집혀 있다. 표 2의 수치는 표 1의 색 면적비로 재현된다. 전체 면적이 같을 때 실제 면적 증가 배수는 이 비율의 증가 배수보다 작다.",
+  "mathematical_statement": "The complexity of fluidic transport mechanisms in such tumor environments still presents open questions with translational end goals.",
+  "equations": [
+    "Cᴅ=24(1+0.15 Re^0.687)/Re if Re>1000, 0.44 otherwise (printed)"
+  ],
+  "open_question": "The complexity of fluidic transport mechanisms in such tumor environments still presents open questions with translational end goals.",
+  "open_question_ko": "종양의 복잡한 혈류에서 혈관 구멍 크기별 수송 차이를 어떻게 해석할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "레이놀즈수 1에서 인쇄된 항력계수는 0.44이고 저속 분기 식의 값은 27.6이다. 색 면적비가 1이면 전체에서 해당 영역의 비중은 절반이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourPerfusionContrast.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourPerfusionContrast.lean"
+    ],
+    "certificate_script": "certificates/development-multiphase-perfusion-model-s427570220150x/verify.py",
+    "certificate_json": "certificates/development-multiphase-perfusion-model-s427570220150x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The complexity of fluidic transport mechanisms in such tumor environments still presents open questions with translational end goals.",
+      "label_ko": "종양의 복잡한 혈류에서 혈관 구멍 크기별 수송 차이를 어떻게 해석할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "식 (3)의 Schiller–Naumann 분기 방향이 뒤집혀 있다. 표 2의 수치는 표 1의 색 면적비로 재현된다. 전체 면적이 같을 때 실제 면적 증가 배수는 이 비율의 증가 배수보다 작다. 실제 구현의 항력 분기, 원영상 면적과 수송 방정식의 재현 및 유입률과 확산의 분리 추정이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumourPerfusionContrast",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourPerfusionContrast.lean",
+      "note": "식 (3)의 단위 레이놀즈수 반례와 저속 분기 보정 항등식, 색 면적비를 전체 면적의 비중으로 환산할 때 생기는 차이의 정확한 식과 부호."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/development-multiphase-perfusion-model-s427570220150x/verify.py",
+      "note": "항력 오차와 정지 극한, 세 시점의 여섯 로그 지수에 대한 정수 거듭제곱 포위 및 지수비 반올림 범위."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB88Analysis_v1.0.0.md",
+      "note": "식 (3)의 Schiller–Naumann 분기 방향이 뒤집혀 있다. 표 2의 수치는 표 1의 색 면적비로 재현된다. 전체 면적이 같을 때 실제 면적 증가 배수는 이 비율의 증가 배수보다 작다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 구현의 항력 분기, 원영상 면적과 수송 방정식의 재현 및 유입률과 확산의 분리 추정이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s42757-022-0150-x",
+    "upstream_url": "https://doi.org/10.1007/s42757-022-0150-x",
+    "note": "식 (3)의 Schiller–Naumann 분기 방향이 뒤집혀 있다. 표 2의 수치는 표 1의 색 면적비로 재현된다. 전체 면적이 같을 때 실제 면적 증가 배수는 이 비율의 증가 배수보다 작다. 실제 구현의 항력 분기, 원영상 면적과 수송 방정식의 재현 및 유입률과 확산의 분리 추정이 남는다. docs/TrackB88Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Mohammad Mehedi Hasan Akash et al. (2023), Development of a multiphase perfusion model for biomimetic reduced-order dense tumors, Experimental and computational multiphase flow",
+      "authors": [
+        "Mohammad Mehedi Hasan Akash",
+        "Nilotpal Chakraborty",
+        "Jiyan Mohammad",
+        "Katie Reindl",
+        "Saikat Basu"
+      ],
+      "year": 2023,
+      "doi": "10.1007/s42757-022-0150-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s42757-022-0150-x",
+      "target_ref": "Experimental and computational multiphase flow · PMID:40191545"
+    },
+    "original_question": "The complexity of fluidic transport mechanisms in such tumor environments still presents open questions with translational end goals.",
+    "original_statement": "The complexity of fluidic transport mechanisms in such tumor environments still presents open questions with translational end goals.",
+    "location": "PMC11970947 · Eqs. (2)–(7), Tables 1–2",
+    "scope": "항력식의 분기와 극한, 세 시점 및 세 크기, 색 면적과 비율의 구별, 수송 해석까지 포함한다.",
+    "original_record_sha256": "15a785cea0f484a66da14ba18691b1135ee12bb4541aa8da7028ddf8275f4959",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11970947/",
+    "source_sha256": "d0e36675649209fcaae383a5ed4ff61239435a519063edb4579ef9128a7c2b63",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.6204930536527495,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40191545"
+    },
+    "analysis": "docs/TrackB88Analysis_v1.0.0.md",
+    "remaining": "실제 구현의 항력 분기, 원영상 면적과 수송 방정식의 재현 및 유입률과 확산의 분리 추정이 남는다.",
+    "formal_scope": "식 (3)의 단위 레이놀즈수 반례와 저속 분기 보정 항등식, 색 면적비를 전체 면적의 비중으로 환산할 때 생기는 차이의 정확한 식과 부호.",
+    "certificate_scope": "항력 오차와 정지 극한, 세 시점의 여섯 로그 지수에 대한 정수 거듭제곱 포위 및 지수비 반올림 범위.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "원문의 식 (3)은 Re>1000에서 24(1+0.15 Re^0.687)/Re를 사용한다. [OpenFOAM의 Schiller–Naumann 구현](https://cpp.openfoam.org/dev/SchillerNaumannDrag_8C_source.html)과 대조한 보정식은 0<Re<1000에서 이 식을 쓰고 Re≥1000에서 0.44를 쓰는 것이다. Re=1에서 차이는 27.16이다. Re=0에서는 계수 자체가 발산하지만 Re와의 곱은 24로 수렴한다. 이 오식만으로 실제 계산 코드의 분기를 판정할 수는 없다. 표 1의 세 열에서 같은 시점에 구멍 지름 0.1,0.3,0.5 μm의 색 면적비를 각각 a,b,c라 하자. 로그 지수 log₃(b/a), log₅(c/a)의 구간은 0.10초에서 [1.2938,1.2939), [1.1831,1.1832), 0.15초에서 [1.7658,1.7659), [1.3737,1.3738), 0.30초에서 [2.0739,2.0740), [1.4939,1.4940)이다. 양의 정수 거듭제곱으로 경계를 검산하면 지수비는 각각 소수 둘째 자리에서 1.09, 1.29, 1.39로 반올림된다. 그러나 r=(R+G)/B이고 R,G,B가 전체를 분할하면 (R+G)의 비중은 r/(1+r)이다. 전체 면적이 같고 0<a<b이면 비율 증가 배수 b/a에서 실제 면적 증가 배수를 뺀 값은 b(b−a)/(a(1+b))>0이다. 전체 면적이 다르면 전체 면적의 배수도 곱해야 한다. 따라서 표의 비율로 계산한 지수비의 시간 기울기가 물리적 확산 속도를 직접 주지는 않는다."
+  }
+}
