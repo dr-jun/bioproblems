@@ -1,0 +1,153 @@
+{
+  "id": "what-should-patients-do-10928021097776",
+  "title": "What should patients do if they miss a dose of medication? A theoretical approach",
+  "title_ko": "복약 누락 뒤 보충량과 농도 편차",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Elijah D Counterman & Sean D Lawley (2021), What should patients do if they miss a dose of medication? A theoretical approach, Journal of pharmacokinetics and pharmacodynamics",
+    "authors": [
+      "Elijah D Counterman",
+      "Sean D Lawley"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s10928-021-09777-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10928-021-09777-6",
+    "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:34506001 · 2102.05442 · Main theorem, Appendix Corollaries 1–3 and largest-concentration theorem, published p. 17"
+  },
+  "biological_context": "Medication adherence is a major problem for patients with chronic diseases that require long term pharmacotherapy. Many unanswered questions surround adherence, including how adherence rates translate into treatment efficacy and how missed doses of medication should be handled.",
+  "biological_context_ko": "논문의 선형 농도 모형에서 이행률과 노출의 관계, 보충 방식별 오차와 최고 농도를 구했다. 보충량의 최적값을 농도 상한까지 포함해 증명했다. 출판본의 변동계수와 누락분 전체 보충 공식은 수정이 필요하다.",
+  "mathematical_statement": "To address these questions, we formulate and analyze a mathematical model of the drug concentration in a patient with imperfect adherence.",
+  "equations": [
+    "Z=(1−a)Σ aʲY₋ⱼ",
+    "CV=sd(Z)/E[Z]",
+    "Δ²=E[(Z−1)²]",
+    "Yᵢ=Iᵢ(1+b(1−Iᵢ₋₁))"
+  ],
+  "open_question": "Many unanswered questions surround adherence, including how adherence rates translate into treatment efficacy and how missed doses of medication should be handled.",
+  "open_question_ko": "복약 이행률이 농도와 노출에 미치는 영향은 무엇이며 누락 뒤 어떤 보충 방식이 편차와 최고 농도를 줄이는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "이행률 p와 잔존 비율 a가 모두 1/2일 때 이차항이 5/8로 양수이고 두 배 방식의 제곱편차는 한 배보다 작다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdherenceMoments.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdherenceMoments.lean"
+    ],
+    "certificate_script": "certificates/what-should-patients-do-10928021097776/verify.py",
+    "certificate_json": "certificates/what-should-patients-do-10928021097776/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Many unanswered questions surround adherence, including how adherence rates translate into treatment efficacy and how missed doses of medication should be handled.",
+      "label_ko": "복약 이행률이 농도와 노출에 미치는 영향은 무엇이며 누락 뒤 어떤 보충 방식이 편차와 최고 농도를 줄이는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "논문의 선형 농도 모형에서 이행률과 노출의 관계, 보충 방식별 오차와 최고 농도를 구했다. 보충량의 최적값을 농도 상한까지 포함해 증명했다. 출판본의 변동계수와 누락분 전체 보충 공식은 수정이 필요하다."
+    },
+    {
+      "id": "formal132",
+      "parent": "root",
+      "label": "AdherenceMoments",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdherenceMoments.lean",
+      "note": "한 번 전 누락에 따른 이차식, 유일한 최소점, 상한을 둔 경우의 엄격한 순서, 잘못된 두 통계량의 반례와 보정식, 임의 누락 길이의 등비합과 주기 손실 최적성을 증명했다."
+    },
+    {
+      "id": "certificate132",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/what-should-patients-do-10928021097776/certificate.json",
+      "note": "독립 이진 이력의 결합확률을 전개해 두 시점의 공분산과 세 배 방식까지 원식을 대조했다. 무한 누락 길이의 생성함수, 최적점, 극한과 수치 반례를 검산했다."
+    },
+    {
+      "id": "analysis132",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "논문의 선형 농도 모형에서 이행률과 노출의 관계, 보충 방식별 오차와 최고 농도를 구했다. 보충량의 최적값을 농도 상한까지 포함해 증명했다. 출판본의 변동계수와 누락분 전체 보충 공식은 수정이 필요하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s10928-021-09777-6",
+    "upstream_url": "https://doi.org/10.1007/s10928-021-09777-6",
+    "note": "논문의 선형 농도 모형에서 이행률과 노출의 관계, 보충 방식별 오차와 최고 농도를 구했다. 보충량의 최적값을 농도 상한까지 포함해 증명했다. 출판본의 변동계수와 누락분 전체 보충 공식은 수정이 필요하다. docs/TrackB132Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "what-should-patients-do-10928021097776",
+    "module": "AdherenceMoments",
+    "bucket": "drug_pharma",
+    "title": "복약 누락 뒤 보충량과 농도 편차",
+    "reference": "Main theorem, Appendix Corollaries 1–3 and largest-concentration theorem, published p. 17",
+    "question_ko": "복약 이행률이 농도와 노출에 미치는 영향은 무엇이며 누락 뒤 어떤 보충 방식이 편차와 최고 농도를 줄이는가?",
+    "assumptions_and_target": "Independent Bernoulli adherence p, linear steady state 0<a<1, all phase times and AUC. Include single, double, fractional, 1.5, arbitrary boost, triple and all, boundaries, peak constraint and comparison. Distinguish PK surrogates from clinical efficacy.",
+    "eq": [
+      "Z=(1−a)Σ aʲY₋ⱼ",
+      "CV=sd(Z)/E[Z]",
+      "Δ²=E[(Z−1)²]",
+      "Yᵢ=Iᵢ(1+b(1−Iᵢ₋₁))"
+    ],
+    "pinned": {
+      "open_question": "Many unanswered questions surround adherence, including how adherence rates translate into treatment efficacy and how missed doses of medication should be handled.",
+      "mathematical_statement": "To address these questions, we formulate and analyze a mathematical model of the drug concentration in a patient with imperfect adherence.",
+      "equations": [],
+      "source": {
+        "citation": "Elijah D Counterman & Sean D Lawley (2021), What should patients do if they miss a dose of medication? A theoretical approach, Journal of pharmacokinetics and pharmacodynamics",
+        "authors": [
+          "Elijah D Counterman",
+          "Sean D Lawley"
+        ],
+        "year": 2021,
+        "doi": "10.1007/s10928-021-09777-6",
+        "arxiv": null,
+        "url": "https://doi.org/10.1007/s10928-021-09777-6",
+        "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:34506001"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Many unanswered questions surround adherence, including how adherence rates translate into treatment efficacy and how missed doses of medication should be handled.",
+          "label_ko": "[임상] 미해결 목표: Many unanswered questions surround adherence, including how adherence rates translate into treatment efficacy and how missed doses of medica",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1007/s10928-021-09777-6 (Journal of pharmacokinetics and pharmacodynamics · PMID:34506001). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "98f152f82dc5a7d9477f34f528f4eedf94bfeaacddc7c49266327ced5c7079dc",
+    "url": "https://arxiv.org/src/2102.05442",
+    "source": "2102.05442",
+    "citations": 16,
+    "supplement": "https://par.nsf.gov/servlets/purl/10333964#page=17",
+    "supplement_sha": "8bb0c9a087e496e3f4eab0c22fb1ae3727a0bb0a8dba1bbf7c9337e7b0fef9a6"
+  }
+}

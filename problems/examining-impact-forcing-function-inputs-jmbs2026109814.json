@@ -1,0 +1,161 @@
+{
+  "id": "examining-impact-forcing-function-inputs-jmbs2026109814",
+  "title": "Examining the impact of forcing function inputs on structural identifiability",
+  "title_ko": "시간 입력과 약동학 매개변수의 식별 가능성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Conrad JR et al. (2026), Examining the impact of forcing function inputs on structural identifiability, Mathematical biosciences",
+    "authors": [
+      "Conrad JR",
+      "Hyman JM",
+      "Eisenberg MC"
+    ],
+    "year": 2026,
+    "doi": "10.1016/j.mbs.2026.109814",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.mbs.2026.109814",
+    "target_ref": "Mathematical biosciences · PMID:42767454 · 2407.02771 · Model, Assumption 1, Solvability, theorem nothinglostthm and Revisiting the Pharmacokinetics model"
+  },
+  "biological_context": "Accurate parameter estimation in biological models-from optimizing drug dosing schedules to forecasting disease outbreaks-requires that model parameters be uniquely identifiable from available data. When parameters are not uniquely identifiable, estimation yields non-unique solutions, leading to unreliable predictions and misallocated resources.",
+  "biological_context_ko": "두 구획 약동학 모형에서 생물학적 변수 네 개를 그대로 식별할 수 있는 조건을 도출했다. 모든 매개변수의 식별 가능성이 보존된다는 일반 정리는 초기값까지 바꾸는 해석에서 반례가 있다.",
+  "mathematical_statement": "Accurate parameter estimation in biological models-from optimizing drug dosing schedules to forecasting disease outbreaks-requires that model parameters be uniquely identifiable from available data. When parameters are not uniquely identifiable, estimation yields non-unique solutions, leading to unreliable predictions and misallocated resources.",
+  "equations": [
+    "x′=f(x,u,θ), x(0)=x₀(θ), y=g(x,θ)",
+    "c=(V,k₁₂k₂₁,k₀₂+k₁₂,k₀₁+k₂₁)"
+  ],
+  "open_question": "Existing approaches to resolving identifiability problems often involve re-parameterizing models, but this can reduce the biological interpretability of parameters.",
+  "open_question_ko": "매개변수의 생물학적 의미를 유지하면서 시간에 따라 변하는 입력으로 식별 가능성을 보존하거나 회복할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 두 속도와 양의 상수 c를 가진 모형에서 강제 전 서로 다른 두 초기값이 강제 후 모두 c로 합쳐진다. 입력은 0에서 0이고 1에서 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ScalingFibres.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ScalingFibres.lean"
+    ],
+    "certificate_script": "certificates/examining-impact-forcing-function-inputs-jmbs2026109814/verify.py",
+    "certificate_json": "certificates/examining-impact-forcing-function-inputs-jmbs2026109814/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Existing approaches to resolving identifiability problems often involve re-parameterizing models, but this can reduce the biological interpretability of parameters.",
+      "label_ko": "매개변수의 생물학적 의미를 유지하면서 시간에 따라 변하는 입력으로 식별 가능성을 보존하거나 회복할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "두 구획 약동학 모형에서 생물학적 변수 네 개를 그대로 식별할 수 있는 조건을 도출했다. 모든 매개변수의 식별 가능성이 보존된다는 일반 정리는 초기값까지 바꾸는 해석에서 반례가 있다. 매개변수에 의존하는 초기값을 고정하는 해석에서 임의 유리식 모형의 보존·회복 정리 전체가 성립하는지는 남아 있다. 실측 대체 입력의 가용성도 따로 확인해야 한다."
+    },
+    {
+      "id": "formal132",
+      "parent": "root",
+      "label": "ScalingFibres",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ScalingFibres.lean",
+      "note": "원래 궤적의 유일성, 유계 입력의 미분과 강제된 해, 임의로 가까운 다른 매개변수 쌍, 초기 정보 보존 조건, 두 구획의 연속적인 후보군과 분리를 증명했다."
+    },
+    {
+      "id": "certificate132",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/examining-impact-forcing-function-inputs-jmbs2026109814/certificate.json",
+      "note": "모든 시각의 미분방정식과 초기조건, 계수 추출과 계수 사상의 야코비안, 입력·출력 소거 및 입력에 따른 계수 분리를 검산했다."
+    },
+    {
+      "id": "analysis132",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "두 구획 약동학 모형에서 생물학적 변수 네 개를 그대로 식별할 수 있는 조건을 도출했다. 모든 매개변수의 식별 가능성이 보존된다는 일반 정리는 초기값까지 바꾸는 해석에서 반례가 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "매개변수에 의존하는 초기값을 고정하는 해석에서 임의 유리식 모형의 보존·회복 정리 전체가 성립하는지는 남아 있다. 실측 대체 입력의 가용성도 따로 확인해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.mbs.2026.109814",
+    "upstream_url": "https://doi.org/10.1016/j.mbs.2026.109814",
+    "note": "두 구획 약동학 모형에서 생물학적 변수 네 개를 그대로 식별할 수 있는 조건을 도출했다. 모든 매개변수의 식별 가능성이 보존된다는 일반 정리는 초기값까지 바꾸는 해석에서 반례가 있다. docs/TrackB132Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "examining-impact-forcing-function-inputs-jmbs2026109814",
+    "module": "ScalingFibres",
+    "bucket": "drug_pharma",
+    "title": "시간 입력과 약동학 매개변수의 식별 가능성",
+    "reference": "Model, Assumption 1, Solvability, theorem nothinglostthm and Revisiting the Pharmacokinetics model",
+    "question_ko": "매개변수의 생물학적 의미를 유지하면서 시간에 따라 변하는 입력으로 식별 가능성을 보존하거나 회복할 수 있는가?",
+    "assumptions_and_target": "Rational system with x₀(θ), standard ranking, all parameters in input-output relations, solvable coefficients, known bounded nonconstant smooth scaling. Audit global and local preservation including initialization, replacement, two accessible pools, positive rates and zero-rate boundaries.",
+    "eq": [
+      "x′=f(x,u,θ), x(0)=x₀(θ), y=g(x,θ)",
+      "c=(V,k₁₂k₂₁,k₀₂+k₁₂,k₀₁+k₂₁)"
+    ],
+    "pinned": {
+      "open_question": "Existing approaches to resolving identifiability problems often involve re-parameterizing models, but this can reduce the biological interpretability of parameters.",
+      "mathematical_statement": "Accurate parameter estimation in biological models-from optimizing drug dosing schedules to forecasting disease outbreaks-requires that model parameters be uniquely identifiable from available data. When parameters are not uniquely identifiable, estimation yields non-unique solutions, leading to unreliable predictions and misallocated resources.",
+      "equations": [],
+      "source": {
+        "citation": "Conrad JR et al. (2026), Examining the impact of forcing function inputs on structural identifiability, Mathematical biosciences",
+        "authors": [
+          "Conrad JR",
+          "Hyman JM",
+          "Eisenberg MC"
+        ],
+        "year": 2026,
+        "doi": "10.1016/j.mbs.2026.109814",
+        "arxiv": null,
+        "url": "https://doi.org/10.1016/j.mbs.2026.109814",
+        "target_ref": "Mathematical biosciences · PMID:42767454"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "Existing approaches to resolving identifiability problems often involve re-parameterizing models, but this can reduce the biological interpretability of parameters.",
+          "label_ko": "[약리] 원 논문 미해결 목표: Existing approaches to resolving identifiability problems often involve re-parameterizing models, but this can reduce the biological interpr",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1016/j.mbs.2026.109814 (Mathematical biosciences · PMID:42767454). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "91a83c47f9509eb474267b43c91a41f38c84bdaaeedde54b7e8cd1b9bd8b5657",
+    "url": "https://arxiv.org/src/2407.02771",
+    "source": "2407.02771",
+    "citations": 1
+  }
+}

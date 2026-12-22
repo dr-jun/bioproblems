@@ -1,0 +1,74 @@
+{
+  "problem_id": "optimal-control-therapies-related-oxytaxis-260421674",
+  "tool": "SymPy",
+  "verified": true,
+  "source_sha256": "4d63c21e85d624a4ef2d7d346a6ec8032e4a5b51286acd3910a01a86b669c577",
+  "checks": [
+    {
+      "name": "transpose 1",
+      "ok": true,
+      "value": "P*(-C*K*z - r*u + r*(al - u)) + Q*(-A*z/(k + z) + L*(1 - S))"
+    },
+    {
+      "name": "transpose 2",
+      "ok": true,
+      "value": "P*(-C*K*u + rp*u*(al - u)) + Q*(A*u*z/(k + z)**2 - A*u/(k + z) - H)"
+    },
+    {
+      "name": "chemotherapy switch",
+      "ok": true,
+      "value": "-K*P*u*z"
+    },
+    {
+      "name": "antiangiogenic switch",
+      "ok": true,
+      "value": "-L*Q*u"
+    },
+    {
+      "name": "full dual pairing",
+      "ok": true,
+      "value": "P*(-K*dc*u*z + du*(-C*K*z - r*u + r*(al - u)) + dz*(-C*K*u + rp*u*(al - u))) + Q*(-L*ds*u + du*(-A*z/(k + z) + L*(1 - S)) + dz*(A*u*z/(k + z)**2 - A*u/(k + z) - H))"
+    },
+    {
+      "name": "missing factor",
+      "ok": true,
+      "value": "-A*u*z/(k + z)**2 + A*u/(k + z) - A*u/(k + z)**2"
+    },
+    {
+      "name": "normalized proof",
+      "ok": true,
+      "value": "-A*u*z/(z + 1)**2 + A*u/(z + 1) - A*u/(z + 1)**2"
+    },
+    {
+      "name": "table k=0.1",
+      "ok": true,
+      "value": "10/121"
+    },
+    {
+      "name": "theorem k=0.1",
+      "ok": true,
+      "value": "100/121"
+    },
+    {
+      "name": "budget saturated",
+      "ok": true,
+      "value": "2"
+    },
+    {
+      "name": "dual value",
+      "ok": true,
+      "value": "-6"
+    },
+    {
+      "name": "nonnegative lower bound gap",
+      "ok": true,
+      "value": "-a0*w + w*(a0*(1 - z) + z)"
+    },
+    {
+      "name": "no positive uniform lower bound at b=0",
+      "ok": true,
+      "value": "0"
+    }
+  ],
+  "sha256": "68e6dd5acb91713ea8422a50c6a7cc21ddc1be97cd70f1ce7e938b9bbd4271a4"
+}

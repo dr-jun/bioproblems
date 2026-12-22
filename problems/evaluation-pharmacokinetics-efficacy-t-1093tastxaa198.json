@@ -1,0 +1,165 @@
+{
+  "id": "evaluation-pharmacokinetics-efficacy-t-1093tastxaa198",
+  "title": "Evaluation of the pharmacokinetics and efficacy of transdermal flunixin for pain mitigation following castration in goats",
+  "title_ko": "염소의 경피 플루닉신 흡수와 진통 효과",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Meggan T Graves et al. (2020), Evaluation of the pharmacokinetics and efficacy of transdermal flunixin for pain mitigation following castration in goats, Translational animal science",
+    "authors": [
+      "Meggan T Graves",
+      "Liesel Schneider",
+      "Sherry Cox",
+      "Marc Caldwell",
+      "Peter Krawczel"
+    ],
+    "year": 2020,
+    "doi": "10.1093/tas/txaa198",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/tas/txaa198",
+    "target_ref": "Translational animal science · PMID:33324963 · PMC7724925 · Pharmacokinetic Analysis, Tables 1–2 and trial endpoints"
+  },
+  "biological_context": "The mitigation of pain associated with common management procedures is a rising concern among veterinarians, producers and consumers. Nonsteroidal anti-inflammatory drugs are vital compounds for this purpose due to their cost, convenience, and efficacy.",
+  "biological_context_ko": "서로 다른 두 동물군의 투입량 보정 혈중 노출비는 약 0.354였다. 청소율 차이를 허용하면 이 비율만으로 흡수율이 정해지지 않는다. 정맥 주사 표의 초기 농도와 두 지수항의 합 사이에 반올림보다 큰 차이가 있다.",
+  "mathematical_statement": "A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be determined for small ruminants.",
+  "equations": [
+    "Cₚ=A exp(−αt)+B exp(−βt)",
+    "MRT=AUMC/AUC"
+  ],
+  "open_question": "A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be determined for small ruminants.",
+  "open_question_ko": "경피 흡수와 혈중 노출이 관찰된 진통 효과를 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 두 지수계수와 서로 다른 소실률에서 평균 체류 시간은 두 역수 사이에 든다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TransdermalExposure.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TransdermalExposure.lean"
+    ],
+    "certificate_script": "certificates/evaluation-pharmacokinetics-efficacy-t-1093tastxaa198/verify.py",
+    "certificate_json": "certificates/evaluation-pharmacokinetics-efficacy-t-1093tastxaa198/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be determined for small ruminants.",
+      "label_ko": "경피 흡수와 혈중 노출이 관찰된 진통 효과를 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "서로 다른 두 동물군의 투입량 보정 혈중 노출비는 약 0.354였다. 청소율 차이를 허용하면 이 비율만으로 흡수율이 정해지지 않는다. 정맥 주사 표의 초기 농도와 두 지수항의 합 사이에 반올림보다 큰 차이가 있다. 진통 효과는 독립적인 임상 지표다. 약동학 시험과 통증 평가 시험의 개별 자료, 투여 경로에 따른 청소율 동등성과 각 지표의 효과크기를 연결하는 추론이 남았다."
+    },
+    {
+      "id": "formal132",
+      "parent": "root",
+      "label": "TransdermalExposure",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TransdermalExposure.lean",
+      "note": "체내 평균 체류 시간의 상하한과 절편 역산, 67번의 반올림 간격, 흡수율과 청소율을 함께 바꿔도 같은 관측비를 얻는 조건을 증명했다."
+    },
+    {
+      "id": "certificate132",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/evaluation-pharmacokinetics-efficacy-t-1093tastxaa198/certificate.json",
+      "note": "정맥 주사 6개체의 적분·절편·청소율을 대조하고 두 군의 개별 수치로 평균과 용량 보정 노출비를 재계산했다."
+    },
+    {
+      "id": "analysis132",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "서로 다른 두 동물군의 투입량 보정 혈중 노출비는 약 0.354였다. 청소율 차이를 허용하면 이 비율만으로 흡수율이 정해지지 않는다. 정맥 주사 표의 초기 농도와 두 지수항의 합 사이에 반올림보다 큰 차이가 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "진통 효과는 독립적인 임상 지표다. 약동학 시험과 통증 평가 시험의 개별 자료, 투여 경로에 따른 청소율 동등성과 각 지표의 효과크기를 연결하는 추론이 남았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1093/tas/txaa198",
+    "upstream_url": "https://doi.org/10.1093/tas/txaa198",
+    "note": "서로 다른 두 동물군의 투입량 보정 혈중 노출비는 약 0.354였다. 청소율 차이를 허용하면 이 비율만으로 흡수율이 정해지지 않는다. 정맥 주사 표의 초기 농도와 두 지수항의 합 사이에 반올림보다 큰 차이가 있다. docs/TrackB132Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "evaluation-pharmacokinetics-efficacy-t-1093tastxaa198",
+    "module": "TransdermalExposure",
+    "bucket": "drug_pharma",
+    "title": "염소의 경피 플루닉신 흡수와 진통 효과",
+    "reference": "Pharmacokinetic Analysis, Tables 1–2 and trial endpoints",
+    "question_ko": "경피 흡수와 혈중 노출이 관찰된 진통 효과를 설명하는가?",
+    "assumptions_and_target": "Separate six-animal IV and transdermal groups, two exponential IV model, NCA, sampling, exposure ratios, pain outcomes in separate pilot trial. Preserve endpoint efficacy question.",
+    "eq": [
+      "Cₚ=A exp(−αt)+B exp(−βt)",
+      "MRT=AUMC/AUC"
+    ],
+    "pinned": {
+      "open_question": "A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be determined for small ruminants.",
+      "mathematical_statement": "A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be determined for small ruminants.",
+      "equations": [],
+      "source": {
+        "citation": "Meggan T Graves et al. (2020), Evaluation of the pharmacokinetics and efficacy of transdermal flunixin for pain mitigation following castration in goats, Translational animal science",
+        "authors": [
+          "Meggan T Graves",
+          "Liesel Schneider",
+          "Sherry Cox",
+          "Marc Caldwell",
+          "Peter Krawczel"
+        ],
+        "year": 2020,
+        "doi": "10.1093/tas/txaa198",
+        "arxiv": null,
+        "url": "https://doi.org/10.1093/tas/txaa198",
+        "target_ref": "Translational animal science · PMID:33324963"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be determined for small ruminants.",
+          "label_ko": "[약리] 미해결 목표: A transdermal formulation of flunixin meglumine (FM) was approved for the treatment of pain in cattle; however, the efficacy has yet to be d",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1093/tas/txaa198 (Translational animal science · PMID:33324963). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "9072e4b1e365ff919195577e236160e034e9f6481fa92e40138ee65d6871c5de",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7724925.1/PMC7724925.1.xml",
+    "source": "PMC7724925",
+    "citations": 6
+  }
+}

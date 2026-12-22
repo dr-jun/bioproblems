@@ -1,0 +1,161 @@
+{
+  "id": "optimal-control-therapies-related-oxytaxis-260421674",
+  "title": "Optimal control of therapies related to an oxytaxis glioblastoma model",
+  "title_ko": "교모세포종의 두 치료와 산소 소비",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Juan J. Forero-Hernańdez et al. (2026), Optimal control of therapies related to an oxytaxis glioblastoma model, arXiv:2604.21674",
+    "authors": [
+      "Juan J. Forero-Hernańdez",
+      "Francisco Guillén-González",
+      "Élder J. Villamizar-Roa"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2604.21674",
+    "url": "https://arxiv.org/abs/2604.21674",
+    "target_ref": "arXiv:2604.21674 (math.OC) · 2604.21674 · State system, Theorems on existence and first order conditions, §§3–4, parameter table"
+  },
+  "biological_context": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bounded domain, influenced by the presence of oxygen where the controls are two different (chemotherapy and antiangiogenic) therapies. The model considers the random diffusion of tumor cells and oxygen, the movement of cells towards the oxygen gradient (oxytaxis), and reaction terms describing the interaction between cells and oxygen.",
+  "biological_context_ko": "산소 소비항을 미분하면 일반 매개변수에서 논문의 연속 수반식에 상수 하나가 더 필요하다. 총량 제약을 채우는 치료 선택 규칙을 동점까지 도출했다. 증식률의 양의 하한을 사용하는 존재 증명은 저산소 증식이 0인 경계에서 추가 논증이 필요하다.",
+  "mathematical_statement": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bounded domain, influenced by the presence of oxygen where the controls are two different (chemotherapy and antiangiogenic) therapies. The model considers the random diffusion of tumor cells and oxygen, the movement of cells towards the oxygen gradient (oxytaxis), and reaction terms describing the interaction between cells and oxygen.",
+  "equations": [
+    "σₜ=DσΔσ+PₑᵣSᵥ(β−σ)−Aᵒˣuσ/(kᵒˣ+σ)+(1−S)S꜀u",
+    "gC=k₃−κuσp₁",
+    "gS=k₄−S꜀up₂"
+  ],
+  "open_question": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bounded domain, influenced by the presence of oxygen where the controls are two different (chemotherapy and antiangiogenic) therapies.",
+  "open_question_ko": "산소에 반응해 이동하는 종양에 대해 두 치료의 총량 제약 아래 최적해가 존재하며 어떤 조건을 만족하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 전환값에서 0을 선택하고 동점에서는 1/2을 선택하는 허용 예와 실제 수치 표의 k=0.1을 사용했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OxygenControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OxygenControl.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-therapies-related-oxytaxis-260421674/verify.py",
+    "certificate_json": "certificates/optimal-control-therapies-related-oxytaxis-260421674/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bounded domain, influenced by the presence of oxygen where the controls are two different (chemotherapy and antiangiogenic) therapies.",
+      "label_ko": "산소에 반응해 이동하는 종양에 대해 두 치료의 총량 제약 아래 최적해가 존재하며 어떤 조건을 만족하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "산소 소비항을 미분하면 일반 매개변수에서 논문의 연속 수반식에 상수 하나가 더 필요하다. 총량 제약을 채우는 치료 선택 규칙을 동점까지 도출했다. 증식률의 양의 하한을 사용하는 존재 증명은 저산소 증식이 0인 경계에서 추가 논증이 필요하다. b=0일 때 상태 추정, 전 범위의 해 존재·유일성과 제어 미분 가능성, 그에 의존하는 비선형 최적해와 수치 근사의 수렴은 완결하지 않았다."
+    },
+    {
+      "id": "formal132",
+      "parent": "root",
+      "label": "OxygenControl",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OxygenControl.lean",
+      "note": "산소 소비항의 정확한 미분과 수치 반례, 제어 전환의 부호와 동점에 대한 필요충분조건, 유한 가중 예산의 최적성, 증식률 하한의 성립과 실패 경계를 증명했다."
+    },
+    {
+      "id": "certificate132",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-therapies-related-oxytaxis-260421674/certificate.json",
+      "note": "두 상태와 두 제어의 전체 반응항 야코비안과 전치 연산, 매개변수 정규화, 논문 표의 산소 상수에서 발생하는 차이, 부분 동점으로 예산을 채우는 해를 검산했다."
+    },
+    {
+      "id": "analysis132",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB132Analysis_v1.0.0.md",
+      "note": "산소 소비항을 미분하면 일반 매개변수에서 논문의 연속 수반식에 상수 하나가 더 필요하다. 총량 제약을 채우는 치료 선택 규칙을 동점까지 도출했다. 증식률의 양의 하한을 사용하는 존재 증명은 저산소 증식이 0인 경계에서 추가 논증이 필요하다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "b=0일 때 상태 추정, 전 범위의 해 존재·유일성과 제어 미분 가능성, 그에 의존하는 비선형 최적해와 수치 근사의 수렴은 완결하지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2604.21674",
+    "upstream_url": "https://arxiv.org/abs/2604.21674",
+    "note": "산소 소비항을 미분하면 일반 매개변수에서 논문의 연속 수반식에 상수 하나가 더 필요하다. 총량 제약을 채우는 치료 선택 규칙을 동점까지 도출했다. 증식률의 양의 하한을 사용하는 존재 증명은 저산소 증식이 0인 경계에서 추가 논증이 필요하다. docs/TrackB132Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "optimal-control-therapies-related-oxytaxis-260421674",
+    "module": "OxygenControl",
+    "bucket": "drug_pharma",
+    "title": "교모세포종의 두 치료와 산소 소비",
+    "reference": "State system, Theorems on existence and first order conditions, §§3–4, parameter table",
+    "question_ko": "산소에 반응해 이동하는 종양에 대해 두 치료의 총량 제약 아래 최적해가 존재하며 어떤 조건을 만족하는가?",
+    "assumptions_and_target": "Two-dimensional parabolic system, nonnegative L² and H¹ initial data, no flux, positive parameters, tracking at T and over Q, 0≤C,S≤1 and integral C≤cmax. Check weak-strong theory, existence, first-order adjoint and numerical consistency.",
+    "eq": [
+      "σₜ=DσΔσ+PₑᵣSᵥ(β−σ)−Aᵒˣuσ/(kᵒˣ+σ)+(1−S)S꜀u",
+      "gC=k₃−κuσp₁",
+      "gS=k₄−S꜀up₂"
+    ],
+    "pinned": {
+      "open_question": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bounded domain, influenced by the presence of oxygen where the controls are two different (chemotherapy and antiangiogenic) therapies.",
+      "mathematical_statement": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bounded domain, influenced by the presence of oxygen where the controls are two different (chemotherapy and antiangiogenic) therapies. The model considers the random diffusion of tumor cells and oxygen, the movement of cells towards the oxygen gradient (oxytaxis), and reaction terms describing the interaction between cells and oxygen.",
+      "equations": [],
+      "source": {
+        "citation": "Juan J. Forero-Hernańdez et al. (2026), Optimal control of therapies related to an oxytaxis glioblastoma model, arXiv:2604.21674",
+        "authors": [
+          "Juan J. Forero-Hernańdez",
+          "Francisco Guillén-González",
+          "Élder J. Villamizar-Roa"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2604.21674",
+        "url": "https://arxiv.org/abs/2604.21674",
+        "target_ref": "arXiv:2604.21674 (math.OC)"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the glioblastoma growth in a bi-dimensional bo",
+          "label_ko": "[종양] 원 논문 미해결 목표: We propose and analyze an optimal control problem associated with a Keller-Segel type parabolic system with chemoattraction, modeling the gl",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://arxiv.org/abs/2604.21674 (arXiv:2604.21674 (math.OC)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "4d63c21e85d624a4ef2d7d346a6ec8032e4a5b51286acd3910a01a86b669c577",
+    "url": "https://arxiv.org/src/2604.21674",
+    "source": "2604.21674",
+    "citations": -1
+  }
+}
