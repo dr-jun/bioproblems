@@ -1,0 +1,150 @@
+{
+  "id": "situ-single-identifies-heterogeneity-oi101038ng3391",
+  "title": "In situ single-cell analysis identifies heterogeneity for PIK3CA mutation and HER2 amplification in HER2-positive breast cancer",
+  "title_ko": "유방 종양 속 소수 세포군을 놓칠 확률",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics",
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Michalina Janiszewska et al. (2015), In situ single-cell analysis identifies heterogeneity for PIK3CA mutation and HER2 amplification in HER2-positive breast cancer, Nature genetics",
+    "authors": [
+      "Michalina Janiszewska",
+      "Lin Liu",
+      "Vanessa Almendro",
+      "Yanan Kuang",
+      "Cloud Paweletz"
+    ],
+    "year": 2015,
+    "doi": "10.1038/ng.3391",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/ng.3391",
+    "target_ref": "Nature genetics · PMID:26301495 · PMC4589505 · Diversity index calculation, Analysis of changes in diversity and Inferring temporal ordering"
+  },
+  "biological_context": "Detection of minor, genetically distinct subpopulations within tumors is a key challenge in cancer genomics. Here we report STAR-FISH (specific-to-allele PCR-FISH), a novel method for the combined detection of single-nucleotide and copy number alterations in single cells in intact archived tissues.",
+  "biological_context_ko": "민감도와 위양성률을 분리해 미검출 확률과 최소 표본 조건을 구했다. 다양성 식의 바깥 음수와 곱 때문에 짝수 개의 혼합 표본에서 지수가 음수가 된다.",
+  "mathematical_statement": "Detection of minor, genetically distinct subpopulations within tumors is a key challenge in cancer genomics.",
+  "equations": [
+    "q=b+(a−b)p, P(양성 없음)=(1−q)ⁿ. 여기서 a는 민감도, b는 위양성률이다."
+  ],
+  "open_question": "Detection of minor, genetically distinct subpopulations within tumors is a key challenge in cancer genomics.",
+  "open_question_ko": "유방 종양에 소수만 존재하는 변이 세포를 표본에서 검출할 수 있는 조건은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "p=1/10인 완전 판독에서 독립 세포 두 개가 모두 음성일 확률은 81/100이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RareCloneDetection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RareCloneDetection.lean"
+    ],
+    "certificate_script": "certificates/situ-single-identifies-heterogeneity-oi101038ng3391/verify.py",
+    "certificate_json": "certificates/situ-single-identifies-heterogeneity-oi101038ng3391/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Detection of minor, genetically distinct subpopulations within tumors is a key challenge in cancer genomics.",
+      "label_ko": "유방 종양에 소수만 존재하는 변이 세포를 표본에서 검출할 수 있는 조건은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "민감도와 위양성률을 분리해 미검출 확률과 최소 표본 조건을 구했다. 다양성 식의 바깥 음수와 곱 때문에 짝수 개의 혼합 표본에서 지수가 음수가 된다. 실제 공간 군집, 오분류 및 환자별 검사 성능을 같이 고려한 검출 보장은 미해결이다. 발표된 집계치만으로 개별 희소군의 존재를 보증할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 공간 군집, 오분류 및 환자별 검사 성능을 같이 고려한 검출 보장은 미해결이다. 발표된 집계치만으로 개별 희소군의 존재를 보증할 수 없다."
+    },
+    {
+      "id": "formal150",
+      "parent": "root",
+      "label": "RareCloneDetection",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RareCloneDetection.lean",
+      "note": "미검출 허용치의 최소 정수 조건, 판독 역산과 퇴화, 부호 반례·비음수 보정, 가중 평균 범위와 시간 역산."
+    },
+    {
+      "id": "check150",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/situ-single-identifies-heterogeneity-oi101038ng3391/verify.py",
+      "note": "이질적인 두 영역과 균일 표본의 차이, 비복원 추출, 이진 균등분포의 부호, 표본 결합과 지수 성장."
+    },
+    {
+      "id": "analysis150",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "민감도와 위양성률을 분리해 미검출 확률과 최소 표본 조건을 구했다. 다양성 식의 바깥 음수와 곱 때문에 짝수 개의 혼합 표본에서 지수가 음수가 된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/ng.3391",
+    "upstream_url": "https://doi.org/10.1038/ng.3391",
+    "note": "민감도와 위양성률을 분리해 미검출 확률과 최소 표본 조건을 구했다. 다양성 식의 바깥 음수와 곱 때문에 짝수 개의 혼합 표본에서 지수가 음수가 된다. docs/TrackB150Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Michalina Janiszewska et al. (2015), In situ single-cell analysis identifies heterogeneity for PIK3CA mutation and HER2 amplification in HER2-positive breast cancer, Nature genetics",
+      "authors": [
+        "Michalina Janiszewska",
+        "Lin Liu",
+        "Vanessa Almendro",
+        "Yanan Kuang",
+        "Cloud Paweletz"
+      ],
+      "year": 2015,
+      "doi": "10.1038/ng.3391",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/ng.3391",
+      "target_ref": "Nature genetics · PMID:26301495"
+    },
+    "original_question": "Detection of minor, genetically distinct subpopulations within tumors is a key challenge in cancer genomics.",
+    "original_statement": "Detection of minor, genetically distinct subpopulations within tumors is a key challenge in cancer genomics.",
+    "location": "PMC4589505 · Diversity index calculation, Analysis of changes in diversity and Inferring temporal ordering",
+    "scope": "다섯 범주, 치료 전후 22명 183개 표본, 작은 집단의 검출·오류·다양성 결합과 증폭·변이의 시간 역산을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4589505/",
+    "source_sha256": "88757035cdbc5506581f4d147f0940c370be09daeaeb84a05d2b76cdd3396d8e",
+    "impact": {
+      "citations": 142,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/26301495"
+    },
+    "analysis": "docs/TrackB150Analysis_v1.0.0.md",
+    "remaining": "실제 공간 군집, 오분류 및 환자별 검사 성능을 같이 고려한 검출 보장은 미해결이다. 발표된 집계치만으로 개별 희소군의 존재를 보증할 수 없다.",
+    "formal_scope": "미검출 허용치의 최소 정수 조건, 판독 역산과 퇴화, 부호 반례·비음수 보정, 가중 평균 범위와 시간 역산.",
+    "certificate_scope": "이질적인 두 영역과 균일 표본의 차이, 비복원 추출, 이진 균등분포의 부호, 표본 결합과 지수 성장.",
+    "study_type": "원문 다양성 지수와 성장시간 식 감사, 별도의 표본검출 정리.",
+    "reasoning": "민감도와 위양성률을 분리해 미검출 확률과 최소 표본 조건을 구했다. 다양성 식의 바깥 음수와 곱 때문에 짝수 개의 혼합 표본에서 지수가 음수가 된다."
+  }
+}

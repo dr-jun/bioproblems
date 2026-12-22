@@ -1,0 +1,147 @@
+{
+  "id": "gradual-differentiation-uncoupled-cycl-41556022010218",
+  "title": "Gradual differentiation uncoupled from cell cycle exit generates heterogeneity in the epidermal stem cell layer",
+  "title_ko": "피부 기저 줄기세포의 분화와 분열 순서",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Cockburn K et al. (2022), Gradual differentiation uncoupled from cell cycle exit generates heterogeneity in the epidermal stem cell layer, Nature cell biology",
+    "authors": [
+      "Cockburn K",
+      "Annusver K",
+      "Gonzalez DG",
+      "Ganesan S",
+      "May DP"
+    ],
+    "year": 2022,
+    "doi": "10.1038/s41556-022-01021-8",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41556-022-01021-8",
+    "target_ref": "Nature cell biology · PMID:36357619 · PMC9729105 · Fig. 3, Fig. 4h, Supplementary Fig. 9b, Cdkn1b cubic linear models"
+  },
+  "biological_context": "Highly regenerative tissues continuously produce terminally differentiated cells to replace those that are lost. How they orchestrate the complex transition from undifferentiated stem cells towards post-mitotic, molecularly distinct and often spatially segregated differentiated populations is not well understood.",
+  "biological_context_ko": "두 조건부 비율은 분모가 다르다. 같은 시점의 표지를 공유하는 경우와 시간에 따른 세포 상태 변화는 서로 다른 정보다. 원문 세제곱 모형을 문자대로 읽었을 때 유전자형 효과를 구분하는 조건을 구했다.",
+  "mathematical_statement": "In the adult skin epidermis, the stem cell compartment contains molecularly heterogeneous subpopulations 1-4 whose relationship to the complete trajectory of differentiation remains unknown.",
+  "equations": [
+    "ΔY(t)=δt³는 H₁의 마지막 항을 곱 하나로 해석한 조건이다. j/P(K)=0.15, j/P(C)=0.24인 경우 P(C)/P(K)=5/8."
+  ],
+  "open_question": "In the adult skin epidermis, the stem cell compartment contains molecularly heterogeneous subpopulations 1-4 whose relationship to the complete trajectory of differentiation remains unknown.",
+  "open_question_ko": "표피 기저층에서 분화 표지를 가진 세포와 분열하는 세포가 겹칠 때 전체 분화 경로를 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "0,1,2일에는 t(t−1)(t−2)가 0이며 3일에는 6이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BasalLineageCubic.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BasalLineageCubic.lean"
+    ],
+    "certificate_script": "certificates/gradual-differentiation-uncoupled-cycl-41556022010218/verify.py",
+    "certificate_json": "certificates/gradual-differentiation-uncoupled-cycl-41556022010218/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In the adult skin epidermis, the stem cell compartment contains molecularly heterogeneous subpopulations 1-4 whose relationship to the complete trajectory of differentiation remains unknown.",
+      "label_ko": "표피 기저층에서 분화 표지를 가진 세포와 분열하는 세포가 겹칠 때 전체 분화 경로를 복원할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "두 조건부 비율은 분모가 다르다. 같은 시점의 표지를 공유하는 경우와 시간에 따른 세포 상태 변화는 서로 다른 정보다. 원문 세제곱 모형을 문자대로 읽었을 때 유전자형 효과를 구분하는 조건을 구했다. 모든 아형의 분열·분화·탈락 경로를 실제 세포에서 고유하게 결정하는 분기가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "모든 아형의 분열·분화·탈락 경로를 실제 세포에서 고유하게 결정하는 분기가 남는다."
+    },
+    {
+      "id": "formal150",
+      "parent": "root",
+      "label": "BasalLineageCubic",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BasalLineageCubic.lean",
+      "note": "세 시점의 반례, 네 시점의 계수 유일성, 유전자형 항의 식별, 교차비율과 동일 순변화의 구성."
+    },
+    {
+      "id": "check150",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/gradual-differentiation-uncoupled-cycl-41556022010218/verify.py",
+      "note": "네 일자와 유전자형 대조의 행렬식, 영시점 퇴화, 주변분율 및 보상 항등식."
+    },
+    {
+      "id": "analysis150",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "두 조건부 비율은 분모가 다르다. 같은 시점의 표지를 공유하는 경우와 시간에 따른 세포 상태 변화는 서로 다른 정보다. 원문 세제곱 모형을 문자대로 읽었을 때 유전자형 효과를 구분하는 조건을 구했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41556-022-01021-8",
+    "upstream_url": "https://doi.org/10.1038/s41556-022-01021-8",
+    "note": "두 조건부 비율은 분모가 다르다. 같은 시점의 표지를 공유하는 경우와 시간에 따른 세포 상태 변화는 서로 다른 정보다. 원문 세제곱 모형을 문자대로 읽었을 때 유전자형 효과를 구분하는 조건을 구했다. docs/TrackB150Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Cockburn K et al. (2022), Gradual differentiation uncoupled from cell cycle exit generates heterogeneity in the epidermal stem cell layer, Nature cell biology",
+      "authors": [
+        "Cockburn K",
+        "Annusver K",
+        "Gonzalez DG",
+        "Ganesan S",
+        "May DP"
+      ],
+      "year": 2022,
+      "doi": "10.1038/s41556-022-01021-8",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41556-022-01021-8",
+      "target_ref": "Nature cell biology · PMID:36357619"
+    },
+    "original_question": "In the adult skin epidermis, the stem cell compartment contains molecularly heterogeneous subpopulations 1-4 whose relationship to the complete trajectory of differentiation remains unknown.",
+    "original_statement": "In the adult skin epidermis, the stem cell compartment contains molecularly heterogeneous subpopulations 1-4 whose relationship to the complete trajectory of differentiation remains unknown.",
+    "location": "PMC9729105 · Fig. 3, Fig. 4h, Supplementary Fig. 9b, Cdkn1b cubic linear models",
+    "scope": "성체 표피 아형과 전체 분화 경로, Krt10 발현과 분열의 동시성, 일자·유전자형별 세제곱 모형의 식별력을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9729105/",
+    "source_sha256": "a23852198ef9487a3536c175ed2120944eb7d8c54d70ec984fee220d2b21a138",
+    "impact": {
+      "citations": 98,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/36357619"
+    },
+    "analysis": "docs/TrackB150Analysis_v1.0.0.md",
+    "remaining": "모든 아형의 분열·분화·탈락 경로를 실제 세포에서 고유하게 결정하는 분기가 남는다.",
+    "formal_scope": "세 시점의 반례, 네 시점의 계수 유일성, 유전자형 항의 식별, 교차비율과 동일 순변화의 구성.",
+    "certificate_scope": "네 일자와 유전자형 대조의 행렬식, 영시점 퇴화, 주변분율 및 보상 항등식.",
+    "study_type": "출판된 세제곱 분석의 조건부 재검증과 경로 비식별성 분석.",
+    "reasoning": "두 조건부 비율은 분모가 다르다. 같은 시점의 표지를 공유하는 경우와 시간에 따른 세포 상태 변화는 서로 다른 정보다. 원문 세제곱 모형을 문자대로 읽었을 때 유전자형 효과를 구분하는 조건을 구했다."
+  }
+}

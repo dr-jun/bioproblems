@@ -1,0 +1,147 @@
+{
+  "id": "quantification-bone-marrow-interstitia-4146702227973x",
+  "title": "Quantification of bone marrow interstitial pH and calcium concentration by intravital ratiometric imaging",
+  "title_ko": "조혈 줄기세포 주변 칼슘 농도 측정의 오차",
+  "discipline": "physiology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "S-C A Yeh et al. (2022), Quantification of bone marrow interstitial pH and calcium concentration by intravital ratiometric imaging, Nature communications",
+    "authors": [
+      "S-C A Yeh",
+      "J Hou",
+      "J W Wu",
+      "S Yu",
+      "Y Zhang"
+    ],
+    "year": 2022,
+    "doi": "10.1038/s41467-022-27973-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41467-022-27973-x",
+    "target_ref": "Nature communications · PMID:35046411 · PMC8770570 · Fig. 3, Supplementary Fig. 13, calibration and depth correction (1)–(6)"
+  },
+  "biological_context": "The fate of hematopoietic stem cells (HSCs) can be directed by microenvironmental factors including extracellular calcium ion concentration ([Ca2+]e), but the local [Ca2+]e around individual HSCs in vivo remains unknown. Here we develop intravital ratiometric analyses to quantify the absolute pH and [Ca2+]e in the mouse calvarial bone marrow, taking into account the pH sensitivity of the calcium probe and the wavelength-dependent optical loss through bone.",
+  "biological_context_ko": "교정 범위 안의 유일성과 포화 근처의 오차 폭을 도출했다. 식 (1)은 두 상태 선형 혼합과 본문의 적색/녹색 비를 가정하면 채널 보정 인자가 일반적으로 맞지 않는다.",
+  "mathematical_statement": "The fate of hematopoietic stem cells (HSCs) can be directed by microenvironmental factors including extracellular calcium ion concentration ([Ca2+]e), but the local [Ca2+]e around individual HSCs in vivo remains unknown.",
+  "equations": [
+    "C=K(R−a)/(b−R), K>0, a≤R<b. a=R₀, b=R_M."
+  ],
+  "open_question": "The fate of hematopoietic stem cells (HSCs) can be directed by microenvironmental factors including extracellular calcium ion concentration ([Ca2+]e), but the local [Ca2+]e around individual HSCs in vivo remains unknown.",
+  "open_question_ko": "골수 내 개별 조혈 줄기세포 주변의 자유 칼슘 농도를 두 색의 광신호로 정확히 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "K=1,a=0,b=1에서 R=1/2이면 C=1이나 R=9/10이면 C=9다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarrowCalibrationRange.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarrowCalibrationRange.lean"
+    ],
+    "certificate_script": "certificates/quantification-bone-marrow-interstitia-4146702227973x/verify.py",
+    "certificate_json": "certificates/quantification-bone-marrow-interstitia-4146702227973x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The fate of hematopoietic stem cells (HSCs) can be directed by microenvironmental factors including extracellular calcium ion concentration ([Ca2+]e), but the local [Ca2+]e around individual HSCs in vivo remains unknown.",
+      "label_ko": "골수 내 개별 조혈 줄기세포 주변의 자유 칼슘 농도를 두 색의 광신호로 정확히 복원할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "교정 범위 안의 유일성과 포화 근처의 오차 폭을 도출했다. 식 (1)은 두 상태 선형 혼합과 본문의 적색/녹색 비를 가정하면 채널 보정 인자가 일반적으로 맞지 않는다. 개별 생체 영상에서 국소 pH, 배경, 교정 상수, 측정 잡음 및 참 농도를 같이 복원하는 문제는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개별 생체 영상에서 국소 pH, 배경, 교정 상수, 측정 잡음 및 참 농도를 같이 복원하는 문제는 남는다."
+    },
+    {
+      "id": "formal150",
+      "parent": "root",
+      "label": "MarrowCalibrationRange",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MarrowCalibrationRange.lean",
+      "note": "칼슘 역산과 엄격한 단조성, 두 상태의 채널 보정·반례 및 기준 시료 소거."
+    },
+    {
+      "id": "check150",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantification-bone-marrow-interstitia-4146702227973x/verify.py",
+      "note": "역함수, 포화 오차와 볼록성, 채널 수치 예, 깊이 감쇠와 기준일 보정."
+    },
+    {
+      "id": "analysis150",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "교정 범위 안의 유일성과 포화 근처의 오차 폭을 도출했다. 식 (1)은 두 상태 선형 혼합과 본문의 적색/녹색 비를 가정하면 채널 보정 인자가 일반적으로 맞지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41467-022-27973-x",
+    "upstream_url": "https://doi.org/10.1038/s41467-022-27973-x",
+    "note": "교정 범위 안의 유일성과 포화 근처의 오차 폭을 도출했다. 식 (1)은 두 상태 선형 혼합과 본문의 적색/녹색 비를 가정하면 채널 보정 인자가 일반적으로 맞지 않는다. docs/TrackB150Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "S-C A Yeh et al. (2022), Quantification of bone marrow interstitial pH and calcium concentration by intravital ratiometric imaging, Nature communications",
+      "authors": [
+        "S-C A Yeh",
+        "J Hou",
+        "J W Wu",
+        "S Yu",
+        "Y Zhang"
+      ],
+      "year": 2022,
+      "doi": "10.1038/s41467-022-27973-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41467-022-27973-x",
+      "target_ref": "Nature communications · PMID:35046411"
+    },
+    "original_question": "The fate of hematopoietic stem cells (HSCs) can be directed by microenvironmental factors including extracellular calcium ion concentration ([Ca2+]e), but the local [Ca2+]e around individual HSCs in vivo remains unknown.",
+    "original_statement": "The fate of hematopoietic stem cells (HSCs) can be directed by microenvironmental factors including extracellular calcium ion concentration ([Ca2+]e), but the local [Ca2+]e around individual HSCs in vivo remains unknown.",
+    "location": "PMC8770570 · Fig. 3, Supplementary Fig. 13, calibration and depth correction (1)–(6)",
+    "scope": "골수 조혈 줄기세포 주변의 국소 칼슘과 pH 추정, 깊이·기준 보정 및 포화에 따른 가능한 오차 범위.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8770570/",
+    "source_sha256": "64dcf4cb305dad6f6125e85d31d27db1c38adb2e388e814ccb19ae59d8248b07",
+    "impact": {
+      "citations": 42,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/35046411"
+    },
+    "analysis": "docs/TrackB150Analysis_v1.0.0.md",
+    "remaining": "개별 생체 영상에서 국소 pH, 배경, 교정 상수, 측정 잡음 및 참 농도를 같이 복원하는 문제는 남는다.",
+    "formal_scope": "칼슘 역산과 엄격한 단조성, 두 상태의 채널 보정·반례 및 기준 시료 소거.",
+    "certificate_scope": "역함수, 포화 오차와 볼록성, 채널 수치 예, 깊이 감쇠와 기준일 보정.",
+    "study_type": "기존 교정법의 역문제 및 두 상태 가정 아래 채널 보정 감사.",
+    "reasoning": "교정 범위 안의 유일성과 포화 근처의 오차 폭을 도출했다. 식 (1)은 두 상태 선형 혼합과 본문의 적색/녹색 비를 가정하면 채널 보정 인자가 일반적으로 맞지 않는다."
+  }
+}

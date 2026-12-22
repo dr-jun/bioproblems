@@ -1,0 +1,150 @@
+{
+  "id": "revisiting-tumorigenesis-timeline-data-pnas1914589117",
+  "title": "Revisiting the tumorigenesis timeline with a data-driven generative model",
+  "title_ko": "누적 변이로 종양 발생 시점을 추정하는 한계",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Kamel Lahouel et al. (2020), Revisiting the tumorigenesis timeline with a data-driven generative model, Proceedings of the National Academy of Sciences of the United States of America",
+    "authors": [
+      "Kamel Lahouel",
+      "Laurent Younes",
+      "Ludmila Danilova",
+      "Francis M Giardiello",
+      "Ralph H Hruban"
+    ],
+    "year": 2020,
+    "doi": "10.1073/pnas.1914589117",
+    "arxiv": null,
+    "url": "https://doi.org/10.1073/pnas.1914589117",
+    "target_ref": "Proceedings of the National Academy of Sciences of the United States of America · PMID:31882448 · PMC6969520 · Main text and Methods, 1+sᵢ=mᵢ/(aᵢ d_T μ), driver types"
+  },
+  "biological_context": "Cancer is driven by the sequential accumulation of genetic and epigenetic changes in oncogenes and tumor suppressor genes. The timing of these events is not well understood.",
+  "biological_context_ko": "분열률 변화가 한 번이면 관측 초과율을 만드는 모든 변화량과 시점을 구했다. 같은 변이 수가 여러 이력을 허용한다. 논문의 하한은 평균 모형에서 성립하며 개별 확률 표본의 확정 하한으로 연장할 수 없다.",
+  "mathematical_statement": "Focusing on mutational events, we provide a mathematical model of the full process of tumor evolution that includes different types of fitness advantages for driver genes and carrying-capacity considerations.",
+  "equations": [
+    "y=m/(a d_T μ)−1=s(a−t)/a는 균일 배경률과 한 번의 분열 배율 변화를 둔 평균 모형이다."
+  ],
+  "open_question": "The timing of these events is not well understood.",
+  "open_question_ko": "축적된 변이 개수에서 종양 발생을 이끈 사건의 시점과 순서를 얼마나 복원할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "a=4,d_T=μ=1에서 (s,t)=(2,2),(4,3)은 모두 누적 평균이 8이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorClockAmbiguity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorClockAmbiguity.lean"
+    ],
+    "certificate_script": "certificates/revisiting-tumorigenesis-timeline-data-pnas1914589117/verify.py",
+    "certificate_json": "certificates/revisiting-tumorigenesis-timeline-data-pnas1914589117/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The timing of these events is not well understood.",
+      "label_ko": "축적된 변이 개수에서 종양 발생을 이끈 사건의 시점과 순서를 얼마나 복원할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "분열률 변화가 한 번이면 관측 초과율을 만드는 모든 변화량과 시점을 구했다. 같은 변이 수가 여러 이력을 허용한다. 논문의 하한은 평균 모형에서 성립하며 개별 확률 표본의 확정 하한으로 연장할 수 없다. 원문의 세 종류 사건, 유한한 조직 수용량과 선택·소멸을 포함한 전체 확률모형의 시점 분포 및 사람별 추론이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 세 종류 사건, 유한한 조직 수용량과 선택·소멸을 포함한 전체 확률모형의 시점 분포 및 사람별 추론이 남는다."
+    },
+    {
+      "id": "formal150",
+      "parent": "root",
+      "label": "TumorClockAmbiguity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorClockAmbiguity.lean",
+      "note": "지연에 따른 희석, 경곗값과 가능한 변화 크기의 필요충분조건, 서로 다른 사건 시점의 같은 결과."
+    },
+    {
+      "id": "check150",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/revisiting-tumorigenesis-timeline-data-pnas1914589117/verify.py",
+      "note": "시계 역산과 두 이력의 일치, 분열률과 변이율의 혼동, 누적률 및 확률질량 예."
+    },
+    {
+      "id": "analysis150",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB150Analysis_v1.0.0.md",
+      "note": "분열률 변화가 한 번이면 관측 초과율을 만드는 모든 변화량과 시점을 구했다. 같은 변이 수가 여러 이력을 허용한다. 논문의 하한은 평균 모형에서 성립하며 개별 확률 표본의 확정 하한으로 연장할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1073/pnas.1914589117",
+    "upstream_url": "https://doi.org/10.1073/pnas.1914589117",
+    "note": "분열률 변화가 한 번이면 관측 초과율을 만드는 모든 변화량과 시점을 구했다. 같은 변이 수가 여러 이력을 허용한다. 논문의 하한은 평균 모형에서 성립하며 개별 확률 표본의 확정 하한으로 연장할 수 없다. docs/TrackB150Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kamel Lahouel et al. (2020), Revisiting the tumorigenesis timeline with a data-driven generative model, Proceedings of the National Academy of Sciences of the United States of America",
+      "authors": [
+        "Kamel Lahouel",
+        "Laurent Younes",
+        "Ludmila Danilova",
+        "Francis M Giardiello",
+        "Ralph H Hruban"
+      ],
+      "year": 2020,
+      "doi": "10.1073/pnas.1914589117",
+      "arxiv": null,
+      "url": "https://doi.org/10.1073/pnas.1914589117",
+      "target_ref": "Proceedings of the National Academy of Sciences of the United States of America · PMID:31882448"
+    },
+    "original_question": "The timing of these events is not well understood.",
+    "original_statement": "Focusing on mutational events, we provide a mathematical model of the full process of tumor evolution that includes different types of fitness advantages for driver genes and carrying-capacity considerations.",
+    "location": "PMC6969520 · Main text and Methods, 1+sᵢ=mᵢ/(aᵢ d_T μ), driver types",
+    "scope": "진단 시점의 누적 변이, 단일 성장 변화와 복수 사건 순서, 수용량 제약 및 변이율 변화가 있을 때의 전체 시간 추론을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969520/",
+    "source_sha256": "410ee0b609a2fe329903405c78f837e3d5263e212fd347f9338c3c67a7d452c2",
+    "impact": {
+      "citations": 48,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/31882448"
+    },
+    "analysis": "docs/TrackB150Analysis_v1.0.0.md",
+    "remaining": "원문의 세 종류 사건, 유한한 조직 수용량과 선택·소멸을 포함한 전체 확률모형의 시점 분포 및 사람별 추론이 남는다.",
+    "formal_scope": "지연에 따른 희석, 경곗값과 가능한 변화 크기의 필요충분조건, 서로 다른 사건 시점의 같은 결과.",
+    "certificate_scope": "시계 역산과 두 이력의 일치, 분열률과 변이율의 혼동, 누적률 및 확률질량 예.",
+    "study_type": "기존 하한 논리의 가정 감사와 가능한 시점·크기의 정확한 분류.",
+    "reasoning": "분열률 변화가 한 번이면 관측 초과율을 만드는 모든 변화량과 시점을 구했다. 같은 변이 수가 여러 이력을 허용한다. 논문의 하한은 평균 모형에서 성립하며 개별 확률 표본의 확정 하한으로 연장할 수 없다."
+  }
+}
