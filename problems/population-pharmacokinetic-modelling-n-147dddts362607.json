@@ -1,0 +1,150 @@
+{
+  "id": "population-pharmacokinetic-modelling-n-147dddts362607",
+  "title": "Population Pharmacokinetic Modelling for Nifedipine to Evaluate the Effect of Parathyroid Hormone on CYP3A in Patients with Chronic Kidney Disease",
+  "title_ko": "부갑상샘호르몬과 니페디핀 청소율의 관계",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Chengxiao Fu et al. (2022), Population Pharmacokinetic Modelling for Nifedipine to Evaluate the Effect of Parathyroid Hormone on CYP3A in Patients with Chronic Kidney Disease, Drug design, development and therapy",
+    "authors": [
+      "Chengxiao Fu",
+      "Qi Pei",
+      "Wu Liang",
+      "Bo Yang",
+      "Wei Li"
+    ],
+    "year": 2022,
+    "doi": "10.2147/DDDT.S362607",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/DDDT.S362607",
+    "target_ref": "Drug design, development and therapy · PMID:35860523 · PMC9289454 · Final population model, displayed V/F and CL/F, Tables 3–4 and Fig. 5"
+  },
+  "biological_context": "Parathyroid hormone (PTH) can induce the downregulation of CYP3A in chronic kidney disease (CKD). Nevertheless, the effect of PTH on CYP3A-mediated clearance pathways from a clinical perspective remains unclear.",
+  "biological_context_ko": "표 3에서 다른 조건을 고정하면 부갑상샘호르몬이 높은 쪽에서 겉보기 청소율이 작아진다. 연령과 호르몬의 지수가 같아 청소율 하나만으로 두 효과를 구별할 수 없다.",
+  "mathematical_statement": "Nevertheless, the effect of PTH on CYP3A-mediated clearance pathways from a clinical perspective remains unclear.",
+  "equations": [
+    "CL/F=tvCL/F·(Age/54)^dAge·(Hb/94)^dHb·(PTH/156.84)^dPTH·exp(η)"
+  ],
+  "open_question": "Nevertheless, the effect of PTH on CYP3A-mediated clearance pathways from a clinical perspective remains unclear.",
+  "open_question_ko": "신장 기능이 저하된 환자에서 부갑상샘호르몬과 CYP3A 관련 청소율의 관계는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세 공변량이 기준값일 때 로그 노출비는 0이고 호르몬의 로그값만 한 단위 올리면 0.22가 된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PthClearanceEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PthClearanceEnvelope.lean"
+    ],
+    "certificate_script": "certificates/population-pharmacokinetic-modelling-n-147dddts362607/verify.py",
+    "certificate_json": "certificates/population-pharmacokinetic-modelling-n-147dddts362607/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Nevertheless, the effect of PTH on CYP3A-mediated clearance pathways from a clinical perspective remains unclear.",
+      "label_ko": "신장 기능이 저하된 환자에서 부갑상샘호르몬과 CYP3A 관련 청소율의 관계는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "표 3에서 다른 조건을 고정하면 부갑상샘호르몬이 높은 쪽에서 겉보기 청소율이 작아진다. 연령과 호르몬의 지수가 같아 청소율 하나만으로 두 효과를 구별할 수 없다. 측정되지 않은 개인 효과와 연관된 요인들을 분리해 CYP3A 활성에 대한 임상 인과효과를 정하는 문제는 남아 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PthClearanceEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PthClearanceEnvelope.lean",
+      "note": "로그 모형의 증가 방향, 연령과 호르몬의 교환 대칭 및 상자 범위 극값, 역산 조건과 개인 효과 혼동."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/population-pharmacokinetic-modelling-n-147dddts362607/verify.py",
+      "note": "세 탄력성, 표 4의 열 가지 조합과 세 변수 동시 양끝의 고정 입력 노출비를 정수 100제곱으로 구간 검증."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "표 3에서 다른 조건을 고정하면 부갑상샘호르몬이 높은 쪽에서 겉보기 청소율이 작아진다. 연령과 호르몬의 지수가 같아 청소율 하나만으로 두 효과를 구별할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "측정되지 않은 개인 효과와 연관된 요인들을 분리해 CYP3A 활성에 대한 임상 인과효과를 정하는 문제는 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/DDDT.S362607",
+    "upstream_url": "https://doi.org/10.2147/DDDT.S362607",
+    "note": "표 3에서 다른 조건을 고정하면 부갑상샘호르몬이 높은 쪽에서 겉보기 청소율이 작아진다. 연령과 호르몬의 지수가 같아 청소율 하나만으로 두 효과를 구별할 수 없다. 측정되지 않은 개인 효과와 연관된 요인들을 분리해 CYP3A 활성에 대한 임상 인과효과를 정하는 문제는 남아 있다. docs/TrackB86Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Chengxiao Fu et al. (2022), Population Pharmacokinetic Modelling for Nifedipine to Evaluate the Effect of Parathyroid Hormone on CYP3A in Patients with Chronic Kidney Disease, Drug design, development and therapy",
+      "authors": [
+        "Chengxiao Fu",
+        "Qi Pei",
+        "Wu Liang",
+        "Bo Yang",
+        "Wei Li"
+      ],
+      "year": 2022,
+      "doi": "10.2147/DDDT.S362607",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/DDDT.S362607",
+      "target_ref": "Drug design, development and therapy · PMID:35860523"
+    },
+    "original_question": "Nevertheless, the effect of PTH on CYP3A-mediated clearance pathways from a clinical perspective remains unclear.",
+    "original_statement": "Nevertheless, the effect of PTH on CYP3A-mediated clearance pathways from a clinical perspective remains unclear.",
+    "location": "PMC9289454 · Final population model, displayed V/F and CL/F, Tables 3–4 and Fig. 5",
+    "scope": "모형의 연령 24–84세, 혈색소 40–177 g/L, 부갑상샘호르몬 9.34–687.27 pg/mL, 개인차와 인과 해석의 구분을 보존한다.",
+    "original_record_sha256": "25c94d771c41f1c32094ad1e8589919e80e1489db980325f8ba357d6ec25d0d0",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9289454/",
+    "source_sha256": "14b079623439323dfdcfbaf62e881249a5ac79e4acf63917b82d9cb50ee732cd",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.16637796911196237,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35860523"
+    },
+    "analysis": "docs/TrackB86Analysis_v1.0.0.md",
+    "remaining": "측정되지 않은 개인 효과와 연관된 요인들을 분리해 CYP3A 활성에 대한 임상 인과효과를 정하는 문제는 남아 있다.",
+    "formal_scope": "로그 모형의 증가 방향, 연령과 호르몬의 교환 대칭 및 상자 범위 극값, 역산 조건과 개인 효과 혼동.",
+    "certificate_scope": "세 탄력성, 표 4의 열 가지 조합과 세 변수 동시 양끝의 고정 입력 노출비를 정수 100제곱으로 구간 검증.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "표 3의 열 이름에 따라 표시식의 지수를 연령 −0.22, 혈색소 −0.35, 호르몬 −0.22로 읽었다. 기준으로 나눈 양수 비들의 자연로그를 a,h,p, 개인 효과를 η라고 하면 로그 청소율비는 η−[22(a+p)+35h]/100이다. 따라서 a와 p에 같은 크기의 반대 변화를 주면 동일한 결과다. a,h,η가 모두 알려진 때에는 p를 유일하게 역산할 수 있다. 동일한 입력과 개인 효과 하에서 전체 노출비는 청소율비의 역수다. 연령과 혈색소를 기준으로 고정한 두 호르몬 경계의 비는 각각 [0.537,0.538) 및 [1.384,1.385)다. 세 변수 모두 최소일 때 [0.333,0.334), 최대일 때 [1.903,1.904)다. 이 구간은 세 모형 지수를 정확한 표시값으로 고정하여 얻었으며 측정 불확실성 구간은 아니다. 표의 거듭제곱 표기를 계수 이름 전체가 지수임이 드러나도록 풀었다. 원문 시뮬레이션의 개별 투여량 변경은 사용하지 않았다."
+  }
+}

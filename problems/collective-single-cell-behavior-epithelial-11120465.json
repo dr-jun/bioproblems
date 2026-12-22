@@ -1,0 +1,153 @@
+{
+  "id": "collective-single-cell-behavior-epithelial-11120465",
+  "title": "Collective and single cell behavior in epithelial contact inhibition",
+  "title_ko": "접촉 억제로 상피세포 분열이 멈추는 조건",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Alberto Puliafito et al. (2011), Collective and single cell behavior in epithelial contact inhibition, arXiv:1112.0465",
+    "authors": [
+      "Alberto Puliafito",
+      "Lars Hufnagel",
+      "Pierre Neveu",
+      "Sebastian Streichan",
+      "Alex Sigal",
+      "Deborah K. Fygenson",
+      "Boris I. Shraiman"
+    ],
+    "year": 2011,
+    "doi": "10.1073/pnas.1007809109",
+    "arxiv": "1112.0465",
+    "url": "https://arxiv.org/abs/1112.0465",
+    "target_ref": "arXiv:1112.0465 (q-bio.TO, q-bio.CB) · arXiv:1112.0465 · Single cell analysis, master equation, Fig. 4E–F, growth model and Fig. 5"
+  },
+  "biological_context": "Control of cell proliferation is a fundamental aspect of tissue physiology central to morphogenesis, wound healing and cancer. Although many of the molecular genetic factors are now known, the system level regulation of growth is still poorly understood.",
+  "biological_context_ko": "원문이 근사한 면적별 분열률은 아무리 작은 양의 면적에서도 0이 되지 않는다. 별도 길이 모형은 임계값 이하에서 정확히 정지한다. 두 결론을 구별하면 관측 기간에 분열을 보지 못한 이유를 해석할 수 있다.",
+  "mathematical_statement": "We then study the dynamics of cell area distribution arising through reductive division, determine the average mitotic rate as a function of cell size and demonstrate that complete arrest of mitosis occurs when cell area falls below a critical value. We also present a simple computational model of growth mechanics which captures all aspects of the observed behavior.",
+  "equations": [
+    "∂ₜn(a,t)=2γ(2a)n(2a,t)−γ(a)n(a,t)"
+  ],
+  "open_question": "Although many of the molecular genetic factors are now known, the system level regulation of growth is still poorly understood.",
+  "open_question_ko": "상피세포의 크기와 이동이 분열 속도와 증식 정지를 어떻게 조절하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "무차원 비교값 85와 170에서 지수 4인 Hill 비율은 1/17이지만 길이 절단 함수는 0이다. 두 변수의 측정 단위는 구별했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpithelialDivisionCutoff.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpithelialDivisionCutoff.lean"
+    ],
+    "certificate_script": "certificates/collective-single-cell-behavior-epithelial-11120465/verify.py",
+    "certificate_json": "certificates/collective-single-cell-behavior-epithelial-11120465/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although many of the molecular genetic factors are now known, the system level regulation of growth is still poorly understood.",
+      "label_ko": "상피세포의 크기와 이동이 분열 속도와 증식 정지를 어떻게 조절하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "원문이 근사한 면적별 분열률은 아무리 작은 양의 면적에서도 0이 되지 않는다. 별도 길이 모형은 임계값 이하에서 정확히 정지한다. 두 결론을 구별하면 관측 기간에 분열을 보지 못한 이유를 해석할 수 있다. 실측 분열률의 꼬리와 관찰 한계를 분리하고, 움직임과 신장까지 포함한 조직 모형이 전이 전후 성장 및 정지를 모두 재현하는지 판정해야 한다. 근사식의 한계로 실험 관찰을 반증했다고 보지 않는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EpithelialDivisionCutoff",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpithelialDivisionCutoff.lean",
+      "note": "양의 면적에서 분열률의 양성과 증가, 길이의 정지 경계, 이분에 따른 수·면적 변화와 측도별 계수, 세대별 대기시간 차이."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/collective-single-cell-behavior-epithelial-11120465/verify.py",
+      "note": "세 모멘트에 대한 분열 효과, 선형 밀도 해석의 비보존 반례와 보정, 면적에 따른 분열률 기울기와 대기시간."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "원문이 근사한 면적별 분열률은 아무리 작은 양의 면적에서도 0이 되지 않는다. 별도 길이 모형은 임계값 이하에서 정확히 정지한다. 두 결론을 구별하면 관측 기간에 분열을 보지 못한 이유를 해석할 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 분열률의 꼬리와 관찰 한계를 분리하고, 움직임과 신장까지 포함한 조직 모형이 전이 전후 성장 및 정지를 모두 재현하는지 판정해야 한다. 근사식의 한계로 실험 관찰을 반증했다고 보지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1112.0465",
+    "upstream_url": "https://arxiv.org/abs/1112.0465",
+    "note": "원문이 근사한 면적별 분열률은 아무리 작은 양의 면적에서도 0이 되지 않는다. 별도 길이 모형은 임계값 이하에서 정확히 정지한다. 두 결론을 구별하면 관측 기간에 분열을 보지 못한 이유를 해석할 수 있다. 실측 분열률의 꼬리와 관찰 한계를 분리하고, 움직임과 신장까지 포함한 조직 모형이 전이 전후 성장 및 정지를 모두 재현하는지 판정해야 한다. 근사식의 한계로 실험 관찰을 반증했다고 보지 않는다. docs/TrackB86Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Alberto Puliafito et al. (2011), Collective and single cell behavior in epithelial contact inhibition, arXiv:1112.0465",
+      "authors": [
+        "Alberto Puliafito",
+        "Lars Hufnagel",
+        "Pierre Neveu",
+        "Sebastian Streichan",
+        "Alex Sigal",
+        "Deborah K. Fygenson",
+        "Boris I. Shraiman"
+      ],
+      "year": 2011,
+      "doi": "10.1073/pnas.1007809109",
+      "arxiv": "1112.0465",
+      "url": "https://arxiv.org/abs/1112.0465",
+      "target_ref": "arXiv:1112.0465 (q-bio.TO, q-bio.CB)"
+    },
+    "original_question": "Although many of the molecular genetic factors are now known, the system level regulation of growth is still poorly understood.",
+    "original_statement": "We then study the dynamics of cell area distribution arising through reductive division, determine the average mitotic rate as a function of cell size and demonstrate that complete arrest of mitosis occurs when cell area falls below a critical value. We also present a simple computational model of growth mechanics which captures all aspects of the observed behavior.",
+    "location": "arXiv:1112.0465 · Single cell analysis, master equation, Fig. 4E–F, growth model and Fig. 5",
+    "scope": "실측 면적과 평균 분열률, 축소 분열 분포, 길이 모형의 경계 및 조직의 전이 전후 거동을 구분한다.",
+    "original_record_sha256": "06a4e4ec5eee52ab0b7fdc24baf975bf0ed87b2273ab00ffd25cd274b57c6f9d",
+    "full_text": "https://arxiv.org/abs/1112.0465",
+    "source_sha256": "76f4a573d2fb588703a6a41aa9a91ed84a3d0c1cec3358d35f74688595323011",
+    "impact": {
+      "citations": 501,
+      "rcr": null,
+      "url": "https://openalex.org/W2126306109",
+      "provider": "OpenAlex"
+    },
+    "analysis": "docs/TrackB86Analysis_v1.0.0.md",
+    "remaining": "실측 분열률의 꼬리와 관찰 한계를 분리하고, 움직임과 신장까지 포함한 조직 모형이 전이 전후 성장 및 정지를 모두 재현하는지 판정해야 한다. 근사식의 한계로 실험 관찰을 반증했다고 보지 않는다.",
+    "formal_scope": "양의 면적에서 분열률의 양성과 증가, 길이의 정지 경계, 이분에 따른 수·면적 변화와 측도별 계수, 세대별 대기시간 차이.",
+    "certificate_scope": "세 모멘트에 대한 분열 효과, 선형 밀도 해석의 비보존 반례와 보정, 면적에 따른 분열률 기울기와 대기시간.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "전이 후 각 분열은 면적 a를 a/2 두 개로 바꾼다. 분열 유량을 F=γn이라 하면 시험함수 φ에 따른 변화는 ∫(2φ(a/2)−φ(a))F(da)다. φ=1이면 개체 수가 늘고 φ=a이면 총면적은 보존된다. 이에 따라 원문의 계수 2는 한 세대당 개수 또는 로그 면적 구간에서 정확하다. 선형 면적 da당 밀도에서는 변수 치환으로 유입항이 4F(2a)여야 한다. F(a)=exp(−a)에 2를 쓰면 총면적 변화율이 −1/2이다. 이는 측도에 관한 조건부 보정이다. 유한 최대 크기부터 절반씩 내려가면 각 칸의 유량은 직전 칸 유량의 두 배에서 현재 칸의 수 변화율을 뺀 값으로 유일하며 수가 양수일 때만 개별 γ가 정해진다. γ=γ₀aᵐ/(aᵐ+hᵐ)에서 m>0, h>0, γ₀>0이면 어떤 a>0에서도 양수다. a=h/2, m=4이면 γ₀/17이다. 이 비율을 시간당 일정 위험률로 해석하면 세대 k의 평균 대기시간은 (1+(2ᵏh/a)ᵐ)/γ₀로 발산하나 각 세대의 대기시간은 거의 확실히 유한하다. 반면 길이의 분열률 max(γ(l−lmin),0)은 γ>0이면 l≤lmin에서만 0이다. 늘어나지 않고 매번 길이도 반감하는 조건에서는 처음 경계를 통과할 때 멈춘다."
+  }
+}

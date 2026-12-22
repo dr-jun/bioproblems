@@ -1,0 +1,147 @@
+{
+  "id": "differentiation-can-underpin-reproduci-250319375",
+  "title": "Cell differentiation can underpin the reproducibility of morphogenesis",
+  "title_ko": "줄기세포 분화와 조직 모양의 재현성",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Dominic K Devlin et al. (2025), Cell differentiation can underpin the reproducibility of morphogenesis, arXiv (q-bio.CB, nlin.AO)",
+    "authors": [
+      "Dominic K Devlin",
+      "Austen RD Ganley",
+      "Nobuto Takeuchi"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2503.19375",
+    "url": "https://arxiv.org/abs/2503.19375",
+    "target_ref": "arXiv:2503.19375 (q-bio.CB, nlin.AO) · arXiv:2503.19375 · Methods, Cellular Potts Model, Gene regulatory network and morphogens, Reproducibility score"
+  },
+  "biological_context": "Morphogenesis of complex body shapes is reproducible despite the noise inherent in the underlying morphogenetic processes. However, how these morphogenetic processes work together to achieve this reproducibility remains unclear.",
+  "biological_context_ko": "세포 신호의 차이가 사라진 조건에서는 격자 농도의 최대 차이가 단계마다 0.998배 이내로 줄어든다. 이 수축만으로 최종 조직의 형태가 같아지지는 않는다. 확산 길이를 픽셀로 바꾸는 식의 괄호를 보정했다.",
+  "mathematical_statement": "However, how these morphogenetic processes work together to achieve this reproducibility remains unclear.",
+  "equations": [
+    "dxᵢ/dt=DΔxᵢ+ωH(σ−1)x_sig−ηxᵢ"
+  ],
+  "open_question": "However, how these morphogenetic processes work together to achieve this reproducibility remains unclear.",
+  "open_question_ko": "분화와 세포 간 신호가 무작위 변동 속에서도 일정한 조직 모양을 만드는 원리는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "신호가 없고 격자 값이 모두 1이면 통상 시간 간격에서 명시적 한 단계 뒤의 값은 0.998이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProgenitorReproducibility.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProgenitorReproducibility.lean"
+    ],
+    "certificate_script": "certificates/differentiation-can-underpin-reproduci-250319375/verify.py",
+    "certificate_json": "certificates/differentiation-can-underpin-reproduci-250319375/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, how these morphogenetic processes work together to achieve this reproducibility remains unclear.",
+      "label_ko": "분화와 세포 간 신호가 무작위 변동 속에서도 일정한 조직 모양을 만드는 원리는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "세포 신호의 차이가 사라진 조건에서는 격자 농도의 최대 차이가 단계마다 0.998배 이내로 줄어든다. 이 수축만으로 최종 조직의 형태가 같아지지는 않는다. 확산 길이를 픽셀로 바꾸는 식의 괄호를 보정했다. 실제 분화가 원천 차이와 세포 재배치를 어떻게 함께 제한하는지, 각 회전·반사·평행이동의 최적화 뒤 60회 형태 재현성이 달라지는 원인이 남아 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ProgenitorReproducibility",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProgenitorReproducibility.lean",
+      "note": "픽셀 단위 길이 보정과 부호 반례, 명시적 차분식의 범위 보존 및 오차 전파 부등식, 가중 교집합의 손실 항등식."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/differentiation-can-underpin-reproduci-250319375/verify.py",
+      "note": "확산·감쇠 계수와 분비 상계, 반대 부호 반례, 비교 횟수와 픽셀 가중 손실, 넓이 벌점의 증가분."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "세포 신호의 차이가 사라진 조건에서는 격자 농도의 최대 차이가 단계마다 0.998배 이내로 줄어든다. 이 수축만으로 최종 조직의 형태가 같아지지는 않는다. 확산 길이를 픽셀로 바꾸는 식의 괄호를 보정했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 분화가 원천 차이와 세포 재배치를 어떻게 함께 제한하는지, 각 회전·반사·평행이동의 최적화 뒤 60회 형태 재현성이 달라지는 원인이 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2503.19375",
+    "upstream_url": "https://arxiv.org/abs/2503.19375",
+    "note": "세포 신호의 차이가 사라진 조건에서는 격자 농도의 최대 차이가 단계마다 0.998배 이내로 줄어든다. 이 수축만으로 최종 조직의 형태가 같아지지는 않는다. 확산 길이를 픽셀로 바꾸는 식의 괄호를 보정했다. 실제 분화가 원천 차이와 세포 재배치를 어떻게 함께 제한하는지, 각 회전·반사·평행이동의 최적화 뒤 60회 형태 재현성이 달라지는 원인이 남아 있다. docs/TrackB86Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Dominic K Devlin et al. (2025), Cell differentiation can underpin the reproducibility of morphogenesis, arXiv (q-bio.CB, nlin.AO)",
+      "authors": [
+        "Dominic K Devlin",
+        "Austen RD Ganley",
+        "Nobuto Takeuchi"
+      ],
+      "year": 2025,
+      "doi": null,
+      "arxiv": "2503.19375",
+      "url": "https://arxiv.org/abs/2503.19375",
+      "target_ref": "arXiv:2503.19375 (q-bio.CB, nlin.AO)"
+    },
+    "original_question": "However, how these morphogenetic processes work together to achieve this reproducibility remains unclear.",
+    "original_statement": "However, how these morphogenetic processes work together to achieve this reproducibility remains unclear.",
+    "location": "arXiv:2503.19375 · Methods, Cellular Potts Model, Gene regulatory network and morphogens, Reproducibility score",
+    "scope": "250×250 격자, 원문 확산·생산·분해율, 회전·반사·이동을 고려한 60회 비교와 분화하는 세포의 상호작용을 유지한다.",
+    "original_record_sha256": "b044095e1f5f299f876d8396128e4e09b5e96e5eaa8a5b34eb7bf965b6f1f0c4",
+    "full_text": "https://arxiv.org/abs/2503.19375",
+    "source_sha256": "4e37573cb5e53c9b08753b8cb8eec094e9ee07b570c1b8affb11b2baf4b2265b",
+    "impact": {
+      "citations": 2,
+      "rcr": null,
+      "url": "https://openalex.org/W7163548712",
+      "provider": "OpenAlex"
+    },
+    "analysis": "docs/TrackB86Analysis_v1.0.0.md",
+    "remaining": "실제 분화가 원천 차이와 세포 재배치를 어떻게 함께 제한하는지, 각 회전·반사·평행이동의 최적화 뒤 60회 형태 재현성이 달라지는 원인이 남아 있다.",
+    "formal_scope": "픽셀 단위 길이 보정과 부호 반례, 명시적 차분식의 범위 보존 및 오차 전파 부등식, 가중 교집합의 손실 항등식.",
+    "certificate_scope": "확산·감쇠 계수와 분비 상계, 반대 부호 반례, 비교 횟수와 픽셀 가중 손실, 넓이 벌점의 증가분.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "원문 수치 D=8×10⁻⁷, η=0.002, dx=1/250에서 √(D/η)/dx=5이다. 인쇄된 √(D/η dx)를 곱으로 읽으면 제곱값은 25가 아니다. 여기서는 저자의 길이 척도 정의를 사용했다. 네 이웃 평균 y와 중앙 x의 차이를 y−x로 써야 확산 부호가 맞는다. 역순이면 x=0, y=1, 원천 0에서 음수가 된다. 통상 시간 간격 1의 전진 오일러 검산식은 x′=0.948x+0.05y+0.0024f로 경계는 0이다. 0≤f≤1이면 [0,1.2]가 보존된다. 두 격자 차이 d와 원천 차이 e를 최댓값으로 잡으면 d′≤0.998d+0.0024e이므로 n단계 뒤 상한은 0.998ⁿd₀+1.2(1−0.998ⁿ)sup e이다. 이는 통상 간격의 조건부 결과로 초기 가속 구간을 포함하지 않는다. 원문 재현성은 60회에서 얻은 1770쌍마다 회전·반사·이동 18000가지 중 가장 큰 가중 Jaccard값을 평균한다. 각 배치에서 공유 무게 x와 양쪽 단독 무게 u,v의 합이 양수이면 손실은 (u+v)/(x+u+v)다. 겹치는 무게 r이 한쪽에서 빈 곳으로 옮겨지고 무게가 보존되면 지표는 r(2x+u+v)/((x+u+v)(x+u+v+r))만큼 내려간다. 최적 정렬을 다시 고르면 이 손실을 줄일 수 있다. 합이 0인 경우 비율은 정의되지 않는다."
+  }
+}

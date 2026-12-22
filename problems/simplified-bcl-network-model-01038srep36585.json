@@ -1,0 +1,144 @@
+{
+  "id": "simplified-bcl-network-model-01038srep36585",
+  "title": "A simplified Bcl-2 network model reveals quantitative determinants of cell-to-cell variation in sensitivity to anti-mitotic chemotherapeutics",
+  "title_ko": "항암제에 대한 세포별 사멸 시점의 차이",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Hao Yuan Kueh et al. (2016), A simplified Bcl-2 network model reveals quantitative determinants of cell-to-cell variation in sensitivity to anti-mitotic chemotherapeutics, Scientific reports",
+    "authors": [
+      "Hao Yuan Kueh",
+      "Yanting Zhu",
+      "Jue Shi"
+    ],
+    "year": 2016,
+    "doi": "10.1038/srep36585",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/srep36585",
+    "target_ref": "Scientific reports · PMID:27811996 · PMC5095668 · Fig. 2, Models I and II, Eqs. (1)–(17) and Table 1"
+  },
+  "biological_context": "Anti-mitotic drugs constitute a major class of cytotoxic chemotherapeutics used in the clinic, killing cancer cells by inducing prolonged mitotic arrest that activates intrinsic apoptosis. Anti-mitotics-induced apoptosis is known to involve degradation of anti-apoptotic Bcl-2 proteins during mitotic arrest; however, it remains unclear how this mechanism accounts for significant heterogeneity observed in the cell death responses both within and between…",
+  "biological_context_ko": "원문의 식 (5)–(7)을 그대로 계산하면 식 (15)의 Bak 총량 보존과 충돌한다. 한 번 결합할 때 이전 단계 두 개가 사라지게 보정했다. 이는 사멸 시각의 분산을 계산하기 전에 필요한 수정이다.",
+  "mathematical_statement": "Anti-mitotics-induced apoptosis is known to involve degradation of anti-apoptotic Bcl-2 proteins during mitotic arrest; however, it remains unclear how this mechanism accounts for significant heterogeneity observed in the cell death responses both within and between cancer cell types.",
+  "equations": [
+    "B_T=Σᵢ i[Bᵢ]+[MB]"
+  ],
+  "open_question": "Anti-mitotics-induced apoptosis is known to involve degradation of anti-apoptotic Bcl-2 proteins during mitotic arrest; however, it remains unclear how this mechanism accounts for significant heterogeneity observed in the cell death responses both within and between cancer cell types.",
+  "open_question_ko": "분열을 억제하는 약물에 노출된 암세포마다 사멸 시점이 크게 달라지는 이유는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "모든 Bak이 단량체로 시작하고 첫 결합 유량이 1일 때 원문의 가중 총량 증가율이 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BakAssemblyConservation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BakAssemblyConservation.lean"
+    ],
+    "certificate_script": "certificates/simplified-bcl-network-model-01038srep36585/verify.py",
+    "certificate_json": "certificates/simplified-bcl-network-model-01038srep36585/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Anti-mitotics-induced apoptosis is known to involve degradation of anti-apoptotic Bcl-2 proteins during mitotic arrest; however, it remains unclear how this mechanism accounts for significant heterogeneity observed in the cell death responses both within and between cancer cell types.",
+      "label_ko": "분열을 억제하는 약물에 노출된 암세포마다 사멸 시점이 크게 달라지는 이유는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "원문의 식 (5)–(7)을 그대로 계산하면 식 (15)의 Bak 총량 보존과 충돌한다. 한 번 결합할 때 이전 단계 두 개가 사라지게 보정했다. 이는 사멸 시각의 분산을 계산하기 전에 필요한 수정이다. 원문 초기조건과 보정 반응계에서 실제 방출 시간 분포가 관측된 세포주 내부 및 세포주 간 차이를 얼마나 설명하는지 남아 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "BakAssemblyConservation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BakAssemblyConservation.lean",
+      "note": "식 (5)–(7)의 가중 수지 결함과 반례, 한 단계 및 네 단량체까지의 보정, 방출 보존과 지수 분해 근사의 문턱 시간."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simplified-bcl-network-model-01038srep36585/verify.py",
+      "note": "두 사슬 길이의 보정 수지, 사이토크롬 보존, 분해율 근사에서 초기량과 임계량에 대한 민감도 및 시간 폭 하한의 비."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "원문의 식 (5)–(7)을 그대로 계산하면 식 (15)의 Bak 총량 보존과 충돌한다. 한 번 결합할 때 이전 단계 두 개가 사라지게 보정했다. 이는 사멸 시각의 분산을 계산하기 전에 필요한 수정이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문 초기조건과 보정 반응계에서 실제 방출 시간 분포가 관측된 세포주 내부 및 세포주 간 차이를 얼마나 설명하는지 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/srep36585",
+    "upstream_url": "https://doi.org/10.1038/srep36585",
+    "note": "원문의 식 (5)–(7)을 그대로 계산하면 식 (15)의 Bak 총량 보존과 충돌한다. 한 번 결합할 때 이전 단계 두 개가 사라지게 보정했다. 이는 사멸 시각의 분산을 계산하기 전에 필요한 수정이다. 원문 초기조건과 보정 반응계에서 실제 방출 시간 분포가 관측된 세포주 내부 및 세포주 간 차이를 얼마나 설명하는지 남아 있다. docs/TrackB86Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Hao Yuan Kueh et al. (2016), A simplified Bcl-2 network model reveals quantitative determinants of cell-to-cell variation in sensitivity to anti-mitotic chemotherapeutics, Scientific reports",
+      "authors": [
+        "Hao Yuan Kueh",
+        "Yanting Zhu",
+        "Jue Shi"
+      ],
+      "year": 2016,
+      "doi": "10.1038/srep36585",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/srep36585",
+      "target_ref": "Scientific reports · PMID:27811996"
+    },
+    "original_question": "Anti-mitotics-induced apoptosis is known to involve degradation of anti-apoptotic Bcl-2 proteins during mitotic arrest; however, it remains unclear how this mechanism accounts for significant heterogeneity observed in the cell death responses both within and between cancer cell types.",
+    "original_statement": "Anti-mitotics-induced apoptosis is known to involve degradation of anti-apoptotic Bcl-2 proteins during mitotic arrest; however, it remains unclear how this mechanism accounts for significant heterogeneity observed in the cell death responses both within and between cancer cell types.",
+    "location": "PMC5095668 · Fig. 2, Models I and II, Eqs. (1)–(17) and Table 1",
+    "scope": "Bak 총량이 일정한 4량체·256량체 모형, Mcl-1 분해와 결합, 방출 속도 및 세포 내부와 세포주 간 분포를 보존한다.",
+    "original_record_sha256": "9c64f436f89a9d5b090b91e50ecd48860bcb5f37182ba50f671b44acf299aa1c",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5095668/",
+    "source_sha256": "dd321d95b888b77b52039e9596e402ea310aa2e45de77b55829cd7ff73c2b1c2",
+    "impact": {
+      "citations": 5,
+      "rcr": 0.13908556178975226,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=27811996"
+    },
+    "analysis": "docs/TrackB86Analysis_v1.0.0.md",
+    "remaining": "원문 초기조건과 보정 반응계에서 실제 방출 시간 분포가 관측된 세포주 내부 및 세포주 간 차이를 얼마나 설명하는지 남아 있다.",
+    "formal_scope": "식 (5)–(7)의 가중 수지 결함과 반례, 한 단계 및 네 단량체까지의 보정, 방출 보존과 지수 분해 근사의 문턱 시간.",
+    "certificate_scope": "두 사슬 길이의 보정 수지, 사이토크롬 보존, 분해율 근사에서 초기량과 임계량에 대한 민감도 및 시간 폭 하한의 비.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (5)–(7)에서 단량체 두 개와 이량체 두 개가 각각 결합하는 정방향과 역방향 속도식을 차례대로 a,b 및 c,d라 한다. 예컨대 a=α₁→₂[B₁]², b=β₁→₂[B₂]이다. MB의 변화율을 결합 u에서 해리 v를 뺀 값으로 놓으면 인쇄식의 (B₁,B₂,B₄,MB) 도함수는 (−a+2b−u+v,a−2b−c+d,c−d,u−v)다. 가중합은 a−2b+2c−2d로 일반적으로 0이 아니다. 첫 순간 B₁=1, B₂=B₄=MB=M=0, α₁→₂=1이면 1이 남는다. 보정은 각 i에서 한 사건의 순유량 Jᵢ를 같은 단위로 두고 Bᵢ에서 2Jᵢ를 빼고 B₂ᵢ에 Jᵢ를 더하는 것이다. 모든 항이 가중합에서 쌍으로 소거되므로 4량체와 256량체 모두 식 (15)를 만족한다. 식 (16),(17)도 더하면 0이다. 식 (1)의 근사 범위에서 T=log(M₀/M*)/δ, δ>0, M₀>M*>0이다. 따라서 고정 δ에서 시각의 분산은 log M₀와 log M*의 분산 합에서 공분산 두 배를 뺀 뒤 δ²로 나눈 값이다. 이미 문턱 이하이면 첫 통과는 0이다. 식 (2)의 하한 1/(Aδ)은 A=256에서 A=4의 1/64이다. 하한만으로 실제 폭의 축소를 보장할 수 없다. 출판식의 오류가 실제 계산 코드에도 있었다고 추정하지 않았다."
+  }
+}

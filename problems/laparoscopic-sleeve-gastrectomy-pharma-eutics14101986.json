@@ -1,0 +1,150 @@
+{
+  "id": "laparoscopic-sleeve-gastrectomy-pharma-eutics14101986",
+  "title": "Effect of Laparoscopic Sleeve Gastrectomy on the Pharmacokinetics of Oral Omeprazole Using a Population Approach",
+  "title_ko": "위소매절제술 뒤 약물 흡수 시점과 노출량",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Kaifeng Chen et al. (2022), Effect of Laparoscopic Sleeve Gastrectomy on the Pharmacokinetics of Oral Omeprazole Using a Population Approach, Pharmaceutics",
+    "authors": [
+      "Kaifeng Chen",
+      "Ping Luo",
+      "Shaihong Zhu",
+      "Yaqi Lin",
+      "Nan Yang"
+    ],
+    "year": 2022,
+    "doi": "10.3390/pharmaceutics14101986",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics14101986",
+    "target_ref": "Pharmaceutics · PMID:36297422 · PMC9608908 · Eqs. (1)–(4), Results 3.2, Tables 2–3"
+  },
+  "biological_context": "Omeprazole is commonly prescribed to obese patients and patients after laparoscopic sleeve gastrectomy (LSG). The pharmacokinetics of oral omeprazole after LSG are still unknown.",
+  "biological_context_ko": "모형에서 흡수 시간만 바꾸면 총 노출은 보존되고, 농도를 시간에 따라 가중한 평균 시점은 7일과 1개월에 각각 1.387시간과 1.045시간 앞선다. 표의 반올림과 일치한다.",
+  "mathematical_statement": "The pharmacokinetics of oral omeprazole after LSG are still unknown.",
+  "equations": [
+    "P₂=θ₁P₁, P₃=θ₂P₁"
+  ],
+  "open_question": "The pharmacokinetics of oral omeprazole after LSG are still unknown.",
+  "open_question_ko": "위소매절제 전후 경구 오메프라졸의 약물동태는 시간과 대사 상태에 따라 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표 2의 정상 대사 기준에서 수술 7일 뒤의 평균 통과시간이 수술 전보다 작다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GastricTransitMoments.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GastricTransitMoments.lean"
+    ],
+    "certificate_script": "certificates/laparoscopic-sleeve-gastrectomy-pharma-eutics14101986/verify.py",
+    "certificate_json": "certificates/laparoscopic-sleeve-gastrectomy-pharma-eutics14101986/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The pharmacokinetics of oral omeprazole after LSG are still unknown.",
+      "label_ko": "위소매절제 전후 경구 오메프라졸의 약물동태는 시간과 대사 상태에 따라 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "모형에서 흡수 시간만 바꾸면 총 노출은 보존되고, 농도를 시간에 따라 가중한 평균 시점은 7일과 1개월에 각각 1.387시간과 1.045시간 앞선다. 표의 반올림과 일치한다. 실제 세 방문의 개인별 청소율 및 생체이용률 변화와 중도 탈락의 영향, 단회와 반복 노출에서 관측된 최고농도 변화가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GastricTransitMoments",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GastricTransitMoments.lean",
+      "note": "구획 수지와 같은 청소율의 노출 일치, 대사·간 기능 배율, 일차 모멘트 공식과 시점별 평균 차이."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/laparoscopic-sleeve-gastrectomy-pharma-eutics14101986/verify.py",
+      "note": "12단계와 별도 입력 구획을 더 둔 경우의 전달함수 면적·평균·분산, 방문별 계수와 여섯 대사 조합의 노출비."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB86Analysis_v1.0.0.md",
+      "note": "모형에서 흡수 시간만 바꾸면 총 노출은 보존되고, 농도를 시간에 따라 가중한 평균 시점은 7일과 1개월에 각각 1.387시간과 1.045시간 앞선다. 표의 반올림과 일치한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 세 방문의 개인별 청소율 및 생체이용률 변화와 중도 탈락의 영향, 단회와 반복 노출에서 관측된 최고농도 변화가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/pharmaceutics14101986",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics14101986",
+    "note": "모형에서 흡수 시간만 바꾸면 총 노출은 보존되고, 농도를 시간에 따라 가중한 평균 시점은 7일과 1개월에 각각 1.387시간과 1.045시간 앞선다. 표의 반올림과 일치한다. 실제 세 방문의 개인별 청소율 및 생체이용률 변화와 중도 탈락의 영향, 단회와 반복 노출에서 관측된 최고농도 변화가 남는다. docs/TrackB86Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kaifeng Chen et al. (2022), Effect of Laparoscopic Sleeve Gastrectomy on the Pharmacokinetics of Oral Omeprazole Using a Population Approach, Pharmaceutics",
+      "authors": [
+        "Kaifeng Chen",
+        "Ping Luo",
+        "Shaihong Zhu",
+        "Yaqi Lin",
+        "Nan Yang"
+      ],
+      "year": 2022,
+      "doi": "10.3390/pharmaceutics14101986",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/pharmaceutics14101986",
+      "target_ref": "Pharmaceutics · PMID:36297422"
+    },
+    "original_question": "The pharmacokinetics of oral omeprazole after LSG are still unknown.",
+    "original_statement": "The pharmacokinetics of oral omeprazole after LSG are still unknown.",
+    "location": "PMC9608908 · Eqs. (1)–(4), Results 3.2, Tables 2–3",
+    "scope": "수술 전·7일·1개월, 단회와 반복 노출, 12개 통과 구획 및 유전형 세 가지와 간기능 두 범주를 유지한다.",
+    "original_record_sha256": "fc5624413e2114934c2597b73ab313398466265e5652edb8454ef9613b923184",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9608908/",
+    "source_sha256": "1b7ae3318058c590966d50d084fe2bcc4c55d39f6cbf27619a4c97adc48994c3",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.43874621168945527,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36297422"
+    },
+    "analysis": "docs/TrackB86Analysis_v1.0.0.md",
+    "remaining": "실제 세 방문의 개인별 청소율 및 생체이용률 변화와 중도 탈락의 영향, 단회와 반복 노출에서 관측된 최고농도 변화가 남는다.",
+    "formal_scope": "구획 수지와 같은 청소율의 노출 일치, 대사·간 기능 배율, 일차 모멘트 공식과 시점별 평균 차이.",
+    "certificate_scope": "12단계와 별도 입력 구획을 더 둔 경우의 전달함수 면적·평균·분산, 방문별 계수와 여섯 대사 조합의 노출비.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "한 번 입력된 양 D가 보존적으로 통과하고 중심 구획으로 들어오는 속도를 I라 두면 ∫I=D, ∫tI=D·MTT이다. V와 c는 겉보기 용적 및 청소율이며 V C′=I−cC이다. 처음과 끝이 빈 상태로 tC도 소멸하면 적분해 A=∫C=D/c, 부분적분해 c∫tC=D·MTT+VA를 얻는다. 따라서 정규화된 평균 시점은 MTT+V/c이다. 표 2 기준 MTT=1.9시간에 방문 계수 0.27, 0.45를 각각 곱하면 0.513, 0.855시간이다. 12개의 동일한 지수 통과 시간이라면 노출 시간의 분산은 MTT²/12+(V/c)²이다. 통과를 세는 관례가 달라도 앞의 면적과 평균은 변하지 않는다. 청소율이 16.7에 유전형 계수 1,0.8,0.34와 간 기능 계수 1,0.6을 곱한 값이면 기준 대비 노출은 해당 계수 곱의 역수다. 반복 정상상태에서는 한 주기 전후 총량이 같아 주기 면적도 D/c다. 단회 평균 시점과 다회 최고점은 구분한다. 이 계산에서 오식은 확인되지 않았다."
+  }
+}
