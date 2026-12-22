@@ -1,0 +1,162 @@
+{
+  "id": "stochastic-pde-epigenetic-dynamics-rs3rs4720249v1",
+  "title": "On a Stochastic PDE Model for Epigenetic Dynamics",
+  "title_ko": "암세포 후성유전 상태를 되돌리는 제어의 최적해",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 85,
+  "source": {
+    "citation": "Padilla-Longoria P & Sierra J (2024), On a Stochastic PDE Model for Epigenetic Dynamics, Research Square",
+    "authors": [
+      "Padilla-Longoria P",
+      "Sierra J"
+    ],
+    "year": 2024,
+    "doi": "10.21203/rs.3.rs-4720249/v1",
+    "arxiv": null,
+    "url": "https://doi.org/10.21203/rs.3.rs-4720249/v1",
+    "target_ref": "Research Square · DOI:10.21203/rs.3.rs-4720249/v1 · arXiv:2401.03596 · Control system, cost, op_cont_prob, Thm_control1 and Thm_control2"
+  },
+  "biological_context": "Abstract We propose and analyze a stochastic model to investigate epigenetic mutations, i.e., modifications of the genetic information that control gene expression patterns in a cell but do not alter the DNA sequence. Epigenetic mutations are related to environmental fluctuations, which leads us to consider (additive) noise as the driving element for such mutations.",
+  "biological_context_ko": "진행비용을 쓰는 문제와 끝점 제약을 둔 문제 모두에서 비용의 하한이 0이지만 어떤 허용 제어도 목표점에 도달하지 못하는 예가 있다. 최적쌍이 존재한다고 가정한 필요조건은 이 결과와 양립한다.",
+  "mathematical_statement": "Abstract We propose and analyze a stochastic model to investigate epigenetic mutations, i.e., modifications of the genetic information that control gene expression patterns in a cell but do not alter the DNA sequence. Due to the technicalities involving cancer biology for the first case, we present only a general review of this topic and show the details in a separate manuscript since our principal concerns here are the mathematical results that are important to validate our system as an appropriate epigenetic model; for such...",
+  "equations": [
+    "g(a)=1/(1+a²), D=∫g(a(t))dt, 0<D/2≤‖X(T)−X_target‖≤3D/2"
+  ],
+  "open_question": "Moreover, since epigenetic mutations are reversible, a fact currently exploited to develop so-called epi-drugs to treat diseases like cancer, we also investigate an optimal control problem for our system to study the reversal of epigenetic mutations.",
+  "open_question_ko": "후성유전 반응·확산계에서 상태를 다른 안정 상태로 되돌리는 최적 제어를 원문의 가정만으로 항상 찾을 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "조절변수 a=0에서는 결손이 1, a=1에서는 1/2이다. 두 정상상태 사이의 일정 속도 경로를 택한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpigeneticInfimum.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpigeneticInfimum.lean"
+    ],
+    "certificate_script": "certificates/stochastic-pde-epigenetic-dynamics-rs3rs4720249v1/verify.py",
+    "certificate_json": "certificates/stochastic-pde-epigenetic-dynamics-rs3rs4720249v1/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Moreover, since epigenetic mutations are reversible, a fact currently exploited to develop so-called epi-drugs to treat diseases like cancer, we also investigate an optimal control problem for our system to study the reversal of epigenetic mutations.",
+      "label_ko": "후성유전 반응·확산계에서 상태를 다른 안정 상태로 되돌리는 최적 제어를 원문의 가정만으로 항상 찾을 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB143Analysis_v1.0.0.md",
+      "note": "진행비용을 쓰는 문제와 끝점 제약을 둔 문제 모두에서 비용의 하한이 0이지만 어떤 허용 제어도 목표점에 도달하지 못하는 예가 있다. 최적쌍이 존재한다고 가정한 필요조건은 이 결과와 양립한다. 등록본의 일반 후성유전 모형 전체에 대한 타당성 및 최적쌍이 주어진 두 필요조건 정리의 무한차원 증명은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "등록본의 일반 후성유전 모형 전체에 대한 타당성 및 최적쌍이 주어진 두 필요조건 정리의 무한차원 증명은 남아 있다."
+    },
+    {
+      "id": "formal143",
+      "parent": "root",
+      "label": "EpigeneticInfimum",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpigeneticInfimum.lean",
+      "note": "투입 효과의 엄격한 결손, 궤적 오차 경계, 목표와의 양의 간격, 상계 수열에서 최소해 비존재를 증명했다."
+    },
+    {
+      "id": "check143",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-pde-epigenetic-dynamics-rs3rs4720249v1/verify.py",
+      "note": "효과 함수의 미분과 상한, 제어를 늘렸을 때의 격차, 유한 상한이 있는 경우의 극값을 확인했다."
+    },
+    {
+      "id": "analysis143",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB143Analysis_v1.0.0.md",
+      "note": "진행비용을 쓰는 문제와 끝점 제약을 둔 문제 모두에서 비용의 하한이 0이지만 어떤 허용 제어도 목표점에 도달하지 못하는 예가 있다. 최적쌍이 존재한다고 가정한 필요조건은 이 결과와 양립한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.21203/rs.3.rs-4720249/v1",
+    "upstream_url": "https://doi.org/10.21203/rs.3.rs-4720249/v1",
+    "note": "진행비용을 쓰는 문제와 끝점 제약을 둔 문제 모두에서 비용의 하한이 0이지만 어떤 허용 제어도 목표점에 도달하지 못하는 예가 있다. 최적쌍이 존재한다고 가정한 필요조건은 이 결과와 양립한다. docs/TrackB143Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Padilla-Longoria P & Sierra J (2024), On a Stochastic PDE Model for Epigenetic Dynamics, Research Square",
+      "authors": [
+        "Padilla-Longoria P",
+        "Sierra J"
+      ],
+      "year": 2024,
+      "doi": "10.21203/rs.3.rs-4720249/v1",
+      "arxiv": null,
+      "url": "https://doi.org/10.21203/rs.3.rs-4720249/v1",
+      "target_ref": "Research Square · DOI:10.21203/rs.3.rs-4720249/v1"
+    },
+    "original_question": "Moreover, since epigenetic mutations are reversible, a fact currently exploited to develop so-called epi-drugs to treat diseases like cancer, we also investigate an optimal control problem for our system to study the reversal of epigenetic mutations.",
+    "original_statement": "Abstract We propose and analyze a stochastic model to investigate epigenetic mutations, i.e., modifications of the genetic information that control gene expression patterns in a cell but do not alter the DNA sequence. Due to the technicalities involving cancer biology for the first case, we present only a general review of this topic and show the details in a separate manuscript since our principal concerns here are the mathematical results that are important to validate our system as an appropriate epigenetic model; for such...",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Moreover, since epigenetic mutations are reversible, a fact currently exploited to develop so-called epi-drugs to treat diseases like cancer, we also investigate an optimal control",
+        "label_ko": "[유전체] 원 논문 미해결 목표: Moreover, since epigenetic mutations are reversible, a fact currently exploited to develop so-called epi-drugs to treat diseases like cancer",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.21203/rs.3.rs-4720249/v1 (Research Square · DOI:10.21203/rs.3.rs-4720249/v1). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "arXiv:2401.03596 · Control system, cost, op_cont_prob, Thm_control1 and Thm_control2",
+    "scope": "허용 확률제어, 유한 시간 비용, 초기상태와 경로 제약 및 최적쌍 조건을 구분한다. 등록 초판의 질문과 후속 arXiv 정리의 범위를 분리한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://arxiv.org/src/2401.03596",
+    "source_sha256": "11973f9402589dc92af6415287d9e2acf8c114835cb25c5c8ef0410d2d9421d5",
+    "impact": {
+      "citations": 2,
+      "url": "https://api.openalex.org/works/https://doi.org/10.21203/rs.3.rs-4720249/v1"
+    },
+    "matching_work": {
+      "id": "https://openalex.org/W4390722523",
+      "doi": "https://doi.org/10.1007/s00332-026-10312-5",
+      "title": "On a Stochastic PDE Model for Epigenetic Dynamics",
+      "cited_by_count": 2
+    },
+    "analysis": "docs/TrackB143Analysis_v1.0.0.md",
+    "remaining": "등록본의 일반 후성유전 모형 전체에 대한 타당성 및 최적쌍이 주어진 두 필요조건 정리의 무한차원 증명은 남아 있다.",
+    "formal_scope": "투입 효과의 엄격한 결손, 궤적 오차 경계, 목표와의 양의 간격, 상계 수열에서 최소해 비존재를 증명했다.",
+    "certificate_scope": "효과 함수의 미분과 상한, 제어를 늘렸을 때의 격차, 유한 상한이 있는 경우의 극값을 확인했다.",
+    "study_type": "일반 최적쌍 존재를 막는 독립 구성. 조건부 필요조건의 반증으로 세지 않았다.",
+    "reasoning": "진행비용을 쓰는 문제와 끝점 제약을 둔 문제 모두에서 비용의 하한이 0이지만 어떤 허용 제어도 목표점에 도달하지 못하는 예가 있다. 최적쌍이 존재한다고 가정한 필요조건은 이 결과와 양립한다."
+  }
+}

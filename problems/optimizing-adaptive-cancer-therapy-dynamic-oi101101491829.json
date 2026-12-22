@@ -1,0 +1,165 @@
+{
+  "id": "optimizing-adaptive-cancer-therapy-dynamic-oi101101491829",
+  "title": "Optimizing adaptive cancer therapy: dynamic programming and evolutionary game theory",
+  "title_ko": "적응형 항암 치료의 시간과 투약량 절충",
+  "discipline": "evolution",
+  "cross_disciplines": [
+    "oncology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Gluzman M et al. (2018), Optimizing adaptive cancer therapy: dynamic programming and evolutionary game theory, bioRxiv",
+    "authors": [
+      "Gluzman M",
+      "Scott JG",
+      "Vladimirsky A"
+    ],
+    "year": 2018,
+    "doi": "10.1101/491829",
+    "arxiv": null,
+    "url": "https://doi.org/10.1101/491829",
+    "target_ref": "bioRxiv · DOI:10.1101/491829 · arXiv:1812.01805 · Supplement, Bellman, HJB_TS and bang, recovery and failure boundaries"
+  },
+  "biological_context": "Recent clinical trials have shown that the adaptive drug therapy can be more efficient than a standard MTD-based policy in treatment of cancer patients. The adaptive therapy paradigm is not based on a preset schedule; instead, the doses are administered based on the current state of tumor.",
+  "biological_context_ko": "내부의 정상적인 게임 조건에서 최적해가 존재하면 거의 모든 시각에 투약량은 두 끝값 중 하나이다. 순간적으로 계수가 0이면 중간값도 최솟값을 주지만 양의 시간 동안 이어지지는 않는다.",
+  "mathematical_statement": "In this paper we propose a method for systematically optimizing the rules of adaptive policies based on an Evolutionary Game Theory model of cancer dynamics. Given a set of treatment objectives, we use the framework of dynamic programming to find the optimal treatment strategies.",
+  "equations": [
+    "H(d)=H(0)+[1−uₚp(1−p)]d, d∈[0,dmax], 0<p,q<1"
+  ],
+  "open_question": "The adaptive therapy combined with optimal control theory is a promising concept in the cancer treatment and should be integrated into clinical trial design.",
+  "open_question_ko": "회복까지의 시간과 누적 투약량을 함께 최소화할 때 투약과 중단을 어떻게 결정하며 이 수학적 결과만으로 임상시험 적용까지 뒷받침할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "p=1/2, uₚ=4일 때 순간 비용계수가 정확히 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AdaptiveHamiltonian.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AdaptiveHamiltonian.lean"
+    ],
+    "certificate_script": "certificates/optimizing-adaptive-cancer-therapy-dynamic-oi101101491829/verify.py",
+    "certificate_json": "certificates/optimizing-adaptive-cancer-therapy-dynamic-oi101101491829/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The adaptive therapy combined with optimal control theory is a promising concept in the cancer treatment and should be integrated into clinical trial design.",
+      "label_ko": "회복까지의 시간과 누적 투약량을 함께 최소화할 때 투약과 중단을 어떻게 결정하며 이 수학적 결과만으로 임상시험 적용까지 뒷받침할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB143Analysis_v1.0.0.md",
+      "note": "내부의 정상적인 게임 조건에서 최적해가 존재하면 거의 모든 시각에 투약량은 두 끝값 중 하나이다. 순간적으로 계수가 0이면 중간값도 최솟값을 주지만 양의 시간 동안 이어지지는 않는다. 모든 초기점의 회복 가능성과 최적값 함수의 전역 구성, 임상시험 도입 근거는 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "모든 초기점의 회복 가능성과 최적값 함수의 전역 구성, 임상시험 도입 근거는 남는다."
+    },
+    {
+      "id": "formal143",
+      "parent": "root",
+      "label": "AdaptiveHamiltonian",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AdaptiveHamiltonian.lean",
+      "note": "두 끝값의 엄격한 최적 조건, 동률, 불변 경계와 특이 제어에서 생기는 수반식 모순을 증명했다."
+    },
+    {
+      "id": "check143",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimizing-adaptive-cancer-therapy-dynamic-oi101101491829/verify.py",
+      "note": "원래 상태 방정식에서 투약계수와 비용차, 전환함수의 시간미분, 수반식의 비영 항을 확인했다."
+    },
+    {
+      "id": "analysis143",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB143Analysis_v1.0.0.md",
+      "note": "내부의 정상적인 게임 조건에서 최적해가 존재하면 거의 모든 시각에 투약량은 두 끝값 중 하나이다. 순간적으로 계수가 0이면 중간값도 최솟값을 주지만 양의 시간 동안 이어지지는 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1101/491829",
+    "upstream_url": "https://doi.org/10.1101/491829",
+    "note": "내부의 정상적인 게임 조건에서 최적해가 존재하면 거의 모든 시각에 투약량은 두 끝값 중 하나이다. 순간적으로 계수가 0이면 중간값도 최솟값을 주지만 양의 시간 동안 이어지지는 않는다. docs/TrackB143Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gluzman M et al. (2018), Optimizing adaptive cancer therapy: dynamic programming and evolutionary game theory, bioRxiv",
+      "authors": [
+        "Gluzman M",
+        "Scott JG",
+        "Vladimirsky A"
+      ],
+      "year": 2018,
+      "doi": "10.1101/491829",
+      "arxiv": null,
+      "url": "https://doi.org/10.1101/491829",
+      "target_ref": "bioRxiv · DOI:10.1101/491829"
+    },
+    "original_question": "The adaptive therapy combined with optimal control theory is a promising concept in the cancer treatment and should be integrated into clinical trial design.",
+    "original_statement": "In this paper we propose a method for systematically optimizing the rules of adaptive policies based on an Evolutionary Game Theory model of cancer dynamics. Given a set of treatment objectives, we use the framework of dynamic programming to find the optimal treatment strategies.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "The adaptive therapy combined with optimal control theory is a promising concept in the cancer treatment and should be integrated into clinical trial design.",
+        "label_ko": "[진화] 원 논문 미해결 목표: The adaptive therapy combined with optimal control theory is a promising concept in the cancer treatment and should be integrated into clini",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1101/491829 (bioRxiv · DOI:10.1101/491829). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "arXiv:1812.01805 · Supplement, Bellman, HJB_TS and bang, recovery and failure boundaries",
+    "scope": "두 비율의 진화 게임, 양의 시간비용·허용량 구간과 경계 도달, 동률·특이 제어와 실제 임상시험 도입을 구분한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://arxiv.org/src/1812.01805",
+    "source_sha256": "73e8d7b859ad8a150e9e193e29ec35dbebd869541881ca8c837aaa4aac593bf8",
+    "impact": {
+      "citations": 116,
+      "url": "https://api.openalex.org/works/https://doi.org/10.1101/491829"
+    },
+    "matching_work": {
+      "id": "https://openalex.org/W3016753949",
+      "doi": "https://doi.org/10.1098/rspb.2019.2454",
+      "title": "Optimizing adaptive cancer therapy: dynamic programming and evolutionary game theory",
+      "cited_by_count": 116
+    },
+    "analysis": "docs/TrackB143Analysis_v1.0.0.md",
+    "remaining": "모든 초기점의 회복 가능성과 최적값 함수의 전역 구성, 임상시험 도입 근거는 남는다.",
+    "formal_scope": "두 끝값의 엄격한 최적 조건, 동률, 불변 경계와 특이 제어에서 생기는 수반식 모순을 증명했다.",
+    "certificate_scope": "원래 상태 방정식에서 투약계수와 비용차, 전환함수의 시간미분, 수반식의 비영 항을 확인했다.",
+    "study_type": "기존 동적계획식의 재검증 및 양의 측도를 가진 특이 집합 배제.",
+    "reasoning": "내부의 정상적인 게임 조건에서 최적해가 존재하면 거의 모든 시각에 투약량은 두 끝값 중 하나이다. 순간적으로 계수가 0이면 중간값도 최솟값을 주지만 양의 시간 동안 이어지지는 않는다."
+  }
+}

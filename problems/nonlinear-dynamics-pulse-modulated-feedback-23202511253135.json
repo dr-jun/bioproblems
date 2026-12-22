@@ -1,0 +1,164 @@
+{
+  "id": "nonlinear-dynamics-pulse-modulated-feedback-23202511253135",
+  "title": "Nonlinear dynamics in pulse-modulated feedback drug dosing ",
+  "title_ko": "자동 투약에서 반복 주기가 불안정해지는 조건",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Medvedev A et al. (2025), Nonlinear dynamics in pulse-modulated feedback drug dosing , Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference",
+    "authors": [
+      "Medvedev A",
+      "Proskurnikov AV",
+      "Zhusubaliyev ZT"
+    ],
+    "year": 2025,
+    "doi": "10.1109/embc58623.2025.11253135",
+    "arxiv": null,
+    "url": "https://doi.org/10.1109/embc58623.2025.11253135",
+    "target_ref": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine an · arXiv:2502.19878 · Eqs map, fp_alpha, jacobian, Schur and m-cycle"
+  },
+  "biological_context": "Pulse-modulated feedback is utilized in drug dosing to mimic sustained over a longer period of time manual discrete dose administration, the latter is in contrast with continuous drug infusion. The intermittent mode of dosing calls for a hybrid (continuous-discrete) modeling of the closed-loop system, where the pharmacokinetics and pharmacodynamics of the drug are captured by differential equations whereas the control law is described by difference equations.",
+  "biological_context_ko": "세 구획 모형 안에서 정확히 두 번마다 되풀이되는 안정한 예를 구성했다. 단일 주기에서 스펙트럼 반지름이 1이어도 안정할 수 있다. 두 조절함수가 동시에 평탄하면 피드백 미분은 0이다.",
+  "mathematical_statement": "The intermittent mode of dosing calls for a hybrid (continuous-discrete) modeling of the closed-loop system, where the pharmacokinetics and pharmacodynamics of the drug are captured by differential equations whereas the control law is described by difference equations. Along with the nominal periodic regimen, undesirable nonlinear behaviors, i.e. periodic solutions of high multiplicity, multistability, as well as deterministic chaos, are shown to exist.",
+  "equations": [
+    "Q(X)=exp(AΦ(CX))(X+BF(CX)), X₀=(1,2/3,10/21), v=(1/3,2/15,2/45)"
+  ],
+  "open_question": "It is concluded that design of feedback drug dosing algorithms based on a hybrid paradigm has to be informed by a thorough bifurcation analysis in order to secure patient safety.Clinical Relevance-The paper highlights potential patient safety risks posed by complex nonlinear phenomena in closed-loop drug administration.",
+  "open_question_ko": "단일 주기가 안정한지 어떻게 판정하며 단조로운 음성 피드백에서도 두 주기나 더 복잡한 거동이 나타날 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "모형의 투약 간격을 1로 고정하고 0<t<1이면 X₀±tv는 모두 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PulseReturn.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PulseReturn.lean"
+    ],
+    "certificate_script": "certificates/nonlinear-dynamics-pulse-modulated-feedback-23202511253135/verify.py",
+    "certificate_json": "certificates/nonlinear-dynamics-pulse-modulated-feedback-23202511253135/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It is concluded that design of feedback drug dosing algorithms based on a hybrid paradigm has to be informed by a thorough bifurcation analysis in order to secure patient safety.Clinical Relevance-The paper highlights potential patient safety risks posed by complex nonlinear phenomena in closed-loop drug administration.",
+      "label_ko": "단일 주기가 안정한지 어떻게 판정하며 단조로운 음성 피드백에서도 두 주기나 더 복잡한 거동이 나타날 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB143Analysis_v1.0.0.md",
+      "note": "세 구획 모형 안에서 정확히 두 번마다 되풀이되는 안정한 예를 구성했다. 단일 주기에서 스펙트럼 반지름이 1이어도 안정할 수 있다. 두 조절함수가 동시에 평탄하면 피드백 미분은 0이다. 논문이 사용한 특정 환자 매개변수에서 다중 안정성과 결정론적 혼돈을 엄밀히 증명하고 안전성 판단과 연결하는 부분은 남아 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "논문이 사용한 특정 환자 매개변수에서 다중 안정성과 결정론적 혼돈을 엄밀히 증명하고 안전성 판단과 연결하는 부분은 남아 있다."
+    },
+    {
+      "id": "formal143",
+      "parent": "root",
+      "label": "PulseReturn",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PulseReturn.lean",
+      "note": "귀환식의 두 점 교환과 최소 주기, 평탄한 입력 반례, 엄격한 음성 조건, 고유다항식 인수분해와 삼차 수축을 증명했다."
+    },
+    {
+      "id": "check143",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/nonlinear-dynamics-pulse-modulated-feedback-23202511253135/verify.py",
+      "note": "행렬지수, 고정점, 좌우 고유벡터, 정규화 투영과 두 점 교환을 유리수로 검산했다."
+    },
+    {
+      "id": "analysis143",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB143Analysis_v1.0.0.md",
+      "note": "세 구획 모형 안에서 정확히 두 번마다 되풀이되는 안정한 예를 구성했다. 단일 주기에서 스펙트럼 반지름이 1이어도 안정할 수 있다. 두 조절함수가 동시에 평탄하면 피드백 미분은 0이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1109/embc58623.2025.11253135",
+    "upstream_url": "https://doi.org/10.1109/embc58623.2025.11253135",
+    "note": "세 구획 모형 안에서 정확히 두 번마다 되풀이되는 안정한 예를 구성했다. 단일 주기에서 스펙트럼 반지름이 1이어도 안정할 수 있다. 두 조절함수가 동시에 평탄하면 피드백 미분은 0이다. docs/TrackB143Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Medvedev A et al. (2025), Nonlinear dynamics in pulse-modulated feedback drug dosing , Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference",
+      "authors": [
+        "Medvedev A",
+        "Proskurnikov AV",
+        "Zhusubaliyev ZT"
+      ],
+      "year": 2025,
+      "doi": "10.1109/embc58623.2025.11253135",
+      "arxiv": null,
+      "url": "https://doi.org/10.1109/embc58623.2025.11253135",
+      "target_ref": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine an"
+    },
+    "original_question": "It is concluded that design of feedback drug dosing algorithms based on a hybrid paradigm has to be informed by a thorough bifurcation analysis in order to secure patient safety.Clinical Relevance-The paper highlights potential patient safety risks posed by complex nonlinear phenomena in closed-loop drug administration.",
+    "original_statement": "The intermittent mode of dosing calls for a hybrid (continuous-discrete) modeling of the closed-loop system, where the pharmacokinetics and pharmacodynamics of the drug are captured by differential equations whereas the control law is described by difference equations. Along with the nominal periodic regimen, undesirable nonlinear behaviors, i.e. periodic solutions of high multiplicity, multistability, as well as deterministic chaos, are shown to exist.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "It is concluded that design of feedback drug dosing algorithms based on a hybrid paradigm has to be informed by a thorough bifurcation analysis in order to secure patient safety.Cl",
+        "label_ko": "[약리] 원 논문 미해결 목표: It is concluded that design of feedback drug dosing algorithms based on a hybrid paradigm has to be informed by a thorough bifurcation analy",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1109/embc58623.2025.11253135 (Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine an). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "arXiv:2502.19878 · Eqs map, fp_alpha, jacobian, Schur and m-cycle",
+    "scope": "양의 펄스와 시간 간격, 범위 제한, 고정점·고차 주기, 고윳값 경계, 실제 안전성을 구분한다.",
+    "bucket": "drug_pharma",
+    "full_text": "https://arxiv.org/src/2502.19878",
+    "source_sha256": "33e554f27bf910711d7f298a24a979f5d155a6d63639596901c0dd14cbe2e7b5",
+    "impact": {
+      "citations": 2,
+      "url": "https://api.openalex.org/works/https://doi.org/10.1109/embc58623.2025.11253135"
+    },
+    "matching_work": {
+      "id": "https://openalex.org/W4416961612",
+      "doi": "https://doi.org/10.1109/embc58623.2025.11253135",
+      "title": "Nonlinear dynamics in pulse-modulated feedback drug dosing",
+      "cited_by_count": 2
+    },
+    "analysis": "docs/TrackB143Analysis_v1.0.0.md",
+    "remaining": "논문이 사용한 특정 환자 매개변수에서 다중 안정성과 결정론적 혼돈을 엄밀히 증명하고 안전성 판단과 연결하는 부분은 남아 있다.",
+    "formal_scope": "귀환식의 두 점 교환과 최소 주기, 평탄한 입력 반례, 엄격한 음성 조건, 고유다항식 인수분해와 삼차 수축을 증명했다.",
+    "certificate_scope": "행렬지수, 고정점, 좌우 고유벡터, 정규화 투영과 두 점 교환을 유리수로 검산했다.",
+    "study_type": "일반 세 구획 모형의 독립 반례와 보정. 논문에 실린 특정 환자 예와 구분한다.",
+    "reasoning": "세 구획 모형 안에서 정확히 두 번마다 되풀이되는 안정한 예를 구성했다. 단일 주기에서 스펙트럼 반지름이 1이어도 안정할 수 있다. 두 조절함수가 동시에 평탄하면 피드백 미분은 0이다."
+  }
+}
