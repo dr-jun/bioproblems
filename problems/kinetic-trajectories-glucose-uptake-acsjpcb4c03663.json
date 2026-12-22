@@ -1,0 +1,152 @@
+{
+  "id": "kinetic-trajectories-glucose-uptake-acsjpcb4c03663",
+  "title": "Kinetic Trajectories of Glucose Uptake in Single Cancer Cells Reveal a Drug-Induced Cell-State Change Within Hours of Drug Treatment",
+  "title_ko": "약물 처리 후 암세포의 포도당 흡수 변화",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jungwoo Kim et al. (2024), Kinetic Trajectories of Glucose Uptake in Single Cancer Cells Reveal a Drug-Induced Cell-State Change Within Hours of Drug Treatment, The journal of physical chemistry. B",
+    "authors": [
+      "Jungwoo Kim",
+      "Rachel H Ng",
+      "JingXin Liang",
+      "Dazy Johnson",
+      "Young Shik Shin"
+    ],
+    "year": 2024,
+    "doi": "10.1021/acs.jpcb.4c03663",
+    "arxiv": null,
+    "url": "https://doi.org/10.1021/acs.jpcb.4c03663",
+    "target_ref": "The journal of physical chemistry. B · PMID:39115241 · PMC12327372 · Eq. 1, Figs. 3 and 4, single-cell trajectories and bulk expression"
+  },
+  "biological_context": "The development of drug resistance is a nearly universal phenomenon in patients with glioblastoma multiforme (GBM) brain tumors. Upon treatment, GBM cancer cells may initially undergo a drug-induced cell-state change to a drug-tolerant, slow-cycling state.",
+  "biological_context_ko": "그림 3의 후기 음의 표본 상관을 모집단 값으로 가정하면 고정 속도의 단순한 이진 마르코프 모형으로는 설명할 수 없다. 다만 흡수량이 매끄럽게 변해도 상관의 부호가 바뀌므로 부호 변화만으로 불연속적인 상태 전환 시점을 결정할 수 없다.",
+  "mathematical_statement": "The kinetics of that process are not well understood, in part due to the heterogeneity of GBM tumors and tumor models, which can confound the interpretation of kinetic data.",
+  "equations": [
+    "Cov(X₀,Xₜ)=p(1−p)(u−v), u=P(Xₜ=1∣X₀=1), v=P(Xₜ=1∣X₀=0)"
+  ],
+  "open_question": "The kinetics of that process are not well understood, in part due to the heterogeneity of GBM tumors and tumor models, which can confound the interpretation of kinetic data.",
+  "open_question_ko": "약물에 노출된 교모세포종 세포가 포도당 흡수가 낮은 상태로 전환하는 시간 과정은 어떻게 밝혀낼 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 세포가 같은 비중으로 각각 5−4t와 3의 궤적을 따르면 0≤t≤1에서 모두 양수이고 평균은 감소한다. 초기값과의 공분산은 1−2t이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/UptakeKineticsIdentifiability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/UptakeKineticsIdentifiability.lean"
+    ],
+    "certificate_script": "certificates/kinetic-trajectories-glucose-uptake-acsjpcb4c03663/verify.py",
+    "certificate_json": "certificates/kinetic-trajectories-glucose-uptake-acsjpcb4c03663/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The kinetics of that process are not well understood, in part due to the heterogeneity of GBM tumors and tumor models, which can confound the interpretation of kinetic data.",
+      "label_ko": "약물에 노출된 교모세포종 세포가 포도당 흡수가 낮은 상태로 전환하는 시간 과정은 어떻게 밝혀낼 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "그림 3의 후기 음의 표본 상관을 모집단 값으로 가정하면 고정 속도의 단순한 이진 마르코프 모형으로는 설명할 수 없다. 다만 흡수량이 매끄럽게 변해도 상관의 부호가 바뀌므로 부호 변화만으로 불연속적인 상태 전환 시점을 결정할 수 없다. 140분의 초기 측정에 따른 선택과 개별 궤적의 오차를 반영하여 실제 전환 시점과 상태별 분포를 추정하는 과제가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "140분의 초기 측정에 따른 선택과 개별 궤적의 오차를 반영하여 실제 전환 시점과 상태별 분포를 추정하는 과제가 남는다."
+    },
+    {
+      "id": "formal130",
+      "parent": "root",
+      "label": "UptakeKineticsIdentifiability",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/UptakeKineticsIdentifiability.lean",
+      "note": "이진 상태의 공분산 부호 판정과 연속시간 모형의 양성, 연속적인 흡수 궤적 반례, 집단 평균과 식 (1)의 두 성분 분해가 가지는 불확정성."
+    },
+    {
+      "id": "check130",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/kinetic-trajectories-glucose-uptake-acsjpcb4c03663/verify.py",
+      "note": "두 상태 전이확률 차이, 공분산의 인수분해와 연속적 부호 역전, 집단 발현량 및 분해의 불변성."
+    },
+    {
+      "id": "analysis130",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "그림 3의 후기 음의 표본 상관을 모집단 값으로 가정하면 고정 속도의 단순한 이진 마르코프 모형으로는 설명할 수 없다. 다만 흡수량이 매끄럽게 변해도 상관의 부호가 바뀌므로 부호 변화만으로 불연속적인 상태 전환 시점을 결정할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1021/acs.jpcb.4c03663",
+    "upstream_url": "https://doi.org/10.1021/acs.jpcb.4c03663",
+    "note": "그림 3의 후기 음의 표본 상관을 모집단 값으로 가정하면 고정 속도의 단순한 이진 마르코프 모형으로는 설명할 수 없다. 다만 흡수량이 매끄럽게 변해도 상관의 부호가 바뀌므로 부호 변화만으로 불연속적인 상태 전환 시점을 결정할 수 없다. docs/TrackB130Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jungwoo Kim et al. (2024), Kinetic Trajectories of Glucose Uptake in Single Cancer Cells Reveal a Drug-Induced Cell-State Change Within Hours of Drug Treatment, The journal of physical chemistry. B",
+      "authors": [
+        "Jungwoo Kim",
+        "Rachel H Ng",
+        "JingXin Liang",
+        "Dazy Johnson",
+        "Young Shik Shin"
+      ],
+      "year": 2024,
+      "doi": "10.1021/acs.jpcb.4c03663",
+      "arxiv": null,
+      "url": "https://doi.org/10.1021/acs.jpcb.4c03663",
+      "target_ref": "The journal of physical chemistry. B · PMID:39115241"
+    },
+    "original_question": "The kinetics of that process are not well understood, in part due to the heterogeneity of GBM tumors and tumor models, which can confound the interpretation of kinetic data.",
+    "original_statement": "The kinetics of that process are not well understood, in part due to the heterogeneity of GBM tumors and tumor models, which can confound the interpretation of kinetic data.",
+    "location": "PMC12327372 · Eq. 1, Figs. 3 and 4, single-cell trajectories and bulk expression",
+    "scope": "140분을 기준으로 한 자기상관과 시간별 집단 발현량으로 세포의 약물 반응 전환 시점을 식별하는 범위를 구별한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12327372/",
+    "source_sha256": "3f73e5f58f1032606b7bcaa2ce8c4ec2eb5696b010efc9737a887de11e5ac339",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39115241%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12327372.1/PMC12327372.1.xml",
+    "analysis": "docs/TrackB130Analysis_v1.0.0.md",
+    "remaining": "140분의 초기 측정에 따른 선택과 개별 궤적의 오차를 반영하여 실제 전환 시점과 상태별 분포를 추정하는 과제가 남는다.",
+    "formal_scope": "이진 상태의 공분산 부호 판정과 연속시간 모형의 양성, 연속적인 흡수 궤적 반례, 집단 평균과 식 (1)의 두 성분 분해가 가지는 불확정성.",
+    "certificate_scope": "두 상태 전이확률 차이, 공분산의 인수분해와 연속적 부호 역전, 집단 발현량 및 분해의 불변성.",
+    "study_type": "기존 시간 해석에 필요한 가정과 그 가정이 없을 때의 비식별성을 검증했다.",
+    "reasoning": "그림 3의 후기 음의 표본 상관을 모집단 값으로 가정하면 고정 속도의 단순한 이진 마르코프 모형으로는 설명할 수 없다. 다만 흡수량이 매끄럽게 변해도 상관의 부호가 바뀌므로 부호 변화만으로 불연속적인 상태 전환 시점을 결정할 수 없다."
+  }
+}

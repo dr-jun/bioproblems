@@ -1,0 +1,145 @@
+{
+  "id": "method-inverse-bifurcation-biochemical-switc-s1291801401142",
+  "title": "A method for inverse bifurcation of biochemical switches: inferring parameters from dose response curves",
+  "title_ko": "약물 반응의 전환점에서 반응 속도를 거꾸로 추정하는 문제",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Otero-Muras I et al. (2014), A method for inverse bifurcation of biochemical switches: inferring parameters from dose response curves, BMC systems biology",
+    "authors": [
+      "Otero-Muras I",
+      "Yordanov P",
+      "Stelling J"
+    ],
+    "year": 2014,
+    "doi": "10.1186/s12918-014-0114-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-014-0114-2",
+    "target_ref": "BMC systems biology · PMID:25409687 · PMC4263113 · Eqs. (1), (2), (7)–(13), Tables 1–4"
+  },
+  "biological_context": "Background Within cells, stimuli are transduced into cell responses by complex networks of biochemical reactions. In many cell decision processes the underlying networks behave as bistable switches, converting graded stimuli or inputs into all or none cell responses.",
+  "biological_context_ko": "식 (8)은 식 (1)의 행과 열 정의에 맞게 Y의 전치행렬을 써야 한다. 절대 시간 기준을 정하지 않으면 모든 속도상수에 양의 공통 인자를 곱해도 농도별 전환점이 같다. 전환점의 위치만으로 절대 속도는 유일하게 정해지지 않는다.",
+  "mathematical_statement": "Background Within cells, stimuli are transduced into cell responses by complex networks of biochemical reactions. In many cell decision processes the underlying networks behave as bistable switches, converting graded stimuli or inputs into all or none cell responses.",
+  "equations": [
+    "log ψⱼ(c)=Σᵢ Yᵢⱼ log cᵢ, dc/dα=−(D꜀H)⁻¹DαH"
+  ],
+  "open_question": "Bistable systems typically show hysteretic dose response curves, in which the so called bifurcation points can be located experimentally.",
+  "open_question_ko": "두 안정 상태 사이의 이력 현상이 나타나는 용량 반응 곡선에서 전환점을 측정하면 어떤 반응 속도를 알아낼 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Y의 두 행이 (1,2)와 (0,1)이고 c=(e,e)이면 첫 단항식의 로그는 1이다. 인쇄식은 3을 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InverseSwitchAmbiguity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InverseSwitchAmbiguity.lean"
+    ],
+    "certificate_script": "certificates/method-inverse-bifurcation-biochemical-switc-s1291801401142/verify.py",
+    "certificate_json": "certificates/method-inverse-bifurcation-biochemical-switc-s1291801401142/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bistable systems typically show hysteretic dose response curves, in which the so called bifurcation points can be located experimentally.",
+      "label_ko": "두 안정 상태 사이의 이력 현상이 나타나는 용량 반응 곡선에서 전환점을 측정하면 어떤 반응 속도를 알아낼 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "식 (8)은 식 (1)의 행과 열 정의에 맞게 Y의 전치행렬을 써야 한다. 절대 시간 기준을 정하지 않으면 모든 속도상수에 양의 공통 인자를 곱해도 농도별 전환점이 같다. 전환점의 위치만으로 절대 속도는 유일하게 정해지지 않는다. 속도 기준을 고정한 두 사례에서 표 2와 표 4의 모든 조합이 유일하게 정해지는지와 관측 오차에 따른 허용 집합은 미해결이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "속도 기준을 고정한 두 사례에서 표 2와 표 4의 모든 조합이 유일하게 정해지는지와 관측 오차에 따른 허용 집합은 미해결이다."
+    },
+    {
+      "id": "formal130",
+      "parent": "root",
+      "label": "InverseSwitchAmbiguity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InverseSwitchAmbiguity.lean",
+      "note": "임의 유한 차원의 양의 농도에서 로그식 보정 및 원문 반례, 1차원 제약의 접선식, 양의 시간 배율과 해의 미분 관계."
+    },
+    {
+      "id": "check130",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/method-inverse-bifurcation-biochemical-switc-s1291801401142/verify.py",
+      "note": "두 성분 반례, 블록 행렬식, 속도의 양의 공통 인자, 퇴화한 접점과 표 1의 전환점 간격."
+    },
+    {
+      "id": "analysis130",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "식 (8)은 식 (1)의 행과 열 정의에 맞게 Y의 전치행렬을 써야 한다. 절대 시간 기준을 정하지 않으면 모든 속도상수에 양의 공통 인자를 곱해도 농도별 전환점이 같다. 전환점의 위치만으로 절대 속도는 유일하게 정해지지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12918-014-0114-2",
+    "upstream_url": "https://doi.org/10.1186/s12918-014-0114-2",
+    "note": "식 (8)은 식 (1)의 행과 열 정의에 맞게 Y의 전치행렬을 써야 한다. 절대 시간 기준을 정하지 않으면 모든 속도상수에 양의 공통 인자를 곱해도 농도별 전환점이 같다. 전환점의 위치만으로 절대 속도는 유일하게 정해지지 않는다. docs/TrackB130Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Otero-Muras I et al. (2014), A method for inverse bifurcation of biochemical switches: inferring parameters from dose response curves, BMC systems biology",
+      "authors": [
+        "Otero-Muras I",
+        "Yordanov P",
+        "Stelling J"
+      ],
+      "year": 2014,
+      "doi": "10.1186/s12918-014-0114-2",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12918-014-0114-2",
+      "target_ref": "BMC systems biology · PMID:25409687"
+    },
+    "original_question": "Bistable systems typically show hysteretic dose response curves, in which the so called bifurcation points can be located experimentally.",
+    "original_statement": "Background Within cells, stimuli are transduced into cell responses by complex networks of biochemical reactions. In many cell decision processes the underlying networks behave as bistable switches, converting graded stimuli or inputs into all or none cell responses.",
+    "location": "PMC4263113 · Eqs. (1), (2), (7)–(13), Tables 1–4",
+    "scope": "양의 농도에서 질량작용식, 전환점과 이력 현상, 관측한 두 전환점에서 매개변수 및 그 조합을 추정하는 범위를 점검한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4263113/",
+    "source_sha256": "e738d0f949d3b04605aa730f23269ac6b9c7cdc94a2ab655b829ffcee1b70733",
+    "impact": {
+      "citations": 5,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:25409687%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4263113.1/PMC4263113.1.xml",
+    "analysis": "docs/TrackB130Analysis_v1.0.0.md",
+    "remaining": "속도 기준을 고정한 두 사례에서 표 2와 표 4의 모든 조합이 유일하게 정해지는지와 관측 오차에 따른 허용 집합은 미해결이다.",
+    "formal_scope": "임의 유한 차원의 양의 농도에서 로그식 보정 및 원문 반례, 1차원 제약의 접선식, 양의 시간 배율과 해의 미분 관계.",
+    "certificate_scope": "두 성분 반례, 블록 행렬식, 속도의 양의 공통 인자, 퇴화한 접점과 표 1의 전환점 간격.",
+    "study_type": "행렬식의 전치 누락을 보정하고 역문제의 식별 한계를 재검증했다.",
+    "reasoning": "식 (8)은 식 (1)의 행과 열 정의에 맞게 Y의 전치행렬을 써야 한다. 절대 시간 기준을 정하지 않으면 모든 속도상수에 양의 공통 인자를 곱해도 농도별 전환점이 같다. 전환점의 위치만으로 절대 속도는 유일하게 정해지지 않는다."
+  }
+}

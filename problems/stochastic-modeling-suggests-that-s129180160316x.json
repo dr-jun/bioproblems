@@ -1,0 +1,152 @@
+{
+  "id": "stochastic-modeling-suggests-that-s129180160316x",
+  "title": "Stochastic modeling suggests that noise reduces differentiation efficiency by inducing a heterogeneous drug response in glioma differentiation therapy",
+  "title_ko": "분화 치료에서 세포별 변동이 반응률에 미치는 영향",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology",
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Xiaoqiang Sun et al. (2016), Stochastic modeling suggests that noise reduces differentiation efficiency by inducing a heterogeneous drug response in glioma differentiation therapy, BMC systems biology",
+    "authors": [
+      "Xiaoqiang Sun",
+      "Jiajun Zhang",
+      "Qi Zhao",
+      "Xing Chen",
+      "Wenbo Zhu"
+    ],
+    "year": 2016,
+    "doi": "10.1186/s12918-016-0316-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-016-0316-x",
+    "target_ref": "BMC systems biology · PMID:27515956 · PMC4982223 · Eqs. (2)–(7), (15)–(25), Figs. 4–5"
+  },
+  "biological_context": "Glioma differentiation therapy is a novel strategy that has been used to induce glioma cells to differentiate into glia-like cells. Although some advances in experimental methods for exploring the molecular mechanisms involved in differentiation therapy have been made, a model-based comprehensive analysis is still needed to understand these differentiation mechanisms and improve the effects of anti-cancer therapeutics.",
+  "biological_context_ko": "식 (2)의 문턱을 넘는 비율은 평균이 같아도 변동이 커질 때 양쪽 방향으로 움직일 수 있다. 식 (15)의 제곱근 계수는 농도 0에서 저자가 유일성의 근거로 든 국소 Lipschitz 조건을 만족하지 않는다. 양의 내부에서는 해당 조건을 복구할 수 있다.",
+  "mathematical_statement": "This type of analysis becomes necessary in stochastic cases for two main reasons: stochastic noise inherently exists in signal transduction and phenotypic regulation during targeted therapy and chemotherapy, and the relationship between this noise and drug efficacy in differentiation therapy is largely unknown.",
+  "equations": [
+    "D(t)=P(X>0.8), Var(PKAₜ)=σ₁²(1−exp(−2d₁t))/(2d₁)"
+  ],
+  "open_question": "This type of analysis becomes necessary in stochastic cases for two main reasons: stochastic noise inherently exists in signal transduction and phenotypic regulation during targeted therapy and chemotherapy, and the relationship between this noise and drug efficacy in differentiation therapy is largely unknown.",
+  "open_question_ko": "교종의 분화 치료 모형에서 분자 신호의 확률적 변동은 분화 반응률을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "평균 0.7인 점질량을 0.5와 0.9로 반씩 나누면 반응률은 0에서 1/2로 오른다. 평균 0.9를 기준으로 같은 조작을 하면 1에서 1/2로 떨어진다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThresholdNoiseResponse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThresholdNoiseResponse.lean"
+    ],
+    "certificate_script": "certificates/stochastic-modeling-suggests-that-s129180160316x/verify.py",
+    "certificate_json": "certificates/stochastic-modeling-suggests-that-s129180160316x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This type of analysis becomes necessary in stochastic cases for two main reasons: stochastic noise inherently exists in signal transduction and phenotypic regulation during targeted therapy and chemotherapy, and the relationship between this noise and drug efficacy in differentiation therapy is largely unknown.",
+      "label_ko": "교종의 분화 치료 모형에서 분자 신호의 확률적 변동은 분화 반응률을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "식 (2)의 문턱을 넘는 비율은 평균이 같아도 변동이 커질 때 양쪽 방향으로 움직일 수 있다. 식 (15)의 제곱근 계수는 농도 0에서 저자가 유일성의 근거로 든 국소 Lipschitz 조건을 만족하지 않는다. 양의 내부에서는 해당 조건을 복구할 수 있다. 경계에서의 확률과정 정의와 전역 유일성, 두 전체 모형의 잡음 강도별 48시간 분화율은 확정되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "경계에서의 확률과정 정의와 전역 유일성, 두 전체 모형의 잡음 강도별 48시간 분화율은 확정되지 않았다."
+    },
+    {
+      "id": "formal130",
+      "parent": "root",
+      "label": "ThresholdNoiseResponse",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ThresholdNoiseResponse.lean",
+      "note": "엄격한 문턱에서 대칭 분산의 양방향 사례, 유한 분포의 한쪽 꼬리 상계, 식 (5)의 분산 양성, 제곱근의 경계 반례와 양의 내부에서의 보정 부등식."
+    },
+    {
+      "id": "check130",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-modeling-suggests-that-s129180160316x/verify.py",
+      "note": "식 (5) 해의 평균·분산 미분방정식, 한쪽 꼬리 부등식의 최적 이동량과 두 점 분포의 모멘트, 문턱 수치."
+    },
+    {
+      "id": "analysis130",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "식 (2)의 문턱을 넘는 비율은 평균이 같아도 변동이 커질 때 양쪽 방향으로 움직일 수 있다. 식 (15)의 제곱근 계수는 농도 0에서 저자가 유일성의 근거로 든 국소 Lipschitz 조건을 만족하지 않는다. 양의 내부에서는 해당 조건을 복구할 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12918-016-0316-x",
+    "upstream_url": "https://doi.org/10.1186/s12918-016-0316-x",
+    "note": "식 (2)의 문턱을 넘는 비율은 평균이 같아도 변동이 커질 때 양쪽 방향으로 움직일 수 있다. 식 (15)의 제곱근 계수는 농도 0에서 저자가 유일성의 근거로 든 국소 Lipschitz 조건을 만족하지 않는다. 양의 내부에서는 해당 조건을 복구할 수 있다. docs/TrackB130Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xiaoqiang Sun et al. (2016), Stochastic modeling suggests that noise reduces differentiation efficiency by inducing a heterogeneous drug response in glioma differentiation therapy, BMC systems biology",
+      "authors": [
+        "Xiaoqiang Sun",
+        "Jiajun Zhang",
+        "Qi Zhao",
+        "Xing Chen",
+        "Wenbo Zhu"
+      ],
+      "year": 2016,
+      "doi": "10.1186/s12918-016-0316-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12918-016-0316-x",
+      "target_ref": "BMC systems biology · PMID:27515956"
+    },
+    "original_question": "This type of analysis becomes necessary in stochastic cases for two main reasons: stochastic noise inherently exists in signal transduction and phenotypic regulation during targeted therapy and chemotherapy, and the relationship between this noise and drug efficacy in differentiation therapy is largely unknown.",
+    "original_statement": "This type of analysis becomes necessary in stochastic cases for two main reasons: stochastic noise inherently exists in signal transduction and phenotypic regulation during targeted therapy and chemotherapy, and the relationship between this noise and drug efficacy in differentiation therapy is largely unknown.",
+    "location": "PMC4982223 · Eqs. (2)–(7), (15)–(25), Figs. 4–5",
+    "scope": "분화 표지자가 0.8을 엄격히 넘는 비율과 두 확률모형의 잡음 세기 변화, 48시간 결과를 대조한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4982223/",
+    "source_sha256": "a3a1e4c8bf4e1592d10ddd19666367fd0c25500bb4f9f261e237171ed4886e15",
+    "impact": {
+      "citations": 10,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27515956%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4982223.1/PMC4982223.1.xml",
+    "analysis": "docs/TrackB130Analysis_v1.0.0.md",
+    "remaining": "경계에서의 확률과정 정의와 전역 유일성, 두 전체 모형의 잡음 강도별 48시간 분화율은 확정되지 않았다.",
+    "formal_scope": "엄격한 문턱에서 대칭 분산의 양방향 사례, 유한 분포의 한쪽 꼬리 상계, 식 (5)의 분산 양성, 제곱근의 경계 반례와 양의 내부에서의 보정 부등식.",
+    "certificate_scope": "식 (5) 해의 평균·분산 미분방정식, 한쪽 꼬리 부등식의 최적 이동량과 두 점 분포의 모멘트, 문턱 수치.",
+    "study_type": "원문 시뮬레이션의 일반화 한계와 유일성 논거의 조건을 검증했다.",
+    "reasoning": "식 (2)의 문턱을 넘는 비율은 평균이 같아도 변동이 커질 때 양쪽 방향으로 움직일 수 있다. 식 (15)의 제곱근 계수는 농도 0에서 저자가 유일성의 근거로 든 국소 Lipschitz 조건을 만족하지 않는다. 양의 내부에서는 해당 조건을 복구할 수 있다."
+  }
+}

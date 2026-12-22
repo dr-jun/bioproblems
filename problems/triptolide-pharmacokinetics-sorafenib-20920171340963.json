@@ -1,0 +1,151 @@
+{
+  "id": "triptolide-pharmacokinetics-sorafenib-20920171340963",
+  "title": "The effects of triptolide on the pharmacokinetics of sorafenib in rats and its potential mechanism",
+  "title_ko": "소라페닙 병용 시 약물 노출과 제거 속도",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Xianming Wang et al. (2017), The effects of triptolide on the pharmacokinetics of sorafenib in rats and its potential mechanism, Pharmaceutical Biology",
+    "authors": [
+      "Xianming Wang",
+      "Xin Zhang",
+      "Fei Liu",
+      "Ming‐Hai Wang",
+      "Shiyong Qin"
+    ],
+    "year": 2017,
+    "doi": "10.1080/13880209.2017.1340963",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/13880209.2017.1340963",
+    "target_ref": "Pharmaceutical Biology · PMID:28614959 · PMC7011964 · Table 1, Papp, metabolic stability and intrinsic clearance"
+  },
+  "biological_context": "CONTEXT: Combining sorafenib with triptolide could inhibit tumour growth with greater efficacy than single-agent treatment. However, their herb-drug interaction remains unknown.",
+  "biological_context_ko": "표 1의 세 군 모두 최고농도와 노출량은 증가하고 겉보기 경구 청소율은 감소한다. 간 대사 실험의 청소율은 51.7에서 32.4로 낮아져 본문의 증가 표현과 반대다. 투과 계수를 그대로 나누면 배출비가 2.39가 아닌 약 0.240이다.",
+  "mathematical_statement": "However, their herb-drug interaction remains unknown.",
+  "equations": [
+    "Papp=(ΔQ/Δt)/(A C₀), 배출비=Papp,BA/Papp,AB, CLint=0.693 V/t½"
+  ],
+  "open_question": "However, their herb-drug interaction remains unknown.",
+  "open_question_ko": "쥐에서 트립톨라이드와 소라페닙을 함께 사용하면 소라페닙의 약동학에 어떤 상호작용이 생기는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표기대로라면 1.71/7.13<0.241이다. 역방향 계수 17.06을 같은 단위로 쓰면 17.06/7.13은 소수 둘째 자리에서 2.39가 된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SorafenibDirectionAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SorafenibDirectionAudit.lean"
+    ],
+    "certificate_script": "certificates/triptolide-pharmacokinetics-sorafenib-20920171340963/verify.py",
+    "certificate_json": "certificates/triptolide-pharmacokinetics-sorafenib-20920171340963/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, their herb-drug interaction remains unknown.",
+      "label_ko": "쥐에서 트립톨라이드와 소라페닙을 함께 사용하면 소라페닙의 약동학에 어떤 상호작용이 생기는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "표 1의 세 군 모두 최고농도와 노출량은 증가하고 겉보기 경구 청소율은 감소한다. 간 대사 실험의 청소율은 51.7에서 32.4로 낮아져 본문의 증가 표현과 반대다. 투과 계수를 그대로 나누면 배출비가 2.39가 아닌 약 0.240이다. 개체별 원자료와 투과 지수의 원기록을 대조하고 약물 흡수와 대사의 독립적인 기여를 식별해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개체별 원자료와 투과 지수의 원기록을 대조하고 약물 흡수와 대사의 독립적인 기여를 식별해야 한다."
+    },
+    {
+      "id": "formal130",
+      "parent": "root",
+      "label": "SorafenibDirectionAudit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SorafenibDirectionAudit.lean",
+      "note": "표의 아홉 방향 비교, 반감기 역비례, 반올림 오차를 고려한 배출비 불일치와 양립 가능한 수정 사례, 경구 노출의 모수 중복성."
+    },
+    {
+      "id": "check130",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/triptolide-pharmacokinetics-sorafenib-20920171340963/verify.py",
+      "note": "세 군 효과 방향과 반올림, 두 배출비, 역방향 계수 복원, 반감기와 대사성 청소율 환산."
+    },
+    {
+      "id": "analysis130",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB130Analysis_v1.0.0.md",
+      "note": "표 1의 세 군 모두 최고농도와 노출량은 증가하고 겉보기 경구 청소율은 감소한다. 간 대사 실험의 청소율은 51.7에서 32.4로 낮아져 본문의 증가 표현과 반대다. 투과 계수를 그대로 나누면 배출비가 2.39가 아닌 약 0.240이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1080/13880209.2017.1340963",
+    "upstream_url": "https://doi.org/10.1080/13880209.2017.1340963",
+    "note": "표 1의 세 군 모두 최고농도와 노출량은 증가하고 겉보기 경구 청소율은 감소한다. 간 대사 실험의 청소율은 51.7에서 32.4로 낮아져 본문의 증가 표현과 반대다. 투과 계수를 그대로 나누면 배출비가 2.39가 아닌 약 0.240이다. docs/TrackB130Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xianming Wang et al. (2017), The effects of triptolide on the pharmacokinetics of sorafenib in rats and its potential mechanism, Pharmaceutical Biology",
+      "authors": [
+        "Xianming Wang",
+        "Xin Zhang",
+        "Fei Liu",
+        "Ming‐Hai Wang",
+        "Shiyong Qin"
+      ],
+      "year": 2017,
+      "doi": "10.1080/13880209.2017.1340963",
+      "arxiv": null,
+      "url": "https://doi.org/10.1080/13880209.2017.1340963",
+      "target_ref": "Pharmaceutical Biology · PMID:28614959"
+    },
+    "original_question": "However, their herb-drug interaction remains unknown.",
+    "original_statement": "However, their herb-drug interaction remains unknown.",
+    "location": "PMC7011964 · Table 1, Papp, metabolic stability and intrinsic clearance",
+    "scope": "세 군의 최고농도·노출량·겉보기 청소율, 간 대사 지표와 약물 상호작용의 기전을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7011964/",
+    "source_sha256": "d85a4f805c4ca037d71db23f8cf497613cf0bd461320237a132d0fc8d471f452",
+    "impact": {
+      "citations": 33,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28614959%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7011964.1/PMC7011964.1.xml",
+    "analysis": "docs/TrackB130Analysis_v1.0.0.md",
+    "remaining": "개체별 원자료와 투과 지수의 원기록을 대조하고 약물 흡수와 대사의 독립적인 기여를 식별해야 한다.",
+    "formal_scope": "표의 아홉 방향 비교, 반감기 역비례, 반올림 오차를 고려한 배출비 불일치와 양립 가능한 수정 사례, 경구 노출의 모수 중복성.",
+    "certificate_scope": "세 군 효과 방향과 반올림, 두 배출비, 역방향 계수 복원, 반감기와 대사성 청소율 환산.",
+    "study_type": "출판 수치의 정합성과 기전별 식별 가능성에 대한 재검증이다.",
+    "reasoning": "표 1의 세 군 모두 최고농도와 노출량은 증가하고 겉보기 경구 청소율은 감소한다. 간 대사 실험의 청소율은 51.7에서 32.4로 낮아져 본문의 증가 표현과 반대다. 투과 계수를 그대로 나누면 배출비가 2.39가 아닌 약 0.240이다."
+  }
+}
