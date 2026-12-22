@@ -1,0 +1,167 @@
+{
+  "id": "mathematical-modelling-initiation-dend-07150ijbs33412",
+  "title": "A Mathematical Modelling of Initiation of Dendritic Cells-Induced T Cell Immune Response",
+  "title_ko": "피부 수지상세포 이동과 T세포 활성",
+  "discipline": "immunology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Wen-Zhu Huang et al. (2019), A Mathematical Modelling of Initiation of Dendritic Cells-Induced T Cell Immune Response, International journal of biological sciences",
+    "authors": [
+      "Wen-Zhu Huang",
+      "Wen-Hui Hu",
+      "Yun Wang",
+      "Jin Chen",
+      "Zu-Quan Hu"
+    ],
+    "year": 2019,
+    "doi": "10.7150/ijbs.33412",
+    "arxiv": null,
+    "url": "https://doi.org/10.7150/ijbs.33412",
+    "target_ref": "International journal of biological sciences · PMID:31337970 · PMC6643141 · Mathematical model and Model parameters, Eqs 1–5"
+  },
+  "biological_context": "Dendritic cells (DCs) are the most potent specialized antigen-presenting cells as now known, which play a crucial role in initiating and amplifying both the innate and adaptive immune responses. Immunologically, the motilities and T cell activation capabilities of DCs are closely related to the resulting immune responses.",
+  "biological_context_ko": "식 4의 마지막 두 조건이 같은 부등식이다. 림프절이 가득 찬 뒤 이탈량만큼 보내면 이동 손실 때문에 세포 수가 감소한다.",
+  "mathematical_statement": "However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and mucosa) immune response induced by DCs are still poorly understood.",
+  "equations": [
+    "X′=u−KX, Y′=(1−ρ)KX−δY, T′=αT(1−T/L)"
+  ],
+  "open_question": "However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and mucosa) immune response induced by DCs are still poorly understood.",
+  "open_question_ko": "피부와 림프절의 수지상세포, 활성 T세포 수는 시간에 따라 어떻게 변하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "조직 밀도와 기준 밀도가 1이고 림프절 밀도 1, 상한 2, δ=1/2, K₁=1이면 식 4가 1과 1/2를 함께 허용한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DermalDCGate.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DermalDCGate.lean"
+    ],
+    "certificate_script": "certificates/mathematical-modelling-initiation-dend-07150ijbs33412/verify.py",
+    "certificate_json": "certificates/mathematical-modelling-initiation-dend-07150ijbs33412/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and mucosa) immune response induced by DCs are still poorly understood.",
+      "label_ko": "피부와 림프절의 수지상세포, 활성 T세포 수는 시간에 따라 어떻게 변하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB138Analysis_v1.0.0.md",
+      "note": "식 4의 마지막 두 조건이 같은 부등식이다. 림프절이 가득 찬 뒤 이탈량만큼 보내면 이동 손실 때문에 세포 수가 감소한다. 원 구현의 분기 선택과 실측 대응, 항원 도달 이후 재진입을 포함한 전체 시간 경로를 확인해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원 구현의 분기 선택과 실측 대응, 항원 도달 이후 재진입을 포함한 전체 시간 경로를 확인해야 한다."
+    },
+    {
+      "id": "formal138",
+      "parent": "root",
+      "label": "DermalDCGate",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DermalDCGate.lean",
+      "note": "두 값이 가능한 지점과 정의되지 않은 지점, 손실 포함 유입량의 필요충분조건 및 상한에서의 변화율을 증명했다."
+    },
+    {
+      "id": "check138",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-modelling-initiation-dend-07150ijbs33412/verify.py",
+      "note": "가중 총량 수지, 두 이동률, 포화 보정과 증가율이 선형인 구간의 로지스틱 해를 검산했다."
+    },
+    {
+      "id": "analysis138",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB138Analysis_v1.0.0.md",
+      "note": "식 4의 마지막 두 조건이 같은 부등식이다. 림프절이 가득 찬 뒤 이탈량만큼 보내면 이동 손실 때문에 세포 수가 감소한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7150/ijbs.33412",
+    "upstream_url": "https://doi.org/10.7150/ijbs.33412",
+    "note": "식 4의 마지막 두 조건이 같은 부등식이다. 림프절이 가득 찬 뒤 이탈량만큼 보내면 이동 손실 때문에 세포 수가 감소한다. docs/TrackB138Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wen-Zhu Huang et al. (2019), A Mathematical Modelling of Initiation of Dendritic Cells-Induced T Cell Immune Response, International journal of biological sciences",
+      "authors": [
+        "Wen-Zhu Huang",
+        "Wen-Hui Hu",
+        "Yun Wang",
+        "Jin Chen",
+        "Zu-Quan Hu"
+      ],
+      "year": 2019,
+      "doi": "10.7150/ijbs.33412",
+      "arxiv": null,
+      "url": "https://doi.org/10.7150/ijbs.33412",
+      "target_ref": "International journal of biological sciences · PMID:31337970"
+    },
+    "original_question": "However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and mucosa) immune response induced by DCs are still poorly understood.",
+    "original_statement": "However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and mucosa) immune response induced by DCs are still poorly understood.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and mucosa) immune response induced by DCs a",
+        "label_ko": "[면역] 미해결 목표: However, due to the complexity of the immune system, the dynamic changes in the number of cells during the peripheral tissue (e.g. skin and ",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.7150/ijbs.33412 (International journal of biological sciences · PMID:31337970). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "original_equations": [],
+    "location": "PMC6643141 · Mathematical model and Model parameters, Eqs 1–5",
+    "scope": "피부·림프절 수지상세포와 T세포의 시간 변화. 초기 0, 항원 기준 전후, 두 포화·활성 등호와 손실률, 전 시간 해석 및 실험 대조가 대상이다.",
+    "bucket": "skin_derm",
+    "full_text": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6643141.1/PMC6643141.1.xml",
+    "source_sha256": "e9501ee0bba61354a3919d6cd7475fdeff0b8acfd9139e06418f60647f581303",
+    "impact": {
+      "citations": 9,
+      "url": "https://europepmc.org/article/MED/31337970"
+    },
+    "equation_sha256": {
+      "ijbsv15p1396i015.jpg": "3e4c8879e2ba4b2a7d3e45b4c21cdda621c736f2d3c2a830eb23df3e4c8a08ff",
+      "ijbsv15p1396i011.jpg": "704f9ab468436c95f58cb32a910c29f26b442f38a32106c53cffb7c258bfa67e",
+      "ijbsv15p1396i007.jpg": "992bf6788d02646b98019593a10a46ba0762076aa59e1d3938f9f00b8dee7a9e",
+      "ijbsv15p1396i022.jpg": "9fd9fdb7f4d6fed2590e16ccafc9f48539d1bff895d1e51731b4c21b7e8e7700",
+      "ijbsv15p1396i021.jpg": "ac82d1f9e568074458091e045b79722ef600d084e7b3ea05eebfea0548a31199"
+    },
+    "analysis": "docs/TrackB138Analysis_v1.0.0.md",
+    "remaining": "원 구현의 분기 선택과 실측 대응, 항원 도달 이후 재진입을 포함한 전체 시간 경로를 확인해야 한다.",
+    "formal_scope": "두 값이 가능한 지점과 정의되지 않은 지점, 손실 포함 유입량의 필요충분조건 및 상한에서의 변화율을 증명했다.",
+    "certificate_scope": "가중 총량 수지, 두 이동률, 포화 보정과 증가율이 선형인 구간의 로지스틱 해를 검산했다.",
+    "study_type": "출판 수식 감사 및 수지 보정",
+    "reasoning": "식 4의 마지막 두 조건이 같은 부등식이다. 림프절이 가득 찬 뒤 이탈량만큼 보내면 이동 손실 때문에 세포 수가 감소한다."
+  }
+}
