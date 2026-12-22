@@ -1,0 +1,148 @@
+{
+  "id": "model-based-identification-tnf-s415400180058z",
+  "title": "Model-based identification of TNFα-induced IKKβ-mediated and IκBα-mediated regulation of NFκB signal transduction as a tool to quantify the impact of drug-induced liver injury compounds",
+  "title_ko": "약물에 반응하는 간세포 신호 속도의 식별",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Angela Oppelt et al. (2018), Model-based identification of TNFα-induced IKKβ-mediated and IκBα-mediated regulation of NFκB signal transduction as a tool to quantify the impact of drug-induced liver injury compounds, NPJ systems biology and ",
+    "authors": [
+      "Angela Oppelt",
+      "Daniel Kaschek",
+      "Suzanna Huppelschoten",
+      "Rowena Sison-Young",
+      "Fang Zhang"
+    ],
+    "year": 2018,
+    "doi": "10.1038/s41540-018-0058-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-018-0058-z",
+    "target_ref": "NPJ systems biology and applications · PMID:29900006 · PMC5995845 · Methods, Eqs. 1–2, Fig. 2a"
+  },
+  "biological_context": "Drug-induced liver injury (DILI) has become a major problem for patients and for clinicians, academics and the pharmaceutical industry. To date, existing hepatotoxicity test systems are only poorly predictive and the underlying mechanisms are still unclear.",
+  "biological_context_ko": "벌점이 커지면 최적해의 절대 변화량 합은 감소하거나 유지된다. 개별 반응의 인과관계가 따라오지는 않는다. 원문 XML의 절댓값 구분자도 확인했다.",
+  "mathematical_statement": "The resulting mathematical model was used to systematically identify parameters affected by diclofenac.",
+  "equations": [
+    "k*=k exp(Δ), Dλ=Dcontrol+Ddrug+λ∑|Δ|"
+  ],
+  "open_question": "To date, existing hepatotoxicity test systems are only poorly predictive and the underlying mechanisms are still unclear.",
+  "open_question_ko": "디클로페낙에 따라 달라지는 신호 전달 속도를 관측 오차와 구별해 어떻게 식별하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "편차 3, 벌점 크기 2인 후보와 편차 5, 벌점 0인 후보는 λ=1에서 동률이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HepaticRatePenalty.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HepaticRatePenalty.lean"
+    ],
+    "certificate_script": "certificates/model-based-identification-tnf-s415400180058z/verify.py",
+    "certificate_json": "certificates/model-based-identification-tnf-s415400180058z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "To date, existing hepatotoxicity test systems are only poorly predictive and the underlying mechanisms are still unclear.",
+      "label_ko": "디클로페낙에 따라 달라지는 신호 전달 속도를 관측 오차와 구별해 어떻게 식별하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "벌점이 커지면 최적해의 절대 변화량 합은 감소하거나 유지된다. 개별 반응의 인과관계가 따라오지는 않는다. 원문 XML의 절댓값 구분자도 확인했다. 실제 관측 함수와 두 조건 자료에서 선택된 반응별 유일성, 간 손상 예측의 타당성 및 원인 검증이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "HepaticRatePenalty",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HepaticRatePenalty.lean",
+      "note": "전역 최소점들 사이의 벌점과 오차 순서, 모든 변화가 사라지는 정확한 경계, 분산 목적함수의 미분, 합만 보이는 두 변화의 동률."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/model-based-identification-tnf-s415400180058z/verify.py",
+      "note": "분산 추정식과 곡률, 두 최적성 부등식, 로그 변화와 단일 좌표의 축소 해."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "벌점이 커지면 최적해의 절대 변화량 합은 감소하거나 유지된다. 개별 반응의 인과관계가 따라오지는 않는다. 원문 XML의 절댓값 구분자도 확인했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 관측 함수와 두 조건 자료에서 선택된 반응별 유일성, 간 손상 예측의 타당성 및 원인 검증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41540-018-0058-z",
+    "upstream_url": "https://doi.org/10.1038/s41540-018-0058-z",
+    "note": "벌점이 커지면 최적해의 절대 변화량 합은 감소하거나 유지된다. 개별 반응의 인과관계가 따라오지는 않는다. 원문 XML의 절댓값 구분자도 확인했다. 실제 관측 함수와 두 조건 자료에서 선택된 반응별 유일성, 간 손상 예측의 타당성 및 원인 검증이 남는다. docs/TrackB81Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Angela Oppelt et al. (2018), Model-based identification of TNFα-induced IKKβ-mediated and IκBα-mediated regulation of NFκB signal transduction as a tool to quantify the impact of drug-induced liver injury compounds, NPJ systems biology and ",
+      "authors": [
+        "Angela Oppelt",
+        "Daniel Kaschek",
+        "Suzanna Huppelschoten",
+        "Rowena Sison-Young",
+        "Fang Zhang"
+      ],
+      "year": 2018,
+      "doi": "10.1038/s41540-018-0058-z",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-018-0058-z",
+      "target_ref": "NPJ systems biology and applications · PMID:29900006"
+    },
+    "original_question": "To date, existing hepatotoxicity test systems are only poorly predictive and the underlying mechanisms are still unclear.",
+    "original_statement": "The resulting mathematical model was used to systematically identify parameters affected by diclofenac.",
+    "location": "PMC5995845 · Methods, Eqs. 1–2, Fig. 2a",
+    "scope": "양의 원래 속도와 미지의 관측 분산, 임의의 실수 로그 변화, λ≥0인 절댓값 벌점과 두 조건의 우도를 고정한다. 전체 해 및 각 속도 변화와 간독성 예측이 목표다.",
+    "original_record_sha256": "68dbe73be0e135d5821a733aa9cbca10dc134d53740773420aefb626f5bffbcb",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995845/",
+    "source_sha256": "3acc130d7af8c8d4917bbc0945908442787451bd7dbea5d519dc72b8bd5ae8cb",
+    "impact": {
+      "citations": 18,
+      "rcr": 0.6965389688796153,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=29900006"
+    },
+    "analysis": "docs/TrackB81Analysis_v1.0.0.md",
+    "remaining": "실제 관측 함수와 두 조건 자료에서 선택된 반응별 유일성, 간 손상 예측의 타당성 및 원인 검증이 남는다.",
+    "formal_scope": "전역 최소점들 사이의 벌점과 오차 순서, 모든 변화가 사라지는 정확한 경계, 분산 목적함수의 미분, 합만 보이는 두 변화의 동률.",
+    "certificate_scope": "분산 추정식과 곡률, 두 최적성 부등식, 로그 변화와 단일 좌표의 축소 해.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "D를 두 조건의 총 편차, r을 로그 변화량의 절댓값 합이라 한다. λ₁<λ₂에서 얻은 두 전역 최소해를 서로 대입해 더하면 (λ₂−λ₁)(r₁−r₂)≥0이다. 변화가 없는 최선의 적합값 C가 존재한다면 이 해가 전역해일 필요충분조건은 모든 r>0 후보에서 λ≥(C−D)/r이다. 상한이 무한하면 유한한 λ로는 불가능하다. 동률도 포함하며 전역 최적화가 전제다. 독립적인 오차 분산 v의 항은 Q/v+n log v이고 Q>0이면 유일한 최솟값은 v=Q/n에서 얻는다. Q=0이면 v가 0에 가까워질 때 아래로 발산한다. 두 로그 변화의 합만 관측된다면 (t,0)과 (0,t)는 같은 벌점과 예측을 준다. 이 예는 일반적 식별 한계이며 해당 신호망의 두 특정 속도가 같다는 주장이 아니다."
+  }
+}

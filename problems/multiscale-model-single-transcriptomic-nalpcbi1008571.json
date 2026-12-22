@@ -1,0 +1,150 @@
+{
+  "id": "multiscale-model-single-transcriptomic-nalpcbi1008571",
+  "title": "A multiscale model via single-cell transcriptomics reveals robust patterning mechanisms during early mammalian embryo development",
+  "title_ko": "초기 배아의 신호 분배와 세포 운명 분기",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Zixuan Cang et al. (2021), A multiscale model via single-cell transcriptomics reveals robust patterning mechanisms during early mammalian embryo development, PLoS computational biology",
+    "authors": [
+      "Zixuan Cang",
+      "Yangyang Wang",
+      "Qixuan Wang",
+      "Ken W Y Cho",
+      "William Holmes"
+    ],
+    "year": 2021,
+    "doi": "10.1371/journal.pcbi.1008571",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1008571",
+    "target_ref": "PLoS computational biology · PMID:33684098 · PMC7971879 · Eqs. (1)–(9), S1 Text Eqs. (7)–(12), Table S2"
+  },
+  "biological_context": "During early mammalian embryo development, a small number of cells make robust fate decisions at particular spatial locations in a tight time window to form inner cell mass (ICM), and later epiblast (Epi) and primitive endoderm (PE). While recent single-cell transcriptomics data allows scrutinization of heterogeneity of individual cells, consistent spatial and temporal mechanisms the early embryo utilize to robustly form the Epi/PE layers from ICM remain…",
+  "biological_context_ko": "총분비량이 같아도 위치별 전달량이 달라진다. 식 (2)의 K_ag2 지수 v와 농도 지수 s는 부록 식 (8)에서도 다르게 표기되지만 표 S2에서는 모두 4다. 기준값에 대한 오식으로 판정할 근거가 없다.",
+  "mathematical_statement": "While recent single-cell transcriptomics data allows scrutinization of heterogeneity of individual cells, consistent spatial and temporal mechanisms the early embryo utilize to robustly form the Epi/PE layers from ICM remain elusive.",
+  "equations": [
+    "Fpᵢ=∑ⱼ∼ᵢ(1+γⱼ)Fsⱼ/Nⱼ"
+  ],
+  "open_question": "While recent single-cell transcriptomics data allows scrutinization of heterogeneity of individual cells, consistent spatial and temporal mechanisms the early embryo utilize to robustly form the Epi/PE layers from ICM remain elusive.",
+  "open_question_ko": "초기 배아의 세포들이 공간과 시간에 걸쳐 두 층을 안정적으로 만드는 기전은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세포 셋이 일렬로 접촉하고 각 가중 분비량이 1이면 수신량은 1/2, 2, 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EmbryoSignalSharing.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EmbryoSignalSharing.lean"
+    ],
+    "certificate_script": "certificates/multiscale-model-single-transcriptomic-nalpcbi1008571/verify.py",
+    "certificate_json": "certificates/multiscale-model-single-transcriptomic-nalpcbi1008571/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While recent single-cell transcriptomics data allows scrutinization of heterogeneity of individual cells, consistent spatial and temporal mechanisms the early embryo utilize to robustly form the Epi/PE layers from ICM remain elusive.",
+      "label_ko": "초기 배아의 세포들이 공간과 시간에 걸쳐 두 층을 안정적으로 만드는 기전은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "총분비량이 같아도 위치별 전달량이 달라진다. 식 (2)의 K_ag2 지수 v와 농도 지수 s는 부록 식 (8)에서도 다르게 표기되지만 표 S2에서는 모두 4다. 기준값에 대한 오식으로 판정할 근거가 없다. 확률적 발현, 접촉 변화 및 부착력의 결합이 실제 두 층의 안정적 비율과 배치를 보장하는 조건은 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EmbryoSignalSharing",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EmbryoSignalSharing.lean",
+      "note": "유한 접촉 행렬의 열 정규화와 고립 열의 예외, 수신 함수의 엄격한 증가, 동일 분비량에서 위치별 차이와 반포화점."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multiscale-model-single-transcriptomic-nalpcbi1008571/verify.py",
+      "note": "세 세포의 수신량과 고립 세포, 신호 차단, 부록의 기준 지수와 서로 다른 지수를 가정한 대조."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "총분비량이 같아도 위치별 전달량이 달라진다. 식 (2)의 K_ag2 지수 v와 농도 지수 s는 부록 식 (8)에서도 다르게 표기되지만 표 S2에서는 모두 4다. 기준값에 대한 오식으로 판정할 근거가 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "확률적 발현, 접촉 변화 및 부착력의 결합이 실제 두 층의 안정적 비율과 배치를 보장하는 조건은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1008571",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1008571",
+    "note": "총분비량이 같아도 위치별 전달량이 달라진다. 식 (2)의 K_ag2 지수 v와 농도 지수 s는 부록 식 (8)에서도 다르게 표기되지만 표 S2에서는 모두 4다. 기준값에 대한 오식으로 판정할 근거가 없다. 확률적 발현, 접촉 변화 및 부착력의 결합이 실제 두 층의 안정적 비율과 배치를 보장하는 조건은 남는다. docs/TrackB81Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zixuan Cang et al. (2021), A multiscale model via single-cell transcriptomics reveals robust patterning mechanisms during early mammalian embryo development, PLoS computational biology",
+      "authors": [
+        "Zixuan Cang",
+        "Yangyang Wang",
+        "Qixuan Wang",
+        "Ken W Y Cho",
+        "William Holmes"
+      ],
+      "year": 2021,
+      "doi": "10.1371/journal.pcbi.1008571",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1008571",
+      "target_ref": "PLoS computational biology · PMID:33684098"
+    },
+    "original_question": "While recent single-cell transcriptomics data allows scrutinization of heterogeneity of individual cells, consistent spatial and temporal mechanisms the early embryo utilize to robustly form the Epi/PE layers from ICM remain elusive.",
+    "original_statement": "While recent single-cell transcriptomics data allows scrutinization of heterogeneity of individual cells, consistent spatial and temporal mechanisms the early embryo utilize to robustly form the Epi/PE layers from ICM remain elusive.",
+    "location": "PMC7971879 · Eqs. (1)–(9), S1 Text Eqs. (7)–(12), Table S2",
+    "scope": "임의 유한 접촉망에서 송신자별 이웃 수와 Fgf4 신호 가중치를 보존한다. 양의 반포화 상수, 신호 차단과 활성, 차등 접착, 확률적 발현과 층 형성을 모두 고려한다.",
+    "original_record_sha256": "d7fce936c64fea3f375cd51be1ae413d3d7f2c2184658726289324036d49c47f",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7971879/",
+    "source_sha256": "7b182e48f655c87027e40dbc2e82a14b4d761572e06b8b1cee6e151df962ec53",
+    "impact": {
+      "citations": 22,
+      "rcr": 1.0406150797117841,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=33684098"
+    },
+    "analysis": "docs/TrackB81Analysis_v1.0.0.md",
+    "remaining": "확률적 발현, 접촉 변화 및 부착력의 결합이 실제 두 층의 안정적 비율과 배치를 보장하는 조건은 남는다.",
+    "formal_scope": "유한 접촉 행렬의 열 정규화와 고립 열의 예외, 수신 함수의 엄격한 증가, 동일 분비량에서 위치별 차이와 반포화점.",
+    "certificate_scope": "세 세포의 수신량과 고립 세포, 신호 차단, 부록의 기준 지수와 서로 다른 지수를 가정한 대조.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "가중 분비량을 sⱼ=(1+γⱼ)Fsⱼ라 쓰고 접촉 지표를 Wᵢⱼ로 둔다. 송신자 j의 열합이 Nⱼ이면 수신량 합은 Nⱼ가 양수인 송신자의 sⱼ 합이다. 접촉 없는 송신자의 항은 합에서 빠진다. 자기 접촉을 넣을지는 이웃 수와 합에서 일관되게 정해야 한다. 세 세포 반례는 자기 접촉을 제외한다. 양의 수용 상수와 음이 아닌 수신량에서 식 (5)의 수신 함수는 순서를 보존한다. 따라서 균일한 분비도 접촉망만으로 불균일한 자극을 낼 수 있다. 가우스 잡음은 1+γ가 음수인 표본을 허용하므로 양성 가정을 모든 표본에 확대하지 않았다. ε=0이면 식 (1)의 억제 계수는 1이고 식 (2)의 Erk 촉진항은 0이다."
+  }
+}

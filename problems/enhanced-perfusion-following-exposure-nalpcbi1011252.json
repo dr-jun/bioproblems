@@ -1,0 +1,148 @@
+{
+  "id": "enhanced-perfusion-following-exposure-nalpcbi1011252",
+  "title": "Enhanced perfusion following exposure to radiotherapy: A theoretical investigation",
+  "title_ko": "방사선 조사 뒤 종양 혈관의 관류 최적화",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Jakub Köry et al. (2024), Enhanced perfusion following exposure to radiotherapy: A theoretical investigation, PLoS computational biology",
+    "authors": [
+      "Jakub Köry",
+      "Vedang Narain",
+      "Bernadette J Stolz",
+      "Jakob Kaeppler",
+      "Bostjan Markelc"
+    ],
+    "year": 2024,
+    "doi": "10.1371/journal.pcbi.1011252",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1011252",
+    "target_ref": "PLoS computational biology · PMID:38363799 · PMC10903964 · Eqs. (1)–(3), (6)–(10), (16), (20), Table 1"
+  },
+  "biological_context": "Tumour angiogenesis leads to the formation of blood vessels that are structurally and spatially heterogeneous. Poor blood perfusion, in conjunction with increased hypoxia and oxygen heterogeneity, impairs a tumour's response to radiotherapy.",
+  "biological_context_ko": "관류 비율의 증가와 관류 혈관 수의 증가는 구별된다. 논문 식 (1)과 두 증가 기전에 일치한다. 초기 관류가 0이면 상대 변화율은 정의되지 않는다.",
+  "mathematical_statement": "The optimal strategy for enhancing tumour perfusion remains unclear, preventing its regular deployment in combination therapies.",
+  "equations": [
+    "P=F/N, ΔP=Pfinal−P₀, Δ%P=100ΔP/P₀"
+  ],
+  "open_question": "The optimal strategy for enhancing tumour perfusion remains unclear, preventing its regular deployment in combination therapies.",
+  "open_question_ko": "혈관을 줄일 때 종양의 관류 비율을 최대화하는 전략은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "관류 혈관이 4개에서 3개로 줄어도 전체가 8개에서 5개로 줄면 관류 비율은 증가한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PerfusionPruningOrder.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PerfusionPruningOrder.lean"
+    ],
+    "certificate_script": "certificates/enhanced-perfusion-following-exposure-nalpcbi1011252/verify.py",
+    "certificate_json": "certificates/enhanced-perfusion-following-exposure-nalpcbi1011252/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The optimal strategy for enhancing tumour perfusion remains unclear, preventing its regular deployment in combination therapies.",
+      "label_ko": "혈관을 줄일 때 종양의 관류 비율을 최대화하는 전략은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "관류 비율의 증가와 관류 혈관 수의 증가는 구별된다. 논문 식 (1)과 두 증가 기전에 일치한다. 초기 관류가 0이면 상대 변화율은 정의되지 않는다. 실제 혈관망의 경계 압력과 조사에 따른 제거 순서를 알아내고 실행 가능한 최적 조사 전략을 결정하는 문제가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PerfusionPruningOrder",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PerfusionPruningOrder.lean",
+      "note": "비율 증가의 필요충분조건, 유한 단계의 최적해 존재와 모든 동률 판정, 연결을 끊는 혈관 제거 후 고리 밀도."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/enhanced-perfusion-following-exposure-nalpcbi1011252/verify.py",
+      "note": "비율 차이와 영점, 동률, 지름에 따른 저항, 유출로 두 개와 한 개의 유량 재분배."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "관류 비율의 증가와 관류 혈관 수의 증가는 구별된다. 논문 식 (1)과 두 증가 기전에 일치한다. 초기 관류가 0이면 상대 변화율은 정의되지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 혈관망의 경계 압력과 조사에 따른 제거 순서를 알아내고 실행 가능한 최적 조사 전략을 결정하는 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1011252",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1011252",
+    "note": "관류 비율의 증가와 관류 혈관 수의 증가는 구별된다. 논문 식 (1)과 두 증가 기전에 일치한다. 초기 관류가 0이면 상대 변화율은 정의되지 않는다. 실제 혈관망의 경계 압력과 조사에 따른 제거 순서를 알아내고 실행 가능한 최적 조사 전략을 결정하는 문제가 남는다. docs/TrackB81Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jakub Köry et al. (2024), Enhanced perfusion following exposure to radiotherapy: A theoretical investigation, PLoS computational biology",
+      "authors": [
+        "Jakub Köry",
+        "Vedang Narain",
+        "Bernadette J Stolz",
+        "Jakob Kaeppler",
+        "Bostjan Markelc"
+      ],
+      "year": 2024,
+      "doi": "10.1371/journal.pcbi.1011252",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1011252",
+      "target_ref": "PLoS computational biology · PMID:38363799"
+    },
+    "original_question": "The optimal strategy for enhancing tumour perfusion remains unclear, preventing its regular deployment in combination therapies.",
+    "original_statement": "The optimal strategy for enhancing tumour perfusion remains unclear, preventing its regular deployment in combination therapies.",
+    "location": "PMC10903964 · Eqs. (1)–(3), (6)–(10), (16), (20), Table 1",
+    "scope": "남은 혈관 수가 양수인 각 허용 단계에서 유량을 다시 계산하고 관류 기준을 적용한다. 초기 관류 0, 동률, 비단조 변화, 실제 혈관망별 반응을 포함한다.",
+    "original_record_sha256": "a5281578ce4ff745d8754ca2b0bdea5a5c5a983b84baad26de25c61f70fb467f",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10903964/",
+    "source_sha256": "73d67b1a8feb1785b92fb3bf84f06305caf5a2f76efab284165a220929ec8d3b",
+    "impact": {
+      "citations": 5,
+      "rcr": 0.6230170591843811,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=38363799"
+    },
+    "analysis": "docs/TrackB81Analysis_v1.0.0.md",
+    "remaining": "실제 혈관망의 경계 압력과 조사에 따른 제거 순서를 알아내고 실행 가능한 최적 조사 전략을 결정하는 문제가 남는다.",
+    "formal_scope": "비율 증가의 필요충분조건, 유한 단계의 최적해 존재와 모든 동률 판정, 연결을 끊는 혈관 제거 후 고리 밀도.",
+    "certificate_scope": "비율 차이와 영점, 동률, 지름에 따른 저항, 유출로 두 개와 한 개의 유량 재분배.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "초기 N개 중 F개가 관류된다. r개를 제거하며 기존 관류 혈관 d개가 사라지고, 남은 혈관 중 g개가 새로 관류되며 ℓ개가 기준 아래로 내려가면 증가 조건은 N(d+ℓ−g)<rF다. 지름 순으로 제거하고 매 단계 유량을 다시 계산하는 원문의 유한 경로에서는 FⱼNᵢ≤FᵢNⱼ가 모든 j에 성립하는 i가 정확히 전체 최적 단계다. 초기 단계도 넣고 같은 지름의 순서가 여럿이면 허용하는 순서를 모두 포함할 수 있다. 관류 비율이 처음 감소할 때 탐색을 중단할 근거는 없다. 예로 단위 입구 저항과 병렬인 두 출구 저항 각각을 1로 두고 압력 차를 1로 놓으면 출구별 유량은 1/3이다. 한 출구 제거 뒤 1/2이 되어 2/5 기준을 넘는다. 이 예는 유량 재계산의 필요성을 보인다."
+  }
+}

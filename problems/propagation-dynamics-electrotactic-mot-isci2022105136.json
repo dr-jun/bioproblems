@@ -1,0 +1,148 @@
+{
+  "id": "propagation-dynamics-electrotactic-mot-isci2022105136",
+  "title": "Propagation dynamics of electrotactic motility in large epithelial cell sheets",
+  "title_ko": "상처 가장자리 상피세포의 집단 전기주성",
+  "discipline": "development",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yan Zhang et al. (2022), Propagation dynamics of electrotactic motility in large epithelial cell sheets, iScience",
+    "authors": [
+      "Yan Zhang",
+      "Guoqing Xu",
+      "Jiandong Wu",
+      "Rachel M Lee",
+      "Zijie Zhu"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.isci.2022.105136",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.isci.2022.105136",
+    "target_ref": "iScience · PMID:36185354 · PMC9523412 · Computational model, speed update and Fig. 5A,D"
+  },
+  "biological_context": "Directional migration initiated at the wound edge leads epithelia to migrate in wound healing. How such coherent migration is achieved is not well understood.",
+  "biological_context_ko": "이전 속도의 80%를 유지할 때 단위 입력을 순간 반전하면 넷째 단계에 속도 부호가 바뀐다. 논문의 점진적 전기장 반응과 구별되는 대조 사례다. 갱신식의 부호 오류는 발견하지 않았다.",
+  "mathematical_statement": "How such coherent migration is achieved is not well understood.",
+  "equations": [
+    "vₜ=pvₜ₋₁+(1−p)(cₜ+eₜ)"
+  ],
+  "open_question": "How such coherent migration is achieved is not well understood.",
+  "open_question_ko": "상피세포의 이동 방향이 어떻게 집단적으로 정렬되고 전파되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "가중치 4/5로 1에서 −1 쪽으로 움직일 때 첫 속도는 3/5다. (1,1)은 정방향 기준을 통과한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SheetVelocityMemory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SheetVelocityMemory.lean"
+    ],
+    "certificate_script": "certificates/propagation-dynamics-electrotactic-mot-isci2022105136/verify.py",
+    "certificate_json": "certificates/propagation-dynamics-electrotactic-mot-isci2022105136/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "How such coherent migration is achieved is not well understood.",
+      "label_ko": "상피세포의 이동 방향이 어떻게 집단적으로 정렬되고 전파되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "이전 속도의 80%를 유지할 때 단위 입력을 순간 반전하면 넷째 단계에 속도 부호가 바뀐다. 논문의 점진적 전기장 반응과 구별되는 대조 사례다. 갱신식의 부호 오류는 발견하지 않았다. 세포 간 힘과 실제 전기장 응답을 결합해 공간적 전선의 형성과 전파를 예측하고 원인을 분리하는 문제가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SheetVelocityMemory",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SheetVelocityMemory.lean",
+      "note": "임의 입력과 시간에 대한 갱신식의 유한합, 방향 기준의 제곱형 동치, 반전 부호와 입력 분해의 비유일성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/propagation-dynamics-electrotactic-mot-isci2022105136/verify.py",
+      "note": "선형 증가 입력의 0, 1, 4, 10, 60단계, 가중치 극한, 두 방향 경계와 반전 사례."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "이전 속도의 80%를 유지할 때 단위 입력을 순간 반전하면 넷째 단계에 속도 부호가 바뀐다. 논문의 점진적 전기장 반응과 구별되는 대조 사례다. 갱신식의 부호 오류는 발견하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포 간 힘과 실제 전기장 응답을 결합해 공간적 전선의 형성과 전파를 예측하고 원인을 분리하는 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.isci.2022.105136",
+    "upstream_url": "https://doi.org/10.1016/j.isci.2022.105136",
+    "note": "이전 속도의 80%를 유지할 때 단위 입력을 순간 반전하면 넷째 단계에 속도 부호가 바뀐다. 논문의 점진적 전기장 반응과 구별되는 대조 사례다. 갱신식의 부호 오류는 발견하지 않았다. 세포 간 힘과 실제 전기장 응답을 결합해 공간적 전선의 형성과 전파를 예측하고 원인을 분리하는 문제가 남는다. docs/TrackB81Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yan Zhang et al. (2022), Propagation dynamics of electrotactic motility in large epithelial cell sheets, iScience",
+      "authors": [
+        "Yan Zhang",
+        "Guoqing Xu",
+        "Jiandong Wu",
+        "Rachel M Lee",
+        "Zijie Zhu"
+      ],
+      "year": 2022,
+      "doi": "10.1016/j.isci.2022.105136",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.isci.2022.105136",
+      "target_ref": "iScience · PMID:36185354"
+    },
+    "original_question": "How such coherent migration is achieved is not well understood.",
+    "original_statement": "How such coherent migration is achieved is not well understood.",
+    "location": "PMC9523412 · Computational model, speed update and Fig. 5A,D",
+    "scope": "이전 속도의 가중치 0≤p≤1, 임의의 초기 속도 및 상호작용과 전기장 입력, 방향 반전과 일곱 격자 기준을 포함한다. 실제 전파 기전을 판별한다.",
+    "original_record_sha256": "cc006ec44d0bb419b56aab51c0a4f5b10dbd214b6d4963c70296d91c07b3219b",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9523412/",
+    "source_sha256": "2177863fb9e3b7541ae9a48145d5ecdb4fe7ae66275516df8c855de2e9444a38",
+    "impact": {
+      "citations": 15,
+      "rcr": 1.2750122574667528,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36185354"
+    },
+    "analysis": "docs/TrackB81Analysis_v1.0.0.md",
+    "remaining": "세포 간 힘과 실제 전기장 응답을 결합해 공간적 전선의 형성과 전파를 예측하고 원인을 분리하는 문제가 남는다.",
+    "formal_scope": "임의 입력과 시간에 대한 갱신식의 유한합, 방향 기준의 제곱형 동치, 반전 부호와 입력 분해의 비유일성.",
+    "certificate_scope": "선형 증가 입력의 0, 1, 4, 10, 60단계, 가중치 극한, 두 방향 경계와 반전 사례.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "각 좌표에서 vₙ=pⁿv₀+(1−p)∑ᵢ₌₀ⁿ⁻¹pⁿ⁻¹⁻ⁱuᵢ다. p=0은 마지막 입력, p=1은 초기값을 유지한다. uᵢ=c+a(i+1)이면 p≠1에서 c+(v₀−c)pⁿ+a[n−p(1−pⁿ)/(1−p)]를 얻는다. 정지점은 방향이 정의되지 않아 제외한다. 정방향 조건은 x>0이고 y²≤3x²인 경우와 동치이며 역방향은 −x에 적용한다. 논문의 일곱 연속 격자 각각에 이 판정을 적용하면 관측된 속도열에서 전선의 위치를 복원할 수 있다. 격자 평균 방향을 쓸 때는 원래 평균 연산을 먼저 적용해야 한다. 두 입력에 서로 반대 변화를 더해도 속도는 그대로다."
+  }
+}

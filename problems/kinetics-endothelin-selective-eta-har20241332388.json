@@ -1,0 +1,146 @@
+{
+  "id": "kinetics-endothelin-selective-eta-har20241332388",
+  "title": "Kinetics of endothelin-1 and effect selective ETA antagonism on ETB activation: a mathematical modeling analysis",
+  "title_ko": "엔도텔린 수용체 점유와 체액 저류",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "K Melissa Hallow et al. (2024), Kinetics of endothelin-1 and effect selective ETA antagonism on ETB activation: a mathematical modeling analysis, Frontiers in pharmacology",
+    "authors": [
+      "K Melissa Hallow",
+      "Peter J Greasley",
+      "Hiddo J L Heerspink",
+      "Hongtao Yu"
+    ],
+    "year": 2024,
+    "doi": "10.3389/fphar.2024.1332388",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2024.1332388",
+    "target_ref": "Frontiers in pharmacology · PMID:39664514 · PMC11632605 · Eqs. (2)–(12), (17)–(23)"
+  },
+  "biological_context": "Endothelin-1 (ET-1) regulates renal and vascular function, but the clinical utility of selective ETA receptor antagonists has been limited due to associated fluid retention. The mechanisms underlying fluid retention remain poorly understood but could be a consequence of changes in ET-1 binding to the unantagonized ETB receptor, either through increased ET-1 or non-selective ETB.",
+  "biological_context_ko": "식 (12) 분모에 혈장 농도를 쓰면 식 (9)를 만족해도 식 (8)의 잔차가 −1/3이다. 조직 농도로 바꾸면 잔차가 0이다. 이 표기 오류가 실제 계산에도 쓰였는지는 확인되지 않았다.",
+  "mathematical_statement": "A mathematical model of ET-1 kinetics was developed to quantify effects of ETA antagonist exposure and selectivity on concentrations of ET-1 and its complexes with ETA and ETB receptors.",
+  "equations": [
+    "T=x+A x/(Ka+x)+B x/(Kb+x)"
+  ],
+  "open_question": "The mechanisms underlying fluid retention remain poorly understood but could be a consequence of changes in ET-1 binding to the unantagonized ETB receptor, either through increased ET-1 or non-selective ETB.",
+  "open_question_ko": "길항제의 선택성과 노출에 따른 수용체 결합 변화가 체액 저류를 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "조직 자유 농도 2, 혈장 농도 1, 교환·내부화 상수와 해리상수 1, 혈장 수용체 2, 생성률 2인 경우다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EndothelinCompartmentBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EndothelinCompartmentBalance.lean"
+    ],
+    "certificate_script": "certificates/kinetics-endothelin-selective-eta-har20241332388/verify.py",
+    "certificate_json": "certificates/kinetics-endothelin-selective-eta-har20241332388/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The mechanisms underlying fluid retention remain poorly understood but could be a consequence of changes in ET-1 binding to the unantagonized ETB receptor, either through increased ET-1 or non-selective ETB.",
+      "label_ko": "길항제의 선택성과 노출에 따른 수용체 결합 변화가 체액 저류를 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "식 (12) 분모에 혈장 농도를 쓰면 식 (9)를 만족해도 식 (8)의 잔차가 −1/3이다. 조직 농도로 바꾸면 잔차가 0이다. 이 표기 오류가 실제 계산에도 쓰였는지는 확인되지 않았다. 두 구획의 시간별 길항제 노출과 결합이 실제 체액 저류를 일으키는지 판정하는 분기가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EndothelinCompartmentBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EndothelinCompartmentBalance.lean",
+      "note": "두 수용체 질량식의 물리적 근 존재·유일성, 점유 변화의 필요충분조건, 식 (12)의 반례 및 보정과 조직 농도 0의 별도 조건."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/kinetics-endothelin-selective-eta-har20241332388/verify.py",
+      "note": "보존식 기울기, 단일 해리상수 이차식, 경쟁 결합과 두 구획의 정상 상태 잔차."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "식 (12) 분모에 혈장 농도를 쓰면 식 (9)를 만족해도 식 (8)의 잔차가 −1/3이다. 조직 농도로 바꾸면 잔차가 0이다. 이 표기 오류가 실제 계산에도 쓰였는지는 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 구획의 시간별 길항제 노출과 결합이 실제 체액 저류를 일으키는지 판정하는 분기가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2024.1332388",
+    "upstream_url": "https://doi.org/10.3389/fphar.2024.1332388",
+    "note": "식 (12) 분모에 혈장 농도를 쓰면 식 (9)를 만족해도 식 (8)의 잔차가 −1/3이다. 조직 농도로 바꾸면 잔차가 0이다. 이 표기 오류가 실제 계산에도 쓰였는지는 확인되지 않았다. 두 구획의 시간별 길항제 노출과 결합이 실제 체액 저류를 일으키는지 판정하는 분기가 남는다. docs/TrackB81Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "K Melissa Hallow et al. (2024), Kinetics of endothelin-1 and effect selective ETA antagonism on ETB activation: a mathematical modeling analysis, Frontiers in pharmacology",
+      "authors": [
+        "K Melissa Hallow",
+        "Peter J Greasley",
+        "Hiddo J L Heerspink",
+        "Hongtao Yu"
+      ],
+      "year": 2024,
+      "doi": "10.3389/fphar.2024.1332388",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2024.1332388",
+      "target_ref": "Frontiers in pharmacology · PMID:39664514"
+    },
+    "original_question": "The mechanisms underlying fluid retention remain poorly understood but could be a consequence of changes in ET-1 binding to the unantagonized ETB receptor, either through increased ET-1 or non-selective ETB.",
+    "original_statement": "A mathematical model of ET-1 kinetics was developed to quantify effects of ETA antagonist exposure and selectivity on concentrations of ET-1 and its complexes with ETA and ETB receptors.",
+    "location": "PMC11632605 · Eqs. (2)–(12), (17)–(23)",
+    "scope": "양의 해리상수, 음이 아닌 총량, 두 수용체와 혈장·조직의 구분을 유지한다. 기저 정상 상태, 선택성에 따른 점유 변화 및 체액 저류와의 인과관계까지 추적한다.",
+    "original_record_sha256": "73b5a8bbe46dff4a257beb0426075e145dfcbb317357215ff771e2d04842bf49",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11632605/",
+    "source_sha256": "8e04884b115148f1fc9f3558a68e389237655f7fea58bdb1871ad2d9ba293a78",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.3062985464057012,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39664514"
+    },
+    "analysis": "docs/TrackB81Analysis_v1.0.0.md",
+    "remaining": "두 구획의 시간별 길항제 노출과 결합이 실제 체액 저류를 일으키는지 판정하는 분기가 남는다.",
+    "formal_scope": "두 수용체 질량식의 물리적 근 존재·유일성, 점유 변화의 필요충분조건, 식 (12)의 반례 및 보정과 조직 농도 0의 별도 조건.",
+    "certificate_scope": "보존식 기울기, 단일 해리상수 이차식, 경쟁 결합과 두 구획의 정상 상태 잔차.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "θ(k,x)=x/(k+x)로 두고 Kᵢ=Kd(1+I/Kiᵢ)를 쓴다. 총농도 함수 x+Aθ(Ka,x)+Bθ(Kb,x)는 [0,T]에서 연속이고 엄격히 증가한다. 양 끝에서 0과 T 이상이므로 T≥0마다 물리적 해가 하나다. 그보다 큰 x는 총량을 넘는다. 수용체 양이 양으로 일정할 때 점유 증가는 새 자유농도와 옛 상수의 곱이 옛 자유농도와 새 상수의 곱보다 큰 경우와 동치다. 식 (8)의 순유입 P=Prod−Ktp·t+Kpt·p로 쓰면 조직 수용체는 P/[Kint θ(Kd,t)]다. t>0과 Kint>0에서 유일하며 음이 아닌 수용체에는 P≥0이 필요하다. 예에서 P=1이므로 인쇄식은 2, 보정식은 3/2을 준다. t=0 또는 Kint=0이면 P=0이 필요하고 이 식만으로 수용체가 결정되지 않는다. 부피 가중 식 (17)에는 그 식의 순유입과 Vt를 별도로 써야 한다."
+  }
+}

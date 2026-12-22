@@ -1,0 +1,148 @@
+{
+  "id": "modelling-sdf-cxcr4-regulated-07717peerj6072",
+  "title": "Modelling of the SDF-1/CXCR4 regulated in vivo homing of therapeutic mesenchymal stem/stromal cells in mice",
+  "title_ko": "중간엽 줄기세포의 간 유입과 소실",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Wang Jin et al. (2018), Modelling of the SDF-1/CXCR4 regulated in vivo homing of therapeutic mesenchymal stem/stromal cells in mice, PeerJ",
+    "authors": [
+      "Wang Jin",
+      "Xiaowen Liang",
+      "Anastasia Brooks",
+      "Kathryn Futrega",
+      "Xin Liu"
+    ],
+    "year": 2018,
+    "doi": "10.7717/peerj.6072",
+    "arxiv": null,
+    "url": "https://doi.org/10.7717/peerj.6072",
+    "target_ref": "PeerJ · PMID:30564525 · PMC6286806 · Eqs. (1)–(4), Table 1, Modelling results"
+  },
+  "biological_context": "Mesenchymal stem/stromal cells (MSCs) are a promising tool for cell-based therapies in the treatment of tissue injury. The stromal cell-derived factor-1 (SDF-1)/CXC chemokine receptor 4 (CXCR4) axis plays a significant role in directing MSC homing to sites of injury.",
+  "biological_context_ko": "간의 유인 용량 K에서 능동 유입만 0이 된다. 수동 유입이 γK보다 크면 K에서도 세포 수는 증가한다. 본문의 유인 용량 정의와 일치한다.",
+  "mathematical_statement": "Quantitative assays for human DNA using droplet digital PCR (ddPCR) allow us to examine the in vivo kinetics of intravenously infused human MSCs in mouse blood and liver.",
+  "equations": [
+    "M′=αB+βS(1−M/K)−γM"
+  ],
+  "open_question": "However in vivo MSC distribution following intravenous transplantation remains poorly understood, potentially hampering the precise prediction and evaluation of therapeutic efficacy.",
+  "open_question_ko": "정맥 주입 뒤 혈액과 간에서 측정한 세포 수로 수동 유입과 능동 유입을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기 B=1, α=2, β=S=K=γ=1에서 K에 도달한 뒤에도 변화율이 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LiverHomingInputs.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LiverHomingInputs.lean"
+    ],
+    "certificate_script": "certificates/modelling-sdf-cxcr4-regulated-07717peerj6072/verify.py",
+    "certificate_json": "certificates/modelling-sdf-cxcr4-regulated-07717peerj6072/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However in vivo MSC distribution following intravenous transplantation remains poorly understood, potentially hampering the precise prediction and evaluation of therapeutic efficacy.",
+      "label_ko": "정맥 주입 뒤 혈액과 간에서 측정한 세포 수로 수동 유입과 능동 유입을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "간의 유인 용량 K에서 능동 유입만 0이 된다. 수동 유입이 γK보다 크면 K에서도 세포 수는 증가한다. 본문의 유인 용량 정의와 일치한다. 실제 간헐적 측정에서 네 계수의 식별 가능성과 전신 분포 예측 및 전처리 효과의 원인 분리가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "LiverHomingInputs",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LiverHomingInputs.lean",
+      "note": "용량 경계의 필요충분조건, 적분인자 미분, 평형, 두 초기값 차이, 일정 신호의 비식별성과 서로 다른 두 신호에서 기울기 식별."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modelling-sdf-cxcr4-regulated-07717peerj6072/verify.py",
+      "note": "식 (2)와 (4)의 입력을 대입한 미분 잔차, 퇴화 지수의 극한, 표 1의 정상군 경계값."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB81Analysis_v1.0.0.md",
+      "note": "간의 유인 용량 K에서 능동 유입만 0이 된다. 수동 유입이 γK보다 크면 K에서도 세포 수는 증가한다. 본문의 유인 용량 정의와 일치한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 간헐적 측정에서 네 계수의 식별 가능성과 전신 분포 예측 및 전처리 효과의 원인 분리가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7717/peerj.6072",
+    "upstream_url": "https://doi.org/10.7717/peerj.6072",
+    "note": "간의 유인 용량 K에서 능동 유입만 0이 된다. 수동 유입이 γK보다 크면 K에서도 세포 수는 증가한다. 본문의 유인 용량 정의와 일치한다. 실제 간헐적 측정에서 네 계수의 식별 가능성과 전신 분포 예측 및 전처리 효과의 원인 분리가 남는다. docs/TrackB81Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wang Jin et al. (2018), Modelling of the SDF-1/CXCR4 regulated in vivo homing of therapeutic mesenchymal stem/stromal cells in mice, PeerJ",
+      "authors": [
+        "Wang Jin",
+        "Xiaowen Liang",
+        "Anastasia Brooks",
+        "Kathryn Futrega",
+        "Xin Liu"
+      ],
+      "year": 2018,
+      "doi": "10.7717/peerj.6072",
+      "arxiv": null,
+      "url": "https://doi.org/10.7717/peerj.6072",
+      "target_ref": "PeerJ · PMID:30564525"
+    },
+    "original_question": "However in vivo MSC distribution following intravenous transplantation remains poorly understood, potentially hampering the precise prediction and evaluation of therapeutic efficacy.",
+    "original_statement": "Quantitative assays for human DNA using droplet digital PCR (ddPCR) allow us to examine the in vivo kinetics of intravenously infused human MSCs in mouse blood and liver.",
+    "location": "PMC6286806 · Eqs. (1)–(4), Table 1, Modelling results",
+    "scope": "K>0, 음이 아닌 입력과 속도, 시간 의존 혈중 두 지수항과 간 신호, 초기 세포 수를 고정한다. 용량을 넘는 경우와 신호가 일정한 경우도 포함해 유입과 손실을 분리하고 분포 예측 근거를 평가한다.",
+    "original_record_sha256": "c7696982fb1c5ad5dd22ab1cc688973a83329fb785913d74316c7a62871a6b00",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6286806/",
+    "source_sha256": "634cea852b9620a093ebfd04ac943e0f83b97189433e1a8c70c2da76724fac91",
+    "impact": {
+      "citations": 55,
+      "rcr": 2.6438802139609865,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=30564525"
+    },
+    "analysis": "docs/TrackB81Analysis_v1.0.0.md",
+    "remaining": "실제 간헐적 측정에서 네 계수의 식별 가능성과 전신 분포 예측 및 전처리 효과의 원인 분리가 남는다.",
+    "formal_scope": "용량 경계의 필요충분조건, 적분인자 미분, 평형, 두 초기값 차이, 일정 신호의 비식별성과 서로 다른 두 신호에서 기울기 식별.",
+    "certificate_scope": "식 (2)와 (4)의 입력을 대입한 미분 잔차, 퇴화 지수의 극한, 표 1의 정상군 경계값.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "q=γ+βS/K, Q(t)=∫₀ᵗq로 두면 유일한 해는 exp(−Q(t))[M₀+∫₀ᵗ exp(Q(u))(αB(u)+βS(u))du]다. 연속인 입력에서 미적분학의 기본정리로 존재를 얻고 두 해의 차이는 초기 차이에 exp(−Q)를 곱한 값이다. 모든 초기시점에 [0,K]가 불변이려면 항상 αB≤γK여야 하며 이는 충분하다. 실제로 K−M의 같은 적분인자식에서 강제항이 γK−αB다. 표 1 정상군의 시작 경계 기울기는 1,881,486,480 세포/kg/h다. 이는 경계에 놓았을 때의 값이며 실제 초기 궤적이 아니다. 신호가 일정하면 K를 두 배, γ를 γ+βS/(2K)로 바꾸어도 전 궤적이 같다. 서로 다른 신호 두 값에서 q 자체를 알면 γ와 β/K가 정해진다. 일반적으로 관측 경로 위의 열 B,S,−SM,−M이 선형독립이면 두 계수 벡터의 차에 미분식을 적용해 유일성을 얻는다. 내부점에서 열이 종속이면 작은 영공간 변동을 가해 같은 해를 만든다."
+  }
+}
