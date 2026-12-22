@@ -1,0 +1,145 @@
+{
+  "id": "computational-approach-perturbation-in-41540025005979",
+  "title": "A computational approach for perturbation-induced EMT transitions",
+  "title_ko": "암세포의 상피·간엽 전환과 유전자 조절 방향",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Daniel Ramirez et al. (2025), A computational approach for perturbation-induced EMT transitions, NPJ systems biology and applications",
+    "authors": [
+      "Daniel Ramirez",
+      "David A Kessler",
+      "Mingyang Lu",
+      "Herbert Levine"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41540-025-00597-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-025-00597-9",
+    "target_ref": "NPJ systems biology and applications · PMID:41233338 · PMC12615684 · Modeling transcriptional perturbations, Eqs. (1)–(3), 26 nodes and 100 edges"
+  },
+  "biological_context": "The Epithelial-mesenchymal transition (EMT) is a cellular state transition fundamental to development, wound healing, and cancer metastasis. The gene regulatory mechanisms underlying EMT have been extensively documented, revealing gene regulatory networks (GRNs) involving groups of mutually inhibiting transcription factors and microRNAs.",
+  "biological_context_ko": "방향성 조절망에서 인쇄된 갱신량이 하나의 에너지 차이가 되려면 자기 연결이 없고 양방향 가중치가 같아야 한다. 활성 연결 하나의 부호 반례와 잡음 분산 보정식을 증명했다.",
+  "mathematical_statement": "Here, we apply both Boolean and ordinary differential equation (ODE)-based methods to simulate a well-studied 26-node, 100-edge EMT GRN, examining its response to a wide range of single- and double-node perturbations.",
+  "equations": [
+    "ΔE=−2sᵢΣⱼJᵢⱼsⱼ, f=Σᵢ<ⱼθ(−sᵢJᵢⱼsⱼ), U(t+h)=U(t)e^(−h/τ)+D√(1−e^(−2h/τ))Z"
+  ],
+  "open_question": "Despite significant progress from both experimental and computational approaches, the details of how the EMT GRN initiates EMT in response to various external inputs is still not well understood.",
+  "open_question_ko": "외부 한두 신호가 주는 전환 효과를 평가하기 위해 방향성 조절망의 갱신 부호, 불만족 연결 수와 연속식·확률식의 관계를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "양의 연결로 이어진 두 상태가 모두 +1인 예에서 한 상태를 바꾸면 불만족 연결은 0에서 1로 는다. 인쇄된 변화량은 −2이고 정렬 에너지의 실제 변화량은 +2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EmtSignedUpdates.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EmtSignedUpdates.lean"
+    ],
+    "certificate_script": "certificates/computational-approach-perturbation-in-41540025005979/verify.py",
+    "certificate_json": "certificates/computational-approach-perturbation-in-41540025005979/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite significant progress from both experimental and computational approaches, the details of how the EMT GRN initiates EMT in response to various external inputs is still not well understood.",
+      "label_ko": "외부 한두 신호가 주는 전환 효과를 평가하기 위해 방향성 조절망의 갱신 부호, 불만족 연결 수와 연속식·확률식의 관계를 검토한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "방향성 조절망에서 인쇄된 갱신량이 하나의 에너지 차이가 되려면 자기 연결이 없고 양방향 가중치가 같아야 한다. 활성 연결 하나의 부호 반례와 잡음 분산 보정식을 증명했다. 논문의 방향성 26개 노드와 100개 연결에서 사용한 실제 구현을 확인하고 한 개와 두 개 신호의 전환 확률과 연속 모형의 분류 결과를 대조해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "EmtSignedUpdates",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EmtSignedUpdates.lean",
+      "note": "에너지 변화 부호, 두 갱신 순서의 차이와 대칭성 필요충분조건, 자기 연결 왕복, 방향성 연결 누락과 합산 보정, 잡음의 불변 분산 및 목표 분산 보정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-approach-perturbation-in-41540025005979/verify.py",
+      "note": "두 경로의 차이, 자기항 불변성, 분산·상관시간과 이동 힐 함수의 도함수"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "방향성 조절망에서 인쇄된 갱신량이 하나의 에너지 차이가 되려면 자기 연결이 없고 양방향 가중치가 같아야 한다. 활성 연결 하나의 부호 반례와 잡음 분산 보정식을 증명했다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "논문의 방향성 26개 노드와 100개 연결에서 사용한 실제 구현을 확인하고 한 개와 두 개 신호의 전환 확률과 연속 모형의 분류 결과를 대조해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41540-025-00597-9",
+    "upstream_url": "https://doi.org/10.1038/s41540-025-00597-9",
+    "note": "방향성 조절망에서 인쇄된 갱신량이 하나의 에너지 차이가 되려면 자기 연결이 없고 양방향 가중치가 같아야 한다. 활성 연결 하나의 부호 반례와 잡음 분산 보정식을 증명했다. docs/TrackB158Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Daniel Ramirez et al. (2025), A computational approach for perturbation-induced EMT transitions, NPJ systems biology and applications",
+      "authors": [
+        "Daniel Ramirez",
+        "David A Kessler",
+        "Mingyang Lu",
+        "Herbert Levine"
+      ],
+      "year": 2025,
+      "doi": "10.1038/s41540-025-00597-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-025-00597-9",
+      "target_ref": "NPJ systems biology and applications · PMID:41233338"
+    },
+    "original_question": "Despite significant progress from both experimental and computational approaches, the details of how the EMT GRN initiates EMT in response to various external inputs is still not well understood.",
+    "original_statement": "Here, we apply both Boolean and ordinary differential equation (ODE)-based methods to simulate a well-studied 26-node, 100-edge EMT GRN, examining its response to a wide range of single- and double-node perturbations.",
+    "location": "PMC12615684 · Modeling transcriptional perturbations, Eqs. (1)–(3), 26 nodes and 100 edges",
+    "scope": "외부 한두 신호가 주는 전환 효과를 평가하기 위해 방향성 조절망의 갱신 부호, 불만족 연결 수와 연속식·확률식의 관계를 검토한다.",
+    "source_sha256": "3bf952989f306ffecaa48ad8f244393917aea2728ce9dadff946a843856b376a",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12615684/",
+    "impact": {
+      "citations": 6,
+      "url": "https://europepmc.org/article/MED/41233338"
+    },
+    "analysis": "docs/TrackB158Analysis_v1.0.0.md",
+    "remaining": "논문의 방향성 26개 노드와 100개 연결에서 사용한 실제 구현을 확인하고 한 개와 두 개 신호의 전환 확률과 연속 모형의 분류 결과를 대조해야 한다.",
+    "formal_scope": "에너지 변화 부호, 두 갱신 순서의 차이와 대칭성 필요충분조건, 자기 연결 왕복, 방향성 연결 누락과 합산 보정, 잡음의 불변 분산 및 목표 분산 보정",
+    "certificate_scope": "두 경로의 차이, 자기항 불변성, 분산·상관시간과 이동 힐 함수의 도함수",
+    "study_type": "인쇄된 갱신 규칙과 분산 해석의 조건부 반례",
+    "reasoning": "방향성 조절망에서 인쇄된 갱신량이 하나의 에너지 차이가 되려면 자기 연결이 없고 양방향 가중치가 같아야 한다. 활성 연결 하나의 부호 반례와 잡음 분산 보정식을 증명했다.",
+    "bucket": "drug_pharma"
+  }
+}

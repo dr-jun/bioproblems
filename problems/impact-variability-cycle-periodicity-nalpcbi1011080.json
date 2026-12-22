@@ -1,0 +1,143 @@
+{
+  "id": "impact-variability-cycle-periodicity-nalpcbi1011080",
+  "title": "Impact of variability in cell cycle periodicity on cell population dynamics",
+  "title_ko": "자궁경부암 세포의 분열 주기가 어긋나는 속도",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Chance M Nowak et al. (2023), Impact of variability in cell cycle periodicity on cell population dynamics, PLoS computational biology",
+    "authors": [
+      "Chance M Nowak",
+      "Tyler Quarton",
+      "Leonidas Bleris"
+    ],
+    "year": 2023,
+    "doi": "10.1371/journal.pcbi.1011080",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1011080",
+    "target_ref": "PLoS computational biology · PMID:37339124 · PMC10313040 · Eqs. (1)–(5), Figs. 2–3, S2–S4 and period variability"
+  },
+  "biological_context": "The cell cycle consists of a series of orchestrated events controlled by molecular sensing and feedback networks that ultimately drive the duplication of total DNA and the subsequent division of a single parent cell into two daughter cells. The ability to block the cell cycle and synchronize cells within the same phase has helped understand factors that control cell cycle progression and the properties of each individual phase.",
+  "biological_context_ko": "두 시점의 분포가 같아도 모든 세포가 동시에 분열할 수 있다. 주기 평균과 분산이 같아도 동기화 회복 시점이 다른 반례를 구했다. 연속적인 고정 주파수 모형에서는 시간에 반비례하는 거리 상한을 증명했다.",
+  "mathematical_statement": "The rate and factors that control cellular desynchronization remain largely unknown.",
+  "equations": [
+    "Σ=max(F₁−F₂)+max(F₂−F₁), DNA(t)=DNA₀[1+1/(1+exp(−24(t−2τ/3)))], 식 (5)의 중점 (2τ+ετ)/3"
+  ],
+  "open_question": "The rate and factors that control cellular desynchronization remain largely unknown.",
+  "open_question_ko": "세포 주기와 초기 DNA 변동이 두 시점의 카이퍼 거리에 미치는 영향, 시간 척도·분산·관측 간격과 장기 비동기화 속도를 검증한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "주기가 1과 3인 동등 혼합과 1·2·4에 가중치 1/3·1/2·1/6을 둔 분포는 두 모멘트가 같지만 시간 3에 전체가 복귀하는 것은 전자뿐이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorCycleDesynchrony.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorCycleDesynchrony.lean"
+    ],
+    "certificate_script": "certificates/impact-variability-cycle-periodicity-nalpcbi1011080/verify.py",
+    "certificate_json": "certificates/impact-variability-cycle-periodicity-nalpcbi1011080/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The rate and factors that control cellular desynchronization remain largely unknown.",
+      "label_ko": "세포 주기와 초기 DNA 변동이 두 시점의 카이퍼 거리에 미치는 영향, 시간 척도·분산·관측 간격과 장기 비동기화 속도를 검증한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "두 시점의 분포가 같아도 모든 세포가 동시에 분열할 수 있다. 주기 평균과 분산이 같아도 동기화 회복 시점이 다른 반례를 구했다. 연속적인 고정 주파수 모형에서는 시간에 반비례하는 거리 상한을 증명했다. 계통별로 주기가 다시 추출되고 분열로 표본 가중치가 바뀌는 원 모형에서 초기 DNA 변이와 주기 잡음을 함께 반영한 속도, 실제 시계열의 표본 오차를 구해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumorCycleDesynchrony",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorCycleDesynchrony.lean",
+      "note": "식 (5)의 중점 차이와 보정, 단일 곡선의 단조성, 절단점 불변성, 거리 오차와 주기 회귀, 동일한 두 모멘트의 반례와 두 시점 상한"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/impact-variability-cycle-periodicity-nalpcbi1011080/verify.py",
+      "note": "로지스틱 함수의 기울기와 중점, 주기 교체, 두 분포의 확률과 모멘트 및 동시 복귀 조건"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "두 시점의 분포가 같아도 모든 세포가 동시에 분열할 수 있다. 주기 평균과 분산이 같아도 동기화 회복 시점이 다른 반례를 구했다. 연속적인 고정 주파수 모형에서는 시간에 반비례하는 거리 상한을 증명했다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "계통별로 주기가 다시 추출되고 분열로 표본 가중치가 바뀌는 원 모형에서 초기 DNA 변이와 주기 잡음을 함께 반영한 속도, 실제 시계열의 표본 오차를 구해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1011080",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1011080",
+    "note": "두 시점의 분포가 같아도 모든 세포가 동시에 분열할 수 있다. 주기 평균과 분산이 같아도 동기화 회복 시점이 다른 반례를 구했다. 연속적인 고정 주파수 모형에서는 시간에 반비례하는 거리 상한을 증명했다. docs/TrackB158Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Chance M Nowak et al. (2023), Impact of variability in cell cycle periodicity on cell population dynamics, PLoS computational biology",
+      "authors": [
+        "Chance M Nowak",
+        "Tyler Quarton",
+        "Leonidas Bleris"
+      ],
+      "year": 2023,
+      "doi": "10.1371/journal.pcbi.1011080",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1011080",
+      "target_ref": "PLoS computational biology · PMID:37339124"
+    },
+    "original_question": "The rate and factors that control cellular desynchronization remain largely unknown.",
+    "original_statement": "The rate and factors that control cellular desynchronization remain largely unknown.",
+    "location": "PMC10313040 · Eqs. (1)–(5), Figs. 2–3, S2–S4 and period variability",
+    "scope": "세포 주기와 초기 DNA 변동이 두 시점의 카이퍼 거리에 미치는 영향, 시간 척도·분산·관측 간격과 장기 비동기화 속도를 검증한다.",
+    "source_sha256": "2f9e47c75f0aa07a990f595897cf0b37cc7470d8ab50881005fd647646c3b118",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10313040/",
+    "impact": {
+      "citations": 12,
+      "url": "https://europepmc.org/article/MED/37339124"
+    },
+    "analysis": "docs/TrackB158Analysis_v1.0.0.md",
+    "remaining": "계통별로 주기가 다시 추출되고 분열로 표본 가중치가 바뀌는 원 모형에서 초기 DNA 변이와 주기 잡음을 함께 반영한 속도, 실제 시계열의 표본 오차를 구해야 한다.",
+    "formal_scope": "식 (5)의 중점 차이와 보정, 단일 곡선의 단조성, 절단점 불변성, 거리 오차와 주기 회귀, 동일한 두 모멘트의 반례와 두 시점 상한",
+    "certificate_scope": "로지스틱 함수의 기울기와 중점, 주기 교체, 두 분포의 확률과 모멘트 및 동시 복귀 조건",
+    "study_type": "비동기화 지표 해석의 반례와 제한된 모형의 속도 정리",
+    "reasoning": "두 시점의 분포가 같아도 모든 세포가 동시에 분열할 수 있다. 주기 평균과 분산이 같아도 동기화 회복 시점이 다른 반례를 구했다. 연속적인 고정 주파수 모형에서는 시간에 반비례하는 거리 상한을 증명했다.",
+    "bucket": "drug_pharma"
+  }
+}

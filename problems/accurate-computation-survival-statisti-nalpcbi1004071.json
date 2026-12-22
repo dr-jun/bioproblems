@@ -1,0 +1,137 @@
+{
+  "id": "accurate-computation-survival-statisti-nalpcbi1004071",
+  "title": "Accurate computation of survival statistics in genome-wide studies",
+  "title_ko": "암 유전자 변이와 생존 차이를 판별하는 로그순위 검정",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Fabio Vandin et al. (2015), Accurate computation of survival statistics in genome-wide studies, PLoS computational biology",
+    "authors": [
+      "Fabio Vandin",
+      "Alexandra Papoutsaki",
+      "Benjamin J Raphael",
+      "Eli Upfal"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pcbi.1004071",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1004071",
+    "target_ref": "PLoS computational biology · PMID:25950620 · PMC4423942 · Eq. (1), Exact and approximate log-rank distribution, TCGA cancer data, Fig. S6"
+  },
+  "biological_context": "A key challenge in genomics is to identify genetic variants that distinguish patients with different survival time following diagnosis or treatment. While the log-rank test is widely used for this purpose, nearly all implementations of the log-rank test rely on an asymptotic approximation that is not appropriate in many genomics applications.",
+  "biological_context_ko": "고정된 검열 순서에서 어떤 표본 크기와 변이 빈도에도 보수적인 생존 차이 검정을 구성했다. 통계량이 0일 때 논문처럼 양쪽 꼬리를 더하면 4/3이 되는 반례가 있다. 중복 확률을 빼면 정확히 1이다.",
+  "mathematical_statement": "While the log-rank test is widely used for this purpose, nearly all implementations of the log-rank test rely on an asymptotic approximation that is not appropriate in many genomics applications.",
+  "equations": [
+    "Vₜ=Σⱼ≤ₜ cⱼ(xⱼ−(n₁−Σᵢ<ⱼxᵢ)/(n−j+1)), Pr(abs(Vₙ)≥abs(v))"
+  ],
+  "open_question": "A key challenge in genomics is to identify genetic variants that distinguish patients with different survival time following diagnosis or treatment.",
+  "open_question_ko": "원문의 고정 검열 순서와 균일한 집단 표지 순열에서 양측 확률을 모든 유효 크기와 경계에서 구하고 근사오차 및 희귀 변이 판정의 한계를 검증한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세 명 중 한 명이 변이를 지니고 첫 관측만 검열되면 가능한 점수는 0, 1/2, −1/2이다. 열 명 중 한 명이 변이를 지닌 다른 예에서는 정규근사가 5% 기준을 위반한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PermutedSurvivalTails.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PermutedSurvivalTails.lean"
+    ],
+    "certificate_script": "certificates/accurate-computation-survival-statisti-nalpcbi1004071/verify.py",
+    "certificate_json": "certificates/accurate-computation-survival-statisti-nalpcbi1004071/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A key challenge in genomics is to identify genetic variants that distinguish patients with different survival time following diagnosis or treatment.",
+      "label_ko": "원문의 고정 검열 순서와 균일한 집단 표지 순열에서 양측 확률을 모든 유효 크기와 경계에서 구하고 근사오차 및 희귀 변이 판정의 한계를 검증한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "고정된 검열 순서에서 어떤 표본 크기와 변이 빈도에도 보수적인 생존 차이 검정을 구성했다. 통계량이 0일 때 논문처럼 양쪽 꼬리를 더하면 4/3이 되는 반례가 있다. 중복 확률을 빼면 정확히 1이다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "PermutedSurvivalTails",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PermutedSurvivalTails.lean",
+      "note": "임의의 유한 가중분포에서 양측 꼬리와 중복 원자의 항등식, 정확한 검정의 유의수준, 점수 이동, 오차 귀납 단계와 유리 격자 한계, 희귀 변이 반례의 부등식"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/accurate-computation-survival-statisti-nalpcbi1004071/verify.py",
+      "note": "1명부터 5명까지 모든 집단 크기와 검열 순서에서 직접 순열과 재귀분포를 대조했다. 0에서의 반례, 비대칭 분포와 오차 예산도 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "고정된 검열 순서에서 어떤 표본 크기와 변이 빈도에도 보수적인 생존 차이 검정을 구성했다. 통계량이 0일 때 논문처럼 양쪽 꼬리를 더하면 4/3이 되는 반례가 있다. 중복 확률을 빼면 정확히 1이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1004071",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1004071",
+    "note": "고정된 검열 순서에서 어떤 표본 크기와 변이 빈도에도 보수적인 생존 차이 검정을 구성했다. 통계량이 0일 때 논문처럼 양쪽 꼬리를 더하면 4/3이 되는 반례가 있다. 중복 확률을 빼면 정확히 1이다. docs/TrackB158Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Fabio Vandin et al. (2015), Accurate computation of survival statistics in genome-wide studies, PLoS computational biology",
+      "authors": [
+        "Fabio Vandin",
+        "Alexandra Papoutsaki",
+        "Benjamin J Raphael",
+        "Eli Upfal"
+      ],
+      "year": 2015,
+      "doi": "10.1371/journal.pcbi.1004071",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1004071",
+      "target_ref": "PLoS computational biology · PMID:25950620"
+    },
+    "original_question": "A key challenge in genomics is to identify genetic variants that distinguish patients with different survival time following diagnosis or treatment.",
+    "original_statement": "While the log-rank test is widely used for this purpose, nearly all implementations of the log-rank test rely on an asymptotic approximation that is not appropriate in many genomics applications.",
+    "location": "PMC4423942 · Eq. (1), Exact and approximate log-rank distribution, TCGA cancer data, Fig. S6",
+    "scope": "원문의 고정 검열 순서와 균일한 집단 표지 순열에서 양측 확률을 모든 유효 크기와 경계에서 구하고 근사오차 및 희귀 변이 판정의 한계를 검증한다.",
+    "source_sha256": "68a5e410746cb6d92f5f66d7d083665c9f3390e47d354db0614efcbc0524e36f",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4423942/",
+    "impact": {
+      "citations": 22,
+      "url": "https://europepmc.org/article/MED/25950620"
+    },
+    "analysis": "docs/TrackB158Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "임의의 유한 가중분포에서 양측 꼬리와 중복 원자의 항등식, 정확한 검정의 유의수준, 점수 이동, 오차 귀납 단계와 유리 격자 한계, 희귀 변이 반례의 부등식",
+    "certificate_scope": "1명부터 5명까지 모든 집단 크기와 검열 순서에서 직접 순열과 재귀분포를 대조했다. 0에서의 반례, 비대칭 분포와 오차 예산도 확인했다.",
+    "study_type": "기존 순열검정의 수학적 재검증과 0 경계 보정",
+    "reasoning": "고정된 검열 순서에서 어떤 표본 크기와 변이 빈도에도 보수적인 생존 차이 검정을 구성했다. 통계량이 0일 때 논문처럼 양쪽 꼬리를 더하면 4/3이 되는 반례가 있다. 중복 확률을 빼면 정확히 1이다.",
+    "bucket": "drug_pharma"
+  }
+}

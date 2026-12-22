@@ -1,0 +1,143 @@
+{
+  "id": "oscillations-p53-akt-network-nalpone0004407",
+  "title": "Oscillations of the p53-Akt network: implications on cell survival and death",
+  "title_ko": "종양 억제 단백질 p53의 진동과 세포 운명",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Keng Boon Wee et al. (2009), Oscillations of the p53-Akt network: implications on cell survival and death, PloS one",
+    "authors": [
+      "Keng Boon Wee",
+      "Uttam Surana",
+      "Baltazar D Aguda"
+    ],
+    "year": 2009,
+    "doi": "10.1371/journal.pone.0004407",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0004407",
+    "target_ref": "PloS one · PMID:19197384 · PMC2634840 · Table 1 rates v₁₁–v₁₅, Figs. 1B, 2–5, 7 and inline equation e001"
+  },
+  "biological_context": "Intracellular protein levels of p53 and MDM2 have been shown to oscillate in response to ionizing radiation (IR), but the physiological significance of these oscillations remains unclear. The p53-MDM2 negative feedback loop -- the putative cause of the oscillations -- is embedded in a network involving a mutual antagonism (or positive feedback loop) between p53 and AKT.",
+  "biological_context_ko": "표적 단백질의 최고·최저 농도 평균이 진폭에 따라 커지는 현상을 그림 5C의 고정 조건에서 증명했다. 같은 그림 설명에 언급된 범위 중 평균 2 µM, 진폭 0.1 µM에서는 방향이 반대다.",
+  "mathematical_statement": "Intracellular protein levels of p53 and MDM2 have been shown to oscillate in response to ionizing radiation (IR), but the physiological significance of these oscillations remains unclear.",
+  "equations": [
+    "p(t)=M+A sin(2πt/P), v₁₁=k₁₁p⁴/(j₁₁⁴+p⁴), j₁₁=2"
+  ],
+  "open_question": "Intracellular protein levels of p53 and MDM2 have been shown to oscillate in response to ionizing radiation (IR), but the physiological significance of these oscillations remains unclear.",
+  "open_question_ko": "전리방사선 반응에서 같은 평균을 가진 진동과 상수 입력이 표적 발현, 전환 경계와 세포 운명에 미치는 영향을 진폭·주기·유한 펄스 조건을 포함해 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "동일한 양의 전사·번역·분해율에 평균 0.5와 진폭 0.5를 쓰면 입력은 0과 1 사이에 있다. 평균 2와 진폭 0.1도 음수 입력이 없다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AktTargetOscillation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AktTargetOscillation.lean"
+    ],
+    "certificate_script": "certificates/oscillations-p53-akt-network-nalpone0004407/verify.py",
+    "certificate_json": "certificates/oscillations-p53-akt-network-nalpone0004407/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Intracellular protein levels of p53 and MDM2 have been shown to oscillate in response to ionizing radiation (IR), but the physiological significance of these oscillations remains unclear.",
+      "label_ko": "전리방사선 반응에서 같은 평균을 가진 진동과 상수 입력이 표적 발현, 전환 경계와 세포 운명에 미치는 영향을 진폭·주기·유한 펄스 조건을 포함해 검토한다.",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "표적 단백질의 최고·최저 농도 평균이 진폭에 따라 커지는 현상을 그림 5C의 고정 조건에서 증명했다. 같은 그림 설명에 언급된 범위 중 평균 2 µM, 진폭 0.1 µM에서는 방향이 반대다. 완전한 여덟 변수계에서 조사량에 따른 진동 발생 영역과 유인 영역 경계, 세네 번의 펄스 후 세포 사멸 전환의 의존성을 판정해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "AktTargetOscillation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AktTargetOscillation.lean",
+      "note": "주기 평균의 대수적 평형식, 양의 응답 핵, 곡률 부호와 포화 반례, 점별 볼록성 부등식에서 최고·최저 평균의 엄격한 순서로 넘어가는 단계"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/oscillations-p53-akt-network-nalpone0004407/verify.py",
+      "note": "힐 함수의 1·2계 도함수, 두 분해율의 응답 핵과 일치 극한 및 평균 이득"
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "표적 단백질의 최고·최저 농도 평균이 진폭에 따라 커지는 현상을 그림 5C의 고정 조건에서 증명했다. 같은 그림 설명에 언급된 범위 중 평균 2 µM, 진폭 0.1 µM에서는 방향이 반대다."
+    },
+    {
+      "id": "required",
+      "parent": "root",
+      "label": "Unresolved original scope",
+      "label_ko": "남은 필수 과제",
+      "status": "open",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB158Analysis_v1.0.0.md",
+      "note": "완전한 여덟 변수계에서 조사량에 따른 진동 발생 영역과 유인 영역 경계, 세네 번의 펄스 후 세포 사멸 전환의 의존성을 판정해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0004407",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0004407",
+    "note": "표적 단백질의 최고·최저 농도 평균이 진폭에 따라 커지는 현상을 그림 5C의 고정 조건에서 증명했다. 같은 그림 설명에 언급된 범위 중 평균 2 µM, 진폭 0.1 µM에서는 방향이 반대다. docs/TrackB158Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Keng Boon Wee et al. (2009), Oscillations of the p53-Akt network: implications on cell survival and death, PloS one",
+      "authors": [
+        "Keng Boon Wee",
+        "Uttam Surana",
+        "Baltazar D Aguda"
+      ],
+      "year": 2009,
+      "doi": "10.1371/journal.pone.0004407",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0004407",
+      "target_ref": "PloS one · PMID:19197384"
+    },
+    "original_question": "Intracellular protein levels of p53 and MDM2 have been shown to oscillate in response to ionizing radiation (IR), but the physiological significance of these oscillations remains unclear.",
+    "original_statement": "Intracellular protein levels of p53 and MDM2 have been shown to oscillate in response to ionizing radiation (IR), but the physiological significance of these oscillations remains unclear.",
+    "location": "PMC2634840 · Table 1 rates v₁₁–v₁₅, Figs. 1B, 2–5, 7 and inline equation e001",
+    "scope": "전리방사선 반응에서 같은 평균을 가진 진동과 상수 입력이 표적 발현, 전환 경계와 세포 운명에 미치는 영향을 진폭·주기·유한 펄스 조건을 포함해 검토한다.",
+    "source_sha256": "3d506c2d20d30b05abf859f5740199678f21d4e9608acc0e7aa8f998353cec00",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2634840/",
+    "impact": {
+      "citations": 54,
+      "url": "https://europepmc.org/article/MED/19197384"
+    },
+    "analysis": "docs/TrackB158Analysis_v1.0.0.md",
+    "remaining": "완전한 여덟 변수계에서 조사량에 따른 진동 발생 영역과 유인 영역 경계, 세네 번의 펄스 후 세포 사멸 전환의 의존성을 판정해야 한다.",
+    "formal_scope": "주기 평균의 대수적 평형식, 양의 응답 핵, 곡률 부호와 포화 반례, 점별 볼록성 부등식에서 최고·최저 평균의 엄격한 순서로 넘어가는 단계",
+    "certificate_scope": "힐 함수의 1·2계 도함수, 두 분해율의 응답 핵과 일치 극한 및 평균 이득",
+    "study_type": "그림 5의 기존 계산 재검증과 진폭 효과의 범위 보정",
+    "reasoning": "표적 단백질의 최고·최저 농도 평균이 진폭에 따라 커지는 현상을 그림 5C의 고정 조건에서 증명했다. 같은 그림 설명에 언급된 범위 중 평균 2 µM, 진폭 0.1 µM에서는 방향이 반대다.",
+    "bucket": "drug_pharma"
+  }
+}
