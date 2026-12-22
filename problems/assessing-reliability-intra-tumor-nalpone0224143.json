@@ -1,0 +1,127 @@
+{
+  "id": "assessing-reliability-intra-tumor-nalpone0224143",
+  "title": "Assessing reliability of intra-tumor heterogeneity estimates from single sample whole exome sequencing data",
+  "title_ko": "종양 이질성 지표와 생존 순위의 신뢰성",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Judith Abécassis et al. (2019), Assessing reliability of intra-tumor heterogeneity estimates from single sample whole exome sequencing data, PloS one",
+    "authors": [
+      "Judith Abécassis",
+      "Anne-Sophie Hamy",
+      "Cécile Laurent",
+      "Benjamin Sadacca",
+      "Hélène Bonsang-Kitzis"
+    ],
+    "year": 2019,
+    "doi": "10.1371/journal.pone.0224143",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0224143",
+    "target_ref": "PloS one · PMID:31697689 · PMC6837753 · Methods, survival SVM and Evaluation procedure, comparable pairs P and CI · NIH iCite 인용 16회"
+  },
+  "biological_context": "Tumors are made of evolving and heterogeneous populations of cells which arise from successive appearance and expansion of subclonal populations, following acquisition of mutations conferring them a selective advantage. Those subclonal populations can be sensitive or resistant to different treatments, and provide information about tumor aetiology and future evolution.",
+  "biological_context_ko": "엑솜 기반 종양 이질성 추정법의 실제 신뢰성과 견고성을 판정한다. 검열 여부, 같은 시간·점수, 자기쌍, 정규화 계수와 생존 예측 점수의 방향을 포함한다.",
+  "mathematical_statement": "In the past few years, a large number of methods have been proposed to estimate intra-tumor heterogeneity from whole exome sequencing (WES) data, but the accuracy and robustness of these methods on real data remains elusive.",
+  "equations": [
+    "P={(i,j): y_i≥y_j and δ_j=1}",
+    "L=‖w‖²+α∑ max(0,1−(s_i−s_j))²",
+    "CI=∑I(s_j−s_i)/card(P) [printed]"
+  ],
+  "open_question": "In the past few years, a large number of methods have been proposed to estimate intra-tumor heterogeneity from whole exome sequencing (WES) data, but the accuracy and robustness of these methods on real data remains elusive.",
+  "open_question_ko": "엑솜 기반 종양 이질성 추정법의 실제 신뢰성과 견고성을 판정한다. 검열 여부, 같은 시간·점수, 자기쌍, 정규화 계수와 생존 예측 점수의 방향을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "fit 1 = 1/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SurvivalPairDirection.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SurvivalPairDirection.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/assessing-reliability-intra-tumor-nalpone0224143/verify.py",
+    "certificate_json": "certificates/assessing-reliability-intra-tumor-nalpone0224143/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In the past few years, a large number of methods have been proposed to estimate intra-tumor heterogeneity from whole exome sequencing (WES) data, but the accuracy and robustness of these methods on real data remains elusive.",
+      "label_ko": "종양 이질성 지표와 생존 순위의 신뢰성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB113Analysis_v1.0.0.md",
+      "note": "생존시간을 예측하는 점수라면 훈련식과 인쇄된 일치도 지표가 반대 방향이다. 같은 비교쌍에서는 두 지표의 합이 1이다. 환자 두 명만으로 최적해에서도 반전이 일어난다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "동점 포함 임의 유한 비교쌍의 보완 관계, 양의 모든 정규화 가중치에서 두 환자 문제의 유일한 전역 최소해와 1/4 대 3/4 반례를 증명했다.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SurvivalPairDirection.lean",
+      "note": "동점 포함 임의 유한 비교쌍의 보완 관계, 양의 모든 정규화 가중치에서 두 환자 문제의 유일한 전역 최소해와 1/4 대 3/4 반례를 증명했다."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "활성 구간의 완전제곱과 경계값, 검열과 동점 세 사례의 지표를 대조했다.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/assessing-reliability-intra-tumor-nalpone0224143/certificate.json",
+      "note": "활성 구간의 완전제곱과 경계값, 검열과 동점 세 사례의 지표를 대조했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "생존시간을 예측하는 점수라면 훈련식과 인쇄된 일치도 지표가 반대 방향이다. 같은 비교쌍에서는 두 지표의 합이 1이다. 환자 두 명만으로 최적해에서도 반전이 일어난다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB113Analysis_v1.0.0.md",
+      "note": "생존시간을 예측하는 점수라면 훈련식과 인쇄된 일치도 지표가 반대 방향이다. 같은 비교쌍에서는 두 지표의 합이 1이다. 환자 두 명만으로 최적해에서도 반전이 일어난다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the registered question",
+      "label_ko": "각 추정기의 실제 변이 호출, 환자별 검열, 평가 프로그램의 부호·동점 처리와 재표집에 따른 방법별 견고성은 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "각 추정기의 실제 변이 호출, 환자별 검열, 평가 프로그램의 부호·동점 처리와 재표집에 따른 방법별 견고성은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0224143",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0224143",
+    "note": "생존시간을 예측하는 점수라면 훈련식과 인쇄된 일치도 지표가 반대 방향이다. 같은 비교쌍에서는 두 지표의 합이 1이다. 환자 두 명만으로 최적해에서도 반전이 일어난다. docs/TrackB113Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "엑솜 기반 종양 이질성 추정법의 실제 신뢰성과 견고성을 판정한다. 검열 여부, 같은 시간·점수, 자기쌍, 정규화 계수와 생존 예측 점수의 방향을 포함한다.",
+    "source_sha256": "f830f7dd2eebd734437952271cc936556d1bd4d9fc31374c03619bdc18534477",
+    "equations_checked": "P={(i,j): y_i≥y_j and δ_j=1}|L=‖w‖²+α∑ max(0,1−(s_i−s_j))²|CI=∑I(s_j−s_i)/card(P) [printed]",
+    "finding": "본문의 생존시간 점수 정의를 유지하면 I(s_i−s_j)가 훈련 방향이다. 위험 점수로 전달할 때는 부호를 뒤집어야 한다. 실제 소프트웨어에 전달된 부호나 공개 성능 수치의 반전을 단정하지 않는다.",
+    "original_status": "open",
+    "argument": "docs/TrackB113Analysis_v1.0.0.md",
+    "remaining": "각 추정기의 실제 변이 호출, 환자별 검열, 평가 프로그램의 부호·동점 처리와 재표집에 따른 방법별 견고성은 남는다."
+  }
+}

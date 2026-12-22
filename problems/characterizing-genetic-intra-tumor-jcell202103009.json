@@ -1,0 +1,128 @@
+{
+  "id": "characterizing-genetic-intra-tumor-jcell202103009",
+  "title": "Characterizing genetic intra-tumor heterogeneity across 2,658 human cancer genomes",
+  "title_ko": "종양 내 이질성과 변이 검출 편향",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Stefan C Dentro et al. (2021), Characterizing genetic intra-tumor heterogeneity across 2,658 human cancer genomes, Cell",
+    "authors": [
+      "Stefan C Dentro",
+      "Ignaty Leshchiner",
+      "Kerstin Haase",
+      "Maxime Tarabichi",
+      "Jeff Wintersinger"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.cell.2021.03.009",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.cell.2021.03.009",
+    "target_ref": "Cell · PMID:33831375 · PMC8054914 · STAR Methods, SpoilSport, nrpcc and Fig. S2, Fig. 3 · NIH iCite 인용 441회"
+  },
+  "biological_context": "Intra-tumor heterogeneity (ITH) is a mechanism of therapeutic resistance and therefore an important clinical challenge. However, the extent, origin, and drivers of ITH across cancer types are poorly understood.",
+  "biological_context_ko": "2,658개 종양 유전체의 하위 클론 범위·기원·동인을 판별한다. 단일 사본, 고정 깊이 이항 가정의 검출 문턱과 보정, 30%·사본당 10개 읽기 기준, 실제 암종별 기원을 구분한다.",
+  "mathematical_statement": "However, the extent, origin, and drivers of ITH across cancer types are poorly understood.",
+  "equations": [
+    "p_v=θ/(ρψ+2(1−ρ))",
+    "X∼Bin(n,p), X>T",
+    "TruncBinom(x)=P(X=x)/P(X≤T) for x>T [printed]",
+    "sf=T/P(X>T) [printed]",
+    "nrpcc=ρ cov/(ρψ_t+2(1−ρ))"
+  ],
+  "open_question": "However, the extent, origin, and drivers of ITH across cancer types are poorly understood.",
+  "open_question_ko": "2,658개 종양 유전체의 하위 클론 범위·기원·동인을 판별한다. 단일 사본, 고정 깊이 이항 가정의 검출 문턱과 보정, 30%·사본당 10개 읽기 기준, 실제 암종별 기원을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "(4:ℝ)*(1/2)^3*(1/2)+(1/2)^4=5/16"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourReadTruncation.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourReadTruncation.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/characterizing-genetic-intra-tumor-jcell202103009/verify.py",
+    "certificate_json": "certificates/characterizing-genetic-intra-tumor-jcell202103009/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the extent, origin, and drivers of ITH across cancer types are poorly understood.",
+      "label_ko": "종양 내 이질성과 변이 검출 편향",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB113Analysis_v1.0.0.md",
+      "note": "원문의 검출 보정식을 바로잡고 측정된 평균에서 참 확률을 유일하게 역산할 수 있는 범위를 구했다. 30% 변이의 기대 읽기 수가 3일 때도 실제 검출 확률은 예시에서 약 59.51%다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "잘못된 정규화와 배율의 반례, 올바른 유한합 정규화, 검출 후 평균의 상승과 가중치 비에 따른 엄격한 순서, 깊이 4의 역산을 증명했다.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourReadTruncation.lean",
+      "note": "잘못된 정규화와 배율의 반례, 올바른 유한합 정규화, 검출 후 평균의 상승과 가중치 비에 따른 엄격한 순서, 깊이 4의 역산을 증명했다."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "깊이 3·4·6·8·20의 항등식과 조건부 평균의 분산 도함수, 경계 질량, 검출력의 유리수 값을 확인했다.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/characterizing-genetic-intra-tumor-jcell202103009/certificate.json",
+      "note": "깊이 3·4·6·8·20의 항등식과 조건부 평균의 분산 도함수, 경계 질량, 검출력의 유리수 값을 확인했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "원문의 검출 보정식을 바로잡고 측정된 평균에서 참 확률을 유일하게 역산할 수 있는 범위를 구했다. 30% 변이의 기대 읽기 수가 3일 때도 실제 검출 확률은 예시에서 약 59.51%다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB113Analysis_v1.0.0.md",
+      "note": "원문의 검출 보정식을 바로잡고 측정된 평균에서 참 확률을 유일하게 역산할 수 있는 범위를 구했다. 30% 변이의 기대 읽기 수가 3일 때도 실제 검출 확률은 예시에서 약 59.51%다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the registered question",
+      "label_ko": "종양별 실제 깊이·복제수·검출 필터와 여러 추정법의 합의를 재구성하고 암종별 클론의 기원·동인까지 판정하는 문제는 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "종양별 실제 깊이·복제수·검출 필터와 여러 추정법의 합의를 재구성하고 암종별 클론의 기원·동인까지 판정하는 문제는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.cell.2021.03.009",
+    "upstream_url": "https://doi.org/10.1016/j.cell.2021.03.009",
+    "note": "원문의 검출 보정식을 바로잡고 측정된 평균에서 참 확률을 유일하게 역산할 수 있는 범위를 구했다. 30% 변이의 기대 읽기 수가 3일 때도 실제 검출 확률은 예시에서 약 59.51%다. docs/TrackB113Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "2,658개 종양 유전체의 하위 클론 범위·기원·동인을 판별한다. 단일 사본, 고정 깊이 이항 가정의 검출 문턱과 보정, 30%·사본당 10개 읽기 기준, 실제 암종별 기원을 구분한다.",
+    "source_sha256": "b63d976d15e509842802d7634ed51f7908c57d4bedf0310be8b43eb9b37a8e93",
+    "equations_checked": "p_v=θ/(ρψ+2(1−ρ))|X∼Bin(n,p), X>T|TruncBinom(x)=P(X=x)/P(X≤T) for x>T [printed]|sf=T/P(X>T) [printed]|nrpcc=ρ cov/(ρψ_t+2(1−ρ))",
+    "finding": "SpoilSport의 분모가 버리는 쪽 확률이다. 평균 읽기 수와 확률을 맞추려면 깊이로 나누어야 한다. sf를 참 개수 대 검출 개수의 기댓값 비로 읽으면 앞의 T도 빠져야 한다. 구현에서 같은 오류가 발생했다는 결론은 유보한다.",
+    "original_status": "open",
+    "argument": "docs/TrackB113Analysis_v1.0.0.md",
+    "remaining": "종양별 실제 깊이·복제수·검출 필터와 여러 추정법의 합의를 재구성하고 암종별 클론의 기원·동인까지 판정하는 문제는 남는다."
+  }
+}
