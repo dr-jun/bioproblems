@@ -1,0 +1,148 @@
+{
+  "id": "optimizing-cancer-vaccinations-physiol-01002advs78044",
+  "title": "Optimizing Cancer Vaccinations Using a Physiologically-Based Pharmacokinetic/Pharmacodynamic (PBPK/PD) Model",
+  "title_ko": "암 백신의 혈관벽 이동과 림프 배출",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "R Nikmaneshi M et al. (2026), Optimizing Cancer Vaccinations Using a Physiologically-Based Pharmacokinetic/Pharmacodynamic (PBPK/PD) Model, Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+    "authors": [
+      "R Nikmaneshi M",
+      "P Padera T",
+      "L Munn L"
+    ],
+    "year": 2026,
+    "doi": "10.1002/advs.78044",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/advs.78044",
+    "target_ref": "Advanced science (Weinheim, Baden-Wurttemberg, Germany) · PMID:42816457 · PMC13627076 · Methods, generalized vascular, captured, interstitial and immune equations"
+  },
+  "biological_context": "Antigen-based tumor vaccines rely on adjuvants to stimulate local inflammation, recruit antigen-presenting cells (APCs), and enhance immune activation. However, the complex interplay between antigen transport, lymphatic drainage, and immune cell dynamics across organs remains poorly understood, limiting the rational design of vaccination strategies.",
+  "biological_context_ko": "혈액과 혈관벽 양쪽에서 이탈을 양으로 더하면 총량에 이탈량의 두 배가 남는다. 같은 이탈 흐름이라는 가정에서 혈관벽의 부호를 음으로 바꾸는 것이 유일한 보존 보정이다.",
+  "mathematical_statement": "However, the complex interplay between antigen transport, lymphatic drainage, and immune cell dynamics across organs remains poorly understood, limiting the rational design of vaccination strategies.",
+  "equations": [
+    "B′+W′+T′=I−O−L+F+2D (인쇄식), 보정 후 I−O−L+F"
+  ],
+  "open_question": "However, the complex interplay between antigen transport, lymphatic drainage, and immune cell dynamics across organs remains poorly understood, limiting the rational design of vaccination strategies.",
+  "open_question_ko": "혈관에서 조직으로 가는 항원 수송과 림프 배출, 면역세포의 장기별 상호작용을 어떻게 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "한 단위의 이탈만 있는 경우 외부 입력 없이 총량 변화율이 2로 나온다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VesselWallExchange.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VesselWallExchange.lean"
+    ],
+    "certificate_script": "certificates/optimizing-cancer-vaccinations-physiol-01002advs78044/verify.py",
+    "certificate_json": "certificates/optimizing-cancer-vaccinations-physiol-01002advs78044/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the complex interplay between antigen transport, lymphatic drainage, and immune cell dynamics across organs remains poorly understood, limiting the rational design of vaccination strategies.",
+      "label_ko": "혈관에서 조직으로 가는 항원 수송과 림프 배출, 면역세포의 장기별 상호작용을 어떻게 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB124Analysis_v1.0.0.md",
+      "note": "혈액과 혈관벽 양쪽에서 이탈을 양으로 더하면 총량에 이탈량의 두 배가 남는다. 같은 이탈 흐름이라는 가정에서 혈관벽의 부호를 음으로 바꾸는 것이 유일한 보존 보정이다. 장기 간 연결, 국소 반응과 면역세포 동역학의 결합을 포함한 원래 질문이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "장기 간 연결, 국소 반응과 면역세포 동역학의 결합을 포함한 원래 질문이 남는다."
+    },
+    {
+      "id": "formal124",
+      "parent": "root",
+      "label": "VesselWallExchange",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VesselWallExchange.lean",
+      "note": "총량 초과의 항등식과 수치 반례, 보정 계수 유일성, 선형 정상상태와 출구가 막힌 경계."
+    },
+    {
+      "id": "check124",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimizing-cancer-vaccinations-physiol-01002advs78044/verify.py",
+      "note": "인쇄식과 보정식의 합, 포획이 없는 분자 경로, 선형계 행렬식·대각합 및 배출 이득."
+    },
+    {
+      "id": "analysis124",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB124Analysis_v1.0.0.md",
+      "note": "혈액과 혈관벽 양쪽에서 이탈을 양으로 더하면 총량에 이탈량의 두 배가 남는다. 같은 이탈 흐름이라는 가정에서 혈관벽의 부호를 음으로 바꾸는 것이 유일한 보존 보정이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1002/advs.78044",
+    "upstream_url": "https://doi.org/10.1002/advs.78044",
+    "note": "혈액과 혈관벽 양쪽에서 이탈을 양으로 더하면 총량에 이탈량의 두 배가 남는다. 같은 이탈 흐름이라는 가정에서 혈관벽의 부호를 음으로 바꾸는 것이 유일한 보존 보정이다. docs/TrackB124Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "R Nikmaneshi M et al. (2026), Optimizing Cancer Vaccinations Using a Physiologically-Based Pharmacokinetic/Pharmacodynamic (PBPK/PD) Model, Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "authors": [
+        "R Nikmaneshi M",
+        "P Padera T",
+        "L Munn L"
+      ],
+      "year": 2026,
+      "doi": "10.1002/advs.78044",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/advs.78044",
+      "target_ref": "Advanced science (Weinheim, Baden-Wurttemberg, Germany) · PMID:42816457"
+    },
+    "original_question": "However, the complex interplay between antigen transport, lymphatic drainage, and immune cell dynamics across organs remains poorly understood, limiting the rational design of vaccination strategies.",
+    "original_statement": "However, the complex interplay between antigen transport, lymphatic drainage, and immune cell dynamics across organs remains poorly understood, limiting the rational design of vaccination strategies.",
+    "location": "PMC13627076 · Methods, generalized vascular, captured, interstitial and immune equations",
+    "scope": "혈액·포획·간질의 부착·이탈 및 림프 배출과 장기별 항원 수송과 면역세포의 상호작용을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13627076/",
+    "source_sha256": "f9c82112e6be8f58285ee0d5483408d632095746dfe8b780fafee57c651b4796",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42816457%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13627076.1/PMC13627076.1.xml",
+    "analysis": "docs/TrackB124Analysis_v1.0.0.md",
+    "remaining": "장기 간 연결, 국소 반응과 면역세포 동역학의 결합을 포함한 원래 질문이 남는다.",
+    "formal_scope": "총량 초과의 항등식과 수치 반례, 보정 계수 유일성, 선형 정상상태와 출구가 막힌 경계.",
+    "certificate_scope": "인쇄식과 보정식의 합, 포획이 없는 분자 경로, 선형계 행렬식·대각합 및 배출 이득.",
+    "study_type": "Methods의 일반화된 구획식 부호 감사. 실제 수치 구현의 오류 여부는 미판정이다.",
+    "reasoning": "혈액과 혈관벽 양쪽에서 이탈을 양으로 더하면 총량에 이탈량의 두 배가 남는다. 같은 이탈 흐름이라는 가정에서 혈관벽의 부호를 음으로 바꾸는 것이 유일한 보존 보정이다."
+  }
+}

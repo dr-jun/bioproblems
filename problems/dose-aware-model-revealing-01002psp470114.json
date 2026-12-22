@@ -1,0 +1,149 @@
+{
+  "id": "dose-aware-model-revealing-01002psp470114",
+  "title": "A Dose-Aware Model for Revealing Dose-Risk Relationship of Drug-Drug Interaction",
+  "title_ko": "두 약물의 용량 조합과 이상반응 위험",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yi Shi et al. (2025), A Dose-Aware Model for Revealing Dose-Risk Relationship of Drug-Drug Interaction, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Yi Shi",
+      "Anna Sun",
+      "Yuedi Yang",
+      "Hongmei Nan",
+      "Jing Xu"
+    ],
+    "year": 2025,
+    "doi": "10.1002/psp4.70114",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.70114",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:40965243 · PMC12706421 · Fig. 2, meaningful partitions, Eqs. (1)–(7)"
+  },
+  "biological_context": "Drug-drug interaction (DDI) is a common cause of adverse drug events (ADEs). Despite real-world data-based studies have developed knowledge on DDI, the precise relationships between doses of two-drug combinations exposure and the risks of ADEs remain largely unknown.",
+  "biological_context_ko": "25칸 용량 격자의 허용 분할을 열거했다. 전치로 서로 바뀌는 동일 분할 쌍을 합치면 논문 수치가 재현되지만, 모든 군 이름을 무시하면 네 군과 다섯 군에서 각각 39,085개와 53,025개가 남는다.",
+  "mathematical_statement": "Despite real-world data-based studies have developed knowledge on DDI, the precise relationships between doses of two-drug combinations exposure and the risks of ADEs remain largely unknown.",
+  "equations": [
+    "D₁ ⊊ ⋯ ⊊ Dₖ = {0,…,4}², Gᵢ = Dᵢ ∖ Dᵢ₋₁"
+  ],
+  "open_question": "Despite real-world data-based studies have developed knowledge on DDI, the precise relationships between doses of two-drug combinations exposure and the risks of ADEs remain largely unknown.",
+  "open_question_ko": "두 약물의 용량 조합에 따라 이상반응 위험은 구체적으로 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "영점군에 (3,2)가 있으면 (3,1)과 (2,2)도 있어야 한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DoseGridGrouping.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DoseGridGrouping.lean"
+    ],
+    "certificate_script": "certificates/dose-aware-model-revealing-01002psp470114/verify.py",
+    "certificate_json": "certificates/dose-aware-model-revealing-01002psp470114/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite real-world data-based studies have developed knowledge on DDI, the precise relationships between doses of two-drug combinations exposure and the risks of ADEs remain largely unknown.",
+      "label_ko": "두 약물의 용량 조합에 따라 이상반응 위험은 구체적으로 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB124Analysis_v1.0.0.md",
+      "note": "25칸 용량 격자의 허용 분할을 열거했다. 전치로 서로 바뀌는 동일 분할 쌍을 합치면 논문 수치가 재현되지만, 모든 군 이름을 무시하면 네 군과 다섯 군에서 각각 39,085개와 53,025개가 남는다. 실제 환자의 공변량을 포함한 조건부 로지스틱 회귀, 두 약물별 위험 곡선과 선택 불확실성은 이 열거만으로 결정되지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 환자의 공변량을 포함한 조건부 로지스틱 회귀, 두 약물별 위험 곡선과 선택 불확실성은 이 열거만으로 결정되지 않는다."
+    },
+    {
+      "id": "formal124",
+      "parent": "root",
+      "label": "DoseGridGrouping",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DoseGridGrouping.lean",
+      "note": "누적 하향집합과 차집합의 동치, 하위점 포함 사례, 합동 점수의 부호와 경계, 항 교환 불변성."
+    },
+    {
+      "id": "check124",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dose-aware-model-revealing-01002psp470114/verify.py",
+      "note": "하향집합 252개에서 연결된 차집합을 전수 탐색하고 순서·전치·전체 이름 교환에 따른 분할 수와 이항 우도 미분을 검증했다."
+    },
+    {
+      "id": "analysis124",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB124Analysis_v1.0.0.md",
+      "note": "25칸 용량 격자의 허용 분할을 열거했다. 전치로 서로 바뀌는 동일 분할 쌍을 합치면 논문 수치가 재현되지만, 모든 군 이름을 무시하면 네 군과 다섯 군에서 각각 39,085개와 53,025개가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.70114",
+    "upstream_url": "https://doi.org/10.1002/psp4.70114",
+    "note": "25칸 용량 격자의 허용 분할을 열거했다. 전치로 서로 바뀌는 동일 분할 쌍을 합치면 논문 수치가 재현되지만, 모든 군 이름을 무시하면 네 군과 다섯 군에서 각각 39,085개와 53,025개가 남는다. docs/TrackB124Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yi Shi et al. (2025), A Dose-Aware Model for Revealing Dose-Risk Relationship of Drug-Drug Interaction, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "Yi Shi",
+        "Anna Sun",
+        "Yuedi Yang",
+        "Hongmei Nan",
+        "Jing Xu"
+      ],
+      "year": 2025,
+      "doi": "10.1002/psp4.70114",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.70114",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:40965243"
+    },
+    "original_question": "Despite real-world data-based studies have developed knowledge on DDI, the precise relationships between doses of two-drug combinations exposure and the risks of ADEs remain largely unknown.",
+    "original_statement": "Despite real-world data-based studies have developed knowledge on DDI, the precise relationships between doses of two-drug combinations exposure and the risks of ADEs remain largely unknown.",
+    "location": "PMC12706421 · Fig. 2, meaningful partitions, Eqs. (1)–(7)",
+    "scope": "각 약물 0–4, 영점군 최대 10, 나머지 최소 4, 3–5군의 연결성·적합도·실제 이상반응 위험 관계.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12706421/",
+    "source_sha256": "69b234af62ff5bfca35dc5f4f71e324515cd23ea7c1996c3e3804dd049161899",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40965243%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12706421.1/PMC12706421.1.xml",
+    "analysis": "docs/TrackB124Analysis_v1.0.0.md",
+    "remaining": "실제 환자의 공변량을 포함한 조건부 로지스틱 회귀, 두 약물별 위험 곡선과 선택 불확실성은 이 열거만으로 결정되지 않는다.",
+    "formal_scope": "누적 하향집합과 차집합의 동치, 하위점 포함 사례, 합동 점수의 부호와 경계, 항 교환 불변성.",
+    "certificate_scope": "하향집합 252개에서 연결된 차집합을 전수 탐색하고 순서·전치·전체 이름 교환에 따른 분할 수와 이항 우도 미분을 검증했다.",
+    "study_type": "기존 알고리즘 재검증 및 분할의 동치 기준 감사.",
+    "reasoning": "25칸 용량 격자의 허용 분할을 열거했다. 전치로 서로 바뀌는 동일 분할 쌍을 합치면 논문 수치가 재현되지만, 모든 군 이름을 무시하면 네 군과 다섯 군에서 각각 39,085개와 53,025개가 남는다."
+  }
+}
