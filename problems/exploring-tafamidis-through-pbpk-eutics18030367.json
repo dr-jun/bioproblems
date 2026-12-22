@@ -1,0 +1,135 @@
+{
+  "id": "exploring-tafamidis-through-pbpk-eutics18030367",
+  "title": "Exploring Tafamidis Effects Through PBPK-QSP Modelling",
+  "title_ko": "타파미디스 결합으로 혈중 단백질이 증가하는 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Seweryn Ulaszek et al. (2026), Exploring Tafamidis Effects Through PBPK-QSP Modelling, Pharmaceutics",
+    "authors": [
+      "Seweryn Ulaszek",
+      "Bartek Lisowski",
+      "Barbara Wiśniowska",
+      "Sebastian Polak"
+    ],
+    "year": 2026,
+    "doi": "10.3390/pharmaceutics18030367",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics18030367",
+    "target_ref": "Pharmaceutics · PMID:41900852 · PMC13029652 · QSP model (1)–(11), Appendix A (A1)"
+  },
+  "biological_context": "Background/Objectives: Tafamidis, a transthyretin kinetic stabilizer, increases circulating transthyretin levels in treated patients. While this effect is well documented, its underlying mechanism remains incompletely understood.",
+  "biological_context_ko": "결합 단백질의 소실이 느려질 때 정상상태 총량이 증가하는 정확한 조건과 33% 증가의 해집합을 구했다. 식 (4)의 같은 배수를 분자에 적용한다는 문장은 역수를 써야 한다.",
+  "mathematical_statement": "The QSP part of the model describes tafamidis-TTR binding kinetics, stabilization, and clearance of bound complexes.",
+  "equations": [
+    "x′+y′+z′+M′/4=r−gx−e(y+z)−nM/4, R=g(1+u)/(g+eu) (n=0)"
+  ],
+  "open_question": "While this effect is well documented, its underlying mechanism remains incompletely understood.",
+  "open_question_ko": "타파미디스 결합으로 혈중 트랜스티레틴이 증가하는 조건은 무엇이고 관측된 증가만으로 소실 감소와 합성 증가를 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "g=133, e=67, 결합량과 자유량의 비 u=1이면 정확히 1.33배다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TafamidisTurnoverBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TafamidisTurnoverBalance.lean"
+    ],
+    "certificate_script": "certificates/exploring-tafamidis-through-pbpk-eutics18030367/verify.py",
+    "certificate_json": "certificates/exploring-tafamidis-through-pbpk-eutics18030367/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While this effect is well documented, its underlying mechanism remains incompletely understood.",
+      "label_ko": "타파미디스 결합으로 혈중 트랜스티레틴이 증가하는 조건은 무엇이고 관측된 증가만으로 소실 감소와 합성 증가를 구별할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB148Analysis_v1.0.0.md",
+      "note": "결합 단백질의 소실이 느려질 때 정상상태 총량이 증가하는 정확한 조건과 33% 증가의 해집합을 구했다. 식 (4)의 같은 배수를 분자에 적용한다는 문장은 역수를 써야 한다. "
+    },
+    {
+      "id": "formal148",
+      "parent": "root",
+      "label": "TafamidisTurnoverBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TafamidisTurnoverBalance.lean",
+      "note": "단량체를 포함한 총량 수지, 두 결합상태의 소거, 유일성, 증가 필요충분조건, 목표 배수 하한, 배수·자유 단백질 표기 반례와 수지 보정."
+    },
+    {
+      "id": "check148",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/exploring-tafamidis-through-pbpk-eutics18030367/verify.py",
+      "note": "도함수의 합, 각 결합량의 정상상태 대입, 결합비의 단조성, 33% 경계, 단일 관측 정보행렬의 퇴화와 (A1)."
+    },
+    {
+      "id": "analysis148",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB148Analysis_v1.0.0.md",
+      "note": "결합 단백질의 소실이 느려질 때 정상상태 총량이 증가하는 정확한 조건과 33% 증가의 해집합을 구했다. 식 (4)의 같은 배수를 분자에 적용한다는 문장은 역수를 써야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/pharmaceutics18030367",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics18030367",
+    "note": "결합 단백질의 소실이 느려질 때 정상상태 총량이 증가하는 정확한 조건과 33% 증가의 해집합을 구했다. 식 (4)의 같은 배수를 분자에 적용한다는 문장은 역수를 써야 한다. docs/TrackB148Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Seweryn Ulaszek et al. (2026), Exploring Tafamidis Effects Through PBPK-QSP Modelling, Pharmaceutics",
+      "authors": [
+        "Seweryn Ulaszek",
+        "Bartek Lisowski",
+        "Barbara Wiśniowska",
+        "Sebastian Polak"
+      ],
+      "year": 2026,
+      "doi": "10.3390/pharmaceutics18030367",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/pharmaceutics18030367",
+      "target_ref": "Pharmaceutics · PMID:41900852"
+    },
+    "original_question": "While this effect is well documented, its underlying mechanism remains incompletely understood.",
+    "original_statement": "The QSP part of the model describes tafamidis-TTR binding kinetics, stabilization, and clearance of bound complexes.",
+    "location": "PMC13029652 · QSP model (1)–(11), Appendix A (A1)",
+    "scope": "비음수 약물량, 유리·일중·이중 결합 단백질과 단량체 및 알부민 수지, 정상상태의 33% 상승과 기전 식별 한계 및 소실항의 역할을 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13029652/",
+    "source_sha256": "fbf8895a56df00e82ba03fa247338ea69a6de4b4481e6da10e23630a11fcdb9b",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/41900852"
+    },
+    "analysis": "docs/TrackB148Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "단량체를 포함한 총량 수지, 두 결합상태의 소거, 유일성, 증가 필요충분조건, 목표 배수 하한, 배수·자유 단백질 표기 반례와 수지 보정.",
+    "certificate_scope": "도함수의 합, 각 결합량의 정상상태 대입, 결합비의 단조성, 33% 경계, 단일 관측 정보행렬의 퇴화와 (A1).",
+    "study_type": "원문 정량 약리 모형의 기전과 식별성 재검증. 정상상태에서 가능한 설명들이 왜 구분되지 않는지 보인 결과다. 임상적 원인이 하나로 결정됐다는 주장은 아니다.",
+    "reasoning": "결합 단백질의 소실이 느려질 때 정상상태 총량이 증가하는 정확한 조건과 33% 증가의 해집합을 구했다. 식 (4)의 같은 배수를 분자에 적용한다는 문장은 역수를 써야 한다."
+  }
+}

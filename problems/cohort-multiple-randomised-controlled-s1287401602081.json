@@ -1,0 +1,137 @@
+{
+  "id": "cohort-multiple-randomised-controlled-s1287401602081",
+  "title": "Cohort Multiple Randomised Controlled Trials (cmRCT) design: efficient but biased? A simulation study to evaluate the feasibility of the Cluster cmRCT design",
+  "title_ko": "신약 임상시험의 치료 거부와 효과 추정 편향",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Alexander Pate et al. (2016), Cohort Multiple Randomised Controlled Trials (cmRCT) design: efficient but biased? A simulation study to evaluate the feasibility of the Cluster cmRCT design, BMC medical research methodology",
+    "authors": [
+      "Alexander Pate",
+      "Jane Candlish",
+      "Matthew Sperrin",
+      "Tjeerd Pieter Van Staa",
+      "GetReal Work Package 2"
+    ],
+    "year": 2016,
+    "doi": "10.1186/s12874-016-0208-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12874-016-0208-1",
+    "target_ref": "BMC medical research methodology · PMID:27566594 · PMC5000409 · Table 1, Analysis methods, Simulation procedure, Discussion of 2SPS/2SRI"
+  },
+  "biological_context": "The Cohort Multiple Randomised Controlled Trial (cmRCT) is a newly proposed pragmatic trial design; recently several cmRCT have been initiated. This study tests the unresolved question of whether differential refusal in the intervention arm leads to bias or loss of statistical power and how to deal with this.",
+  "biological_context_ko": "거부는 배정군 비교를 희석할 수 있고 수락자만 남기면 선택 편향이 생길 수 있다. 표 1의 두 Weibull 모양이 같은 점을 이용해 거부와 위험이 연관돼도 수락 효과를 식별하는 사건 종류별 조건부 추정식을 얻었다. 두 단계 분모와 모의 평균 표준오차를 보정했다.",
+  "mathematical_statement": "This study tests the unresolved question of whether differential refusal in the intervention arm leads to bias or loss of statistical power and how to deal with this.",
+  "equations": [
+    "h_C(t)=h₀C(t)exp(ε+U+βX), h_M(t)=h₀M(t)exp(ε+U). 두 모양 γ=1.2, 두 척도 36과 55, 관찰 종료 3."
+  ],
+  "open_question": "This study tests the unresolved question of whether differential refusal in the intervention arm leads to bias or loss of statistical power and how to deal with this.",
+  "open_question_ko": "배정된 치료의 거부가 수락 시 효과 추정에 편향과 검정력 손실을 만드는가? 어떤 정보로 이를 교정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "거부 1/4, 수락 시 평균 차이 1이면 배정 차이는 3/4이다. 거부율로 나누면 3, 수락률로 나누면 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RefusalDilution.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RefusalDilution.lean"
+    ],
+    "certificate_script": "certificates/cohort-multiple-randomised-controlled-s1287401602081/verify.py",
+    "certificate_json": "certificates/cohort-multiple-randomised-controlled-s1287401602081/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This study tests the unresolved question of whether differential refusal in the intervention arm leads to bias or loss of statistical power and how to deal with this.",
+      "label_ko": "배정된 치료의 거부가 수락 시 효과 추정에 편향과 검정력 손실을 만드는가? 어떤 정보로 이를 교정할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB148Analysis_v1.0.0.md",
+      "note": "거부는 배정군 비교를 희석할 수 있고 수락자만 남기면 선택 편향이 생길 수 있다. 표 1의 두 Weibull 모양이 같은 점을 이용해 거부와 위험이 연관돼도 수락 효과를 식별하는 사건 종류별 조건부 추정식을 얻었다. 두 단계 분모와 모의 평균 표준오차를 보정했다. "
+    },
+    {
+      "id": "formal148",
+      "parent": "root",
+      "label": "RefusalDilution",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RefusalDilution.lean",
+      "note": "배정·순응 비교의 분해, 거부율로 나누는 식의 반례, 위험 혼합의 엄격한 순서, 사건 종류 확률의 역산, 정보량·조건부 표본수 및 모의 평균의 분산식."
+    },
+    {
+      "id": "check148",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cohort-multiple-randomised-controlled-s1287401602081/verify.py",
+      "note": "위험 함수 변환과 혼합의 시간 변화, 수락·거부 양 끝, 분모 반례와 분산 복원."
+    },
+    {
+      "id": "analysis148",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB148Analysis_v1.0.0.md",
+      "note": "거부는 배정군 비교를 희석할 수 있고 수락자만 남기면 선택 편향이 생길 수 있다. 표 1의 두 Weibull 모양이 같은 점을 이용해 거부와 위험이 연관돼도 수락 효과를 식별하는 사건 종류별 조건부 추정식을 얻었다. 두 단계 분모와 모의 평균 표준오차를 보정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12874-016-0208-1",
+    "upstream_url": "https://doi.org/10.1186/s12874-016-0208-1",
+    "note": "거부는 배정군 비교를 희석할 수 있고 수락자만 남기면 선택 편향이 생길 수 있다. 표 1의 두 Weibull 모양이 같은 점을 이용해 거부와 위험이 연관돼도 수락 효과를 식별하는 사건 종류별 조건부 추정식을 얻었다. 두 단계 분모와 모의 평균 표준오차를 보정했다. docs/TrackB148Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Alexander Pate et al. (2016), Cohort Multiple Randomised Controlled Trials (cmRCT) design: efficient but biased? A simulation study to evaluate the feasibility of the Cluster cmRCT design, BMC medical research methodology",
+      "authors": [
+        "Alexander Pate",
+        "Jane Candlish",
+        "Matthew Sperrin",
+        "Tjeerd Pieter Van Staa",
+        "GetReal Work Package 2"
+      ],
+      "year": 2016,
+      "doi": "10.1186/s12874-016-0208-1",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12874-016-0208-1",
+      "target_ref": "BMC medical research methodology · PMID:27566594"
+    },
+    "original_question": "This study tests the unresolved question of whether differential refusal in the intervention arm leads to bias or loss of statistical power and how to deal with this.",
+    "original_statement": "This study tests the unresolved question of whether differential refusal in the intervention arm leads to bias or loss of statistical power and how to deal with this.",
+    "location": "PMC5000409 · Table 1, Analysis methods, Simulation procedure, Discussion of 2SPS/2SRI",
+    "scope": "개인과 군집의 위험도에 따른 거부, Weibull 사건시각과 사망 중도절단. 수락 효과에 대한 배정·순응·두 단계 추정의 편향, 분산과 검정력 및 거부 0%·100%를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000409/",
+    "source_sha256": "d99c5f7078882ed47ce2c2ed8bade1c9d3ec180f14a367c5c2b37173ecf501dd",
+    "impact": {
+      "citations": 24,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/27566594"
+    },
+    "analysis": "docs/TrackB148Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "배정·순응 비교의 분해, 거부율로 나누는 식의 반례, 위험 혼합의 엄격한 순서, 사건 종류 확률의 역산, 정보량·조건부 표본수 및 모의 평균의 분산식.",
+    "certificate_scope": "위험 함수 변환과 혼합의 시간 변화, 수락·거부 양 끝, 분모 반례와 분산 복원.",
+    "study_type": "기존 모의 연구의 가능성 질문에 대한 수학적 해답과 표 1에 특화한 별도 식별 논증이다. 네 추정법의 모의 순위나 개별 표의 수치를 재현했다는 뜻은 아니다.",
+    "reasoning": "거부는 배정군 비교를 희석할 수 있고 수락자만 남기면 선택 편향이 생길 수 있다. 표 1의 두 Weibull 모양이 같은 점을 이용해 거부와 위험이 연관돼도 수락 효과를 식별하는 사건 종류별 조건부 추정식을 얻었다. 두 단계 분모와 모의 평균 표준오차를 보정했다."
+  }
+}
