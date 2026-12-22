@@ -1,0 +1,138 @@
+{
+  "id": "distribution-based-measures-tumor-41598018291547",
+  "title": "Distribution-based measures of tumor heterogeneity are sensitive to mutation calling and lack strong clinical predictive power",
+  "title_ko": "종양 이질성 점수와 생존의 관계가 분석법에 따라 달라지는 이유",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution",
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Javad Noorbakhsh et al. (2018), Distribution-based measures of tumor heterogeneity are sensitive to mutation calling and lack strong clinical predictive power, Scientific reports",
+    "authors": [
+      "Javad Noorbakhsh",
+      "Hyunsoo Kim",
+      "Sandeep Namburi",
+      "Jeffrey H Chuang"
+    ],
+    "year": 2018,
+    "doi": "10.1038/s41598-018-29154-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-018-29154-7",
+    "target_ref": "Scientific reports · PMID:30061557 · PMC6065409 · Methods Eqs. (1)–(3),(8)–(10), Figs. 3 and 5"
+  },
+  "biological_context": "Mutant allele frequency distributions in cancer samples have been used to estimate intratumoral heterogeneity and its implications for patient survival. However, mutation calls are sensitive to the calling algorithm.",
+  "biological_context_ko": "원문에 실린 생존 유의성 판정은 변이 판정법에 따라 달라진다. 선형 진화 모형에서는 서로 다른 분포가 같은 이질성 점수를 만들 수 있다. 식 (2)의 절댓값 위치와 대장암 유의성 서술에도 불일치가 있다.",
+  "mathematical_statement": "Finally, we present a mathematical model of linear tumor evolution demonstrating why MATH score is insufficient for distinguishing different scenarios of tumor growth.",
+  "equations": [
+    "MATH=100 MAD/median, F(f)=ν(1/fmin−1/f)/2, ν=2wfmin/(1−2fmin)"
+  ],
+  "open_question": "It remains unknown whether the relationship of heterogeneity and clinical outcome is robust to these variations.",
+  "open_question_ko": "원문의 세 변이 판정법에서 생존 연관성의 강건성, 선형 종양 진화 모형의 전 중립분율과 검출 하한에서 점수의 식별성, 이산 분포 거리와 경계 조건을 검증한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "검출 하한 0.1에서 중립분율 1/4과 1/2는 다른 분포를 만들지만 두 점수는 0이다. 세 구간에서 한 칸 옮긴 질량 1의 거리가 인쇄식으로는 3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorMathCalling.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorMathCalling.lean"
+    ],
+    "certificate_script": "certificates/distribution-based-measures-tumor-41598018291547/verify.py",
+    "certificate_json": "certificates/distribution-based-measures-tumor-41598018291547/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains unknown whether the relationship of heterogeneity and clinical outcome is robust to these variations.",
+      "label_ko": "원문의 세 변이 판정법에서 생존 연관성의 강건성, 선형 종양 진화 모형의 전 중립분율과 검출 하한에서 점수의 식별성, 이산 분포 거리와 경계 조건을 검증한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB156Analysis_v1.0.0.md",
+      "note": "원문에 실린 생존 유의성 판정은 변이 판정법에 따라 달라진다. 선형 진화 모형에서는 서로 다른 분포가 같은 이질성 점수를 만들 수 있다. 식 (2)의 절댓값 위치와 대장암 유의성 서술에도 불일치가 있다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumorMathCalling",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorMathCalling.lean",
+      "note": "중앙값과 구간질량, 중앙절대편차의 내부 해와 분기식, 세 구간의 절단면 수송량 및 유의수준 반례"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/distribution-based-measures-tumor-41598018291547/verify.py",
+      "note": "분포 정규화와 중앙값 경계, 이차식, 점수의 전환식과 누적 거리 반례를 검산했다."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Model audit",
+      "label_ko": "수학 논증과 원문 대조",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB156Analysis_v1.0.0.md",
+      "note": "원문에 실린 생존 유의성 판정은 변이 판정법에 따라 달라진다. 선형 진화 모형에서는 서로 다른 분포가 같은 이질성 점수를 만들 수 있다. 식 (2)의 절댓값 위치와 대장암 유의성 서술에도 불일치가 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-018-29154-7",
+    "upstream_url": "https://doi.org/10.1038/s41598-018-29154-7",
+    "note": "원문에 실린 생존 유의성 판정은 변이 판정법에 따라 달라진다. 선형 진화 모형에서는 서로 다른 분포가 같은 이질성 점수를 만들 수 있다. 식 (2)의 절댓값 위치와 대장암 유의성 서술에도 불일치가 있다. docs/TrackB156Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Javad Noorbakhsh et al. (2018), Distribution-based measures of tumor heterogeneity are sensitive to mutation calling and lack strong clinical predictive power, Scientific reports",
+      "authors": [
+        "Javad Noorbakhsh",
+        "Hyunsoo Kim",
+        "Sandeep Namburi",
+        "Jeffrey H Chuang"
+      ],
+      "year": 2018,
+      "doi": "10.1038/s41598-018-29154-7",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-018-29154-7",
+      "target_ref": "Scientific reports · PMID:30061557"
+    },
+    "original_question": "It remains unknown whether the relationship of heterogeneity and clinical outcome is robust to these variations.",
+    "original_statement": "Finally, we present a mathematical model of linear tumor evolution demonstrating why MATH score is insufficient for distinguishing different scenarios of tumor growth.",
+    "location": "PMC6065409 · Methods Eqs. (1)–(3),(8)–(10), Figs. 3 and 5",
+    "scope": "원문의 세 변이 판정법에서 생존 연관성의 강건성, 선형 종양 진화 모형의 전 중립분율과 검출 하한에서 점수의 식별성, 이산 분포 거리와 경계 조건을 검증한다.",
+    "source_sha256": "61f510daa9b5e2d5c1ecc273e9bfa47a2e1f1a1a5e0872635194350331c6a1a6",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6065409/",
+    "impact": {
+      "citations": 17,
+      "url": "https://europepmc.org/article/MED/30061557"
+    },
+    "analysis": "docs/TrackB156Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "중앙값과 구간질량, 중앙절대편차의 내부 해와 분기식, 세 구간의 절단면 수송량 및 유의수준 반례",
+    "certificate_scope": "분포 정규화와 중앙값 경계, 이차식, 점수의 전환식과 누적 거리 반례를 검산했다.",
+    "study_type": "논문 자체의 부정적 결과 재검증과 인쇄식의 독립 보정",
+    "reasoning": "원문에 실린 생존 유의성 판정은 변이 판정법에 따라 달라진다. 선형 진화 모형에서는 서로 다른 분포가 같은 이질성 점수를 만들 수 있다. 식 (2)의 절댓값 위치와 대장암 유의성 서술에도 불일치가 있다.",
+    "bucket": "drug_pharma"
+  }
+}
