@@ -1,0 +1,150 @@
+{
+  "id": "population-pharmacokinetics-exposure-s-01002jcph70186",
+  "title": "Population Pharmacokinetics and Exposure-Safety Analysis of Furosemide in Preterm Infants",
+  "title_ko": "미숙아에서 약물 청소율과 노출 지표의 변화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Rachel L Randell et al. (2026), Population Pharmacokinetics and Exposure-Safety Analysis of Furosemide in Preterm Infants, Journal of clinical pharmacology",
+    "authors": [
+      "Rachel L Randell",
+      "Anil Maharaj",
+      "Matthew Laughon",
+      "Chi D Hornik",
+      "Rachel G Greenberg"
+    ],
+    "year": 2026,
+    "doi": "10.1002/jcph.70186",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/jcph.70186",
+    "target_ref": "Journal of clinical pharmacology · PMID:42003090 · PMC13120744 · Eqs. (9)–(16), Exposure–safety analysis"
+  },
+  "biological_context": "Furosemide is the most commonly used diuretic in preterm infants despite an incompletely understood relationship between dosing, exposure, and safety within this population. The goals of this study were to characterize furosemide population pharmacokinetics (popPK) in preterm infants and to evaluate safety by relating simulated furosemide exposure to events of ototoxicity, nephrocalcinosis, and nephrolithiasis.",
+  "biological_context_ko": "체중과 나이가 일정한 구간에서 제거율은 체중비의 −1/4제곱과 연령비의 1.94제곱에 비례한다. 청소율과 부피의 지수 차이를 확인했다. 식 (14)–(16)의 기울기만으로 안전성을 확정할 수 없다.",
+  "mathematical_statement": "Furosemide is the most commonly used diuretic in preterm infants despite an incompletely understood relationship between dosing, exposure, and safety within this population.",
+  "equations": [
+    "CL=0.0125 w^(3/4) d^1.94, V=0.238w"
+  ],
+  "open_question": "Furosemide is the most commonly used diuretic in preterm infants despite an incompletely understood relationship between dosing, exposure, and safety within this population.",
+  "open_question_ko": "체중과 생후 일수가 약물 노출과 안전성 지표의 관계에 어떤 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "생체이용률과 입력량이 1이고 청소율이 1/80이면 전체 노출 면적은 80이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NeonatalExposureScale.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NeonatalExposureScale.lean"
+    ],
+    "certificate_script": "certificates/population-pharmacokinetics-exposure-s-01002jcph70186/verify.py",
+    "certificate_json": "certificates/population-pharmacokinetics-exposure-s-01002jcph70186/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Furosemide is the most commonly used diuretic in preterm infants despite an incompletely understood relationship between dosing, exposure, and safety within this population.",
+      "label_ko": "체중과 생후 일수가 약물 노출과 안전성 지표의 관계에 어떤 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "체중과 나이가 일정한 구간에서 제거율은 체중비의 −1/4제곱과 연령비의 1.94제곱에 비례한다. 청소율과 부피의 지수 차이를 확인했다. 식 (14)–(16)의 기울기만으로 안전성을 확정할 수 없다. 개인별 시변 입력과 관측 불확실성을 고려한 노출과 안전성 사이의 인과관계가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "NeonatalExposureScale",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NeonatalExposureScale.lean",
+      "note": "체중비의 네제곱근과 연령비의 50제곱근을 사용한 노출 변화, 흡수와 제거의 물질 수지, 같은 속도와 세 회귀식의 기울기 방향."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/population-pharmacokinetics-exposure-s-01002jcph70186/verify.py",
+      "note": "청소율의 두 탄력도, 제거율, 동일 속도 극한과 농도 곡선 적분, 세 로그 오즈의 변화."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "체중과 나이가 일정한 구간에서 제거율은 체중비의 −1/4제곱과 연령비의 1.94제곱에 비례한다. 청소율과 부피의 지수 차이를 확인했다. 식 (14)–(16)의 기울기만으로 안전성을 확정할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개인별 시변 입력과 관측 불확실성을 고려한 노출과 안전성 사이의 인과관계가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/jcph.70186",
+    "upstream_url": "https://doi.org/10.1002/jcph.70186",
+    "note": "체중과 나이가 일정한 구간에서 제거율은 체중비의 −1/4제곱과 연령비의 1.94제곱에 비례한다. 청소율과 부피의 지수 차이를 확인했다. 식 (14)–(16)의 기울기만으로 안전성을 확정할 수 없다. 개인별 시변 입력과 관측 불확실성을 고려한 노출과 안전성 사이의 인과관계가 남는다. docs/TrackB82Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Rachel L Randell et al. (2026), Population Pharmacokinetics and Exposure-Safety Analysis of Furosemide in Preterm Infants, Journal of clinical pharmacology",
+      "authors": [
+        "Rachel L Randell",
+        "Anil Maharaj",
+        "Matthew Laughon",
+        "Chi D Hornik",
+        "Rachel G Greenberg"
+      ],
+      "year": 2026,
+      "doi": "10.1002/jcph.70186",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/jcph.70186",
+      "target_ref": "Journal of clinical pharmacology · PMID:42003090"
+    },
+    "original_question": "Furosemide is the most commonly used diuretic in preterm infants despite an incompletely understood relationship between dosing, exposure, and safety within this population.",
+    "original_statement": "Furosemide is the most commonly used diuretic in preterm infants despite an incompletely understood relationship between dosing, exposure, and safety within this population.",
+    "location": "PMC13120744 · Eqs. (9)–(16), Exposure–safety analysis",
+    "scope": "체중과 연령 양수, 선형 약동학의 단일 입력과 청소율·부피, 흡수 속도와 제거 속도가 같은 경우 및 세 안전성 회귀식을 포함한다.",
+    "original_record_sha256": "a3934ab027adc618ddfbbb895c72f14a2f0bd3f6344e3d6199f7d425e9e1847e",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13120744/",
+    "source_sha256": "88cdad69bfab36b5aea13a01cedcff57b5253eec9baf47b361c2eca94dc71c34",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=42003090"
+    },
+    "analysis": "docs/TrackB82Analysis_v1.0.0.md",
+    "remaining": "개인별 시변 입력과 관측 불확실성을 고려한 노출과 안전성 사이의 인과관계가 남는다.",
+    "formal_scope": "체중비의 네제곱근과 연령비의 50제곱근을 사용한 노출 변화, 흡수와 제거의 물질 수지, 같은 속도와 세 회귀식의 기울기 방향.",
+    "certificate_scope": "청소율의 두 탄력도, 제거율, 동일 속도 극한과 농도 곡선 적분, 세 로그 오즈의 변화.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "w=DWT/0.97, d=PNA/29라 두면 k=CL/V=(25/476)w^(−1/4)d^1.94이다. 고정된 계수와 생체이용률 F에서 한 입력량 D가 모두 흡수·제거되면 저장량과 혈액량의 합을 적분해 AUC=FD/CL을 얻는다. 흡수율 a가 k와 같아지는 극한의 농도는 FD·a t exp(−at)/V이므로 겉보기 특이점이 사라진다. 계수가 변하면 물질 수지에서 ∫CL(t)C(t)dt를 사용해야 하며 연구의 누적 AUC를 단일 고정 청소율로 바꿀 수 없다. 논문 회귀계수는 노출 증가에 따른 로그 오즈의 방향을 정한다. 세 결과 모두 보고된 유의확률은 0.05를 넘는다."
+  }
+}

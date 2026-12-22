@@ -1,0 +1,142 @@
+{
+  "id": "computational-fluid-dynamics-intra-arterial-s1293801703485",
+  "title": "Computational fluid dynamics study of intra-arterial chemotherapy for oral cancer",
+  "title_ko": "구강암 모형에서 동맥 분기와 약물 도달",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Kitajima H et al. (2017), Computational fluid dynamics study of intra-arterial chemotherapy for oral cancer, Biomedical engineering online",
+    "authors": [
+      "Kitajima H",
+      "Oshima M",
+      "Iwai T",
+      "Ohhara Y",
+      "Yajima Y",
+      "Mitsudo K",
+      "Tohnai I"
+    ],
+    "year": 2017,
+    "doi": "10.1186/s12938-017-0348-5",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12938-017-0348-5",
+    "target_ref": "Biomedical engineering online · PMID:28506222 · PMC5433019 · Fig. 3, Tables 1–2, 6–7, Eqs. 1–8, Results and Discussion"
+  },
+  "biological_context": "Background Intra-arterial chemotherapy (IAC) for oral cancer can deliver a higher concentration of anticancer agent into a tumor-feeding artery than intravenous systemic chemotherapy. However, distribution of anticancer agent into several branches of the external carotid artery (ECA) in IAC has not demonstrated sufficient treatment efficacy.",
+  "biological_context_ko": "일반 삽입에서 양의 유량은 해당 분기 아래에서만 보고됐다. 반대 방향은 거짓이다. 뒤통수동맥의 양의 값은 본문이 열거한 네 사례 외에도 표에서 두 사례가 더 보인다.",
+  "mathematical_statement": "However, distribution of anticancer agent into several branches of the external carotid artery (ECA) in IAC has not demonstrated sufficient treatment efficacy. To improve the effectiveness of IAC, the flow distribution of anticancer agent into the branches of the ECA in several IAC methods was investigated using computational fluid dynamics (CFD).",
+  "equations": [
+    "Qtarget>0 ⇒ tip below branch (conventional IAC)"
+  ],
+  "open_question": "In several models, the anticancer agent flowed into the target artery only when the catheter tip was located below the bifurcation of the ECA and each target artery.",
+  "open_question_ko": "논문의 모형에서 약물이 목표 동맥으로 들어간 경우 카테터 끝이 해당 분기보다 아래에 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "일반 삽입에서 표 6의 혀동맥 두 번째 열은 9.8, 표 7의 첫 열은 7.5이며 단위는 10⁻⁶ kg/s다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OralArteryDeliveryCases.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OralArteryDeliveryCases.lean"
+    ],
+    "certificate_script": "certificates/computational-fluid-dynamics-intra-arterial-s1293801703485/verify.py",
+    "certificate_json": "certificates/computational-fluid-dynamics-intra-arterial-s1293801703485/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "In several models, the anticancer agent flowed into the target artery only when the catheter tip was located below the bifurcation of the ECA and each target artery.",
+      "label_ko": "논문의 모형에서 약물이 목표 동맥으로 들어간 경우 카테터 끝이 해당 분기보다 아래에 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "일반 삽입에서 양의 유량은 해당 분기 아래에서만 보고됐다. 반대 방향은 거짓이다. 뒤통수동맥의 양의 값은 본문이 열거한 네 사례 외에도 표에서 두 사례가 더 보인다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "OralArteryDeliveryCases",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/OralArteryDeliveryCases.lean",
+      "note": "표 6–7의 세 혈관 양의 유량 위치 전수 판정, 일반 삽입의 필요조건, 직접 삽입 예외와 본문에서 생략한 소량 유량 두 칸."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-fluid-dynamics-intra-arterial-s1293801703485/verify.py",
+      "note": "표의 96개 목표 혈관 값을 독립적으로 집계해 양의 위치, 직접 삽입, 뒤통수동맥의 작은 유량과 반올림을 확인했다."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "일반 삽입에서 양의 유량은 해당 분기 아래에서만 보고됐다. 반대 방향은 거짓이다. 뒤통수동맥의 양의 값은 본문이 열거한 네 사례 외에도 표에서 두 사례가 더 보인다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/s12938-017-0348-5",
+    "upstream_url": "https://doi.org/10.1186/s12938-017-0348-5",
+    "note": "일반 삽입에서 양의 유량은 해당 분기 아래에서만 보고됐다. 반대 방향은 거짓이다. 뒤통수동맥의 양의 값은 본문이 열거한 네 사례 외에도 표에서 두 사례가 더 보인다.  docs/TrackB82Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kitajima H et al. (2017), Computational fluid dynamics study of intra-arterial chemotherapy for oral cancer, Biomedical engineering online",
+      "authors": [
+        "Kitajima H",
+        "Oshima M",
+        "Iwai T",
+        "Ohhara Y",
+        "Yajima Y",
+        "Mitsudo K",
+        "Tohnai I"
+      ],
+      "year": 2017,
+      "doi": "10.1186/s12938-017-0348-5",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12938-017-0348-5",
+      "target_ref": "Biomedical engineering online · PMID:28506222"
+    },
+    "original_question": "In several models, the anticancer agent flowed into the target artery only when the catheter tip was located below the bifurcation of the ECA and each target artery.",
+    "original_statement": "However, distribution of anticancer agent into several branches of the external carotid artery (ECA) in IAC has not demonstrated sufficient treatment efficacy. To improve the effectiveness of IAC, the flow distribution of anticancer agent into the branches of the ECA in several IAC methods was investigated using computational fluid dynamics (CFD).",
+    "location": "PMC5433019 · Fig. 3, Tables 1–2, 6–7, Eqs. 1–8, Results and Discussion",
+    "scope": "A와 B의 일반 삽입 30개와 직접 삽입 2개를 구분한다. 혀동맥·뒤통수동맥·얼굴동맥별 양의 질량 유량을 표의 정밀도로 판정하고 명제의 방향 및 예외를 검사한다.",
+    "original_record_sha256": "1255a6c08b35b672a50303d36c9f8ab03d11c6d8813d3623c34094652e632f7f",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433019/",
+    "source_sha256": "296cbd47017edc4b139880c4b4d921ec29b673a38817ac7b6de390d11172c66b",
+    "impact": {
+      "citations": 3,
+      "rcr": 0.13211815929394544,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=28506222"
+    },
+    "analysis": "docs/TrackB82Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "표 6–7의 세 혈관 양의 유량 위치 전수 판정, 일반 삽입의 필요조건, 직접 삽입 예외와 본문에서 생략한 소량 유량 두 칸.",
+    "certificate_scope": "표의 96개 목표 혈관 값을 독립적으로 집계해 양의 위치, 직접 삽입, 뒤통수동맥의 작은 유량과 반올림을 확인했다.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "그림 3과 표 1–2의 순서대로 각 모형의 일반 삽입 15열을 0부터 번호 매기면 처음 다섯 열은 혀동맥 기시부 아래, 다음 다섯은 기시부, 마지막 다섯은 그 위에서 얼굴동맥 기시부 아래다. 뒤통수동맥의 모든 양성 열은 첫 두 단계 안에 있다. 표 6–7에서 혀동맥의 일반 삽입 양성 위치는 A에서 {1}, B에서 {0,1,2}이고 뒤통수동맥은 A에서 {2,7,9}, B에서 {3,8,9}다. 두 모형의 9번 열은 각각 0.1로 총 13.2의 약 0.8%다. 엄밀한 양의 값 기준에서는 본문의 네 열거 사례에 두 칸을 더해야 한다. 양의 유량 여섯 사례 모두 필요조건을 만족한다. 얼굴동맥은 30개 중 27개가 양성이고 전부 기시부 아래다. 아래에 있어도 A1-C에서 혀동맥 유량은 0이다. 직접 삽입은 15번 열이며 두 모형 모두 혀동맥에 13.2 전량이 도달한다. 이는 본문이 일반 삽입과 구분한 경우다. 표의 정밀도에서 유한한 모형군에 대한 명제를 확인했다. 원자료에서 반올림된 0이나 다른 해부 구조에 대한 보편적 결론은 아니다."
+  }
+}

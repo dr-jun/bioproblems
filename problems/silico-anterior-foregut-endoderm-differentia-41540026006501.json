@@ -1,0 +1,152 @@
+{
+  "id": "silico-anterior-foregut-endoderm-differentia-41540026006501",
+  "title": "In silico modeling of anterior foregut endoderm differentiation towards lung epithelial progenitors",
+  "title_ko": "줄기세포의 폐 전구세포 분화율 식별",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Mostofinejad A et al. (2026), In silico modeling of anterior foregut endoderm differentiation towards lung epithelial progenitors, NPJ systems biology and applications",
+    "authors": [
+      "Mostofinejad A",
+      "Romero DA",
+      "Brinson D",
+      "Waddell TK",
+      "Karoubi G",
+      "Amon CH"
+    ],
+    "year": 2026,
+    "doi": "10.1038/s41540-026-00650-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41540-026-00650-1",
+    "target_ref": "NPJ systems biology and applications · PMID:41588005 · PMC12920931 · Eqs. 1–3, 6–9, 11–16, Model inference"
+  },
+  "biological_context": "Directed differentiation of human induced pluripotent stem cells (iPSCs) into anterior foregut endoderm (AFE) and lung progenitors (LPs) has wide-ranging implications for lung developmental biology, disease modeling, and regenerative medicine. We expand on a previously developed mathematical modeling framework and apply it to the directed differentiation of AFE into LPs.",
+  "biological_context_ko": "두 집단의 순증식률을 알 때 분율이 1 미만이면 전환 속도를 복원할 수 있다. 식 1의 XML에는 제곱근이 있으며 표 2에서 계산한 상관계수는 반올림해 32%다.",
+  "mathematical_statement": "Directed differentiation of human induced pluripotent stem cells (iPSCs) into anterior foregut endoderm (AFE) and lung progenitors (LPs) has wide-ranging implications for lung developmental biology, disease modeling, and regenerative medicine. We expand on a previously developed mathematical modeling framework and apply it to the directed differentiation of AFE into LPs.",
+  "equations": [
+    "a′=(gₐ−p)a, b′=gᵦb+pa, r=b/(a+b)"
+  ],
+  "open_question": "A model-based approach guides experimental design, followed by a multistage model inference process: maximum likelihood estimation based on in vitro data and identifiability analyses to eliminate unidentifiable candidates, thereby guiding model selection.",
+  "open_question_ko": "총세포 수와 분화 비율로 어떤 모형과 속도를 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 집단의 크기가 각각 1일 때 (gₐ,gᵦ,p)=(0,0,1)과 (1,−1,2)는 같은 총량과 분율 변화율을 낸다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ForegutRatioObservability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ForegutRatioObservability.lean"
+    ],
+    "certificate_script": "certificates/silico-anterior-foregut-endoderm-differentia-41540026006501/verify.py",
+    "certificate_json": "certificates/silico-anterior-foregut-endoderm-differentia-41540026006501/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A model-based approach guides experimental design, followed by a multistage model inference process: maximum likelihood estimation based on in vitro data and identifiability analyses to eliminate unidentifiable candidates, thereby guiding model selection.",
+      "label_ko": "총세포 수와 분화 비율로 어떤 모형과 속도를 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "두 집단의 순증식률을 알 때 분율이 1 미만이면 전환 속도를 복원할 수 있다. 식 1의 XML에는 제곱근이 있으며 표 2에서 계산한 상관계수는 반올림해 32%다. 각 성장 법칙과 대사물질 관측을 결합한 모형군 전반의 구조적 식별성과 실제 추정에서의 모형 선택이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "ForegutRatioObservability",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ForegutRatioObservability.lean",
+      "note": "분율로부터 전환 속도를 복원하는 식과 같은 관측을 주는 계수 변환, 순수 전구세포 경계와 분산식의 역산."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/silico-anterior-foregut-endoderm-differentia-41540026006501/verify.py",
+      "note": "총량과 비율의 미분, 두 경계, 같은 성장률에서의 비식별성, 표 2의 오차 척도로부터 상관계수 재계산."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "두 집단의 순증식률을 알 때 분율이 1 미만이면 전환 속도를 복원할 수 있다. 식 1의 XML에는 제곱근이 있으며 표 2에서 계산한 상관계수는 반올림해 32%다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "각 성장 법칙과 대사물질 관측을 결합한 모형군 전반의 구조적 식별성과 실제 추정에서의 모형 선택이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1038/s41540-026-00650-1",
+    "upstream_url": "https://doi.org/10.1038/s41540-026-00650-1",
+    "note": "두 집단의 순증식률을 알 때 분율이 1 미만이면 전환 속도를 복원할 수 있다. 식 1의 XML에는 제곱근이 있으며 표 2에서 계산한 상관계수는 반올림해 32%다. 각 성장 법칙과 대사물질 관측을 결합한 모형군 전반의 구조적 식별성과 실제 추정에서의 모형 선택이 남는다. docs/TrackB82Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Mostofinejad A et al. (2026), In silico modeling of anterior foregut endoderm differentiation towards lung epithelial progenitors, NPJ systems biology and applications",
+      "authors": [
+        "Mostofinejad A",
+        "Romero DA",
+        "Brinson D",
+        "Waddell TK",
+        "Karoubi G",
+        "Amon CH"
+      ],
+      "year": 2026,
+      "doi": "10.1038/s41540-026-00650-1",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41540-026-00650-1",
+      "target_ref": "NPJ systems biology and applications · PMID:41588005"
+    },
+    "original_question": "A model-based approach guides experimental design, followed by a multistage model inference process: maximum likelihood estimation based on in vitro data and identifiability analyses to eliminate unidentifiable candidates, thereby guiding model selection.",
+    "original_statement": "Directed differentiation of human induced pluripotent stem cells (iPSCs) into anterior foregut endoderm (AFE) and lung progenitors (LPs) has wide-ranging implications for lung developmental biology, disease modeling, and regenerative medicine. We expand on a previously developed mathematical modeling framework and apply it to the directed differentiation of AFE into LPs.",
+    "location": "PMC12920931 · Eqs. 1–3, 6–9, 11–16, Model inference",
+    "scope": "두 세포 집단의 순증식과 전달, 양의 총량, 0과 1의 분율, 총량 0, 관측 오차 및 모형군별 식별성까지 고려한다.",
+    "original_record_sha256": "17aa705351c0b1e4365f0b58ef25a047dd4744aea664aa2f2c25fe2dac5cd4da",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920931/",
+    "source_sha256": "bd2b605cb66fc92d71d09a2a95038437a950da66e2a0bd37f84ae7876cc69470",
+    "impact": {
+      "citations": 0,
+      "rcr": null,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=41588005"
+    },
+    "analysis": "docs/TrackB82Analysis_v1.0.0.md",
+    "remaining": "각 성장 법칙과 대사물질 관측을 결합한 모형군 전반의 구조적 식별성과 실제 추정에서의 모형 선택이 남는다.",
+    "formal_scope": "분율로부터 전환 속도를 복원하는 식과 같은 관측을 주는 계수 변환, 순수 전구세포 경계와 분산식의 역산.",
+    "certificate_scope": "총량과 비율의 미분, 두 경계, 같은 성장률에서의 비식별성, 표 2의 오차 척도로부터 상관계수 재계산.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "N=a+b>0과 r=b/N에 대해 N′=gₐa+gᵦb이고 r′=(1−r)[p+r(gᵦ−gₐ)]다. r=0이면 r′=p다. r=1이면 전환 원천이 없으며 N=0에서는 비율 자체를 정의하지 않는다. 내부에서 gₐ와 p에 같은 z를 더하고 gᵦ에서 za/b를 빼면 두 상태의 순간 변화율이 모두 같다. 이 변환은 자유로운 국소 속도에서 성립한다. 각 성장 법칙의 고정된 매개변수로 전 궤적을 동일하게 만든다는 뜻은 아니다. gₐ=gᵦ일 때 총량만으로는 전환을 알아낼 수 없다. 같은 표준편차의 두 오차를 더할 때 ρ=(145.8/89.77)²/2−1이다."
+  }
+}

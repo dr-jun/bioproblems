@@ -1,0 +1,142 @@
+{
+  "id": "asymmetry-erythroid-myeloid-differentiation-fimmu201300426",
+  "title": "Asymmetry in erythroid-myeloid differentiation switch and the role of timing in a binary cell-fate decision",
+  "title_ko": "적혈구와 골수계 분화를 가르는 신호 시간차",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Alagha A & Zaikin A (2013), Asymmetry in erythroid-myeloid differentiation switch and the role of timing in a binary cell-fate decision, Frontiers in immunology",
+    "authors": [
+      "Alagha A",
+      "Zaikin A"
+    ],
+    "year": 2013,
+    "doi": "10.3389/fimmu.2013.00426",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fimmu.2013.00426",
+    "target_ref": "Frontiers in immunology · PMID:24367366 · PMC3851994 · Eqs. (1)–(10), Figs. 2, 8–10"
+  },
+  "biological_context": "GATA1-PU.1 genetic switch is a paradigmatic genetic switch that governs the differentiation of progenitor cells into two different fates, erythroid and myeloid fates. In terms of dynamical model representation of these fates or lineages corresponds to stable attractor and choosing between the attractors.",
+  "biological_context_ko": "같은 최종 신호라도 상승 시간이 다르면 누적 차이는 Smax(T₂−T₁)/2이다. 순간 최댓값은 식 (7)과 일치한다.",
+  "mathematical_statement": "In terms of dynamical model representation of these fates or lineages corresponds to stable attractor and choosing between the attractors. Small asymmetries and stochasticity intrinsically present in all genetic switches lead to the effect of delayed bifurcation which will change the differentiation result according to the timing of the process and affect the proportion of erythroid versus myeloid cells.",
+  "equations": [
+    "Sᵢ=Smax min(t/Tᵢ,1), A=max(S₁−S₂)"
+  ],
+  "open_question": "Small asymmetries and stochasticity intrinsically present in all genetic switches lead to the effect of delayed bifurcation which will change the differentiation result according to the timing of the process and affect the proportion of erythroid versus myeloid cells.",
+  "open_question_ko": "신호가 올라오는 속도 차이와 잡음이 분화 시점과 두 계통의 비율을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "최대 신호 10과 상승 시간 2, 5에서 시간 2의 신호 차이는 6이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LineageTimingAsymmetry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LineageTimingAsymmetry.lean"
+    ],
+    "certificate_script": "certificates/asymmetry-erythroid-myeloid-differentiation-fimmu201300426/verify.py",
+    "certificate_json": "certificates/asymmetry-erythroid-myeloid-differentiation-fimmu201300426/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Small asymmetries and stochasticity intrinsically present in all genetic switches lead to the effect of delayed bifurcation which will change the differentiation result according to the timing of the process and affect the proportion of erythroid versus myeloid cells.",
+      "label_ko": "신호가 올라오는 속도 차이와 잡음이 분화 시점과 두 계통의 비율을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "같은 최종 신호라도 상승 시간이 다르면 누적 차이는 Smax(T₂−T₁)/2이다. 순간 최댓값은 식 (7)과 일치한다. 잡음에 따른 분기 지연의 확률법칙과 최종 계통 비율을 선형·비선형 신호 전체에 대해 결정하는 부분이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "LineageTimingAsymmetry",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LineageTimingAsymmetry.lean",
+      "note": "모든 순서화된 양의 상승 시간과 같은 정상 자극에서 신호 차이의 최댓값, 대칭 상태에서 입력 차에 의한 변화율 차이."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/asymmetry-erythroid-myeloid-differentiation-fimmu201300426/verify.py",
+      "note": "상승·하강 양쪽의 차이, 시간 적분, 동시 도달, 비선형 펄스의 면적 및 대칭 상태의 횡방향 도함수."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB82Analysis_v1.0.0.md",
+      "note": "같은 최종 신호라도 상승 시간이 다르면 누적 차이는 Smax(T₂−T₁)/2이다. 순간 최댓값은 식 (7)과 일치한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "잡음에 따른 분기 지연의 확률법칙과 최종 계통 비율을 선형·비선형 신호 전체에 대해 결정하는 부분이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fimmu.2013.00426",
+    "upstream_url": "https://doi.org/10.3389/fimmu.2013.00426",
+    "note": "같은 최종 신호라도 상승 시간이 다르면 누적 차이는 Smax(T₂−T₁)/2이다. 순간 최댓값은 식 (7)과 일치한다. 잡음에 따른 분기 지연의 확률법칙과 최종 계통 비율을 선형·비선형 신호 전체에 대해 결정하는 부분이 남는다. docs/TrackB82Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Alagha A & Zaikin A (2013), Asymmetry in erythroid-myeloid differentiation switch and the role of timing in a binary cell-fate decision, Frontiers in immunology",
+      "authors": [
+        "Alagha A",
+        "Zaikin A"
+      ],
+      "year": 2013,
+      "doi": "10.3389/fimmu.2013.00426",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fimmu.2013.00426",
+      "target_ref": "Frontiers in immunology · PMID:24367366"
+    },
+    "original_question": "Small asymmetries and stochasticity intrinsically present in all genetic switches lead to the effect of delayed bifurcation which will change the differentiation result according to the timing of the process and affect the proportion of erythroid versus myeloid cells.",
+    "original_statement": "In terms of dynamical model representation of these fates or lineages corresponds to stable attractor and choosing between the attractors. Small asymmetries and stochasticity intrinsically present in all genetic switches lead to the effect of delayed bifurcation which will change the differentiation result according to the timing of the process and affect the proportion of erythroid versus myeloid cells.",
+    "location": "PMC3851994 · Eqs. (1)–(10), Figs. 2, 8–10",
+    "scope": "0<T₁≤T₂와 같은 정상 신호, 비선형 자극과 잡음, 대칭 및 비대칭 조절과 임계점 통과 시점을 구분한다.",
+    "original_record_sha256": "dd06eb4fd75e75c0aaae8dd669d25967bdbc47386f7a56bf23d5411c1e98ee84",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3851994/",
+    "source_sha256": "62e202c2f110356fa0f44158b34b7febfeb67b68855a6397521da60a5abf796f",
+    "impact": {
+      "citations": 10,
+      "rcr": 0.2407157762220236,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24367366"
+    },
+    "analysis": "docs/TrackB82Analysis_v1.0.0.md",
+    "remaining": "잡음에 따른 분기 지연의 확률법칙과 최종 계통 비율을 선형·비선형 신호 전체에 대해 결정하는 부분이 남는다.",
+    "formal_scope": "모든 순서화된 양의 상승 시간과 같은 정상 자극에서 신호 차이의 최댓값, 대칭 상태에서 입력 차에 의한 변화율 차이.",
+    "certificate_scope": "상승·하강 양쪽의 차이, 시간 적분, 동시 도달, 비선형 펄스의 면적 및 대칭 상태의 횡방향 도함수.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "양의 최대 신호와 T₁<T₂에서 두 선형 신호의 차는 T₁까지 증가하고 T₂까지 감소한 뒤 0이다. 높이는 Smax(1−T₁/T₂), 밑변은 T₂다. 두 시간이 같거나 최대 신호가 0이면 차는 항상 0이다. 동일한 활성·억제 상수와 소실률을 쓰는 식 (3)–(4)의 대각선에서 변화율 차는 a(S₁−S₂)Xⁿ/(rⁿ+Xⁿ)이다. 따라서 X>0에서 두 신호의 차가 즉각적인 분리 방향을 결정한다. 신호가 다시 같아져도 횡방향 안정성은 자기활성과 교차억제의 기울기 합 및 소실률에 의존한다. 식 (8)–(9)의 정규화 펄스 t exp(−t/θ)/θ²는 넓이가 1이고 θ에서 최대다. 추가 공통항은 두 입력 차에서 사라진다."
+  }
+}
