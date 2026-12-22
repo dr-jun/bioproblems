@@ -1,0 +1,150 @@
+{
+  "id": "spatial-modeling-reveals-nuclear-7554elife78540",
+  "title": "Spatial modeling reveals nuclear phosphorylation and subcellular shuttling of YAP upon drug-induced liver injury",
+  "title_ko": "약물 노출 뒤 YAP와 TAZ의 세포핵 내 이동",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Lilija Wehling et al. (2022), Spatial modeling reveals nuclear phosphorylation and subcellular shuttling of YAP upon drug-induced liver injury, eLife",
+    "authors": [
+      "Lilija Wehling",
+      "Liam Keegan",
+      "Paula Fernández-Palanca",
+      "Reham Hassan",
+      "Ahmed Ghallab"
+    ],
+    "year": 2022,
+    "doi": "10.7554/eLife.78540",
+    "arxiv": null,
+    "url": "https://doi.org/10.7554/eLife.78540",
+    "target_ref": "eLife · PMID:36255405 · PMC9578710 · PDE model equations, alternative model, boundary conditions and Figs. 2–4"
+  },
+  "biological_context": "The Hippo signaling pathway controls cell proliferation and tissue regeneration via its transcriptional effectors yes-associated protein (YAP) and transcriptional coactivator with PDZ-binding motif (TAZ). The canonical pathway topology is characterized by sequential phosphorylation of kinases in the cytoplasm that defines the subcellular localization of YAP and TAZ.",
+  "biological_context_ko": "부록의 반응 이름은 R₅와 R₆, 정의식은 R₃와 R₄로 적혀 있다. 같은 두 반응으로 대응시키면 핵 내부 전환은 총량을 바꾸지 않는다. 정상상태 총량만으로는 반응 속도 두 개를 분리할 수 없다.",
+  "mathematical_statement": "By implementing experimental in vitro data, partial differential equation modeling, as well as automated image analysis, we demonstrate that nuclear phosphorylation contributes to differences between YAP and TAZ localization in the nucleus and cytoplasm.",
+  "equations": [
+    "∂ₜ[YAPn]=−R₅+R₆+DₙΔ[YAPn], ∂ₜ[pYAPn]=R₃−R₄+DₚΔ[pYAPn]"
+  ],
+  "open_question": "However, the molecular mechanisms controlling the nuclear/cytoplasmic shuttling dynamics of both factors under physiological and tissue-damaging conditions are poorly understood.",
+  "open_question_ko": "약물 자극에서 YAP와 TAZ가 핵과 세포질 사이에 다르게 분포하는 원인은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "총생성량과 양쪽 이동량 각 1, 핵 속 두 형태의 양 각 1, 인산화·탈인산화율 2와 1에서 네 수지가 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NuclearExchangeBalances.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NuclearExchangeBalances.lean"
+    ],
+    "certificate_script": "certificates/spatial-modeling-reveals-nuclear-7554elife78540/verify.py",
+    "certificate_json": "certificates/spatial-modeling-reveals-nuclear-7554elife78540/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the molecular mechanisms controlling the nuclear/cytoplasmic shuttling dynamics of both factors under physiological and tissue-damaging conditions are poorly understood.",
+      "label_ko": "약물 자극에서 YAP와 TAZ가 핵과 세포질 사이에 다르게 분포하는 원인은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "부록의 반응 이름은 R₅와 R₆, 정의식은 R₃와 R₄로 적혀 있다. 같은 두 반응으로 대응시키면 핵 내부 전환은 총량을 바꾸지 않는다. 정상상태 총량만으로는 반응 속도 두 개를 분리할 수 없다. 두 모형의 공간별 정상해와 두 단백질의 자극 전후 이동을 유일하게 구별할 조건 및 관측 차이의 원인 판정이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "NuclearExchangeBalances",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NuclearExchangeBalances.lean",
+      "note": "반응 번호를 독립적으로 읽었을 때의 질량 오차와 보정 항등식, 네 적분 수지가 동시에 0일 필요충분조건, 모수족 및 고정 유량에서의 단조성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/spatial-modeling-reveals-nuclear-7554elife78540/verify.py",
+      "note": "반응·이동 소거, 정상해 대입, 표기 충돌 반례, 모수 변화와 핵 내 양의 민감도."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "부록의 반응 이름은 R₅와 R₆, 정의식은 R₃와 R₄로 적혀 있다. 같은 두 반응으로 대응시키면 핵 내부 전환은 총량을 바꾸지 않는다. 정상상태 총량만으로는 반응 속도 두 개를 분리할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 모형의 공간별 정상해와 두 단백질의 자극 전후 이동을 유일하게 구별할 조건 및 관측 차이의 원인 판정이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7554/eLife.78540",
+    "upstream_url": "https://doi.org/10.7554/eLife.78540",
+    "note": "부록의 반응 이름은 R₅와 R₆, 정의식은 R₃와 R₄로 적혀 있다. 같은 두 반응으로 대응시키면 핵 내부 전환은 총량을 바꾸지 않는다. 정상상태 총량만으로는 반응 속도 두 개를 분리할 수 없다. 두 모형의 공간별 정상해와 두 단백질의 자극 전후 이동을 유일하게 구별할 조건 및 관측 차이의 원인 판정이 남는다. docs/TrackB85Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Lilija Wehling et al. (2022), Spatial modeling reveals nuclear phosphorylation and subcellular shuttling of YAP upon drug-induced liver injury, eLife",
+      "authors": [
+        "Lilija Wehling",
+        "Liam Keegan",
+        "Paula Fernández-Palanca",
+        "Reham Hassan",
+        "Ahmed Ghallab"
+      ],
+      "year": 2022,
+      "doi": "10.7554/eLife.78540",
+      "arxiv": null,
+      "url": "https://doi.org/10.7554/eLife.78540",
+      "target_ref": "eLife · PMID:36255405"
+    },
+    "original_question": "However, the molecular mechanisms controlling the nuclear/cytoplasmic shuttling dynamics of both factors under physiological and tissue-damaging conditions are poorly understood.",
+    "original_statement": "By implementing experimental in vitro data, partial differential equation modeling, as well as automated image analysis, we demonstrate that nuclear phosphorylation contributes to differences between YAP and TAZ localization in the nucleus and cytoplasm.",
+    "location": "PMC9578710 · PDE model equations, alternative model, boundary conditions and Figs. 2–4",
+    "scope": "세포질·핵의 네 상태, 정상상태 반응과 확산, 핵막 수송 및 외막 무유출, 두 단백질과 두 모형을 구분한다.",
+    "original_record_sha256": "ab37cf7699e39396c42634a7c979f99e4d7d852ca4d8bb7d3a7a75bab2d37472",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9578710/",
+    "source_sha256": "4206b2017c51605a2269e2d77dd3ef471aa16e825f78b5df4f1be331520d0b50",
+    "impact": {
+      "citations": 13,
+      "rcr": 0.8958938014442674,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36255405"
+    },
+    "analysis": "docs/TrackB85Analysis_v1.0.0.md",
+    "remaining": "두 모형의 공간별 정상해와 두 단백질의 자극 전후 이동을 유일하게 구별할 조건 및 관측 차이의 원인 판정이 남는다.",
+    "formal_scope": "반응 번호를 독립적으로 읽었을 때의 질량 오차와 보정 항등식, 네 적분 수지가 동시에 0일 필요충분조건, 모수족 및 고정 유량에서의 단조성.",
+    "certificate_scope": "반응·이동 소거, 정상해 대입, 표기 충돌 반례, 모수 변화와 핵 내 양의 민감도.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "대안 모형의 두 핵 반응을 독립된 넷으로 읽으면 (R₅,R₆,R₃,R₄)=(5,6,3,1)에서 이동 없이도 순생성 3이 남는다. 이는 표기 모호성의 반례이다. 같은 이름의 R₅=R₃, R₆=R₄로 통일한다. 농도의 공간 적분을 세포질 u,v와 핵 a,b로 쓰고 각각 비인산화·인산화 형태 순으로 둔다. 일정한 생성밀도와 세포질 면적의 곱을 s, 분해 계수를 d, 핵막을 지나는 kᵢ[YAP]와 kₑ[pYAPn]의 경계 적분을 I,E로 둔다. 충분히 매끄러운 해에서 발산정리와 바깥 무유출 조건을 적용하면 도함수는 (s−I,E−dv,I−ka+hb,ka−hb−E)이다. 따라서 네 적분 수지가 0인 것과 I=E=dv=s 및 ka=s+hb는 동치다. s>0이면 d,k가 0인 경우는 불가능하며 k>0, b>0에서 s,b,k 고정 시 h의 증가로 a가 증가한다. 반대로 (k+tb,h+ta)는 t≥0일 때 같은 적분 수지를 준다. 이 결과는 원문에서 같은 구조를 쓰는 TAZ에도 적용한다. 적분 수지의 충분성은 공간 전체의 정상해 존재나 경계 농도의 일치까지 보장하지 않는다."
+  }
+}

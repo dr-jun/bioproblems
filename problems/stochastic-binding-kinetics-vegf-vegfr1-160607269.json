@@ -1,0 +1,153 @@
+{
+  "id": "stochastic-binding-kinetics-vegf-vegfr1-160607269",
+  "title": "Stochastic models of the binding kinetics of VEGF-A to VEGFR1 and VEGFR2 in endothelial cells",
+  "title_ko": "두 수용체의 경쟁이 혈관 신호 형성에 주는 영향",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Martin Lopez-Garcia et al. (2016), Stochastic models of the binding kinetics of VEGF-A to VEGFR1 and VEGFR2 in endothelial cells, arXiv:1606.07269",
+    "authors": [
+      "Martin Lopez-Garcia",
+      "Maria Nowicka",
+      "Claus Bendtsen",
+      "Grant Lythe",
+      "Sreenivasan Ponnambalam",
+      "Carmen Molina-Paris"
+    ],
+    "year": 2016,
+    "doi": null,
+    "arxiv": "1606.07269",
+    "url": "https://arxiv.org/abs/1606.07269",
+    "target_ref": "arXiv:1606.07269 (q-bio.BM, q-bio.SC) · arXiv:1606.07269 · Models 1, 2, 3.1, 3.2, reaction matrices, kinetic rate tables and Results"
+  },
+  "biological_context": "Vascular endothelial growth factor receptors (VEGFRs) are receptor tyrosine kinases (RTKs) that regulate proliferation, migration, angiogenesis and vascular permeability of endothelial cells. VEGFR1 and VEGFR2 bind vascular endothelial growth factors (VEGFs), inducing receptor dimerisation and activation, characterised by phosphorylation of tyrosine residues in their cytoplasmic domain.",
+  "biological_context_ko": "VEGFR2 동종 이합체의 인산화 수를 기준으로 하면 가능한 모든 양의 문턱에서 충분히 짧은 시간의 도달 확률은 경쟁 수용체가 있을 때 엄격히 낮다. 가역 모형에서는 장기 도달 확률이 양쪽 모두 1이다. 비교에 쓴 반응식에서 별도 오식을 확인하지 않았다.",
+  "mathematical_statement": "In this paper, we introduce four stochastic mathematical models to study the binding kinetics of vascular endothelial growth factor VEGF-A to VEGFR1 and VEGFR2, and phosphorylation. The first two of our models only consider VEGFR2, which allows us to introduce new stochastic descriptors making use of a matrix-analytic approach.",
+  "equations": [
+    "q(M₂→P₂)=β₂₂₊ M₂(nR₂−M₂−2P₂−PM)"
+  ],
+  "open_question": "This result is consistent with the conjectured role of VEGFR1 as a decoy receptor, that prevents VEGF-A binding to VEGFR2, and thus, VEGFR2 attaining suitable phosphorylation levels.",
+  "open_question_ko": "VEGFR1이 결합 경쟁을 통해 VEGFR2 인산화 신호의 문턱 도달을 억제하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "리간드 두 개 중 앞으로 결합 한 번이 필요한 상태에서 경쟁 결합 뒤의 속도곱 비는 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VegfThresholdCompetition.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VegfThresholdCompetition.lean"
+    ],
+    "certificate_script": "certificates/stochastic-binding-kinetics-vegf-vegfr1-160607269/verify.py",
+    "certificate_json": "certificates/stochastic-binding-kinetics-vegf-vegfr1-160607269/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This result is consistent with the conjectured role of VEGFR1 as a decoy receptor, that prevents VEGF-A binding to VEGFR2, and thus, VEGFR2 attaining suitable phosphorylation levels.",
+      "label_ko": "VEGFR1이 결합 경쟁을 통해 VEGFR2 인산화 신호의 문턱 도달을 억제하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "VEGFR2 동종 이합체의 인산화 수를 기준으로 하면 가능한 모든 양의 문턱에서 충분히 짧은 시간의 도달 확률은 경쟁 수용체가 있을 때 엄격히 낮다. 가역 모형에서는 장기 도달 확률이 양쪽 모두 1이다. 비교에 쓴 반응식에서 별도 오식을 확인하지 않았다. 원문의 60분 전체에서 억제가 유지되는지, 혼합 이합체의 인산화 기여까지 포함한 신호와 평균 대기시간의 순서를 판정하는 문제가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "VegfThresholdCompetition",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VegfThresholdCompetition.lean",
+      "note": "남은 결합 수에 대한 곱셈 귀납법과 고갈 경계, 각 삽입 위치의 손실식 및 엄격한 부호와 유한합, 첫 문턱의 즉시·지연 두 계수."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-binding-kinetics-vegf-vegfr1-160607269/verify.py",
+      "note": "세 수용체 수와 세 리간드 수에서 첫 문턱의 부호 및 수용량, 두 모형의 계수, 결합 손실의 곱셈."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "VEGFR2 동종 이합체의 인산화 수를 기준으로 하면 가능한 모든 양의 문턱에서 충분히 짧은 시간의 도달 확률은 경쟁 수용체가 있을 때 엄격히 낮다. 가역 모형에서는 장기 도달 확률이 양쪽 모두 1이다. 비교에 쓴 반응식에서 별도 오식을 확인하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원문의 60분 전체에서 억제가 유지되는지, 혼합 이합체의 인산화 기여까지 포함한 신호와 평균 대기시간의 순서를 판정하는 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1606.07269",
+    "upstream_url": "https://arxiv.org/abs/1606.07269",
+    "note": "VEGFR2 동종 이합체의 인산화 수를 기준으로 하면 가능한 모든 양의 문턱에서 충분히 짧은 시간의 도달 확률은 경쟁 수용체가 있을 때 엄격히 낮다. 가역 모형에서는 장기 도달 확률이 양쪽 모두 1이다. 비교에 쓴 반응식에서 별도 오식을 확인하지 않았다. 원문의 60분 전체에서 억제가 유지되는지, 혼합 이합체의 인산화 기여까지 포함한 신호와 평균 대기시간의 순서를 판정하는 문제가 남는다. docs/TrackB85Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Martin Lopez-Garcia et al. (2016), Stochastic models of the binding kinetics of VEGF-A to VEGFR1 and VEGFR2 in endothelial cells, arXiv:1606.07269",
+      "authors": [
+        "Martin Lopez-Garcia",
+        "Maria Nowicka",
+        "Claus Bendtsen",
+        "Grant Lythe",
+        "Sreenivasan Ponnambalam",
+        "Carmen Molina-Paris"
+      ],
+      "year": 2016,
+      "doi": null,
+      "arxiv": "1606.07269",
+      "url": "https://arxiv.org/abs/1606.07269",
+      "target_ref": "arXiv:1606.07269 (q-bio.BM, q-bio.SC)"
+    },
+    "original_question": "This result is consistent with the conjectured role of VEGFR1 as a decoy receptor, that prevents VEGF-A binding to VEGFR2, and thus, VEGFR2 attaining suitable phosphorylation levels.",
+    "original_statement": "In this paper, we introduce four stochastic mathematical models to study the binding kinetics of vascular endothelial growth factor VEGF-A to VEGFR1 and VEGFR2, and phosphorylation. The first two of our models only consider VEGFR2, which allows us to introduce new stochastic descriptors making use of a matrix-analytic approach.",
+    "location": "arXiv:1606.07269 · Models 1, 2, 3.1, 3.2, reaction matrices, kinetic rate tables and Results",
+    "scope": "초기 결합체 0, 즉시 및 지연 인산화, VEGFR2 232개, VEGFR1 0·64·72·80개, 리간드 23·58·116개에서 모든 가능한 신호 문턱, 60분과 장기 극한을 구분한다.",
+    "original_record_sha256": "d08e855b810254c51c16dac8899bfb7823c063d59798bb857fdd561f0c244577",
+    "full_text": "https://arxiv.org/abs/1606.07269",
+    "source_sha256": "24ce561d14495a73b66404105121e0c47ae8e34bfce11ff97e05a1742ca5dac6",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://openalex.org/W2467625204",
+      "provider": "OpenAlex"
+    },
+    "analysis": "docs/TrackB85Analysis_v1.0.0.md",
+    "remaining": "원문의 60분 전체에서 억제가 유지되는지, 혼합 이합체의 인산화 기여까지 포함한 신호와 평균 대기시간의 순서를 판정하는 문제가 남는다.",
+    "formal_scope": "남은 결합 수에 대한 곱셈 귀납법과 고갈 경계, 각 삽입 위치의 손실식 및 엄격한 부호와 유한합, 첫 문턱의 즉시·지연 두 계수.",
+    "certificate_scope": "세 수용체 수와 세 리간드 수에서 첫 문턱의 부호 및 수용량, 두 모형의 계수, 결합 손실의 곱셈.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "모든 결합체가 0일 때 동종 인산화 이합체 P₂가 처음 N개가 되는 사건을 흡수시킨다. 수용체 수 r=232, 경쟁자 수 n, 리간드 수 L에서 1≤N≤min(⌊r/2⌋,L)로 둔다. 유한 생성행렬 Q에 대해 시각 t까지의 도달 확률은 exp(tQ)의 흡수 열 합이다. 최초의 양의 항은 즉시 모형 m=2N, 지연 모형 m=3N차다. 각 P₂에 단량체 결합, 동종 이합체화, 지연 시 추가 인산화가 각각 필요하며 이 순서를 N번 반복하는 양의 경로가 존재한다. 가장 짧은 경로는 두 비교군에서 가중치 w가 같다. m+1차에서 공통 전이는 상쇄된다. 혼합 이합체 형성은 단량체 하나를 전용하거나 별도 경쟁 결합을 먼저 요구하므로 한 걸음만 추가해서는 목표에 못 간다. 따라서 각 최단 경로의 흡수 전 위치마다 경쟁 단량체 생성 한 번과 대각 성분 변화만 비교하면 된다. 그 위치의 남은 결합 횟수 j, 자유 리간드 l, 기존 VEGFR2 단량체 수 M, A=2α₁₊n, D=β₂₁₊n을 쓴다. 경쟁 단량체가 생기면 이후 j번의 결합률 곱은 l>0에서 (l−j)/l배이고 나머지 최단 전이는 그대로다. 대각 변화는 −Al−DM이므로 두 효과의 합은 −w(Aj+DM)이다. l=0이면 j=0이고 대각의 −DM만 남는다. n>0에서 첫 위치 j=N이므로 각 경로의 합이 음수다. 이를 (m+1)!로 나눈 값이 두 확률 차의 첫 비영 계수다. 유한한 모든 조건에 공통인 양의 짧은 구간이 존재한다. N=0이면 두 확률은 1이며 용량 밖에서는 0이다. 역반응을 통해 모든 도달 가능 상태에서 빈 상태를 거쳐 목표로 가는 양의 경로가 있다. 고정 시간 내 성공확률의 상태별 최솟값 ε>0을 취하면 k구간 실패 확률은 (1−ε)ᵏ 이하이다. 이 장기 결론은 특정 시각의 점유 확률과 구별한다."
+  }
+}

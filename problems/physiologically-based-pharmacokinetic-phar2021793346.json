@@ -1,0 +1,150 @@
+{
+  "id": "physiologically-based-pharmacokinetic-phar2021793346",
+  "title": "Physiologically Based Pharmacokinetic Modeling in Pregnant Women Suggests Minor Decrease in Maternal Exposure to Olanzapine",
+  "title_ko": "임신 시기별 올란자핀 노출 변화와 표의 오차",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Liang Zheng et al. (2021), Physiologically Based Pharmacokinetic Modeling in Pregnant Women Suggests Minor Decrease in Maternal Exposure to Olanzapine, Frontiers in pharmacology",
+    "authors": [
+      "Liang Zheng",
+      "Hongyi Yang",
+      "André Dallmann",
+      "Xuehua Jiang",
+      "Ling Wang"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fphar.2021.793346",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2021.793346",
+    "target_ref": "Frontiers in pharmacology · PMID:35126130 · PMC8807508 · Eqs. (1)–(9), Tables 4–6 and Fig. 6"
+  },
+  "biological_context": "Pregnancy is accompanied by significant physiological changes that might affect the in vivo drug disposition. Olanzapine is prescribed to pregnant women with schizophrenia, while its pharmacokinetics during pregnancy remains unclear.",
+  "biological_context_ko": "표 5의 첫 시기 노출량과 반감기 변화율은 표시값에서 각각 약 −13.86%와 −0.61%다. 표에 적힌 −11.5%와 +0.31%는 해당 평균값의 반올림 오차로 설명되지 않는다.",
+  "mathematical_statement": "Olanzapine is prescribed to pregnant women with schizophrenia, while its pharmacokinetics during pregnancy remains unclear.",
+  "equations": [
+    "GMFE=10^(Σᵢ abs(log₁₀(predᵢ/obsᵢ))/n)"
+  ],
+  "open_question": "Olanzapine is prescribed to pregnant women with schizophrenia, while its pharmacokinetics during pregnancy remains unclear.",
+  "open_question_ko": "임신 시기별 모형 예측 농도, 하루 노출량과 반감기는 기준치와 얼마나 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "표 5 첫 시기의 하루 노출량 562.9와 출산 후 653.5는 양수이며 비교 구간 안에 있다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GestationExposureIntervals.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GestationExposureIntervals.lean"
+    ],
+    "certificate_script": "certificates/physiologically-based-pharmacokinetic-phar2021793346/verify.py",
+    "certificate_json": "certificates/physiologically-based-pharmacokinetic-phar2021793346/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Olanzapine is prescribed to pregnant women with schizophrenia, while its pharmacokinetics during pregnancy remains unclear.",
+      "label_ko": "임신 시기별 모형 예측 농도, 하루 노출량과 반감기는 기준치와 얼마나 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "표 5의 첫 시기 노출량과 반감기 변화율은 표시값에서 각각 약 −13.86%와 −0.61%다. 표에 적힌 −11.5%와 +0.31%는 해당 평균값의 반올림 오차로 설명되지 않는다. 임신 중 효소 활성·단백 결합의 개인차가 각 관측치에 준 영향과 실제 시기별 약물동태를 이 모형의 요약표만으로 확정할 수 없다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "GestationExposureIntervals",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GestationExposureIntervals.lean",
+      "note": "표 5의 아홉 쌍에 대한 교차곱, 반올림 구간 내 비율 상하한, 첫 시기의 두 변화율에 대한 반례 및 보정값, 후기 최저농도 예외."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physiologically-based-pharmacokinetic-phar2021793346/verify.py",
+      "note": "표 4의 열별 10쌍에서 구한 기하평균 배수 오차의 유리수 구간, 표 5의 세 시기별 네 열 범위 및 표 6 수치."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "표 5의 첫 시기 노출량과 반감기 변화율은 표시값에서 각각 약 −13.86%와 −0.61%다. 표에 적힌 −11.5%와 +0.31%는 해당 평균값의 반올림 오차로 설명되지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "임신 중 효소 활성·단백 결합의 개인차가 각 관측치에 준 영향과 실제 시기별 약물동태를 이 모형의 요약표만으로 확정할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2021.793346",
+    "upstream_url": "https://doi.org/10.3389/fphar.2021.793346",
+    "note": "표 5의 첫 시기 노출량과 반감기 변화율은 표시값에서 각각 약 −13.86%와 −0.61%다. 표에 적힌 −11.5%와 +0.31%는 해당 평균값의 반올림 오차로 설명되지 않는다. 임신 중 효소 활성·단백 결합의 개인차가 각 관측치에 준 영향과 실제 시기별 약물동태를 이 모형의 요약표만으로 확정할 수 없다. docs/TrackB85Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Liang Zheng et al. (2021), Physiologically Based Pharmacokinetic Modeling in Pregnant Women Suggests Minor Decrease in Maternal Exposure to Olanzapine, Frontiers in pharmacology",
+      "authors": [
+        "Liang Zheng",
+        "Hongyi Yang",
+        "André Dallmann",
+        "Xuehua Jiang",
+        "Ling Wang"
+      ],
+      "year": 2021,
+      "doi": "10.3389/fphar.2021.793346",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2021.793346",
+      "target_ref": "Frontiers in pharmacology · PMID:35126130"
+    },
+    "original_question": "Olanzapine is prescribed to pregnant women with schizophrenia, while its pharmacokinetics during pregnancy remains unclear.",
+    "original_statement": "Olanzapine is prescribed to pregnant women with schizophrenia, while its pharmacokinetics during pregnancy remains unclear.",
+    "location": "PMC8807508 · Eqs. (1)–(9), Tables 4–6 and Fig. 6",
+    "scope": "임신 6·20·34주, 출산 후 기준값, 총 노출·정점·반감기·청소율·최저농도와 모형 입력 및 실제 관측의 구별을 보존한다.",
+    "original_record_sha256": "f61516719769663d92b54452e6aad1a8280d3aef0d456ac220003de8d530f752",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8807508/",
+    "source_sha256": "c5889b36799a043d1531a266d0995476fdf597686709aeace3912a88022ebe3f",
+    "impact": {
+      "citations": 18,
+      "rcr": 2.2373081403412804,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35126130"
+    },
+    "analysis": "docs/TrackB85Analysis_v1.0.0.md",
+    "remaining": "임신 중 효소 활성·단백 결합의 개인차가 각 관측치에 준 영향과 실제 시기별 약물동태를 이 모형의 요약표만으로 확정할 수 없다.",
+    "formal_scope": "표 5의 아홉 쌍에 대한 교차곱, 반올림 구간 내 비율 상하한, 첫 시기의 두 변화율에 대한 반례 및 보정값, 후기 최저농도 예외.",
+    "certificate_scope": "표 4의 열별 10쌍에서 구한 기하평균 배수 오차의 유리수 구간, 표 5의 세 시기별 네 열 범위 및 표 6 수치.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (4)의 기하평균 배수 오차(geometric mean fold error, GMFE)는 양수인 각 예측·관측 쌍에 대해 두 방향 비의 최댓값을 곱하고 10제곱근을 취한 값이다. 표시값으로 구한 세 구간은 순서대로 [1.139,1.140), [1.087,1.088), [1.447,1.448)이다. 마지막 값과 표 4의 1.44 차이는 원자료 정밀도를 모르는 상태에서 오식으로 단정하지 않았다. 표 5의 한 자리 소수를 10배한 정수 a와 기준 b에 대해 참비율은 (2a−1)/(2b+1) 이상 (2a+1)/(2b−1) 이하이다. 세 시기의 정점·투약 간격 노출량·반감기는 이 구간 전체에서 출산 후 값의 72%보다 크고 128%보다 작다. 변화율은 100(a/b−1)이고 첫 노출량은 최대도 −13% 미만이며 반감기는 최대도 감소다. 겉보기 청소율은 세 시기 모두 증가한다. 표 6 최저농도 16.2 대 22.6은 −28.32%로 정점과 다른 지표다. 수치는 논문이 설정한 가상 노출 조건에서만 비교했다."
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "semimechanistic-modeling-copeptin-aldo-01002psp412891",
+  "title": "Semimechanistic modeling of copeptin and aldosterone kinetics and dynamics in response to rehydration treatment for diabetic ketoacidosis in children",
+  "title_ko": "수액 치료 중 두 호르몬 반응의 시차",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Marije E Otto et al. (2023), Semimechanistic modeling of copeptin and aldosterone kinetics and dynamics in response to rehydration treatment for diabetic ketoacidosis in children, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Marije E Otto",
+      "Marie-Anne Burckhardt",
+      "Gabor Szinnai",
+      "Marc Pfister",
+      "Verena Gotta"
+    ],
+    "year": 2023,
+    "doi": "10.1002/psp4.12891",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12891",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:36510706 · PMC9931437 · Eqs. (1)–(7), Fig. 1, copeptin and aldosterone turnover models"
+  },
+  "biological_context": "Diabetic ketoacidosis (DKA), a frequent complication of type 1 diabetes (T1D), is characterized by hyperosmolar hypovolemia. The response of water-regulating hormones arginine vasopressin (AVP; antidiuretic hormone) and aldosterone to DKA treatment in children is not well understood, although they may have potential as future diagnostic, prognostic, and/or treatment monitoring markers in diabetic patients.",
+  "biological_context_ko": "상류 신호를 추가하면 초기 기울기가 0인 지연이 생긴다. 두 속도를 맞바꾸어도 정규화된 응답은 같아 단독 출력으로 각 속도의 생리적 역할을 정할 수 없다. 해당 식에서 별도 부호 오류는 확인되지 않았다.",
+  "mathematical_statement": "The response of water-regulating hormones arginine vasopressin (AVP; antidiuretic hormone) and aldosterone to DKA treatment in children is not well understood, although they may have potential as future diagnostic, prognostic, and/or treatment monitoring markers in diabetic patients.",
+  "equations": [
+    "x′=kᵢₙ exp(β·IDV)−kₒᵤₜ x"
+  ],
+  "open_question": "The response of water-regulating hormones arginine vasopressin (AVP; antidiuretic hormone) and aldosterone to DKA treatment in children is not well understood, although they may have potential as future diagnostic, prognostic, and/or treatment monitoring markers in diabetic patients.",
+  "open_question_ko": "체액 손실과 삼투압이 바뀔 때 두 호르몬의 반응과 지연을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 속도 1과 2에서 단위 계단 응답의 초기값은 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TurnoverLagResolution.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TurnoverLagResolution.lean"
+    ],
+    "certificate_script": "certificates/semimechanistic-modeling-copeptin-aldo-01002psp412891/verify.py",
+    "certificate_json": "certificates/semimechanistic-modeling-copeptin-aldo-01002psp412891/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The response of water-regulating hormones arginine vasopressin (AVP; antidiuretic hormone) and aldosterone to DKA treatment in children is not well understood, although they may have potential as future diagnostic, prognostic, and/or treatment monitoring markers in diabetic patients.",
+      "label_ko": "체액 손실과 삼투압이 바뀔 때 두 호르몬의 반응과 지연을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "상류 신호를 추가하면 초기 기울기가 0인 지연이 생긴다. 두 속도를 맞바꾸어도 정규화된 응답은 같아 단독 출력으로 각 속도의 생리적 역할을 정할 수 없다. 해당 식에서 별도 부호 오류는 확인되지 않았다. 72시간의 개인별 시변 삼투압과 체액 손실에서 두 호르몬 반응을 동시에 복원하고 실제 모니터링 성능을 정하는 분기가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TurnoverLagResolution",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TurnoverLagResolution.lean",
+      "note": "기준점·분비량 변환과 두 배 증가 조건, 두 단계 교환 대칭, 서로 다른 속도 및 같은 속도에서의 지연 부등식, 미분식의 대수적 환원."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/semimechanistic-modeling-copeptin-aldo-01002psp412891/verify.py",
+      "note": "단일 단계 초기값 문제, 농도 단위의 배율 모호성, 두 단계 응답의 미분·초기 곡률과 속도 일치 극한."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB85Analysis_v1.0.0.md",
+      "note": "상류 신호를 추가하면 초기 기울기가 0인 지연이 생긴다. 두 속도를 맞바꾸어도 정규화된 응답은 같아 단독 출력으로 각 속도의 생리적 역할을 정할 수 없다. 해당 식에서 별도 부호 오류는 확인되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "72시간의 개인별 시변 삼투압과 체액 손실에서 두 호르몬 반응을 동시에 복원하고 실제 모니터링 성능을 정하는 분기가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.12891",
+    "upstream_url": "https://doi.org/10.1002/psp4.12891",
+    "note": "상류 신호를 추가하면 초기 기울기가 0인 지연이 생긴다. 두 속도를 맞바꾸어도 정규화된 응답은 같아 단독 출력으로 각 속도의 생리적 역할을 정할 수 없다. 해당 식에서 별도 부호 오류는 확인되지 않았다. 72시간의 개인별 시변 삼투압과 체액 손실에서 두 호르몬 반응을 동시에 복원하고 실제 모니터링 성능을 정하는 분기가 남는다. docs/TrackB85Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Marije E Otto et al. (2023), Semimechanistic modeling of copeptin and aldosterone kinetics and dynamics in response to rehydration treatment for diabetic ketoacidosis in children, CPT: pharmacometrics & systems pharmacology",
+      "authors": [
+        "Marije E Otto",
+        "Marie-Anne Burckhardt",
+        "Gabor Szinnai",
+        "Marc Pfister",
+        "Verena Gotta"
+      ],
+      "year": 2023,
+      "doi": "10.1002/psp4.12891",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/psp4.12891",
+      "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:36510706"
+    },
+    "original_question": "The response of water-regulating hormones arginine vasopressin (AVP; antidiuretic hormone) and aldosterone to DKA treatment in children is not well understood, although they may have potential as future diagnostic, prognostic, and/or treatment monitoring markers in diabetic patients.",
+    "original_statement": "The response of water-regulating hormones arginine vasopressin (AVP; antidiuretic hormone) and aldosterone to DKA treatment in children is not well understood, although they may have potential as future diagnostic, prognostic, and/or treatment monitoring markers in diabetic patients.",
+    "location": "PMC9931437 · Eqs. (1)–(7), Fig. 1, copeptin and aldosterone turnover models",
+    "scope": "첫 72시간, 단일·이중 회전 모형, 기준 삼투압 및 분비량의 개인차, 고정·미지 반감기와 같은 속도인 경우를 다룬다.",
+    "original_record_sha256": "613336effbc26042abf57805c4009fe3657a9c5e9f889c6bc97da84349e6b015",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9931437/",
+    "source_sha256": "296f0dceed04dabf6f8ec546a2932dab1d29e42ea68255cf13e107d57b3c4cd5",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.3435151084070141,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36510706"
+    },
+    "analysis": "docs/TrackB85Analysis_v1.0.0.md",
+    "remaining": "72시간의 개인별 시변 삼투압과 체액 손실에서 두 호르몬 반응을 동시에 복원하고 실제 모니터링 성능을 정하는 분기가 남는다.",
+    "formal_scope": "기준점·분비량 변환과 두 배 증가 조건, 두 단계 교환 대칭, 서로 다른 속도 및 같은 속도에서의 지연 부등식, 미분식의 대수적 환원.",
+    "certificate_scope": "단일 단계 초기값 문제, 농도 단위의 배율 모호성, 두 단계 응답의 미분·초기 곡률과 속도 일치 극한.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 (2)–(7)에서 일정한 입력 k에 대해 x(t)=k/a+(x₀−k/a)exp(−at), C=x/V이다. x₀,k,V를 동시에 양수 배율만큼 바꿔도 C는 같다. 자극 z−r가 들어가는 지수식에서는 r에 δ를 더하고 k에 exp(βδ)를 곱해도 입력 자체가 같다. β>0이면 두 배 증가에 필요한 차이는 log(2)/β이다. 표 1의 세 기울기에서는 각각 약 10.36, 15.20, 15.04 mOsm/kg이다. 표 2의 알도스테론 반감기 1.4시간은 고정값이고 상류 신호 반감기 추정치는 14.8 및 15.7시간이다. 평형에서 분비 입력의 단위 계단 변화에 대한 직렬 두 단계의 정규화된 응답은 H=1−(b exp(−at)−a exp(−bt))/(b−a)이다. a,b>0을 교환해도 같고 a=b이면 1−(1+at)exp(−at)이다. H′(0)=0, H″(0)=ab이고 t>0이면 H′=ab(exp(−at)−exp(−bt))/(b−a)>0, 같은 속도면 a²t exp(−at)>0이다. 단일 단계 1−exp(−at)에서 H를 빼면 a(exp(−at)−exp(−bt))/(b−a)>0이며 같은 속도도 양수다. 두 응답 모두 1에 수렴한다. 실제 체액 손실률은 식 (1)에서 0 아래를 잘라내며 계단 입력은 지연을 분리하기 위한 모형 시험이다."
+  }
+}
