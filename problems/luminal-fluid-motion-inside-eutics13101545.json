@@ -1,0 +1,123 @@
+{
+  "id": "luminal-fluid-motion-inside-eutics13101545",
+  "title": "Luminal Fluid Motion Inside an In Vitro Dissolution Model of the Human Ascending Colon Assessed Using Magnetic Resonance Imaging",
+  "title_ko": "대장 약물 용출 모형에서 영상 변동과 유속의 차이",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Connor O'Farrell et al. (2021), Luminal Fluid Motion Inside an In Vitro Dissolution Model of the Human Ascending Colon Assessed Using Magnetic Resonance Imaging, Pharmaceutics",
+    "authors": [
+      "Connor O'Farrell",
+      "Caroline L Hoad",
+      "Konstantinos Stamatopoulos",
+      "Luca Marciani",
+      "Sarah Sulaiman"
+    ],
+    "year": 2021,
+    "doi": "10.3390/pharmaceutics13101545",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/pharmaceutics13101545",
+    "target_ref": "Pharmaceutics · PMID:34683837 · PMC8538555 · MRI Eqs. (1)–(2), Table 2, 100 frames · Europe PMC 인용 6회"
+  },
+  "biological_context": "Knowledge of luminal flow inside the human colon remains elusive, despite its importance for the design of new colon-targeted drug delivery systems and physiologically relevant in silico models of dissolution mechanics within the colon. This study uses magnetic resonance imaging (MRI) techniques to visualise, measure and differentiate between different motility patterns within an anatomically representative in vitro dissolution model of the human…",
+  "biological_context_ko": "양의 평균 신호와 시간 간격에서 영상 변동계수와 유속의 관계, 두 파동 속도·두 부피·두 점도의 차이 및 실제 장내 운동을 구분한다.",
+  "mathematical_statement": "Knowledge of luminal flow inside the human colon remains elusive, despite its importance for the design of new colon-targeted drug delivery systems and physiologically relevant in silico models of dissolution mechanics within the colon.",
+  "equations": [
+    "CoV=100 STDEVR/MIR",
+    "ux=Δx/Δt"
+  ],
+  "open_question": "Knowledge of luminal flow inside the human colon remains elusive, despite its importance for the design of new colon-targeted drug delivery systems and physiologically relevant in silico models of dissolution mechanics within the colon.",
+  "open_question_ko": "양의 평균 신호와 시간 간격에서 영상 변동계수와 유속의 관계, 두 파동 속도·두 부피·두 점도의 차이 및 실제 장내 운동을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "covR 1 2=50"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColonDissolutionContrast.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColonDissolutionContrast.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/luminal-fluid-motion-inside-eutics13101545/verify.py",
+    "certificate_json": "certificates/luminal-fluid-motion-inside-eutics13101545/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Knowledge of luminal flow inside the human colon remains elusive, despite its importance for the design of new colon-targeted drug delivery systems and physiologically relevant in silico models of dissolution mechanics within the colon.",
+      "label_ko": "대장 약물 용출 모형에서 영상 변동과 유속의 차이",
+      "note": "빠른 파동의 변동계수는 네 조건 모두 크다. 부피를 늘리면 빠른 저점도 조건만 37.29%에서 37.42%로 증가하며 나머지는 감소한다. 부피의 일률적 감소 효과를 가정할 수 없다.",
+      "artifact": "docs/TrackB119ColonDissolutionContrast_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "영상 이득과 바탕 신호의 서로 다른 효과, 변위 방향 반전, 표 2에서 부피 효과의 부호가 바뀌는 조건을 증명했다.",
+      "note": "영상 이득과 바탕 신호의 서로 다른 효과, 변위 방향 반전, 표 2에서 부피 효과의 부호가 바뀌는 조건을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/ColonDissolutionContrast.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "여덟 값을 유리수로 대조하고 파동 속도·점도·부피별 짝 비교 및 순서가 반대인 100프레임의 평균과 분산을 검산했다.",
+      "note": "여덟 값을 유리수로 대조하고 파동 속도·점도·부피별 짝 비교 및 순서가 반대인 100프레임의 평균과 분산을 검산했다.",
+      "artifact": "certificates/luminal-fluid-motion-inside-eutics13101545/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "평균과 표준편차가 모두 이득 g>0배가 되면 CoV는 보존된다. 표준편차가 양수일 때 일정한 양의 배경을 더하면 평균만 증가해 CoV는 줄어든다. 평균이 0이면 정의되지 않는다. 영상을 시간 역순으로 두면 복셀별 평균과 표준편차는 바뀌지 않는다. 그러나 태그의 시작과 끝을 바꾸면 같은 양의 시간 간격에서 식 (2)의 속도는 부호가 반대다. 따라서 CoV로 속도의 방향을 복원할 수 없다.",
+      "note": "평균과 표준편차가 모두 이득 g>0배가 되면 CoV는 보존된다. 표준편차가 양수일 때 일정한 양의 배경을 더하면 평균만 증가해 CoV는 줄어든다. 평균이 0이면 정의되지 않는다. 영상을 시간 역순으로 두면 복셀별 평균과 표준편차는 바뀌지 않는다. 그러나 태그의 시작과 끝을 바꾸면 같은 양의 시간 간격에서 식 (2)의 속도는 부호가 반대다. 따라서 CoV로 속도의 방향을 복원할 수 없다.",
+      "artifact": "docs/TrackB119ColonDissolutionContrast_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실제 상행결장 안의 공간별 순수송, 약물 용출과의 정량적 연결, 관측 오차의 추정은 남는다.",
+      "note": "실제 상행결장 안의 공간별 순수송, 약물 용출과의 정량적 연결, 관측 오차의 추정은 남는다.",
+      "artifact": "docs/TrackB119ColonDissolutionContrast_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/pharmaceutics13101545",
+    "upstream_url": "https://doi.org/10.3390/pharmaceutics13101545",
+    "note": "빠른 파동의 변동계수는 네 조건 모두 크다. 부피를 늘리면 빠른 저점도 조건만 37.29%에서 37.42%로 증가하며 나머지는 감소한다. 부피의 일률적 감소 효과를 가정할 수 없다. docs/TrackB119ColonDissolutionContrast_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "195e64894d8cec746e179559a1e4660c405c56307309b41240049b8529a596c0",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8538555.1/PMC8538555.1.xml",
+    "frozen_scope": "양의 평균 신호와 시간 간격에서 영상 변동계수와 유속의 관계, 두 파동 속도·두 부피·두 점도의 차이 및 실제 장내 운동을 구분한다.",
+    "original_status": "open",
+    "finding": "빠른 파동의 변동계수는 네 조건 모두 크다. 부피를 늘리면 빠른 저점도 조건만 37.29%에서 37.42%로 증가하며 나머지는 감소한다. 부피의 일률적 감소 효과를 가정할 수 없다.",
+    "metric": "Europe PMC",
+    "citations": 6
+  }
+}

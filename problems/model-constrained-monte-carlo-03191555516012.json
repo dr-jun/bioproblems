@@ -1,0 +1,122 @@
+{
+  "id": "model-constrained-monte-carlo-03191555516012",
+  "title": "A model-constrained Monte Carlo method for blind arterial input function estimation in dynamic contrast-enhanced MRI: II. In vivo results",
+  "title_ko": "조직 조영제 농도로 동맥 입력을 역산할 때의 식별 한계",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Matthias C Schabel et al. (2010), A model-constrained Monte Carlo method for blind arterial input function estimation in dynamic contrast-enhanced MRI: II. In vivo results, Physics in medicine and biology",
+    "authors": [
+      "Matthias C Schabel",
+      "Edward V R DiBella",
+      "Randy L Jensen",
+      "Karen L Salzman"
+    ],
+    "year": 2010,
+    "doi": "10.1088/0031-9155/55/16/012",
+    "arxiv": null,
+    "url": "https://doi.org/10.1088/0031-9155/55/16/012",
+    "target_ref": "Physics in medicine and biology · PMID:20679695 · PMC3533373 · Eq. (1), MCBE tail normalization and Eqs. (2)–(3) · Europe PMC 인용 24회"
+  },
+  "biological_context": "Accurate quantification of pharmacokinetic model parameters in tracer kinetic imaging experiments requires correspondingly accurate determination of the arterial input function (AIF). Despite significant effort expended on methods of directly measuring patient-specific AIFs in modalities as diverse as dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI), dynamic positron emission tomography (PET), and perfusion computed tomography (CT),…",
+  "biological_context_ko": "정확한 연속 관측에서 조직별 양의 속도와 혈장 분율을 갖는 약동학식의 공통 척도 및 모양 식별과 실제 표본의 잡음·지연을 구분한다.",
+  "mathematical_statement": "Despite significant effort expended on methods of directly measuring patient-specific AIFs in modalities as diverse as dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI), dynamic positron emission tomography (PET), and perfusion computed tomography (CT), fundamental and technical difficulties have made consistent and…",
+  "equations": [
+    "Ct(t)=Ktrans Cp(t)∗exp(−kep t)+vp Cp(t)",
+    "MAD=median abs(Cmeas−Cfit)"
+  ],
+  "open_question": "Despite significant effort expended on methods of directly measuring patient-specific AIFs in modalities as diverse as dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI), dynamic positron emission tomography (PET), and perfusion computed tomography (CT), fundamental and technical difficulties have made consistent and…",
+  "open_question_ko": "정확한 연속 관측에서 조직별 양의 속도와 혈장 분율을 갖는 약동학식의 공통 척도 및 모양 식별과 실제 표본의 잡음·지연을 구분한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "tissue 2 3 (1/4) 4 = 7"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TracerBlindScale.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TracerBlindScale.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/model-constrained-monte-carlo-03191555516012/verify.py",
+    "certificate_json": "certificates/model-constrained-monte-carlo-03191555516012/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite significant effort expended on methods of directly measuring patient-specific AIFs in modalities as diverse as dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI), dynamic positron emission tomography (PET), and perfusion computed tomography (CT), fundamental and technical difficulties have made consistent and…",
+      "label_ko": "조직 조영제 농도로 동맥 입력을 역산할 때의 식별 한계",
+      "note": "입력의 말단 평균을 알면 척도만 고정된다. 논문에서 95%라고 설명한 5·95백분위수 사이는 명목 중앙 90%이다. 중앙 95%의 양끝은 2.5와 97.5다.",
+      "artifact": "docs/TrackB119TracerBlindScale_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "입력과 두 계수의 척도 불변성, 말단 평균의 보정 조건, 전달함수 인수분해와 공통 인수 식별, 서로 다른 입력 모양이 같은 관측을 만드는 예를 증명했다.",
+      "note": "입력과 두 계수의 척도 불변성, 말단 평균의 보정 조건, 전달함수 인수분해와 공통 인수 식별, 서로 다른 입력 모양이 같은 관측을 만드는 예를 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/TracerBlindScale.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "세 조직의 비에서 극점·영점을 복원하고 공통 전달함수의 모호성을 검산했다. 제곱오차가 줄어도 절대오차 중앙값은 늘 수 있다.",
+      "note": "세 조직의 비에서 극점·영점을 복원하고 공통 전달함수의 모호성을 검산했다. 제곱오차가 줄어도 절대오차 중앙값은 늘 수 있다.",
+      "artifact": "certificates/model-constrained-monte-carlo-03191555516012/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "식 (1)에서 Cp를 a>0배, K와 v를 1/a배로 바꾸면 합성곱과 혈장 항이 모두 그대로다. 말단 열 점의 평균 m이 양수이면 외부 평균 y에 맞는 척도는 y/m이다. m=0이면 y>0에 맞출 수 없다.",
+      "note": "식 (1)에서 Cp를 a>0배, K와 v를 1/a배로 바꾸면 합성곱과 혈장 항이 모두 그대로다. 말단 열 점의 평균 m이 양수이면 외부 평균 y에 맞는 척도는 y/m이다. m=0이면 y>0에 맞출 수 없다.",
+      "artifact": "docs/TrackB119TracerBlindScale_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "유한 시간 자료, 순환 지연, 잡음과 미지의 환자별 입력에서 실제 알고리즘의 오차와 수렴을 보이는 과제가 남는다.",
+      "note": "유한 시간 자료, 순환 지연, 잡음과 미지의 환자별 입력에서 실제 알고리즘의 오차와 수렴을 보이는 과제가 남는다.",
+      "artifact": "docs/TrackB119TracerBlindScale_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1088/0031-9155/55/16/012",
+    "upstream_url": "https://doi.org/10.1088/0031-9155/55/16/012",
+    "note": "입력의 말단 평균을 알면 척도만 고정된다. 논문에서 95%라고 설명한 5·95백분위수 사이는 명목 중앙 90%이다. 중앙 95%의 양끝은 2.5와 97.5다. docs/TrackB119TracerBlindScale_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "bfd48b8d2829cf7936e1601d295c0795f54ba2708ebeb781c22548e2fad324bc",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3533373.1/PMC3533373.1.xml",
+    "frozen_scope": "정확한 연속 관측에서 조직별 양의 속도와 혈장 분율을 갖는 약동학식의 공통 척도 및 모양 식별과 실제 표본의 잡음·지연을 구분한다.",
+    "original_status": "open",
+    "finding": "입력의 말단 평균을 알면 척도만 고정된다. 논문에서 95%라고 설명한 5·95백분위수 사이는 명목 중앙 90%이다. 중앙 95%의 양끝은 2.5와 97.5다.",
+    "metric": "Europe PMC",
+    "citations": 24
+  }
+}

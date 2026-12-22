@@ -1,0 +1,126 @@
+{
+  "id": "population-pk-pd-model-01002psp412966",
+  "title": "Population PK/PD model of tacrolimus for exploring the relationship between accumulated exposure and quantitative scores in myasthenia gravis patients",
+  "title_ko": "타크로리무스 누적 노출과 근무력증 점수의 역산",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Di Chen et al. (2023), Population PK/PD model of tacrolimus for exploring the relationship between accumulated exposure and quantitative scores in myasthenia gravis patients, CPT: pharmacometrics & systems pharmacology",
+    "authors": [
+      "Di Chen",
+      "Qingyu Yao",
+      "Wenjun Chen",
+      "Jian Yin",
+      "Shifang Hou"
+    ],
+    "year": 2023,
+    "doi": "10.1002/psp4.12966",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/psp4.12966",
+    "target_ref": "CPT: pharmacometrics & systems pharmacology · PMID:37060188 · PMC10349186 · PK/PD Eqs. (5)–(9), EMAX fixed to 1 · Europe PMC 인용 6회"
+  },
+  "biological_context": "Tacrolimus is an important immunosuppressant used in the treatment of myasthenia gravis (MG). However, the population pharmacokinetic (PK) characteristics together with the exposure-response of tacrolimus in the treatment of MG remain largely unknown.",
+  "biological_context_ko": "양의 기저 점수와 반효과 노출, 음이 아닌 누적 노출에서 반응률과 역함수, 유전자형에 따른 노출의 차이 및 집단 추정의 한계를 검토한다.",
+  "mathematical_statement": "However, the population pharmacokinetic (PK) characteristics together with the exposure-response of tacrolimus in the treatment of MG remain largely unknown.",
+  "equations": [
+    "TS=TS₀(1−Emax A/(K+A))",
+    "RTS=100(TS₀−TS)/TS₀",
+    "CL/F=15.7 or 15.7×2.05"
+  ],
+  "open_question": "However, the population pharmacokinetic (PK) characteristics together with the exposure-response of tacrolimus in the treatment of MG remain largely unknown.",
+  "open_question_ko": "양의 기저 점수와 반효과 노출, 음이 아닌 누적 노출에서 반응률과 역함수, 유전자형에 따른 노출의 차이 및 집단 추정의 한계를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "fraction 1 17 17 = 1/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TacrolimusResponseCurve.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TacrolimusResponseCurve.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/population-pk-pd-model-01002psp412966/verify.py",
+    "certificate_json": "certificates/population-pk-pd-model-01002psp412966/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the population pharmacokinetic (PK) characteristics together with the exposure-response of tacrolimus in the treatment of MG remain largely unknown.",
+      "label_ko": "타크로리무스 누적 노출과 근무력증 점수의 역산",
+      "note": "식 (5)–(8)의 괄호와 백분율은 일치한다. 최대효과 1은 고정 가정이다. 한 노출에서 최대효과와 반효과 노출을 동시에 정할 수 없다.",
+      "artifact": "docs/TrackB119TacrolimusResponseCurve_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "기저 점수가 지워지는 상대효과식, 유한 노출의 반응 범위와 역산 조건, 최대효과를 풀었을 때 서로 다른 두 양의 관측의 유일성을 증명했다.",
+      "note": "기저 점수가 지워지는 상대효과식, 유한 노출의 반응 범위와 역산 조건, 최대효과를 풀었을 때 서로 다른 두 양의 관측의 유일성을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/TacrolimusResponseCurve.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "용량 반응의 기울기와 곡률, 반응률 25·50·75% 역산, 표의 겉보기 청소율 배수와 고정 노출비를 확인했다.",
+      "note": "용량 반응의 기울기와 곡률, 반응률 25·50·75% 역산, 표의 겉보기 청소율 배수와 고정 노출비를 확인했다.",
+      "artifact": "certificates/population-pk-pd-model-01002psp412966/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "A를 누적 노출, K를 반효과 노출, e를 최대효과라고 하면 반응 분율은 y=eA/(K+A)이다. e,K>0, A≥0에서 정확한 범위는 0≤y<e이고 역함수는 A=yK/(e−y)이다. 0은 무노출이며 상한은 무한 노출의 극한이다. e=1을 고정하고 y가 0과 1 사이이면 K=A(1−y)/y이다. 고정을 풀면 A=1에서 (e,K)=(1,3)과 (1/2,1)이 모두 1/4을 준다. 두 개의 서로 다른 양의 노출에서 두 곡선이 일치하면 교차곱을 뺀 결과로 e가 같고 이어 K가 같다.",
+      "note": "A를 누적 노출, K를 반효과 노출, e를 최대효과라고 하면 반응 분율은 y=eA/(K+A)이다. e,K>0, A≥0에서 정확한 범위는 0≤y<e이고 역함수는 A=yK/(e−y)이다. 0은 무노출이며 상한은 무한 노출의 극한이다. e=1을 고정하고 y가 0과 1 사이이면 K=A(1−y)/y이다. 고정을 풀면 A=1에서 (e,K)=(1,3)과 (1/2,1)이 모두 1/4을 준다. 두 개의 서로 다른 양의 노출에서 두 곡선이 일치하면 교차곱을 뺀 결과로 e가 같고 이어 K가 같다.",
+      "artifact": "docs/TrackB119TacrolimusResponseCurve_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "환자별 관측의 집단 분포, 공변량, 관측 및 개인 간 오차와 시간별 점수까지 포함한 원자료 추정은 남는다.",
+      "note": "환자별 관측의 집단 분포, 공변량, 관측 및 개인 간 오차와 시간별 점수까지 포함한 원자료 추정은 남는다.",
+      "artifact": "docs/TrackB119TacrolimusResponseCurve_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/psp4.12966",
+    "upstream_url": "https://doi.org/10.1002/psp4.12966",
+    "note": "식 (5)–(8)의 괄호와 백분율은 일치한다. 최대효과 1은 고정 가정이다. 한 노출에서 최대효과와 반효과 노출을 동시에 정할 수 없다. docs/TrackB119TacrolimusResponseCurve_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "f8f352e7afa57ce4e12d2d8259140332b8f7af30cb3a6115a33100caaf029590",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10349186.1/PMC10349186.1.xml",
+    "frozen_scope": "양의 기저 점수와 반효과 노출, 음이 아닌 누적 노출에서 반응률과 역함수, 유전자형에 따른 노출의 차이 및 집단 추정의 한계를 검토한다.",
+    "original_status": "open",
+    "finding": "식 (5)–(8)의 괄호와 백분율은 일치한다. 최대효과 1은 고정 가정이다. 한 노출에서 최대효과와 반효과 노출을 동시에 정할 수 없다.",
+    "metric": "Europe PMC",
+    "citations": 6
+  }
+}
