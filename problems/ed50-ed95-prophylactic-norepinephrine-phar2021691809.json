@@ -1,0 +1,146 @@
+{
+  "id": "ed50-ed95-prophylactic-norepinephrine-phar2021691809",
+  "title": "The ED50 and ED95 of Prophylactic Norepinephrine for Preventing Post-Spinal Hypotension During Cesarean Delivery Under Combined Spinal-Epidural Anesthesia: A Prospective Dose-Finding Study",
+  "title_ko": "노르에피네프린의 혈압 유지 반응곡선",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Wenping Xu et al. (2021), The ED50 and ED95 of Prophylactic Norepinephrine for Preventing Post-Spinal Hypotension During Cesarean Delivery Under Combined Spinal-Epidural Anesthesia: A Prospective Dose-Finding Study, Frontiers in pharmacolog",
+    "authors": [
+      "Wenping Xu",
+      "Dan Michael Drzymalski",
+      "Ling Ai",
+      "Hanqing Yao",
+      "Lin Liu"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fphar.2021.691809",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2021.691809",
+    "target_ref": "Frontiers in pharmacology · PMID:34322021 · PMC8312548 · Statistical Analysis, Results, Table 1, Fig. 2"
+  },
+  "biological_context": "Background: Hypotension commonly occurs with spinal anesthesia during cesarean delivery. Norepinephrine is an alternative to phenylephrine which can be used to prevent or treat hypotension, with better maintained cardiac output and less bradycardia.",
+  "biological_context_ko": "그림 2 설명의 ED90과 결과 본문의 ED95는 서로 다르다. 공개 빈도에 표준 선형 프로빗 모형을 적용하면 ED50은 약 0.03862, ED90은 0.08773, ED95는 0.10165 µg/kg/min이다.",
+  "mathematical_statement": "However, an appropriate initial prophylactic infusion dose of norepinephrine remains unclear.",
+  "equations": [
+    "Methods and Fig. 2. Probit regression on prevention counts. With d in µg/kg/min the untransformed-dose model is Φ⁻¹(p)=a+b(40d)."
+  ],
+  "open_question": "However, an appropriate initial prophylactic infusion dose of norepinephrine remains unclear.",
+  "open_question_ko": "논문의 다섯 주입속도와 혈압 유지 결과에서 초기 노르에피네프린의 유효 반응점을 어떻게 추정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기울기 1인 항등 연결함수 예에서 d=3/80은 반응 1/2를 만족한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PressorProbit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PressorProbit.lean"
+    ],
+    "certificate_script": "certificates/ed50-ed95-prophylactic-norepinephrine-phar2021691809/verify.py",
+    "certificate_json": "certificates/ed50-ed95-prophylactic-norepinephrine-phar2021691809/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, an appropriate initial prophylactic infusion dose of norepinephrine remains unclear.",
+      "label_ko": "논문의 다섯 주입속도와 혈압 유지 결과에서 초기 노르에피네프린의 유효 반응점을 어떻게 추정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800AAnalysis_v1.0.0.md",
+      "note": "그림 2 설명의 ED90과 결과 본문의 ED95는 서로 다르다. 공개 빈도에 표준 선형 프로빗 모형을 적용하면 ED50은 약 0.03862, ED90은 0.08773, ED95는 0.10165 µg/kg/min이다. 저자가 실제 사용한 프로빗 설정 또는 입력과 공개 집계의 차이, 과도한 혈압 상승을 포함한 임상적 적정성 기준에 따른 초기값은 미확정이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "저자가 실제 사용한 프로빗 설정 또는 입력과 공개 집계의 차이, 과도한 혈압 상승을 포함한 임상적 적정성 기준에 따른 초기값은 미확정이다."
+    },
+    {
+      "id": "formal20261222T1800A",
+      "parent": "root",
+      "label": "PressorProbit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PressorProbit.lean",
+      "note": "양의 기울기를 가진 엄격한 증가함수의 역산 공식과 두 분위수 순서, 같은 값에 두 확률을 부여하는 모순, 두 수준의 곡률 양성 및 보고값과의 구간 분리를 증명했다."
+    },
+    {
+      "id": "check20261222T1800A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/ed50-ed95-prophylactic-norepinephrine-phar2021691809/verify.py",
+      "note": "군당 20명에 대한 다섯 성공 수로 이항 최우추정 방정식의 해를 구간 산술로 둘러싸고 세 반응점을 검산했다."
+    },
+    {
+      "id": "analysis20261222T1800A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800AAnalysis_v1.0.0.md",
+      "note": "그림 2 설명의 ED90과 결과 본문의 ED95는 서로 다르다. 공개 빈도에 표준 선형 프로빗 모형을 적용하면 ED50은 약 0.03862, ED90은 0.08773, ED95는 0.10165 µg/kg/min이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2021.691809",
+    "upstream_url": "https://doi.org/10.3389/fphar.2021.691809",
+    "note": "그림 2 설명의 ED90과 결과 본문의 ED95는 서로 다르다. 공개 빈도에 표준 선형 프로빗 모형을 적용하면 ED50은 약 0.03862, ED90은 0.08773, ED95는 0.10165 µg/kg/min이다. docs/TrackB20261222T1800AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wenping Xu et al. (2021), The ED50 and ED95 of Prophylactic Norepinephrine for Preventing Post-Spinal Hypotension During Cesarean Delivery Under Combined Spinal-Epidural Anesthesia: A Prospective Dose-Finding Study, Frontiers in pharmacolog",
+      "authors": [
+        "Wenping Xu",
+        "Dan Michael Drzymalski",
+        "Ling Ai",
+        "Hanqing Yao",
+        "Lin Liu"
+      ],
+      "year": 2021,
+      "doi": "10.3389/fphar.2021.691809",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2021.691809",
+      "target_ref": "Frontiers in pharmacology · PMID:34322021"
+    },
+    "original_question": "However, an appropriate initial prophylactic infusion dose of norepinephrine remains unclear.",
+    "original_statement": "However, an appropriate initial prophylactic infusion dose of norepinephrine remains unclear.",
+    "location": "PMC8312548 · Statistical Analysis, Results, Table 1, Fig. 2",
+    "scope": "다섯 군의 100명에서 저혈압을 예방한 비율에 대한 프로빗 ED50·ED95를 구한다. 그림의 ED90 표기와 최적 초기 주입속도에 필요한 별도 임상 조건을 대조한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8312548/",
+    "source_sha256": "85be1341a7ba56661a2ea2a4b83992f5597c59d7d979820448b8bdb2e9b09f6b",
+    "impact": {
+      "citations": 14,
+      "url": "https://europepmc.org/article/MED/34322021"
+    },
+    "analysis": "docs/TrackB20261222T1800AAnalysis_v1.0.0.md",
+    "remaining": "저자가 실제 사용한 프로빗 설정 또는 입력과 공개 집계의 차이, 과도한 혈압 상승을 포함한 임상적 적정성 기준에 따른 초기값은 미확정이다.",
+    "formal_scope": "양의 기울기를 가진 엄격한 증가함수의 역산 공식과 두 분위수 순서, 같은 값에 두 확률을 부여하는 모순, 두 수준의 곡률 양성 및 보고값과의 구간 분리를 증명했다.",
+    "certificate_scope": "군당 20명에 대한 다섯 성공 수로 이항 최우추정 방정식의 해를 구간 산술로 둘러싸고 세 반응점을 검산했다.",
+    "study_type": "기존 연구에서 발견한 표기 불일치와 명시적 재적합에 대한 검증이다. 전체 질문은 부분 해결이다.",
+    "reasoning": "그림 2 설명의 ED90과 결과 본문의 ED95는 서로 다르다. 공개 빈도에 표준 선형 프로빗 모형을 적용하면 ED50은 약 0.03862, ED90은 0.08773, ED95는 0.10165 µg/kg/min이다."
+  }
+}

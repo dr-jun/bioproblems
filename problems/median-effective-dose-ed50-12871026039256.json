@@ -1,0 +1,146 @@
+{
+  "id": "median-effective-dose-ed50-12871026039256",
+  "title": "Median effective dose (ED50) of ciprofol combined with alfentanil for suppressing cervical dilation responses during hysteroscopy: a prospective Dixon up-and-down study",
+  "title_ko": "시프로폴 병용 연구의 전환쌍과 중앙 유효량",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Conghui Zhang et al. (2026), Median effective dose (ED50) of ciprofol combined with alfentanil for suppressing cervical dilation responses during hysteroscopy: a prospective Dixon up-and-down study, BMC anesthesiology",
+    "authors": [
+      "Conghui Zhang",
+      "Yunyan Zhu",
+      "Linghua Zeng",
+      "Junjie Zhu",
+      "Jing Chen"
+    ],
+    "year": 2026,
+    "doi": "10.1186/s12871-026-03925-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12871-026-03925-6",
+    "target_ref": "BMC anesthesiology · PMID:42151804 · PMC13330203 · Dose allocation, Statistical analysis, Fig. 2 and Table 1"
+  },
+  "biological_context": "Cervical dilation during hysteroscopy induces significant nociceptive stimulation that may provoke somatic response and compromise procedural conditions. The optimal induction dose of ciprofol combined with alfentanil for suppressing cervical dilation responses remains unclear.",
+  "biological_context_ko": "일곱 쌍의 평균을 0.397로 보고한 부분은 격자 간격과 양립할 수 없다. 그림 2의 실패 직후 성공만 취한 평균은 0.4125 mg/kg이고, 로지스틱 회귀의 중앙값은 반올림하면 0.397이다.",
+  "mathematical_statement": "The optimal induction dose of ciprofol combined with alfentanil for suppressing cervical dilation responses remains unclear.",
+  "equations": [
+    "Statistical analysis and Fig. 2. dᵢ₊₁=dᵢ±0.025, ED₅₀=(1/7)Σⱼ₌₁⁷(dⱼ,₁+dⱼ,₂)/2. Secondary model logit p=a+b(40d−16)."
+  ],
+  "open_question": "The optimal induction dose of ciprofol combined with alfentanil for suppressing cervical dilation responses remains unclear.",
+  "open_question_ko": "알펜타닐 병용 시 자궁경부 확장 반응을 억제하는 시프로폴 유도량을 어떻게 정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "첫 격자점에서 실패 후 성공하면 전환쌍 한 개가 존재한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CiprofolGrid.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CiprofolGrid.lean"
+    ],
+    "certificate_script": "certificates/median-effective-dose-ed50-12871026039256/verify.py",
+    "certificate_json": "certificates/median-effective-dose-ed50-12871026039256/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The optimal induction dose of ciprofol combined with alfentanil for suppressing cervical dilation responses remains unclear.",
+      "label_ko": "알펜타닐 병용 시 자궁경부 확장 반응을 억제하는 시프로폴 유도량을 어떻게 정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800AAnalysis_v1.0.0.md",
+      "note": "일곱 쌍의 평균을 0.397로 보고한 부분은 격자 간격과 양립할 수 없다. 그림 2의 실패 직후 성공만 취한 평균은 0.4125 mg/kg이고, 로지스틱 회귀의 중앙값은 반올림하면 0.397이다. 중앙 반응점과 별도로 원래 질문의 최적 유도량을 결정할 효능과 위해의 공동 기준, 해당 기준의 용량별 결과가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "중앙 반응점과 별도로 원래 질문의 최적 유도량을 결정할 효능과 위해의 공동 기준, 해당 기준의 용량별 결과가 남는다."
+    },
+    {
+      "id": "formal20261222T1800A",
+      "parent": "root",
+      "label": "CiprofolGrid",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CiprofolGrid.lean",
+      "note": "임의의 일곱 인접 격자쌍에서 중점 평균이 0.397로 반올림될 수 없음을 보였다. 그림의 32개 반응에서 일곱 쌍을 추출하고 보정값과 로짓 역함수 공식을 증명했다."
+    },
+    {
+      "id": "check20261222T1800A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/median-effective-dose-ed50-12871026039256/verify.py",
+      "note": "반응 수 17/32와 각 쌍을 검산하고 표준 이항 로지스틱 적합의 ED50 및 ED95를 구간으로 가뒀다."
+    },
+    {
+      "id": "analysis20261222T1800A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800AAnalysis_v1.0.0.md",
+      "note": "일곱 쌍의 평균을 0.397로 보고한 부분은 격자 간격과 양립할 수 없다. 그림 2의 실패 직후 성공만 취한 평균은 0.4125 mg/kg이고, 로지스틱 회귀의 중앙값은 반올림하면 0.397이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12871-026-03925-6",
+    "upstream_url": "https://doi.org/10.1186/s12871-026-03925-6",
+    "note": "일곱 쌍의 평균을 0.397로 보고한 부분은 격자 간격과 양립할 수 없다. 그림 2의 실패 직후 성공만 취한 평균은 0.4125 mg/kg이고, 로지스틱 회귀의 중앙값은 반올림하면 0.397이다. docs/TrackB20261222T1800AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Conghui Zhang et al. (2026), Median effective dose (ED50) of ciprofol combined with alfentanil for suppressing cervical dilation responses during hysteroscopy: a prospective Dixon up-and-down study, BMC anesthesiology",
+      "authors": [
+        "Conghui Zhang",
+        "Yunyan Zhu",
+        "Linghua Zeng",
+        "Junjie Zhu",
+        "Jing Chen"
+      ],
+      "year": 2026,
+      "doi": "10.1186/s12871-026-03925-6",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12871-026-03925-6",
+      "target_ref": "BMC anesthesiology · PMID:42151804"
+    },
+    "original_question": "The optimal induction dose of ciprofol combined with alfentanil for suppressing cervical dilation responses remains unclear.",
+    "original_statement": "The optimal induction dose of ciprofol combined with alfentanil for suppressing cervical dilation responses remains unclear.",
+    "location": "PMC13330203 · Dose allocation, Statistical analysis, Fig. 2 and Table 1",
+    "scope": "고정 병용 조건의 32례에서 0.025 격자와 일곱 독립 실패·성공 전환쌍을 사용한 일차 ED50을 복원한다. 전환 방향의 모호성 및 별도 회귀 추정의 범위와 임상 최적성도 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330203/",
+    "source_sha256": "93e013d7f9870bd8db687a2b5ee7b161679bda2b3a8e08c34466d7ee34e755b5",
+    "impact": {
+      "citations": 0,
+      "url": "https://europepmc.org/article/MED/42151804"
+    },
+    "analysis": "docs/TrackB20261222T1800AAnalysis_v1.0.0.md",
+    "remaining": "중앙 반응점과 별도로 원래 질문의 최적 유도량을 결정할 효능과 위해의 공동 기준, 해당 기준의 용량별 결과가 남는다.",
+    "formal_scope": "임의의 일곱 인접 격자쌍에서 중점 평균이 0.397로 반올림될 수 없음을 보였다. 그림의 32개 반응에서 일곱 쌍을 추출하고 보정값과 로짓 역함수 공식을 증명했다.",
+    "certificate_scope": "반응 수 17/32와 각 쌍을 검산하고 표준 이항 로지스틱 적합의 ED50 및 ED95를 구간으로 가뒀다.",
+    "study_type": "기존 연구의 두 추정법 비교. 반례는 논문 수치에 한정되고 등록 질문은 부분 해결이다.",
+    "reasoning": "일곱 쌍의 평균을 0.397로 보고한 부분은 격자 간격과 양립할 수 없다. 그림 2의 실패 직후 성공만 취한 평균은 0.4125 mg/kg이고, 로지스틱 회귀의 중앙값은 반올림하면 0.397이다."
+  }
+}
