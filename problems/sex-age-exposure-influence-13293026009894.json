@@ -1,0 +1,125 @@
+{
+  "id": "sex-age-exposure-influence-13293026009894",
+  "title": "Sex and age at exposure influence 131I biodistribution and dosimetry in Sprague-Dawley rats",
+  "title_ko": "방사성 요오드의 체내 잔류량과 나이·성별 선량 차이",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Anja Schroff et al. (2026), Sex and age at exposure influence 131I biodistribution and dosimetry in Sprague-Dawley rats, Biology of sex differences",
+    "authors": [
+      "Anja Schroff",
+      "Klara Insulander Björk",
+      "Nishte Rassol",
+      "Julia Johansson",
+      "Torgny Lundberg"
+    ],
+    "year": 2026,
+    "doi": "10.1186/s13293-026-00989-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s13293-026-00989-4",
+    "target_ref": "Biology of sex differences · PMID:42764378 · PMC13589867 · Eqs. (1)–(8), thyroid peak 18–24 h and biexponential decay · NIH iCite 인용 0회"
+  },
+  "biological_context": "Assessing the biodistribution and absorbed dose of ¹³¹I is crucial for optimisation of radionuclide therapy, as well as for improving risk assessment following nuclear emergencies. After the Chernobyl accident, an increase in thyroid cancer among children was observed in regions affected by ¹³¹I fallout, particularly among young girls.",
+  "biological_context_ko": "양의 투입 방사능과 질량에서 주입 손실, 사다리꼴 구간과 두 지수함수의 꼬리, 장기별 선량 기여 및 연령과 성별의 차이를 검토한다.",
+  "mathematical_statement": "Reasons for these age- and sex-specific differences in response to low doses of ¹³¹I are not fully understood, but variations in biodistribution and absorbed dose may be contributing factors.",
+  "equations": [
+    "Ainj=Abefore−Aafter−Acompress",
+    "Ã=∫A(t)dt",
+    "D=Σs Ãs S(T←s)",
+    "Vblood=0.06 mbody+0.77"
+  ],
+  "open_question": "Reasons for these age- and sex-specific differences in response to low doses of ¹³¹I are not fully understood, but variations in biodistribution and absorbed dose may be contributing factors.",
+  "open_question_ko": "양의 투입 방사능과 질량에서 주입 손실, 사다리꼴 구간과 두 지수함수의 꼬리, 장기별 선량 기여 및 연령과 성별의 차이를 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "area 1 1 1 2 = 3/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IodineActivityIntegral.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IodineActivityIntegral.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/sex-age-exposure-influence-13293026009894/verify.py",
+    "certificate_json": "certificates/sex-age-exposure-influence-13293026009894/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Reasons for these age- and sex-specific differences in response to low doses of ¹³¹I are not fully understood, but variations in biodistribution and absorbed dose may be contributing factors.",
+      "label_ko": "방사성 요오드의 체내 잔류량과 나이·성별 선량 차이",
+      "note": "어린 쥐와 성체의 갑상샘 선량 차이는 암컷과 수컷에서 달랐다. 두 차이를 다시 뺀 값은 해석식에서 −16, 몬테카를로 계산에서 −10 Gy/MBq다. 정수 반올림만으로는 사라지지 않는다.",
+      "artifact": "docs/TrackB122IodineActivityIntegral_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "두 지수항의 미분과 단일 지수 근사의 편향, 계측점 사이 적분의 비유일성, 선량 차이의 분해를 증명했다. 암수에 따라 연령 효과가 달랐다. 단순 가법 모형은 두 계산법 모두의 표기값과 맞지 않는다.",
+      "note": "두 지수항의 미분과 단일 지수 근사의 편향, 계측점 사이 적분의 비유일성, 선량 차이의 분해를 증명했다. 암수에 따라 연령 효과가 달랐다. 단순 가법 모형은 두 계산법 모두의 표기값과 맞지 않는다.",
+      "artifact": "lean/BioProblems/Proofs/IodineActivityIntegral.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "유한·무한 시간의 면적, 직선 구간, 소실률이 일치하는 경계, 혈액량과 표적 질량 보정을 검산했다.",
+      "note": "유한·무한 시간의 면적, 직선 구간, 소실률이 일치하는 경계, 혈액량과 표적 질량 보정을 검산했다.",
+      "artifact": "certificates/sex-age-exposure-influence-13293026009894/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "결과 절에서 무한 시간까지 계산한 갑상샘 흡수선량을 투입 방사능으로 나눈 값은 어린 암컷, 성체 암컷, 어린 수컷, 성체 수컷 순으로 해석식 100, 83, 56, 23이며 몬테카를로 계산은 90, 74, 47, 21 Gy/MBq다. 네 수에 각각 최대 0.5의 반올림 오차가 있어도 상호작용의 변화는 최대 2다. 곱셈으로 분리되는 모형이 요구하는 교차곱 등식도 표기값에서 성립하지 않는다. 이는 표기된 점추정치에 관한 결과이며 표본의 불확실성이나 통계적 유의성을 판정하지 않는다.",
+      "note": "결과 절에서 무한 시간까지 계산한 갑상샘 흡수선량을 투입 방사능으로 나눈 값은 어린 암컷, 성체 암컷, 어린 수컷, 성체 수컷 순으로 해석식 100, 83, 56, 23이며 몬테카를로 계산은 90, 74, 47, 21 Gy/MBq다. 네 수에 각각 최대 0.5의 반올림 오차가 있어도 상호작용의 변화는 최대 2다. 곱셈으로 분리되는 모형이 요구하는 교차곱 등식도 표기값에서 성립하지 않는다. 이는 표기된 점추정치에 관한 결과이며 표본의 불확실성이나 통계적 유의성을 판정하지 않는다.",
+      "artifact": "docs/TrackB122IodineActivityIntegral_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "관측 시점 밖의 실제 잔류 곡선, 흡수에 관여하는 분자 기전과 성별·나이에 따른 저선량 반응의 원인 구분이 남는다.",
+      "note": "관측 시점 밖의 실제 잔류 곡선, 흡수에 관여하는 분자 기전과 성별·나이에 따른 저선량 반응의 원인 구분이 남는다.",
+      "artifact": "docs/TrackB122IodineActivityIntegral_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s13293-026-00989-4",
+    "upstream_url": "https://doi.org/10.1186/s13293-026-00989-4",
+    "note": "어린 쥐와 성체의 갑상샘 선량 차이는 암컷과 수컷에서 달랐다. 두 차이를 다시 뺀 값은 해석식에서 −16, 몬테카를로 계산에서 −10 Gy/MBq다. 정수 반올림만으로는 사라지지 않는다. docs/TrackB122IodineActivityIntegral_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "b8c81be4040fbf92552ade62205aba1c07bc9ba34b8d2cada8c236b89d3f388f",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13589867.1/PMC13589867.1.xml",
+    "frozen_scope": "양의 투입 방사능과 질량에서 주입 손실, 사다리꼴 구간과 두 지수함수의 꼬리, 장기별 선량 기여 및 연령과 성별의 차이를 검토한다.",
+    "original_status": "open",
+    "finding": "어린 쥐와 성체의 갑상샘 선량 차이는 암컷과 수컷에서 달랐다. 두 차이를 다시 뺀 값은 해석식에서 −16, 몬테카를로 계산에서 −10 Gy/MBq다. 정수 반올림만으로는 사라지지 않는다.",
+    "metric": "NIH iCite",
+    "citations": 0
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "regression-modeling-antioxidant-nephro-antiox10091355",
+  "title": "Regression Modeling of the Antioxidant-to-Nephroprotective Relation Shows the Pivotal Role of Oxidative Stress in Cisplatin Nephrotoxicity",
+  "title_ko": "시스플라틴 신장 독성에서 산화 스트레스가 차지하는 비중",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Alfredo G Casanova et al. (2021), Regression Modeling of the Antioxidant-to-Nephroprotective Relation Shows the Pivotal Role of Oxidative Stress in Cisplatin Nephrotoxicity, Antioxidants (Basel, Switzerland)",
+    "authors": [
+      "Alfredo G Casanova",
+      "Mykola Harvat",
+      "Laura Vicente-Vicente",
+      "Óscar J Pellicer-Valero",
+      "Ana I Morales"
+    ],
+    "year": 2021,
+    "doi": "10.3390/antiox10091355",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/antiox10091355",
+    "target_ref": "Antioxidants (Basel, Switzerland) · PMID:34572987 · PMC8464812 · Methods, protection indices, Results AIC and Fig. 2 · Europe PMC 인용 8회"
+  },
+  "biological_context": "The clinical utility of the chemotherapeutic drug cisplatin is significantly limited by its nephrotoxicity, which is characterized by electrolytic disorders, glomerular filtration rate decline, and azotemia. These alterations are consequences of a primary tubulopathy causing injury to proximal and distal epithelial cells, and thus tubular dysfunction.",
+  "biological_context_ko": "분모가 0이 아닌 효과비, 원점을 지나도록 제한한 최소제곱 기울기 및 절편 유무 선택이 산화 스트레스의 인과적 비율을 정하는지 검토한다.",
+  "mathematical_statement": "Oxidative stress plays a role in cisplatin nephrotoxicity and cytotoxicity, but its relative contribution to overall toxicity remains unknown.",
+  "equations": [
+    "Enep=1−(MaxNP−BasNP)/(MaxNA−BasNA)",
+    "Eoxi=1−(MaxOP−BasOP)/(MaxOA−BasOA)",
+    "Enep=w Eoxi"
+  ],
+  "open_question": "Oxidative stress plays a role in cisplatin nephrotoxicity and cytotoxicity, but its relative contribution to overall toxicity remains unknown.",
+  "open_question_ko": "분모가 0이 아닌 효과비, 원점을 지나도록 제한한 최소제곱 기울기 및 절편 유무 선택이 산화 스트레스의 인과적 비율을 정하는지 검토한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "squaredCost 1 1 1 1=0 ∧ joint 0 1 1=0.938"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CisplatinOxidationRegression.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CisplatinOxidationRegression.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/regression-modeling-antioxidant-nephro-antiox10091355/verify.py",
+    "certificate_json": "certificates/regression-modeling-antioxidant-nephro-antiox10091355/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Oxidative stress plays a role in cisplatin nephrotoxicity and cytotoxicity, but its relative contribution to overall toxicity remains unknown.",
+      "label_ko": "시스플라틴 신장 독성에서 산화 스트레스가 차지하는 비중",
+      "note": "결과 절의 아카이케 정보기준(AIC)은 절편 포함 −66.32, 제외 −61.90이다. 같은 자료의 비교라면 4.42 낮은 절편 포함 모형이 우세하다. 원점 제약을 택한 근거는 별도로 필요하다.",
+      "artifact": "docs/TrackB122CisplatinOxidationRegression_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "임의 개수의 관측값에서 원점을 지나는 최소제곱 기울기의 유일성과 퇴화 조건을 증명했다. 정보기준의 방향 오류를 보이고 같은 관측 직선을 만드는 두 모형의 개입 효과가 다름을 증명했다.",
+      "note": "임의 개수의 관측값에서 원점을 지나는 최소제곱 기울기의 유일성과 퇴화 조건을 증명했다. 정보기준의 방향 오류를 보이고 같은 관측 직선을 만드는 두 모형의 개입 효과가 다름을 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/CisplatinOxidationRegression.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "두 보호 지표의 단위 불변성, 잔차제곱합의 최소 조건, 모형 간 정보기준 차이와 상대 지지도, 완전한 산화 억제에 대응하는 회귀 예측을 확인했다.",
+      "note": "두 보호 지표의 단위 불변성, 잔차제곱합의 최소 조건, 모형 간 정보기준 차이와 상대 지지도, 완전한 산화 억제에 대응하는 회귀 예측을 확인했다.",
+      "artifact": "certificates/regression-modeling-antioxidant-nephro-antiox10091355/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "논문의 기존 메타분석 자료를 다시 분석한 독립적인 회귀 모형을 대상으로 했다. 산화 억제 x와 신장 보호 y의 기준 변화량이 0이면 해당 지표는 정의되지 않는다. 논문이 포함한 범위에서 a=Σx², b=Σxy, c=Σy²라 두면 원점을 지나는 잔차제곱합은 aw²−2bw+c다. a가 양수일 때 최소점은 유일하게 b/a다. a가 0이면 모든 x와 b가 0이므로 기울기는 정해지지 않는다.",
+      "note": "논문의 기존 메타분석 자료를 다시 분석한 독립적인 회귀 모형을 대상으로 했다. 산화 억제 x와 신장 보호 y의 기준 변화량이 0이면 해당 지표는 정의되지 않는다. 논문이 포함한 범위에서 a=Σx², b=Σxy, c=Σy²라 두면 원점을 지나는 잔차제곱합은 aw²−2bw+c다. a가 양수일 때 최소점은 유일하게 b/a다. a가 0이면 모든 x와 b가 0이므로 기울기는 정해지지 않는다.",
+      "artifact": "docs/TrackB122CisplatinOxidationRegression_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "선별된 동물 연구에서 산화 스트레스가 전체 독성에 차지하는 실제 인과적 비중과 다른 경로의 효과가 남는다.",
+      "note": "선별된 동물 연구에서 산화 스트레스가 전체 독성에 차지하는 실제 인과적 비중과 다른 경로의 효과가 남는다.",
+      "artifact": "docs/TrackB122CisplatinOxidationRegression_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/antiox10091355",
+    "upstream_url": "https://doi.org/10.3390/antiox10091355",
+    "note": "결과 절의 아카이케 정보기준(AIC)은 절편 포함 −66.32, 제외 −61.90이다. 같은 자료의 비교라면 4.42 낮은 절편 포함 모형이 우세하다. 원점 제약을 택한 근거는 별도로 필요하다. docs/TrackB122CisplatinOxidationRegression_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "6102dc46370caef37158784abd2fa69bbfcae861eba02654660777fdec1b773b",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8464812.1/PMC8464812.1.xml",
+    "frozen_scope": "분모가 0이 아닌 효과비, 원점을 지나도록 제한한 최소제곱 기울기 및 절편 유무 선택이 산화 스트레스의 인과적 비율을 정하는지 검토한다.",
+    "original_status": "open",
+    "finding": "결과 절의 아카이케 정보기준(AIC)은 절편 포함 −66.32, 제외 −61.90이다. 같은 자료의 비교라면 4.42 낮은 절편 포함 모형이 우세하다. 원점 제약을 택한 근거는 별도로 필요하다.",
+    "metric": "Europe PMC",
+    "citations": 8
+  }
+}

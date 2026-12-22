@@ -1,0 +1,124 @@
+{
+  "id": "influence-physiochemical-properties-su-86220201770028",
+  "title": "Influence of physiochemical properties on the subcutaneous absorption and bioavailability of monoclonal antibodies",
+  "title_ko": "피하 주사한 항체의 흡수와 제거 속도",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Amita Datta-Mannan et al. (2020), Influence of physiochemical properties on the subcutaneous absorption and bioavailability of monoclonal antibodies, mAbs",
+    "authors": [
+      "Amita Datta-Mannan",
+      "Selina Estwick",
+      "Chen Zhou",
+      "Hiuwan Choi",
+      "Nicole E Douglass"
+    ],
+    "year": 2020,
+    "doi": "10.1080/19420862.2020.1770028",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/19420862.2020.1770028",
+    "target_ref": "mAbs · PMID:32486889 · PMC7531508 · Eq. (1), Table 3 and pharmacokinetic analysis · NIH iCite 인용 58회"
+  },
+  "biological_context": "Many therapeutic monoclonal antibodies (mAbs) were initially developed for intravenous (IV) administration. As a means to improve mAb drug-ability and the patient experience, subcutaneous (SC) administration is an increasingly important delivery route for mAbs.",
+  "biological_context_ko": "정맥과 피하 경로별 용량과 노출량, 제거율, 이용률 및 보유시간 지표에서 항체별 흡수 차이가 식별되는 조건을 판정한다.",
+  "mathematical_statement": "The mechanisms leading to the incomplete bioavailability of some mAbs relative to others are not well understood.",
+  "equations": [
+    "HIP%=100(Ti−To)/(Te−To)",
+    "CL/F",
+    "AUC₀–∞"
+  ],
+  "open_question": "The mechanisms leading to the incomplete bioavailability of some mAbs relative to others are not well understood.",
+  "open_question_ko": "정맥과 피하 경로별 용량과 노출량, 제거율, 이용률 및 보유시간 지표에서 항체별 흡수 차이가 식별되는 조건을 판정한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "exposure 1 (1/2) (1/4)=2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AntibodyAbsorptionClearance.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AntibodyAbsorptionClearance.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/influence-physiochemical-properties-su-86220201770028/verify.py",
+    "certificate_json": "certificates/influence-physiochemical-properties-su-86220201770028/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The mechanisms leading to the incomplete bioavailability of some mAbs relative to others are not well understood.",
+      "label_ko": "피하 주사한 항체의 흡수와 제거 속도",
+      "note": "표 3의 3P 피하 행에서 평균 노출량은 699인데 겉보기 제거율은 0.1이다. 동일 개체에서 1 mg/kg을 투여하고 표준식으로 산출했다면 반올림을 감안한 하한이 1.428 mL/h/kg을 넘는다. 어느 값이나 단위가 바뀌었는지는 원자료가 필요하다.",
+      "artifact": "docs/TrackB122AntibodyAbsorptionClearance_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "등량 투여 시 노출비와 경로별 제거율의 관계를 증명했다. 개별 노출량이 양수이면 평균 겉보기 제거율의 하한은 투여량을 평균 노출량으로 나눈 값이다. 표 3의 열 개 행에서 반올림 상한도 이 경계에 미달한다.",
+      "note": "등량 투여 시 노출비와 경로별 제거율의 관계를 증명했다. 개별 노출량이 양수이면 평균 겉보기 제거율의 하한은 투여량을 평균 노출량으로 나눈 값이다. 표 3의 열 개 행에서 반올림 상한도 이 경계에 미달한다.",
+      "artifact": "lean/BioProblems/Proofs/AntibodyAbsorptionClearance.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "표 3의 여섯 항체별 평균 노출비를 구했다. 시간 축 보정에 대한 보유시간 지표의 불변성, 흡수율과 제거율을 동시에 바꿔도 노출량이 같아지는 예와 역수 평균의 차이를 확인했다.",
+      "note": "표 3의 여섯 항체별 평균 노출비를 구했다. 시간 축 보정에 대한 보유시간 지표의 불변성, 흡수율과 제거율을 동시에 바꿔도 노출량이 같아지는 예와 역수 평균의 차이를 확인했다.",
+      "artifact": "certificates/influence-physiochemical-properties-su-86220201770028/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "선형 약동학에서 정맥 노출량은 D/Cᵢ, 피하 노출량은 DF/Cₛ다. 따라서 같은 용량의 두 노출량 비는 F Cᵢ/Cₛ다. Cᵢ=Cₛ일 때만 양의 F가 해당 비율과 같다. F와 Cₛ를 함께 같은 배수로 바꾸면 피하 총노출량만으로는 두 값을 구분할 수 없다. 식 (1)의 보유시간 지표는 모든 시간에 같은 양의 배율과 평행이동을 적용해도 보존되며 끝점 시간이 같으면 정의되지 않는다.",
+      "note": "선형 약동학에서 정맥 노출량은 D/Cᵢ, 피하 노출량은 DF/Cₛ다. 따라서 같은 용량의 두 노출량 비는 F Cᵢ/Cₛ다. Cᵢ=Cₛ일 때만 양의 F가 해당 비율과 같다. F와 Cₛ를 함께 같은 배수로 바꾸면 피하 총노출량만으로는 두 값을 구분할 수 없다. 식 (1)의 보유시간 지표는 모든 시간에 같은 양의 배율과 평행이동을 적용해도 보존되며 끝점 시간이 같으면 정의되지 않는다.",
+      "artifact": "docs/TrackB122AntibodyAbsorptionClearance_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "항체의 물성과 림프 이동·분해의 독립적 기여, 원자료에서 실제 제거율을 집계한 방식 및 종별 차이가 남는다.",
+      "note": "항체의 물성과 림프 이동·분해의 독립적 기여, 원자료에서 실제 제거율을 집계한 방식 및 종별 차이가 남는다.",
+      "artifact": "docs/TrackB122AntibodyAbsorptionClearance_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1080/19420862.2020.1770028",
+    "upstream_url": "https://doi.org/10.1080/19420862.2020.1770028",
+    "note": "표 3의 3P 피하 행에서 평균 노출량은 699인데 겉보기 제거율은 0.1이다. 동일 개체에서 1 mg/kg을 투여하고 표준식으로 산출했다면 반올림을 감안한 하한이 1.428 mL/h/kg을 넘는다. 어느 값이나 단위가 바뀌었는지는 원자료가 필요하다. docs/TrackB122AntibodyAbsorptionClearance_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "0aecfe087640a3f1cf86776decb6c0674fef245d2d8604bad0abdd6c2518922d",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7531508.1/PMC7531508.1.xml",
+    "frozen_scope": "정맥과 피하 경로별 용량과 노출량, 제거율, 이용률 및 보유시간 지표에서 항체별 흡수 차이가 식별되는 조건을 판정한다.",
+    "original_status": "open",
+    "finding": "표 3의 3P 피하 행에서 평균 노출량은 699인데 겉보기 제거율은 0.1이다. 동일 개체에서 1 mg/kg을 투여하고 표준식으로 산출했다면 반올림을 감안한 하한이 1.428 mL/h/kg을 넘는다. 어느 값이나 단위가 바뀌었는지는 원자료가 필요하다.",
+    "metric": "NIH iCite",
+    "citations": 58
+  }
+}
