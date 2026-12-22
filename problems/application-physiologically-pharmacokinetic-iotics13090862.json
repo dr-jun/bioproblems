@@ -1,0 +1,147 @@
+{
+  "id": "application-physiologically-pharmacokinetic-iotics13090862",
+  "title": "Application of Physiologically Based Pharmacokinetic Model to Delineate the Impact of Aging and Renal Impairment on Ceftazidime Clearance",
+  "title_ko": "고령과 신기능 저하가 세프타지딤 노출에 미치는 영향",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Abduljalil K et al. (2024), Application of Physiologically Based Pharmacokinetic Model to Delineate the Impact of Aging and Renal Impairment on Ceftazidime Clearance, Antibiotics (Basel, Switzerland)",
+    "authors": [
+      "Abduljalil K",
+      "Gardner I",
+      "Jamei M"
+    ],
+    "year": 2024,
+    "doi": "10.3390/antibiotics13090862",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/antibiotics13090862",
+    "target_ref": "Antibiotics (Basel, Switzerland) · PMID:39335035 · PMC11429240 · Methods GFR, Assessment criteria, Tables 2–4, Fig. 3"
+  },
+  "biological_context": "The impact of physiological changes during aging on drug disposition has not always been thoroughly assessed in clinical studies. This has left an open question such as how and to what extent patho- and physiological changes in renal function can affect pharmacokinetics in the geriatric population.",
+  "biological_context_ko": "표 4의 24개 집단에서 신기능이 나쁠수록 노출량과 반감기는 커지고 청소율은 낮아졌다. 70세 중증군의 노출량은 20세 정상군 대비 4.67배, 동년 정상군 대비 2.55배다. 표 2와 3에서 표시 정밀도로 설명되지 않는 비율 4개를 확인했다.",
+  "mathematical_statement": "The objective of this work was to use a physiologically based pharmacokinetic (PBPK) model to quantify the impact of aging and renal impairment (RI) separately and together on ceftazidime pharmacokinetics (PK). The predicted plasma concentrations and PK parameters from the PBPK model were compared to the observed data in individuals of different ages with or without RI (16 independent studies were investigated in this analysis).",
+  "equations": [
+    "GFR=(140−age)·WT·1.73·sex/[72·(Scr/88.42)·BSA]"
+  ],
+  "open_question": "This has left an open question such as how and to what extent patho- and physiological changes in renal function can affect pharmacokinetics in the geriatric population.",
+  "open_question_ko": "연령과 신기능 저하가 세프타지딤의 약동학에 각각, 그리고 함께 얼마나 영향을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "체중 70, 크레아티닌 88.42, 체표면적 1.73, 계수 0.82에서 70세 여과율은 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RenalAgeContrast.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RenalAgeContrast.lean"
+    ],
+    "certificate_script": "certificates/application-physiologically-pharmacokinetic-iotics13090862/verify.py",
+    "certificate_json": "certificates/application-physiologically-pharmacokinetic-iotics13090862/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This has left an open question such as how and to what extent patho- and physiological changes in renal function can affect pharmacokinetics in the geriatric population.",
+      "label_ko": "연령과 신기능 저하가 세프타지딤의 약동학에 각각, 그리고 함께 얼마나 영향을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB123Analysis_v1.0.0.md",
+      "note": "표 4의 24개 집단에서 신기능이 나쁠수록 노출량과 반감기는 커지고 청소율은 낮아졌다. 70세 중증군의 노출량은 20세 정상군 대비 4.67배, 동년 정상군 대비 2.55배다. 표 2와 3에서 표시 정밀도로 설명되지 않는 비율 4개를 확인했다. 원래 16개 연구의 농도 시계열과 모의 분포를 독립 복원하지 못했다. 고령 환자의 개인차를 포함한 전체 예측 검증은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 16개 연구의 농도 시계열과 모의 분포를 독립 복원하지 못했다. 고령 환자의 개인차를 포함한 전체 예측 검증은 남는다."
+    },
+    {
+      "id": "formal123",
+      "parent": "root",
+      "label": "RenalAgeContrast",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RenalAgeContrast.lean",
+      "note": "나이와 여과율의 역관계, 대조군 전환 부등식, 잘못된 네 비율의 반례와 수정값 및 반올림 배제 조건."
+    },
+    {
+      "id": "check123",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/application-physiologically-pharmacokinetic-iotics13090862/verify.py",
+      "note": "표 2·3의 수치가 모두 있는 232개 세 항목 조합에 반올림 구간을 적용하고 표 4의 세 지표와 두 기준군을 전수 대조했다."
+    },
+    {
+      "id": "analysis123",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB123Analysis_v1.0.0.md",
+      "note": "표 4의 24개 집단에서 신기능이 나쁠수록 노출량과 반감기는 커지고 청소율은 낮아졌다. 70세 중증군의 노출량은 20세 정상군 대비 4.67배, 동년 정상군 대비 2.55배다. 표 2와 3에서 표시 정밀도로 설명되지 않는 비율 4개를 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/antibiotics13090862",
+    "upstream_url": "https://doi.org/10.3390/antibiotics13090862",
+    "note": "표 4의 24개 집단에서 신기능이 나쁠수록 노출량과 반감기는 커지고 청소율은 낮아졌다. 70세 중증군의 노출량은 20세 정상군 대비 4.67배, 동년 정상군 대비 2.55배다. 표 2와 3에서 표시 정밀도로 설명되지 않는 비율 4개를 확인했다. docs/TrackB123Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Abduljalil K et al. (2024), Application of Physiologically Based Pharmacokinetic Model to Delineate the Impact of Aging and Renal Impairment on Ceftazidime Clearance, Antibiotics (Basel, Switzerland)",
+      "authors": [
+        "Abduljalil K",
+        "Gardner I",
+        "Jamei M"
+      ],
+      "year": 2024,
+      "doi": "10.3390/antibiotics13090862",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/antibiotics13090862",
+      "target_ref": "Antibiotics (Basel, Switzerland) · PMID:39335035"
+    },
+    "original_question": "This has left an open question such as how and to what extent patho- and physiological changes in renal function can affect pharmacokinetics in the geriatric population.",
+    "original_statement": "The objective of this work was to use a physiologically based pharmacokinetic (PBPK) model to quantify the impact of aging and renal impairment (RI) separately and together on ceftazidime pharmacokinetics (PK). The predicted plasma concentrations and PK parameters from the PBPK model were compared to the observed data in individuals of different ages with or without RI (16 independent studies were investigated in this analysis).",
+    "location": "PMC11429240 · Methods GFR, Assessment criteria, Tables 2–4, Fig. 3",
+    "scope": "16개 연구와 비교한 생리 기반 약동학 모형, 남성 20–70세 10년 간격 × 신기능 4수준, 두 대조군, 노출량·반감기·청소율, 원자료 예측 평가를 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11429240/",
+    "source_sha256": "830fdd3b86e012793f31c5da3c6c94d4675825d30410069fe5ca3b8430e2a121",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.5794654619639866,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=39335035",
+      "source": "NIH iCite"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11429240.1/PMC11429240.1.xml",
+    "analysis": "docs/TrackB123Analysis_v1.0.0.md",
+    "remaining": "원래 16개 연구의 농도 시계열과 모의 분포를 독립 복원하지 못했다. 고령 환자의 개인차를 포함한 전체 예측 검증은 남는다.",
+    "formal_scope": "나이와 여과율의 역관계, 대조군 전환 부등식, 잘못된 네 비율의 반례와 수정값 및 반올림 배제 조건.",
+    "certificate_scope": "표 2·3의 수치가 모두 있는 232개 세 항목 조합에 반올림 구간을 적용하고 표 4의 세 지표와 두 기준군을 전수 대조했다.",
+    "study_type": "기존 생리 기반 약동학 모형의 결과표 재검증과 산술 보정.",
+    "reasoning": "표 4의 24개 집단에서 신기능이 나쁠수록 노출량과 반감기는 커지고 청소율은 낮아졌다. 70세 중증군의 노출량은 20세 정상군 대비 4.67배, 동년 정상군 대비 2.55배다. 표 2와 3에서 표시 정밀도로 설명되지 않는 비율 4개를 확인했다."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "optimal-control-colistin-dosage-selection-10928021097696",
+  "title": "Optimal control for colistin dosage selection",
+  "title_ko": "콜리스틴의 개인별 목표 농도 최적화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Gontijo AVL & Cavalieri AVG (2021), Optimal control for colistin dosage selection, Journal of pharmacokinetics and pharmacodynamics",
+    "authors": [
+      "Gontijo AVL",
+      "Cavalieri AVG"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s10928-021-09769-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10928-021-09769-6",
+    "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:34156631 · PMC8217983 · Eqs. (1)–(12), (20)–(23), Table 1, Constraints in drug administration"
+  },
+  "biological_context": "Optimization of antibiotic administration helps minimizing cases of bacterial resistance. Dosages are often selected by trial and error using a pharmacokinetic (PK) model.",
+  "biological_context_ko": "고정 주입창에서는 개인별 응답의 그람 행렬로 유일한 전역 최적해를 결정한다. 반면 처음부터 양의 상수를 요구하는 연속 무제약 문제는 하한이 0이어도 달성되지 않는다. 식 (7)의 중앙 구획 소실 부호와 라그랑주 승수에 대한 최소화 설명을 보정했다.",
+  "mathematical_statement": "Dosages are often selected by trial and error using a pharmacokinetic (PK) model. This study formulates an optimal control problem for dosage selection of colistin based on a PK model, minimizing deviations of colistin concentration to a target value and allowing a specific dosage optimization for a given individual.",
+  "equations": [
+    "J(u) = ‖Ku − yₜ‖²/2, Gᵢⱼ = ⟨K1ᵢ, K1ⱼ⟩, bᵢ = ⟨K1ᵢ, yₜ⟩, Gu = b"
+  ],
+  "open_question": "This study formulates an optimal control problem for dosage selection of colistin based on a PK model, minimizing deviations of colistin concentration to a target value and allowing a specific dosage optimization for a given individual.",
+  "open_question_ko": "개인의 약동학 모수와 목표 농도가 주어졌을 때 농도 오차의 제곱적분을 가장 작게 하는 주입 입력은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "분포·소실 계수 1, 중앙과 말초 농도 1과 0, 입력 0에서 중앙량 변화율 −2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColistinWindowProjection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColistinWindowProjection.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-colistin-dosage-selection-10928021097696/verify.py",
+    "certificate_json": "certificates/optimal-control-colistin-dosage-selection-10928021097696/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "This study formulates an optimal control problem for dosage selection of colistin based on a PK model, minimizing deviations of colistin concentration to a target value and allowing a specific dosage optimization for a given individual.",
+      "label_ko": "개인의 약동학 모수와 목표 농도가 주어졌을 때 농도 오차의 제곱적분을 가장 작게 하는 주입 입력은 무엇인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB123Analysis_v1.0.0.md",
+      "note": "고정 주입창에서는 개인별 응답의 그람 행렬로 유일한 전역 최적해를 결정한다. 반면 처음부터 양의 상수를 요구하는 연속 무제약 문제는 하한이 0이어도 달성되지 않는다. 식 (7)의 중앙 구획 소실 부호와 라그랑주 승수에 대한 최소화 설명을 보정했다. "
+    },
+    {
+      "id": "formal123",
+      "parent": "root",
+      "label": "ColistinWindowProjection",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ColistinWindowProjection.lean",
+      "note": "식 (1)과 (7)의 차이 및 보정, 승수 방향 반례, 단사 선형 사상에 대한 엄격한 최소 조건, 감쇠 인자와 양의 최소 오차 불가능성."
+    },
+    {
+      "id": "check123",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-colistin-dosage-selection-10928021097696/verify.py",
+      "note": "물질수지와 행렬식, 초기 응답과 정상 이득, 수반 항의 부호, 두 주입창에서의 최적 비용차 항등식."
+    },
+    {
+      "id": "analysis123",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB123Analysis_v1.0.0.md",
+      "note": "고정 주입창에서는 개인별 응답의 그람 행렬로 유일한 전역 최적해를 결정한다. 반면 처음부터 양의 상수를 요구하는 연속 무제약 문제는 하한이 0이어도 달성되지 않는다. 식 (7)의 중앙 구획 소실 부호와 라그랑주 승수에 대한 최소화 설명을 보정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s10928-021-09769-6",
+    "upstream_url": "https://doi.org/10.1007/s10928-021-09769-6",
+    "note": "고정 주입창에서는 개인별 응답의 그람 행렬로 유일한 전역 최적해를 결정한다. 반면 처음부터 양의 상수를 요구하는 연속 무제약 문제는 하한이 0이어도 달성되지 않는다. 식 (7)의 중앙 구획 소실 부호와 라그랑주 승수에 대한 최소화 설명을 보정했다. docs/TrackB123Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gontijo AVL & Cavalieri AVG (2021), Optimal control for colistin dosage selection, Journal of pharmacokinetics and pharmacodynamics",
+      "authors": [
+        "Gontijo AVL",
+        "Cavalieri AVG"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s10928-021-09769-6",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s10928-021-09769-6",
+      "target_ref": "Journal of pharmacokinetics and pharmacodynamics · PMID:34156631"
+    },
+    "original_question": "This study formulates an optimal control problem for dosage selection of colistin based on a PK model, minimizing deviations of colistin concentration to a target value and allowing a specific dosage optimization for a given individual.",
+    "original_statement": "Dosages are often selected by trial and error using a pharmacokinetic (PK) model. This study formulates an optimal control problem for dosage selection of colistin based on a PK model, minimizing deviations of colistin concentration to a target value and allowing a specific dosage optimization for a given individual.",
+    "location": "PMC8217983 · Eqs. (1)–(12), (20)–(23), Table 1, Constraints in drug administration",
+    "scope": "고정된 개인의 선형 약동학, 양의 용적과 전환율, 초기량 0, 유한 시간과 제곱적분 가능 목표. 무제약 입력과 서로 겹치지 않는 고정 주입창, 창 길이와 시작·종료 경계, 비음수 제한도 구분한다. 식 (7)의 부호를 원식과 대조한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8217983/",
+    "source_sha256": "b819732eece8929b1689502c0e2eaa789bdcfa0aca02926c8994ebed4bf9b591",
+    "impact": {
+      "citations": 9,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:34156631%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8217983.1/PMC8217983.1.xml",
+    "analysis": "docs/TrackB123Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "식 (1)과 (7)의 차이 및 보정, 승수 방향 반례, 단사 선형 사상에 대한 엄격한 최소 조건, 감쇠 인자와 양의 최소 오차 불가능성.",
+    "certificate_scope": "물질수지와 행렬식, 초기 응답과 정상 이득, 수반 항의 부호, 두 주입창에서의 최적 비용차 항등식.",
+    "study_type": "기존 최적제어 문제 재검증과 해의 존재성 보완. 저자가 남긴 별도 추측의 최초 해결 주장은 없다.",
+    "reasoning": "고정 주입창에서는 개인별 응답의 그람 행렬로 유일한 전역 최적해를 결정한다. 반면 처음부터 양의 상수를 요구하는 연속 무제약 문제는 하한이 0이어도 달성되지 않는다. 식 (7)의 중앙 구획 소실 부호와 라그랑주 승수에 대한 최소화 설명을 보정했다."
+  }
+}

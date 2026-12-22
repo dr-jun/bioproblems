@@ -1,0 +1,150 @@
+{
+  "id": "kinetic-pharmacodynamic-model-predict-har20241526936",
+  "title": "Kinetic-pharmacodynamic model to predict post-rituximab B-cell repletion as a predictor of relapse in pediatric idiopathic nephrotic syndrome",
+  "title_ko": "리툭시맙 투여 뒤 B세포 회복 시점",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "immunology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Ziwei Li et al. (2024), Kinetic-pharmacodynamic model to predict post-rituximab B-cell repletion as a predictor of relapse in pediatric idiopathic nephrotic syndrome, Frontiers in pharmacology",
+    "authors": [
+      "Ziwei Li",
+      "Qian Shen",
+      "Hong Xu",
+      "Zhiping Li"
+    ],
+    "year": 2024,
+    "doi": "10.3389/fphar.2024.1526936",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2024.1526936",
+    "target_ref": "Frontiers in pharmacology · PMID:39840094 · PMC11746908 · K-PD structural model, Tables 2–3"
+  },
+  "biological_context": "Rituximab has proven efficacy in children with idiopathic nephrotic syndrome (INS). However, vast majority of children inevitably experience relapse with B-cell repletion, necessitating repeat course of rituximab, which may increase the risk of adverse effects.",
+  "biological_context_ko": "한 투여 구간에서 B세포가 10/μL 아래로 내려갔다가 회복할 수 있는 조건과 회복 교차의 유일성을 도출했다. 열 일정의 예측 구간 중 45쌍 가운데 33쌍이 겹친다.",
+  "mathematical_statement": "The timing of additional dosing and optional dosing regimen of rituximab in pediatric patients with INS have yet to be determined.",
+  "equations": [
+    "A′=−rA, E′=i−k(1+e A^m/(A^m+d))E, d=ED50^m"
+  ],
+  "open_question": "The timing of additional dosing and optional dosing regimen of rituximab in pediatric patients with INS have yet to be determined.",
+  "open_question_ko": "소아 특발성 신증후군에서 리툭시맙 추가 투여 시점과 투여 일정은 어떻게 결정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "생성률 2, 제거율 1, 최대 효과 2, A^m=d=1, E=1에서 변화율 0."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RituximabRecoveryCrossing.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RituximabRecoveryCrossing.lean"
+    ],
+    "certificate_script": "certificates/kinetic-pharmacodynamic-model-predict-har20241526936/verify.py",
+    "certificate_json": "certificates/kinetic-pharmacodynamic-model-predict-har20241526936/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The timing of additional dosing and optional dosing regimen of rituximab in pediatric patients with INS have yet to be determined.",
+      "label_ko": "소아 특발성 신증후군에서 리툭시맙 추가 투여 시점과 투여 일정은 어떻게 결정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB123Analysis_v1.0.0.md",
+      "note": "한 투여 구간에서 B세포가 10/μL 아래로 내려갔다가 회복할 수 있는 조건과 회복 교차의 유일성을 도출했다. 열 일정의 예측 구간 중 45쌍 가운데 33쌍이 겹친다. 회복 시점만으로 개인별 재발과 부작용을 함께 고려한 최적 재투여 시점이나 일정은 결정되지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "회복 시점만으로 개인별 재발과 부작용을 함께 고려한 최적 재투여 시점이나 일정은 결정되지 않는다."
+    },
+    {
+      "id": "formal123",
+      "parent": "root",
+      "label": "RituximabRecoveryCrossing",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RituximabRecoveryCrossing.lean",
+      "note": "약물량의 거듭제곱에 따른 변화율 부호의 필요충분조건, 약물량 순서에 따른 엄격한 감소, 0과 반최대점."
+    },
+    {
+      "id": "check123",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/kinetic-pharmacodynamic-model-predict-har20241526936/verify.py",
+      "note": "적분인자의 미분, 표 2 수치에 따른 부호 경계와 표 3의 모든 예측 구간 쌍 비교."
+    },
+    {
+      "id": "analysis123",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB123Analysis_v1.0.0.md",
+      "note": "한 투여 구간에서 B세포가 10/μL 아래로 내려갔다가 회복할 수 있는 조건과 회복 교차의 유일성을 도출했다. 열 일정의 예측 구간 중 45쌍 가운데 33쌍이 겹친다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2024.1526936",
+    "upstream_url": "https://doi.org/10.3389/fphar.2024.1526936",
+    "note": "한 투여 구간에서 B세포가 10/μL 아래로 내려갔다가 회복할 수 있는 조건과 회복 교차의 유일성을 도출했다. 열 일정의 예측 구간 중 45쌍 가운데 33쌍이 겹친다. docs/TrackB123Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ziwei Li et al. (2024), Kinetic-pharmacodynamic model to predict post-rituximab B-cell repletion as a predictor of relapse in pediatric idiopathic nephrotic syndrome, Frontiers in pharmacology",
+      "authors": [
+        "Ziwei Li",
+        "Qian Shen",
+        "Hong Xu",
+        "Zhiping Li"
+      ],
+      "year": 2024,
+      "doi": "10.3389/fphar.2024.1526936",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2024.1526936",
+      "target_ref": "Frontiers in pharmacology · PMID:39840094"
+    },
+    "original_question": "The timing of additional dosing and optional dosing regimen of rituximab in pediatric patients with INS have yet to be determined.",
+    "original_statement": "The timing of additional dosing and optional dosing regimen of rituximab in pediatric patients with INS have yet to be determined.",
+    "location": "PMC11746908 · K-PD structural model, Tables 2–3",
+    "scope": "투여 후 약물량과 세포 회전식, 10/μL 회복 기준, 양의 모수, 0과 등호, 반복 투여 및 열 가지 모의 일정과 소아 환자의 재발·추가 투여 질문.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11746908/",
+    "source_sha256": "308f0593761057436ce50b864af102edb124bdbf0b3c9d5a754649940781127b",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39840094%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11746908.1/PMC11746908.1.xml",
+    "analysis": "docs/TrackB123Analysis_v1.0.0.md",
+    "remaining": "회복 시점만으로 개인별 재발과 부작용을 함께 고려한 최적 재투여 시점이나 일정은 결정되지 않는다.",
+    "formal_scope": "약물량의 거듭제곱에 따른 변화율 부호의 필요충분조건, 약물량 순서에 따른 엄격한 감소, 0과 반최대점.",
+    "certificate_scope": "적분인자의 미분, 표 2 수치에 따른 부호 경계와 표 3의 모든 예측 구간 쌍 비교.",
+    "study_type": "기존 약력학 모형의 해석과 재검증.",
+    "reasoning": "한 투여 구간에서 B세포가 10/μL 아래로 내려갔다가 회복할 수 있는 조건과 회복 교차의 유일성을 도출했다. 열 일정의 예측 구간 중 45쌍 가운데 33쌍이 겹친다."
+  }
+}
