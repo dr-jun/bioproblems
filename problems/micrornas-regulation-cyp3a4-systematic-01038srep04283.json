@@ -1,0 +1,148 @@
+{
+  "id": "micrornas-regulation-cyp3a4-systematic-01038srep04283",
+  "title": "The effect of microRNAs in the regulation of human CYP3A4: a systematic study using a mathematical model",
+  "title_ko": "약물 대사 효소 CYP3A4의 번역 억제 판정",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Zhiyun Wei et al. (2014), The effect of microRNAs in the regulation of human CYP3A4: a systematic study using a mathematical model, Scientific reports",
+    "authors": [
+      "Zhiyun Wei",
+      "Songshan Jiang",
+      "Yiting Zhang",
+      "Xiaofei Wang",
+      "Xueling Peng"
+    ],
+    "year": 2014,
+    "doi": "10.1038/srep04283",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/srep04283",
+    "target_ref": "Scientific reports · PMID:24594634 · PMC3942699 · Results, A mathematical model for miRNA function, displayed formula m1, Fig. 3"
+  },
+  "biological_context": "CYP3A4 metabolizes more than 50% of the drugs on the market. The large inter-individual differences of CYP3A4 expression may contribute to the variability of human drug responses.",
+  "biological_context_ko": "CYP3A4 단백질과 전령 RNA의 비율을 뒤집은 값은 원문 가정에서 직선이 된다. 서로 다른 농도 두 개로 기울기는 정해지지만 개인별 기저 수준을 허용하면 같은 데이터가 억제 효과 0과도 부합한다.",
+  "mathematical_statement": "Post-transcriptional regulation of CYP3A4 is poorly understood, whereas transcriptional regulation has been studied much more thoroughly.",
+  "equations": [
+    "1/e_translation=A+B cₛ"
+  ],
+  "open_question": "Post-transcriptional regulation of CYP3A4 is poorly understood, whereas transcriptional regulation has been studied much more thoroughly.",
+  "open_question_ko": "마이크로RNA 농도와 약물 대사 효소의 번역 효율로 전사 후 억제를 식별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "농도 0, 1, 2에서 공통 절편과 양의 기울기를 쓰는 모형, 사람별 절편과 기울기 0을 쓰는 모형이 같은 관측값을 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CypReciprocalResponse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CypReciprocalResponse.lean"
+    ],
+    "certificate_script": "certificates/micrornas-regulation-cyp3a4-systematic-01038srep04283/verify.py",
+    "certificate_json": "certificates/micrornas-regulation-cyp3a4-systematic-01038srep04283/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Post-transcriptional regulation of CYP3A4 is poorly understood, whereas transcriptional regulation has been studied much more thoroughly.",
+      "label_ko": "마이크로RNA 농도와 약물 대사 효소의 번역 효율로 전사 후 억제를 식별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB84Analysis_v1.0.0.md",
+      "note": "CYP3A4 단백질과 전령 RNA의 비율을 뒤집은 값은 원문 가정에서 직선이 된다. 서로 다른 농도 두 개로 기울기는 정해지지만 개인별 기저 수준을 허용하면 같은 데이터가 억제 효과 0과도 부합한다. 실제 개인별 전사·분해율 차이와 다중 조절자를 고려한 표적별 기여도, 개별 검정 및 다중 비교의 원자료 재현이 남아 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "CypReciprocalResponse",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CypReciprocalResponse.lean",
+      "note": "양의 농도 차에서 억제 방향의 필요충분조건, 두 수준에서의 계수 유일성, 단일 농도 및 개인별 절편을 허용했을 때의 비식별성과 세 점 공선성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/micrornas-regulation-cyp3a4-systematic-01038srep04283/verify.py",
+      "note": "번역 효율의 두 도함수, 기울기와 절편 복원, 원 효율과 역수의 차분 관계, 개인별 차이와 측정 비율."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB84Analysis_v1.0.0.md",
+      "note": "CYP3A4 단백질과 전령 RNA의 비율을 뒤집은 값은 원문 가정에서 직선이 된다. 서로 다른 농도 두 개로 기울기는 정해지지만 개인별 기저 수준을 허용하면 같은 데이터가 억제 효과 0과도 부합한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 개인별 전사·분해율 차이와 다중 조절자를 고려한 표적별 기여도, 개별 검정 및 다중 비교의 원자료 재현이 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/srep04283",
+    "upstream_url": "https://doi.org/10.1038/srep04283",
+    "note": "CYP3A4 단백질과 전령 RNA의 비율을 뒤집은 값은 원문 가정에서 직선이 된다. 서로 다른 농도 두 개로 기울기는 정해지지만 개인별 기저 수준을 허용하면 같은 데이터가 억제 효과 0과도 부합한다. 실제 개인별 전사·분해율 차이와 다중 조절자를 고려한 표적별 기여도, 개별 검정 및 다중 비교의 원자료 재현이 남아 있다. docs/TrackB84Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhiyun Wei et al. (2014), The effect of microRNAs in the regulation of human CYP3A4: a systematic study using a mathematical model, Scientific reports",
+      "authors": [
+        "Zhiyun Wei",
+        "Songshan Jiang",
+        "Yiting Zhang",
+        "Xiaofei Wang",
+        "Xueling Peng"
+      ],
+      "year": 2014,
+      "doi": "10.1038/srep04283",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/srep04283",
+      "target_ref": "Scientific reports · PMID:24594634"
+    },
+    "original_question": "Post-transcriptional regulation of CYP3A4 is poorly understood, whereas transcriptional regulation has been studied much more thoroughly.",
+    "original_statement": "Post-transcriptional regulation of CYP3A4 is poorly understood, whereas transcriptional regulation has been studied much more thoroughly.",
+    "location": "PMC3942699 · Results, A mathematical model for miRNA function, displayed formula m1, Fig. 3",
+    "scope": "단일 조절자, 전사와 분해의 개인차 및 되먹임 부재, 양의 측정량, 농도 동률과 무변화, 실제 표적 판정을 구분한다.",
+    "original_record_sha256": "ae762b2969ab87f887552009c416f92eff381df0dd29ece2d7a4710a787c6ac7",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3942699/",
+    "source_sha256": "4012599da7ec99ad90a81b04e37efc66963e1ea84d6ed8074c63a57aaa313e31",
+    "impact": {
+      "citations": 48,
+      "rcr": 1.5827487875165929,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24594634"
+    },
+    "analysis": "docs/TrackB84Analysis_v1.0.0.md",
+    "remaining": "실제 개인별 전사·분해율 차이와 다중 조절자를 고려한 표적별 기여도, 개별 검정 및 다중 비교의 원자료 재현이 남아 있다.",
+    "formal_scope": "양의 농도 차에서 억제 방향의 필요충분조건, 두 수준에서의 계수 유일성, 단일 농도 및 개인별 절편을 허용했을 때의 비식별성과 세 점 공선성.",
+    "certificate_scope": "번역 효율의 두 도함수, 기울기와 절편 복원, 원 효율과 역수의 차분 관계, 개인별 차이와 측정 비율.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "논문 본문의 그림 수식 m1은 1/e=A+Bc이며 e=P/M이다. 여기서 P와 M은 단백질과 전령 RNA 농도다. P,M>0과 유효 구간의 A+Bc>0을 가정한다. x<y에서 e(y)−e(x)=B(x−y)e(x)e(y)이므로 B>0일 때만 엄격히 억제된다. B=0이면 일정하고 B<0이면 증가한다. e″=2B²e³이므로 B≠0일 때 원 효율의 변화는 선형이 아니다. r=1/e라 두면 B=(r(y)−r(x))/(y−x), A=r(x)−Bx다. 추가 관측은 모두 이 직선에 놓여야 하며 같은 농도에서 다른 효율이 나오면 오차 없는 단일 조절자 가정은 불가능하다. 농도가 하나뿐이면 A를 δx만큼 늘리고 B를 δ만큼 줄여도 결과가 같다. 여러 사람의 농도가 각각 0,1,2이고 역효율이 1,2,3인 경우 A=1,B=1과 개인별 A=1,2,3 및 B=0은 구별되지 않는다. 이는 가정 바깥의 민감도 분석이다. 식의 오식은 확인되지 않았다. 그림 3이 보고한 네 종류의 연관성은 개인별 기저 수준이 고정되어 있음을 입증하지 않는다."
+  }
+}

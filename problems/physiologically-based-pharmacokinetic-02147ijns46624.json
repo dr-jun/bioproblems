@@ -1,0 +1,144 @@
+{
+  "id": "physiologically-based-pharmacokinetic-02147ijns46624",
+  "title": "A physiologically based pharmacokinetic model for ionic silver and silver nanoparticles",
+  "title_ko": "은 이온과 나노입자의 장기별 흡수 구분",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Gerald Bachler et al. (2013), A physiologically based pharmacokinetic model for ionic silver and silver nanoparticles, International journal of nanomedicine",
+    "authors": [
+      "Gerald Bachler",
+      "Natalie von Goetz",
+      "Konrad Hungerbühler"
+    ],
+    "year": 2013,
+    "doi": "10.2147/IJN.S46624",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/IJN.S46624",
+    "target_ref": "International journal of nanomedicine · PMID:24039420 · PMC3771750 · Eqs. [1]–[4], Fig. 4A and Discussion"
+  },
+  "biological_context": "Silver is a strong antibiotic that is increasingly incorporated into consumer products as a bulk, salt, or nanosilver, thus potentially causing side-effects related to human exposure. However, the fate and behavior of (nano)silver in the human body is presently not well understood.",
+  "biological_context_ko": "모세혈관 흡수까지 미지수이면 서로 다른 세 입자 크기에서 같은 조건의 총 흡수율을 알아야 세 계수를 개별적으로 정할 수 있다. 식 [4]의 적용 농도와 크기 범위를 보존했다.",
+  "mathematical_statement": "However, the fate and behavior of (nano)silver in the human body is presently not well understood.",
+  "equations": [
+    "kMPS=(b₁d²+b₂d)Q/V"
+  ],
+  "open_question": "However, the fate and behavior of (nano)silver in the human body is presently not well understood.",
+  "open_question_ko": "체내 은의 이동과 축적에서 이온 경로와 입자 크기에 따른 흡수를 어떻게 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "직경 15와 150에서 일치하고 80에서 달라지는 양의 흡수 계수 두 쌍을 구성했다. 단위 없는 정규화 예다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SilverUptakeResolution.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SilverUptakeResolution.lean"
+    ],
+    "certificate_script": "certificates/physiologically-based-pharmacokinetic-02147ijns46624/verify.py",
+    "certificate_json": "certificates/physiologically-based-pharmacokinetic-02147ijns46624/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the fate and behavior of (nano)silver in the human body is presently not well understood.",
+      "label_ko": "체내 은의 이동과 축적에서 이온 경로와 입자 크기에 따른 흡수를 어떻게 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB84Analysis_v1.0.0.md",
+      "note": "모세혈관 흡수까지 미지수이면 서로 다른 세 입자 크기에서 같은 조건의 총 흡수율을 알아야 세 계수를 개별적으로 정할 수 있다. 식 [4]의 적용 농도와 크기 범위를 보존했다. 복수 노출 경로에서 실제 농도만으로 각 유입률을 복원할 수 있는지, 장기별 축적과 이온화의 기여도를 구별할 수 있는지 남아 있다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SilverUptakeResolution",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SilverUptakeResolution.lean",
+      "note": "장기별 이온 흡수 분할, 입자 흡수율 차이와 포물선 꼭짓점, 세 직경에서의 계수 유일성과 두 직경의 비유일성."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physiologically-based-pharmacokinetic-02147ijns46624/verify.py",
+      "note": "두 구획 보존, 이온 분배, 두 가지 크기 및 세 가지 크기의 관측 행렬식, 크기에 따른 기울기와 포식세포 경로의 배율 모호성."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB84Analysis_v1.0.0.md",
+      "note": "모세혈관 흡수까지 미지수이면 서로 다른 세 입자 크기에서 같은 조건의 총 흡수율을 알아야 세 계수를 개별적으로 정할 수 있다. 식 [4]의 적용 농도와 크기 범위를 보존했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "복수 노출 경로에서 실제 농도만으로 각 유입률을 복원할 수 있는지, 장기별 축적과 이온화의 기여도를 구별할 수 있는지 남아 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/IJN.S46624",
+    "upstream_url": "https://doi.org/10.2147/IJN.S46624",
+    "note": "모세혈관 흡수까지 미지수이면 서로 다른 세 입자 크기에서 같은 조건의 총 흡수율을 알아야 세 계수를 개별적으로 정할 수 있다. 식 [4]의 적용 농도와 크기 범위를 보존했다. 복수 노출 경로에서 실제 농도만으로 각 유입률을 복원할 수 있는지, 장기별 축적과 이온화의 기여도를 구별할 수 있는지 남아 있다. docs/TrackB84Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gerald Bachler et al. (2013), A physiologically based pharmacokinetic model for ionic silver and silver nanoparticles, International journal of nanomedicine",
+      "authors": [
+        "Gerald Bachler",
+        "Natalie von Goetz",
+        "Konrad Hungerbühler"
+      ],
+      "year": 2013,
+      "doi": "10.2147/IJN.S46624",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/IJN.S46624",
+      "target_ref": "International journal of nanomedicine · PMID:24039420"
+    },
+    "original_question": "However, the fate and behavior of (nano)silver in the human body is presently not well understood.",
+    "original_statement": "However, the fate and behavior of (nano)silver in the human body is presently not well understood.",
+    "location": "PMC3771750 · Eqs. [1]–[4], Fig. 4A and Discussion",
+    "scope": "양의 혈액량과 음이 아닌 유량, 크기 15–150 nm, 저농도에서 달라지는 포식세포 흡수, 세 노출 경로와 축적을 구분한다.",
+    "original_record_sha256": "6271d5f6ba4f410fc9982fbd8d098b6ed56f2f390d359d312bea5a0b8fbbdfc4",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3771750/",
+    "source_sha256": "3d5f014aa9ca7da92cbf7a5bb658b97729da088bc7406eeaf71ff1a62a6b8e02",
+    "impact": {
+      "citations": 125,
+      "rcr": 5.060326675477712,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=24039420"
+    },
+    "analysis": "docs/TrackB84Analysis_v1.0.0.md",
+    "remaining": "복수 노출 경로에서 실제 농도만으로 각 유입률을 복원할 수 있는지, 장기별 축적과 이온화의 기여도를 구별할 수 있는지 남아 있다.",
+    "formal_scope": "장기별 이온 흡수 분할, 입자 흡수율 차이와 포물선 꼭짓점, 세 직경에서의 계수 유일성과 두 직경의 비유일성.",
+    "certificate_scope": "두 구획 보존, 이온 분배, 두 가지 크기 및 세 가지 크기의 관측 행렬식, 크기에 따른 기울기와 포식세포 경로의 배율 모호성.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "식 [1]의 두 구획을 합하면 내부 이동항이 소거된다. 식 [2]의 장기별 이온 가중치는 장기 질량과 글루타티온 농도의 곱을 몸 전체 해당량으로 나눈 값이다. 장기가 총량을 빠짐없이 분할하면 합은 1이다. 혈류 Q>0, 혈액량 V>0에서 식 [3]과 [4]의 두 경로를 더해 V/Q를 곱한 값을 K(d)=c+bd+ad²로 놓는다. 같은 모세혈관 유형과 포식세포 조건에서 세 직경 x<y<z에 대한 계수 행렬식은 (y−x)(z−x)(z−y)>0이다. 두 점뿐이면 h(d−x)(d−y)를 더해도 두 점의 값은 보존된다. 예를 들어 d²+200d+1과 2d²+35d+2251은 d=15와 150에서 같고 80에서 4550만큼 다르다. c를 알면 양의 서로 다른 두 점으로 충분하다. Q=0이면 계수 정보가 없고 유효 포식세포 배율이 미지이면 a,b와 배율 사이의 역비례 모호성이 남는다. 크기 효과는 차분 기울기 a(x+y)+b로 판정하며 a<0이면 구간 안의 꼭짓점 또는 가까운 끝이 최대다. a≥0이면 두 끝을 비교한다. 전 구간에서 음수가 아닌지 확인하려면 a>0인 경우 내부 꼭짓점도 확인한다. 원문은 15–150 nm를 명시하며 혈중 은 180 ng/g 아래에서 포식세포 기여가 작다고 보고한다. 그 경계를 수학적 불연속으로 가정하지 않았다. 식 [1]–[4]에 대한 별도 오식은 확인되지 않았다."
+  }
+}

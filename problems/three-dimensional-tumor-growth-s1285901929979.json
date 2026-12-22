@@ -1,0 +1,146 @@
+{
+  "id": "three-dimensional-tumor-growth-s1285901929979",
+  "title": "Three-dimensional tumor growth in time-varying chemical fields: a modeling framework and theoretical study",
+  "title_ko": "종양 성장 모형의 확산과 격자 밖 이동",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Markos Antonopoulos et al. (2019), Three-dimensional tumor growth in time-varying chemical fields: a modeling framework and theoretical study, BMC bioinformatics",
+    "authors": [
+      "Markos Antonopoulos",
+      "Dimitra Dionysiou",
+      "Georgios Stamatakos",
+      "Nikolaos Uzunoglu"
+    ],
+    "year": 2019,
+    "doi": "10.1186/s12859-019-2997-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12859-019-2997-9",
+    "target_ref": "BMC bioinformatics · PMID:31455206 · PMC6712764 · Eqs. (1)–(7), diffusion ellipsoid, voxel transitions, boundary conditions"
+  },
+  "biological_context": "Contemporary biological observations have revealed a large variety of mechanisms acting during the expansion of a tumor. However, there are still many qualitative and quantitative aspects of the phenomenon that remain largely unknown.",
+  "biological_context_ko": "식 (3)의 연속 확산으로부터 식 (6)의 정확한 27칸 제한을 얻는 유한 격자와 양의 시간 간격은 없다. 표본에서 이웃 밖 이동을 보지 못하더라도 수학적 확률은 양수다.",
+  "mathematical_statement": "However, there are still many qualitative and quantitative aspects of the phenomenon that remain largely unknown.",
+  "equations": [
+    "Pr(A→A)+Σᵢ₌₁²⁶ Pr(A→Bᵢ)=1"
+  ],
+  "open_question": "However, there are still many qualitative and quantitative aspects of the phenomenon that remain largely unknown.",
+  "open_question_ko": "삼차원 종양 성장에서 확산 입자를 바로 이웃한 격자로만 전달해도 수량이 보존되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "단일 축의 보존 확률이 0.9라면 독립인 세 축에서 남는 확률은 0.729다. 이는 결손 계산 예시다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumourVoxelTail.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumourVoxelTail.lean"
+    ],
+    "certificate_script": "certificates/three-dimensional-tumor-growth-s1285901929979/verify.py",
+    "certificate_json": "certificates/three-dimensional-tumor-growth-s1285901929979/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, there are still many qualitative and quantitative aspects of the phenomenon that remain largely unknown.",
+      "label_ko": "삼차원 종양 성장에서 확산 입자를 바로 이웃한 격자로만 전달해도 수량이 보존되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB84Analysis_v1.0.0.md",
+      "note": "식 (3)의 연속 확산으로부터 식 (6)의 정확한 27칸 제한을 얻는 유한 격자와 양의 시간 간격은 없다. 표본에서 이웃 밖 이동을 보지 못하더라도 수학적 확률은 양수다. 종양 전체의 영양 공급과 소모, 괴사·증식, 외곽 조건 및 공간 가변 확산 결합에서 장기 성장 예측과 관측 일치가 남는다. 식 (6)의 반례만으로 전체 질문을 반증으로 처리하지 않았다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "TumourVoxelTail",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumourVoxelTail.lean",
+      "note": "정규밀도와 원거리 질량 하한식의 양성, 세 축 확률 곱의 엄격한 결손과 상한, 중앙 칸에 잔여 질량을 돌려주는 보정, 가변 확산계수에서의 미분식 반례."
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/three-dimensional-tumor-growth-s1285901929979/verify.py",
+      "note": "일차원 가우스 밀도의 적분과 분산, 세 축 결손 항등식, 면·모서리·꼭짓점으로의 분할, 시간 계수 및 작은 시간의 극한."
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB84Analysis_v1.0.0.md",
+      "note": "식 (3)의 연속 확산으로부터 식 (6)의 정확한 27칸 제한을 얻는 유한 격자와 양의 시간 간격은 없다. 표본에서 이웃 밖 이동을 보지 못하더라도 수학적 확률은 양수다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "종양 전체의 영양 공급과 소모, 괴사·증식, 외곽 조건 및 공간 가변 확산 결합에서 장기 성장 예측과 관측 일치가 남는다. 식 (6)의 반례만으로 전체 질문을 반증으로 처리하지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12859-019-2997-9",
+    "upstream_url": "https://doi.org/10.1186/s12859-019-2997-9",
+    "note": "식 (3)의 연속 확산으로부터 식 (6)의 정확한 27칸 제한을 얻는 유한 격자와 양의 시간 간격은 없다. 표본에서 이웃 밖 이동을 보지 못하더라도 수학적 확률은 양수다. 종양 전체의 영양 공급과 소모, 괴사·증식, 외곽 조건 및 공간 가변 확산 결합에서 장기 성장 예측과 관측 일치가 남는다. 식 (6)의 반례만으로 전체 질문을 반증으로 처리하지 않았다. docs/TrackB84Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Markos Antonopoulos et al. (2019), Three-dimensional tumor growth in time-varying chemical fields: a modeling framework and theoretical study, BMC bioinformatics",
+      "authors": [
+        "Markos Antonopoulos",
+        "Dimitra Dionysiou",
+        "Georgios Stamatakos",
+        "Nikolaos Uzunoglu"
+      ],
+      "year": 2019,
+      "doi": "10.1186/s12859-019-2997-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12859-019-2997-9",
+      "target_ref": "BMC bioinformatics · PMID:31455206"
+    },
+    "original_question": "However, there are still many qualitative and quantitative aspects of the phenomenon that remain largely unknown.",
+    "original_statement": "However, there are still many qualitative and quantitative aspects of the phenomenon that remain largely unknown.",
+    "location": "PMC6712764 · Eqs. (1)–(7), diffusion ellipsoid, voxel transitions, boundary conditions",
+    "scope": "균일한 출발 위치, 유한한 양의 한 변과 시간 간격, 등방·비등방 및 퇴화 확산, 내부와 외곽 그리고 전체 성장 모형의 범위를 구별한다.",
+    "original_record_sha256": "4710fb6205d3c82a0630b69aa02a16a1f5e54a412ebda8c8d33655922e316266",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6712764/",
+    "source_sha256": "05910978391018ab7800106e1168ecd834e290d414a242f2887a71dd4ab42bb9",
+    "impact": {
+      "citations": 6,
+      "rcr": 0.3044600284705594,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=31455206"
+    },
+    "analysis": "docs/TrackB84Analysis_v1.0.0.md",
+    "remaining": "종양 전체의 영양 공급과 소모, 괴사·증식, 외곽 조건 및 공간 가변 확산 결합에서 장기 성장 예측과 관측 일치가 남는다. 식 (6)의 반례만으로 전체 질문을 반증으로 처리하지 않았다.",
+    "formal_scope": "정규밀도와 원거리 질량 하한식의 양성, 세 축 확률 곱의 엄격한 결손과 상한, 중앙 칸에 잔여 질량을 돌려주는 보정, 가변 확산계수에서의 미분식 반례.",
+    "certificate_scope": "일차원 가우스 밀도의 적분과 분산, 세 축 결손 항등식, 면·모서리·꼭짓점으로의 분할, 시간 계수 및 작은 시간의 극한.",
+    "study_type": "기존 모형의 수학적 재검증 및 추가 분석. 저자가 남긴 추측을 새로 해결한 것으로 집계하지 않는다.",
+    "reasoning": "한 변 L인 내부 칸을 [0,L]³로 놓으면 26개 이웃과의 합집합은 [−L,2L]³다. 식 (3)에서 D,t>0이면 각 축 변위 Z의 밀도는 φ(z)=exp(−z²/(4Dt))/√(4πDt)다. 어떤 출발점에서도 2L<Z<3L은 이웃 밖 이동을 뜻한다. 그 확률은 Lφ(3L) 이상이므로 식 (6)의 등호는 불가능하다. 한 축에서 남는 확률 p는 시작점에 대해 평균한 값이다. 시작 위치가 균일하고 세 방향이 독립이므로 남는 총확률은 p³이다. 결손 ε=1−p³은 3(1−p) 이하이자 6exp(−L²/(4Dt)) 이하다. 마지막 부등식은 합집합 상계와 양측 정규 꼬리 부등식으로 얻는다. 0<δ<1이면 t≤L²/[4D log(6/δ)]로 ε≤δ를 보장한다. D 또는 t가 0이면 이탈이 없다. 상수 비등방 확산에서도 공분산이 영행렬이 아니면 한 좌표라도 양의 분산을 가져 같은 반례가 성립한다. 식 (4)의 공분산을 αD라 읽을 때 식 (5)의 상수계수 전이에는 αDt가 필요하다. 시간이 1이 아닌 경우를 구분해야 한다. 공간 가변 D에서는 무표류 이토 방정식의 밀도 연산자 Σ∂ᵢ∂ⱼ(Dᵢⱼc)와 식 (1)의 발산형도 일반적으로 다르다. 한 축에서 D=1+x², c가 국소적으로 1이면 두 값은 2와 0이다. 공분산률 2D에서 표류 div D를 더하면 차이가 소거된다. 정확한 전이는 먼 칸까지 포함한다. 근사 전이는 이탈 확률을 중앙에 더하거나 27개 확률을 1−ε로 나누면 보존되며 두 보정 모두 원래 분포와의 총변동거리가 ε다. 동일한 내부 전이의 반복에서 n단계 오차는 확률 작용의 수축성으로 nε 이하다. 외부 경계 조건은 별도로 적용해야 한다."
+  }
+}
