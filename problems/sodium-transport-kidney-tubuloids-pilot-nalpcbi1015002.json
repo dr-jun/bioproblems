@@ -1,0 +1,129 @@
+{
+  "id": "sodium-transport-kidney-tubuloids-pilot-nalpcbi1015002",
+  "title": "Modeling sodium transport in kidney tubuloids - A pilot computational study",
+  "title_ko": "줄기세포 유래 신장 세관의 나트륨 수송",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Swapnasrita S et al. (2026), Modeling sodium transport in kidney tubuloids - A pilot computational study, PLoS computational biology",
+    "authors": [
+      "Swapnasrita S",
+      "Dilmen E",
+      "Bernardi M",
+      "Hoenderop J",
+      "Masereeuw R",
+      "Layton A",
+      "Rookmaaker MB",
+      "Carlier A"
+    ],
+    "year": 2026,
+    "doi": "10.1371/journal.pcbi.1015002",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1015002",
+    "target_ref": "PLoS computational biology · PMID:43112359 · PMC13838197 · Methods (2.1)–(2.4), Table 1, individual transporter fluxes · OpenAlex 0회"
+  },
+  "biological_context": "Sodium transport is a crucial renal process regulating the body's fluid balance, blood pressure and electrolyte homeostasis. While experimental models, such as stem cell-derived kidney organoids (called \"tubuloids\" when consisting of kidney tubular epithelial cells) have advanced our understanding of sodium transport and homeostasis, they represent a reductionist model.",
+  "biological_context_ko": "원문의 세 구획, 여러 세관 분절과 막전위, 대조·억제·저삼투 환경을 유지한다. 합산 농도와 수송체별 기여도를 구분해 개별 기여도를 재구성하는 문제다.",
+  "mathematical_statement": "While experimental models, such as stem cell-derived kidney organoids (called \"tubuloids\" when consisting of kidney tubular epithelial cells) have advanced our understanding of sodium transport and homeostasis, they represent a reductionist model. To address this limitation, we developed the first in silico tubuloid model, based on previous characterization of individual transporter function, to quantify sodium transport at the individual transporter level.",
+  "equations": [
+    "I=kx(A−B exp(−x))/(1−exp(−x))",
+    "x=zFΔV/(RT)",
+    "A₁+A₂+A₃=2s+E"
+  ],
+  "open_question": "It remains a challenge to map the contribution of individual renal transporters within the various channels and transporters that contribute to overall sodium regulation.",
+  "open_question_ko": "원문의 세 구획, 여러 세관 분절과 막전위, 대조·억제·저삼투 환경을 유지한다. 합산 농도와 수송체별 기여도를 구분해 개별 기여도를 재구성하는 문제다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": ":\n    ∃ a b c d : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ contrast a b c d=10 :=\n  ⟨1,2,3,4,by norm_num [contrast]⟩"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TubuloidSodiumFlux.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TubuloidSodiumFlux.lean"
+    ],
+    "certificate_script": "certificates/sodium-transport-kidney-tubuloids-pilot-nalpcbi1015002/verify.py",
+    "certificate_json": "certificates/sodium-transport-kidney-tubuloids-pilot-nalpcbi1015002/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "It remains a challenge to map the contribution of individual renal transporters within the various channels and transporters that contribute to overall sodium regulation.",
+      "label_ko": "줄기세포 유래 신장 세관의 나트륨 수송",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB99Analysis_v1.0.0.md",
+      "note": "합계만으로 개별 수송을 정할 수 없는 이유와 이상화된 억제 실험에서 유일하게 복원되는 조건을 도출했다. 남은 범위는 막전위와 농도 재평형을 포함한 실제 세관 분절별 기여도 및 매개변수 식별."
+    },
+    {
+      "id": "proof99",
+      "parent": "root",
+      "label": "Formal identities and inequalities",
+      "label_ko": "합계의 비유일성, 억제 대비식과 복원, 전기화학 평형 조건",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TubuloidSodiumFlux.lean",
+      "note": "합계의 비유일성, 억제 대비식과 복원, 전기화학 평형 조건"
+    },
+    {
+      "id": "certificate99",
+      "parent": "root",
+      "label": "Symbolic and numerical checks",
+      "label_ko": "영전압 극한·기울기, 양쪽 교환, 설계행렬 계수와 일관성",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/sodium-transport-kidney-tubuloids-pilot-nalpcbi1015002/certificate.json",
+      "note": "영전압 극한·기울기, 양쪽 교환, 설계행렬 계수와 일관성"
+    },
+    {
+      "id": "argument99",
+      "parent": "root",
+      "label": "Mathematical argument within the stated scope",
+      "label_ko": "합계만으로 개별 수송을 정할 수 없는 이유와 이상화된 억제 실험에서 유일하게 복원되는 조건을 도출했다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB99Analysis_v1.0.0.md",
+      "note": "합계만으로 개별 수송을 정할 수 없는 이유와 이상화된 억제 실험에서 유일하게 복원되는 조건을 도출했다."
+    },
+    {
+      "id": "open99",
+      "parent": "root",
+      "label": "Remaining requirements of the original question",
+      "label_ko": "막전위와 농도 재평형을 포함한 실제 세관 분절별 기여도 및 매개변수 식별.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "막전위와 농도 재평형을 포함한 실제 세관 분절별 기여도 및 매개변수 식별."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1015002",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1015002",
+    "note": "Source-based mathematical audit. See docs/TrackB99Analysis_v1.0.0.md. 합계만으로 개별 수송을 정할 수 없는 이유와 이상화된 억제 실험에서 유일하게 복원되는 조건을 도출했다."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "원문의 세 구획, 여러 세관 분절과 막전위, 대조·억제·저삼투 환경을 유지한다. 합산 농도와 수송체별 기여도를 구분해 개별 기여도를 재구성하는 문제다.",
+    "equations_checked": "I=kx(A−B exp(−x))/(1−exp(−x)) | x=zFΔV/(RT) | A₁+A₂+A₃=2s+E",
+    "source_sha256": "951e145fa20b4eec352b337ca91ab4f098dd6a5bcb1614096da10067f18c54b9",
+    "finding": "식 (2.2)의 0/0은 제거 가능한 특이점이다. 표 2의 발현량 계수는 유량에 직접 곱하는 상수가 아니다.",
+    "remaining": "막전위와 농도 재평형을 포함한 실제 세관 분절별 기여도 및 매개변수 식별.",
+    "argument": "docs/TrackB99Analysis_v1.0.0.md",
+    "original_status": "open"
+  }
+}
