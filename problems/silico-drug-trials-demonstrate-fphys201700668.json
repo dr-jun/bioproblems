@@ -1,0 +1,123 @@
+{
+  "id": "silico-drug-trials-demonstrate-fphys201700668",
+  "title": "Human In Silico Drug Trials Demonstrate Higher Accuracy than Animal Models in Predicting Clinical Pro-Arrhythmic Cardiotoxicity",
+  "title_ko": "세포별 약물 반응과 부정맥 위험 점수",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Elisa Passini et al. (2017), Human In Silico Drug Trials Demonstrate Higher Accuracy than Animal Models in Predicting Clinical Pro-Arrhythmic Cardiotoxicity, Frontiers in physiology",
+    "authors": [
+      "Elisa Passini",
+      "Oliver J Britton",
+      "Hua Rong Lu",
+      "Jutta Rohrbacher",
+      "An N Hermans"
+    ],
+    "year": 2017,
+    "doi": "10.3389/fphys.2017.00668",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphys.2017.00668",
+    "target_ref": "Frontiers in physiology · PMID:28955244 · PMC5601077 · Methods Eq. (1), Figs. 3–4, S33 · Europe PMC 인용 250회"
+  },
+  "biological_context": "Early prediction of cardiotoxicity is critical for drug development. Current animal models raise ethical and translational questions, and have limited accuracy in clinical risk prediction.",
+  "biological_context_ko": "62개 약물, 심실 모형 1,213개, 기준 농도 1·10·30·100배에서 세포별 이상 반응을 통합하는 점수와 실험 분류의 일치성을 검토한다. 영·포화, 용량 추가 및 세포 간 중복을 포함한다.",
+  "mathematical_statement": "Key challenges include consideration of inter-cellular variability in drug responses and integration of computational and experimental methods in safety pharmacology.",
+  "equations": [
+    "S=Σwᵢ nRAᵢ/(n Σwᵢ)",
+    "w=(1,1/10,1/30,1/100)"
+  ],
+  "open_question": "Key challenges include consideration of inter-cellular variability in drug responses and integration of computational and experimental methods in safety pharmacology.",
+  "open_question_ko": "62개 약물, 심실 모형 1,213개, 기준 농도 1·10·30·100배에서 세포별 이상 반응을 통합하는 점수와 실험 분류의 일치성을 검토한다. 영·포화, 용량 추가 및 세포 간 중복을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "score 1213 1 0 0 0 = 300/416059 ∧ 0 < score 1213 1 0 0 0"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TorsadePanelScore.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TorsadePanelScore.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/silico-drug-trials-demonstrate-fphys201700668/verify.py",
+    "certificate_json": "certificates/silico-drug-trials-demonstrate-fphys201700668/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Key challenges include consideration of inter-cellular variability in drug responses and integration of computational and experimental methods in safety pharmacology.",
+      "label_ko": "세포별 약물 반응과 부정맥 위험 점수",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB107Analysis_v1.0.0.md",
+      "note": "모든 농도에서 이상 반응이 없는 경우와 점수 0이 동치다. 100배 농도를 추가하면 새 이상 비율과 이전 점수 차이의 3/343만큼 변한다."
+    },
+    {
+      "id": "proof",
+      "parent": "root",
+      "label": "Formal proofs",
+      "label_ko": "일반 양의 모집단 크기에서 정규화, 0과 1의 필요충분조건, 농도 추가식과 점수 충돌.",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TorsadePanelScore.lean",
+      "note": "일반 양의 모집단 크기에서 정규화, 0과 1의 필요충분조건, 농도 추가식과 점수 충돌."
+    },
+    {
+      "id": "cert",
+      "parent": "root",
+      "label": "Reproducible calculations",
+      "label_ko": "정규화·복제 불변성, 16개 꼭짓점, 1,213개 모형의 최소 양수 점수, 그림 4의 오분류 7건.",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/silico-drug-trials-demonstrate-fphys201700668/certificate.json",
+      "note": "정규화·복제 불변성, 16개 꼭짓점, 1,213개 모형의 최소 양수 점수, 그림 4의 오분류 7건."
+    },
+    {
+      "id": "argument",
+      "parent": "root",
+      "label": "Mathematical derivation",
+      "label_ko": "모든 농도에서 이상 반응이 없는 경우와 점수 0이 동치다. 100배 농도를 추가하면 새 이상 비율과 이전 점수 차이의 3/343만큼 변한다.",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB107Analysis_v1.0.0.md",
+      "note": "모든 농도에서 이상 반응이 없는 경우와 점수 0이 동치다. 100배 농도를 추가하면 새 이상 비율과 이전 점수 차이의 3/343만큼 변한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the registered question",
+      "label_ko": "개별 이온전류 변화와 실험의 일치, 세포별 공변동 및 원자료를 이용한 전체 약물군의 예측 타당성이 남는다.",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개별 이온전류 변화와 실험의 일치, 세포별 공변동 및 원자료를 이용한 전체 약물군의 예측 타당성이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphys.2017.00668",
+    "upstream_url": "https://doi.org/10.3389/fphys.2017.00668",
+    "note": "모든 농도에서 이상 반응이 없는 경우와 점수 0이 동치다. 100배 농도를 추가하면 새 이상 비율과 이전 점수 차이의 3/343만큼 변한다. docs/TrackB107Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "frozen_scope": "62개 약물, 심실 모형 1,213개, 기준 농도 1·10·30·100배에서 세포별 이상 반응을 통합하는 점수와 실험 분류의 일치성을 검토한다. 영·포화, 용량 추가 및 세포 간 중복을 포함한다.",
+    "source_sha256": "86c374b67d0017d353015a8e0cebb5405037bfdec9d1365497dcfa20d4fff132",
+    "equations_checked": "S=Σwᵢ nRAᵢ/(n Σwᵢ)|w=(1,1/10,1/30,1/100)",
+    "finding": "그림 4의 10⁻¹⁶은 영점 표시용이다. 실제 0의 로그값으로 사용할 수 없다. 식 (1) 자체에서 오류는 확인되지 않았다.",
+    "original_status": "open",
+    "argument": "docs/TrackB107Analysis_v1.0.0.md",
+    "remaining": "개별 이온전류 변화와 실험의 일치, 세포별 공변동 및 원자료를 이용한 전체 약물군의 예측 타당성이 남는다."
+  }
+}
