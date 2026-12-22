@@ -1,0 +1,147 @@
+{
+  "id": "quantitative-live-imaging-computationa-7554elife66440",
+  "title": "Quantitative live-cell imaging and computational modeling shed new light on endogenous WNT/CTNNB1 signaling dynamics",
+  "title_ko": "줄기세포 유지와 관련된 WNT 신호와 베타카테닌의 평형",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Saskia Ma de Man et al. (2021), Quantitative live-cell imaging and computational modeling shed new light on endogenous WNT/CTNNB1 signaling dynamics, eLife",
+    "authors": [
+      "Saskia Ma de Man",
+      "Gooitzen Zwanenburg",
+      "Tanne van der Wal",
+      "Mark A Hink",
+      "Renée van Amerongen"
+    ],
+    "year": 2021,
+    "doi": "10.7554/eLife.66440",
+    "arxiv": null,
+    "url": "https://doi.org/10.7554/eLife.66440",
+    "target_ref": "eLife · PMID:34190040 · PMC8341982 · Mathematical model, Eqs. (6a)–(18), Tables 4–5"
+  },
+  "biological_context": "WNT/CTNNB1 signaling regulates tissue development and homeostasis in all multicellular animals, but the underlying molecular mechanism remains incompletely understood. Specifically, quantitative insight into endogenous protein behavior is missing.",
+  "biological_context_ko": "분해 복합체의 총량이 정상상태에 필요한 결합량을 넘어야 한다. 식 (14) 다음의 근사에서 생략한 생성항의 오차를 정확히 산출했다. 저자가 근사임을 밝혔으므로 오식으로 세지 않았다.",
+  "mathematical_statement": "WNT/CTNNB1 signaling regulates tissue development and homeostasis in all multicellular animals, but the underlying molecular mechanism remains incompletely understood.",
+  "equations": [
+    "x₃=b/k₃, x₁=(k₂+k₃)x₃/(k₁x₂), x₇=T k₈x₅/(k₉+k₈x₅)"
+  ],
+  "open_question": "WNT/CTNNB1 signaling regulates tissue development and homeostasis in all multicellular animals, but the underlying molecular mechanism remains incompletely understood.",
+  "open_question_ko": "WNT 신호가 있을 때와 없을 때 베타카테닌의 분해·핵 이동·결합은 관측된 농도에 어떤 제약을 주는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "b=k₃x₃=1, 네 순플럭스가 모두 0인 정상상태가 가능하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WntStationaryCapacity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WntStationaryCapacity.lean"
+    ],
+    "certificate_script": "certificates/quantitative-live-imaging-computationa-7554elife66440/verify.py",
+    "certificate_json": "certificates/quantitative-live-imaging-computationa-7554elife66440/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "WNT/CTNNB1 signaling regulates tissue development and homeostasis in all multicellular animals, but the underlying molecular mechanism remains incompletely understood.",
+      "label_ko": "WNT 신호가 있을 때와 없을 때 베타카테닌의 분해·핵 이동·결합은 관측된 농도에 어떤 제약을 주는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB79Analysis_v1.0.0.md",
+      "note": "분해 복합체의 총량이 정상상태에 필요한 결합량을 넘어야 한다. 식 (14) 다음의 근사에서 생략한 생성항의 오차를 정확히 산출했다. 저자가 근사임을 밝혔으므로 오식으로 세지 않았다. 시간 자료로 개별 속도상수를 확정하고 최소 모형 외의 경로까지 구분하는 문제, 다른 세포에서의 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "시간 자료로 개별 속도상수를 확정하고 최소 모형 외의 경로까지 구분하는 문제, 다른 세포에서의 검증이 남는다."
+    },
+    {
+      "id": "formal79",
+      "parent": "root",
+      "label": "WntStationaryCapacity",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WntStationaryCapacity.lean",
+      "note": "일곱 정상상태 잔차와 순플럭스의 동치, 신호가 켜질 때 활성 복합체의 양과 양수 조건, 근사 편차와 핵 결합량."
+    },
+    {
+      "id": "check79",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-live-imaging-computationa-7554elife66440/verify.py",
+      "note": "신호 두 상태 모두의 일곱 식과 두 보존량에 해를 직접 대입하고 식 (13)–(18)의 농도 비를 유리수로 대조했다."
+    },
+    {
+      "id": "analysis79",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB79Analysis_v1.0.0.md",
+      "note": "분해 복합체의 총량이 정상상태에 필요한 결합량을 넘어야 한다. 식 (14) 다음의 근사에서 생략한 생성항의 오차를 정확히 산출했다. 저자가 근사임을 밝혔으므로 오식으로 세지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.7554/eLife.66440",
+    "upstream_url": "https://doi.org/10.7554/eLife.66440",
+    "note": "분해 복합체의 총량이 정상상태에 필요한 결합량을 넘어야 한다. 식 (14) 다음의 근사에서 생략한 생성항의 오차를 정확히 산출했다. 저자가 근사임을 밝혔으므로 오식으로 세지 않았다. docs/TrackB79Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Saskia Ma de Man et al. (2021), Quantitative live-cell imaging and computational modeling shed new light on endogenous WNT/CTNNB1 signaling dynamics, eLife",
+      "authors": [
+        "Saskia Ma de Man",
+        "Gooitzen Zwanenburg",
+        "Tanne van der Wal",
+        "Mark A Hink",
+        "Renée van Amerongen"
+      ],
+      "year": 2021,
+      "doi": "10.7554/eLife.66440",
+      "arxiv": null,
+      "url": "https://doi.org/10.7554/eLife.66440",
+      "target_ref": "eLife · PMID:34190040"
+    },
+    "original_question": "WNT/CTNNB1 signaling regulates tissue development and homeostasis in all multicellular animals, but the underlying molecular mechanism remains incompletely understood.",
+    "original_statement": "WNT/CTNNB1 signaling regulates tissue development and homeostasis in all multicellular animals, but the underlying molecular mechanism remains incompletely understood.",
+    "location": "PMC8341982 · Mathematical model, Eqs. (6a)–(18), Tables 4–5",
+    "scope": "WNT 유무에 따른 내인성 CTNNB1의 생성·분해·핵 이동과 결합을 설명한다. 보존량, 비음수 평형의 존재와 유일성, 측정 비율 및 시간 변화까지 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8341982/",
+    "source_sha256": "e48e04615aa71530d8d34a78b23d37b76b71b822bf579d90a37a29a7715dfd7f",
+    "impact": {
+      "citations": 24,
+      "rcr": 1.2352458232799177,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34190040"
+    },
+    "analysis": "docs/TrackB79Analysis_v1.0.0.md",
+    "remaining": "시간 자료로 개별 속도상수를 확정하고 최소 모형 외의 경로까지 구분하는 문제, 다른 세포에서의 검증이 남는다.",
+    "formal_scope": "일곱 정상상태 잔차와 순플럭스의 동치, 신호가 켜질 때 활성 복합체의 양과 양수 조건, 근사 편차와 핵 결합량.",
+    "certificate_scope": "신호 두 상태 모두의 일곱 식과 두 보존량에 해를 직접 대입하고 식 (13)–(18)의 농도 비를 유리수로 대조했다.",
+    "study_type": "논문의 정상상태 계산을 검산하고 보존량에 따른 존재·유일 조건을 별도로 도출했다.",
+    "reasoning": "분해 복합체의 총량이 정상상태에 필요한 결합량을 넘어야 한다. 식 (14) 다음의 근사에서 생략한 생성항의 오차를 정확히 산출했다. 저자가 근사임을 밝혔으므로 오식으로 세지 않았다."
+  }
+}

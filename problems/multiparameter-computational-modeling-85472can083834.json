@@ -1,0 +1,149 @@
+{
+  "id": "multiparameter-computational-modeling-85472can083834",
+  "title": "Multiparameter computational modeling of tumor invasion",
+  "title_ko": "종양 침윤과 두 세포형의 성장·전환 기여도",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Elaine L Bearer et al. (2009), Multiparameter computational modeling of tumor invasion, Cancer research",
+    "authors": [
+      "Elaine L Bearer",
+      "John S Lowengrub",
+      "Hermann B Frieboes",
+      "Yao-Li Chuang",
+      "Fang Jin"
+    ],
+    "year": 2009,
+    "doi": "10.1158/0008-5472.CAN-08-3834",
+    "arxiv": null,
+    "url": "https://doi.org/10.1158/0008-5472.CAN-08-3834",
+    "target_ref": "Cancer research · PMID:19366801 · PMC2835777 · Eqs. (1)–(4), Figs. 1–4"
+  },
+  "biological_context": "Clinical outcome prognostication in oncology is a guiding principle in therapeutic choice. A wealth of qualitative empirical evidence links disease progression with tumor morphology, histopathology, invasion, and associated molecular phenomena.",
+  "biological_context_ko": "식 (3)의 전환은 순간 총량에서 상쇄되나 두 순성장률이 다르면 곡률에 나타난다. 식 (1)–(4)에서 전환항 부호의 모순은 발견하지 않았다.",
+  "mathematical_statement": "However, the quantitative contribution of each of the known parameters in this progression remains elusive.",
+  "equations": [
+    "N′ = gx+dy, ∂N″/∂q = x(d−g)"
+  ],
+  "open_question": "However, the quantitative contribution of each of the known parameters in this progression remains elusive.",
+  "open_question_ko": "두 종양 세포형의 성장·사멸·전환·이동은 침윤의 진행에 각각 얼마나 기여하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "x=y=1, g=1, d=2일 때 q를 0에서 1로 바꾸면 곡률은 5에서 6이 된다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TumorSourceSeparation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TumorSourceSeparation.lean"
+    ],
+    "certificate_script": "certificates/multiparameter-computational-modeling-85472can083834/verify.py",
+    "certificate_json": "certificates/multiparameter-computational-modeling-85472can083834/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the quantitative contribution of each of the known parameters in this progression remains elusive.",
+      "label_ko": "두 종양 세포형의 성장·사멸·전환·이동은 침윤의 진행에 각각 얼마나 기여하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB79Analysis_v1.0.0.md",
+      "note": "식 (3)의 전환은 순간 총량에서 상쇄되나 두 순성장률이 다르면 곡률에 나타난다. 식 (1)–(4)에서 전환항 부호의 모순은 발견하지 않았다. 공간 수송과 영양분 피드백이 있는 전체 모형에서 침윤 경계와 형태의 정량 기여를 분리하는 문제와 실측 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "공간 수송과 영양분 피드백이 있는 전체 모형에서 침윤 경계와 형태의 정량 기여를 분리하는 문제와 실측 검증이 남는다."
+    },
+    {
+      "id": "formal79",
+      "parent": "root",
+      "label": "TumorSourceSeparation",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TumorSourceSeparation.lean",
+      "note": "두 생성항의 합, 분율 변화의 분자, 총량과 기울기의 역산, 전환율이 서로 다른데도 곡률이 일치할 필요충분조건."
+    },
+    {
+      "id": "check79",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multiparameter-computational-modeling-85472can083834/verify.py",
+      "note": "상수 계수의 두 해와 공명 경계, 관측행렬 행렬식, 영양분 고정 시 분열과 사멸의 구분 불가능성."
+    },
+    {
+      "id": "analysis79",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB79Analysis_v1.0.0.md",
+      "note": "식 (3)의 전환은 순간 총량에서 상쇄되나 두 순성장률이 다르면 곡률에 나타난다. 식 (1)–(4)에서 전환항 부호의 모순은 발견하지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1158/0008-5472.CAN-08-3834",
+    "upstream_url": "https://doi.org/10.1158/0008-5472.CAN-08-3834",
+    "note": "식 (3)의 전환은 순간 총량에서 상쇄되나 두 순성장률이 다르면 곡률에 나타난다. 식 (1)–(4)에서 전환항 부호의 모순은 발견하지 않았다. docs/TrackB79Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Elaine L Bearer et al. (2009), Multiparameter computational modeling of tumor invasion, Cancer research",
+      "authors": [
+        "Elaine L Bearer",
+        "John S Lowengrub",
+        "Hermann B Frieboes",
+        "Yao-Li Chuang",
+        "Fang Jin"
+      ],
+      "year": 2009,
+      "doi": "10.1158/0008-5472.CAN-08-3834",
+      "arxiv": null,
+      "url": "https://doi.org/10.1158/0008-5472.CAN-08-3834",
+      "target_ref": "Cancer research · PMID:19366801"
+    },
+    "original_question": "However, the quantitative contribution of each of the known parameters in this progression remains elusive.",
+    "original_statement": "However, the quantitative contribution of each of the known parameters in this progression remains elusive.",
+    "location": "PMC2835777 · Eqs. (1)–(4), Figs. 1–4",
+    "scope": "두 생존 세포형의 농도·표현형 전환·영양분·수송이 성장과 침윤에 미치는 정량 기여를 구분한다. 빈 세포형, 같은 성장률, 공간 수송 및 괴사 경계를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2835777/",
+    "source_sha256": "bfb8c2a34257b0f9961f356e2ee7f45d6011dc33a82ca11c9dbe7bd35c5b52f0",
+    "impact": {
+      "citations": 81,
+      "rcr": 1.8088863292276214,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=19366801"
+    },
+    "analysis": "docs/TrackB79Analysis_v1.0.0.md",
+    "remaining": "공간 수송과 영양분 피드백이 있는 전체 모형에서 침윤 경계와 형태의 정량 기여를 분리하는 문제와 실측 검증이 남는다.",
+    "formal_scope": "두 생성항의 합, 분율 변화의 분자, 총량과 기울기의 역산, 전환율이 서로 다른데도 곡률이 일치할 필요충분조건.",
+    "certificate_scope": "상수 계수의 두 해와 공명 경계, 관측행렬 행렬식, 영양분 고정 시 분열과 사멸의 구분 불가능성.",
+    "study_type": "원논문의 모형에서 독립적으로 도출한 식별 정리다. 침윤 실험의 인과관계를 확정하지 않는다.",
+    "reasoning": "식 (3)의 전환은 순간 총량에서 상쇄되나 두 순성장률이 다르면 곡률에 나타난다. 식 (1)–(4)에서 전환항 부호의 모순은 발견하지 않았다."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "quantification-long-term-doxorubicin-nalpcbi1009104",
+  "title": "Quantification of long-term doxorubicin response dynamics in breast cancer cell lines to direct treatment schedules",
+  "title_ko": "유방암 세포의 약물 노출 후 감수성 변화",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Grant R Howard et al. (2022), Quantification of long-term doxorubicin response dynamics in breast cancer cell lines to direct treatment schedules, PLoS computational biology",
+    "authors": [
+      "Grant R Howard",
+      "Tyler A Jost",
+      "Thomas E Yankeelov",
+      "Amy Brock"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1009104",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1009104",
+    "target_ref": "PLoS computational biology · PMID:35358172 · PMC9004764 · Eqs. (1)–(9), Model identifiability, Table 1"
+  },
+  "biological_context": "While acquired chemoresistance is recognized as a key challenge to treating many types of cancer, the dynamics with which drug sensitivity changes after exposure are poorly characterized. Most chemotherapeutic regimens call for repeated dosing at regular intervals, and if drug sensitivity changes on a similar time scale then the treatment interval could be optimized to improve treatment performance.",
+  "biological_context_ko": "세 사멸률에서 감수성 집단의 정점과 내성 집단의 전체 적분해를 얻었다. 식 (1)–(8)의 두 지연은 서로 다른 역할을 하며 부호 오식은 확인되지 않았다.",
+  "mathematical_statement": "While acquired chemoresistance is recognized as a key challenge to treating many types of cancer, the dynamics with which drug sensitivity changes after exposure are poorly characterized.",
+  "equations": [
+    "S(t)=S₀ exp(−H(t)), (1/R)′+r(1−S/K)/R=r/K  (t>tᵣ)"
+  ],
+  "open_question": "While acquired chemoresistance is recognized as a key challenge to treating many types of cancer, the dynamics with which drug sensitivity changes after exposure are poorly characterized.",
+  "open_question_ko": "약물 노출 뒤 유방암 세포의 감수성은 시간에 따라 어떻게 변하고, 총량에서 감수성과 내성을 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "g=k=1, d=2이면 선형 지연의 누적 사멸률이 t=1에서 −1/2이고 t=2에서 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DoxResponseKernel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DoxResponseKernel.lean"
+    ],
+    "certificate_script": "certificates/quantification-long-term-doxorubicin-nalpcbi1009104/verify.py",
+    "certificate_json": "certificates/quantification-long-term-doxorubicin-nalpcbi1009104/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While acquired chemoresistance is recognized as a key challenge to treating many types of cancer, the dynamics with which drug sensitivity changes after exposure are poorly characterized.",
+      "label_ko": "약물 노출 뒤 유방암 세포의 감수성은 시간에 따라 어떻게 변하고, 총량에서 감수성과 내성을 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB79Analysis_v1.0.0.md",
+      "note": "세 사멸률에서 감수성 집단의 정점과 내성 집단의 전체 적분해를 얻었다. 식 (1)–(8)의 두 지연은 서로 다른 역할을 하며 부호 오식은 확인되지 않았다. 총량만 관측한 혼합 집단에서 모형 간 식별 가능성 전체와 반복 노출 배양 자료의 실제 감수성 변화를 재구성하는 과제가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "총량만 관측한 혼합 집단에서 모형 간 식별 가능성 전체와 반복 노출 배양 자료의 실제 감수성 변화를 재구성하는 과제가 남는다."
+    },
+    {
+      "id": "formal79",
+      "parent": "root",
+      "label": "DoxResponseKernel",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DoxResponseKernel.lean",
+      "note": "선형 지연의 접합·완전제곱·내부 정점, 지수 지연의 영점, 내성 집단 역수의 선형화 항등식."
+    },
+    {
+      "id": "check79",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantification-long-term-doxorubicin-nalpcbi1009104/verify.py",
+      "note": "세 누적 사멸률의 미분과 해의 잔차, 양쪽 정점, 접합 기울기, 지연이 0으로 갈 때의 극한, 역수식."
+    },
+    {
+      "id": "analysis79",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB79Analysis_v1.0.0.md",
+      "note": "세 사멸률에서 감수성 집단의 정점과 내성 집단의 전체 적분해를 얻었다. 식 (1)–(8)의 두 지연은 서로 다른 역할을 하며 부호 오식은 확인되지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1009104",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1009104",
+    "note": "세 사멸률에서 감수성 집단의 정점과 내성 집단의 전체 적분해를 얻었다. 식 (1)–(8)의 두 지연은 서로 다른 역할을 하며 부호 오식은 확인되지 않았다. docs/TrackB79Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Grant R Howard et al. (2022), Quantification of long-term doxorubicin response dynamics in breast cancer cell lines to direct treatment schedules, PLoS computational biology",
+      "authors": [
+        "Grant R Howard",
+        "Tyler A Jost",
+        "Thomas E Yankeelov",
+        "Amy Brock"
+      ],
+      "year": 2022,
+      "doi": "10.1371/journal.pcbi.1009104",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1009104",
+      "target_ref": "PLoS computational biology · PMID:35358172"
+    },
+    "original_question": "While acquired chemoresistance is recognized as a key challenge to treating many types of cancer, the dynamics with which drug sensitivity changes after exposure are poorly characterized.",
+    "original_statement": "While acquired chemoresistance is recognized as a key challenge to treating many types of cancer, the dynamics with which drug sensitivity changes after exposure are poorly characterized.",
+    "location": "PMC9004764 · Eqs. (1)–(9), Model identifiability, Table 1",
+    "scope": "세 가지 사멸률과 증식 지연에 따른 감수성·내성 세포의 시간경로와 관측 총량에서의 식별 문제를 구분한다. 두 극단 분율과 지연 0의 경계 및 반복 노출 자료를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9004764/",
+    "source_sha256": "9d82eba3e91bfc6fd5e4c2ce4a2f90086fa4bc31b9aed944487d0acb7c692502",
+    "impact": {
+      "citations": 22,
+      "rcr": 1.9026673259064555,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35358172"
+    },
+    "analysis": "docs/TrackB79Analysis_v1.0.0.md",
+    "remaining": "총량만 관측한 혼합 집단에서 모형 간 식별 가능성 전체와 반복 노출 배양 자료의 실제 감수성 변화를 재구성하는 과제가 남는다.",
+    "formal_scope": "선형 지연의 접합·완전제곱·내부 정점, 지수 지연의 영점, 내성 집단 역수의 선형화 항등식.",
+    "certificate_scope": "세 누적 사멸률의 미분과 해의 잔차, 양쪽 정점, 접합 기울기, 지연이 0으로 갈 때의 극한, 역수식.",
+    "study_type": "기존 세 모형의 해석적 재검증 및 관측 불가능 경계의 도출이다.",
+    "reasoning": "세 사멸률에서 감수성 집단의 정점과 내성 집단의 전체 적분해를 얻었다. 식 (1)–(8)의 두 지연은 서로 다른 역할을 하며 부호 오식은 확인되지 않았다."
+  }
+}
