@@ -1,0 +1,141 @@
+{
+  "id": "control-tissue-homeostasis-tumorigenes-nalpcbi1009606",
+  "title": "Control of tissue homeostasis, tumorigenesis, and degeneration by coupled bidirectional bistable switches",
+  "title_ko": "조직 항상성과 종양화 사이의 두 전환 문턱",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Barra Avila D et al. (2021), Control of tissue homeostasis, tumorigenesis, and degeneration by coupled bidirectional bistable switches, PLoS computational biology",
+    "authors": [
+      "Barra Avila D",
+      "Melendez-Alvarez JR",
+      "Tian XJ"
+    ],
+    "year": 2021,
+    "doi": "10.1371/journal.pcbi.1009606",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1009606",
+    "target_ref": "PLoS computational biology · PMID:34797839 · PMC8641876, equations (1)–(10), Figs. 2–3 and S1 Text Table C"
+  },
+  "biological_context": "The Hippo-YAP/TAZ signaling pathway plays a critical role in tissue homeostasis, tumorigenesis, and degeneration disorders. The regulation of YAP/TAZ levels is controlled by a complex regulatory network, where several feedback loops have been identified.",
+  "biological_context_ko": "결정론적 다섯 변수 모형에서 네 전환점과 안정성을 전부 분류했다. 음성 되먹임이 강해지면 정상 상태의 안정 구간이 넓어진다. 세 안정 상태가 겹치는 경계도 하나뿐이다. 표 C의 0.0073과 일부 그림의 0.007은 별개다. 두 값 모두 명목 계수에서 정상 평형 하나만 갖는다. 식 (10)의 양의 근과 일치한다.",
+  "mathematical_statement": "Here, a mathematical model was developed to represent the YAP/TAZ regulatory network.",
+  "equations": [
+    "L′=0.15+0.2x²/(0.05²+x²)−0.2166L",
+    "P′=k xL/(x+1)−0.05P/(P+1)−0.05P",
+    "x′+P′=u+0.0225S²/(1+S²)+0.105N²/(1+N²)−0.033x−0.05P"
+  ],
+  "open_question": "However, it remains elusive how these feedback loops contain the YAP/TAZ levels and maintain the system in a healthy physiological state or trap the system in pathological conditions.",
+  "open_question_ko": "YAP/TAZ 되먹임이 어느 조건에서 정상 상태를 유지하고 언제 퇴화나 종양화 상태를 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "인산화 입력의 무차원값 3/2는 인산화 농도 1과 양립한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HippoFeedbackFolds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HippoFeedbackFolds.lean"
+    ],
+    "certificate_script": "certificates/control-tissue-homeostasis-tumorigenes-nalpcbi1009606/verify.py",
+    "certificate_json": "certificates/control-tissue-homeostasis-tumorigenes-nalpcbi1009606/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, it remains elusive how these feedback loops contain the YAP/TAZ levels and maintain the system in a healthy physiological state or trap the system in pathological conditions.",
+      "label_ko": "YAP/TAZ 되먹임이 어느 조건에서 정상 상태를 유지하고 언제 퇴화나 종양화 상태를 만드는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB91Analysis_v1.0.0.md",
+      "note": "결정론적 다섯 변수 모형에서 네 전환점과 안정성을 전부 분류했다. 음성 되먹임이 강해지면 정상 상태의 안정 구간이 넓어진다. 세 안정 상태가 겹치는 경계도 하나뿐이다. "
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "HippoFeedbackFolds",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HippoFeedbackFolds.lean",
+      "note": "인산화 정상식과 유일성, 총량 수지, 특성식의 전개, 피드백 상한과 허수부 부등식, 문턱 이동의 순서"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/control-tissue-homeostasis-tumorigenes-nalpcbi1009606/verify.py",
+      "note": "표 C 매개변수의 정확한 유리수화, 전 구간 도함수 부호의 바깥 반올림 검증, 6개 인산화율에서 24개 전환값 고립"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB91Analysis_v1.0.0.md",
+      "note": "결정론적 다섯 변수 모형에서 네 전환점과 안정성을 전부 분류했다. 음성 되먹임이 강해지면 정상 상태의 안정 구간이 넓어진다. 세 안정 상태가 겹치는 경계도 하나뿐이다. 표 C의 0.0073과 일부 그림의 0.007은 별개다. 두 값 모두 명목 계수에서 정상 평형 하나만 갖는다. 식 (10)의 양의 근과 일치한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1009606",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1009606",
+    "note": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 결정론적 다섯 변수 모형에서 네 전환점과 안정성을 전부 분류했다. 음성 되먹임이 강해지면 정상 상태의 안정 구간이 넓어진다. 세 안정 상태가 겹치는 경계도 하나뿐이다.  docs/TrackB91Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Barra Avila D et al. (2021), Control of tissue homeostasis, tumorigenesis, and degeneration by coupled bidirectional bistable switches, PLoS computational biology",
+      "authors": [
+        "Barra Avila D",
+        "Melendez-Alvarez JR",
+        "Tian XJ"
+      ],
+      "year": 2021,
+      "doi": "10.1371/journal.pcbi.1009606",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1009606",
+      "target_ref": "PLoS computational biology · PMID:34797839"
+    },
+    "original_question": "However, it remains elusive how these feedback loops contain the YAP/TAZ levels and maintain the system in a healthy physiological state or trap the system in pathological conditions.",
+    "original_statement": "Here, a mathematical model was developed to represent the YAP/TAZ regulatory network.",
+    "location": "PMC8641876, equations (1)–(10), Figs. 2–3 and S1 Text Table C",
+    "scope": "표 C의 다섯 변수 결정론 모형, 비음수 기저 생성률 전 범위, 정상·퇴화·종양 평형과 안정성, 음성 되먹임 변화에 따른 문턱 방향과 세 안정 상태의 공존을 판정한다. 확률적 전이 시간은 별도 분석이다.",
+    "original_record_sha256": "910ffa38315f5f8ab03d0c4bf202419a394609c451345b67fee7b7a8377a9db1",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641876/",
+    "source_sha256": "cabd1aa4212c7f06bc79b62e0fed3069919a1ecba3cb1a42eac084d74c6c0235",
+    "impact": {
+      "citations": 2,
+      "rcr": 0.10361508030582547,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=34797839"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB91Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "인산화 정상식과 유일성, 총량 수지, 특성식의 전개, 피드백 상한과 허수부 부등식, 문턱 이동의 순서",
+    "certificate_scope": "표 C 매개변수의 정확한 유리수화, 전 구간 도함수 부호의 바깥 반올림 검증, 6개 인산화율에서 24개 전환값 고립",
+    "study_type": "원문에서 제시한 결과의 재증명이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "x는 활성 YAP/TAZ, P는 인산화량, u는 기저 생성률, k는 인산화율이다. 표 C대로 0.03825≤k≤0.05175, u≥0이다. Hₐ(x)=x²/(a²+x²)로 놓고 L=(0.15+0.2H₀.₀₅)/0.2166, S=(0.01+H₀.₅)/0.231, N=(0.01+0.525H₁.₉₅)/0.231로 쓴다. D=xL/(1+x), B=20kD, G=0.0225H₁(S)+0.105H₁(N)이다. 식 (3)의 비음수 해는 P=(B−2+√(B²+4))/2다. 나머지 식을 더해 얻은 U(x,k)=0.033x+P/20−G=u는 원래 다섯 평형식과 양방향으로 동치다. U(0,k)<0이고 무한대에서 발산한다. 따라서 0을 포함한 모든 허용 u에 양의 평형이 있다.\n전환점 개수는 근처에서 표본만 찍어 추정하지 않았다. t=x/(1+x)를 써 무한 구간을 [0,1]로 닫는다. R=∂ₓU=0.033+(1−t)²[kDₜ m−Gₜ], m=(1+B/√(B²+4))/2이다. R은 k에 대해 증가한다. Dₜ>0이고 m>0, m_B=2/(B²+4)^(3/2)>0이기 때문이다. t 경계를 0, 0.127, 0.145, 0.218, 0.242, 0.445, 0.473, 0.593, 0.610, 1로 잡았다. 첫 구간부터 R과 Rₜ를 번갈아 검사한 부호는 +,−,−,+,+,−,−,+,+다. R의 양·음 판정은 각각 최소·최대 k 한쪽만으로 충분하고 Rₜ는 k 전 구간을 포함한다. 인증서의 모든 연산은 정수 격자 10⁻²² 위에서 아래·위로 각각 외향 반올림한다. 부호를 결정하지 못하면 구간을 양분한다. 끝점 t=1은 R의 연속 연장으로 처리한다. 이로써 순서대로 단순한 극대·극소·극대·극소만 존재한다.\n다섯 변수에서의 안정성도 따로 확인한다. α=0.2166, β=0.231, r=0.05, E=0.05/(1+P)², A=kL/(1+x)², J=kx·0.2 H′₀.₀₅(x)/(1+x)라 두자. Re λ≥0에서는 소거에 쓰이는 λ+α, λ+β, λ+r+E가 모두 0이 아니다. L,S,N의 변화량을 x의 변화량으로 표시하고 P를 제거하면 특성 조건은\nλ+0.033 + [(λ+r)/(λ+r+E)] [A+J/(λ+α)] − βG′/(λ+β)=0\n이다. x의 변화량이 0인 고유벡터는 이 반평면에서 다른 성분도 모두 0이므로 빠지는 근이 없다. xH′ₐ(x)≤1/2이므로 J≤0.1k<α²이다. Im λ=v>0일 때 첫 대괄호의 실수부는 0과 1 사이, 허수부는 양수다. 둘째 대괄호의 실수부는 양수이고 허수부는 −Jv/|λ+α|²>−v이다. 마지막 항의 허수부도 음이 아니다. 따라서 전체 허수부가 양수이고 켤레 대칭으로 비실수 불안정근은 없다.\n비음수 실축에서는 특성식의 도함수가 1−J/α² 이상이고 0에서의 함수값은 R이다. 그러므로 R>0인 가지는 국소 점근 안정, R<0인 가지는 정확히 하나의 양의 실근을 가진다. R=0에서는 단순한 영근 하나만 존재하고 나머지는 안정하다. 정상방정식의 나머지 네 변수 블록은 가역이고 소거된 스칼라 방정식에서 ∂ᵤ(U−u)=−1, ∂ₓₓU≠0이다. 따라서 네 곳 모두 비퇴화 안장마디 분기다. 경계의 중근은 한쪽에서만 끌어당긴다.\nx가 작은 순서로 문턱을 SN2, SN1, SN3, SN4라고 하자. k=0.045에서 각각 0.006185785, 0.004702404, 0.011994482, 0.008402968이다. 나열한 소수의 절대 오차는 각각 10⁻⁹ 미만이다. 퇴화 가지는 0≤u<SN2, 정상 가지는 SN1<u<SN3, 종양 가지는 SN4<u에서 안정하다. 그 사이의 두 감소 가지는 각각 SN1<u<SN2, SN4<u<SN3에서 불안정하다. 등호에서는 만나는 두 가지를 중근 한 개로 센다. 이 규칙은 문턱 두 개가 같은 u에서 생겨도 서로 다른 x를 보존한다.\n각 문턱의 k 미분은 ∂ₖU=Dm이고 x가 클수록 엄격히 크다. 따라서 모든 문턱이 증가하고 SN3−SN1과 SN4−SN2도 증가한다. k=0.03825에서 SN4>SN1이고 SN3>SN2이다. 이 두 부등식은 전 범위에서 유지된다. k=0.041에서 SN4−SN2<−0.000043이고 0.042에서는 >0.00051이므로 유일한 교차점 k*가 그 사이에 있다. k<k*이면 SN4<u<SN2에서 세 안정 상태가 공존한다. k>k*이면 SN2<u<SN4에서 정상 상태만 안정하며 k=k*에서는 두 접힘의 u가 같다. 이는 원문이 다룬 음성 되먹임 85~115% 전 범위에 대한 결정론적 결론이다. 확률적 표류와 사람 조직에 대한 실증은 이 분류의 대상이 아니다.",
+    "audit": "표 C의 0.0073과 일부 그림의 0.007은 별개다. 두 값 모두 명목 계수에서 정상 평형 하나만 갖는다. 식 (10)의 양의 근과 일치한다.",
+    "summary": "결정론적 다섯 변수 모형에서 네 전환점과 안정성을 전부 분류했다. 음성 되먹임이 강해지면 정상 상태의 안정 구간이 넓어진다. 세 안정 상태가 겹치는 경계도 하나뿐이다."
+  }
+}

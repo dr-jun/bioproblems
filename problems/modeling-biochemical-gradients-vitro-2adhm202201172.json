@@ -1,0 +1,152 @@
+{
+  "id": "modeling-biochemical-gradients-vitro-2adhm202201172",
+  "title": "Modeling Biochemical Gradients In Vitro to Control Cell Compartmentalization in a Microengineered 3D Model of the Intestinal Epithelium",
+  "title_ko": "장 줄기세포 주변의 신호 농도 구배",
+  "discipline": "biochemistry",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Gizem Altay et al. (2022), Modeling Biochemical Gradients In Vitro to Control Cell Compartmentalization in a Microengineered 3D Model of the Intestinal Epithelium, Advanced healthcare materials",
+    "authors": [
+      "Gizem Altay",
+      "Aina Abad-Lázaro",
+      "Emilio J Gualda",
+      "Jordi Folch",
+      "Claudia Insa"
+    ],
+    "year": 2022,
+    "doi": "10.1002/adhm.202201172",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/adhm.202201172",
+    "target_ref": "Advanced healthcare materials · PMID:36073021 · PMC11468757, eq. (1), Fig. 2B, Table 2, In-Silico Modeling"
+  },
+  "biological_context": "Gradients of signaling pathways within the intestinal stem cell (ISC) niche are instrumental for cellular compartmentalization and tissue function, yet how are they sensed by the epithelium is still not fully understood. Here a new in vitro model of the small intestine based on primary epithelial cells (i), apically accessible (ii), with native tissue mechanical properties and controlled mesh size (iii), 3D villus-like architecture (iv), and precisely…",
+  "biological_context_ko": "유한 부피의 공급액과 수용액을 주기적으로 바꾸면 초기 농도에 따른 차이가 매 주기 줄어든다. 같은 경계 조건에서 주기 해는 하나다. 방법 절의 반폭 75 μm와 중심 간격 250 μm이면 가장자리 간격은 100 μm다. 기재된 150 μm를 유지하려면 반폭이 50 μm여야 한다.",
+  "mathematical_statement": "Gradients of signaling pathways within the intestinal stem cell (ISC) niche are instrumental for cellular compartmentalization and tissue function, yet how are they sensed by the epithelium is still not fully understood.",
+  "equations": [
+    "D₀=kBT/(3πηdₕ)",
+    "∂ₜc=div(D grad c)"
+  ],
+  "open_question": "Gradients of signaling pathways within the intestinal stem cell (ISC) niche are instrumental for cellular compartmentalization and tissue function, yet how are they sensed by the epithelium is still not fully understood.",
+  "open_question_ko": "융모를 따라 생긴 신호 농도 차이가 세포 분포를 어떻게 결정하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "세 영역의 가중치 (1,2,1), 모두 농도 1이면 에너지는 4이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VillusCycleContraction.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VillusCycleContraction.lean"
+    ],
+    "certificate_script": "certificates/modeling-biochemical-gradients-vitro-2adhm202201172/verify.py",
+    "certificate_json": "certificates/modeling-biochemical-gradients-vitro-2adhm202201172/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Gradients of signaling pathways within the intestinal stem cell (ISC) niche are instrumental for cellular compartmentalization and tissue function, yet how are they sensed by the epithelium is still not fully understood.",
+      "label_ko": "융모를 따라 생긴 신호 농도 차이가 세포 분포를 어떻게 결정하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB91Analysis_v1.0.0.md",
+      "note": "유한 부피의 공급액과 수용액을 주기적으로 바꾸면 초기 농도에 따른 차이가 매 주기 줄어든다. 같은 경계 조건에서 주기 해는 하나다. 사용된 실제 기하와 공급액 교체 구현, 표면 위치별 농도 및 증식·분화 구획을 직접 대조해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "VillusCycleContraction",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VillusCycleContraction.lean",
+      "note": "인접 영역의 소산, 용액 교체에 따른 차이 감소, 일반 거리 공간의 반복 수축, 간격 반례와 보정"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-biochemical-gradients-vitro-2adhm202201172/verify.py",
+      "note": "확산계수 비, 두 층의 직렬 저항, 질량 보존과 교체 후 고정점"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB91Analysis_v1.0.0.md",
+      "note": "유한 부피의 공급액과 수용액을 주기적으로 바꾸면 초기 농도에 따른 차이가 매 주기 줄어든다. 같은 경계 조건에서 주기 해는 하나다. 방법 절의 반폭 75 μm와 중심 간격 250 μm이면 가장자리 간격은 100 μm다. 기재된 150 μm를 유지하려면 반폭이 50 μm여야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "사용된 실제 기하와 공급액 교체 구현, 표면 위치별 농도 및 증식·분화 구획을 직접 대조해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1002/adhm.202201172",
+    "upstream_url": "https://doi.org/10.1002/adhm.202201172",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 유한 부피의 공급액과 수용액을 주기적으로 바꾸면 초기 농도에 따른 차이가 매 주기 줄어든다. 같은 경계 조건에서 주기 해는 하나다. 사용된 실제 기하와 공급액 교체 구현, 표면 위치별 농도 및 증식·분화 구획을 직접 대조해야 한다. docs/TrackB91Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gizem Altay et al. (2022), Modeling Biochemical Gradients In Vitro to Control Cell Compartmentalization in a Microengineered 3D Model of the Intestinal Epithelium, Advanced healthcare materials",
+      "authors": [
+        "Gizem Altay",
+        "Aina Abad-Lázaro",
+        "Emilio J Gualda",
+        "Jordi Folch",
+        "Claudia Insa"
+      ],
+      "year": 2022,
+      "doi": "10.1002/adhm.202201172",
+      "arxiv": null,
+      "url": "https://doi.org/10.1002/adhm.202201172",
+      "target_ref": "Advanced healthcare materials · PMID:36073021"
+    },
+    "original_question": "Gradients of signaling pathways within the intestinal stem cell (ISC) niche are instrumental for cellular compartmentalization and tissue function, yet how are they sensed by the epithelium is still not fully understood.",
+    "original_statement": "Gradients of signaling pathways within the intestinal stem cell (ISC) niche are instrumental for cellular compartmentalization and tissue function, yet how are they sensed by the epithelium is still not fully understood.",
+    "location": "PMC11468757, eq. (1), Fig. 2B, Table 2, In-Silico Modeling",
+    "scope": "두 매질과 막을 통한 확산, 바깥 무유속, 24시간 교체, 3차원 축대칭 환원 및 실제 줄기세포 분포를 포함한다.",
+    "original_record_sha256": "41c2f6388b09ad0421b20181711c513d8201983807c175740198288fece54267",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11468757/",
+    "source_sha256": "ffb9cc9cd319fa585b959df22116f0491f7f3c0ebf43e38f3c90b0cf998a2826",
+    "impact": {
+      "citations": 12,
+      "rcr": 0.8228693269014152,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=36073021"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB91Analysis_v1.0.0.md",
+    "remaining": "사용된 실제 기하와 공급액 교체 구현, 표면 위치별 농도 및 증식·분화 구획을 직접 대조해야 한다.",
+    "formal_scope": "인접 영역의 소산, 용액 교체에 따른 차이 감소, 일반 거리 공간의 반복 수축, 간격 반례와 보정",
+    "certificate_scope": "확산계수 비, 두 층의 직렬 저항, 질량 보존과 교체 후 고정점",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "공급액·겔·수용액을 합친 유계 연결 영역 Ω를 생각한다. 매질마다 D≥Dmin>0이고 경계면에서 농도와 수직 플럭스가 이어지며 외부에는 유출이 없다고 둔다. 두 해의 차이 v에 대해 적분하면 질량은 보존되고 (1/2)d‖v‖²/dt=−∫D‖∇v‖²이다. 경계면 기여는 양쪽의 법선이 반대여서 없어진다. 축대칭에서는 반지름 가중치를 포함한 물리적 부피로 적분한다.\n교체 직후 두 용액 부분에서 차이는 0이다. 남은 겔과 막의 부피 비를 α<1이라 하면 코시·슈바르츠 부등식으로 일정한 평균 성분의 에너지는 전체 초기 에너지의 α배 이하이다. 나머지 평균 0 성분은 노이만 라플라시안의 첫 양의 고유값 λ₁에 의해 시간 T 뒤 제곱 노름 비가 exp(−2Dmin λ₁T) 이하이다. 직교합에서 주기당 제곱 노름 비는 α+(1−α)exp(−2Dmin λ₁T)<1이다. 교체는 이 비를 더 키우지 않는다.\nT=24시간이고 매번 두 용액을 동일하게 재설정하면 완비 공간에서 수축 사상 정리로 유일한 주기 해와 기하급수적 수렴을 얻는다. 교체가 없을 때는 평균이 보존돼 해가 일정 농도로 간다. 주기 해가 시간에 상관없이 일정한 구배라는 의미는 없다. 논문에 기술된 반타원의 반단축 75 μm를 그대로 적용하면 폭 150 μm, 간격 100 μm이다. 시뮬레이션에서 실제 사용한 조합은 도면만으로 확정하지 않았다.",
+    "audit": "방법 절의 반폭 75 μm와 중심 간격 250 μm이면 가장자리 간격은 100 μm다. 기재된 150 μm를 유지하려면 반폭이 50 μm여야 한다.",
+    "summary": "유한 부피의 공급액과 수용액을 주기적으로 바꾸면 초기 농도에 따른 차이가 매 주기 줄어든다. 같은 경계 조건에서 주기 해는 하나다."
+  }
+}

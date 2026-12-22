@@ -1,0 +1,152 @@
+{
+  "id": "mathematical-model-atm-p53-s1291801602930",
+  "title": "A novel mathematical model of ATM/p53/NF- κB pathways points to the importance of the DDR switch-off mechanisms",
+  "title_ko": "DNA 손상 뒤 종양세포의 사멸과 회복",
+  "discipline": "genomics",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Katarzyna Jonak et al. (2016), A novel mathematical model of ATM/p53/NF- κB pathways points to the importance of the DDR switch-off mechanisms, BMC systems biology",
+    "authors": [
+      "Katarzyna Jonak",
+      "Monika Kurpas",
+      "Katarzyna Szoltysek",
+      "Patryk Janus",
+      "Agata Abramowicz"
+    ],
+    "year": 2016,
+    "doi": "10.1186/s12918-016-0293-0",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-016-0293-0",
+    "target_ref": "BMC systems biology · PMID:27526774 · PMC4986247, Additional file 1 (9),(10),(25)–(28), cell fate decision"
+  },
+  "biological_context": "Ataxia telangiectasia mutated (ATM) is a detector of double-strand breaks (DSBs) and a crucial component of the DNA damage response (DDR) along with p53 and NF- κB transcription factors and Wip1 phosphatase. Despite the recent advances in studying the DDR, the mechanisms of cell fate determination after DNA damage induction is still poorly understood.",
+  "biological_context_ko": "닫힌 손상 반응 회로에서 Wip1의 직접 억제 경로를 분리했다. 입력을 고정하면 전사체의 정상 평균과 변동을 구할 수 있다. 본문의 Chk2 활성화 설명은 부록 (7)~(8)의 상수율 및 (26)의 감소항과 다르다. 인쇄된 방정식의 효과를 구분했다.",
+  "mathematical_statement": "To investigate the importance of various DDR elements with particular emphasis on Wip1, we developed a novel mathematical model of ATM/p53/NF- κB pathways.",
+  "equations": [
+    "a₉=pq₂+pq₃P²+mq₂CREB+nq₁ NFκB nm₁/(nm₁+Wip1)",
+    "W′=ws₁G−(wd₁+siR wd₂+wd₃ miR16)W"
+  ],
+  "open_question": "Despite the recent advances in studying the DDR, the mechanisms of cell fate determination after DNA damage induction is still poorly understood.",
+  "open_question_ko": "Wip1을 통한 손상 반응 종료가 종양세포의 운명에 미치는 영향은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "차단식의 상수 1, 자극 2, 반포화량과 Wip1이 1일 때 활성화율은 2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WipSilencingSwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WipSilencingSwitch.lean"
+    ],
+    "certificate_script": "certificates/mathematical-model-atm-p53-s1291801602930/verify.py",
+    "certificate_json": "certificates/mathematical-model-atm-p53-s1291801602930/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Despite the recent advances in studying the DDR, the mechanisms of cell fate determination after DNA damage induction is still poorly understood.",
+      "label_ko": "Wip1을 통한 손상 반응 종료가 종양세포의 운명에 미치는 영향은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB91Analysis_v1.0.0.md",
+      "note": "닫힌 손상 반응 회로에서 Wip1의 직접 억제 경로를 분리했다. 입력을 고정하면 전사체의 정상 평균과 변동을 구할 수 있다. 되먹임을 닫은 조건에서 동시 문턱 통과와 장기 정지 확률 및 실측 생존율의 연결이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "WipSilencingSwitch",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WipSilencingSwitch.lean",
+      "note": "활성화율 감소, 두 대립유전자 상태의 균형, 평균 전사량 및 Chk2 억제 방향"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-model-atm-p53-s1291801602930/verify.py",
+      "note": "두 가지 전이율 해석의 정상분포와 전사체 평균·분산식, Chk2의 p53 민감도"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB91Analysis_v1.0.0.md",
+      "note": "닫힌 손상 반응 회로에서 Wip1의 직접 억제 경로를 분리했다. 입력을 고정하면 전사체의 정상 평균과 변동을 구할 수 있다. 본문의 Chk2 활성화 설명은 부록 (7)~(8)의 상수율 및 (26)의 감소항과 다르다. 인쇄된 방정식의 효과를 구분했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "되먹임을 닫은 조건에서 동시 문턱 통과와 장기 정지 확률 및 실측 생존율의 연결이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12918-016-0293-0",
+    "upstream_url": "https://doi.org/10.1186/s12918-016-0293-0",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 닫힌 손상 반응 회로에서 Wip1의 직접 억제 경로를 분리했다. 입력을 고정하면 전사체의 정상 평균과 변동을 구할 수 있다. 되먹임을 닫은 조건에서 동시 문턱 통과와 장기 정지 확률 및 실측 생존율의 연결이 남는다. docs/TrackB91Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Katarzyna Jonak et al. (2016), A novel mathematical model of ATM/p53/NF- κB pathways points to the importance of the DDR switch-off mechanisms, BMC systems biology",
+      "authors": [
+        "Katarzyna Jonak",
+        "Monika Kurpas",
+        "Katarzyna Szoltysek",
+        "Patryk Janus",
+        "Agata Abramowicz"
+      ],
+      "year": 2016,
+      "doi": "10.1186/s12918-016-0293-0",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12918-016-0293-0",
+      "target_ref": "BMC systems biology · PMID:27526774"
+    },
+    "original_question": "Despite the recent advances in studying the DDR, the mechanisms of cell fate determination after DNA damage induction is still poorly understood.",
+    "original_statement": "To investigate the importance of various DDR elements with particular emphasis on Wip1, we developed a novel mathematical model of ATM/p53/NF- κB pathways.",
+    "location": "PMC4986247, Additional file 1 (9),(10),(25)–(28), cell fate decision",
+    "scope": "확률적 유전자 켜짐·꺼짐, Wip1 전사체와 음성 되먹임, p53·Bax 동시 문턱 및 p21 정지 63.9시간과 실측 비교를 유지한다.",
+    "original_record_sha256": "ce6a6446d323a061e569a134830d766c8b1f2f4153f17c8e25cebfff5257b0aa",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4986247/",
+    "source_sha256": "b6e84d120e7887c9fc1ec0ef081bb293dc696b9d88bac8c1e5d9624898f1f4a0",
+    "impact": {
+      "citations": 24,
+      "rcr": 0.807264015776786,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=27526774"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB91Analysis_v1.0.0.md",
+    "remaining": "되먹임을 닫은 조건에서 동시 문턱 통과와 장기 정지 확률 및 실측 생존율의 연결이 남는다.",
+    "formal_scope": "활성화율 감소, 두 대립유전자 상태의 균형, 평균 전사량 및 Chk2 억제 방향",
+    "certificate_scope": "두 가지 전이율 해석의 정상분포와 전사체 평균·분산식, Chk2의 p53 민감도",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "부록의 Wip1 활성화율을 A=a+c n/(n+w), 비활성화율을 b라 하자. 여기서 w는 핵 내 Wip1이고 a에는 p53 제곱 및 CREB 항이 포함된다. n,b>0, c≥0이다. 외부 입력을 고정하면 w가 증가할수록 A는 감소하고 c=0이면 일정하다.\n한 사본마다 독립적으로 이 두 전이율을 적용하면 켜진 사본 수 G=0,1,2의 정상 확률은 (b²,2Ab,A²)/(A+b)²다. 이는 인접 상태의 양방향 흐름을 맞추면 얻어진다. 개별 사본이 아닌 전체 전이율로 해석해 경계만 차단하면 (b²,Ab,A²)/(b²+Ab+A²)다. 두 구현은 서로 다르다. 이후 식은 전자의 조건부 결과다.\np=A/(A+b), 효과적 분해율 d=wd₁+siR wd₂+wd₃ miR16>0, 생성계수 s=ws₁로 놓는다. 두 상태 사본의 조건부 평균이 p+(G₁(0)−p)exp(−(A+b)t)이므로 G의 정상 자기공분산은 2p(1−p)exp(−(A+b)t)이다. W′=sG−dW에 대입해 적분하면 평균은 2sp/d이고 Cov(G,W)=2sp(1−p)/(d+A+b)이다. 정상상태에서 분산 미분이 0이므로 Var(W)=s Cov(G,W)/d이다. 추가 분해율은 고정 입력에서 평균을 낮춘다.\n본문의 Chk2 유전자 활성화가 p53에 비례한다는 설명과 달리 (7)은 mq₁이다. (26)의 pm₃/(pm₃+P53pn)은 p53이 늘면 감소한다. 예로 pm₃=1이면 p53이 1에서 2로 늘 때 1/2에서 1/3으로 떨어진다. 이 비교만으로 p53과 Bax의 동시 문턱 통과나 p21에 의한 63.9시간 초과 정지를 판정할 수 없다.",
+    "audit": "본문의 Chk2 활성화 설명은 부록 (7)~(8)의 상수율 및 (26)의 감소항과 다르다. 인쇄된 방정식의 효과를 구분했다.",
+    "summary": "닫힌 손상 반응 회로에서 Wip1의 직접 억제 경로를 분리했다. 입력을 고정하면 전사체의 정상 평균과 변동을 구할 수 있다."
+  }
+}
