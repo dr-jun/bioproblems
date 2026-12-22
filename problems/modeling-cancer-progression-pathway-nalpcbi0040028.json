@@ -1,0 +1,154 @@
+{
+  "id": "modeling-cancer-progression-pathway-nalpcbi0040028",
+  "title": "Modeling cancer progression via pathway dependencies",
+  "title_ko": "흑색종과 전립선암 진행 경로를 함께 추정하는 모형",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Elena J Edelman et al. (2008), Modeling cancer progression via pathway dependencies, PLoS computational biology",
+    "authors": [
+      "Elena J Edelman",
+      "Justin Guinney",
+      "Jen-Tsan Chi",
+      "Phillip G Febbo",
+      "Sayan Mukherjee"
+    ],
+    "year": 2008,
+    "doi": "10.1371/journal.pcbi.0040028",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.0040028",
+    "target_ref": "PLoS computational biology · PMID:18282083 · PMC2242820 · Methods, regularized multitask learning, display equations e001–e002 and immediately following hinge definition"
+  },
+  "biological_context": "Cancer is a heterogeneous disease often requiring a complexity of alterations to drive a normal cell to a malignancy and ultimately to a metastatic state. Certain genetic perturbations have been implicated for initiation and progression.",
+  "biological_context_ko": "본문이 양의 부분을 min으로 정의해 인쇄된 학습식은 표본 하나만 있어도 아래로 무한하다. max로 바꾸면 최솟값을 얻고 공통 및 개별 가중치가 유일하다. 절편의 유일성까지 보장되지는 않는다.",
+  "mathematical_statement": "However, to a great extent, underlying mechanisms often remain elusive.",
+  "equations": [
+    "min(1−yf,0) → max(1−yf,0), w₀=λ₂Σₜwₜ/(λ₁+Tλ₂)"
+  ],
+  "open_question": "However, to a great extent, underlying mechanisms often remain elusive.",
+  "open_question_ko": "여러 단계의 경로 변화를 함께 추정하는 목적함수에서 암 진행의 공통 경로와 단계별 효과를 구별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "마진 −1에서 인쇄 손실은 0이고 보정 손실은 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerPathwayHinge.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerPathwayHinge.lean"
+    ],
+    "certificate_script": "certificates/modeling-cancer-progression-pathway-nalpcbi0040028/verify.py",
+    "certificate_json": "certificates/modeling-cancer-progression-pathway-nalpcbi0040028/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, to a great extent, underlying mechanisms often remain elusive.",
+      "label_ko": "여러 단계의 경로 변화를 함께 추정하는 목적함수에서 암 진행의 공통 경로와 단계별 효과를 구별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "본문이 양의 부분을 min으로 정의해 인쇄된 학습식은 표본 하나만 있어도 아래로 무한하다. max로 바꾸면 최솟값을 얻고 공통 및 개별 가중치가 유일하다. 절편의 유일성까지 보장되지는 않는다. 실제 프로그램이 쓴 연산, 단계별 유전자 집합과 의존성 그래프의 재구성, 기전 및 임상적 해석은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 프로그램이 쓴 연산, 단계별 유전자 집합과 의존성 그래프의 재구성, 기전 및 임상적 해석은 남는다."
+    },
+    {
+      "id": "formal77",
+      "parent": "root",
+      "label": "CancerPathwayHinge",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CancerPathwayHinge.lean",
+      "note": "유한한 비공집합 표본에서 인쇄식의 비유계성, 보정한 힌지 손실의 하한·영점, 절편의 반례, 공통 계수의 이차식 최소점을 증명했다."
+    },
+    {
+      "id": "check77",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/modeling-cancer-progression-pathway-nalpcbi0040028/verify.py",
+      "note": "양쪽 부호의 마진, 자유 절편 방향, 축약한 벌점과 원문에서 사용한 두 정규화 상수를 대조했다."
+    },
+    {
+      "id": "analysis77",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "본문이 양의 부분을 min으로 정의해 인쇄된 학습식은 표본 하나만 있어도 아래로 무한하다. max로 바꾸면 최솟값을 얻고 공통 및 개별 가중치가 유일하다. 절편의 유일성까지 보장되지는 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.0040028",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.0040028",
+    "note": "본문이 양의 부분을 min으로 정의해 인쇄된 학습식은 표본 하나만 있어도 아래로 무한하다. max로 바꾸면 최솟값을 얻고 공통 및 개별 가중치가 유일하다. 절편의 유일성까지 보장되지는 않는다. docs/TrackB77Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Elena J Edelman et al. (2008), Modeling cancer progression via pathway dependencies, PLoS computational biology",
+      "authors": [
+        "Elena J Edelman",
+        "Justin Guinney",
+        "Jen-Tsan Chi",
+        "Phillip G Febbo",
+        "Sayan Mukherjee"
+      ],
+      "year": 2008,
+      "doi": "10.1371/journal.pcbi.0040028",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.0040028",
+      "target_ref": "PLoS computational biology · PMID:18282083"
+    },
+    "original_question": "However, to a great extent, underlying mechanisms often remain elusive.",
+    "original_statement": "However, to a great extent, underlying mechanisms often remain elusive.",
+    "location": "PMC2242820 · Methods, regularized multitask learning, display equations e001–e002 and immediately following hinge definition",
+    "scope": "적어도 한 표본, 이진 표지, 양의 두 벌점과 자유 절편을 갖는 모든 유한 자료에서 학습식의 해 존재·유일성과 실제 경로 의존성 결론을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2242820/",
+    "source_sha256": "eabc8ccc1a5c2ad851ba4161773d53477ad70a66165b4fb0f5015189463607d0",
+    "impact": {
+      "citations": 43,
+      "rcr": 0.8546760266822777,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=18282083"
+    },
+    "equation_image_sha256": {
+      "pcbi.0040028.e001.jpg": "94e88b2df934f2f8629890b137eaa813895bdaeeb54df679d837d6e4974f6569",
+      "pcbi.0040028.e002.jpg": "2fad4eb2634cb1b343092ca09a62557ab5eed585a94bacf666c3512a2565febc",
+      "pcbi.0040028.e003.jpg": "a8dabdfeaf9e4438cc4c3471c9298fe65c78d256f338477341c315113c9577fe",
+      "pcbi.0040028.e004.jpg": "f5da4e27841e32977187ddf890f0e367ad5be2088d5387f75a490bc5ea6de4e0",
+      "pcbi.0040028.e005.jpg": "d457e2784d1a65309e64ed4b2bed429b32d8ef07e6f67ee8c85c494efc3fb03c"
+    },
+    "analysis": "docs/TrackB77Analysis_v1.0.0.md",
+    "remaining": "실제 프로그램이 쓴 연산, 단계별 유전자 집합과 의존성 그래프의 재구성, 기전 및 임상적 해석은 남는다.",
+    "formal_scope": "유한한 비공집합 표본에서 인쇄식의 비유계성, 보정한 힌지 손실의 하한·영점, 절편의 반례, 공통 계수의 이차식 최소점을 증명했다.",
+    "certificate_scope": "양쪽 부호의 마진, 자유 절편 방향, 축약한 벌점과 원문에서 사용한 두 정규화 상수를 대조했다.",
+    "study_type": "학습식의 존재성 문제를 완결하고 본문 오식에 대한 보정 정리를 제시했다. 원래 생물학적 질문은 부분 해결이다.",
+    "reasoning": "본문이 양의 부분을 min으로 정의해 인쇄된 학습식은 표본 하나만 있어도 아래로 무한하다. max로 바꾸면 최솟값을 얻고 공통 및 개별 가중치가 유일하다. 절편의 유일성까지 보장되지는 않는다."
+  }
+}

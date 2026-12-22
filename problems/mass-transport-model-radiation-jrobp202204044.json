@@ -1,0 +1,149 @@
+{
+  "id": "mass-transport-model-radiation-jrobp202204044",
+  "title": "Mass Transport Model of Radiation Response: Calibration and Application to Chemoradiation for Pancreatic Cancer",
+  "title_ko": "췌장암 방사선 반응 모형의 혈관 비율과 전달 거리",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Charles X Wang et al. (2022), Mass Transport Model of Radiation Response: Calibration and Application to Chemoradiation for Pancreatic Cancer, International journal of radiation oncology, biology, physics",
+    "authors": [
+      "Charles X Wang",
+      "Dalia Elganainy",
+      "Mohamed M Zaid",
+      "Joseph D Butner",
+      "Anshuman Agrawal"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.ijrobp.2022.04.044",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.ijrobp.2022.04.044",
+    "target_ref": "International journal of radiation oncology, biology, physics · PMID:35643254 · PMC10042520 · Mass transport model, Eqs. 1–2, Fig. 1E–F"
+  },
+  "biological_context": "The benefit of radiation therapy for pancreatic ductal adenocarcinoma (PDAC) remains unclear. We hypothesized that a new mechanistic mathematical model of chemotherapy and radiation response could predict clinical outcomes a priori, using a previously described baseline measurement of perfusion from computed tomography scans, normalized area under the enhancement curve (nAUC).",
+  "biological_context_ko": "원문의 치환을 그대로 적용하면 식 2는 식 1보다 작은 거리비에서 평가된다. 양의 반응 척도에서 두 예측의 차이는 내부 전체에서 엄격하다. 거리비를 다시 조정하면 동치가 복원된다.",
+  "mathematical_statement": "We hypothesized that a new mechanistic mathematical model of chemotherapy and radiation response could predict clinical outcomes a priori, using a previously described baseline measurement of perfusion from computed tomography scans, normalized area under the enhancement curve (nAUC).",
+  "equations": [
+    "s=√BVF, t=r_b/L=b², Eq2(t,s)=f₀ Eq1(ts,s), Eq2(t/s,s)=f₀ Eq1(t,s)"
+  ],
+  "open_question": "The benefit of radiation therapy for pancreatic ductal adenocarcinoma (PDAC) remains unclear.",
+  "open_question_ko": "혈관과 조직 간 수송 모형을 관측 지표로 바꿀 때 원래 반응식과 동등한 예측이 유지되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "거리비 1, 혈관 부피분율 1/4은 내부 조건을 만족한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RadiationTransportRatio.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RadiationTransportRatio.lean"
+    ],
+    "certificate_script": "certificates/mass-transport-model-radiation-jrobp202204044/verify.py",
+    "certificate_json": "certificates/mass-transport-model-radiation-jrobp202204044/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The benefit of radiation therapy for pancreatic ductal adenocarcinoma (PDAC) remains unclear.",
+      "label_ko": "혈관과 조직 간 수송 모형을 관측 지표로 바꿀 때 원래 반응식과 동등한 예측이 유지되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "원문의 치환을 그대로 적용하면 식 2는 식 1보다 작은 거리비에서 평가된다. 양의 반응 척도에서 두 예측의 차이는 내부 전체에서 엄격하다. 거리비를 다시 조정하면 동치가 복원된다. 실제로 적합한 코드의 거리비 정의와 입력 척도 확인, 환자별 반응과 예후에 대한 원래 예측 가설은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제로 적합한 코드의 거리비 정의와 입력 척도 확인, 환자별 반응과 예후에 대한 원래 예측 가설은 남는다."
+    },
+    {
+      "id": "formal77",
+      "parent": "root",
+      "label": "RadiationTransportRatio",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RadiationTransportRatio.lean",
+      "note": "두 식의 일반 함수 치환 항등식과 보정식, 로그 기울기 부호 및 연속인 적분핵의 엄격 부등식에서 반례로 이어지는 조건부 정리를 증명했다."
+    },
+    {
+      "id": "check77",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mass-transport-model-radiation-jrobp202204044/verify.py",
+      "note": "베셀 함수 항등식, 적분 가중치의 정규화와 네 거리비·혈관 비율 예를 대조했다."
+    },
+    {
+      "id": "analysis77",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "원문의 치환을 그대로 적용하면 식 2는 식 1보다 작은 거리비에서 평가된다. 양의 반응 척도에서 두 예측의 차이는 내부 전체에서 엄격하다. 거리비를 다시 조정하면 동치가 복원된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1016/j.ijrobp.2022.04.044",
+    "upstream_url": "https://doi.org/10.1016/j.ijrobp.2022.04.044",
+    "note": "원문의 치환을 그대로 적용하면 식 2는 식 1보다 작은 거리비에서 평가된다. 양의 반응 척도에서 두 예측의 차이는 내부 전체에서 엄격하다. 거리비를 다시 조정하면 동치가 복원된다. docs/TrackB77Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Charles X Wang et al. (2022), Mass Transport Model of Radiation Response: Calibration and Application to Chemoradiation for Pancreatic Cancer, International journal of radiation oncology, biology, physics",
+      "authors": [
+        "Charles X Wang",
+        "Dalia Elganainy",
+        "Mohamed M Zaid",
+        "Joseph D Butner",
+        "Anshuman Agrawal"
+      ],
+      "year": 2022,
+      "doi": "10.1016/j.ijrobp.2022.04.044",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.ijrobp.2022.04.044",
+      "target_ref": "International journal of radiation oncology, biology, physics · PMID:35643254"
+    },
+    "original_question": "The benefit of radiation therapy for pancreatic ductal adenocarcinoma (PDAC) remains unclear.",
+    "original_statement": "We hypothesized that a new mechanistic mathematical model of chemotherapy and radiation response could predict clinical outcomes a priori, using a previously described baseline measurement of perfusion from computed tomography scans, normalized area under the enhancement curve (nAUC).",
+    "location": "PMC10042520 · Mass transport model, Eqs. 1–2, Fig. 1E–F",
+    "scope": "양의 거리비와 0에서 1 사이의 혈관 부피분율, 양 끝 극한에서 두 인쇄식의 동치 여부와 실제 코호트 예측을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10042520/",
+    "source_sha256": "2a8a4858262b28bc9777de95afa2f644e2e797ffa735ef3e23abd41d2e9298e2",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.3157595634887239,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=35643254"
+    },
+    "analysis": "docs/TrackB77Analysis_v1.0.0.md",
+    "remaining": "실제로 적합한 코드의 거리비 정의와 입력 척도 확인, 환자별 반응과 예후에 대한 원래 예측 가설은 남는다.",
+    "formal_scope": "두 식의 일반 함수 치환 항등식과 보정식, 로그 기울기 부호 및 연속인 적분핵의 엄격 부등식에서 반례로 이어지는 조건부 정리를 증명했다.",
+    "certificate_scope": "베셀 함수 항등식, 적분 가중치의 정규화와 네 거리비·혈관 비율 예를 대조했다.",
+    "study_type": "출판식 변환의 비동치와 보정 정리다. 특수함수 성질과 양 끝 극한은 별도 수학 논증이다.",
+    "reasoning": "원문의 치환을 그대로 적용하면 식 2는 식 1보다 작은 거리비에서 평가된다. 양의 반응 척도에서 두 예측의 차이는 내부 전체에서 엄격하다. 거리비를 다시 조정하면 동치가 복원된다."
+  }
+}

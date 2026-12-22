@@ -1,0 +1,149 @@
+{
+  "id": "dynamic-modeling-genes-controlling-fgene201200084",
+  "title": "Dynamic modeling of genes controlling cancer stem cell proliferation",
+  "title_ko": "정상 줄기세포에서 이상 세포로 이어지는 분열 수지",
+  "discipline": "stem-cells",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Zhong Wang et al. (2012), Dynamic modeling of genes controlling cancer stem cell proliferation, Frontiers in genetics",
+    "authors": [
+      "Zhong Wang",
+      "Jingyuan Liu",
+      "Jianxin Wang",
+      "Yaqun Wang",
+      "Ningtao Wang"
+    ],
+    "year": 2012,
+    "doi": "10.3389/fgene.2012.00084",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fgene.2012.00084",
+    "target_ref": "Frontiers in genetics · PMID:22661984 · PMC3357477 · Eqs. 1–4, stem and early progenitor compartments"
+  },
+  "biological_context": "The growing evidence that cancer originates from stem cells (SC) holds a great promise to eliminate this disease by designing specific drug therapies for removing cancer SC. Translation of this knowledge into predictive tests for the clinic is hampered due to the lack of methods to discriminate cancer SC from non-cancer SC.",
+  "biological_context_ko": "줄기세포 총수에서 변이 이동항이 상쇄된다. 식 1의 초기 전구세포 항은 변이 없이 모두 자가갱신할 때 딸세포 네 개를 예측한다. 원문의 두 딸세포 가정과 다른 유출항을 유지하면 보정 계수는 유일하다.",
+  "mathematical_statement": "The deployment of robust mathematical models will help uncover and explain many still unknown aspects of cell behavior, tissue function, and network organization related to the formation and division of cancer SC.",
+  "equations": [
+    "S(t)=S₀ exp((r−v)t), A(t)=(S₀+A₀) exp(rt)−S(t)"
+  ],
+  "open_question": "The deployment of robust mathematical models will help uncover and explain many still unknown aspects of cell behavior, tissue function, and network organization related to the formation and division of cancer SC.",
+  "open_question_ko": "정상·이상 줄기세포의 증식과 분열 중 변이가 관측된 세포 수에서 어떻게 구별되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정상 세포 하나와 이상 세포 0개에서 성장률 1, 이동률 1/2이면 두 변화율 모두 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerProgenitorBalance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerProgenitorBalance.lean"
+    ],
+    "certificate_script": "certificates/dynamic-modeling-genes-controlling-fgene201200084/verify.py",
+    "certificate_json": "certificates/dynamic-modeling-genes-controlling-fgene201200084/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The deployment of robust mathematical models will help uncover and explain many still unknown aspects of cell behavior, tissue function, and network organization related to the formation and division of cancer SC.",
+      "label_ko": "정상·이상 줄기세포의 증식과 분열 중 변이가 관측된 세포 수에서 어떻게 구별되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "줄기세포 총수에서 변이 이동항이 상쇄된다. 식 1의 초기 전구세포 항은 변이 없이 모두 자가갱신할 때 딸세포 네 개를 예측한다. 원문의 두 딸세포 가정과 다른 유출항을 유지하면 보정 계수는 유일하다. 여러 전구세포 단계와 말기 세포의 연결, 혼합 우도의 유전형별 식별 및 실측 자료에서의 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "여러 전구세포 단계와 말기 세포의 연결, 혼합 우도의 유전형별 식별 및 실측 자료에서의 검증이 남는다."
+    },
+    {
+      "id": "formal77",
+      "parent": "root",
+      "label": "CancerProgenitorBalance",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CancerProgenitorBalance.lean",
+      "note": "총수와 분율 변화식, 정상 세포의 지수해 미분, 네 딸세포 반례, 두 딸세포 수지를 만족하는 유일 계수와 매개변수의 비식별 사례를 증명했다."
+    },
+    {
+      "id": "check77",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamic-modeling-genes-controlling-fgene201200084/verify.py",
+      "note": "두 식의 해와 초기조건, 변이 및 성장 경계, 총수의 독립성, 전구세포 분열 수지를 대조했다."
+    },
+    {
+      "id": "analysis77",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "줄기세포 총수에서 변이 이동항이 상쇄된다. 식 1의 초기 전구세포 항은 변이 없이 모두 자가갱신할 때 딸세포 네 개를 예측한다. 원문의 두 딸세포 가정과 다른 유출항을 유지하면 보정 계수는 유일하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fgene.2012.00084",
+    "upstream_url": "https://doi.org/10.3389/fgene.2012.00084",
+    "note": "줄기세포 총수에서 변이 이동항이 상쇄된다. 식 1의 초기 전구세포 항은 변이 없이 모두 자가갱신할 때 딸세포 네 개를 예측한다. 원문의 두 딸세포 가정과 다른 유출항을 유지하면 보정 계수는 유일하다. docs/TrackB77Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhong Wang et al. (2012), Dynamic modeling of genes controlling cancer stem cell proliferation, Frontiers in genetics",
+      "authors": [
+        "Zhong Wang",
+        "Jingyuan Liu",
+        "Jianxin Wang",
+        "Yaqun Wang",
+        "Ningtao Wang"
+      ],
+      "year": 2012,
+      "doi": "10.3389/fgene.2012.00084",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fgene.2012.00084",
+      "target_ref": "Frontiers in genetics · PMID:22661984"
+    },
+    "original_question": "The deployment of robust mathematical models will help uncover and explain many still unknown aspects of cell behavior, tissue function, and network organization related to the formation and division of cancer SC.",
+    "original_statement": "The deployment of robust mathematical models will help uncover and explain many still unknown aspects of cell behavior, tissue function, and network organization related to the formation and division of cancer SC.",
+    "location": "PMC3357477 · Eqs. 1–4, stem and early progenitor compartments",
+    "scope": "분열률 비음수, 갱신·변이 확률과 초기 개체수의 경계, 여러 단계 전구세포와 혼합 우도의 유전적 식별을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3357477/",
+    "source_sha256": "067fd9b4a77336cd333e818a399954959dfce51836f35248ca76a7f8e61653e8",
+    "impact": {
+      "citations": 5,
+      "rcr": 0.11383969243294585,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=22661984"
+    },
+    "analysis": "docs/TrackB77Analysis_v1.0.0.md",
+    "remaining": "여러 전구세포 단계와 말기 세포의 연결, 혼합 우도의 유전형별 식별 및 실측 자료에서의 검증이 남는다.",
+    "formal_scope": "총수와 분율 변화식, 정상 세포의 지수해 미분, 네 딸세포 반례, 두 딸세포 수지를 만족하는 유일 계수와 매개변수의 비식별 사례를 증명했다.",
+    "certificate_scope": "두 식의 해와 초기조건, 변이 및 성장 경계, 총수의 독립성, 전구세포 분열 수지를 대조했다.",
+    "study_type": "암 줄기세포 모형의 정량적 오식 감사와 두 구획의 해석해다.",
+    "reasoning": "줄기세포 총수에서 변이 이동항이 상쇄된다. 식 1의 초기 전구세포 항은 변이 없이 모두 자가갱신할 때 딸세포 네 개를 예측한다. 원문의 두 딸세포 가정과 다른 유출항을 유지하면 보정 계수는 유일하다."
+  }
+}

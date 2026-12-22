@@ -1,0 +1,149 @@
+{
+  "id": "pretreatment-metastatic-growth-rate-jitc2021002350",
+  "title": "Pretreatment metastatic growth rate determines clinical outcome of advanced melanoma patients treated with anti-PD-1 antibodies: a multicenter cohort study",
+  "title_ko": "흑색종 전이 병변의 성장속도와 예후 지표",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Nikolaus B Wagner et al. (2021), Pretreatment metastatic growth rate determines clinical outcome of advanced melanoma patients treated with anti-PD-1 antibodies: a multicenter cohort study, Journal for immunotherapy of cancer",
+    "authors": [
+      "Nikolaus B Wagner",
+      "Max M Lenders",
+      "Kathrin Kühl",
+      "Lydia Reinhardt",
+      "Fiona André"
+    ],
+    "year": 2021,
+    "doi": "10.1136/jitc-2021-002350",
+    "arxiv": null,
+    "url": "https://doi.org/10.1136/jitc-2021-002350",
+    "target_ref": "Journal for immunotherapy of cancer · PMID:33986126 · PMC8126291 · Determination of MGR and TDT, Fig. 1 and survival results"
+  },
+  "biological_context": "Checkpoint inhibitors revolutionized the treatment of metastatic melanoma patients. Although tumor burden and lactate dehydrogenase (LDH) are associated with overall survival (OS), the impact of tumor growth kinetics remains elusive and in part contradictory.",
+  "biological_context_ko": "두 성장 지표는 병변을 반대 순서로 놓을 수 있다. 표 2의 세 코호트 모두 본문에 적힌 진행 반응의 오즈비와 유의확률을 반올림 범위에서 재현했다. 단순 교차곱과 조건부 추정의 차이를 오식으로 판정하지 않았다.",
+  "mathematical_statement": "Although tumor burden and lactate dehydrogenase (LDH) are associated with overall survival (OS), the impact of tumor growth kinetics remains elusive and in part contradictory.",
+  "equations": [
+    "MGR=(D₀−D₋₁)·487/(16t), TDT=t·log(2)/(3 log(D₀/D₋₁))"
+  ],
+  "open_question": "Although tumor burden and lactate dehydrogenase (LDH) are associated with overall survival (OS), the impact of tumor growth kinetics remains elusive and in part contradictory.",
+  "open_question_ko": "치료 전 전이 병변의 지름 증가 속도와 부피 배가시간은 어떻게 다르고 보고된 예후 차이는 재현되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "한 달에 10에서 13.9로 커지면 경계값과 같아 엄격한 초과군에 들어가지 않는다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MelanomaDiameterClock.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MelanomaDiameterClock.lean"
+    ],
+    "certificate_script": "certificates/pretreatment-metastatic-growth-rate-jitc2021002350/verify.py",
+    "certificate_json": "certificates/pretreatment-metastatic-growth-rate-jitc2021002350/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although tumor burden and lactate dehydrogenase (LDH) are associated with overall survival (OS), the impact of tumor growth kinetics remains elusive and in part contradictory.",
+      "label_ko": "치료 전 전이 병변의 지름 증가 속도와 부피 배가시간은 어떻게 다르고 보고된 예후 차이는 재현되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "두 성장 지표는 병변을 반대 순서로 놓을 수 있다. 표 2의 세 코호트 모두 본문에 적힌 진행 반응의 오즈비와 유의확률을 반올림 범위에서 재현했다. 단순 교차곱과 조건부 추정의 차이를 오식으로 판정하지 않았다. 생존 시각과 검열 자료가 필요하므로 보정된 전체 생존 분석 및 다른 치료에서의 독립 예측력을 판정하는 일은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "생존 시각과 검열 자료가 필요하므로 보정된 전체 생존 분석 및 다른 치료에서의 독립 예측력을 판정하는 일은 남는다."
+    },
+    {
+      "id": "formal77",
+      "parent": "root",
+      "label": "MelanomaDiameterClock",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MelanomaDiameterClock.lean",
+      "note": "지름 기준의 엄격 부등식, 양 끝 측정오차의 상한, 구형 부피와 로그 변환, 두 성장 지표의 순위 역전 예를 증명했다."
+    },
+    {
+      "id": "check77",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pretreatment-metastatic-growth-rate-jitc2021002350/verify.py",
+      "note": "표 2의 모든 반응 셀을 사용해 세 코호트의 조건부 오즈비가 반올림 구간 내부에 있음을 보이고 양측 Fisher 검정의 유리수 확률을 계산했다."
+    },
+    {
+      "id": "analysis77",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB77Analysis_v1.0.0.md",
+      "note": "두 성장 지표는 병변을 반대 순서로 놓을 수 있다. 표 2의 세 코호트 모두 본문에 적힌 진행 반응의 오즈비와 유의확률을 반올림 범위에서 재현했다. 단순 교차곱과 조건부 추정의 차이를 오식으로 판정하지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1136/jitc-2021-002350",
+    "upstream_url": "https://doi.org/10.1136/jitc-2021-002350",
+    "note": "두 성장 지표는 병변을 반대 순서로 놓을 수 있다. 표 2의 세 코호트 모두 본문에 적힌 진행 반응의 오즈비와 유의확률을 반올림 범위에서 재현했다. 단순 교차곱과 조건부 추정의 차이를 오식으로 판정하지 않았다. docs/TrackB77Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Nikolaus B Wagner et al. (2021), Pretreatment metastatic growth rate determines clinical outcome of advanced melanoma patients treated with anti-PD-1 antibodies: a multicenter cohort study, Journal for immunotherapy of cancer",
+      "authors": [
+        "Nikolaus B Wagner",
+        "Max M Lenders",
+        "Kathrin Kühl",
+        "Lydia Reinhardt",
+        "Fiona André"
+      ],
+      "year": 2021,
+      "doi": "10.1136/jitc-2021-002350",
+      "arxiv": null,
+      "url": "https://doi.org/10.1136/jitc-2021-002350",
+      "target_ref": "Journal for immunotherapy of cancer · PMID:33986126"
+    },
+    "original_question": "Although tumor burden and lactate dehydrogenase (LDH) are associated with overall survival (OS), the impact of tumor growth kinetics remains elusive and in part contradictory.",
+    "original_statement": "Although tumor burden and lactate dehydrogenase (LDH) are associated with overall survival (OS), the impact of tumor growth kinetics remains elusive and in part contradictory.",
+    "location": "PMC8126291 · Determination of MGR and TDT, Fig. 1 and survival results",
+    "scope": "두 측정 시점의 간격은 양수다. 크기 0, 정지와 축소, 임계값 초과, 서로 다른 시작 크기, 생존 및 치료별 예측을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8126291/",
+    "source_sha256": "9b954a44691a802adb57905c9a7a3d0126b3d190fc6cc3ef3a7f3d15bc3906c7",
+    "impact": {
+      "citations": 12,
+      "rcr": 0.687944585041553,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=33986126"
+    },
+    "analysis": "docs/TrackB77Analysis_v1.0.0.md",
+    "remaining": "생존 시각과 검열 자료가 필요하므로 보정된 전체 생존 분석 및 다른 치료에서의 독립 예측력을 판정하는 일은 남는다.",
+    "formal_scope": "지름 기준의 엄격 부등식, 양 끝 측정오차의 상한, 구형 부피와 로그 변환, 두 성장 지표의 순위 역전 예를 증명했다.",
+    "certificate_scope": "표 2의 모든 반응 셀을 사용해 세 코호트의 조건부 오즈비가 반올림 구간 내부에 있음을 보이고 양측 Fisher 검정의 유리수 확률을 계산했다.",
+    "study_type": "공개 반응표의 전수 재계산과 두 성장 지표의 비동치 증명이다.",
+    "reasoning": "두 성장 지표는 병변을 반대 순서로 놓을 수 있다. 표 2의 세 코호트 모두 본문에 적힌 진행 반응의 오즈비와 유의확률을 반올림 범위에서 재현했다. 단순 교차곱과 조건부 추정의 차이를 오식으로 판정하지 않았다."
+  }
+}
