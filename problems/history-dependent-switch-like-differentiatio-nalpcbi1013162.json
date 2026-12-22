@@ -1,0 +1,157 @@
+{
+  "id": "history-dependent-switch-like-differentiatio-nalpcbi1013162",
+  "title": "History-dependent switch-like differentiation of keratinocytes in response to skin barrier damage",
+  "title_ko": "피부 장벽 손상 이력과 각질형성세포 분화",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "stem-cells"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Domíguez-Hüttinger E et al. (2025), History-dependent switch-like differentiation of keratinocytes in response to skin barrier damage, PLoS computational biology",
+    "authors": [
+      "Domíguez-Hüttinger E",
+      "Flores-Garza E",
+      "Caldú-Primo JL",
+      "Day H",
+      "Roque Ramírez A",
+      "Tanaka RJ"
+    ],
+    "year": 2025,
+    "doi": "10.1371/journal.pcbi.1013162",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1013162",
+    "target_ref": "PLoS computational biology · PMID:40489727 · PMC12176289, reduced model (1)–(3), Figs. 3–4, Methods"
+  },
+  "biological_context": "The epidermis is formed by layers of keratinocytes with increasing levels of differentiation towards the outer skin called skin barrier, which protects our body from environmental stressors and dehydration. When skin barrier is damaged, keratinocyte differentiation is triggered, and terminally differentiated keratinocytes express skin barrier components, achieving skin barrier homeostasis.",
+  "biological_context_ko": "축약 모형에서 칼슘 전환 경계 두 개와 안정성이 결정된다. 염증 신호가 커지면 켜짐 문턱은 내려가며 그 관계는 정확한 직선에서 벗어난다. 그림 4B의 선형 감소는 근사로 해석해야 한다. 표 1에서 감염 입력과 Stat3 계수 표기가 반복돼 식 (2)의 가산 입력을 따랐다.",
+  "mathematical_statement": "To elucidate how keratinocyte differentiation is dynamically affected by skin barrier damage, especially in the presence of infection, we developed a mechanistic model of keratinocyte differentiation by integrating experimental results from 101 manually curated publications. To extract the key regulatory structure of the model, we applied model reduction, called the kernel reduction methodology to obtain the minimal reaction network.",
+  "equations": [
+    "S′=C+2N−S",
+    "N′=10N³/(1.35³+N³)+S+F−(6+C/2)N",
+    "T′=68000(N∗exp(−451t))/(1+500S)−0.1T"
+  ],
+  "open_question": "However, the dynamic and quantitative understanding of how skin barrier homeostasis is achieved remains unknown.",
+  "open_question_ko": "손상과 감염에 따른 분화의 이력 의존성과 피부 장벽 항상성을 정량적으로 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "염증 신호 0과 칼슘 1에서 잔차가 N=0과 2 사이에 부호를 바꾼다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SkinSwitchFolds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SkinSwitchFolds.lean"
+    ],
+    "certificate_script": "certificates/history-dependent-switch-like-differentiatio-nalpcbi1013162/verify.py",
+    "certificate_json": "certificates/history-dependent-switch-like-differentiatio-nalpcbi1013162/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the dynamic and quantitative understanding of how skin barrier homeostasis is achieved remains unknown.",
+      "label_ko": "손상과 감염에 따른 분화의 이력 의존성과 피부 장벽 항상성을 정량적으로 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "축약 모형에서 칼슘 전환 경계 두 개와 안정성이 결정된다. 염증 신호가 커지면 켜짐 문턱은 내려가며 그 관계는 정확한 직선에서 벗어난다. 축약 전 회로에서의 최소성, 손상 이력별 유한 시간 응답 및 장벽 회복 자료와의 일치 정도가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "SkinSwitchFolds",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SkinSwitchFolds.lean",
+      "note": "평형 환원과 특이점, 선형화, 에너지 감소, 문턱 기울기와 세 점의 비공선성, 말단 지표"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/history-dependent-switch-like-differentiatio-nalpcbi1013162/verify.py",
+      "note": "슈투름 근 개수와 유리수 고립 구간, 미분의 상한, 칼슘 문턱 여섯 값"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "축약 모형에서 칼슘 전환 경계 두 개와 안정성이 결정된다. 염증 신호가 커지면 켜짐 문턱은 내려가며 그 관계는 정확한 직선에서 벗어난다. 그림 4B의 선형 감소는 근사로 해석해야 한다. 표 1에서 감염 입력과 Stat3 계수 표기가 반복돼 식 (2)의 가산 입력을 따랐다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "축약 전 회로에서의 최소성, 손상 이력별 유한 시간 응답 및 장벽 회복 자료와의 일치 정도가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1013162",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1013162",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 축약 모형에서 칼슘 전환 경계 두 개와 안정성이 결정된다. 염증 신호가 커지면 켜짐 문턱은 내려가며 그 관계는 정확한 직선에서 벗어난다. 축약 전 회로에서의 최소성, 손상 이력별 유한 시간 응답 및 장벽 회복 자료와의 일치 정도가 남는다. docs/TrackB90Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Domíguez-Hüttinger E et al. (2025), History-dependent switch-like differentiation of keratinocytes in response to skin barrier damage, PLoS computational biology",
+      "authors": [
+        "Domíguez-Hüttinger E",
+        "Flores-Garza E",
+        "Caldú-Primo JL",
+        "Day H",
+        "Roque Ramírez A",
+        "Tanaka RJ"
+      ],
+      "year": 2025,
+      "doi": "10.1371/journal.pcbi.1013162",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1013162",
+      "target_ref": "PLoS computational biology · PMID:40489727"
+    },
+    "original_question": "However, the dynamic and quantitative understanding of how skin barrier homeostasis is achieved remains unknown.",
+    "original_statement": "To elucidate how keratinocyte differentiation is dynamically affected by skin barrier damage, especially in the presence of infection, we developed a mechanistic model of keratinocyte differentiation by integrating experimental results from 101 manually curated publications. To extract the key regulatory structure of the model, we applied model reduction, called the kernel reduction methodology to obtain the minimal reaction network.",
+    "location": "PMC12176289, reduced model (1)–(3), Figs. 3–4, Methods",
+    "scope": "원래 네트워크와 축약 모형을 구분한다. 명목 계수에서 칼슘 0.1~5, NFκB 0·0.1·0.25, 평형·분기 경계·과도 응답과 말단 분화 지표를 고려한다.",
+    "original_record_sha256": "ba83d41b6bb08fe4588568f6d3a2a03735309fd57fdaa29526ab883143d98ca3",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12176289/",
+    "source_sha256": "f267952e154e38707dce4af975216f53fb85a2b306b40548f17604bf6ae854f3",
+    "impact": {
+      "citations": 3,
+      "rcr": 0.971144867611815,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=40489727"
+    },
+    "bucket": "skin_derm",
+    "analysis": "docs/TrackB90Analysis_v1.0.0.md",
+    "remaining": "축약 전 회로에서의 최소성, 손상 이력별 유한 시간 응답 및 장벽 회복 자료와의 일치 정도가 남는다.",
+    "formal_scope": "평형 환원과 특이점, 선형화, 에너지 감소, 문턱 기울기와 세 점의 비공선성, 말단 지표",
+    "certificate_scope": "슈투름 근 개수와 유리수 고립 구간, 미분의 상한, 칼슘 문턱 여섯 값",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "C=Ca, F=NFκB, x=Np63, H=10x³/(1.35³+x³)라 쓴다. 평형에서 S=C+2x이고 U=C+F+H−(4+C/2)x가 0이다. x=2에서는 F≤0.25인 세 경우 모두 U<0이고 x≥2에서 H′<4이므로 더 큰 해는 없다. x=0은 C>0에서 해가 아니다. 0<x<2에서는 C=(4x−F−H)/(1−x/2)가 전체 평형 곡선이다. 도함수 분자의 근을 슈투름 방법으로 세면 세 입력마다 둘이다. x=0과 2 쪽에서 양수이고 근은 단순하므로 순서대로 극대와 극소가 된다.\n(F, 꺼짐 C₋, 켜짐 C₊)의 엄밀 구간은 (0, 0.763~0.764, 2.464~2.465), (0.1, 0.220~0.221, 2.300~2.301), (0.25, −0.842~−0.841, 2.058~2.059)이다. 열린 구간 C₋<C<C₊에 서로 다른 세 해, 두 끝에서 중근과 단근, 밖에 단근 하나가 있다. F=0.25의 꺼짐 값은 칼슘 허용 범위 밖이다. 행렬식 −U′와 대각합 U′−3에 의해 증가하는 C 곡선의 해는 안정하고 가운데는 안장이다. 중근에서 U″≠0과 U_C>0이므로 한쪽만 끌어당기는 접힘 분기다.\n상수 입력에서 x″=(H′−7−C/2)x′+U이다. H′의 최대는 x=1.35/∛2에서 7보다 작다. 그러므로 (x′)²/2−∫U dx는 x′≠0이면 감소한다. 비음수 영역은 불변이고 이 에너지의 부분수준 집합은 유계다. x′=0의 최대 불변 부분은 유한 개의 평형이므로 모든 궤도는 한 평형으로 수렴한다. 식 (3)의 별표는 원문이 명시한 합성곱이다. z′=x−451z, T′=68000z/(1+500S)−0.1T의 안정한 필터를 거쳐 T=680000x/[451(1+500S)]로 간다.\n접힘 조건을 F로 미분하면 dC/dF=−1/(1−x/2)이다. 위 세 켜짐 문턱에서 5C₊(0.1)<3C₊(0)+2C₊(0.25)가 엄밀히 성립한다. 이 세 점만으로도 그림 4B의 정확한 직선 해석은 성립하지 않는다. 이 결론이 감염에 따라 문턱이 낮아진다는 방향까지 뒤집지는 않는다.",
+    "audit": "그림 4B의 선형 감소는 근사로 해석해야 한다. 표 1에서 감염 입력과 Stat3 계수 표기가 반복돼 식 (2)의 가산 입력을 따랐다.",
+    "summary": "축약 모형에서 칼슘 전환 경계 두 개와 안정성이 결정된다. 염증 신호가 커지면 켜짐 문턱은 내려가며 그 관계는 정확한 직선에서 벗어난다."
+  }
+}

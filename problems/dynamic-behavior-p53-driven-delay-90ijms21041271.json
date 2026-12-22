@@ -1,0 +1,149 @@
+{
+  "id": "dynamic-behavior-p53-driven-delay-90ijms21041271",
+  "title": "Dynamic Behavior of p53 Driven by Delay and a Microrna-34a-Mediated Feedback Loop",
+  "title_ko": "종양 억제 단백질 p53의 시간 지연과 진동",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Gao C et al. (2020), Dynamic Behavior of p53 Driven by Delay and a Microrna-34a-Mediated Feedback Loop, International journal of molecular sciences",
+    "authors": [
+      "Gao C",
+      "Liu H",
+      "Yan F"
+    ],
+    "year": 2020,
+    "doi": "10.3390/ijms21041271",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/ijms21041271",
+    "target_ref": "International journal of molecular sciences · PMID:32070036 · PMC7072921, Table 1, §3.2 and Figs. 5–6, delay characteristic equation"
+  },
+  "biological_context": "The tumor suppressor protein p53 is a critical hub in the comprehensive transcriptional network that inhibits the growth of cells after acute stress stimulation. In this paper, an integrated model of the p53 signaling pathway in response to DNA damage is proposed and the p53 stability and oscillatory dynamics are analyzed.",
+  "biological_context_ko": "양의 지연이 초임계 호프 분기를 일으키는 모형 내 사례를 구성했다. 첫 임계 지연은 2.442~2.448분이다. 기존 그림의 보고값과 구별된다. §3.2에서 결합률이 0이면 복합체는 정상상태에서 0이다. 양의 평형은 활성 부분계에 해당한다. 표 1에는 j_atm 값이 없다.",
+  "mathematical_statement": "The tumor suppressor protein p53 is a critical hub in the comprehensive transcriptional network that inhibits the growth of cells after acute stress stimulation. In this paper, an integrated model of the p53 signaling pathway in response to DNA damage is proposed and the p53 stability and oscillatory dynamics are analyzed.",
+  "equations": [
+    "z′=0.002+0.024 y(t−τ)⁴/(1+y(t−τ)⁴)−d z"
+  ],
+  "open_question": "Through theoretical analysis and numerical simulation, we find that the delay as a bifurcation parameter can drive the p53-Mdm2 module to undergo a supercritical Hopf bifurcation, thereby producing oscillation behavior.",
+  "open_question_ko": "시간 지연이 p53과 Mdm2 회로에서 초임계 호프 분기와 진동을 일으키는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "특성 주파수 다항식의 예에서 0과 1의 부호가 반대다. 실제 양의 세 변수 평형은 인증서에 별도로 구성했다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MdmDelaySpectrum.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MdmDelaySpectrum.lean"
+    ],
+    "certificate_script": "certificates/dynamic-behavior-p53-driven-delay-90ijms21041271/verify.py",
+    "certificate_json": "certificates/dynamic-behavior-p53-driven-delay-90ijms21041271/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Through theoretical analysis and numerical simulation, we find that the delay as a bifurcation parameter can drive the p53-Mdm2 module to undergo a supercritical Hopf bifurcation, thereby producing oscillation behavior.",
+      "label_ko": "시간 지연이 p53과 Mdm2 회로에서 초임계 호프 분기와 진동을 일으키는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "양의 지연이 초임계 호프 분기를 일으키는 모형 내 사례를 구성했다. 첫 임계 지연은 2.442~2.448분이다. 기존 그림의 보고값과 구별된다. 기본 설정의 두 그림에서 지연 5.10388분과 3.55785분 및 완전한 되먹임에서의 비선형 분기 방향은 확인되지 않았다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "MdmDelaySpectrum",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MdmDelaySpectrum.lean",
+      "note": "총량 방정식, 복합체 경계, 지연 특성 행렬식, 주파수 삼차식과 단조 조건, 분기 방향의 부호"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamic-behavior-p53-driven-delay-90ijms21041271/verify.py",
+      "note": "표 1의 유리수 평형, 안정성, 허수근 고립, 위상과 삼차 정상형 계수의 유리수 구간 검산"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "양의 지연이 초임계 호프 분기를 일으키는 모형 내 사례를 구성했다. 첫 임계 지연은 2.442~2.448분이다. 기존 그림의 보고값과 구별된다. §3.2에서 결합률이 0이면 복합체는 정상상태에서 0이다. 양의 평형은 활성 부분계에 해당한다. 표 1에는 j_atm 값이 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "기본 설정의 두 그림에서 지연 5.10388분과 3.55785분 및 완전한 되먹임에서의 비선형 분기 방향은 확인되지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/ijms21041271",
+    "upstream_url": "https://doi.org/10.3390/ijms21041271",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 양의 지연이 초임계 호프 분기를 일으키는 모형 내 사례를 구성했다. 첫 임계 지연은 2.442~2.448분이다. 기존 그림의 보고값과 구별된다. 기본 설정의 두 그림에서 지연 5.10388분과 3.55785분 및 완전한 되먹임에서의 비선형 분기 방향은 확인되지 않았다. docs/TrackB90Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gao C et al. (2020), Dynamic Behavior of p53 Driven by Delay and a Microrna-34a-Mediated Feedback Loop, International journal of molecular sciences",
+      "authors": [
+        "Gao C",
+        "Liu H",
+        "Yan F"
+      ],
+      "year": 2020,
+      "doi": "10.3390/ijms21041271",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/ijms21041271",
+      "target_ref": "International journal of molecular sciences · PMID:32070036"
+    },
+    "original_question": "Through theoretical analysis and numerical simulation, we find that the delay as a bifurcation parameter can drive the p53-Mdm2 module to undergo a supercritical Hopf bifurcation, thereby producing oscillation behavior.",
+    "original_statement": "The tumor suppressor protein p53 is a critical hub in the comprehensive transcriptional network that inhibits the growth of cells after acute stress stimulation. In this paper, an integrated model of the p53 signaling pathway in response to DNA damage is proposed and the p53 stability and oscillatory dynamics are analyzed.",
+    "location": "PMC7072921, Table 1, §3.2 and Figs. 5–6, delay characteristic equation",
+    "scope": "일곱 변수 양의 평형 조건, 되먹임 유무, 0~30분 지연, 임계 지연과 횡단 및 비선형 분기 방향을 모두 보존한다.",
+    "original_record_sha256": "d9d9d400061df4febbbd19e9ace4af9690bb5f45de7bc561f1acec7b2876f46c",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072921/",
+    "source_sha256": "1e8689a2c3c73f4d6d6b1b343227043882dbefebd6d42d074a687920aa75d538",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.1911309133672904,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32070036"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB90Analysis_v1.0.0.md",
+    "remaining": "기본 설정의 두 그림에서 지연 5.10388분과 3.55785분 및 완전한 되먹임에서의 비선형 분기 방향은 확인되지 않았다.",
+    "formal_scope": "총량 방정식, 복합체 경계, 지연 특성 행렬식, 주파수 삼차식과 단조 조건, 분기 방향의 부호",
+    "certificate_scope": "표 1의 유리수 평형, 안정성, 허수근 고립, 위상과 삼차 정상형 계수의 유리수 구간 검산",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "§3.2의 두 영계수에서 뒤 네 변수는 자율적이다. 순서를 복합체, 두 자유 분자, 단백질로 정렬하면 안정한 삼각 선형계가 된다. 평형은 x₅=0, x₄=0.0018/0.0078, x₆=0.01/0.062, x₇=70/31이다. 앞 세 변수를 x,y,z라 쓰자. x=1, y=7/10을 택하고 h=0.7x/(x+0.03), f=0.14y/(y+0.3), z=(0.2−0.02x)/(h+f)로 정한다. y 방정식으로 A를, z 방정식으로 d를 정하고 j_atm=A(0.05/(d−0.003)−1)로 둔다. 이때 0<A<10이고 j_atm>0이다. 누락된 값을 추정한 결과가 아니라 존재성을 보이는 명시적 선택이다.\n현재 시각 야코비 행렬의 처음 두 행은 (−a,b,−h), (c,−e,−f)이며 셋째 식은 −d z+g y(t−τ)로 선형화된다. r=ae−bc, q=a+e, w=g(af+ch), t=gf라 쓰면 특성식은 P(λ)+Q(λ) exp(−λτ), P=(λ+d)(λ²+qλ+r), Q=w+tλ이다. τ=0의 삼차식은 양의 계수와 (q+d)(r+dq+t)>dr+w로 안정하다. u=ω²에 대한 F=|P(iω)|²−|Q(iω)|²는 최고차부터 부호가 +,+,+,−여서 유일한 양의 단순근을 갖는다.\n−P/Q의 실수부가 양수, 허수부가 음수인 첫 위상을 사용했다. 0<tan θ<1이고 교대급수의 3차·5차 부분합으로 θ/ω를 가뒀다. 나머지 지연은 여기에 2π/ω의 양의 정수배를 더한다. 허수축 우측에서 |P|≤|Q|인 근은 공통 유계 집합 안에 있고 0은 근이 아니다. 음함수 미분으로 Re((dλ/dτ)⁻¹)=F′(ω²)/|Q(iω)|²>0이다. 따라서 최초 손실은 단순한 횡단이다.\n삼차 방향을 위해 Δ(λ)를 특성 행렬로 두고 V와 Pₗ을 우·좌 영벡터로 잡았다. B와 C는 평형에서의 2차·3차 미분이며 지연 항에 들어가는 주파수 j마다 exp(−ijωτ)를 적용한다. 해의 첫 항을 zV와 그 켤레로 택하면 0차 및 두 배 주파수 방정식이 H₁₁=Δ(0)⁻¹B(V,V̄), H₂₀=Δ(2iω)⁻¹B(V,V)/2를 준다. 기본 주파수의 삼차 강제항은 R=C(V,V,V̄)/2+B(V,H₁₁)+B(V̄,H₂₀)이다. 지연된 진폭 전개의 시간 미분 항을 좌변으로 옮기면 계수는 PₗR/(PₗΔ′(iω)V)이다. 지연항이 오직 지연된 y의 단변수 함수이므로 각 곱에는 합산 주파수의 위상 하나만 남는다.\n인증서는 유리수 끝점을 바깥쪽으로 반올림하며 실수부를 (−0.152,−0.151)에 가둔다. 모든 분모가 0과 분리되어 있다. 평형 근방에서 함수는 매끄럽고 다른 허수근은 없다. 지연미분방정식의 호프 분기 정리를 적용하면 지연이 증가하는 쪽에 작은 안정 주기 궤도가 생긴다. 정리 적용과 정상형 유도는 별도 수학 논증이다. 정상형 계산 전체를 Lean에서 증명한 것으로 해석하지 않는다.",
+    "audit": "§3.2에서 결합률이 0이면 복합체는 정상상태에서 0이다. 양의 평형은 활성 부분계에 해당한다. 표 1에는 j_atm 값이 없다.",
+    "summary": "양의 지연이 초임계 호프 분기를 일으키는 모형 내 사례를 구성했다. 첫 임계 지연은 2.442~2.448분이다. 기존 그림의 보고값과 구별된다."
+  }
+}

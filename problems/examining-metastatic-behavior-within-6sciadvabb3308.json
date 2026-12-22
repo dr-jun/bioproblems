@@ -1,0 +1,153 @@
+{
+  "id": "examining-metastatic-behavior-within-6sciadvabb3308",
+  "title": "Examining metastatic behavior within 3D bioprinted vasculature for the validation of a 3D computational flow model",
+  "title_ko": "혈관 속 순환 종양세포가 받는 전단력",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "W F Hynes et al. (2020), Examining metastatic behavior within 3D bioprinted vasculature for the validation of a 3D computational flow model, Science advances",
+    "authors": [
+      "W F Hynes",
+      "M Pepona",
+      "C Robertson",
+      "J Alvarado",
+      "K Dubbin"
+    ],
+    "year": 2020,
+    "doi": "10.1126/sciadv.abb3308",
+    "arxiv": null,
+    "url": "https://doi.org/10.1126/sciadv.abb3308",
+    "target_ref": "Science advances · PMID:32923637 · PMC7449690, shear stress, immersed boundary and membrane model, equations (1)–(9)"
+  },
+  "biological_context": "Understanding the dynamics of circulating tumor cell (CTC) behavior within the vasculature has remained an elusive goal in cancer biology. To elucidate the contribution of hydrodynamics in determining sites of CTC vascular colonization, the physical forces affecting these cells must be evaluated in a highly controlled manner.",
+  "biological_context_ko": "같은 보간 핵을 쓰면 막과 격자 사이의 일률이 정확히 보존된다. 압력만 바꾸면 막의 전단 성분은 바뀌지 않는다. 식 (4)의 첫 응력 첨자와 식 (7)의 힘 첨자가 출력상 축약돼 있다. 수축하는 법선 지표와 같은 막 지점을 명시했다. 별도의 역학 오류로 판정하지 않았다.",
+  "mathematical_statement": "Understanding the dynamics of circulating tumor cell (CTC) behavior within the vasculature has remained an elusive goal in cancer biology.",
+  "equations": [
+    "τ=(I−nnᵀ)σn",
+    "f(x)=ΣₗFₗδₕ(x−Xₗ)Δs",
+    "Uₗ=Σₓu(x)δₕ(x−Xₗ)Δxᵈ"
+  ],
+  "open_question": "Understanding the dynamics of circulating tumor cell (CTC) behavior within the vasculature has remained an elusive goal in cancer biology.",
+  "open_question_ko": "혈관 속 순환 종양세포의 움직임과 전단력은 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "변형이 없는 막의 두 주신장비는 1이고 에너지는 0이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/VesselSurfacePower.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/VesselSurfacePower.lean"
+    ],
+    "certificate_script": "certificates/examining-metastatic-behavior-within-6sciadvabb3308/verify.py",
+    "certificate_json": "certificates/examining-metastatic-behavior-within-6sciadvabb3308/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Understanding the dynamics of circulating tumor cell (CTC) behavior within the vasculature has remained an elusive goal in cancer biology.",
+      "label_ko": "혈관 속 순환 종양세포의 움직임과 전단력은 어떻게 연결되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "같은 보간 핵을 쓰면 막과 격자 사이의 일률이 정확히 보존된다. 압력만 바꾸면 막의 전단 성분은 바뀌지 않는다. 실제 혈관 형상에서의 유동·변형과 관측된 종양세포 부착·이탈을 연결하는 정량 검증이 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "VesselSurfacePower",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/VesselSurfacePower.lean",
+      "note": "단위 법선의 접선 사영, 압력 불변성, 막 에너지 하한, 임의 유한 격자와 막의 일률 항등식"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/examining-metastatic-behavior-within-6sciadvabb3308/verify.py",
+      "note": "3차원 사영, 두 지점의 힘 보존, 포물선 유동의 벽 기울기"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "같은 보간 핵을 쓰면 막과 격자 사이의 일률이 정확히 보존된다. 압력만 바꾸면 막의 전단 성분은 바뀌지 않는다. 식 (4)의 첫 응력 첨자와 식 (7)의 힘 첨자가 출력상 축약돼 있다. 수축하는 법선 지표와 같은 막 지점을 명시했다. 별도의 역학 오류로 판정하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 혈관 형상에서의 유동·변형과 관측된 종양세포 부착·이탈을 연결하는 정량 검증이 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1126/sciadv.abb3308",
+    "upstream_url": "https://doi.org/10.1126/sciadv.abb3308",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 같은 보간 핵을 쓰면 막과 격자 사이의 일률이 정확히 보존된다. 압력만 바꾸면 막의 전단 성분은 바뀌지 않는다. 실제 혈관 형상에서의 유동·변형과 관측된 종양세포 부착·이탈을 연결하는 정량 검증이 남는다. docs/TrackB90Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "W F Hynes et al. (2020), Examining metastatic behavior within 3D bioprinted vasculature for the validation of a 3D computational flow model, Science advances",
+      "authors": [
+        "W F Hynes",
+        "M Pepona",
+        "C Robertson",
+        "J Alvarado",
+        "K Dubbin"
+      ],
+      "year": 2020,
+      "doi": "10.1126/sciadv.abb3308",
+      "arxiv": null,
+      "url": "https://doi.org/10.1126/sciadv.abb3308",
+      "target_ref": "Science advances · PMID:32923637"
+    },
+    "original_question": "Understanding the dynamics of circulating tumor cell (CTC) behavior within the vasculature has remained an elusive goal in cancer biology.",
+    "original_statement": "Understanding the dynamics of circulating tumor cell (CTC) behavior within the vasculature has remained an elusive goal in cancer biology.",
+    "location": "PMC7449690, shear stress, immersed boundary and membrane model, equations (1)–(9)",
+    "scope": "단위 법선, 유체 응력, 막 탄성 및 격자-막 교환, 인쇄 혈관에서 실제 움직임과 전이 관측까지 포함한다.",
+    "original_record_sha256": "d50d8ecddf6804a8d7d46268cfea5c8635d126d3dfdc4c2920b7f7573451a3a1",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449690/",
+    "source_sha256": "05f790d418b76011ebfd6ca3607acffc9335aa6ec1232ad7983d2db8c0abacb8",
+    "impact": {
+      "citations": 59,
+      "rcr": 2.7728036086257015,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=32923637"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB90Analysis_v1.0.0.md",
+    "remaining": "실제 혈관 형상에서의 유동·변형과 관측된 종양세포 부착·이탈을 연결하는 정량 검증이 남는다.",
+    "formal_scope": "단위 법선의 접선 사영, 압력 불변성, 막 에너지 하한, 임의 유한 격자와 막의 일률 항등식",
+    "certificate_scope": "3차원 사영, 두 지점의 힘 보존, 포물선 유동의 벽 기울기",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "단위 법선 n, 점성 응력 σ에 대해 접선력은 τ=σn−n(nᵀσn)이다. nᵀτ=0이며 σ에 pI를 더해도 첫 항과 둘째 항에 각각 pn이 생겨 소거된다. 정압 변화와 유속 기울기를 바꾸는 압력 구배의 작용은 구별해야 한다. 반경 R인 직선 관에서 예시로 u=U(1−r²/R²)이면 벽 전단력의 크기는 2μU/R이다.\n막의 주신장비 제곱을 1+x,1+y라 두면 I₁=x+y, I₂=x+y+xy다. 식 (6)은 Gₛ(x²+y²+C I₂²)/4로 환원된다. Gₛ>0, C≥0일 때 에너지가 0이려면 두 주신장비가 모두 1이어야 한다.\n식 (7)~(8)의 δₕ를 Kᵢⱼ, 부피 가중치를 wᵢ, 면적 가중치를 sⱼ로 쓰면 Σᵢwᵢuᵢ·fᵢ=ΣᵢⱼwᵢsⱼKᵢⱼuᵢ·Fⱼ=ΣⱼsⱼUⱼ·Fⱼ이다. 성분별로 합을 교환한 결과이며 시간 수준은 같은 속도 표본으로 맞춘다. 총힘 보존에는 별도로 각 j에서 ΣᵢwᵢKᵢⱼ=1이 필요하다. 경계에서 핵이 잘리면 이 조건을 확인해야 한다. 이 항등식만으로 시간 적분의 에너지 보존을 주장하지 않는다.",
+    "audit": "식 (4)의 첫 응력 첨자와 식 (7)의 힘 첨자가 출력상 축약돼 있다. 수축하는 법선 지표와 같은 막 지점을 명시했다. 별도의 역학 오류로 판정하지 않았다.",
+    "summary": "같은 보간 핵을 쓰면 막과 격자 사이의 일률이 정확히 보존된다. 압력만 바꾸면 막의 전단 성분은 바뀌지 않는다."
+  }
+}

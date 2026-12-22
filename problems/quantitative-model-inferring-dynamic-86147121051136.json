@@ -1,0 +1,147 @@
+{
+  "id": "quantitative-model-inferring-dynamic-86147121051136",
+  "title": "Quantitative model for inferring dynamic regulation of the tumour suppressor gene p53",
+  "title_ko": "유전자 발현으로 단백질 활성을 어디까지 추정할 수 있는가",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Junbai Wang & Tianhai Tian (2010), Quantitative model for inferring dynamic regulation of the tumour suppressor gene p53, BMC bioinformatics",
+    "authors": [
+      "Junbai Wang",
+      "Tianhai Tian"
+    ],
+    "year": 2010,
+    "doi": "10.1186/1471-2105-11-36",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1471-2105-11-36",
+    "target_ref": "BMC bioinformatics · PMID:20085646 · PMC2832896, equation (5), spline reconstruction and training, publisher PDF"
+  },
+  "biological_context": "The availability of various \"omics\" datasets creates a prospect of performing the study of genome-wide genetic regulatory networks. However, one of the major challenges of using mathematical models to infer genetic regulation from microarray datasets is the lack of information for protein concentrations and activities.",
+  "biological_context_ko": "모든 시점의 유전자 발현이 같아도 단백질 활성의 절대 크기는 여러 값이 가능하다. 활성화와 억제 모두에 적용된다. 식 (5)의 억제 분자는 1이다. K=p=0이면 분모가 0이다. 이 경계를 정상적인 입력으로 연장하지 않았다.",
+  "mathematical_statement": "This work developed a novel approach, which is based on a nonlinear mathematical model, to infer genetic regulation from microarray gene expression data.",
+  "equations": [
+    "xᵢ′=cᵢ+kᵢp(t−τᵢ)^(4δᵢ)/(Kᵢ⁴+p(t−τᵢ)⁴)−dᵢxᵢ"
+  ],
+  "open_question": "However, one of the major challenges of using mathematical models to infer genetic regulation from microarray datasets is the lack of information for protein concentrations and activities.",
+  "open_question_ko": "단백질 농도와 활성 자료 없이 유전자 조절을 어떻게 추론할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "k=K=p=1이면 양쪽 조절 항이 모두 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RegulatorScaleOrbit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RegulatorScaleOrbit.lean"
+    ],
+    "certificate_script": "certificates/quantitative-model-inferring-dynamic-86147121051136/verify.py",
+    "certificate_json": "certificates/quantitative-model-inferring-dynamic-86147121051136/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, one of the major challenges of using mathematical models to infer genetic regulation from microarray datasets is the lack of information for protein concentrations and activities.",
+      "label_ko": "단백질 농도와 활성 자료 없이 유전자 조절을 어떻게 추론할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "모든 시점의 유전자 발현이 같아도 단백질 활성의 절대 크기는 여러 값이 가능하다. 활성화와 억제 모두에 적용된다. 척도를 고정한 뒤에도 시간 지연과 조절 방향, 유전자별 속도 및 실제 자료에서의 네트워크 복원이 유일한지는 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "RegulatorScaleOrbit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RegulatorScaleOrbit.lean",
+      "note": "두 조절식의 척도 대칭, 매개변수 구간과 서로 다른 K, 알려진 계수에서 활성화 항의 단사성"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-model-inferring-dynamic-86147121051136/verify.py",
+      "note": "민감도 행렬의 영방향과 역식, 지연 전의 값, 스플라인 곡률"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "모든 시점의 유전자 발현이 같아도 단백질 활성의 절대 크기는 여러 값이 가능하다. 활성화와 억제 모두에 적용된다. 식 (5)의 억제 분자는 1이다. K=p=0이면 분모가 0이다. 이 경계를 정상적인 입력으로 연장하지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "척도를 고정한 뒤에도 시간 지연과 조절 방향, 유전자별 속도 및 실제 자료에서의 네트워크 복원이 유일한지는 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/1471-2105-11-36",
+    "upstream_url": "https://doi.org/10.1186/1471-2105-11-36",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 모든 시점의 유전자 발현이 같아도 단백질 활성의 절대 크기는 여러 값이 가능하다. 활성화와 억제 모두에 적용된다. 척도를 고정한 뒤에도 시간 지연과 조절 방향, 유전자별 속도 및 실제 자료에서의 네트워크 복원이 유일한지는 남는다. docs/TrackB90Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Junbai Wang & Tianhai Tian (2010), Quantitative model for inferring dynamic regulation of the tumour suppressor gene p53, BMC bioinformatics",
+      "authors": [
+        "Junbai Wang",
+        "Tianhai Tian"
+      ],
+      "year": 2010,
+      "doi": "10.1186/1471-2105-11-36",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/1471-2105-11-36",
+      "target_ref": "BMC bioinformatics · PMID:20085646"
+    },
+    "original_question": "However, one of the major challenges of using mathematical models to infer genetic regulation from microarray datasets is the lack of information for protein concentrations and activities.",
+    "original_statement": "This work developed a novel approach, which is based on a nonlinear mathematical model, to infer genetic regulation from microarray gene expression data.",
+    "location": "PMC2832896, equation (5), spline reconstruction and training, publisher PDF",
+    "scope": "활성화 및 억제, 지연과 초기 구간, 다섯 유전자와 여섯 매듭의 자연 스플라인, 매개변수 경계, 조절 관계의 복원을 구분한다.",
+    "original_record_sha256": "5c328301f4ff50ae444a0509940b74a00e495650911ec46e7fe016c04ba658f0",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2832896/",
+    "source_sha256": "8c08822384250a10b51367b36c3c45fbf2d28ca7f431c852deb60e70245f5f7f",
+    "impact": {
+      "citations": 9,
+      "rcr": 0.17151066494396763,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=20085646"
+    },
+    "bucket": "drug_pharma",
+    "analysis": "docs/TrackB90Analysis_v1.0.0.md",
+    "remaining": "척도를 고정한 뒤에도 시간 지연과 조절 방향, 유전자별 속도 및 실제 자료에서의 네트워크 복원이 유일한지는 남는다.",
+    "formal_scope": "두 조절식의 척도 대칭, 매개변수 구간과 서로 다른 K, 알려진 계수에서 활성화 항의 단사성",
+    "certificate_scope": "민감도 행렬의 영방향과 역식, 지연 전의 값, 스플라인 곡률",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "허용되는 양의 Kᵢ와 0<ρ<1을 택한다. 여섯 매듭의 p를 ρp로 바꾸면 자연 스플라인도 전체가 ρ배가 된다. 각 조각의 3차식, 접합부의 값·1차·2차 미분 일치와 양끝의 영곡률 조건이 선형이고 보간해가 유일하기 때문이다. 지연 전의 0 구간도 보존된다.\nKᵢ를 ρKᵢ, kᵢ를 ρ^(4−4δᵢ)kᵢ로 둔다. 지연은 그대로다. 식 (5)의 분자와 분모가 각각 ρ⁴배이므로 전체 우변, 초기값 및 시간 궤적이 같다. 양의 Kᵢ는 달라지며 모든 상한과 비음수 조건이 유지된다. 지연 전 δᵢ=0에서는 분자를 상수 1로 해석한다. 활성의 최대값을 반드시 1로 고정하는 추가 보정이 있으면 이 대칭은 제한된다.\n반대로 매개변수와 지연을 안다면 m=x′−c+dx가 활성화 항일 때 p⁴=mK⁴/(k−m), 억제 항일 때 p⁴=k/m−K⁴이다. k>0에서 각각 0≤m<k와 0<m≤k/K⁴를 요구하며 비음수 네제곱근은 유일하다. k=0이면 정보가 없다. 이 분석은 절대 척도의 식별 불가능성을 보이며 조절 방향을 추정하는 연구 전체를 반박하지 않는다.",
+    "audit": "식 (5)의 억제 분자는 1이다. K=p=0이면 분모가 0이다. 이 경계를 정상적인 입력으로 연장하지 않았다.",
+    "summary": "모든 시점의 유전자 발현이 같아도 단백질 활성의 절대 크기는 여러 값이 가능하다. 활성화와 억제 모두에 적용된다."
+  }
+}

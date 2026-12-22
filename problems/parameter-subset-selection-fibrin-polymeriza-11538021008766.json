@@ -1,0 +1,154 @@
+{
+  "id": "parameter-subset-selection-fibrin-polymeriza-11538021008766",
+  "title": "Modeling and Parameter Subset Selection for Fibrin Polymerization Kinetics with Applications to Wound Healing",
+  "title_ko": "짧은 피브린 생성 실험에서 반응 속도 구별하기",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "development"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Pearce KJ et al. (2021), Modeling and Parameter Subset Selection for Fibrin Polymerization Kinetics with Applications to Wound Healing, Bulletin of mathematical biology",
+    "authors": [
+      "Pearce KJ",
+      "Nellenbach K",
+      "Smith RC",
+      "Brown AC",
+      "Haider MA"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s11538-021-00876-6",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s11538-021-00876-6",
+    "target_ref": "Bulletin of mathematical biology · PMID:33751272 · PMC8237246, (1)–(20), parameter subset selection"
+  },
+  "biological_context": "During the hemostatic phase of wound healing, vascular injury leads to endothelial cell damage, initiation of a coagulation cascade involving platelets, and formation of a fibrin-rich clot. As this cascade culminates, activation of the protease thrombin occurs and soluble fibrinogen is converted into an insoluble polymerized fibrin network.",
+  "biological_context_ko": "시작 시 피브린이 없으면 네 번째 미분에 처음 나타나는 정보는 네 속도의 곱이다. 잔차가 있을 때 식 (20)의 국소 근사를 보정했다. 식 (20)에서 목적함수 자체와 가우스·뉴턴 근사는 다르다. 상수 잔차와 곡률 항 및 경계의 일차항을 복원했다.",
+  "mathematical_statement": "As this cascade culminates, activation of the protease thrombin occurs and soluble fibrinogen is converted into an insoluble polymerized fibrin network. We develop a cooperative enzyme kinetics model for in vitro fibrin matrix polymerization capturing dynamic interactions among fibrinogen, thrombin, fibrin, and intermediate complexes.",
+  "equations": [
+    "FM′=k₂⁺C₁−k₂⁻Thb FM+k₄⁺C₂−k₄⁻C₁ FM",
+    "C₀′=k⁺Fbni Thb−(k⁻+k)C₀"
+  ],
+  "open_question": "A tailored parameter subset selection technique is also developed to evaluate parameter identifiability for a representative data curve for fibrin accumulation in a short-duration in vitro polymerization experiment.",
+  "open_question_ko": "피브린 축적 곡선으로 구별 가능한 속도 계수는 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "반응 변화량 (0,0,0,−1,−1,0,1)은 두 보존식의 동차 조건을 만족한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FibrinInitialJet.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FibrinInitialJet.lean"
+    ],
+    "certificate_script": "certificates/parameter-subset-selection-fibrin-polymeriza-11538021008766/verify.py",
+    "certificate_json": "certificates/parameter-subset-selection-fibrin-polymeriza-11538021008766/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A tailored parameter subset selection technique is also developed to evaluate parameter identifiability for a representative data curve for fibrin accumulation in a short-duration in vitro polymerization experiment.",
+      "label_ko": "피브린 축적 곡선으로 구별 가능한 속도 계수는 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "시작 시 피브린이 없으면 네 번째 미분에 처음 나타나는 정보는 네 속도의 곱이다. 잔차가 있을 때 식 (20)의 국소 근사를 보정했다. 실측 시간과 잡음을 반영해 대표 곡선에서 선택한 속도 부분집합의 조건수와 식별성을 확인해야 한다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "FibrinInitialJet",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FibrinInitialJet.lean",
+      "note": "두 보존식, 초기 손실의 역산, 네 번째 항, 잔차 제곱의 보정과 반례"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/parameter-subset-selection-fibrin-polymeriza-11538021008766/verify.py",
+      "note": "반응 행렬의 계수 5, 두 좌영벡터와 일곱 변수의 4차 계수 재귀"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "시작 시 피브린이 없으면 네 번째 미분에 처음 나타나는 정보는 네 속도의 곱이다. 잔차가 있을 때 식 (20)의 국소 근사를 보정했다. 식 (20)에서 목적함수 자체와 가우스·뉴턴 근사는 다르다. 상수 잔차와 곡률 항 및 경계의 일차항을 복원했다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실측 시간과 잡음을 반영해 대표 곡선에서 선택한 속도 부분집합의 조건수와 식별성을 확인해야 한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s11538-021-00876-6",
+    "upstream_url": "https://doi.org/10.1007/s11538-021-00876-6",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 시작 시 피브린이 없으면 네 번째 미분에 처음 나타나는 정보는 네 속도의 곱이다. 잔차가 있을 때 식 (20)의 국소 근사를 보정했다. 실측 시간과 잡음을 반영해 대표 곡선에서 선택한 속도 부분집합의 조건수와 식별성을 확인해야 한다. docs/TrackB90Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Pearce KJ et al. (2021), Modeling and Parameter Subset Selection for Fibrin Polymerization Kinetics with Applications to Wound Healing, Bulletin of mathematical biology",
+      "authors": [
+        "Pearce KJ",
+        "Nellenbach K",
+        "Smith RC",
+        "Brown AC",
+        "Haider MA"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s11538-021-00876-6",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s11538-021-00876-6",
+      "target_ref": "Bulletin of mathematical biology · PMID:33751272"
+    },
+    "original_question": "A tailored parameter subset selection technique is also developed to evaluate parameter identifiability for a representative data curve for fibrin accumulation in a short-duration in vitro polymerization experiment.",
+    "original_statement": "As this cascade culminates, activation of the protease thrombin occurs and soluble fibrinogen is converted into an insoluble polymerized fibrin network. We develop a cooperative enzyme kinetics model for in vitro fibrin matrix polymerization capturing dynamic interactions among fibrinogen, thrombin, fibrin, and intermediate complexes.",
+    "location": "PMC8237246, (1)–(20), parameter subset selection",
+    "scope": "초기량 세 개, 반응 속도 열한 개, 비음수 제약하 잔차, 민감도, 실제 대표 단기 곡선의 부분집합 선택을 보존한다.",
+    "original_record_sha256": "f3cb53bf3b660da7b533ee1c2af5383bc0f1c99a05b0e86d4d5b143816faf25c",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8237246/",
+    "source_sha256": "e92723177d2f49f08dac3eacb798f206ea83a668ed6033e6a67746ddd67085c0",
+    "impact": {
+      "citations": 4,
+      "rcr": 0.4456497244570565,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=33751272"
+    },
+    "bucket": "skin_derm",
+    "analysis": "docs/TrackB90Analysis_v1.0.0.md",
+    "remaining": "실측 시간과 잡음을 반영해 대표 곡선에서 선택한 속도 부분집합의 조건수와 식별성을 확인해야 한다.",
+    "formal_scope": "두 보존식, 초기 손실의 역산, 네 번째 항, 잔차 제곱의 보정과 반례",
+    "certificate_scope": "반응 행렬의 계수 5, 두 좌영벡터와 일곱 변수의 4차 계수 재귀",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "열을 순서대로 첫 결합, 촉매 절단, 그리고 식 (2)~(3)의 네 가역 반응으로 취한다. 순반응률에 곱하는 7×6 행렬의 계수는 5다. 식 (12)와 (13)의 가중치 두 개는 독립이고 모든 열에 수직이므로 선형 보존식 전체를 생성한다. 두 식을 더하면 Thb+C₀+C₁+C₂가 보존된다.\nFM₀>0과 Thb₀>0이면 FM′(0)=−k₂⁻Thb₀ FM₀이어서 정확한 초기 기울기에서 k₂⁻를 구한다. FM₀=0이면 I=Fbni₀, T=Thb₀로 놓고 시간의 차수 순으로 C₀의 1차 계수 k⁺IT, Fbna의 2차 계수 kk⁺IT/2, C₁의 3차 계수 k₁⁺kk⁺IT²/6을 얻는다. C₂는 그보다 늦게 생긴다. FM의 4차 미분은 k₂⁺k₁⁺kk⁺IT²이다. 한 인자가 0이면 이 항도 사라진다. 이 한 계수의 정보로 전체 궤적의 식별 가능성을 부정할 수는 없다.\n잔차 벡터 r, 야코비 행렬 χ, 각 잔차의 헤세 행렬 Hᵢ에 대해 N J(q+u)=‖r‖²+2rᵀχu+uᵀ(χᵀχ+ΣᵢrᵢHᵢ)u+o(‖u‖²)이다. 내부 최소점에서는 일차항이 사라진다. 비음수 제약 경계에서는 사라질 필요가 없다. r(q)=1+(q−1)²를 쓰면 양의 최소점 1에서 χ=0이고 J는 1+2u²+u⁴이다. 따라서 작은 고유값이 J 자체의 소멸을 보장하지 않는다. 이 반례는 일반 근사 논리의 한계를 지적하며 실제 피브린 자료에 대한 적합도 판정과 구분된다.",
+    "audit": "식 (20)에서 목적함수 자체와 가우스·뉴턴 근사는 다르다. 상수 잔차와 곡률 항 및 경계의 일차항을 복원했다.",
+    "summary": "시작 시 피브린이 없으면 네 번째 미분에 처음 나타나는 정보는 네 속도의 곱이다. 잔차가 있을 때 식 (20)의 국소 근사를 보정했다."
+  }
+}

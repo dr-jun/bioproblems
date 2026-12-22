@@ -1,0 +1,153 @@
+{
+  "id": "autocrine-fgf-feedback-can-s1291801401124",
+  "title": "Autocrine FGF feedback can establish distinct states of Nanog expression in pluripotent stem cells: a computational analysis",
+  "title_ko": "배아 줄기세포에서 나노그 발현량이 나뉘는 이유",
+  "discipline": "stem-cells",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Dora Lakatos et al. (2014), Autocrine FGF feedback can establish distinct states of Nanog expression in pluripotent stem cells: a computational analysis, BMC systems biology",
+    "authors": [
+      "Dora Lakatos",
+      "Emily D Travis",
+      "Kelsey E Pierson",
+      "Jay L Vivian",
+      "Andras Czirok"
+    ],
+    "year": 2014,
+    "doi": "10.1186/s12918-014-0112-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12918-014-0112-4",
+    "target_ref": "BMC systems biology · PMID:25267505 · PMC4189679, thermodynamic model (1)–(14) and FGF feedback"
+  },
+  "biological_context": "The maintenance of stem cell pluripotency is controlled by a core cluster of transcription factors, NANOG, OCT4 and SOX2 - genes that jointly regulate each other's expression. The expression of some of these genes, especially of Nanog, is heterogeneous in a population of undifferentiated stem cells in culture.",
+  "biological_context_ko": "다른 결합량이 고정되면 FGF의 직접 작용은 한 방향으로 포화된다. 반응 감도와 수용체 총량은 이 입력식에서 곱으로만 구별된다. 식 (6)의 지수는 양의 C/RT다. 억제 방향은 계수 a의 부호로 결정되며 강제로 음의 지수를 넣지 않았다.",
+  "mathematical_statement": "As the molecular mechanisms behind NANOG expression heterogeneity is not yet understood, we explore by computational modeling the core transcriptional regulatory circuit and its input from autocrine FGF signals that act through the MAP kinase cascade.",
+  "equations": [
+    "(1+D)G′=αp−δG",
+    "p=Zon/(Zon+Zoff)",
+    "C−C₀=a Rtot F/(1/K+F)"
+  ],
+  "open_question": "As the molecular mechanisms behind NANOG expression heterogeneity is not yet understood, we explore by computational modeling the core transcriptional regulatory circuit and its input from autocrine FGF signals that act through the MAP kinase cascade.",
+  "open_question_ko": "자가분비 신호가 나노그 발현의 서로 다른 상태를 설명하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "입력과 반포화 상수가 1, 감도가 −1이면 결합 에너지 변화는 −1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AutocrineNanogOdds.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AutocrineNanogOdds.lean"
+    ],
+    "certificate_script": "certificates/autocrine-fgf-feedback-can-s1291801401124/verify.py",
+    "certificate_json": "certificates/autocrine-fgf-feedback-can-s1291801401124/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "As the molecular mechanisms behind NANOG expression heterogeneity is not yet understood, we explore by computational modeling the core transcriptional regulatory circuit and its input from autocrine FGF signals that act through the MAP kinase cascade.",
+      "label_ko": "자가분비 신호가 나노그 발현의 서로 다른 상태를 설명하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "다른 결합량이 고정되면 FGF의 직접 작용은 한 방향으로 포화된다. 반응 감도와 수용체 총량은 이 입력식에서 곱으로만 구별된다. 전체 전사 회로와 FGF 4·5를 닫았을 때 두 발현 상태의 공존 범위 및 세포 간 분포를 설명하는 단계가 남는다."
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "AutocrineNanogOdds",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AutocrineNanogOdds.lean",
+      "note": "음의 결합 계수에서 신호의 순서, 전사 확률의 단조성, 역함수와 재척도화"
+    },
+    {
+      "id": "symbolic",
+      "parent": "root",
+      "label": "Exact checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/autocrine-fgf-feedback-can-s1291801401124/verify.py",
+      "note": "오즈, 포화 한계, 역변환, 농도에 대한 기울기"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB90Analysis_v1.0.0.md",
+      "note": "다른 결합량이 고정되면 FGF의 직접 작용은 한 방향으로 포화된다. 반응 감도와 수용체 총량은 이 입력식에서 곱으로만 구별된다. 식 (6)의 지수는 양의 C/RT다. 억제 방향은 계수 a의 부호로 결정되며 강제로 음의 지수를 넣지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Unresolved part of the original question",
+      "label_ko": "남은 필수 분기",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "전체 전사 회로와 FGF 4·5를 닫았을 때 두 발현 상태의 공존 범위 및 세포 간 분포를 설명하는 단계가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12918-014-0112-4",
+    "upstream_url": "https://doi.org/10.1186/s12918-014-0112-4",
+    "note": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다. 다른 결합량이 고정되면 FGF의 직접 작용은 한 방향으로 포화된다. 반응 감도와 수용체 총량은 이 입력식에서 곱으로만 구별된다. 전체 전사 회로와 FGF 4·5를 닫았을 때 두 발현 상태의 공존 범위 및 세포 간 분포를 설명하는 단계가 남는다. docs/TrackB90Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-21",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Dora Lakatos et al. (2014), Autocrine FGF feedback can establish distinct states of Nanog expression in pluripotent stem cells: a computational analysis, BMC systems biology",
+      "authors": [
+        "Dora Lakatos",
+        "Emily D Travis",
+        "Kelsey E Pierson",
+        "Jay L Vivian",
+        "Andras Czirok"
+      ],
+      "year": 2014,
+      "doi": "10.1186/s12918-014-0112-4",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12918-014-0112-4",
+      "target_ref": "BMC systems biology · PMID:25267505"
+    },
+    "original_question": "As the molecular mechanisms behind NANOG expression heterogeneity is not yet understood, we explore by computational modeling the core transcriptional regulatory circuit and its input from autocrine FGF signals that act through the MAP kinase cascade.",
+    "original_statement": "As the molecular mechanisms behind NANOG expression heterogeneity is not yet understood, we explore by computational modeling the core transcriptional regulatory circuit and its input from autocrine FGF signals that act through the MAP kinase cascade.",
+    "location": "PMC4189679, thermodynamic model (1)–(14) and FGF feedback",
+    "scope": "열역학적 전사 확률, 양의 결합 상수, FGF 4·5와 핵심 회로의 되먹임, 정상상태 및 세포 간 차이를 보존한다.",
+    "original_record_sha256": "abc0b8ae2a20847a9677d99c436b5d7c01a47a028a4637d2081db4f5c9d64f08",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4189679/",
+    "source_sha256": "c89c7bbab744a1970177bb06cbe38ef1105784d3761b55769f3e394d9f3d9e75",
+    "impact": {
+      "citations": 10,
+      "rcr": 0.20592122356679485,
+      "url": "https://icite.od.nih.gov/api/pubs?pmids=25267505"
+    },
+    "bucket": "stem_cell",
+    "analysis": "docs/TrackB90Analysis_v1.0.0.md",
+    "remaining": "전체 전사 회로와 FGF 4·5를 닫았을 때 두 발현 상태의 공존 범위 및 세포 간 분포를 설명하는 단계가 남는다.",
+    "formal_scope": "음의 결합 계수에서 신호의 순서, 전사 확률의 단조성, 역함수와 재척도화",
+    "certificate_scope": "오즈, 포화 한계, 역변환, 농도에 대한 기울기",
+    "study_type": "기존 모형의 일부 결론에 대한 재검증과 추가 분석이다. 저자가 미해결로 남긴 추측을 새로 푼 건으로 집계하지 않는다.",
+    "reasoning": "다른 농도와 이중 결합 가중치를 고정한다. 식 (6)에서 OS 단독 항만 구분해 W=A+Bz, z=exp(C/RT), A≥0, B≥0, U=Zoff>0이라 쓴다. p=W/(U+W)의 z 미분은 BU/(U+W)²이다. B=0이면 반응이 없고 B>0이면 p를 아는 순간 z=(pU/(1−p)−A)/B가 결정된다. 이는 양수일 때만 실현 가능하다.\nH=1/K>0일 때 Δ=C−C₀=aRtot F/(H+F)다. F≥0에서 미분은 aRtot H/(H+F)²이며 F=H에서는 포화 변화량의 절반이다. aRtot가 0이면 상수다. 그 외에는 Δ가 0에서 aRtot 쪽으로 움직이고 끝점 aRtot는 유한한 F에서 도달하지 않는다. F=HΔ/(aRtot−Δ)이고 F=0은 Δ=0에 대응한다. 모든 λ>0에서 (λa,Rtot/λ)는 동일한 반응을 준다.\n이 조건에서 고정된 p와 δ>0에 대한 식 (1)의 유일한 정상 발현은 αp/δ다. 1+D가 유한한 양수이고 연속이면 이 값 양쪽에서 복원 방향이 서로 반대다. 따라서 이 직접 경로를 고정한 모형만으로는 동일 입력에서 발현량 두 개가 안정하게 공존할 수 없다. 여러 결합 항이 함께 변하면 위의 고정 조건이 풀린다.",
+    "audit": "식 (6)의 지수는 양의 C/RT다. 억제 방향은 계수 a의 부호로 결정되며 강제로 음의 지수를 넣지 않았다.",
+    "summary": "다른 결합량이 고정되면 FGF의 직접 작용은 한 방향으로 포화된다. 반응 감도와 수용체 총량은 이 입력식에서 곱으로만 구별된다."
+  }
+}
