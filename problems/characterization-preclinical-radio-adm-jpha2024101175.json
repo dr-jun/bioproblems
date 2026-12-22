@@ -1,0 +1,149 @@
+{
+  "id": "characterization-preclinical-radio-adm-jpha2024101175",
+  "title": "Characterization of preclinical radio ADME properties of ARV-471 for predicting human PK using PBPK modeling",
+  "title_ko": "표적 단백질 분해 약물의 간 제거율 환산",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 69,
+  "source": {
+    "citation": "He Y et al. (2025), Characterization of preclinical radio ADME properties of ARV-471 for predicting human PK using PBPK modeling, Journal of pharmaceutical analysis",
+    "authors": [
+      "He Y",
+      "Zhu C",
+      "Lei P",
+      "Yang C",
+      "Zhang Y"
+    ],
+    "year": 2025,
+    "doi": "10.1016/j.jpha.2024.101175",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.jpha.2024.101175",
+    "target_ref": "Journal of pharmaceutical analysis · PMID:40496072 · PMC12151198 · In vitro clearance, equations (1)–(11), Table of hepatic clearance predictions"
+  },
+  "biological_context": "Proteolysis-targeting chimeras (PROTACs) represent a promising class of drugs that can target disease-causing proteins more effectively than traditional small molecule inhibitors can, potentially revolutionizing drug discovery and treatment strategies. However, the links between in vitro and in vivo data are poorly understood, hindering a comprehensive understanding of the absorption, distribution, metabolism, and excretion (ADME) of PROTACs.",
+  "biological_context_ko": "식 (7)의 ± 중 양의 부호만 혈류 한계를 만족한다. 음의 부호는 음수·특이점·혈류 초과를 낳는다. 감소 곡선의 기울기는 부호를 뒤집어야 양의 소실률이다.",
+  "mathematical_statement": "However, the links between in vitro and in vivo data are poorly understood, hindering a comprehensive understanding of the absorption, distribution, metabolism, and excretion (ADME) of PROTACs.",
+  "equations": [
+    "CL_h=Q A/(Q+A), A=CL_app 또는 f_ub·CL_app/f_uinc"
+  ],
+  "open_question": "However, the links between in vitro and in vivo data are poorly understood, hindering a comprehensive understanding of the absorption, distribution, metabolism, and excretion (ADME) of PROTACs.",
+  "open_question_ko": "시험관 내 대사와 단백질 결합에서 생체 내 ARV-471의 간 청소율을 어디까지 예측할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Q=2, A=1에서 음의 분기는 −2이고 양의 분기는 2/3이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HepaticExtractionBranch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HepaticExtractionBranch.lean"
+    ],
+    "certificate_script": "certificates/characterization-preclinical-radio-adm-jpha2024101175/verify.py",
+    "certificate_json": "certificates/characterization-preclinical-radio-adm-jpha2024101175/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the links between in vitro and in vivo data are poorly understood, hindering a comprehensive understanding of the absorption, distribution, metabolism, and excretion (ADME) of PROTACs.",
+      "label_ko": "시험관 내 대사와 단백질 결합에서 생체 내 ARV-471의 간 청소율을 어디까지 예측할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB147Analysis_v1.0.0.md",
+      "note": "식 (7)의 ± 중 양의 부호만 혈류 한계를 만족한다. 음의 부호는 음수·특이점·혈류 초과를 낳는다. 감소 곡선의 기울기는 부호를 뒤집어야 양의 소실률이다. 조직 분포·흡수·배설을 포함한 생체 자료와의 종간 예측 정확도 및 보정 불확실성의 검증이 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "조직 분포·흡수·배설을 포함한 생체 자료와의 종간 예측 정확도 및 보정 불확실성의 검증이 남는다."
+    },
+    {
+      "id": "formal147",
+      "parent": "root",
+      "label": "HepaticExtractionBranch",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HepaticExtractionBranch.lean",
+      "note": "물리적 상한과 부호의 세 분기, 역산, 결합 보정의 방향, 음의 기울기로 계산한 반감기의 모순과 보정."
+    },
+    {
+      "id": "check147",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/characterization-preclinical-radio-adm-jpha2024101175/verify.py",
+      "note": "보정 전후 차이, 포화 극한과 도함수, 잘못된 분모 반례, 추출률에서의 역산."
+    },
+    {
+      "id": "analysis147",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB147Analysis_v1.0.0.md",
+      "note": "식 (7)의 ± 중 양의 부호만 혈류 한계를 만족한다. 음의 부호는 음수·특이점·혈류 초과를 낳는다. 감소 곡선의 기울기는 부호를 뒤집어야 양의 소실률이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.jpha.2024.101175",
+    "upstream_url": "https://doi.org/10.1016/j.jpha.2024.101175",
+    "note": "식 (7)의 ± 중 양의 부호만 혈류 한계를 만족한다. 음의 부호는 음수·특이점·혈류 초과를 낳는다. 감소 곡선의 기울기는 부호를 뒤집어야 양의 소실률이다. docs/TrackB147Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "He Y et al. (2025), Characterization of preclinical radio ADME properties of ARV-471 for predicting human PK using PBPK modeling, Journal of pharmaceutical analysis",
+      "authors": [
+        "He Y",
+        "Zhu C",
+        "Lei P",
+        "Yang C",
+        "Zhang Y"
+      ],
+      "year": 2025,
+      "doi": "10.1016/j.jpha.2024.101175",
+      "arxiv": null,
+      "url": "https://doi.org/10.1016/j.jpha.2024.101175",
+      "target_ref": "Journal of pharmaceutical analysis · PMID:40496072"
+    },
+    "original_question": "However, the links between in vitro and in vivo data are poorly understood, hindering a comprehensive understanding of the absorption, distribution, metabolism, and excretion (ADME) of PROTACs.",
+    "original_statement": "However, the links between in vitro and in vivo data are poorly understood, hindering a comprehensive understanding of the absorption, distribution, metabolism, and excretion (ADME) of PROTACs.",
+    "location": "PMC12151198 · In vitro clearance, equations (1)–(11), Table of hepatic clearance predictions",
+    "scope": "혈류량과 겉보기 청소율, 결합 보정 및 추출률, 종간 환산과 시험관에서 생체로의 예측 연결을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12151198/",
+    "source_sha256": "d8b39f95dbc85c437a9ff2104a538030ee09365de606f3f5ceaa8f5c03c9a697",
+    "impact": {
+      "citations": 7,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/40496072"
+    },
+    "analysis": "docs/TrackB147Analysis_v1.0.0.md",
+    "remaining": "조직 분포·흡수·배설을 포함한 생체 자료와의 종간 예측 정확도 및 보정 불확실성의 검증이 남는다.",
+    "formal_scope": "물리적 상한과 부호의 세 분기, 역산, 결합 보정의 방향, 음의 기울기로 계산한 반감기의 모순과 보정.",
+    "certificate_scope": "보정 전후 차이, 포화 극한과 도함수, 잘못된 분모 반례, 추출률에서의 역산.",
+    "study_type": "식 (4)–(9)의 재검증과 표기 보정.",
+    "reasoning": "식 (7)의 ± 중 양의 부호만 혈류 한계를 만족한다. 음의 부호는 음수·특이점·혈류 초과를 낳는다. 감소 곡선의 기울기는 부호를 뒤집어야 양의 소실률이다."
+  }
+}

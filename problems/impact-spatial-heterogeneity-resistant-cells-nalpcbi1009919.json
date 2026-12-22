@@ -1,0 +1,148 @@
+{
+  "id": "impact-spatial-heterogeneity-resistant-cells-nalpcbi1009919",
+  "title": "The impact of the spatial heterogeneity of resistant cells and fibroblasts on treatment response",
+  "title_ko": "종양 내성세포 배치와 적응치료의 시간 이득",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "epidemiology",
+    "immunology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "M A M et al. (2022), The impact of the spatial heterogeneity of resistant cells and fibroblasts on treatment response, PLoS computational biology",
+    "authors": [
+      "M A M",
+      "Kim JY",
+      "Pan CH",
+      "Kim E"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pcbi.1009919",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1009919",
+    "target_ref": "PLoS computational biology · PMID:35263336 · PMC8906648 · Methods, VNHD and CT-MTD versus AT, Figs. 4–8"
+  },
+  "biological_context": "A long-standing practice in the treatment of cancer is that of hitting hard with the maximum tolerated dose to eradicate tumors. This continuous therapy, however, selects for resistant cells, leading to the failure of the treatment.",
+  "biological_context_ko": "내성세포의 분열 가능 수를 접촉 변 수로 상하에서 제한했다. 그림 4–5의 대표 사례는 군집·무작위·균등 배치 순으로 114일·20일·17일의 이득이다. 이 세 차감식에는 오류가 없다.",
+  "mathematical_statement": "To further understand the role of competition in the outcomes of adaptive therapy, we developed a 2D on-lattice agent-based model. Our simulations show that the superiority of the adaptive strategy over continuous therapy depends on the local competition shaped by the spatial distribution of resistant cells.",
+  "equations": [
+    "TG=TTP_AT−TTP_CT, E=4R−2C_RR−C_RS−B"
+  ],
+  "open_question": "A long-standing practice in the treatment of cancer is that of hitting hard with the maximum tolerated dose to eradicate tumors.",
+  "open_question_ko": "내성세포의 공간 배치가 만드는 이웃 경쟁은 적응치료와 연속치료의 진행 시간 차이에 어떻게 연결되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "초기 5000개일 때 2500개에서는 이전 치료 상태가 유지되고 2499개에서는 중지한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpatialCompetitionBudget.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpatialCompetitionBudget.lean"
+    ],
+    "certificate_script": "certificates/impact-spatial-heterogeneity-resistant-cells-nalpcbi1009919/verify.py",
+    "certificate_json": "certificates/impact-spatial-heterogeneity-resistant-cells-nalpcbi1009919/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "A long-standing practice in the treatment of cancer is that of hitting hard with the maximum tolerated dose to eradicate tumors.",
+      "label_ko": "내성세포의 공간 배치가 만드는 이웃 경쟁은 적응치료와 연속치료의 진행 시간 차이에 어떻게 연결되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB147Analysis_v1.0.0.md",
+      "note": "내성세포의 분열 가능 수를 접촉 변 수로 상하에서 제한했다. 그림 4–5의 대표 사례는 군집·무작위·균등 배치 순으로 114일·20일·17일의 이득이다. 이 세 차감식에는 오류가 없다. 반복 모의의 확률분포와 시간에 따른 국소 경쟁 변화가 이득에 미치는 효과, 이동·초기 비율·섬유아세포 배치별 비교가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "반복 모의의 확률분포와 시간에 따른 국소 경쟁 변화가 이득에 미치는 효과, 이동·초기 비율·섬유아세포 배치별 비교가 남는다."
+    },
+    {
+      "id": "formal147",
+      "parent": "root",
+      "label": "SpatialCompetitionBudget",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpatialCompetitionBudget.lean",
+      "note": "정지·재개 경계와 이력, 이웃 수지의 순서·상하한과 포화 조건, 정사각형 접촉 수, 대표 궤적의 시간 이득과 차이."
+    },
+    {
+      "id": "check147",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/impact-spatial-heterogeneity-resistant-cells-nalpcbi1009919/verify.py",
+      "note": "격자 수지, 정사각형 경계, 배치별 이득 대조, 같은 빈자리 총수의 한계와 문턱값."
+    },
+    {
+      "id": "analysis147",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB147Analysis_v1.0.0.md",
+      "note": "내성세포의 분열 가능 수를 접촉 변 수로 상하에서 제한했다. 그림 4–5의 대표 사례는 군집·무작위·균등 배치 순으로 114일·20일·17일의 이득이다. 이 세 차감식에는 오류가 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1009919",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1009919",
+    "note": "내성세포의 분열 가능 수를 접촉 변 수로 상하에서 제한했다. 그림 4–5의 대표 사례는 군집·무작위·균등 배치 순으로 114일·20일·17일의 이득이다. 이 세 차감식에는 오류가 없다. docs/TrackB147Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "M A M et al. (2022), The impact of the spatial heterogeneity of resistant cells and fibroblasts on treatment response, PLoS computational biology",
+      "authors": [
+        "M A M",
+        "Kim JY",
+        "Pan CH",
+        "Kim E"
+      ],
+      "year": 2022,
+      "doi": "10.1371/journal.pcbi.1009919",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pcbi.1009919",
+      "target_ref": "PLoS computational biology · PMID:35263336"
+    },
+    "original_question": "A long-standing practice in the treatment of cancer is that of hitting hard with the maximum tolerated dose to eradicate tumors.",
+    "original_statement": "To further understand the role of competition in the outcomes of adaptive therapy, we developed a 2D on-lattice agent-based model. Our simulations show that the superiority of the adaptive strategy over continuous therapy depends on the local competition shaped by the spatial distribution of resistant cells.",
+    "location": "PMC8906648 · Methods, VNHD and CT-MTD versus AT, Figs. 4–8",
+    "scope": "격자 이웃의 민감·내성·빈자리 수, 50% 미만 중지와 100% 이상 재개, 120% 진행 시점의 시간 이득, 대표 궤적과 반복 분포 및 이동·기질 효과를 구별한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8906648/",
+    "source_sha256": "44179136846cca1c2923db3dd94770cee1a1cef1c10a25f53e9c42ae21dec0ef",
+    "impact": {
+      "citations": 8,
+      "rcr": null,
+      "url": "https://europepmc.org/article/MED/35263336"
+    },
+    "analysis": "docs/TrackB147Analysis_v1.0.0.md",
+    "remaining": "반복 모의의 확률분포와 시간에 따른 국소 경쟁 변화가 이득에 미치는 효과, 이동·초기 비율·섬유아세포 배치별 비교가 남는다.",
+    "formal_scope": "정지·재개 경계와 이력, 이웃 수지의 순서·상하한과 포화 조건, 정사각형 접촉 수, 대표 궤적의 시간 이득과 차이.",
+    "certificate_scope": "격자 수지, 정사각형 경계, 배치별 이득 대조, 같은 빈자리 총수의 한계와 문턱값.",
+    "study_type": "기존 모의 사례의 재계산과 국소 경쟁의 결정론적 경계.",
+    "reasoning": "내성세포의 분열 가능 수를 접촉 변 수로 상하에서 제한했다. 그림 4–5의 대표 사례는 군집·무작위·균등 배치 순으로 114일·20일·17일의 이득이다. 이 세 차감식에는 오류가 없다."
+  }
+}
