@@ -1,0 +1,150 @@
+{
+  "id": "stochastic-lymphocyte-terminal-differentiati-18617520509440",
+  "title": "Stochastic modeling of B lymphocyte terminal differentiation and its suppression by dioxin",
+  "title_ko": "B세포 분화 회로의 두 안정 발현 상태",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "stem-cells",
+    "genomics"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Zhang Q et al. (2010), Stochastic modeling of B lymphocyte terminal differentiation and its suppression by dioxin, BMC systems biology",
+    "authors": [
+      "Zhang Q",
+      "Bhattacharya S",
+      "Kline DE",
+      "Crawford RB",
+      "Conolly RB",
+      "Thomas RS",
+      "Kaminski NE",
+      "Andersen ME"
+    ],
+    "year": 2010,
+    "doi": "10.1186/1752-0509-4-40",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1752-0509-4-40",
+    "target_ref": "BMC systems biology · PMID:20359356 · PMC2859749 · Figure 2B, Additional File 2 SBML, R01–R18"
+  },
+  "biological_context": "Background Upon antigen encounter, naïve B lymphocytes differentiate into antibody-secreting plasma cells. This humoral immune response is suppressed by the environmental contaminant 2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD) and other dioxin-like compounds, which belong to the family of aryl hydrocarbon receptor (AhR) agonists.",
+  "biological_context_ko": "그림 2B의 결정론적 모형에서 두 안정 평형이 공존하는 열린 구간의 양 끝은 약 47.6102와 196.9029다. 기저 신호 100에서 세 평형 중 양쪽 두 개만 안정하며 발현의 높고 낮음이 뒤바뀐다.",
+  "mathematical_statement": "Results To achieve a better understanding of the immunotoxicity of AhR agonists and their associated health risks, we have used computer simulations to study the behavior of the gene regulatory network underlying B cell terminal differentiation. The core of this network consists of two coupled double-negative feedback loops involving transcriptional repressors Bcl-6, Blimp-1, and Pax5.",
+  "equations": [
+    "T(x,L)=X·A/(A+B), x=T(x,L), y=(127500000x+127500000000)/(183227831x+242118500)"
+  ],
+  "open_question": "Bifurcation analysis indicates that the feedback network can constitute a bistable system with two mutually exclusive transcriptional profiles corresponding to naïve B cells and plasma cells.",
+  "open_question_ko": "B세포 분화 모형에서 미분화형과 형질세포형에 해당하는 서로 반대인 두 발현 상태가 동시에 안정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "신호 100에서 낮은 쪽 x는 1과 1.001 사이, 높은 쪽은 299.96과 299.98 사이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TerminalSwitchRoots.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TerminalSwitchRoots.lean"
+    ],
+    "certificate_script": "certificates/stochastic-lymphocyte-terminal-differentiati-18617520509440/verify.py",
+    "certificate_json": "certificates/stochastic-lymphocyte-terminal-differentiati-18617520509440/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bifurcation analysis indicates that the feedback network can constitute a bistable system with two mutually exclusive transcriptional profiles corresponding to naïve B cells and plasma cells.",
+      "label_ko": "B세포 분화 모형에서 미분화형과 형질세포형에 해당하는 서로 반대인 두 발현 상태가 동시에 안정할 수 있는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "그림 2B의 결정론적 모형에서 두 안정 평형이 공존하는 열린 구간의 양 끝은 약 47.6102와 196.9029다. 기저 신호 100에서 세 평형 중 양쪽 두 개만 안정하며 발현의 높고 낮음이 뒤바뀐다. "
+    },
+    {
+      "id": "formal126",
+      "parent": "root",
+      "label": "TerminalSwitchRoots",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TerminalSwitchRoots.lean",
+      "note": "기저 신호에서 삼차식의 서로 다른 세 실근 존재, 두 바깥 뿌리의 발현 분리, 역함수와 되먹임 이득 부등식."
+    },
+    {
+      "id": "check126",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stochastic-lymphocyte-terminal-differentiati-18617520509440/verify.py",
+      "note": "원문 상수의 유리수 환원, 삼차식, 신호 역함수의 두 전환점과 단순성, 입력별 근 개수와 기저 평형의 순환 이득 부호."
+    },
+    {
+      "id": "analysis126",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "그림 2B의 결정론적 모형에서 두 안정 평형이 공존하는 열린 구간의 양 끝은 약 47.6102와 196.9029다. 기저 신호 100에서 세 평형 중 양쪽 두 개만 안정하며 발현의 높고 낮음이 뒤바뀐다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/1752-0509-4-40",
+    "upstream_url": "https://doi.org/10.1186/1752-0509-4-40",
+    "note": "그림 2B의 결정론적 모형에서 두 안정 평형이 공존하는 열린 구간의 양 끝은 약 47.6102와 196.9029다. 기저 신호 100에서 세 평형 중 양쪽 두 개만 안정하며 발현의 높고 낮음이 뒤바뀐다. docs/TrackB126Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Zhang Q et al. (2010), Stochastic modeling of B lymphocyte terminal differentiation and its suppression by dioxin, BMC systems biology",
+      "authors": [
+        "Zhang Q",
+        "Bhattacharya S",
+        "Kline DE",
+        "Crawford RB",
+        "Conolly RB",
+        "Thomas RS",
+        "Kaminski NE",
+        "Andersen ME"
+      ],
+      "year": 2010,
+      "doi": "10.1186/1752-0509-4-40",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/1752-0509-4-40",
+      "target_ref": "BMC systems biology · PMID:20359356"
+    },
+    "original_question": "Bifurcation analysis indicates that the feedback network can constitute a bistable system with two mutually exclusive transcriptional profiles corresponding to naïve B cells and plasma cells.",
+    "original_statement": "Results To achieve a better understanding of the immunotoxicity of AhR agonists and their associated health risks, we have used computer simulations to study the behavior of the gene regulatory network underlying B cell terminal differentiation. The core of this network consists of two coupled double-negative feedback loops involving transcriptional repressors Bcl-6, Blimp-1, and Pax5.",
+    "location": "PMC2859749 · Figure 2B, Additional File 2 SBML, R01–R18",
+    "scope": "그림 2의 분기 분석처럼 외부 신호를 고정한 결정론적 핵심 회로에서 두 상반된 발현 평형이 동시에 안정할 수 있는지 검증한다. 확률궤적과 구별한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2859749/",
+    "source_sha256": "b5403295d6a1a044956ddfc749555bbd57745db64abb6ddbce98670f6b2c46f6",
+    "impact": {
+      "citations": 14,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20359356%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2859749.1/PMC2859749.1.xml",
+    "supplement": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2859749.1/1752-0509-4-40-S2.XML",
+    "supplement_sha256": "ecf221ce603b4d812d927694c2dad323b21dfff832226a9f15a5f9a46622a283",
+    "analysis": "docs/TrackB126Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "기저 신호에서 삼차식의 서로 다른 세 실근 존재, 두 바깥 뿌리의 발현 분리, 역함수와 되먹임 이득 부등식.",
+    "certificate_scope": "원문 상수의 유리수 환원, 삼차식, 신호 역함수의 두 전환점과 단순성, 입력별 근 개수와 기저 평형의 순환 이득 부호.",
+    "study_type": "그림 2B의 기존 분기 수치에 대한 해석적 재검증이다. 저자가 남긴 별도 추측의 첫 풀이가 아니다.",
+    "reasoning": "그림 2B의 결정론적 모형에서 두 안정 평형이 공존하는 열린 구간의 양 끝은 약 47.6102와 196.9029다. 기저 신호 100에서 세 평형 중 양쪽 두 개만 안정하며 발현의 높고 낮음이 뒤바뀐다."
+  }
+}

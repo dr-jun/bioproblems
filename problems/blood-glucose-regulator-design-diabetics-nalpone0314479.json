@@ -1,0 +1,135 @@
+{
+  "id": "blood-glucose-regulator-design-diabetics-nalpone0314479",
+  "title": "Blood-glucose regulator design for diabetics based on LQIR-driven Sliding-Mode-Controller with self-adaptive reaching law",
+  "title_ko": "혈당 제어 모형의 최적성과 외란 억제",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "disproved",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Saleem O & Iqbal J (2024), Blood-glucose regulator design for diabetics based on LQIR-driven Sliding-Mode-Controller with self-adaptive reaching law, PloS one",
+    "authors": [
+      "Saleem O",
+      "Iqbal J"
+    ],
+    "year": 2024,
+    "doi": "10.1371/journal.pone.0314479",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0314479",
+    "target_ref": "PloS one · PMID:39602484 · PMC11602081 · Eqs. (1)–(12), (16)–(39), Table 2 and Section 4"
+  },
+  "biological_context": "Type I Diabetes is an endocrine disorder that prevents the pancreas from regulating the blood glucose (BG) levels in a patient's body. The ubiquitous Linear-Quadratic-Integral-Regulator (LQIR) is an optimal glycemic regulation strategy; however, it is not resilient enough to withstand measurement noise and meal disruptions.",
+  "biological_context_ko": "식 (38)과 (39)는 허용 외란 4에서 미끄럼 면을 즉시 벗어나고 기준 제어와 다른 입력을 낸다. 보고된 최적 이득은 리카티 방정식의 마지막 대각 성분부터 만족하지 않는다.",
+  "mathematical_statement": "The ubiquitous Linear-Quadratic-Integral-Regulator (LQIR) is an optimal glycemic regulation strategy; however, it is not resilient enough to withstand measurement noise and meal disruptions. The Sliding-Mode-Controller (SMC) yields robust BG regulation effort at the expense of a discontinuous insulin infusion rate that perturbs the BG concentrations.",
+  "equations": [
+    "V₁s′=g₁d−g₃M₀w tanh(s), Q₄₄=ρK₄² for the reported ARE"
+  ],
+  "open_question": "The hybridized control scheme generates optimal control decisions yielded by the LQIR while mimicking the robustness characteristic of SMC against bounded exogenous disturbances.",
+  "open_question_ko": "논문의 혼합 제어기가 유계 외란 아래서 선형 이차 적분 제어의 최적 결정을 내리면서 미끄럼 모드의 외란 억제를 유지하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "허용 외란 d=4, 시작점 s=0에서 s′=11/3750>0이고 기준 오차는 −120이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/GlycemicSlidingMismatch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/GlycemicSlidingMismatch.lean"
+    ],
+    "certificate_script": "certificates/blood-glucose-regulator-design-diabetics-nalpone0314479/verify.py",
+    "certificate_json": "certificates/blood-glucose-regulator-design-diabetics-nalpone0314479/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The hybridized control scheme generates optimal control decisions yielded by the LQIR while mimicking the robustness characteristic of SMC against bounded exogenous disturbances.",
+      "label_ko": "논문의 혼합 제어기가 유계 외란 아래서 선형 이차 적분 제어의 최적 결정을 내리면서 미끄럼 모드의 외란 억제를 유지하는가?",
+      "status": "disproved",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "식 (38)과 (39)는 허용 외란 4에서 미끄럼 면을 즉시 벗어나고 기준 제어와 다른 입력을 낸다. 보고된 최적 이득은 리카티 방정식의 마지막 대각 성분부터 만족하지 않는다. "
+    },
+    {
+      "id": "formal126",
+      "parent": "root",
+      "label": "GlycemicSlidingMismatch",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/GlycemicSlidingMismatch.lean",
+      "note": "초기 미끄럼 면 이탈과 양의 에너지 변화, 최적 이득 모순 및 대각 성분 보정, 이상적 부호 제어의 양쪽 부등식, 연속 제어와 기준 입력의 엄격한 차이."
+    },
+    {
+      "id": "check126",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/blood-glucose-regulator-design-diabetics-nalpone0314479/verify.py",
+      "note": "표 2와 본문 계수, 초기 기울기, 이득비·반올림 구간, 부호 중복 및 이차비용 항등식."
+    },
+    {
+      "id": "analysis126",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "식 (38)과 (39)는 허용 외란 4에서 미끄럼 면을 즉시 벗어나고 기준 제어와 다른 입력을 낸다. 보고된 최적 이득은 리카티 방정식의 마지막 대각 성분부터 만족하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pone.0314479",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0314479",
+    "note": "식 (38)과 (39)는 허용 외란 4에서 미끄럼 면을 즉시 벗어나고 기준 제어와 다른 입력을 낸다. 보고된 최적 이득은 리카티 방정식의 마지막 대각 성분부터 만족하지 않는다. docs/TrackB126Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Saleem O & Iqbal J (2024), Blood-glucose regulator design for diabetics based on LQIR-driven Sliding-Mode-Controller with self-adaptive reaching law, PloS one",
+      "authors": [
+        "Saleem O",
+        "Iqbal J"
+      ],
+      "year": 2024,
+      "doi": "10.1371/journal.pone.0314479",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0314479",
+      "target_ref": "PloS one · PMID:39602484"
+    },
+    "original_question": "The hybridized control scheme generates optimal control decisions yielded by the LQIR while mimicking the robustness characteristic of SMC against bounded exogenous disturbances.",
+    "original_statement": "The ubiquitous Linear-Quadratic-Integral-Regulator (LQIR) is an optimal glycemic regulation strategy; however, it is not resilient enough to withstand measurement noise and meal disruptions. The Sliding-Mode-Controller (SMC) yields robust BG regulation effort at the expense of a discontinuous insulin infusion rate that perturbs the BG concentrations.",
+    "location": "PMC11602081 · Eqs. (1)–(12), (16)–(39), Table 2 and Section 4",
+    "scope": "표 2의 초기 상태 200,0,50 및 적분 오차 0에서의 사례과 기준값 80, 용적 12 및 논문에서 허용한 유계 외란 0–4에서 최적 제어 결정과 미끄럼 강인성의 동시 주장, 불연속식과 최종 연속식을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11602081/",
+    "source_sha256": "a0bc2caaa513e08893925adb550cf1e045f2f748aaece57166098c7ad601dc8a",
+    "impact": {
+      "citations": 1,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:39602484%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11602081.1/PMC11602081.1.xml",
+    "analysis": "docs/TrackB126Analysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "초기 미끄럼 면 이탈과 양의 에너지 변화, 최적 이득 모순 및 대각 성분 보정, 이상적 부호 제어의 양쪽 부등식, 연속 제어와 기준 입력의 엄격한 차이.",
+    "certificate_scope": "표 2와 본문 계수, 초기 기울기, 이득비·반올림 구간, 부호 중복 및 이차비용 항등식.",
+    "study_type": "반증. 논문에 적힌 최적 결정과 외란 억제의 동시 보장을 반증한다. 시뮬레이션 평균이 개선될 수 있다는 별개의 경험적 관찰은 반박하지 않는다.",
+    "reasoning": "식 (38)과 (39)는 허용 외란 4에서 미끄럼 면을 즉시 벗어나고 기준 제어와 다른 입력을 낸다. 보고된 최적 이득은 리카티 방정식의 마지막 대각 성분부터 만족하지 않는다."
+  }
+}

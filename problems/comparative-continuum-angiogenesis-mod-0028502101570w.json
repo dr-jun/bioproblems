@@ -1,0 +1,147 @@
+{
+  "id": "comparative-continuum-angiogenesis-mod-0028502101570w",
+  "title": "Comparative analysis of continuum angiogenesis models",
+  "title_ko": "종양 혈관 생성의 세포 이동과 연속 모형의 차이",
+  "discipline": "oncology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 76,
+  "source": {
+    "citation": "W Duncan Martinson et al. (2021), Comparative analysis of continuum angiogenesis models, Journal of mathematical biology",
+    "authors": [
+      "W Duncan Martinson",
+      "Hirokazu Ninomiya",
+      "Helen M Byrne",
+      "Philip K Maini"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s00285-021-01570-w",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s00285-021-01570-w",
+    "target_ref": "Journal of mathematical biology · PMID:33619643 · PMC7900093 · Eqs. (1)–(7), no-flux conditions and asymptotic comparison"
+  },
+  "biological_context": "Although discrete approaches are increasingly employed to model biological phenomena, it remains unclear how complex, population-level behaviours in such frameworks arise from the rules used to represent interactions between individuals. Discrete-to-continuum approaches, which are used to derive systems of coarse-grained equations describing the mean-field dynamics of a microscopic model, can provide insight into such emergent behaviour.",
+  "biological_context_ko": "동일한 밀도장에서 선단 세포 방정식이 맞는 필요충분조건과 줄기 부분 생성률의 오차 한계를 얻었다. 표 1의 이동 플럭스에서 누락된 확산계수는 본문 식 (6)으로 보정했다.",
+  "mathematical_statement": "We compare asymptotic solutions of a classical, phenomenological \"snail-trail\" model for angiogenesis to solutions of a nonlinear system of partial differential equations (PDEs) derived via a systematic coarse-graining procedure (Pillay et al. in Phys Rev E 95(1):012410, 2017. https://doi.org/10.1103/PhysRevE.95.012410 ).",
+  "equations": [
+    "J=DNₓ−χNCₓ, F=Jₓ, T=aₙN+aₑE, ΔNₜ=−TF"
+  ],
+  "open_question": "Although discrete approaches are increasingly employed to model biological phenomena, it remains unclear how complex, population-level behaviours in such frameworks arise from the rules used to represent interactions between individuals.",
+  "open_question_ko": "개별 세포의 이동과 융합 규칙은 혈관 생성의 두 거시 모형 사이에 어떤 차이를 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "확산계수 2, 밀도 기울기 1, 주화 이동항 2이면 식 (6)의 플럭스 크기는 0, 표 1은 1이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AngiogenicTrailFlux.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AngiogenicTrailFlux.lean"
+    ],
+    "certificate_script": "certificates/comparative-continuum-angiogenesis-mod-0028502101570w/verify.py",
+    "certificate_json": "certificates/comparative-continuum-angiogenesis-mod-0028502101570w/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although discrete approaches are increasingly employed to model biological phenomena, it remains unclear how complex, population-level behaviours in such frameworks arise from the rules used to represent interactions between individuals.",
+      "label_ko": "개별 세포의 이동과 융합 규칙은 혈관 생성의 두 거시 모형 사이에 어떤 차이를 만드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "동일한 밀도장에서 선단 세포 방정식이 맞는 필요충분조건과 줄기 부분 생성률의 오차 한계를 얻었다. 표 1의 이동 플럭스에서 누락된 확산계수는 본문 식 (6)으로 보정했다. 원래 초기자료의 경계층 전체에서 두 해의 오차를 제어하고 미시적 확률계로부터 평균장 극한이 성립하는 범위를 검증해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 초기자료의 경계층 전체에서 두 해의 오차를 제어하고 미시적 확률계로부터 평균장 극한이 성립하는 범위를 검증해야 한다."
+    },
+    {
+      "id": "formal126",
+      "parent": "root",
+      "label": "AngiogenicTrailFlux",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AngiogenicTrailFlux.lean",
+      "note": "선단·후속 세포 합과 소거, 선단식 일치 조건, 무유속 반례, 절댓값 오차 한계, 표와 본문이 같을 정확한 조건."
+    },
+    {
+      "id": "check126",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/comparative-continuum-angiogenesis-mod-0028502101570w/verify.py",
+      "note": "두 미분식의 차이와 수지, 무유속 지수 분포, 부분적분과 확산 부호."
+    },
+    {
+      "id": "analysis126",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "동일한 밀도장에서 선단 세포 방정식이 맞는 필요충분조건과 줄기 부분 생성률의 오차 한계를 얻었다. 표 1의 이동 플럭스에서 누락된 확산계수는 본문 식 (6)으로 보정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s00285-021-01570-w",
+    "upstream_url": "https://doi.org/10.1007/s00285-021-01570-w",
+    "note": "동일한 밀도장에서 선단 세포 방정식이 맞는 필요충분조건과 줄기 부분 생성률의 오차 한계를 얻었다. 표 1의 이동 플럭스에서 누락된 확산계수는 본문 식 (6)으로 보정했다. docs/TrackB126Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "W Duncan Martinson et al. (2021), Comparative analysis of continuum angiogenesis models, Journal of mathematical biology",
+      "authors": [
+        "W Duncan Martinson",
+        "Hirokazu Ninomiya",
+        "Helen M Byrne",
+        "Philip K Maini"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s00285-021-01570-w",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s00285-021-01570-w",
+      "target_ref": "Journal of mathematical biology · PMID:33619643"
+    },
+    "original_question": "Although discrete approaches are increasingly employed to model biological phenomena, it remains unclear how complex, population-level behaviours in such frameworks arise from the rules used to represent interactions between individuals.",
+    "original_statement": "We compare asymptotic solutions of a classical, phenomenological \"snail-trail\" model for angiogenesis to solutions of a nonlinear system of partial differential equations (PDEs) derived via a systematic coarse-graining procedure (Pillay et al. in Phys Rev E 95(1):012410, 2017. https://doi.org/10.1103/PhysRevE.95.012410 ).",
+    "location": "PMC7900093 · Eqs. (1)–(7), no-flux conditions and asymptotic comparison",
+    "scope": "세포 융합과 밀도 보정, 무유속 경계, 확산과 주화성 우세 범위에서 두 모형과 미시적 규칙의 연계를 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7900093/",
+    "source_sha256": "28ecb99710b3664378ed70aa24fca43416701ce0943d56111e2545f61730e7a6",
+    "impact": {
+      "citations": 5,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33619643%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7900093.1/PMC7900093.1.xml",
+    "analysis": "docs/TrackB126Analysis_v1.0.0.md",
+    "remaining": "원래 초기자료의 경계층 전체에서 두 해의 오차를 제어하고 미시적 확률계로부터 평균장 극한이 성립하는 범위를 검증해야 한다.",
+    "formal_scope": "선단·후속 세포 합과 소거, 선단식 일치 조건, 무유속 반례, 절댓값 오차 한계, 표와 본문이 같을 정확한 조건.",
+    "certificate_scope": "두 미분식의 차이와 수지, 무유속 지수 분포, 부분적분과 확산 부호.",
+    "study_type": "기존 두 연속 모형의 독립 수지 검사와 표기 보정. 동일 상태의 잔차와 서로 다른 시간 해의 차이를 구분했다.",
+    "reasoning": "동일한 밀도장에서 선단 세포 방정식이 맞는 필요충분조건과 줄기 부분 생성률의 오차 한계를 얻었다. 표 1의 이동 플럭스에서 누락된 확산계수는 본문 식 (6)으로 보정했다."
+  }
+}

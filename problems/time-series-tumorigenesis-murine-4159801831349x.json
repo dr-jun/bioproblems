@@ -1,0 +1,151 @@
+{
+  "id": "time-series-tumorigenesis-murine-4159801831349x",
+  "title": "Time-Series Analysis of Tumorigenesis in a Murine Skin Carcinogenesis Model",
+  "title_ko": "피부 종양 진행을 추적하는 유전적 유사도",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Yoshimasa Aoto et al. (2018), Time-Series Analysis of Tumorigenesis in a Murine Skin Carcinogenesis Model, Scientific reports",
+    "authors": [
+      "Yoshimasa Aoto",
+      "Kazuhiro Okumura",
+      "Tsuyoshi Hachiya",
+      "Sumitaka Hase",
+      "Yuichi Wakabayashi"
+    ],
+    "year": 2018,
+    "doi": "10.1038/s41598-018-31349-x",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-018-31349-x",
+    "target_ref": "Scientific reports · PMID:30158594 · PMC6115443 · Eqs. (1)–(5), Fig. 2 and mutational frequency analysis"
+  },
+  "biological_context": "Recent years have witnessed substantial progress in understanding tumor heterogeneity and the process of tumor progression; however, the entire process of the transition of tumors from a benign to metastatic state remains poorly understood. In the present study, we performed a prospective cancer genome-sequencing analysis by employing an experimental carcinogenesis mouse model of squamous cell carcinoma to systematically understand the evolutionary…",
+  "biological_context_ko": "두 유사도와 빈도 차이의 정확한 관계를 구했다. 논문의 정보량은 독립 가정에서 모든 해당 변이가 동시에 관측될 사건의 자기정보량이다. 같은 주변 빈도가 다른 세포군 구조를 허용한다.",
+  "mathematical_statement": "Recent years have witnessed substantial progress in understanding tumor heterogeneity and the process of tumor progression; however, the entire process of the transition of tumors from a benign to metastatic state remains poorly understood.",
+  "equations": [
+    "gJ=(S−D)/(S+D), S=Σ(xᵢ+yᵢ), D=Σ|xᵢ−yᵢ|"
+  ],
+  "open_question": "Recent years have witnessed substantial progress in understanding tumor heterogeneity and the process of tumor progression; however, the entire process of the transition of tumors from a benign to metastatic state remains poorly understood.",
+  "open_question_ko": "양성 피부 종양이 전이성 상태로 진행하는 과정에서 유전적 유사도와 종양 내 이질성으로 무엇을 판별할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "두 변이의 개별 확률이 1/2이면 동시 확률은 독립일 때 1/4, 완전히 연동될 때 1/2이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SkinCloneMetric.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SkinCloneMetric.lean"
+    ],
+    "certificate_script": "certificates/time-series-tumorigenesis-murine-4159801831349x/verify.py",
+    "certificate_json": "certificates/time-series-tumorigenesis-murine-4159801831349x/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Recent years have witnessed substantial progress in understanding tumor heterogeneity and the process of tumor progression; however, the entire process of the transition of tumors from a benign to metastatic state remains poorly understood.",
+      "label_ko": "양성 피부 종양이 전이성 상태로 진행하는 과정에서 유전적 유사도와 종양 내 이질성으로 무엇을 판별할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "두 유사도와 빈도 차이의 정확한 관계를 구했다. 논문의 정보량은 독립 가정에서 모든 해당 변이가 동시에 관측될 사건의 자기정보량이다. 같은 주변 빈도가 다른 세포군 구조를 허용한다. 세포 단위 동시 출현과 계통 정보를 이용해 실제 양성·악성·전이 상태의 전환을 식별하는 단계가 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "세포 단위 동시 출현과 계통 정보를 이용해 실제 양성·악성·전이 상태의 전환을 식별하는 단계가 남는다."
+    },
+    {
+      "id": "formal126",
+      "parent": "root",
+      "label": "SkinCloneMetric",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SkinCloneMetric.lean",
+      "note": "최소·최대와 절댓값의 동치, 좌표별 정규화 관계, 동일 주변 확률의 반례 및 절단점 소거."
+    },
+    {
+      "id": "check126",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/time-series-tumorigenesis-murine-4159801831349x/verify.py",
+      "note": "비음수 빈도의 유사도 변환과 공통 배율, 독립성에 따른 정보량 차이, 식 (5)의 꼬리 차·도함수·끝점."
+    },
+    {
+      "id": "analysis126",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB126Analysis_v1.0.0.md",
+      "note": "두 유사도와 빈도 차이의 정확한 관계를 구했다. 논문의 정보량은 독립 가정에서 모든 해당 변이가 동시에 관측될 사건의 자기정보량이다. 같은 주변 빈도가 다른 세포군 구조를 허용한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-018-31349-x",
+    "upstream_url": "https://doi.org/10.1038/s41598-018-31349-x",
+    "note": "두 유사도와 빈도 차이의 정확한 관계를 구했다. 논문의 정보량은 독립 가정에서 모든 해당 변이가 동시에 관측될 사건의 자기정보량이다. 같은 주변 빈도가 다른 세포군 구조를 허용한다. docs/TrackB126Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yoshimasa Aoto et al. (2018), Time-Series Analysis of Tumorigenesis in a Murine Skin Carcinogenesis Model, Scientific reports",
+      "authors": [
+        "Yoshimasa Aoto",
+        "Kazuhiro Okumura",
+        "Tsuyoshi Hachiya",
+        "Sumitaka Hase",
+        "Yuichi Wakabayashi"
+      ],
+      "year": 2018,
+      "doi": "10.1038/s41598-018-31349-x",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-018-31349-x",
+      "target_ref": "Scientific reports · PMID:30158594"
+    },
+    "original_question": "Recent years have witnessed substantial progress in understanding tumor heterogeneity and the process of tumor progression; however, the entire process of the transition of tumors from a benign to metastatic state remains poorly understood.",
+    "original_statement": "Recent years have witnessed substantial progress in understanding tumor heterogeneity and the process of tumor progression; however, the entire process of the transition of tumors from a benign to metastatic state remains poorly understood.",
+    "location": "PMC6115443 · Eqs. (1)–(5), Fig. 2 and mutational frequency analysis",
+    "scope": "카운트·빈도 벡터의 경계, 계통 유사도와 중립성 식, 양성에서 전이성 상태로 바뀌는 기전을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115443/",
+    "source_sha256": "5ac0c75fbef1da8e5146ef3859aef741b328c4c43551b755de7368b1ecaec0fb",
+    "impact": {
+      "citations": 10,
+      "rcr": null,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:30158594%20AND%20SRC:MED&format=json",
+      "source": "Europe PMC"
+    },
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6115443.1/PMC6115443.1.xml",
+    "analysis": "docs/TrackB126Analysis_v1.0.0.md",
+    "remaining": "세포 단위 동시 출현과 계통 정보를 이용해 실제 양성·악성·전이 상태의 전환을 식별하는 단계가 남는다.",
+    "formal_scope": "최소·최대와 절댓값의 동치, 좌표별 정규화 관계, 동일 주변 확률의 반례 및 절단점 소거.",
+    "certificate_scope": "비음수 빈도의 유사도 변환과 공통 배율, 독립성에 따른 정보량 차이, 식 (5)의 꼬리 차·도함수·끝점.",
+    "study_type": "기존 유사도와 정보량의 가정 감사. 원문이 명시한 독립 가정을 논문 오류로 분류하지 않았다.",
+    "reasoning": "두 유사도와 빈도 차이의 정확한 관계를 구했다. 논문의 정보량은 독립 가정에서 모든 해당 변이가 동시에 관측될 사건의 자기정보량이다. 같은 주변 빈도가 다른 세포군 구조를 허용한다."
+  }
+}
