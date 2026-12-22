@@ -1,0 +1,164 @@
+{
+  "id": "pharmacokinetics-vancomycin-pediatric-jekir202101037",
+  "title": "Pharmacokinetics of Vancomycin in Pediatric Patients Receiving Intermittent Hemodialysis or Hemodiafiltration",
+  "title_ko": "소아 투석 전후 약물 농도의 반등과 추정 오차",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Erin Chung et al. (2021), Pharmacokinetics of Vancomycin in Pediatric Patients Receiving Intermittent Hemodialysis or Hemodiafiltration, Kidney International Reports",
+    "authors": [
+      "Erin Chung",
+      "James Anthony Tjon",
+      "Rosaleen M. Nemec",
+      "Nadya Nalli",
+      "Elizabeth A. Harvey"
+    ],
+    "year": 2021,
+    "doi": "10.1016/j.ekir.2021.01.037",
+    "arxiv": null,
+    "url": "https://doi.org/10.1016/j.ekir.2021.01.037",
+    "target_ref": "Kidney International Reports · PMID:33912750 · PMC8071675 · Methods RSS, Fig. 2, Tables 2–3"
+  },
+  "biological_context": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unknown. This is the first observational study to characterize the pharmacokinetics and evaluate dosing of vancomycin in this population.",
+  "biological_context_ko": "잔차제곱합에서 공통 농도 배율의 유일한 해를 구했다. 표 2의 반등률 중앙값 21.78%는 기재된 사분위 구간 16.05–13.41%와 양립하지 않는다.",
+  "mathematical_statement": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unknown.",
+  "equations": [
+    "RSS=Σₜ(Cₜ−Ĉₜ)²"
+  ],
+  "open_question": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unknown.",
+  "open_question_ko": "소아 간헐 투석 환자의 반코마이신 노출을 어떤 모형으로 추정하고 최적화할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "A=2, B=3, C=5일 때 최적 배율 3/2와 잔차제곱합 1/2이 얻어진다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DialysisProfile.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DialysisProfile.lean"
+    ],
+    "certificate_script": "certificates/pharmacokinetics-vancomycin-pediatric-jekir202101037/verify.py",
+    "certificate_json": "certificates/pharmacokinetics-vancomycin-pediatric-jekir202101037/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unknown.",
+      "label_ko": "소아 간헐 투석 환자의 반코마이신 노출을 어떤 모형으로 추정하고 최적화할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB136Analysis_v1.0.0.md",
+      "note": "잔차제곱합에서 공통 농도 배율의 유일한 해를 구했다. 표 2의 반등률 중앙값 21.78%는 기재된 사분위 구간 16.05–13.41%와 양립하지 않는다. 원자료로 사분위수를 복원하고 개인별 제거·반등 계수를 식별해 목표 도달의 최적성을 비교하는 문제가 남는다."
+    },
+    {
+      "id": "formal136",
+      "parent": "root",
+      "label": "DialysisProfile",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DialysisProfile.lean",
+      "note": "제곱 완성과 최소점의 유일성, 영 신호, 두 관측점의 오차, 잘못된 사분위 구간과 올바른 순서 조건을 증명했다."
+    },
+    {
+      "id": "certificate136",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pharmacokinetics-vancomycin-pediatric-jekir202101037/certificate.json",
+      "note": "배율을 바꿔도 남는 모호성, 두 점의 최소 잔차, 사분위 오류 및 서로 다른 표본의 평균을 곧바로 결합할 때의 차이를 검산했다."
+    },
+    {
+      "id": "analysis136",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB136Analysis_v1.0.0.md",
+      "note": "잔차제곱합에서 공통 농도 배율의 유일한 해를 구했다. 표 2의 반등률 중앙값 21.78%는 기재된 사분위 구간 16.05–13.41%와 양립하지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원자료로 사분위수를 복원하고 개인별 제거·반등 계수를 식별해 목표 도달의 최적성을 비교하는 문제가 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1016/j.ekir.2021.01.037",
+    "upstream_url": "https://doi.org/10.1016/j.ekir.2021.01.037",
+    "note": "잔차제곱합에서 공통 농도 배율의 유일한 해를 구했다. 표 2의 반등률 중앙값 21.78%는 기재된 사분위 구간 16.05–13.41%와 양립하지 않는다. docs/TrackB136Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "pharmacokinetics-vancomycin-pediatric-jekir202101037",
+    "module": "DialysisProfile",
+    "bucket": "drug_pharma",
+    "title": "소아 투석 전후 약물 농도의 반등과 추정 오차",
+    "reference": "Methods RSS, Fig. 2, Tables 2–3",
+    "question_ko": "소아 간헐 투석 환자의 반코마이신 노출을 어떤 모형으로 추정하고 최적화할 수 있는가?",
+    "assumptions_and_target": "Fixed or unknown clearance rates, amplitude, rebound, complete vs incomplete samples, optimal target attainment across subjects and dialysis schedules.",
+    "eq": [
+      "RSS=Σₜ(Cₜ−Ĉₜ)²"
+    ],
+    "pinned": {
+      "open_question": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unknown.",
+      "mathematical_statement": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unknown.",
+      "equations": [],
+      "source": {
+        "citation": "Erin Chung et al. (2021), Pharmacokinetics of Vancomycin in Pediatric Patients Receiving Intermittent Hemodialysis or Hemodiafiltration, Kidney International Reports",
+        "authors": [
+          "Erin Chung",
+          "James Anthony Tjon",
+          "Rosaleen M. Nemec",
+          "Nadya Nalli",
+          "Elizabeth A. Harvey"
+        ],
+        "year": 2021,
+        "doi": "10.1016/j.ekir.2021.01.037",
+        "arxiv": null,
+        "url": "https://doi.org/10.1016/j.ekir.2021.01.037",
+        "target_ref": "Kidney International Reports · PMID:33912750"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric patients, but optimal dosing remains unkn",
+          "label_ko": "[약리] 미해결 목표: INTRODUCTION: Vancomycin is a common antibiotic used to treat hemodialysis (HD) or hemodiafiltration (HDF)-related infections in pediatric p",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://doi.org/10.1016/j.ekir.2021.01.037 (Kidney International Reports · PMID:33912750). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "2bd88c8e22355f34ceb673480b9c322b56c8878c6fbd58e35fc3cf9b36c295ca",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8071675.1/PMC8071675.1.xml",
+    "source": "PMC8071675",
+    "citations": 6
+  }
+}

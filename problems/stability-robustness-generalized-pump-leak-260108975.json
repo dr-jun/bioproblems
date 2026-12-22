@@ -1,0 +1,163 @@
+{
+  "id": "stability-robustness-generalized-pump-leak-260108975",
+  "title": "Stability and robustness of a generalized pump-leak model for epithelial cell and lumen volume regulation",
+  "title_ko": "상피 오가노이드의 이온 펌프와 내강 팽창",
+  "discipline": "development",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Kerry Tarrant et al. (2026), Stability and robustness of a generalized pump-leak model for epithelial cell and lumen volume regulation, arXiv:2601.08975",
+    "authors": [
+      "Kerry Tarrant",
+      "Alan R. Kay",
+      "Zahra Aminzare"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2601.08975",
+    "url": "https://arxiv.org/abs/2601.08975",
+    "target_ref": "arXiv:2601.08975 (q-bio.CB, math.DS) · 2601.08975 · LaTeX Cpbl, xjssp1, fj1, Gionp2 and papab, Appendix parameter tables"
+  },
+  "biological_context": "Epithelial cells regulate ion concentrations and volume through coordinated membrane pumps, ion channels, and paracellular pathways which can be modeled by classical single-compartment pump-leak equations (PLEs). Many epithelial functions, however, depend on the interaction between a cell and an enclosed luminal space, a geometry that cannot be captured by classical PLEs.",
+  "biological_context_ko": "기본값에서 내강의 정상상태가 사라지는 펌프율은 꼭대기막에서 약 0.073, 기저측막에서 약 4084 μA/dm²이다. 원문 그림 설명에 포함된 등호에서는 유한한 부피가 성립하지 않는다.",
+  "mathematical_statement": "Epithelial cells regulate ion concentrations and volume through coordinated membrane pumps, ion channels, and paracellular pathways which can be modeled by classical single-compartment pump-leak equations (PLEs). To address this, we develop a two-compartment model consisting of an intracellular compartment coupled to a luminal compartment through the apical membrane, with both compartments interfacing an infinite extracellular bath and connected to it through the basolateral membrane and a paracellular pathway.",
+  "equations": [
+    "f=4C−Ω²",
+    "G(B,2)=−g₁/(g₁g₂+g₁gₚ+g₂gₚ)",
+    "x=(Ω²−4C)/(2Ω) when z²=1"
+  ],
+  "open_question": "The model reveals fundamental differences between basolateral and apical placement of the NKA, including the onset of luminal volume blow-up when apical potassium recycling is insufficient.",
+  "open_question_ko": "이온 펌프의 위치와 칼륨 재순환은 내강 부피가 발산하는 경계에 어떤 차이를 만드는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Ω=300, 염화물 149, 나트륨 147, 칼륨 3 mM에서 f(0)=−600이다. f=0에서 고정량 X>0와 유한 부피 w는 양립하지 않는다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LumenPumpBoundary.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LumenPumpBoundary.lean"
+    ],
+    "certificate_script": "certificates/stability-robustness-generalized-pump-leak-260108975/verify.py",
+    "certificate_json": "certificates/stability-robustness-generalized-pump-leak-260108975/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The model reveals fundamental differences between basolateral and apical placement of the NKA, including the onset of luminal volume blow-up when apical potassium recycling is insufficient.",
+      "label_ko": "이온 펌프의 위치와 칼륨 재순환은 내강 부피가 발산하는 경계에 어떤 차이를 만드는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB136Analysis_v1.0.0.md",
+      "note": "기본값에서 내강의 정상상태가 사라지는 펌프율은 꼭대기막에서 약 0.073, 기저측막에서 약 4084 μA/dm²이다. 원문 그림 설명에 포함된 등호에서는 유한한 부피가 성립하지 않는다. 실제 시간 궤적에서의 발산, 임계점의 장시간 거동, 칼륨 전도도 변화 전반의 안정성은 남는다."
+    },
+    {
+      "id": "formal136",
+      "parent": "root",
+      "label": "LumenPumpBoundary",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LumenPumpBoundary.lean",
+      "note": "유리화한 농도식, 단위 전하 분기, 양성 조건, 경계에서 유한 부피의 모순, 볼록함수의 임계점 이후 재진입 불가능성을 증명했다."
+    },
+    {
+      "id": "certificate136",
+      "parent": "root",
+      "label": "Independent symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stability-robustness-generalized-pump-leak-260108975/certificate.json",
+      "note": "네 위치와 구획 조합에 대해 농도식과 극한을 대조하고 매개변수 표를 대입해 각 근의 좌우 부호를 36자리로 계산했다."
+    },
+    {
+      "id": "analysis136",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB136Analysis_v1.0.0.md",
+      "note": "기본값에서 내강의 정상상태가 사라지는 펌프율은 꼭대기막에서 약 0.073, 기저측막에서 약 4084 μA/dm²이다. 원문 그림 설명에 포함된 등호에서는 유한한 부피가 성립하지 않는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 시간 궤적에서의 발산, 임계점의 장시간 거동, 칼륨 전도도 변화 전반의 안정성은 남는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2601.08975",
+    "upstream_url": "https://arxiv.org/abs/2601.08975",
+    "note": "기본값에서 내강의 정상상태가 사라지는 펌프율은 꼭대기막에서 약 0.073, 기저측막에서 약 4084 μA/dm²이다. 원문 그림 설명에 포함된 등호에서는 유한한 부피가 성립하지 않는다. docs/TrackB136Analysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "id": "stability-robustness-generalized-pump-leak-260108975",
+    "module": "LumenPumpBoundary",
+    "bucket": "stem_cell",
+    "title": "상피 오가노이드의 이온 펌프와 내강 팽창",
+    "reference": "LaTeX Cpbl, xjssp1, fj1, Gionp2 and papab, Appendix parameter tables",
+    "question_ko": "이온 펌프의 위치와 칼륨 재순환은 내강 부피가 발산하는 경계에 어떤 차이를 만드는가?",
+    "assumptions_and_target": "Two compartments both pump sites, conductance and charge branches, finite equilibrium threshold, stability and dynamic volume divergence including equality.",
+    "eq": [
+      "f=4C−Ω²",
+      "G(B,2)=−g₁/(g₁g₂+g₁gₚ+g₂gₚ)",
+      "x=(Ω²−4C)/(2Ω) when z²=1"
+    ],
+    "pinned": {
+      "open_question": "The model reveals fundamental differences between basolateral and apical placement of the NKA, including the onset of luminal volume blow-up when apical potassium recycling is insufficient.",
+      "mathematical_statement": "Epithelial cells regulate ion concentrations and volume through coordinated membrane pumps, ion channels, and paracellular pathways which can be modeled by classical single-compartment pump-leak equations (PLEs). To address this, we develop a two-compartment model consisting of an intracellular compartment coupled to a luminal compartment through the apical membrane, with both compartments interfacing an infinite extracellular bath and connected to it through the basolateral membrane and a paracellular pathway.",
+      "equations": [],
+      "source": {
+        "citation": "Kerry Tarrant et al. (2026), Stability and robustness of a generalized pump-leak model for epithelial cell and lumen volume regulation, arXiv:2601.08975",
+        "authors": [
+          "Kerry Tarrant",
+          "Alan R. Kay",
+          "Zahra Aminzare"
+        ],
+        "year": 2026,
+        "doi": null,
+        "arxiv": "2601.08975",
+        "url": "https://arxiv.org/abs/2601.08975",
+        "target_ref": "arXiv:2601.08975 (q-bio.CB, math.DS)"
+      },
+      "reduction_tree": [
+        {
+          "id": "root",
+          "parent": null,
+          "label": "The model reveals fundamental differences between basolateral and apical placement of the NKA, including the onset of luminal volume blow-up when apical potassium recycling is insu",
+          "label_ko": "[발달] 원 논문 미해결 목표: The model reveals fundamental differences between basolateral and apical placement of the NKA, including the onset of luminal volume blow-up",
+          "status": "open",
+          "tier": "open",
+          "artifact": null,
+          "note": "Harvested from https://arxiv.org/abs/2601.08975 (arXiv:2601.08975 (q-bio.CB, math.DS)). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+        }
+      ]
+    },
+    "sha": "3ecb8508182bb42846f8b6e8b8b164f9885c20c3d22616f9fcc3d637d6a85e7f",
+    "url": "https://arxiv.org/src/2601.08975",
+    "source": "2601.08975",
+    "citations": 1
+  }
+}
