@@ -1,0 +1,125 @@
+{
+  "id": "defining-order-timing-mutations-during-fgene201500309",
+  "title": "Defining order and timing of mutations during cancer progression: the TO-DAG probabilistic graphical model",
+  "title_ko": "암 돌연변이 두 개의 발생 순서 추론",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Lecca P et al. (2015), Defining order and timing of mutations during cancer progression: the TO-DAG probabilistic graphical model, Frontiers in genetics",
+    "authors": [
+      "Lecca P",
+      "Casiraghi N",
+      "Demichelis F"
+    ],
+    "year": 2015,
+    "doi": "10.3389/fgene.2015.00309",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fgene.2015.00309",
+    "target_ref": "Frontiers in genetics · PMID:26528329 · PMC4602157 · TO-DAG algorithm, steps 2–5 and Fig. S10 · NIH iCite 인용 9회"
+  },
+  "biological_context": "Somatic mutations arise and accumulate both during tumor genesis and progression. However, the order in which mutations occur is an open question and the inference of the temporal ordering at the gene level could potentially impact on patient treatment.",
+  "biological_context_ko": "횡단면 공동확률, 방향 가중치, 선행조건별 확률과 대기시간에서 순서를 식별할 수 있는지 검토한다. 확률 0과 동률을 포함한다.",
+  "mathematical_statement": "Thus, exploiting recent observations suggesting that the occurrence of mutations is a non-memoryless process, we developed a computational approach to infer timed oncogenetic directed acyclic graphs (TO-DAGs) from human tumor mutation data. Such graphs represent the path and the waiting times of alterations during tumor evolution.",
+  "equations": [
+    "w(i,j)=pij/[pi(pi+pj)]",
+    "p(j given i)=pij/pi",
+    "λ=p(i given j)"
+  ],
+  "open_question": "However, the order in which mutations occur is an open question and the inference of the temporal ordering at the gene level could potentially impact on patient treatment.",
+  "open_question_ko": "횡단면 공동확률, 방향 가중치, 선행조건별 확률과 대기시간에서 순서를 식별할 수 있는지 검토한다. 확률 0과 동률을 포함한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "edge (1/2) (3/8) (1/4)=4/7 ∧ (1:ℝ)/4<3/8"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/OncogenicOrderAmbiguity.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/OncogenicOrderAmbiguity.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/defining-order-timing-mutations-during-fgene201500309/verify.py",
+    "certificate_json": "certificates/defining-order-timing-mutations-during-fgene201500309/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the order in which mutations occur is an open question and the inference of the temporal ordering at the gene level could potentially impact on patient treatment.",
+      "label_ko": "암 돌연변이 두 개의 발생 순서 추론",
+      "note": "TO-DAG의 두 사건 방향은 드문 쪽에서 흔한 쪽으로 정해진다. 4단계에서 공동확률을 조건부 확률로 쓰면 선행 사건 확률로 나눈 값과 달라진다.",
+      "artifact": "docs/TrackB115OncogenicOrderAmbiguity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "공동확률이 양수일 때 방향 선택과 주변 빈도의 역순이 동치임을 증명했다. 동일한 관측의 다른 순서와 결합·조건부 확률 혼동에 대한 반례 및 보정식을 제시했다.",
+      "note": "공동확률이 양수일 때 방향 선택과 주변 빈도의 역순이 동치임을 증명했다. 동일한 관측의 다른 순서와 결합·조건부 확률 혼동에 대한 반례 및 보정식을 제시했다.",
+      "artifact": "lean/BioProblems/Proofs/OncogenicOrderAmbiguity.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "네 범주 질량, 양방향 가중치 차, 신뢰구간 다항식, 지수 대기시간의 정규화·평균·무기억성을 검산했다.",
+      "note": "네 범주 질량, 양방향 가중치 차, 신뢰구간 다항식, 지수 대기시간의 정규화·평균·무기억성을 검산했다.",
+      "artifact": "certificates/defining-order-timing-mutations-during-fgene201500309/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "주변 확률 p,q와 공동확률 j가 양수일 때 가중치 차의 부호는 q−p의 부호다. p=q이면 동률, j=0이면 연결 없음, 해당 주변 확률이 0이면 조건부 확률이 정의되지 않는다. p=1/2, q=3/8, j=1/4이면 두 사건 모두 발생한 1/4을 어느 순서로 나누든 관측 표가 같다. 첫 사건을 조건으로 한 둘째 사건 확률은 1/2이다.",
+      "note": "주변 확률 p,q와 공동확률 j가 양수일 때 가중치 차의 부호는 q−p의 부호다. p=q이면 동률, j=0이면 연결 없음, 해당 주변 확률이 0이면 조건부 확률이 정의되지 않는다. p=1/2, q=3/8, j=1/4이면 두 사건 모두 발생한 1/4을 어느 순서로 나누든 관측 표가 같다. 첫 사건을 조건으로 한 둘째 사건 확률은 1/2이다.",
+      "artifact": "docs/TrackB115OncogenicOrderAmbiguity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실제 종양에서의 시간 순서와 대기시간은 횡단면 관측만으로 분리되지 않는다. 논문 코호트의 경로별 판정과 시간 자료의 일치 검증은 남는다.",
+      "note": "실제 종양에서의 시간 순서와 대기시간은 횡단면 관측만으로 분리되지 않는다. 논문 코호트의 경로별 판정과 시간 자료의 일치 검증은 남는다.",
+      "artifact": "docs/TrackB115OncogenicOrderAmbiguity_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3389/fgene.2015.00309",
+    "upstream_url": "https://doi.org/10.3389/fgene.2015.00309",
+    "note": "TO-DAG의 두 사건 방향은 드문 쪽에서 흔한 쪽으로 정해진다. 4단계에서 공동확률을 조건부 확률로 쓰면 선행 사건 확률로 나눈 값과 달라진다. docs/TrackB115OncogenicOrderAmbiguity_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "a8d5f1e2c3eb4dd2799c832e0b46f04627b3a6924d9f138f9e06d49538370403",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4602157.1/PMC4602157.1.xml",
+    "frozen_scope": "횡단면 공동확률, 방향 가중치, 선행조건별 확률과 대기시간에서 순서를 식별할 수 있는지 검토한다. 확률 0과 동률을 포함한다.",
+    "original_status": "open",
+    "finding": "TO-DAG의 두 사건 방향은 드문 쪽에서 흔한 쪽으로 정해진다. 4단계에서 공동확률을 조건부 확률로 쓰면 선행 사건 확률로 나눈 값과 달라진다.",
+    "metric": "NIH iCite",
+    "citations": 9
+  }
+}

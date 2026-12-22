@@ -1,0 +1,122 @@
+{
+  "id": "diagnostic-evaluation-pharmacokinetic-40620222148163",
+  "title": "Diagnostic evaluation of pharmacokinetic features of functional markers",
+  "title_ko": "불연속 측정에서 약동학 지표의 진단 순위",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Jeong Hoon Jang & Amita Manatunga (2023), Diagnostic evaluation of pharmacokinetic features of functional markers, Journal of biopharmaceutical statistics",
+    "authors": [
+      "Jeong Hoon Jang",
+      "Amita Manatunga"
+    ],
+    "year": 2023,
+    "doi": "10.1080/10543406.2022.2148163",
+    "arxiv": null,
+    "url": "https://doi.org/10.1080/10543406.2022.2148163",
+    "target_ref": "Journal of biopharmaceutical statistics · PMID:36426623 · PMC10079622 · Eqs. (1)–(3), Theorem 2.1(i,ii), Supplement A pp. 2–5, Theorem 3.1 and Supplement B · NIH iCite 인용 0회"
+  },
+  "biological_context": "The dynamicity of functional (curve) markers from modern clinical studies offers deeper insights into complex disease physiology. A frequent clinical practice is to examine various 'pharmacokinetic features' of functional markers (definite integral, maximum value, time to maximum, etc.) that reflect important physiological underpinnings.",
+  "biological_context_ko": "두 표본의 엄격한 대소 비교와 동률 처리, 균일 복원 오차, 두 집단 크기와 차이 분포에 따른 일치성·정규근사 및 공변량 조건을 점검한다.",
+  "mathematical_statement": "To address this challenge, we develop a two-stage non-parametric AUC estimator based on summary functionals providing unified representation of various pharmacokinetic features and study its asymptotic properties.",
+  "equations": [
+    "θ=Pr(X>Y)",
+    "θ̂=Σᵢⱼ1{X̂ᵢ>Ŷⱼ}/(mn)"
+  ],
+  "open_question": "The major challenge is that functional markers are observed at discrete time points with measurement error.",
+  "open_question_ko": "두 표본의 엄격한 대소 비교와 동률 처리, 균일 복원 오차, 두 집단 크기와 차이 분포에 따른 일치성·정규근사 및 공변량 조건을 점검한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "(0:ℝ)<1/4 ∧ (1:ℝ)/4<3/4 ∧ (3:ℝ)/4<1 ∧ tie (3/4) (1/4)=3/8"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MarkerAucContinuity.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MarkerAucContinuity.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/diagnostic-evaluation-pharmacokinetic-40620222148163/verify.py",
+    "certificate_json": "certificates/diagnostic-evaluation-pharmacokinetic-40620222148163/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The major challenge is that functional markers are observed at discrete time points with measurement error.",
+      "label_ko": "불연속 측정에서 약동학 지표의 진단 순위",
+      "note": "두 집단 모두 커지면 식 (3)의 일치성과 정리 2.1(ii)의 정규근사가 성립한다. 한 집단의 크기를 고정하면 전체 표본 수와 관측 시점 수만 늘려서는 부족하다.",
+      "artifact": "docs/TrackB115MarkerAucContinuity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "복원 오차가 d 이하일 때 차이가 2d를 넘는 쌍의 순위 보존, 비교쌍의 중복 계수, 한 집단 크기를 고정한 경계 반례, 층별 평균과 전체 진단확률의 차이를 증명했다.",
+      "note": "복원 오차가 d 이하일 때 차이가 2d를 넘는 쌍의 순위 보존, 비교쌍의 중복 계수, 한 집단 크기를 고정한 경계 반례, 층별 평균과 전체 진단확률의 차이를 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/MarkerAucContinuity.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "비교쌍 분산 계수와 무작위 순위 공식, 층간 혼합 반례, 동률이 있을 때의 별도 예시를 검산했다. 동률 예시는 식 (1)의 가정 밖에 있다.",
+      "note": "비교쌍 분산 계수와 무작위 순위 공식, 층간 혼합 반례, 동률이 있을 때의 별도 예시를 검산했다. 동률 예시는 식 (1)의 가정 밖에 있다.",
+      "artifact": "certificates/diagnostic-evaluation-pharmacokinetic-40620222148163/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "정리 2.1의 비모수 결과를 다음과 같이 독립적으로 유도했다. 본문 식 (1)은 진짜 특징값의 동률 확률이 0이라고 명시한다. 따라서 동률을 넣은 계산은 가정의 필요성을 설명하는 별도 예시다.",
+      "note": "정리 2.1의 비모수 결과를 다음과 같이 독립적으로 유도했다. 본문 식 (1)은 진짜 특징값의 동률 확률이 0이라고 명시한다. 따라서 동률을 넣은 계산은 가정의 필요성을 설명하는 별도 예시다.",
+      "artifact": "docs/TrackB115MarkerAucContinuity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "공변량 추정식 (9)의 모든 해와 정리 3.1의 보조정리별 정규근사, 연속 공변량에서의 자료 기반 폭 선택은 완결하지 못했다.",
+      "note": "공변량 추정식 (9)의 모든 해와 정리 3.1의 보조정리별 정규근사, 연속 공변량에서의 자료 기반 폭 선택은 완결하지 못했다.",
+      "artifact": "docs/TrackB115MarkerAucContinuity_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1080/10543406.2022.2148163",
+    "upstream_url": "https://doi.org/10.1080/10543406.2022.2148163",
+    "note": "두 집단 모두 커지면 식 (3)의 일치성과 정리 2.1(ii)의 정규근사가 성립한다. 한 집단의 크기를 고정하면 전체 표본 수와 관측 시점 수만 늘려서는 부족하다. docs/TrackB115MarkerAucContinuity_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "6d7299443cd4ecaf7a60aa97aa7e974f251eb2d00b767f4444bd6a13e6df2107",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10079622.1/PMC10079622.1.xml",
+    "frozen_scope": "두 표본의 엄격한 대소 비교와 동률 처리, 균일 복원 오차, 두 집단 크기와 차이 분포에 따른 일치성·정규근사 및 공변량 조건을 점검한다.",
+    "original_status": "open",
+    "finding": "두 집단 모두 커지면 식 (3)의 일치성과 정리 2.1(ii)의 정규근사가 성립한다. 한 집단의 크기를 고정하면 전체 표본 수와 관측 시점 수만 늘려서는 부족하다.",
+    "metric": "NIH iCite",
+    "citations": 0
+  }
+}

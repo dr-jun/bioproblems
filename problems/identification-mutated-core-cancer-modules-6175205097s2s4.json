@@ -1,0 +1,126 @@
+{
+  "id": "identification-mutated-core-cancer-modules-6175205097s2s4",
+  "title": "Identification of mutated core cancer modules by integrating somatic mutation, copy number variation, and gene expression data",
+  "title_ko": "암 유전자 집합을 고르는 반복식의 한계",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "evolution",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Zhang J et al. (2013), Identification of mutated core cancer modules by integrating somatic mutation, copy number variation, and gene expression data, BMC systems biology",
+    "authors": [
+      "Zhang J",
+      "Zhang S",
+      "Wang Y",
+      "Zhang XS"
+    ],
+    "year": 2013,
+    "doi": "10.1186/1752-0509-7-s2-s4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/1752-0509-7-s2-s4",
+    "target_ref": "BMC systems biology · PMID:24565034 · PMC3851989 · Methods, Eqs. (1)–(3), β=1 and β=2, cutoff 0.1 · NIH iCite 인용 28회"
+  },
+  "biological_context": "Motivation Understanding the molecular mechanisms underlying cancer is an important step for the effective diagnosis and treatment of cancer patients. With the huge volume of data from the large-scale cancer genomics projects, an open challenge is to distinguish driver mutations, pathways, and gene sets (or core modules) that contribute to cancer formation and progression from random passengers which accumulate in somatic cells but do not contribute to tumorigenesis.",
+  "biological_context_ko": "비음수 점수와 대칭 가중치에서 제약 보존과 반복 극한의 국소 최대성, 실제 암 유발 유전자 집합 판별을 대조한다.",
+  "mathematical_statement": "This is a network-based approach in which three kinds of data are integrated: somatic mutations, copy number variations (CNVs), and gene expressions. Firstly, the first two datasets are merged to obtain a mutation matrix, based on which a weighted mutation network is constructed where the vertex weight corresponds to gene coverage and the edge weight corresponds to the mutual exclusivity between gene pairs.",
+  "equations": [
+    "F=xᵀWx+λcᵀx",
+    "Σxᵢ^β=1",
+    "xᵢ⁺=xᵢ[(2(Wx)ᵢ+λcᵢ)/(2xᵀWx+λcᵀx)]^(1/β)"
+  ],
+  "open_question": "With the huge volume of data from the large-scale cancer genomics projects, an open challenge is to distinguish driver mutations, pathways, and gene sets (or core modules) that contribute to cancer formation and progression from random passengers which accumulate in somatic cells but do not contribute to tumorigenesis.",
+  "open_question_ko": "비음수 점수와 대칭 가중치에서 제약 보존과 반복 극한의 국소 최대성, 실제 암 유발 유전자 집합 판별을 대조한다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "update (1/2)=1/2 ∧ obj (1/2)=3/2"
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CancerModuleStationarity.lean",
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CancerModuleStationarity.lean"
+    ],
+    "lean_reductions": [],
+    "certificate_script": "certificates/identification-mutated-core-cancer-modules-6175205097s2s4/verify.py",
+    "certificate_json": "certificates/identification-mutated-core-cancer-modules-6175205097s2s4/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "With the huge volume of data from the large-scale cancer genomics projects, an open challenge is to distinguish driver mutations, pathways, and gene sets (or core modules) that contribute to cancer formation and progression from random passengers which accumulate in somatic cells but do not contribute to tumorigenesis.",
+      "label_ko": "암 유전자 집합을 고르는 반복식의 한계",
+      "note": "식 (3)은 양의 초기점에서도 최대점이 아닌 곳에 멈출 수 있다. 지수 2에서는 원래 제곱합 1이 한 번에 5/7로 바뀌는 예가 있다.",
+      "artifact": "docs/TrackB115CancerModuleStationarity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "partial"
+    },
+    {
+      "id": "formal",
+      "parent": "root",
+      "label": "Formal proof",
+      "label_ko": "두 유전자 반복식의 내부 수렴과 경계 정지, 네 유전자 양의 초기점에서 국소 최대가 아닌 고정점, 제곱합 제약의 실패와 보정 정규화를 증명했다.",
+      "note": "두 유전자 반복식의 내부 수렴과 경계 정지, 네 유전자 양의 초기점에서 국소 최대가 아닌 고정점, 제곱합 제약의 실패와 보정 정규화를 증명했다.",
+      "artifact": "lean/BioProblems/Proofs/CancerModuleStationarity.lean",
+      "tier": "L1-lean",
+      "status": "verified"
+    },
+    {
+      "id": "certificate",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "정규화 잔차, 경계의 목적함수 미분, 양의 고정점 주변 증가량, 지수 2일 때 제곱합을 검산했다.",
+      "note": "정규화 잔차, 경계의 목적함수 미분, 양의 고정점 주변 증가량, 지수 2일 때 제곱합을 검산했다.",
+      "artifact": "certificates/identification-mutated-core-cancer-modules-6175205097s2s4/certificate.json",
+      "tier": "L2-certified",
+      "status": "verified"
+    },
+    {
+      "id": "analysis",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "β=1에서 네 꼭짓점의 가중치 1인 서로 분리된 두 변, 균일한 양의 꼭짓점 점수와 λ=1을 둔다. x=(1/4,1/4,1/4,1/4)는 식 (3)의 고정점이다. 앞 두 원소에 t를 더하고 뒤 두 원소에서 빼면 0<t<1/4에서 목적함수가 4t² 증가한다. 이 예는 반복의 수렴 자체와 최대점 도달을 구분한다.",
+      "note": "β=1에서 네 꼭짓점의 가중치 1인 서로 분리된 두 변, 균일한 양의 꼭짓점 점수와 λ=1을 둔다. x=(1/4,1/4,1/4,1/4)는 식 (3)의 고정점이다. 앞 두 원소에 t를 더하고 뒤 두 원소에서 빼면 0<t<1/4에서 목적함수가 4t² 증가한다. 이 예는 반복의 수렴 자체와 최대점 도달을 구분한다.",
+      "artifact": "docs/TrackB115CancerModuleStationarity_v1.0.0.md",
+      "tier": "L3-reduction",
+      "status": "verified"
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Outstanding part of original question",
+      "label_ko": "실제 변이와 발현 자료에서 우연한 동반 변이와 암 유발 집합을 구별하는 전체 통계적 검증은 남는다.",
+      "note": "실제 변이와 발현 자료에서 우연한 동반 변이와 암 유발 집합을 구별하는 전체 통계적 검증은 남는다.",
+      "artifact": "docs/TrackB115CancerModuleStationarity_v1.0.0.md",
+      "tier": "open",
+      "status": "open"
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1186/1752-0509-7-s2-s4",
+    "upstream_url": "https://doi.org/10.1186/1752-0509-7-s2-s4",
+    "note": "식 (3)은 양의 초기점에서도 최대점이 아닌 곳에 멈출 수 있다. 지수 2에서는 원래 제곱합 1이 한 번에 5/7로 바뀌는 예가 있다. docs/TrackB115CancerModuleStationarity_v1.0.0.md"
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-22",
+  "source_audit": {
+    "source_sha256": "944967db18c2d69a0cd9bc842aa57e5620ddf78f0ef84b0fe37b3627164061bd",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3851989.1/PMC3851989.1.xml",
+    "frozen_scope": "비음수 점수와 대칭 가중치에서 제약 보존과 반복 극한의 국소 최대성, 실제 암 유발 유전자 집합 판별을 대조한다.",
+    "original_status": "open",
+    "finding": "식 (3)은 양의 초기점에서도 최대점이 아닌 곳에 멈출 수 있다. 지수 2에서는 원래 제곱합 1이 한 번에 5/7로 바뀌는 예가 있다.",
+    "metric": "NIH iCite",
+    "citations": 28
+  }
+}
