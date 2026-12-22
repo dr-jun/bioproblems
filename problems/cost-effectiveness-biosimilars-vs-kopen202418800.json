@@ -1,0 +1,136 @@
+{
+  "id": "cost-effectiveness-biosimilars-vs-kopen202418800",
+  "title": "Cost-Effectiveness of Biosimilars vs Leflunomide in Patients With Rheumatoid Arthritis",
+  "title_ko": "류마티스 관절염에서 첫 약제에 따른 평생 비용과 효과",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Kuan Peng et al. (2024), Cost-Effectiveness of Biosimilars vs Leflunomide in Patients With Rheumatoid Arthritis, JAMA network open",
+    "authors": [
+      "Kuan Peng",
+      "Shirley C W Chan",
+      "Yang Wang",
+      "Franco W T Cheng",
+      "Winnie W Y Yeung"
+    ],
+    "year": 2024,
+    "doi": "10.1001/jamanetworkopen.2024.18800",
+    "arxiv": null,
+    "url": "https://doi.org/10.1001/jamanetworkopen.2024.18800",
+    "target_ref": "JAMA network open · PMID:38922614 · PMC11208978 · Model inputs, QALY mapping, Table 2"
+  },
+  "biological_context": "Among patients with rheumatoid arthritis (RA) who had an inadequate response to methotrexate, a treatment sequence initiated with biosimilar disease-modifying antirheumatic drugs (DMARDs) provides better clinical efficacy compared with conventional synthetic DMARDs recommended by current treatment guidelines; but its cost-effectiveness evidence remains unclear. To evaluate the cost-effectiveness of the treatment sequence initiated with biosimilar DMARDs…",
+  "biological_context_ko": "두 바이오시밀러 순서는 모두 비용이 낮고 효과가 더 컸다. 아달리무맙은 모든 비음수 지불한도에서 인플릭시맙도 앞선다. 음수인 두 비용효과비는 비용 절감과 효과 증가를 함께 반영한다.",
+  "mathematical_statement": "This economic evaluation's cost-effectiveness analysis was performed at a Hong Kong public institution using the Markov disease transition model to simulate the lifetime disease progression and cost for patients with RA, using monetary value in 2022.",
+  "equations": [
+    "Model inputs and Table 2. QALY = 0.74 − 0.17 × HAQ-DI. ICER=ΔC/ΔQ, threshold 48555."
+  ],
+  "open_question": "Among patients with rheumatoid arthritis (RA) who had an inadequate response to methotrexate, a treatment sequence initiated with biosimilar disease-modifying antirheumatic drugs (DMARDs) provides better clinical efficacy compared with conventional synthetic DMARDs recommended by current treatment guidelines; but its cost-effectiveness…",
+  "open_question_ko": "메토트렉세이트 반응이 불충분할 때 두 바이오시밀러로 시작하는 치료 순서가 레플루노마이드로 시작할 때보다 비용효과적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "지불한도 0에서도 아달리무맙 순서는 레플루노마이드보다 9,213달러 저렴하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ArthritisBiosimilarSequence.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ArthritisBiosimilarSequence.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-biosimilars-vs-kopen202418800/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-biosimilars-vs-kopen202418800/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Among patients with rheumatoid arthritis (RA) who had an inadequate response to methotrexate, a treatment sequence initiated with biosimilar disease-modifying antirheumatic drugs (DMARDs) provides better clinical efficacy compared with conventional synthetic DMARDs recommended by current treatment guidelines; but its cost-effectiveness…",
+      "label_ko": "메토트렉세이트 반응이 불충분할 때 두 바이오시밀러로 시작하는 치료 순서가 레플루노마이드로 시작할 때보다 비용효과적인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+      "note": "두 바이오시밀러 순서는 모두 비용이 낮고 효과가 더 컸다. 아달리무맙은 모든 비음수 지불한도에서 인플릭시맙도 앞선다. 음수인 두 비용효과비는 비용 절감과 효과 증가를 함께 반영한다. "
+    },
+    {
+      "id": "formal20261222T1800C",
+      "parent": "root",
+      "label": "ArthritisBiosimilarSequence",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ArthritisBiosimilarSequence.lean",
+      "note": "장애 점수와 효용 관계의 범위·단조성, 세 순서의 전 구간 순위와 아달리무맙에 얼마를 더 지불하면 동률이 되는지를 증명했다."
+    },
+    {
+      "id": "check20261222T1800C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-biosimilars-vs-kopen202418800/verify.py",
+      "note": "보고된 비용·효과 차이와 반올림한 두 비용효과비, 장애 점수 변동, 0·48,555·80,000달러에서 순위를 확인했다."
+    },
+    {
+      "id": "analysis20261222T1800C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+      "note": "두 바이오시밀러 순서는 모두 비용이 낮고 효과가 더 컸다. 아달리무맙은 모든 비음수 지불한도에서 인플릭시맙도 앞선다. 음수인 두 비용효과비는 비용 절감과 효과 증가를 함께 반영한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1001/jamanetworkopen.2024.18800",
+    "upstream_url": "https://doi.org/10.1001/jamanetworkopen.2024.18800",
+    "note": "두 바이오시밀러 순서는 모두 비용이 낮고 효과가 더 컸다. 아달리무맙은 모든 비음수 지불한도에서 인플릭시맙도 앞선다. 음수인 두 비용효과비는 비용 절감과 효과 증가를 함께 반영한다. docs/TrackB20261222T1800CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Kuan Peng et al. (2024), Cost-Effectiveness of Biosimilars vs Leflunomide in Patients With Rheumatoid Arthritis, JAMA network open",
+      "authors": [
+        "Kuan Peng",
+        "Shirley C W Chan",
+        "Yang Wang",
+        "Franco W T Cheng",
+        "Winnie W Y Yeung"
+      ],
+      "year": 2024,
+      "doi": "10.1001/jamanetworkopen.2024.18800",
+      "arxiv": null,
+      "url": "https://doi.org/10.1001/jamanetworkopen.2024.18800",
+      "target_ref": "JAMA network open · PMID:38922614"
+    },
+    "original_question": "Among patients with rheumatoid arthritis (RA) who had an inadequate response to methotrexate, a treatment sequence initiated with biosimilar disease-modifying antirheumatic drugs (DMARDs) provides better clinical efficacy compared with conventional synthetic DMARDs recommended by current treatment guidelines; but its cost-effectiveness…",
+    "original_statement": "This economic evaluation's cost-effectiveness analysis was performed at a Hong Kong public institution using the Markov disease transition model to simulate the lifetime disease progression and cost for patients with RA, using monetary value in 2022.",
+    "location": "PMC11208978 · Model inputs, QALY mapping, Table 2",
+    "scope": "메토트렉세이트 반응이 불충분한 홍콩 환자의 세 투약 순서, 장애 점수에 따른 효용과 평생 누적 효과, 2022년 기준 비용 및 지불한도 48,555달러의 비교를 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11208978/",
+    "source_sha256": "8c366300d68540902f35872023677f9b0f5b88e279ad3409ba7a57bfea32bafa",
+    "impact": {
+      "citations": 17,
+      "url": "https://europepmc.org/article/MED/38922614"
+    },
+    "analysis": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "장애 점수와 효용 관계의 범위·단조성, 세 순서의 전 구간 순위와 아달리무맙에 얼마를 더 지불하면 동률이 되는지를 증명했다.",
+    "certificate_scope": "보고된 비용·효과 차이와 반올림한 두 비용효과비, 장애 점수 변동, 0·48,555·80,000달러에서 순위를 확인했다.",
+    "study_type": "홍콩 평생 모형이 보고한 세 치료 순서의 경제성 판정을 재검증했다. 효용식은 각 상태의 건강 가중치다.",
+    "reasoning": "두 바이오시밀러 순서는 모두 비용이 낮고 효과가 더 컸다. 아달리무맙은 모든 비음수 지불한도에서 인플릭시맙도 앞선다. 음수인 두 비용효과비는 비용 절감과 효과 증가를 함께 반영한다."
+  }
+}

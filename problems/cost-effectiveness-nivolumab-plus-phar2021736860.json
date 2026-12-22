@@ -1,0 +1,139 @@
+{
+  "id": "cost-effectiveness-nivolumab-plus-phar2021736860",
+  "title": "Cost-Effectiveness of Nivolumab Plus Cabozantinib Versus Sunitinib as a First-Line Treatment for Advanced Renal Cell Carcinoma in the United States",
+  "title_ko": "신장암 두 약제 병용의 가격 인하 조건",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "physiology"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "SiNi Li et al. (2021), Cost-Effectiveness of Nivolumab Plus Cabozantinib Versus Sunitinib as a First-Line Treatment for Advanced Renal Cell Carcinoma in the United States, Frontiers in pharmacology",
+    "authors": [
+      "SiNi Li",
+      "JianHe Li",
+      "LiuBao Peng",
+      "YaMin Li",
+      "XiaoMin Wan"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fphar.2021.736860",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2021.736860",
+    "target_ref": "Frontiers in pharmacology · PMID:34966275 · PMC8711761 · Methods, Table 2, Supplement eTable 4"
+  },
+  "biological_context": "Background: In a recent randomized, phase 3 trial (CheckMate 9ER), nivolumab combined with cabozantinib significantly improved patient outcomes compared with sunitinib. However, the cost-effectiveness of these novel agents for untreated advanced renal cell carcinoma (aRCC) remains unknown.",
+  "biological_context_ko": "기본 조건의 15만 달러 한도에선 수니티닙이 앞선다. 니볼루맙만 원가의 25%로 낮춰도 역전되지 않지만 병용 전체 가격을 절반으로 줄인 조건에서 역전된다. 부록 마지막 행의 중복된 50% 표기는 본문과 대조했다.",
+  "mathematical_statement": "However, the cost-effectiveness of these novel agents for untreated advanced renal cell carcinoma (aRCC) remains unknown.",
+  "equations": [
+    "Table 2 and Supplement eTable 4. Incremental cost per QALY=(483352.7−198320.1)/(2.97−2.41), versus cost per life-year=(483352.7−198320.1)/(3.90−3.31)."
+  ],
+  "open_question": "However, the cost-effectiveness of these novel agents for untreated advanced renal cell carcinoma (aRCC) remains unknown.",
+  "open_question_ko": "진행성 신장암에서 니볼루맙·카보잔티닙 병용의 추가 효과가 수니티닙 대비 비용을 정당화하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기본값에서 지불한도 0이면 수니티닙이 비용을 최소화한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RenalDoubletDiscount.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RenalDoubletDiscount.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-nivolumab-plus-phar2021736860/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-nivolumab-plus-phar2021736860/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the cost-effectiveness of these novel agents for untreated advanced renal cell carcinoma (aRCC) remains unknown.",
+      "label_ko": "진행성 신장암에서 니볼루맙·카보잔티닙 병용의 추가 효과가 수니티닙 대비 비용을 정당화하는가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+      "note": "기본 조건의 15만 달러 한도에선 수니티닙이 앞선다. 니볼루맙만 원가의 25%로 낮춰도 역전되지 않지만 병용 전체 가격을 절반으로 줄인 조건에서 역전된다. 부록 마지막 행의 중복된 50% 표기는 본문과 대조했다. "
+    },
+    {
+      "id": "formal20261222T1800C",
+      "parent": "root",
+      "label": "RenalDoubletDiscount",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RenalDoubletDiscount.lean",
+      "note": "기본값과 열 개 조건의 모든 비음수 지불한도를 풀었다. 같은 입력에 상반된 두 비율을 지정할 수 없음을 증명하고 본문 가격 순서로 세 경우의 순편익을 보정했다."
+    },
+    {
+      "id": "check20261222T1800C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-nivolumab-plus-phar2021736860/verify.py",
+      "note": "기본 생존년과 질보정생존년당 비율을 구분해 검사하고 표시 총량의 반올림을 허용하여 부록의 열 개 비율을 대조했다."
+    },
+    {
+      "id": "analysis20261222T1800C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+      "note": "기본 조건의 15만 달러 한도에선 수니티닙이 앞선다. 니볼루맙만 원가의 25%로 낮춰도 역전되지 않지만 병용 전체 가격을 절반으로 줄인 조건에서 역전된다. 부록 마지막 행의 중복된 50% 표기는 본문과 대조했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2021.736860",
+    "upstream_url": "https://doi.org/10.3389/fphar.2021.736860",
+    "note": "기본 조건의 15만 달러 한도에선 수니티닙이 앞선다. 니볼루맙만 원가의 25%로 낮춰도 역전되지 않지만 병용 전체 가격을 절반으로 줄인 조건에서 역전된다. 부록 마지막 행의 중복된 50% 표기는 본문과 대조했다. docs/TrackB20261222T1800CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "SiNi Li et al. (2021), Cost-Effectiveness of Nivolumab Plus Cabozantinib Versus Sunitinib as a First-Line Treatment for Advanced Renal Cell Carcinoma in the United States, Frontiers in pharmacology",
+      "authors": [
+        "SiNi Li",
+        "JianHe Li",
+        "LiuBao Peng",
+        "YaMin Li",
+        "XiaoMin Wan"
+      ],
+      "year": 2021,
+      "doi": "10.3389/fphar.2021.736860",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2021.736860",
+      "target_ref": "Frontiers in pharmacology · PMID:34966275"
+    },
+    "original_question": "However, the cost-effectiveness of these novel agents for untreated advanced renal cell carcinoma (aRCC) remains unknown.",
+    "original_statement": "However, the cost-effectiveness of these novel agents for untreated advanced renal cell carcinoma (aRCC) remains unknown.",
+    "location": "PMC8711761 · Methods, Table 2, Supplement eTable 4",
+    "scope": "미국의 진행성 신장암 1차 치료제 두 전략에서 추가 생존년과 질보정생존년당 비용을 구분한다. 지불한도 15만 달러, 가격과 추적기간 등을 변화시킨 보고 시나리오를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8711761/",
+    "source_sha256": "264335fdc05b07c264c71f26b01c74d1996310a4e5bf579cc276a5cc72d58242",
+    "impact": {
+      "citations": 8,
+      "url": "https://europepmc.org/article/MED/34966275"
+    },
+    "analysis": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "기본값과 열 개 조건의 모든 비음수 지불한도를 풀었다. 같은 입력에 상반된 두 비율을 지정할 수 없음을 증명하고 본문 가격 순서로 세 경우의 순편익을 보정했다.",
+    "certificate_scope": "기본 생존년과 질보정생존년당 비율을 구분해 검사하고 표시 총량의 반올림을 허용하여 부록의 열 개 비율을 대조했다.",
+    "study_type": "공개된 평생 모형의 비교를 재검증했다. 약가와 전체 모형 비용은 서로 구분했다.",
+    "reasoning": "기본 조건의 15만 달러 한도에선 수니티닙이 앞선다. 니볼루맙만 원가의 25%로 낮춰도 역전되지 않지만 병용 전체 가격을 절반으로 줄인 조건에서 역전된다. 부록 마지막 행의 중복된 50% 표기는 본문과 대조했다."
+  }
+}

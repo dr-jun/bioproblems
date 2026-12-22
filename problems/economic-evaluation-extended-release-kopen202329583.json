@@ -1,0 +1,136 @@
+{
+  "id": "economic-evaluation-extended-release-kopen202329583",
+  "title": "Economic Evaluation of Extended-Release Buprenorphine for Persons With Opioid Use Disorder",
+  "title_ko": "부프레노르핀 제형과 치료 유지율의 경제성",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Juliet M Flam-Ross et al. (2023), Economic Evaluation of Extended-Release Buprenorphine for Persons With Opioid Use Disorder, JAMA network open",
+    "authors": [
+      "Juliet M Flam-Ross",
+      "Elizabeth Marsh",
+      "Michelle Weitz",
+      "Alexandra Savinkina",
+      "Bruce R Schackman"
+    ],
+    "year": 2023,
+    "doi": "10.1001/jamanetworkopen.2023.29583",
+    "arxiv": null,
+    "url": "https://doi.org/10.1001/jamanetworkopen.2023.29583",
+    "target_ref": "JAMA network open · PMID:37703018 · PMC10500382 · Cost-effectiveness analysis, Tables 2–3"
+  },
+  "biological_context": "In 2017, the US Food and Drug Administration (FDA) approved a monthly injectable form of buprenorphine, extended-release buprenorphine; published data show that extended-release buprenorphine is effective compared with no treatment, but its current cost is higher and current retention is lower than that of transmucosal buprenorphine. Preliminary research suggests that extended-release buprenorphine may be an important addition to treatment options, but…",
+  "biological_context_ko": "기본 모형에서 서방주사제는 점막제보다 비싸고 효과가 낮다. 10만 달러 기준에서 약가 80% 인하만으로는 역전되지 않고 유지율 증가 시나리오에서 역전된다. 본문 비교 순서와 뒤바뀐 생존년 숫자는 표 2로 교정했다.",
+  "mathematical_statement": "Preliminary research suggests that extended-release buprenorphine may be an important addition to treatment options, but the cost-effectiveness of extended-release buprenorphine compared with transmucosal buprenorphine remains unclear.",
+  "equations": [
+    "Tables 2 and 3. ICER=(Cᵢ−Cⱼ)/(Qᵢ−Qⱼ). XR minus transmucosal has change in cost 4000 and change in discounted QALYs −0.03 at baseline."
+  ],
+  "open_question": "Preliminary research suggests that extended-release buprenorphine may be an important addition to treatment options, but the cost-effectiveness of extended-release buprenorphine compared with transmucosal buprenorphine remains unclear.",
+  "open_question_ko": "오피오이드 사용장애 모형에서 부프레노르핀 서방주사제는 점막제에 비해 어떤 조건에서 비용효과적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기본값에서 지불한도 0일 때 무투약의 모형 비용이 가장 낮다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/BuprenorphineRetention.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/BuprenorphineRetention.lean"
+    ],
+    "certificate_script": "certificates/economic-evaluation-extended-release-kopen202329583/verify.py",
+    "certificate_json": "certificates/economic-evaluation-extended-release-kopen202329583/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Preliminary research suggests that extended-release buprenorphine may be an important addition to treatment options, but the cost-effectiveness of extended-release buprenorphine compared with transmucosal buprenorphine remains unclear.",
+      "label_ko": "오피오이드 사용장애 모형에서 부프레노르핀 서방주사제는 점막제에 비해 어떤 조건에서 비용효과적인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+      "note": "기본 모형에서 서방주사제는 점막제보다 비싸고 효과가 낮다. 10만 달러 기준에서 약가 80% 인하만으로는 역전되지 않고 유지율 증가 시나리오에서 역전된다. 본문 비교 순서와 뒤바뀐 생존년 숫자는 표 2로 교정했다. "
+    },
+    {
+      "id": "formal20261222T1800C",
+      "parent": "root",
+      "label": "BuprenorphineRetention",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/BuprenorphineRetention.lean",
+      "note": "세 조건의 전 구간 선택, 유지율 시나리오에서의 반올림 경계와 생존년 숫자 순서의 반례 및 보정을 증명했다."
+    },
+    {
+      "id": "check20261222T1800C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/economic-evaluation-extended-release-kopen202329583/verify.py",
+      "note": "모든 교점, 점막제 대비 차이, 표시 정밀도 및 비할인 과다복용 사망률 차이를 확인했다."
+    },
+    {
+      "id": "analysis20261222T1800C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+      "note": "기본 모형에서 서방주사제는 점막제보다 비싸고 효과가 낮다. 10만 달러 기준에서 약가 80% 인하만으로는 역전되지 않고 유지율 증가 시나리오에서 역전된다. 본문 비교 순서와 뒤바뀐 생존년 숫자는 표 2로 교정했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1001/jamanetworkopen.2023.29583",
+    "upstream_url": "https://doi.org/10.1001/jamanetworkopen.2023.29583",
+    "note": "기본 모형에서 서방주사제는 점막제보다 비싸고 효과가 낮다. 10만 달러 기준에서 약가 80% 인하만으로는 역전되지 않고 유지율 증가 시나리오에서 역전된다. 본문 비교 순서와 뒤바뀐 생존년 숫자는 표 2로 교정했다. docs/TrackB20261222T1800CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Juliet M Flam-Ross et al. (2023), Economic Evaluation of Extended-Release Buprenorphine for Persons With Opioid Use Disorder, JAMA network open",
+      "authors": [
+        "Juliet M Flam-Ross",
+        "Elizabeth Marsh",
+        "Michelle Weitz",
+        "Alexandra Savinkina",
+        "Bruce R Schackman"
+      ],
+      "year": 2023,
+      "doi": "10.1001/jamanetworkopen.2023.29583",
+      "arxiv": null,
+      "url": "https://doi.org/10.1001/jamanetworkopen.2023.29583",
+      "target_ref": "JAMA network open · PMID:37703018"
+    },
+    "original_question": "Preliminary research suggests that extended-release buprenorphine may be an important addition to treatment options, but the cost-effectiveness of extended-release buprenorphine compared with transmucosal buprenorphine remains unclear.",
+    "original_statement": "Preliminary research suggests that extended-release buprenorphine may be an important addition to treatment options, but the cost-effectiveness of extended-release buprenorphine compared with transmucosal buprenorphine remains unclear.",
+    "location": "PMC10500382 · Cost-effectiveness analysis, Tables 2–3",
+    "scope": "미국 평생 모형에서 무투약·점막제·서방주사제 세 전략의 평균 비용과 할인한 질보정생존년을 비교한다. 기준 한도 10만 달러, 약가와 치료 유지율 변동 두 경우를 포함한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10500382/",
+    "source_sha256": "0039738833cddb459d93e6a8b977fe31dd7eff08e25911591e3e03a1c8ce94d6",
+    "impact": {
+      "citations": 15,
+      "url": "https://europepmc.org/article/MED/37703018"
+    },
+    "analysis": "docs/TrackB20261222T1800CAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "세 조건의 전 구간 선택, 유지율 시나리오에서의 반올림 경계와 생존년 숫자 순서의 반례 및 보정을 증명했다.",
+    "certificate_scope": "모든 교점, 점막제 대비 차이, 표시 정밀도 및 비할인 과다복용 사망률 차이를 확인했다.",
+    "study_type": "매사추세츠 모의 집단의 기대 결과를 이용한 기존 제형 비교를 검증했다. 치료 유지율을 높이는 개입의 임상적 실현 가능성은 평가하지 않았다.",
+    "reasoning": "기본 모형에서 서방주사제는 점막제보다 비싸고 효과가 낮다. 10만 달러 기준에서 약가 80% 인하만으로는 역전되지 않고 유지율 증가 시나리오에서 역전된다. 본문 비교 순서와 뒤바뀐 생존년 숫자는 표 2로 교정했다."
+  }
+}
