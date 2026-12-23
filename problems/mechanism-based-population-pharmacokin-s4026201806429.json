@@ -1,0 +1,159 @@
+{
+  "id": "mechanism-based-population-pharmacokin-s4026201806429",
+  "title": "A Mechanism-Based Population Pharmacokinetic Analysis Assessing the Feasibility of Efavirenz Dose Reduction to 400 mg in Pregnant Women",
+  "title_ko": "임신 중 에파비렌즈의 총농도와 유리 약물 노출",
+  "discipline": "pharmacology",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Stein Schalkwijk et al. (2018), A Mechanism-Based Population Pharmacokinetic Analysis Assessing the Feasibility of Efavirenz Dose Reduction to 400 mg in Pregnant Women, Clinical pharmacokinetics",
+    "authors": [
+      "Stein Schalkwijk",
+      "Rob Ter Heine",
+      "Angela C Colbers",
+      "Alwin D R Huitema",
+      "Paolo Denti"
+    ],
+    "year": 2018,
+    "doi": "10.1007/s40262-018-0642-9",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40262-018-0642-9",
+    "target_ref": "Clinical pharmacokinetics · PMID:29520730 · PMC6182466 · Mechanistic Information (1)–(6), (9), Table 3, Fig. 4"
+  },
+  "biological_context": "Reducing the dose of efavirenz can improve safety, reduce costs, and increase access for patients with HIV infection. According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 mg daily dose is adequate during pregnancy.",
+  "biological_context_ko": "청소율 식에서 총노출과 유리 약물 노출이 반대 방향으로 변할 수 있는 조건을 구했다. 혈장 유량 변화와 비결합분율 변화의 상대 크기가 핵심이다.",
+  "mathematical_statement": "According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 mg daily dose is adequate during pregnancy.",
+  "equations": [
+    "CLapp=QKf/(Q+Kf), f=kD/(kD+[P]), Cfree=f Ctot"
+  ],
+  "open_question": "According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 mg daily dose is adequate during pregnancy.",
+  "open_question_ko": "임신 중 에파비렌즈 400 mg의 적절성을 총농도와 유리 약물 노출로 판단할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정규화한 D=Q=1, K=2, f=1/2에서 노출 면적은 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HepaticExposureCrossover.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HepaticExposureCrossover.lean"
+    ],
+    "certificate_script": "certificates/mechanism-based-population-pharmacokin-s4026201806429/verify.py",
+    "certificate_json": "certificates/mechanism-based-population-pharmacokin-s4026201806429/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 mg daily dose is adequate during pregnancy.",
+      "label_ko": "임신 중 에파비렌즈 400 mg의 적절성을 총농도와 유리 약물 노출로 판단할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+      "note": "청소율 식에서 총노출과 유리 약물 노출이 반대 방향으로 변할 수 있는 조건을 구했다. 혈장 유량 변화와 비결합분율 변화의 상대 크기가 핵심이다. 모집단의 12시간 농도분포, 유리 약물 실측과 효과의 연결 및 임신 중 적절성 결론은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "모집단의 12시간 농도분포, 유리 약물 실측과 효과의 연결 및 임신 중 적절성 결론은 남는다."
+    },
+    {
+      "id": "formal20261222T2000A",
+      "parent": "root",
+      "label": "HepaticExposureCrossover",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HepaticExposureCrossover.lean",
+      "note": "총노출과 유리 노출의 분해, 유리 노출 증가의 필요충분조건, 임신 0–40주 모형의 양수성과 단조성, 역전 사례"
+    },
+    {
+      "id": "check20261222T2000A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mechanism-based-population-pharmacokin-s4026201806429/verify.py",
+      "note": "단백 결합 민감도와 백분율 환산, 세 대사형·두 용량의 표 3 중앙값 및 두 저농도 문턱의 포함관계"
+    },
+    {
+      "id": "analysis20261222T2000A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+      "note": "청소율 식에서 총노출과 유리 약물 노출이 반대 방향으로 변할 수 있는 조건을 구했다. 혈장 유량 변화와 비결합분율 변화의 상대 크기가 핵심이다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40262-018-0642-9",
+    "upstream_url": "https://doi.org/10.1007/s40262-018-0642-9",
+    "note": "청소율 식에서 총노출과 유리 약물 노출이 반대 방향으로 변할 수 있는 조건을 구했다. 혈장 유량 변화와 비결합분율 변화의 상대 크기가 핵심이다. docs/TrackB20261222T2000AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Stein Schalkwijk et al. (2018), A Mechanism-Based Population Pharmacokinetic Analysis Assessing the Feasibility of Efavirenz Dose Reduction to 400 mg in Pregnant Women, Clinical pharmacokinetics",
+      "authors": [
+        "Stein Schalkwijk",
+        "Rob Ter Heine",
+        "Angela C Colbers",
+        "Alwin D R Huitema",
+        "Paolo Denti"
+      ],
+      "year": 2018,
+      "doi": "10.1007/s40262-018-0642-9",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s40262-018-0642-9",
+      "target_ref": "Clinical pharmacokinetics · PMID:29520730"
+    },
+    "original_question": "According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 mg daily dose is adequate during pregnancy.",
+    "original_statement": "According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 mg daily dose is adequate during pregnancy.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; however, it remains unknown whether the 400 m",
+        "label_ko": "[약리] 미해결 목표: According to the World Health Organization, a similar dosing strategy for all patient populations is desirable for universal roll-out; howev",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1007/s40262-018-0642-9 (Clinical pharmacokinetics · PMID:29520730). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC6182466 · Mechanistic Information (1)–(6), (9), Table 3, Fig. 4",
+    "scope": "양의 간 혈장 유량·고유청소율, 단백 결합과 임신 주수에 따른 노출 변화, 두 용량과 세 대사형, 임신 중 400 mg 적절성의 전체 질문을 유지한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6182466/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6182466.1/PMC6182466.1.xml",
+    "source_sha256": "783395bf56a9e74fc6156f805abd5c57fa47bb46b4d33fd340ea8c6d4a032724",
+    "impact": {
+      "citations": 7,
+      "url": "https://europepmc.org/article/MED/29520730"
+    },
+    "analysis": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+    "remaining": "모집단의 12시간 농도분포, 유리 약물 실측과 효과의 연결 및 임신 중 적절성 결론은 남는다.",
+    "formal_scope": "총노출과 유리 노출의 분해, 유리 노출 증가의 필요충분조건, 임신 0–40주 모형의 양수성과 단조성, 역전 사례",
+    "certificate_scope": "단백 결합 민감도와 백분율 환산, 세 대사형·두 용량의 표 3 중앙값 및 두 저농도 문턱의 포함관계",
+    "study_type": "기존 약동학 모형 재검증",
+    "reasoning": "청소율 식에서 총노출과 유리 약물 노출이 반대 방향으로 변할 수 있는 조건을 구했다. 혈장 유량 변화와 비결합분율 변화의 상대 크기가 핵심이다."
+  }
+}

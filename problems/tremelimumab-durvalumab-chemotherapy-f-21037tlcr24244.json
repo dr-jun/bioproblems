@@ -1,0 +1,149 @@
+{
+  "id": "tremelimumab-durvalumab-chemotherapy-f-21037tlcr24244",
+  "title": "Tremelimumab and durvalumab with chemotherapy in first-line treatment for metastatic non-small cell lung cancer: a US-based cost-effectiveness analysis",
+  "title_ko": "폐암 항체 병용치료의 발현율별 비용효과",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Ziying Zhao et al. (2024), Tremelimumab and durvalumab with chemotherapy in first-line treatment for metastatic non-small cell lung cancer: a US-based cost-effectiveness analysis, Translational lung cancer research",
+    "authors": [
+      "Ziying Zhao",
+      "Xiaohui Zeng",
+      "Zhen Zhou",
+      "Qiao Liu"
+    ],
+    "year": 2024,
+    "doi": "10.21037/tlcr-24-244",
+    "arxiv": null,
+    "url": "https://doi.org/10.21037/tlcr-24-244",
+    "target_ref": "Translational lung cancer research · PMID:39430324 · PMC11484735 · Survival extrapolation, Base-case analysis Table 1, scenario analysis Table S9"
+  },
+  "biological_context": "While the tremelimumab plus durvalumab combined with chemotherapy (T + D + CT) has shown promise in treating epidermal growth factor receptor/anaplastic lymphoma kinase (EGFR/ALK) wild-type metastatic non-small cell lung cancer (mNSCLC), particularly in patients with low or no programmed cell death ligand 1 (PD-L1) expression, the economic implications of its high cost remain poorly understood. This study fills a critical gap in knowledge by evaluating…",
+  "biological_context_ko": "기본 분석의 네 군 모두 순편익은 화학요법, 더발루맙 병용, 두 항체 병용 순이다. 초록의 전 군 비용효과 주장과 본문의 비용 차 124,533달러를 각각 반례와 보정으로 확인했다.",
+  "mathematical_statement": "A 10-year Markov model was crafted to track the disease progression, survival, and treatment-related toxicities of a patient cohort with EGFR/ALK wild-type mNSCLC.",
+  "equations": [
+    "S_competing = S_CT^HR, NMB = w·QALY − cost"
+  ],
+  "open_question": "While the tremelimumab plus durvalumab combined with chemotherapy (T + D + CT) has shown promise in treating epidermal growth factor receptor/anaplastic lymphoma kinase (EGFR/ALK) wild-type metastatic non-small cell lung cancer (mNSCLC), particularly in patients with low or no programmed cell death ligand 1 (PD-L1) expression, the…",
+  "open_question_ko": "미국 전이성 폐암 모형에서 PD-L1 발현군별로 항체 두 가지를 더한 치료의 비용효과는 어떠한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "문턱 150,000달러에서 고발현군 화학요법의 순편익이 두 항체 병용보다 크다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PoseidonFourStrata.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PoseidonFourStrata.lean"
+    ],
+    "certificate_script": "certificates/tremelimumab-durvalumab-chemotherapy-f-21037tlcr24244/verify.py",
+    "certificate_json": "certificates/tremelimumab-durvalumab-chemotherapy-f-21037tlcr24244/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While the tremelimumab plus durvalumab combined with chemotherapy (T + D + CT) has shown promise in treating epidermal growth factor receptor/anaplastic lymphoma kinase (EGFR/ALK) wild-type metastatic non-small cell lung cancer (mNSCLC), particularly in patients with low or no programmed cell death ligand 1 (PD-L1) expression, the…",
+      "label_ko": "미국 전이성 폐암 모형에서 PD-L1 발현군별로 항체 두 가지를 더한 치료의 비용효과는 어떠한가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+      "note": "기본 분석의 네 군 모두 순편익은 화학요법, 더발루맙 병용, 두 항체 병용 순이다. 초록의 전 군 비용효과 주장과 본문의 비용 차 124,533달러를 각각 반례와 보정으로 확인했다. "
+    },
+    {
+      "id": "formal20261222T2000A",
+      "parent": "root",
+      "label": "PoseidonFourStrata",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PoseidonFourStrata.lean",
+      "note": "네 발현군의 모든 문턱에서 순서, 할인 경계 및 동률, 반올림 전파, 초록과 비용 오기 반례, 무료 시나리오 저발현군"
+    },
+    {
+      "id": "check20261222T2000A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tremelimumab-durvalumab-chemotherapy-f-21037tlcr24244/verify.py",
+      "note": "표 1과 보충표 S9의 11조건 × 4군에서 최적안과 두 경쟁안의 최악 오차를 양 끝점에서 확인"
+    },
+    {
+      "id": "analysis20261222T2000A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+      "note": "기본 분석의 네 군 모두 순편익은 화학요법, 더발루맙 병용, 두 항체 병용 순이다. 초록의 전 군 비용효과 주장과 본문의 비용 차 124,533달러를 각각 반례와 보정으로 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.21037/tlcr-24-244",
+    "upstream_url": "https://doi.org/10.21037/tlcr-24-244",
+    "note": "기본 분석의 네 군 모두 순편익은 화학요법, 더발루맙 병용, 두 항체 병용 순이다. 초록의 전 군 비용효과 주장과 본문의 비용 차 124,533달러를 각각 반례와 보정으로 확인했다. docs/TrackB20261222T2000AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Ziying Zhao et al. (2024), Tremelimumab and durvalumab with chemotherapy in first-line treatment for metastatic non-small cell lung cancer: a US-based cost-effectiveness analysis, Translational lung cancer research",
+      "authors": [
+        "Ziying Zhao",
+        "Xiaohui Zeng",
+        "Zhen Zhou",
+        "Qiao Liu"
+      ],
+      "year": 2024,
+      "doi": "10.21037/tlcr-24-244",
+      "arxiv": null,
+      "url": "https://doi.org/10.21037/tlcr-24-244",
+      "target_ref": "Translational lung cancer research · PMID:39430324"
+    },
+    "original_question": "While the tremelimumab plus durvalumab combined with chemotherapy (T + D + CT) has shown promise in treating epidermal growth factor receptor/anaplastic lymphoma kinase (EGFR/ALK) wild-type metastatic non-small cell lung cancer (mNSCLC), particularly in patients with low or no programmed cell death ligand 1 (PD-L1) expression, the…",
+    "original_statement": "A 10-year Markov model was crafted to track the disease progression, survival, and treatment-related toxicities of a patient cohort with EGFR/ALK wild-type mNSCLC.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "While the tremelimumab plus durvalumab combined with chemotherapy (T + D + CT) has shown promise in treating epidermal growth factor receptor/anaplastic lymphoma kinase (EGFR/ALK) ",
+        "label_ko": "[종양] 미해결 목표: While the tremelimumab plus durvalumab combined with chemotherapy (T + D + CT) has shown promise in treating epidermal growth factor recepto",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.21037/tlcr-24-244 (Translational lung cancer research · PMID:39430324). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC11484735 · Survival extrapolation, Base-case analysis Table 1, scenario analysis Table S9",
+    "scope": "미국 10년 모형, PD-L1 네 하위군의 세 치료법, 10만–15만 달러 전 구간 및 반올림 경계, 저발현군 가격·생존 시나리오의 비교 범위를 유지한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11484735/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11484735.1/PMC11484735.1.xml",
+    "source_sha256": "209b9fe73d55e84c473f06e28e1b91989223df14c7dbc08416346242f3fa3bdb",
+    "impact": {
+      "citations": 1,
+      "url": "https://europepmc.org/article/MED/39430324"
+    },
+    "analysis": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "네 발현군의 모든 문턱에서 순서, 할인 경계 및 동률, 반올림 전파, 초록과 비용 오기 반례, 무료 시나리오 저발현군",
+    "certificate_scope": "표 1과 보충표 S9의 11조건 × 4군에서 최적안과 두 경쟁안의 최악 오차를 양 끝점에서 확인",
+    "study_type": "보고된 경제성 비교 재검증과 초록 및 본문 수치 보정",
+    "reasoning": "기본 분석의 네 군 모두 순편익은 화학요법, 더발루맙 병용, 두 항체 병용 순이다. 초록의 전 군 비용효과 주장과 본문의 비용 차 124,533달러를 각각 반례와 보정으로 확인했다."
+  }
+}

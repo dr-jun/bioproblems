@@ -1,0 +1,159 @@
+{
+  "id": "antigen-shedding-targeted-delivery-nalpone0110716",
+  "title": "Effect of antigen shedding on targeted delivery of immunotoxins in solid tumors from a mathematical model",
+  "title_ko": "고형암 항원 탈락에 따른 항체 약물 전달",
+  "discipline": "immunology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Youngshang Pak et al. (2014), Effect of antigen shedding on targeted delivery of immunotoxins in solid tumors from a mathematical model, PloS one",
+    "authors": [
+      "Youngshang Pak",
+      "Ira Pastan",
+      "Robert J Kreitman",
+      "Byungkook Lee"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0110716",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0110716",
+    "target_ref": "PloS one · PMID:25343405 · PMC4208831 · Modifications and improvements (1)–(3), (5), Figs. 3–6"
+  },
+  "biological_context": "Most cancer-specific antigens used as targets of antibody-drug conjugates and immunotoxins are shed from the cell surface (Zhang & Pastan (2008) Clin. Cancer Res. 14: 7981-7986), although at widely varying rates and by different mechanisms (Dello Sbarba & Rovida (2002) Biol.",
+  "biological_context_ko": "종양이 커지면 모형의 투과율이 감소한다. 순유입이 늘어나는 정확한 조건은 역방향 손실 감소분이 유입 감소분보다 큰 경우다.",
+  "mathematical_statement": "However, our previous study using a comprehensive mathematical model showed that antigen shedding can significantly improve the efficacy of the mesothelin-binding immunotoxin, SS1P (anti-mesothelin-Fv-PE38), and suggested that receptor shedding can be a general mechanism for enhancing the effect of inter-cellular signaling molecules.",
+  "equations": [
+    "P(V)=H(1−S)+LS, S=1/(1+exp(−a(V−Vc))), J=P_f B−P_b E"
+  ],
+  "open_question": "Why many cancer-specific antigens are shed and how the shedding affects delivery efficiency of antibody-based protein drugs are poorly understood questions at present.",
+  "open_question_ko": "암세포가 항원을 떨어뜨리는 이유와 그 현상이 고형암 내 항체 약물 전달에 미치는 영향은 무엇인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "저·고 투과율 1과 3, 지수 인자 1에서 투과율은 2다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ShedBarrierFlux.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ShedBarrierFlux.lean"
+    ],
+    "certificate_script": "certificates/antigen-shedding-targeted-delivery-nalpone0110716/verify.py",
+    "certificate_json": "certificates/antigen-shedding-targeted-delivery-nalpone0110716/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Why many cancer-specific antigens are shed and how the shedding affects delivery efficiency of antibody-based protein drugs are poorly understood questions at present.",
+      "label_ko": "암세포가 항원을 떨어뜨리는 이유와 그 현상이 고형암 내 항체 약물 전달에 미치는 영향은 무엇인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+      "note": "종양이 커지면 모형의 투과율이 감소한다. 순유입이 늘어나는 정확한 조건은 역방향 손실 감소분이 유입 감소분보다 큰 경우다. 두 종양에서의 항원 탈락 원인, 공간 분포와 재결합, 세포군 변화 및 약효의 순방향을 결합한 해석은 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "두 종양에서의 항원 탈락 원인, 공간 분포와 재결합, 세포군 변화 및 약효의 순방향을 결합한 해석은 남는다."
+    },
+    {
+      "id": "formal20261222T2000A",
+      "parent": "root",
+      "label": "ShedBarrierFlux",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ShedBarrierFlux.lean",
+      "note": "지수 전환식의 엄격한 감소, 순유입의 부호와 변화량, 세포독성 속도의 상한과 반포화 경계"
+    },
+    {
+      "id": "check20261222T2000A",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/antigen-shedding-targeted-delivery-nalpone0110716/verify.py",
+      "note": "중간점과 극한, 미분 부호, 양방향 장벽, 포화식의 곡률"
+    },
+    {
+      "id": "analysis20261222T2000A",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+      "note": "종양이 커지면 모형의 투과율이 감소한다. 순유입이 늘어나는 정확한 조건은 역방향 손실 감소분이 유입 감소분보다 큰 경우다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pone.0110716",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0110716",
+    "note": "종양이 커지면 모형의 투과율이 감소한다. 순유입이 늘어나는 정확한 조건은 역방향 손실 감소분이 유입 감소분보다 큰 경우다. docs/TrackB20261222T2000AAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Youngshang Pak et al. (2014), Effect of antigen shedding on targeted delivery of immunotoxins in solid tumors from a mathematical model, PloS one",
+      "authors": [
+        "Youngshang Pak",
+        "Ira Pastan",
+        "Robert J Kreitman",
+        "Byungkook Lee"
+      ],
+      "year": 2014,
+      "doi": "10.1371/journal.pone.0110716",
+      "arxiv": null,
+      "url": "https://doi.org/10.1371/journal.pone.0110716",
+      "target_ref": "PloS one · PMID:25343405"
+    },
+    "original_question": "Why many cancer-specific antigens are shed and how the shedding affects delivery efficiency of antibody-based protein drugs are poorly understood questions at present.",
+    "original_statement": "However, our previous study using a comprehensive mathematical model showed that antigen shedding can significantly improve the efficacy of the mesothelin-binding immunotoxin, SS1P (anti-mesothelin-Fv-PE38), and suggested that receptor shedding can be a general mechanism for enhancing the effect of inter-cellular signaling molecules.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Why many cancer-specific antigens are shed and how the shedding affects delivery efficiency of antibody-based protein drugs are poorly understood questions at present.",
+        "label_ko": "[면역] 미해결 목표: Why many cancer-specific antigens are shed and how the shedding affects delivery efficiency of antibody-based protein drugs are poorly under",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1371/journal.pone.0110716 (PloS one · PMID:25343405). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC4208831 · Modifications and improvements (1)–(3), (5), Figs. 3–6",
+    "scope": "양방향 혈관 투과, 양의 기울기와 두 투과율, 용적 경계, 포화 응답을 다룬다. 두 종양 모형에서 항원 탈락의 원인과 약효 방향까지 원래 질문에 포함된다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4208831/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4208831.1/PMC4208831.1.xml",
+    "source_sha256": "1f51c5ad2ebeea257f4ada128f302387a37c0b56f87a4f2bf647795a7f9bfbec",
+    "impact": {
+      "citations": 17,
+      "url": "https://europepmc.org/article/MED/25343405"
+    },
+    "analysis": "docs/TrackB20261222T2000AAnalysis_v1.0.0.md",
+    "remaining": "두 종양에서의 항원 탈락 원인, 공간 분포와 재결합, 세포군 변화 및 약효의 순방향을 결합한 해석은 남는다.",
+    "formal_scope": "지수 전환식의 엄격한 감소, 순유입의 부호와 변화량, 세포독성 속도의 상한과 반포화 경계",
+    "certificate_scope": "중간점과 극한, 미분 부호, 양방향 장벽, 포화식의 곡률",
+    "study_type": "기존 전달 모형 재검증",
+    "reasoning": "종양이 커지면 모형의 투과율이 감소한다. 순유입이 늘어나는 정확한 조건은 역방향 손실 감소분이 유입 감소분보다 큰 경우다."
+  }
+}
