@@ -1,0 +1,148 @@
+{
+  "id": "cost-effectiveness-cabozantinib-plus-har20251556304",
+  "title": "Cost-effectiveness analysis of cabozantinib plus atezolizumab for advanced hepatocellular carcinoma",
+  "title_ko": "간암 카보잔티닙·아테졸리주맙 병용의 비용과 생존 손실",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Yan Zhu et al. (2025), Cost-effectiveness analysis of cabozantinib plus atezolizumab for advanced hepatocellular carcinoma, Frontiers in pharmacology",
+    "authors": [
+      "Yan Zhu",
+      "Cheng He",
+      "Shi-Chao Cao",
+      "Hui-Jun Li",
+      "Ru-Xue Cai"
+    ],
+    "year": 2025,
+    "doi": "10.3389/fphar.2025.1556304",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2025.1556304",
+    "target_ref": "Frontiers in pharmacology · PMID:41142252 · PMC12545015 · Partitioned survival, adverse events and subgroup analysis, Table 3"
+  },
+  "biological_context": "Cabozantinib combined with atezolizumab has been shown to prolong progression-free survival in first-line treatment of advanced hepatocellular carcinoma (HCC). However, the cost-effectiveness of this regimen remains unknown.",
+  "biological_context_ko": "5년과 10년 평균에서 병용은 양국 모두 비싸고 두 생존 지표가 낮다. 부록에서 아시아군 등의 음의 비율이 양의 지불한도를 넘는다는 본문 해석은 성립하지 않는다.",
+  "mathematical_statement": "However, the cost-effectiveness of this regimen remains unknown.",
+  "equations": [
+    "Subgroup analyses에서 S하위(t)=S전체(t)^HR이다. 표 3에서 증분비는 병용에서 소라페닙을 뺀 비용을 같은 방향으로 뺀 QALY로 나눈 값이다."
+  ],
+  "open_question": "However, the cost-effectiveness of this regimen remains unknown.",
+  "open_question_ko": "미국과 중국에서 진행성 간세포암에 카보잔티닙과 아테졸리주맙을 병용하는 것이 비용효과적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "미국 5년 분석의 w=0에서는 소라페닙이 최소 비용이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LiverDualBlockadeLoss.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LiverDualBlockadeLoss.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-cabozantinib-plus-har20251556304/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-cabozantinib-plus-har20251556304/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the cost-effectiveness of this regimen remains unknown.",
+      "label_ko": "미국과 중국에서 진행성 간세포암에 카보잔티닙과 아테졸리주맙을 병용하는 것이 비용효과적인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "5년과 10년 평균에서 병용은 양국 모두 비싸고 두 생존 지표가 낮다. 부록에서 아시아군 등의 음의 비율이 양의 지불한도를 넘는다는 본문 해석은 성립하지 않는다. 부록 표 S3의 하위군별 증분 비용과 효과 원값, 실제 곡선을 확인해야 한다. 생존 이득과 음의 비율을 동시에 주장한 군에서는 이익의 부호가 본문과 충돌한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "부록 표 S3의 하위군별 증분 비용과 효과 원값, 실제 곡선을 확인해야 한다. 생존 이득과 음의 비율을 동시에 주장한 군에서는 이익의 부호가 본문과 충돌한다."
+    },
+    {
+      "id": "formal20261222T1800F",
+      "parent": "root",
+      "label": "LiverDualBlockadeLoss",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LiverDualBlockadeLoss.lean",
+      "note": "모든 한도에서의 두 효과 비교, 국가별 비율 충돌과 보정, 31개 하위군의 양국 비율 부호 및 위험비 변환 후 생존곡선 순서 보존의 필요충분조건."
+    },
+    {
+      "id": "check20261222T1800F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-cabozantinib-plus-har20251556304/verify.py",
+      "note": "양국 비용 차이와 공통 효과 가정의 모순, 10년 결과의 평행 이동, 교점·오차 및 위험비 변환의 특수값."
+    },
+    {
+      "id": "analysis20261222T1800F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "5년과 10년 평균에서 병용은 양국 모두 비싸고 두 생존 지표가 낮다. 부록에서 아시아군 등의 음의 비율이 양의 지불한도를 넘는다는 본문 해석은 성립하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2025.1556304",
+    "upstream_url": "https://doi.org/10.3389/fphar.2025.1556304",
+    "note": "5년과 10년 평균에서 병용은 양국 모두 비싸고 두 생존 지표가 낮다. 부록에서 아시아군 등의 음의 비율이 양의 지불한도를 넘는다는 본문 해석은 성립하지 않는다. docs/TrackB20261222T1800FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yan Zhu et al. (2025), Cost-effectiveness analysis of cabozantinib plus atezolizumab for advanced hepatocellular carcinoma, Frontiers in pharmacology",
+      "authors": [
+        "Yan Zhu",
+        "Cheng He",
+        "Shi-Chao Cao",
+        "Hui-Jun Li",
+        "Ru-Xue Cai"
+      ],
+      "year": 2025,
+      "doi": "10.3389/fphar.2025.1556304",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2025.1556304",
+      "target_ref": "Frontiers in pharmacology · PMID:41142252"
+    },
+    "original_question": "However, the cost-effectiveness of this regimen remains unknown.",
+    "original_statement": "However, the cost-effectiveness of this regimen remains unknown.",
+    "location": "PMC12545015 · Partitioned survival, adverse events and subgroup analysis, Table 3",
+    "scope": "미국과 중국의 5년 및 10년 생존분할 분석에서 비용, 생존년, 질보정생존년과 양국 한도 판정, 하위군 위험비 변환과 부호를 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12545015/",
+    "source_sha256": "e201d3ca5833f27528be0d20cf715cfbd44a93bca722bbd8decb17559249132c",
+    "impact": {
+      "citations": 3,
+      "url": "https://europepmc.org/article/MED/41142252"
+    },
+    "analysis": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+    "remaining": "부록 표 S3의 하위군별 증분 비용과 효과 원값, 실제 곡선을 확인해야 한다. 생존 이득과 음의 비율을 동시에 주장한 군에서는 이익의 부호가 본문과 충돌한다.",
+    "formal_scope": "모든 한도에서의 두 효과 비교, 국가별 비율 충돌과 보정, 31개 하위군의 양국 비율 부호 및 위험비 변환 후 생존곡선 순서 보존의 필요충분조건.",
+    "certificate_scope": "양국 비용 차이와 공통 효과 가정의 모순, 10년 결과의 평행 이동, 교점·오차 및 위험비 변환의 특수값.",
+    "study_type": "기존 평균 결과를 재검증하고 하위군 적용법의 수학적 범위를 보정했다.",
+    "reasoning": "5년과 10년 평균에서 병용은 양국 모두 비싸고 두 생존 지표가 낮다. 부록에서 아시아군 등의 음의 비율이 양의 지불한도를 넘는다는 본문 해석은 성립하지 않는다."
+  }
+}

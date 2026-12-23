@@ -1,0 +1,148 @@
+{
+  "id": "cost-effectiveness-pembrolizumab-plus-phar2021803626",
+  "title": "Cost-Effectiveness of Pembrolizumab Plus Chemotherapy Versus Pembrolizumab Monotherapy in Metastatic Non-Squamous and Squamous NSCLC Patients With PD-L1 Expression ≥ 50",
+  "title_ko": "폐암 생존곡선 연장법에 따른 면역항암제 선택",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Qiao Liu et al. (2021), Cost-Effectiveness of Pembrolizumab Plus Chemotherapy Versus Pembrolizumab Monotherapy in Metastatic Non-Squamous and Squamous NSCLC Patients With PD-L1 Expression ≥ 50, Frontiers in pharmacology",
+    "authors": [
+      "Qiao Liu",
+      "Zhen Zhou",
+      "Xia Luo",
+      "Lidan Yi",
+      "Liubao Peng"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fphar.2021.803626",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2021.803626",
+    "target_ref": "Frontiers in pharmacology · PMID:35082679 · PMC8784520 · Survival extrapolation, Measurement of effectiveness, Table 2"
+  },
+  "biological_context": "Objective To compare the cost-effectiveness of the combination of pembrolizumab and chemotherapy (Pembro+Chemo) versus pembrolizumab monotherapy (Pembro) as the first-line treatment for metastatic non-squamous and squamous non-small-cell lung cancer (NSCLC) with PD-L1expression ≥50%, respectively, from a US health care perspective. Material and Methods A comprehensive Makrov model were designed to compare the health costs and outcomes associated with…",
+  "biological_context_ko": "10만 달러에서 비편평암의 병용 우위는 모수 외삽에서만 성립한다. 편평암은 생명표 방식에서만 단독이 우세하다. 같은 마지막 관측값으로도 예측 오차의 순위가 바뀔 수 있다.",
+  "mathematical_statement": "Although there are multiple approaches that are used for extrapolating long-term survival, the optimal method has yet to be determined.",
+  "equations": [
+    "Methods의 효용 가중 생존기간 합과 표 2에서 총 QALY는 무진행 및 진행 상태의 QALY 합이다. 병용의 증분 순편익은 wΔQ−ΔC다."
+  ],
+  "open_question": "Although there are multiple approaches that are used for extrapolating long-term survival, the optimal method has yet to be determined.",
+  "open_question_ko": "폐암 생존자료의 관찰 기간 뒤를 추정할 때 어떤 방법이 최적이며 방법 선택은 항암제 병용 판단을 어떻게 바꾸는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "비편평암 기준 분석의 w=0에서는 단독요법이 최소 비용이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LungExtrapolationChoice.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LungExtrapolationChoice.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-pembrolizumab-plus-phar2021803626/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-pembrolizumab-plus-phar2021803626/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Although there are multiple approaches that are used for extrapolating long-term survival, the optimal method has yet to be determined.",
+      "label_ko": "폐암 생존자료의 관찰 기간 뒤를 추정할 때 어떤 방법이 최적이며 방법 선택은 항암제 병용 판단을 어떻게 바꾸는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "10만 달러에서 비편평암의 병용 우위는 모수 외삽에서만 성립한다. 편평암은 생명표 방식에서만 단독이 우세하다. 같은 마지막 관측값으로도 예측 오차의 순위가 바뀔 수 있다. 실제 5년 이후의 생존자료와 정확도를 평가할 기준이 있어야 세 외삽법 중 예측력이 가장 높은 방법을 결정할 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 5년 이후의 생존자료와 정확도를 평가할 기준이 있어야 세 외삽법 중 예측력이 가장 높은 방법을 결정할 수 있다."
+    },
+    {
+      "id": "formal20261222T1800F",
+      "parent": "root",
+      "label": "LungExtrapolationChoice",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LungExtrapolationChoice.lean",
+      "note": "여섯 비교의 전 구간, 방법별 금전 손익과 혼합 가중치의 경계, 최대 후회비용 비교, 관찰 뒤 생존값이 미정일 때의 예측 순위 반례."
+    },
+    {
+      "id": "check20261222T1800F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-pembrolizumab-plus-phar2021803626/verify.py",
+      "note": "12개 무진행·진행 상태의 합과 각 순편익 교점, 두 조직형의 최대 후회비용과 반올림 오차."
+    },
+    {
+      "id": "analysis20261222T1800F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "10만 달러에서 비편평암의 병용 우위는 모수 외삽에서만 성립한다. 편평암은 생명표 방식에서만 단독이 우세하다. 같은 마지막 관측값으로도 예측 오차의 순위가 바뀔 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2021.803626",
+    "upstream_url": "https://doi.org/10.3389/fphar.2021.803626",
+    "note": "10만 달러에서 비편평암의 병용 우위는 모수 외삽에서만 성립한다. 편평암은 생명표 방식에서만 단독이 우세하다. 같은 마지막 관측값으로도 예측 오차의 순위가 바뀔 수 있다. docs/TrackB20261222T1800FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Qiao Liu et al. (2021), Cost-Effectiveness of Pembrolizumab Plus Chemotherapy Versus Pembrolizumab Monotherapy in Metastatic Non-Squamous and Squamous NSCLC Patients With PD-L1 Expression ≥ 50, Frontiers in pharmacology",
+      "authors": [
+        "Qiao Liu",
+        "Zhen Zhou",
+        "Xia Luo",
+        "Lidan Yi",
+        "Liubao Peng"
+      ],
+      "year": 2021,
+      "doi": "10.3389/fphar.2021.803626",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2021.803626",
+      "target_ref": "Frontiers in pharmacology · PMID:35082679"
+    },
+    "original_question": "Although there are multiple approaches that are used for extrapolating long-term survival, the optimal method has yet to be determined.",
+    "original_statement": "Although there are multiple approaches that are used for extrapolating long-term survival, the optimal method has yet to be determined.",
+    "location": "PMC8784520 · Survival extrapolation, Measurement of effectiveness, Table 2",
+    "scope": "PD-L1 50% 이상 미국 환자의 두 조직형에서 첫 5년 이후 생존을 다르게 계산하는 세 방법, 20년 월별 모형의 비용과 효용, 10만 달러 기준 및 어느 방법이 최적인지를 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8784520/",
+    "source_sha256": "9c1fc1283dcf3d70665572ba4b74ef34f1c58ed395befc35cddc9d99465e4caf",
+    "impact": {
+      "citations": 7,
+      "url": "https://europepmc.org/article/MED/35082679"
+    },
+    "analysis": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+    "remaining": "실제 5년 이후의 생존자료와 정확도를 평가할 기준이 있어야 세 외삽법 중 예측력이 가장 높은 방법을 결정할 수 있다.",
+    "formal_scope": "여섯 비교의 전 구간, 방법별 금전 손익과 혼합 가중치의 경계, 최대 후회비용 비교, 관찰 뒤 생존값이 미정일 때의 예측 순위 반례.",
+    "certificate_scope": "12개 무진행·진행 상태의 합과 각 순편익 교점, 두 조직형의 최대 후회비용과 반올림 오차.",
+    "study_type": "원문 비교의 재검증과 관측만으로 최적 외삽법을 고를 수 없는 범위에 대한 독립 논증이다.",
+    "reasoning": "10만 달러에서 비편평암의 병용 우위는 모수 외삽에서만 성립한다. 편평암은 생명표 방식에서만 단독이 우세하다. 같은 마지막 관측값으로도 예측 오차의 순위가 바뀔 수 있다."
+  }
+}

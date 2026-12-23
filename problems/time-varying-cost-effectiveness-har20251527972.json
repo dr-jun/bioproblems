@@ -1,0 +1,149 @@
+{
+  "id": "time-varying-cost-effectiveness-har20251527972",
+  "title": "Time-varying cost-effectiveness analysis of sodium-glucose cotransporter-2 inhibitors in Chinese patients with heart failure and reduced ejection fraction: A microsimulation of the real-world population",
+  "title_ko": "심부전 약제 추가 효과가 관찰 기간에 따라 달라지는 방식",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "physiology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Xinyu Zou et al. (2025), Time-varying cost-effectiveness analysis of sodium-glucose cotransporter-2 inhibitors in Chinese patients with heart failure and reduced ejection fraction: A microsimulation of the real-world population, Frontiers i",
+    "authors": [
+      "Xinyu Zou",
+      "Xingchen He",
+      "Qingyang Shi",
+      "Si Wang",
+      "Nan Li"
+    ],
+    "year": 2025,
+    "doi": "10.3389/fphar.2025.1527972",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2025.1527972",
+    "target_ref": "Frontiers in pharmacology · PMID:40070563 · PMC11893398 · Model construction, Costs and utilities, Tables 2–3"
+  },
+  "biological_context": "Sodium-glucose cotransporter-2 (SGLT2) inhibitors showed time-varying effects in heart failure and reduced ejection fraction (HFrEF), but corresponding cost-effectiveness in different timeframes remained poorly understood. This study estimated the time-varying cost-effectiveness of SGLT2 inhibitors in HFrEF from the perspective of the Chinese healthcare system.",
+  "biological_context_ko": "보고된 누적 결과는 네 시점 모두 기준 한도에서 추가 요법에 유리하다. 부록의 전이식은 평균 점수에서 사망 8.75%를 91.25%로 바꾼다. 집단 위험을 정확히 맞추는 보정값의 존재와 유일성을 증명했다.",
+  "mathematical_statement": "Sodium-glucose cotransporter-2 (SGLT2) inhibitors showed time-varying effects in heart failure and reduced ejection fraction (HFrEF), but corresponding cost-effectiveness in different timeframes remained poorly understood.",
+  "equations": [
+    "부록 1 쪽 3에서 중심화 점수 z에 대해 p=1−λ^exp(z), 일정한 발생률에서는 p(t)=1−exp(−rt)다. 부록 1 순편익 식은 ΔQALY·w−Δ비용이다."
+  ],
+  "open_question": "Sodium-glucose cotransporter-2 (SGLT2) inhibitors showed time-varying effects in heart failure and reduced ejection fraction (HFrEF), but corresponding cost-effectiveness in different timeframes remained poorly understood.",
+  "open_question_ko": "중국 심부전 환자에서 SGLT2 억제제를 더할 때 6개월마다 비용효과는 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "6개월 시점에 비용만 보면 표준 치료가 더 저렴하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HeartFailureTimeWindows.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HeartFailureTimeWindows.lean"
+    ],
+    "certificate_script": "certificates/time-varying-cost-effectiveness-har20251527972/verify.py",
+    "certificate_json": "certificates/time-varying-cost-effectiveness-har20251527972/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Sodium-glucose cotransporter-2 (SGLT2) inhibitors showed time-varying effects in heart failure and reduced ejection fraction (HFrEF), but corresponding cost-effectiveness in different timeframes remained poorly understood.",
+      "label_ko": "중국 심부전 환자에서 SGLT2 억제제를 더할 때 6개월마다 비용효과는 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "보고된 누적 결과는 네 시점 모두 기준 한도에서 추가 요법에 유리하다. 부록의 전이식은 평균 점수에서 사망 8.75%를 91.25%로 바꾼다. 집단 위험을 정확히 맞추는 보정값의 존재와 유일성을 증명했다. 실제 실행에 사용한 기저 생존율과 개인별 점수를 대조하고, 위험 보정 이후 네 시점의 누적 자료와 비율의 집계법을 재확인해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 실행에 사용한 기저 생존율과 개인별 점수를 대조하고, 위험 보정 이후 네 시점의 누적 자료와 비율의 집계법을 재확인해야 한다."
+    },
+    {
+      "id": "formal20261222T1800F",
+      "parent": "root",
+      "label": "HeartFailureTimeWindows",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HeartFailureTimeWindows.lean",
+      "note": "기준 위험의 반례와 보정, 임의의 비어 있지 않은 유한 환자군에서 평균 위험을 맞추는 유일성, 네 기간 및 여덟 하위군의 순편익과 비율 집계 차이."
+    },
+    {
+      "id": "check20261222T1800F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/time-varying-cost-effectiveness-har20251527972/verify.py",
+      "note": "평균 차이와 표기 비율의 정합성, 생존확률의 기간 합성, 누적 사망 차이, 지불한도 구간과 끝점 비교."
+    },
+    {
+      "id": "analysis20261222T1800F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "보고된 누적 결과는 네 시점 모두 기준 한도에서 추가 요법에 유리하다. 부록의 전이식은 평균 점수에서 사망 8.75%를 91.25%로 바꾼다. 집단 위험을 정확히 맞추는 보정값의 존재와 유일성을 증명했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2025.1527972",
+    "upstream_url": "https://doi.org/10.3389/fphar.2025.1527972",
+    "note": "보고된 누적 결과는 네 시점 모두 기준 한도에서 추가 요법에 유리하다. 부록의 전이식은 평균 점수에서 사망 8.75%를 91.25%로 바꾼다. 집단 위험을 정확히 맞추는 보정값의 존재와 유일성을 증명했다. docs/TrackB20261222T1800FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Xinyu Zou et al. (2025), Time-varying cost-effectiveness analysis of sodium-glucose cotransporter-2 inhibitors in Chinese patients with heart failure and reduced ejection fraction: A microsimulation of the real-world population, Frontiers i",
+      "authors": [
+        "Xinyu Zou",
+        "Xingchen He",
+        "Qingyang Shi",
+        "Si Wang",
+        "Nan Li"
+      ],
+      "year": 2025,
+      "doi": "10.3389/fphar.2025.1527972",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2025.1527972",
+      "target_ref": "Frontiers in pharmacology · PMID:40070563"
+    },
+    "original_question": "Sodium-glucose cotransporter-2 (SGLT2) inhibitors showed time-varying effects in heart failure and reduced ejection fraction (HFrEF), but corresponding cost-effectiveness in different timeframes remained poorly understood.",
+    "original_statement": "Sodium-glucose cotransporter-2 (SGLT2) inhibitors showed time-varying effects in heart failure and reduced ejection fraction (HFrEF), but corresponding cost-effectiveness in different timeframes remained poorly understood.",
+    "location": "PMC11893398 · Model construction, Costs and utilities, Tables 2–3",
+    "scope": "중국 박출률 감소 심부전에서 6개월 단위 네 누적 기간의 비용과 효과, 시간별 위험비와 한도 12741–38223달러에서의 선택, 보고한 증분비의 정합성을 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11893398/",
+    "source_sha256": "090ee9b2c3c403f38e470d119b2e19af550d657f55593a3922d5a3afb08375b5",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/40070563"
+    },
+    "analysis": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+    "remaining": "실제 실행에 사용한 기저 생존율과 개인별 점수를 대조하고, 위험 보정 이후 네 시점의 누적 자료와 비율의 집계법을 재확인해야 한다.",
+    "formal_scope": "기준 위험의 반례와 보정, 임의의 비어 있지 않은 유한 환자군에서 평균 위험을 맞추는 유일성, 네 기간 및 여덟 하위군의 순편익과 비율 집계 차이.",
+    "certificate_scope": "평균 차이와 표기 비율의 정합성, 생존확률의 기간 합성, 누적 사망 차이, 지불한도 구간과 끝점 비교.",
+    "study_type": "원문 부록의 산술 반례와 집단 위험에 맞춘 보정 정리다. 실제 구현에 인쇄식이 그대로 사용됐는지는 미확인이다.",
+    "reasoning": "보고된 누적 결과는 네 시점 모두 기준 한도에서 추가 요법에 유리하다. 부록의 전이식은 평균 점수에서 사망 8.75%를 91.25%로 바꾼다. 집단 위험을 정확히 맞추는 보정값의 존재와 유일성을 증명했다."
+  }
+}

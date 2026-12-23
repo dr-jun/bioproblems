@@ -1,0 +1,148 @@
+{
+  "id": "cost-effectiveness-first-line-ubh20251552734",
+  "title": "Cost-effectiveness analysis of first-line tislelizumab plus chemotherapy for extensive-stage small cell lung cancer from the perspective of the healthcare system in China",
+  "title_ko": "소세포폐암 항체 치료와 영상검사 비용",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Feng Chen et al. (2025), Cost-effectiveness analysis of first-line tislelizumab plus chemotherapy for extensive-stage small cell lung cancer from the perspective of the healthcare system in China, Frontiers in public health",
+    "authors": [
+      "Feng Chen",
+      "Xue Feng",
+      "Lin Lin Xiao",
+      "Hai Juan Tang",
+      "Shu Xia Qin"
+    ],
+    "year": 2025,
+    "doi": "10.3389/fpubh.2025.1552734",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fpubh.2025.1552734",
+    "target_ref": "Frontiers in public health · PMID:40520302 · PMC12162963 · Survival distributions, adverse event disutilities, Table 1 and 3, Scenario analysis"
+  },
+  "biological_context": "Extensive-stage small-cell lung cancer (ES-SCLC) poses a formidable challenge due to its aggressive nature and poor prognosis. While immune checkpoint inhibitors have shown promise as part of first-line therapy, their cost-effectiveness and survival benefits in the Chinese healthcare system are not well understood.",
+  "biological_context_ko": "37,765달러에서 기본과 수입 2차 약제는 병용이 유리하지만 PET-CT 조건에서 역전된다. 생존분포 표의 음수 척도는 직접 대입할 수 없다.",
+  "mathematical_statement": "While immune checkpoint inhibitors have shown promise as part of first-line therapy, their cost-effectiveness and survival benefits in the Chinese healthcare system are not well understood.",
+  "equations": [
+    "표 1, 표 3과 부록 표 1·3·4에서 부작용 손실은 Σpᵢdᵢ이고, 추가 영상 비용 a의 허용 상한은 37765ΔQ−8450.91이다."
+  ],
+  "open_question": "While immune checkpoint inhibitors have shown promise as part of first-line therapy, their cost-effectiveness and survival benefits in the Chinese healthcare system are not well understood.",
+  "open_question_ko": "중국의 확장기 소세포폐암에서 티슬렐리주맙 병용의 생존 편익과 경제성은 영상검사와 2차 약제에 따라 유지되는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "기본 지불한도 0에서는 대조군이 저렴하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SmallCellImagingShift.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SmallCellImagingShift.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-first-line-ubh20251552734/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-first-line-ubh20251552734/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While immune checkpoint inhibitors have shown promise as part of first-line therapy, their cost-effectiveness and survival benefits in the Chinese healthcare system are not well understood.",
+      "label_ko": "중국의 확장기 소세포폐암에서 티슬렐리주맙 병용의 생존 편익과 경제성은 영상검사와 2차 약제에 따라 유지되는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "37,765달러에서 기본과 수입 2차 약제는 병용이 유리하지만 PET-CT 조건에서 역전된다. 생존분포 표의 음수 척도는 직접 대입할 수 없다. 표 1의 로그 척도 저장 여부와 분포 모수화를 확인하고 무진행·전체 생존곡선의 순서 및 10년간 적분으로 생존 이득을 재구성해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "표 1의 로그 척도 저장 여부와 분포 모수화를 확인하고 무진행·전체 생존곡선의 순서 및 10년간 적분으로 생존 이득을 재구성해야 한다."
+    },
+    {
+      "id": "formal20261222T1800F",
+      "parent": "root",
+      "label": "SmallCellImagingShift",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SmallCellImagingShift.lean",
+      "note": "세 시나리오 선택 구간과 반올림 한계, 영상비 경계, 부작용 손실의 합, 음의 척도 반례와 양수 재매개화."
+    },
+    {
+      "id": "check20261222T1800F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-first-line-ubh20251552734/verify.py",
+      "note": "세 비율의 효과 역산, 영상 및 2차 치료의 증분 비용 변화와 선택 교점."
+    },
+    {
+      "id": "analysis20261222T1800F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "37,765달러에서 기본과 수입 2차 약제는 병용이 유리하지만 PET-CT 조건에서 역전된다. 생존분포 표의 음수 척도는 직접 대입할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fpubh.2025.1552734",
+    "upstream_url": "https://doi.org/10.3389/fpubh.2025.1552734",
+    "note": "37,765달러에서 기본과 수입 2차 약제는 병용이 유리하지만 PET-CT 조건에서 역전된다. 생존분포 표의 음수 척도는 직접 대입할 수 없다. docs/TrackB20261222T1800FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Feng Chen et al. (2025), Cost-effectiveness analysis of first-line tislelizumab plus chemotherapy for extensive-stage small cell lung cancer from the perspective of the healthcare system in China, Frontiers in public health",
+      "authors": [
+        "Feng Chen",
+        "Xue Feng",
+        "Lin Lin Xiao",
+        "Hai Juan Tang",
+        "Shu Xia Qin"
+      ],
+      "year": 2025,
+      "doi": "10.3389/fpubh.2025.1552734",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fpubh.2025.1552734",
+      "target_ref": "Frontiers in public health · PMID:40520302"
+    },
+    "original_question": "While immune checkpoint inhibitors have shown promise as part of first-line therapy, their cost-effectiveness and survival benefits in the Chinese healthcare system are not well understood.",
+    "original_statement": "While immune checkpoint inhibitors have shown promise as part of first-line therapy, their cost-effectiveness and survival benefits in the Chinese healthcare system are not well understood.",
+    "location": "PMC12162963 · Survival distributions, adverse event disutilities, Table 1 and 3, Scenario analysis",
+    "scope": "중국의 10년 모형에서 기본·영상검사 변경·수입 2차 약제 조건, 37765달러 및 그 3분의 1 기준, 생존 분포와 효과 추정을 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12162963/",
+    "source_sha256": "7524437515344a9933b06d83e3ce5f86c08e3a5017db47bcf967e90b6c03cacd",
+    "impact": {
+      "citations": 3,
+      "url": "https://europepmc.org/article/MED/40520302"
+    },
+    "analysis": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+    "remaining": "표 1의 로그 척도 저장 여부와 분포 모수화를 확인하고 무진행·전체 생존곡선의 순서 및 10년간 적분으로 생존 이득을 재구성해야 한다.",
+    "formal_scope": "세 시나리오 선택 구간과 반올림 한계, 영상비 경계, 부작용 손실의 합, 음의 척도 반례와 양수 재매개화.",
+    "certificate_scope": "세 비율의 효과 역산, 영상 및 2차 치료의 증분 비용 변화와 선택 교점.",
+    "study_type": "보고된 기대값의 경제성 결정은 검증했다. 생존분포 모수의 표기와 구현이 같다고 단정하지 않았다.",
+    "reasoning": "37,765달러에서 기본과 수입 2차 약제는 병용이 유리하지만 PET-CT 조건에서 역전된다. 생존분포 표의 음수 척도는 직접 대입할 수 없다."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "cost-effectiveness-cemiplimab-plus-har20231171302",
+  "title": "The cost-effectiveness of cemiplimab plus chemotherapy as the first-line treatment for advanced non-small cell lung cancer",
+  "title_ko": "폐암 세미플리맙 병용과 하위군별 비용효과 부호",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Tingting Lu et al. (2023), The cost-effectiveness of cemiplimab plus chemotherapy as the first-line treatment for advanced non-small cell lung cancer, Frontiers in pharmacology",
+    "authors": [
+      "Tingting Lu",
+      "Yufan Huang",
+      "Zhongjie Cai",
+      "Wangchun Lin",
+      "Xiaoxiao Chen"
+    ],
+    "year": 2023,
+    "doi": "10.3389/fphar.2023.1171302",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fphar.2023.1171302",
+    "target_ref": "Frontiers in pharmacology · PMID:37564176 · PMC10409993 · Markov model, Weibull parameters, Tables 1, 3 and 4"
+  },
+  "biological_context": "Background: The EMPOWER-LUNG 3 clinical trial has shown that cemiplimab plus chemotherapy (CCT) significantly extended overall survival (OS) and progression-free survival (PFS) for patients with advanced non-small cell cancer (NSCLC) compared to placebo plus chemotherapy (PCT). However, the cost-effectiveness of this new treatment option remains unknown.",
+  "biological_context_ko": "전체는 38,201달러 기준에서 불리하다. 표 3의 21개 하위군 중 여성의 비율은 −376,641로 모든 군이 한도를 넘는다는 문장에 반례가 된다.",
+  "mathematical_statement": "Methods: We constructed a Markov model to evaluate the cost-effectiveness of CCT as the first-line treatment for patients with advanced NSCLC.",
+  "equations": [
+    "표 1, 3, 4에서 위험비를 적용한 생존은 S^HR이고, 추가 효과 q와 증분비 r가 주어지면 순편익 차이는 (38201−r)q다."
+  ],
+  "open_question": "However, the cost-effectiveness of this new treatment option remains unknown.",
+  "open_question_ko": "중국에서 진행성 비소세포폐암 1차 치료로 세미플리맙을 화학요법에 더할 때 비용효과가 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "전체 분석의 w=0에서 대조군이 더 저렴하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CemiplimabSigns.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CemiplimabSigns.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-cemiplimab-plus-har20231171302/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-cemiplimab-plus-har20231171302/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the cost-effectiveness of this new treatment option remains unknown.",
+      "label_ko": "중국에서 진행성 비소세포폐암 1차 치료로 세미플리맙을 화학요법에 더할 때 비용효과가 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "전체는 38,201달러 기준에서 불리하다. 표 3의 21개 하위군 중 여성의 비율은 −376,641로 모든 군이 한도를 넘는다는 문장에 반례가 된다. 각 하위군의 비용·효과 부호와 생존곡선의 순서를 확인해야 한다. 특히 여성의 음의 비율만으로는 어느 전략이 우세한지 결정할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "각 하위군의 비용·효과 부호와 생존곡선의 순서를 확인해야 한다. 특히 여성의 음의 비율만으로는 어느 전략이 우세한지 결정할 수 없다."
+    },
+    {
+      "id": "formal20261222T1800F",
+      "parent": "root",
+      "label": "CemiplimabSigns",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CemiplimabSigns.lean",
+      "note": "두 효과별 선택 구간, 하위군 전수 부호와 판정 보정, 가격 전환 조건, 두 위험비가 생존 순서를 보존하는 로그 부등식."
+    },
+    {
+      "id": "check20261222T1800F",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-cemiplimab-plus-har20231171302/verify.py",
+      "note": "기준 보고 비율과 표시 효과의 양립성, 비용 격차 및 21개 하위군 중 양의 비율 최솟값."
+    },
+    {
+      "id": "analysis20261222T1800F",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+      "note": "전체는 38,201달러 기준에서 불리하다. 표 3의 21개 하위군 중 여성의 비율은 −376,641로 모든 군이 한도를 넘는다는 문장에 반례가 된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fphar.2023.1171302",
+    "upstream_url": "https://doi.org/10.3389/fphar.2023.1171302",
+    "note": "전체는 38,201달러 기준에서 불리하다. 표 3의 21개 하위군 중 여성의 비율은 −376,641로 모든 군이 한도를 넘는다는 문장에 반례가 된다. docs/TrackB20261222T1800FAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Tingting Lu et al. (2023), The cost-effectiveness of cemiplimab plus chemotherapy as the first-line treatment for advanced non-small cell lung cancer, Frontiers in pharmacology",
+      "authors": [
+        "Tingting Lu",
+        "Yufan Huang",
+        "Zhongjie Cai",
+        "Wangchun Lin",
+        "Xiaoxiao Chen"
+      ],
+      "year": 2023,
+      "doi": "10.3389/fphar.2023.1171302",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fphar.2023.1171302",
+      "target_ref": "Frontiers in pharmacology · PMID:37564176"
+    },
+    "original_question": "However, the cost-effectiveness of this new treatment option remains unknown.",
+    "original_statement": "Methods: We constructed a Markov model to evaluate the cost-effectiveness of CCT as the first-line treatment for patients with advanced NSCLC.",
+    "location": "PMC10409993 · Markov model, Weibull parameters, Tables 1, 3 and 4",
+    "scope": "중국의 21일 주기 약 6년 모형에서 추가 비용과 두 효과, 38201달러 기준, 전체 및 모든 제시 하위군의 부호와 가격 조건을 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10409993/",
+    "source_sha256": "061e9454ec6b685c5beb5ac0b7740db2989b5667cfb3f1741c4c4ac6ff22fb5d",
+    "impact": {
+      "citations": 3,
+      "url": "https://europepmc.org/article/MED/37564176"
+    },
+    "analysis": "docs/TrackB20261222T1800FAnalysis_v1.0.0.md",
+    "remaining": "각 하위군의 비용·효과 부호와 생존곡선의 순서를 확인해야 한다. 특히 여성의 음의 비율만으로는 어느 전략이 우세한지 결정할 수 없다.",
+    "formal_scope": "두 효과별 선택 구간, 하위군 전수 부호와 판정 보정, 가격 전환 조건, 두 위험비가 생존 순서를 보존하는 로그 부등식.",
+    "certificate_scope": "기준 보고 비율과 표시 효과의 양립성, 비용 격차 및 21개 하위군 중 양의 비율 최솟값.",
+    "study_type": "보고된 경제성 결과의 재검증과 하위군 전칭 문장에 대한 국소 반례다. 전체 문제의 반증으로 분류하지 않았다.",
+    "reasoning": "전체는 38,201달러 기준에서 불리하다. 표 3의 21개 하위군 중 여성의 비율은 −376,641로 모든 군이 한도를 넘는다는 문장에 반례가 된다."
+  }
+}
