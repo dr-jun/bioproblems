@@ -1,0 +1,149 @@
+{
+  "id": "population-pharmacokinetics-sirolimus-013e318286dd3f",
+  "title": "Population pharmacokinetics of sirolimus in pediatric patients with neurofibromatosis type 1",
+  "title_ko": "소아 신경섬유종증에서 시롤리무스 청소율과 체격 보정",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "pharmacology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Jeffrey R Scott et al. (2013), Population pharmacokinetics of sirolimus in pediatric patients with neurofibromatosis type 1, Therapeutic drug monitoring",
+    "authors": [
+      "Jeffrey R Scott",
+      "Joshua D Courter",
+      "Shannon N Saldaña",
+      "Brigitte C Widemann",
+      "Michael Fisher"
+    ],
+    "year": 2013,
+    "doi": "10.1097/FTD.0b013e318286dd3f",
+    "arxiv": null,
+    "url": "https://doi.org/10.1097/FTD.0b013e318286dd3f",
+    "target_ref": "Therapeutic drug monitoring · PMID:23666574 · PMC3660960 · Pharmacokinetic analysis, Statistical analysis, Table 2 and Figure 2"
+  },
+  "biological_context": "The narrow therapeutic index and large interpatient variability in sirolimus pharmacokinetics (PK) make therapeutic drug monitoring necessary. Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with neurofibromatosis type 1 (NF1).",
+  "biological_context_ko": "체표면적의 결정계수가 0.67로 가장 크다. 그림 2B의 0.25를 체격 보정 뒤 44명 단순 선형회귀에 적용하면 F=14여서 본문의 비유의 해석과 양립하지 않는다. 적용한 보정과 검정의 구별이 필요하다.",
+  "mathematical_statement": "An iterative 2-stage Bayesian method was used for the PK parameter analyses.",
+  "equations": [
+    "Statistical analysis, Table 2, Fig. 2　CL₇₀=CL(70/W)^(3/4), F=42R²/(1−R²) (절편 포함 단순 선형회귀인 경우)"
+  ],
+  "open_question": "Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with neurofibromatosis type 1 (NF1).",
+  "open_question_ko": "소아 제1형 신경섬유종증에서 시롤리무스 약동학의 개인차는 어떤 요인과 관련되며 체격 보정 뒤 연령 효과가 남는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "R²=1/4이면 F=14다. 70 kg에서 두 보정은 같은 70 kg 기준값을 준다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SirolimusScalingAudit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SirolimusScalingAudit.lean"
+    ],
+    "certificate_script": "certificates/population-pharmacokinetics-sirolimus-013e318286dd3f/verify.py",
+    "certificate_json": "certificates/population-pharmacokinetics-sirolimus-013e318286dd3f/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with neurofibromatosis type 1 (NF1).",
+      "label_ko": "소아 제1형 신경섬유종증에서 시롤리무스 약동학의 개인차는 어떤 요인과 관련되며 체격 보정 뒤 연령 효과가 남는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800GAnalysis_v1.0.0.md",
+      "note": "체표면적의 결정계수가 0.67로 가장 크다. 그림 2B의 0.25를 체격 보정 뒤 44명 단순 선형회귀에 적용하면 F=14여서 본문의 비유의 해석과 양립하지 않는다. 적용한 보정과 검정의 구별이 필요하다. 개인별 농도와 채혈 시각, 두 단계 베이지안 추정의 입력, 그림 2B의 실제 회귀식과 분석 대상, 반복 측정의 상관을 확인해야 요인별 기여와 성숙 가설을 판정할 수 있다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "개인별 농도와 채혈 시각, 두 단계 베이지안 추정의 입력, 그림 2B의 실제 회귀식과 분석 대상, 반복 측정의 상관을 확인해야 요인별 기여와 성숙 가설을 판정할 수 있다."
+    },
+    {
+      "id": "formal20261222T1800G",
+      "parent": "root",
+      "label": "SirolimusScalingAudit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SirolimusScalingAudit.lean",
+      "note": "두 체중 보정의 일치 조건과 기준체중 변경 법칙, 단순회귀 결정계수와 F값 사이의 역변환, 반올림 하한에서의 부등식"
+    },
+    {
+      "id": "check20261222T1800G",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/population-pharmacokinetics-sirolimus-013e318286dd3f/verify.py",
+      "note": "체중의 3/4제곱 보정, 44명 단순회귀에서 여섯 결정계수의 보수적 양측 확률 상한을 다항식 적분으로 검사"
+    },
+    {
+      "id": "analysis20261222T1800G",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800GAnalysis_v1.0.0.md",
+      "note": "체표면적의 결정계수가 0.67로 가장 크다. 그림 2B의 0.25를 체격 보정 뒤 44명 단순 선형회귀에 적용하면 F=14여서 본문의 비유의 해석과 양립하지 않는다. 적용한 보정과 검정의 구별이 필요하다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1097/FTD.0b013e318286dd3f",
+    "upstream_url": "https://doi.org/10.1097/FTD.0b013e318286dd3f",
+    "note": "체표면적의 결정계수가 0.67로 가장 크다. 그림 2B의 0.25를 체격 보정 뒤 44명 단순 선형회귀에 적용하면 F=14여서 본문의 비유의 해석과 양립하지 않는다. 적용한 보정과 검정의 구별이 필요하다. docs/TrackB20261222T1800GAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Jeffrey R Scott et al. (2013), Population pharmacokinetics of sirolimus in pediatric patients with neurofibromatosis type 1, Therapeutic drug monitoring",
+      "authors": [
+        "Jeffrey R Scott",
+        "Joshua D Courter",
+        "Shannon N Saldaña",
+        "Brigitte C Widemann",
+        "Michael Fisher"
+      ],
+      "year": 2013,
+      "doi": "10.1097/FTD.0b013e318286dd3f",
+      "arxiv": null,
+      "url": "https://doi.org/10.1097/FTD.0b013e318286dd3f",
+      "target_ref": "Therapeutic drug monitoring · PMID:23666574"
+    },
+    "original_question": "Factors responsible for PK variability are not well understood, and published PK studies do not include pediatric patients with neurofibromatosis type 1 (NF1).",
+    "original_statement": "An iterative 2-stage Bayesian method was used for the PK parameter analyses.",
+    "location": "PMC3660960 · Pharmacokinetic analysis, Statistical analysis, Table 2 and Figure 2",
+    "scope": "소아 44명의 베이지안 청소율 추정치, 체중의 0.75제곱 보정과 단순 나눗셈, 연령·체격과의 결정계수 및 장기 변화 판단을 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3660960/",
+    "source_sha256": "2c236a56efc9a3ed75052faf8da13693953d1cd5914a35ef6227b884fb9b4c5c",
+    "impact": {
+      "citations": 33,
+      "url": "https://europepmc.org/article/MED/23666574"
+    },
+    "analysis": "docs/TrackB20261222T1800GAnalysis_v1.0.0.md",
+    "remaining": "개인별 농도와 채혈 시각, 두 단계 베이지안 추정의 입력, 그림 2B의 실제 회귀식과 분석 대상, 반복 측정의 상관을 확인해야 요인별 기여와 성숙 가설을 판정할 수 있다.",
+    "formal_scope": "두 체중 보정의 일치 조건과 기준체중 변경 법칙, 단순회귀 결정계수와 F값 사이의 역변환, 반올림 하한에서의 부등식",
+    "certificate_scope": "체중의 3/4제곱 보정, 44명 단순회귀에서 여섯 결정계수의 보수적 양측 확률 상한을 다항식 적분으로 검사",
+    "study_type": "공개 통계의 조건부 재검증이다. 논문은 비선형회귀도 사용하므로 해당 하위 분석에서 이 검정을 사용했다고 단정하지 않는다.",
+    "reasoning": "체표면적의 결정계수가 0.67로 가장 크다. 그림 2B의 0.25를 체격 보정 뒤 44명 단순 선형회귀에 적용하면 F=14여서 본문의 비유의 해석과 양립하지 않는다. 적용한 보정과 검정의 구별이 필요하다."
+  }
+}

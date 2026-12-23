@@ -1,0 +1,146 @@
+{
+  "id": "voxel-wise-dose-rate-13616560ad2713",
+  "title": "Voxel-wise dose rate calculation in clinical pencil beam scanning proton therapy",
+  "title_ko": "종양 양성자 치료의 시간 창에 따른 선량률 측정",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Juliane Daartz et al. (2024), Voxel-wise dose rate calculation in clinical pencil beam scanning proton therapy, Physics in medicine and biology",
+    "authors": [
+      "Juliane Daartz",
+      "Thomas M Madden",
+      "Arthur Lalonde",
+      "Ethan Cascio",
+      "Joost Verburg"
+    ],
+    "year": 2024,
+    "doi": "10.1088/1361-6560/ad2713",
+    "arxiv": null,
+    "url": "https://doi.org/10.1088/1361-6560/ad2713",
+    "target_ref": "Physics in medicine and biology · PMID:38324902 · PMC11515894 · Section 2.2 dose rate definitions and Figures 5–7"
+  },
+  "biological_context": "Clinical outcomes after proton therapy have shown some variability that is not fully understood. Different approaches have been suggested to explain the biological outcome, but none has yet provided a comprehensive and satisfactory rationale for observed toxicities.",
+  "biological_context_ko": "같은 총선량도 시간 배열에 따라 최대 선량률과 기준 초과 선량이 다르다. 고정 시간과 고정 선량의 최대율을 연결하는 필요충분조건을 증명했다. 긴 창에서 최대율이 항상 작아진다는 일반화는 성립하지 않는다.",
+  "mathematical_statement": "Clinical outcomes after proton therapy have shown some variability that is not fully understood.",
+  "equations": [
+    "§2.2, Figs. 5–7　MDR(k)=maxᵢ[D(i+k)−D(i)]/k, MDRΔD=q/j, EDR=(Dmax−Dmin)/teff, EDR2=(Dvoxel−ΔD−Dmin)/teff"
+  ],
+  "open_question": "Clinical outcomes after proton therapy have shown some variability that is not fully understood.",
+  "open_question_ko": "양성자 치료 뒤 나타나는 임상 결과의 변이를 부피소별 선량 전달의 시간 구조로 얼마나 설명할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "D(i)=i인 누적선량에서 길이 k의 증분은 어느 시작점에서도 k다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProtonVoxelWindows.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProtonVoxelWindows.lean"
+    ],
+    "certificate_script": "certificates/voxel-wise-dose-rate-13616560ad2713/verify.py",
+    "certificate_json": "certificates/voxel-wise-dose-rate-13616560ad2713/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Clinical outcomes after proton therapy have shown some variability that is not fully understood.",
+      "label_ko": "양성자 치료 뒤 나타나는 임상 결과의 변이를 부피소별 선량 전달의 시간 구조로 얼마나 설명할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800GAnalysis_v1.0.0.md",
+      "note": "같은 총선량도 시간 배열에 따라 최대 선량률과 기준 초과 선량이 다르다. 고정 시간과 고정 선량의 최대율을 연결하는 필요충분조건을 증명했다. 긴 창에서 최대율이 항상 작아진다는 일반화는 성립하지 않는다. 환자별 전달 이력과 결과를 연결하고, 공간 위치와 측정 해상도 및 환자 특성을 반영해 잔여 임상 변이를 분리해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "환자별 전달 이력과 결과를 연결하고, 공간 위치와 측정 해상도 및 환자 특성을 반영해 잔여 임상 변이를 분리해야 한다."
+    },
+    {
+      "id": "formal20261222T1800G",
+      "parent": "root",
+      "label": "ProtonVoxelWindows",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProtonVoxelWindows.lean",
+      "note": "누적선량이 감소하지 않고 극값을 달성할 때 두 창의 쌍대성, 두 배 길이의 상한, 임의의 창 길이에 대한 반례, 유효율의 등호와 문턱 선량의 단조성"
+    },
+    {
+      "id": "check20261222T1800G",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/voxel-wise-dose-rate-13616560ad2713/verify.py",
+      "note": "동일 합의 두 신호에서 길이 1–6과 목표량 1–7의 모든 조합 및 문턱 이상 합계, 길이 2와 3의 순서 역전"
+    },
+    {
+      "id": "analysis20261222T1800G",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800GAnalysis_v1.0.0.md",
+      "note": "같은 총선량도 시간 배열에 따라 최대 선량률과 기준 초과 선량이 다르다. 고정 시간과 고정 선량의 최대율을 연결하는 필요충분조건을 증명했다. 긴 창에서 최대율이 항상 작아진다는 일반화는 성립하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1088/1361-6560/ad2713",
+    "upstream_url": "https://doi.org/10.1088/1361-6560/ad2713",
+    "note": "같은 총선량도 시간 배열에 따라 최대 선량률과 기준 초과 선량이 다르다. 고정 시간과 고정 선량의 최대율을 연결하는 필요충분조건을 증명했다. 긴 창에서 최대율이 항상 작아진다는 일반화는 성립하지 않는다. docs/TrackB20261222T1800GAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Juliane Daartz et al. (2024), Voxel-wise dose rate calculation in clinical pencil beam scanning proton therapy, Physics in medicine and biology",
+      "authors": [
+        "Juliane Daartz",
+        "Thomas M Madden",
+        "Arthur Lalonde",
+        "Ethan Cascio",
+        "Joost Verburg"
+      ],
+      "year": 2024,
+      "doi": "10.1088/1361-6560/ad2713",
+      "arxiv": null,
+      "url": "https://doi.org/10.1088/1361-6560/ad2713",
+      "target_ref": "Physics in medicine and biology · PMID:38324902"
+    },
+    "original_question": "Clinical outcomes after proton therapy have shown some variability that is not fully understood.",
+    "original_statement": "Clinical outcomes after proton therapy have shown some variability that is not fully understood.",
+    "location": "PMC11515894 · Section 2.2 dose rate definitions and Figures 5–7",
+    "scope": "양성자 빔의 부피소별 누적 선량에서 시간 고정 최대율, 선량 고정 최대율, 두 유효율과 문턱 이상 선량의 관계, 시간 해상도와 임상 변이 설명 가능성을 검증한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11515894/",
+    "source_sha256": "cb39acf3cba53e261a311cf497e18ce5500df57fcad6dfe110b83739f93890ea",
+    "impact": {
+      "citations": 11,
+      "url": "https://europepmc.org/article/MED/38324902"
+    },
+    "analysis": "docs/TrackB20261222T1800GAnalysis_v1.0.0.md",
+    "remaining": "환자별 전달 이력과 결과를 연결하고, 공간 위치와 측정 해상도 및 환자 특성을 반영해 잔여 임상 변이를 분리해야 한다.",
+    "formal_scope": "누적선량이 감소하지 않고 극값을 달성할 때 두 창의 쌍대성, 두 배 길이의 상한, 임의의 창 길이에 대한 반례, 유효율의 등호와 문턱 선량의 단조성",
+    "certificate_scope": "동일 합의 두 신호에서 길이 1–6과 목표량 1–7의 모든 조합 및 문턱 이상 합계, 길이 2와 3의 순서 역전",
+    "study_type": "기존 선량 지표의 엄밀화와 일반화의 한계다. 그림의 실제 관찰값에 오류를 귀속하지 않는다.",
+    "reasoning": "같은 총선량도 시간 배열에 따라 최대 선량률과 기준 초과 선량이 다르다. 고정 시간과 고정 선량의 최대율을 연결하는 필요충분조건을 증명했다. 긴 창에서 최대율이 항상 작아진다는 일반화는 성립하지 않는다."
+  }
+}
