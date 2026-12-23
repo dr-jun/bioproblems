@@ -1,0 +1,149 @@
+{
+  "id": "cost-utility-caspofungin-fluconazole-12913022086623",
+  "title": "Cost-utility analysis of caspofungin and fluconazole for primary treatment of invasive candidiasis and candidemia in Ethiopia",
+  "title_ko": "항진균제 세 가지 치료 순서의 경제성",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Gebremedhin Beedemariam Gebretekle et al. (2022), Cost-utility analysis of caspofungin and fluconazole for primary treatment of invasive candidiasis and candidemia in Ethiopia, BMC health services research",
+    "authors": [
+      "Gebremedhin Beedemariam Gebretekle",
+      "Atalay Mulu Fentie",
+      "Girma Tekle Gebremariam",
+      "Eskinder Eshetu Ali",
+      "Daniel Asfaw Erku"
+    ],
+    "year": 2022,
+    "doi": "10.1186/s12913-022-08662-3",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12913-022-08662-3",
+    "target_ref": "BMC health services research · PMID:36309674 · PMC9618213 · Methods ICUR, Results Table 2, Figs 2–4"
+  },
+  "biological_context": "Invasive candidiasis and/or candidemia (IC/C) is a common fungal infection leading to significant health and economic losses worldwide. Caspofungin was shown to be more effective than fluconazole in treating inpatients with IC/C.",
+  "biological_context_ko": "표 2의 두 할인 조건 모두 기준값 476달러에서는 두 번째 순서가 최적이다. 무할인 표의 효과 차이 2.33은 비용 차이 454 및 비율 196과 동시에 반올림으로 성립할 수 없다.",
+  "mathematical_statement": "A Markov cohort model was developed to compare the cost-utility of caspofungin versus fluconazole antifungal agents as first-line treatment for adult inpatients with IC/C from the Ethiopian health system perspective.",
+  "equations": [
+    "Nᵢ(w)=wQᵢ−Cᵢ, ICURᵢⱼ=(Cᵢ−Cⱼ)/(Qᵢ−Qⱼ)"
+  ],
+  "open_question": "However, cost-effectiveness of caspofungin for treating IC/C in Ethiopia remains unknown.",
+  "open_question_ko": "에티오피아 의료체계에서 세 치료 순서의 비용과 효과를 함께 보면 카스포펀진을 먼저 쓰는 전략은 언제 최적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "3% 할인, w=476에서 두 번째 순서의 순편익이 세 번째보다 크다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CohortUtilityEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CohortUtilityEnvelope.lean"
+    ],
+    "certificate_script": "certificates/cost-utility-caspofungin-fluconazole-12913022086623/verify.py",
+    "certificate_json": "certificates/cost-utility-caspofungin-fluconazole-12913022086623/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, cost-effectiveness of caspofungin for treating IC/C in Ethiopia remains unknown.",
+      "label_ko": "에티오피아 의료체계에서 세 치료 순서의 비용과 효과를 함께 보면 카스포펀진을 먼저 쓰는 전략은 언제 최적인가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+      "note": "표 2의 두 할인 조건 모두 기준값 476달러에서는 두 번째 순서가 최적이다. 무할인 표의 효과 차이 2.33은 비용 차이 454 및 비율 196과 동시에 반올림으로 성립할 수 없다. "
+    },
+    {
+      "id": "formal20261222T2000C",
+      "parent": "root",
+      "label": "CohortUtilityEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CohortUtilityEnvelope.lean",
+      "note": "세 전략 간 모든 최적성 부등식, 할인별 두 전환점의 순서, 반올림 불가능성과 수정 차이를 증명했다."
+    },
+    {
+      "id": "check20261222T2000C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-utility-caspofungin-fluconazole-12913022086623/verify.py",
+      "note": "세 쌍의 절대값 차이와 비용효과비, 476·952·2856달러와 반올림 오차에 대한 최적 순서를 검사했다."
+    },
+    {
+      "id": "analysis20261222T2000C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+      "note": "표 2의 두 할인 조건 모두 기준값 476달러에서는 두 번째 순서가 최적이다. 무할인 표의 효과 차이 2.33은 비용 차이 454 및 비율 196과 동시에 반올림으로 성립할 수 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12913-022-08662-3",
+    "upstream_url": "https://doi.org/10.1186/s12913-022-08662-3",
+    "note": "표 2의 두 할인 조건 모두 기준값 476달러에서는 두 번째 순서가 최적이다. 무할인 표의 효과 차이 2.33은 비용 차이 454 및 비율 196과 동시에 반올림으로 성립할 수 없다. docs/TrackB20261222T2000CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Gebremedhin Beedemariam Gebretekle et al. (2022), Cost-utility analysis of caspofungin and fluconazole for primary treatment of invasive candidiasis and candidemia in Ethiopia, BMC health services research",
+      "authors": [
+        "Gebremedhin Beedemariam Gebretekle",
+        "Atalay Mulu Fentie",
+        "Girma Tekle Gebremariam",
+        "Eskinder Eshetu Ali",
+        "Daniel Asfaw Erku"
+      ],
+      "year": 2022,
+      "doi": "10.1186/s12913-022-08662-3",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12913-022-08662-3",
+      "target_ref": "BMC health services research · PMID:36309674"
+    },
+    "original_question": "However, cost-effectiveness of caspofungin for treating IC/C in Ethiopia remains unknown.",
+    "original_statement": "A Markov cohort model was developed to compare the cost-utility of caspofungin versus fluconazole antifungal agents as first-line treatment for adult inpatients with IC/C from the Ethiopian health system perspective.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, cost-effectiveness of caspofungin for treating IC/C in Ethiopia remains unknown.",
+        "label_ko": "[임상] 미해결 목표: However, cost-effectiveness of caspofungin for treating IC/C in Ethiopia remains unknown.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1186/s12913-022-08662-3 (BMC health services research · PMID:36309674). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC9618213 · Methods ICUR, Results Table 2, Figs 2–4",
+    "scope": "에티오피아 보건의료 관점 세 순서, 할인 0·3%, 476달러와 모든 비음수 문턱, 불확실성의 해석.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9618213/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9618213.1/PMC9618213.1.xml",
+    "source_sha256": "b7904f65bfdb238e5632412214213c39a3ca5774a1219a92f68403f8a7179709",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/36309674"
+    },
+    "analysis": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "세 전략 간 모든 최적성 부등식, 할인별 두 전환점의 순서, 반올림 불가능성과 수정 차이를 증명했다.",
+    "certificate_scope": "세 쌍의 절대값 차이와 비용효과비, 476·952·2856달러와 반올림 오차에 대한 최적 순서를 검사했다.",
+    "study_type": "기존 모형의 결정 규칙 재검증",
+    "reasoning": "표 2의 두 할인 조건 모두 기준값 476달러에서는 두 번째 순서가 최적이다. 무할인 표의 효과 차이 2.33은 비용 차이 454 및 비율 196과 동시에 반올림으로 성립할 수 없다."
+  }
+}

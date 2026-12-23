@@ -1,0 +1,161 @@
+{
+  "id": "dose-optimization-vancomycin-criticall-iotics10111392",
+  "title": "Dose Optimization of Vancomycin for Critically Ill Patients Undergoing CVVH: A Prospective Population PK/PD Analysis",
+  "title_ko": "혈액여과 중 약물 노출 목표와 최적화",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Chuhui Wang et al. (2021), Dose Optimization of Vancomycin for Critically Ill Patients Undergoing CVVH: A Prospective Population PK/PD Analysis, Antibiotics",
+    "authors": [
+      "Chuhui Wang",
+      "Chao Zhang",
+      "Xiaoxiao Li",
+      "Sixuan Zhao",
+      "Na He"
+    ],
+    "year": 2021,
+    "doi": "10.3390/antibiotics10111392",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/antibiotics10111392",
+    "target_ref": "Antibiotics · PMID:34827330 · PMC8614878 · Eqs 1–8, Table 2, Monte Carlo simulation and Fig 3"
+  },
+  "biological_context": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear. The objective of this study was to identify factors that significantly affect pharmacokinetic profiles and to further investigate the optimal dosage regimens for critically ill patients undergoing CVVH based on population pharmacokinetics and pharmacodynamic analysis.",
+  "biological_context_ko": "두 구획에서 순저장량을 빼야 24시간 노출이 맞는다. 정상 주기에서 유한 집단의 최대 목표 달성률은 각 개인의 하한점들만 검사해도 찾을 수 있다.",
+  "mathematical_statement": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+  "equations": [
+    "CL=CLpop(WT/70)^0.75(29/ALB)^α+UFR·β, CL·AUC24=입력량−두 구획 순저장량"
+  ],
+  "open_question": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+  "open_question_ko": "지속적 정정맥 혈액여과(CVVH) 환자의 약물 노출 목표에 대한 최적 조건을 모형에서 결정할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "정규화한 청소율 1과 3/2의 닫힌 목표 구간은 경계에서 겹친다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FiltrationExposureWindows.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FiltrationExposureWindows.lean"
+    ],
+    "certificate_script": "certificates/dose-optimization-vancomycin-criticall-iotics10111392/verify.py",
+    "certificate_json": "certificates/dose-optimization-vancomycin-criticall-iotics10111392/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+      "label_ko": "지속적 정정맥 혈액여과(CVVH) 환자의 약물 노출 목표에 대한 최적 조건을 모형에서 결정할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+      "note": "두 구획에서 순저장량을 빼야 24시간 노출이 맞는다. 정상 주기에서 유한 집단의 최대 목표 달성률은 각 개인의 하한점들만 검사해도 찾을 수 있다. 논문 Fig 3의 여덟 하위군별 실제 모의 집단·초기 저장량과 후보 일정별 24시간 궤적이 필요하다. 두 상한에 대한 원래 1만 명의 최적값과 동률은 미인증이다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "논문 Fig 3의 여덟 하위군별 실제 모의 집단·초기 저장량과 후보 일정별 24시간 궤적이 필요하다. 두 상한에 대한 원래 1만 명의 최적값과 동률은 미인증이다."
+    },
+    {
+      "id": "formal20261222T2000C",
+      "parent": "root",
+      "label": "FiltrationExposureWindows",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FiltrationExposureWindows.lean",
+      "note": "적분 수지의 대수적 귀결, 닫힌 노출 구간의 동치, 공통 교집합의 필요충분조건, 유한 표본의 하한점 이동 및 격자 최댓값 존재를 증명했다."
+    },
+    {
+      "id": "check20261222T2000C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dose-optimization-vancomycin-criticall-iotics10111392/verify.py",
+      "note": "두 구획 간 이동항 상쇄, 여과율 효과와 두 상한의 경계, 예시 분포의 끝점 탐색을 검산했다."
+    },
+    {
+      "id": "analysis20261222T2000C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+      "note": "두 구획에서 순저장량을 빼야 24시간 노출이 맞는다. 정상 주기에서 유한 집단의 최대 목표 달성률은 각 개인의 하한점들만 검사해도 찾을 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.3390/antibiotics10111392",
+    "upstream_url": "https://doi.org/10.3390/antibiotics10111392",
+    "note": "두 구획에서 순저장량을 빼야 24시간 노출이 맞는다. 정상 주기에서 유한 집단의 최대 목표 달성률은 각 개인의 하한점들만 검사해도 찾을 수 있다. docs/TrackB20261222T2000CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Chuhui Wang et al. (2021), Dose Optimization of Vancomycin for Critically Ill Patients Undergoing CVVH: A Prospective Population PK/PD Analysis, Antibiotics",
+      "authors": [
+        "Chuhui Wang",
+        "Chao Zhang",
+        "Xiaoxiao Li",
+        "Sixuan Zhao",
+        "Na He"
+      ],
+      "year": 2021,
+      "doi": "10.3390/antibiotics10111392",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/antibiotics10111392",
+      "target_ref": "Antibiotics · PMID:34827330"
+    },
+    "original_question": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+    "original_statement": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+        "label_ko": "[약리] 미해결 목표: The optimal dose of vancomycin in critically ill patients receiving continuous venovenous hemofiltration (CVVH) remains unclear.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.3390/antibiotics10111392 (Antibiotics · PMID:34827330). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC8614878 · Eqs 1–8, Table 2, Monte Carlo simulation and Fig 3",
+    "scope": "두 구획·여과율·체중·알부민, 24시간 노출의 두 목표 범위와 1만 명 모의실험별 최댓값 및 동률을 구별한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8614878/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8614878.1/PMC8614878.1.xml",
+    "source_sha256": "4494363b60d2ea93aa392aeb429799e064ca8a96bb3b2b52d5bb7f84490d4406",
+    "impact": {
+      "citations": 14,
+      "url": "https://europepmc.org/article/MED/34827330"
+    },
+    "analysis": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+    "remaining": "논문 Fig 3의 여덟 하위군별 실제 모의 집단·초기 저장량과 후보 일정별 24시간 궤적이 필요하다. 두 상한에 대한 원래 1만 명의 최적값과 동률은 미인증이다.",
+    "formal_scope": "적분 수지의 대수적 귀결, 닫힌 노출 구간의 동치, 공통 교집합의 필요충분조건, 유한 표본의 하한점 이동 및 격자 최댓값 존재를 증명했다.",
+    "certificate_scope": "두 구획 간 이동항 상쇄, 여과율 효과와 두 상한의 경계, 예시 분포의 끝점 탐색을 검산했다.",
+    "study_type": "기존 약동학 모형 재검증",
+    "reasoning": "두 구획에서 순저장량을 빼야 24시간 노출이 맞는다. 정상 주기에서 유한 집단의 최대 목표 달성률은 각 개인의 하한점들만 검사해도 찾을 수 있다."
+  }
+}

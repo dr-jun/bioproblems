@@ -1,0 +1,161 @@
+{
+  "id": "metronomic-chemotherapy-modulates-clon-ancers13092239",
+  "title": "Metronomic Chemotherapy Modulates Clonal Interactions to Prevent Drug Resistance in Non-Small Cell Lung Cancer",
+  "title_ko": "폐암 약제내성 세포와 민감 세포의 경쟁",
+  "discipline": "oncology",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Maryna Bondarenko et al. (2021), Metronomic Chemotherapy Modulates Clonal Interactions to Prevent Drug Resistance in Non-Small Cell Lung Cancer, Cancers",
+    "authors": [
+      "Maryna Bondarenko",
+      "Marion Le Grand",
+      "Yuval Shaked",
+      "Ziv Raviv",
+      "Guillemette Chapuisat"
+    ],
+    "year": 2021,
+    "doi": "10.3390/cancers13092239",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/cancers13092239",
+    "target_ref": "Cancers · PMID:34066944 · PMC8125381 · §§2.2, 3, Figs S3–S4 (cancers-13-02239-s001.zip, SHA256 98433fe85bf1710ab53f959d1908d446a32f828cd059f79cb6ebf2be4e6ec54e)"
+  },
+  "biological_context": "Despite recent advances in deciphering cancer drug resistance mechanisms, relapse is a widely observed phenomenon in advanced cancers, mainly due to intratumor clonal heterogeneity. How tumor clones progress and impact each other remains elusive.",
+  "biological_context_ko": "원문 보충그림 S4의 고농도 수렴 주장에는 초기 내성 세포가 양수라는 조건이 필요하다. 양의 공존 평형도 두 문턱 사이에서만 존재한다.",
+  "mathematical_statement": "In this study, we developed 2D and 3D non-small cell lung cancer co-culture systems and defined a phenomenological mathematical model to better understand clone dynamics.",
+  "equations": [
+    "x'=a x(U−x−y), y'=b y(1−λx−y), D'=(C−D)⁺/τabs−D/τcons, U=1−α(D(t−τapop)−cmin)⁺/a"
+  ],
+  "open_question": "How tumor clones progress and impact each other remains elusive.",
+  "open_question_ko": "비소세포폐암의 민감 세포와 내성 세포는 어떤 조건에서 서로의 성장을 억제하며 장기적으로 어떤 집단이 남는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "λ=2, U=3/4이면 (1/4,1/2)가 공존 평형이다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MetronomicClonalPlane.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MetronomicClonalPlane.lean"
+    ],
+    "certificate_script": "certificates/metronomic-chemotherapy-modulates-clon-ancers13092239/verify.py",
+    "certificate_json": "certificates/metronomic-chemotherapy-modulates-clon-ancers13092239/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "How tumor clones progress and impact each other remains elusive.",
+      "label_ko": "비소세포폐암의 민감 세포와 내성 세포는 어떤 조건에서 서로의 성장을 억제하며 장기적으로 어떤 집단이 남는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+      "note": "원문 보충그림 S4의 고농도 수렴 주장에는 초기 내성 세포가 양수라는 조건이 필요하다. 양의 공존 평형도 두 문턱 사이에서만 존재한다. S3의 실제 시간별 투여 이력과 지연 상태에서 두 일정의 장기 궤적을 대조하고 2D와 3D에 걸친 순위의 가정 의존성을 확정해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "S3의 실제 시간별 투여 이력과 지연 상태에서 두 일정의 장기 궤적을 대조하고 2D와 3D에 걸친 순위의 가정 의존성을 확정해야 한다."
+    },
+    {
+      "id": "formal20261222T2000C",
+      "parent": "root",
+      "label": "MetronomicClonalPlane",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MetronomicClonalPlane.lean",
+      "note": "평형의 필요충분조건·공존 범위·경계 반례·안장점 판정식·잠재함수 소산·상대성장률·약물 정상상태를 증명했다."
+    },
+    {
+      "id": "check20261222T2000C",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/metronomic-chemotherapy-modulates-clon-ancers13092239/verify.py",
+      "note": "S3 계수로 두 문턱과 고농도 반례를 대입하고 네 평형의 야코비안 행렬식, 소산식 및 경계 방향을 검산했다."
+    },
+    {
+      "id": "analysis20261222T2000C",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+      "note": "원문 보충그림 S4의 고농도 수렴 주장에는 초기 내성 세포가 양수라는 조건이 필요하다. 양의 공존 평형도 두 문턱 사이에서만 존재한다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/cancers13092239",
+    "upstream_url": "https://doi.org/10.3390/cancers13092239",
+    "note": "원문 보충그림 S4의 고농도 수렴 주장에는 초기 내성 세포가 양수라는 조건이 필요하다. 양의 공존 평형도 두 문턱 사이에서만 존재한다. docs/TrackB20261222T2000CAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Maryna Bondarenko et al. (2021), Metronomic Chemotherapy Modulates Clonal Interactions to Prevent Drug Resistance in Non-Small Cell Lung Cancer, Cancers",
+      "authors": [
+        "Maryna Bondarenko",
+        "Marion Le Grand",
+        "Yuval Shaked",
+        "Ziv Raviv",
+        "Guillemette Chapuisat"
+      ],
+      "year": 2021,
+      "doi": "10.3390/cancers13092239",
+      "arxiv": null,
+      "url": "https://doi.org/10.3390/cancers13092239",
+      "target_ref": "Cancers · PMID:34066944"
+    },
+    "original_question": "How tumor clones progress and impact each other remains elusive.",
+    "original_statement": "In this study, we developed 2D and 3D non-small cell lung cancer co-culture systems and defined a phenomenological mathematical model to better understand clone dynamics.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "How tumor clones progress and impact each other remains elusive.",
+        "label_ko": "[종양] 미해결 목표: How tumor clones progress and impact each other remains elusive.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.3390/cancers13092239 (Cancers · PMID:34066944). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC8125381 · §§2.2, 3, Figs S3–S4 (cancers-13-02239-s001.zip, SHA256 98433fe85bf1710ab53f959d1908d446a32f828cd059f79cb6ebf2be4e6ec54e)",
+    "scope": "2D·3D에서 두 집단의 진행과 상호작용. 지연 효과를 포함한 S3, 일정 노출 근사 S4의 모든 평형과 축·등호·안정성 및 치료 일정의 구별.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8125381/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8125381.1/PMC8125381.1.xml",
+    "source_sha256": "34e61173f04ae0a12ede39750a5fe49962eab7ea2faa3cf61f87b65dc44dea43",
+    "impact": {
+      "citations": 21,
+      "url": "https://europepmc.org/article/MED/34066944"
+    },
+    "analysis": "docs/TrackB20261222T2000CAnalysis_v1.0.0.md",
+    "remaining": "S3의 실제 시간별 투여 이력과 지연 상태에서 두 일정의 장기 궤적을 대조하고 2D와 3D에 걸친 순위의 가정 의존성을 확정해야 한다.",
+    "formal_scope": "평형의 필요충분조건·공존 범위·경계 반례·안장점 판정식·잠재함수 소산·상대성장률·약물 정상상태를 증명했다.",
+    "certificate_scope": "S3 계수로 두 문턱과 고농도 반례를 대입하고 네 평형의 야코비안 행렬식, 소산식 및 경계 방향을 검산했다.",
+    "study_type": "기존 모형 재검증과 경계 반례",
+    "reasoning": "원문 보충그림 S4의 고농도 수렴 주장에는 초기 내성 세포가 양수라는 조건이 필요하다. 양의 공존 평형도 두 문턱 사이에서만 존재한다."
+  }
+}
