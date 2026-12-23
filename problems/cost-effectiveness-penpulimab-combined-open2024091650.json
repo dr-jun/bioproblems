@@ -1,0 +1,162 @@
+{
+  "id": "cost-effectiveness-penpulimab-combined-open2024091650",
+  "title": "Cost-effectiveness analysis of penpulimab combined with paclitaxel and carboplatin as a first-line treatment for metastatic squamous non-small cell lung cancer in China",
+  "title_ko": "폐 편평세포암 면역항암제와 생존곡선의 순서",
+  "discipline": "clinical",
+  "cross_disciplines": [
+    "oncology",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Wang L et al. (2025), Cost-effectiveness analysis of penpulimab combined with paclitaxel and carboplatin as a first-line treatment for metastatic squamous non-small cell lung cancer in China, BMJ open",
+    "authors": [
+      "Wang L",
+      "Lv N",
+      "Gao Y",
+      "Yan C",
+      "Huo X"
+    ],
+    "year": 2025,
+    "doi": "10.1136/bmjopen-2024-091650",
+    "arxiv": null,
+    "url": "https://doi.org/10.1136/bmjopen-2024-091650",
+    "target_ref": "BMJ open · PMID:40032375 · PMC11883829 · Model structure, Tables 1–3, Fig. 5"
+  },
+  "biological_context": "Objectives Penpulimab is a novel programmed death-1 (PD-1) inhibitor that has been approved in China for use in combination with chemotherapy as a first-line treatment for locally advanced or metastatic squamous non-small cell lung cancer (sq-NSCLC). However, the cost-effectiveness of this treatment in China remains to be determined.",
+  "biological_context_ko": "표 3의 비용효과 판정 여유는 최소 12,264.11달러다. 표 1을 통상적인 누적위험식으로 읽으면 100과 120 사이에서 생존곡선이 교차해 진행 상태 확률이 음수가 될 수 있다.",
+  "mathematical_statement": "Design Based on the AK105-302 trial (NCT03866993), a Markov model was created to evaluate the disease progression of metastatic sq-NSCLC patients over 10 years.",
+  "equations": [
+    "H_PFS=0.0681t^1.108, H_OS=0.0252t^1.318 (조건부 Weibull 해석), S=exp(−H)"
+  ],
+  "open_question": "However, the cost-effectiveness of this treatment in China remains to be determined.",
+  "open_question_ko": "중국 전이성 폐 편평세포암 모형에서 펜풀리맙 병용의 경제성과 생존 상태의 일관성을 동시에 확인할 수 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "누적위험 0에서 생존율은 1이며 표시 증분 0.43년과 3,717.72달러에서 순편익이 양수다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PenpulimabSurvivalOrder.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PenpulimabSurvivalOrder.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-penpulimab-combined-open2024091650/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-penpulimab-combined-open2024091650/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the cost-effectiveness of this treatment in China remains to be determined.",
+      "label_ko": "중국 전이성 폐 편평세포암 모형에서 펜풀리맙 병용의 경제성과 생존 상태의 일관성을 동시에 확인할 수 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000BAnalysis_v1.0.0.md",
+      "note": "표 3의 비용효과 판정 여유는 최소 12,264.11달러다. 표 1을 통상적인 누적위험식으로 읽으면 100과 120 사이에서 생존곡선이 교차해 진행 상태 확률이 음수가 될 수 있다. 실제 적합식의 시간 단위와 모수 관례, 곡선 교차 처리 및 보정 후 10년 누적 비용·효과와 약가 구간 전체의 일관성을 확인해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "실제 적합식의 시간 단위와 모수 관례, 곡선 교차 처리 및 보정 후 10년 누적 비용·효과와 약가 구간 전체의 일관성을 확인해야 한다."
+    },
+    {
+      "id": "formal20261222T2000B",
+      "parent": "root",
+      "label": "PenpulimabSurvivalOrder",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PenpulimabSurvivalOrder.lean",
+      "note": "누적위험 순서의 필요충분조건, 두 끝점 정수 거듭제곱 반례, 유효한 세 상태로의 보정, 추가 약가와 효과 감소 허용 경계"
+    },
+    {
+      "id": "check20261222T2000B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-penpulimab-combined-open2024091650/verify.py",
+      "note": "위험비 로그 미분, 두 끝점 부호, 대조군 한 시점, 표 3 비용·효과 반올림"
+    },
+    {
+      "id": "analysis20261222T2000B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000BAnalysis_v1.0.0.md",
+      "note": "표 3의 비용효과 판정 여유는 최소 12,264.11달러다. 표 1을 통상적인 누적위험식으로 읽으면 100과 120 사이에서 생존곡선이 교차해 진행 상태 확률이 음수가 될 수 있다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1136/bmjopen-2024-091650",
+    "upstream_url": "https://doi.org/10.1136/bmjopen-2024-091650",
+    "note": "표 3의 비용효과 판정 여유는 최소 12,264.11달러다. 표 1을 통상적인 누적위험식으로 읽으면 100과 120 사이에서 생존곡선이 교차해 진행 상태 확률이 음수가 될 수 있다. docs/TrackB20261222T2000BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Wang L et al. (2025), Cost-effectiveness analysis of penpulimab combined with paclitaxel and carboplatin as a first-line treatment for metastatic squamous non-small cell lung cancer in China, BMJ open",
+      "authors": [
+        "Wang L",
+        "Lv N",
+        "Gao Y",
+        "Yan C",
+        "Huo X"
+      ],
+      "year": 2025,
+      "doi": "10.1136/bmjopen-2024-091650",
+      "arxiv": null,
+      "url": "https://doi.org/10.1136/bmjopen-2024-091650",
+      "target_ref": "BMJ open · PMID:40032375"
+    },
+    "original_question": "However, the cost-effectiveness of this treatment in China remains to be determined.",
+    "original_statement": "Design Based on the AK105-302 trial (NCT03866993), a Markov model was created to evaluate the disease progression of metastatic sq-NSCLC patients over 10 years.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "However, the cost-effectiveness of this treatment in China remains to be determined.",
+        "label_ko": "[임상] 미해결 목표: However, the cost-effectiveness of this treatment in China remains to be determined.",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.1136/bmjopen-2024-091650 (BMJ open · PMID:40032375). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC11883829 · Model structure, Tables 1–3, Fig. 5",
+    "scope": "중국 10년 세 상태 모형의 지불 문턱 38052달러, 약가 범위와 Weibull·로그로지스틱 생존곡선의 확률 일관성을 다룬다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11883829/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11883829.1/PMC11883829.1.xml",
+    "source_sha256": "2d8502b9fd438da01e4eba1b47e8947695e30adcb2ccf3bfb50ec2def62a0b6b",
+    "impact": {
+      "citations": 2,
+      "url": "https://europepmc.org/article/MED/40032375"
+    },
+    "analysis": "docs/TrackB20261222T2000BAnalysis_v1.0.0.md",
+    "remaining": "실제 적합식의 시간 단위와 모수 관례, 곡선 교차 처리 및 보정 후 10년 누적 비용·효과와 약가 구간 전체의 일관성을 확인해야 한다.",
+    "formal_scope": "누적위험 순서의 필요충분조건, 두 끝점 정수 거듭제곱 반례, 유효한 세 상태로의 보정, 추가 약가와 효과 감소 허용 경계",
+    "certificate_scope": "위험비 로그 미분, 두 끝점 부호, 대조군 한 시점, 표 3 비용·효과 반올림",
+    "study_type": "기존 경제성 비교와 조건부 모형 감사",
+    "reasoning": "표 3의 비용효과 판정 여유는 최소 12,264.11달러다. 표 1을 통상적인 누적위험식으로 읽으면 100과 120 사이에서 생존곡선이 교차해 진행 상태 확률이 음수가 될 수 있다."
+  }
+}

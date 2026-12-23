@@ -1,0 +1,149 @@
+{
+  "id": "predictive-value-pd-l1-fonc2022857452",
+  "title": "The Predictive Value of PD-L1 Expression Level in Evaluating the Cost-Effectiveness of Atezolizumab/Pembrolizumab",
+  "title_ko": "폐암 면역치료의 발현군별 선택과 예산",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "verified",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Shen Lin et al. (2022), The Predictive Value of PD-L1 Expression Level in Evaluating the Cost-Effectiveness of Atezolizumab/Pembrolizumab, Frontiers in oncology",
+    "authors": [
+      "Shen Lin",
+      "Yiyuan Li",
+      "Dian Gu",
+      "Shaohong Luo",
+      "Xiaoting Huang"
+    ],
+    "year": 2022,
+    "doi": "10.3389/fonc.2022.857452",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fonc.2022.857452",
+    "target_ref": "Frontiers in oncology · PMID:35530317 · PMC9076131 · Model outcomes, Tables 2–3, Fig. 3"
+  },
+  "biological_context": "Recently, the significant improvement of atezolizumab and pembrolizumab over chemotherapy for treatment-naïve stage IV non-small cell lung cancer (NSCLC) has been demonstrated, but the cost-effectiveness of these regimens remains unknown. A Markov model was adapted from the US healthcare perspective to assess the cost-effectiveness of atezolizumab, pembrolizumab, and chemotherapy in treatment-naïve NSCLC.",
+  "biological_context_ko": "20만 달러에서 전체군은 화학요법, 고발현군은 아테졸리주맙이 최적이다. 펨브롤리주맙은 고발현군에서 화학요법보다 유리하지만 세 대안 중 최적이 되는 문턱은 없다.",
+  "mathematical_statement": "A Markov model was adapted from the US healthcare perspective to assess the cost-effectiveness of atezolizumab, pembrolizumab, and chemotherapy in treatment-naïve NSCLC.",
+  "equations": [
+    "NMB = w·QALY − cost, ΔBudgetᵧ = Σₖ≤ᵧ ΔCostₖᵧ"
+  ],
+  "open_question": "Recently, the significant improvement of atezolizumab and pembrolizumab over chemotherapy for treatment-naïve stage IV non-small cell lung cancer (NSCLC) has been demonstrated, but the cost-effectiveness of these regimens remains unknown.",
+  "open_question_ko": "미국 폐암 모형에서 PD-L1 발현 수준별로 두 면역항암제의 비용효과와 예산 영향은 어떠한가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "전체군은 20만 달러에서 화학요법이 아테졸리주맙보다 유리하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CheckpointBudgetEnvelope.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CheckpointBudgetEnvelope.lean"
+    ],
+    "certificate_script": "certificates/predictive-value-pd-l1-fonc2022857452/verify.py",
+    "certificate_json": "certificates/predictive-value-pd-l1-fonc2022857452/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Recently, the significant improvement of atezolizumab and pembrolizumab over chemotherapy for treatment-naïve stage IV non-small cell lung cancer (NSCLC) has been demonstrated, but the cost-effectiveness of these regimens remains unknown.",
+      "label_ko": "미국 폐암 모형에서 PD-L1 발현 수준별로 두 면역항암제의 비용효과와 예산 영향은 어떠한가?",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000BAnalysis_v1.0.0.md",
+      "note": "20만 달러에서 전체군은 화학요법, 고발현군은 아테졸리주맙이 최적이다. 펨브롤리주맙은 고발현군에서 화학요법보다 유리하지만 세 대안 중 최적이 되는 문턱은 없다. "
+    },
+    {
+      "id": "formal20261222T2000B",
+      "parent": "root",
+      "label": "CheckpointBudgetEnvelope",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CheckpointBudgetEnvelope.lean",
+      "note": "두 군별 전 실수 문턱에서 중간 전략 배제, 외곽 두 전략의 전환식, 문턱 20만 달러에서 전 순위와 표시 증분 교정"
+    },
+    {
+      "id": "check20261222T2000B",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predictive-value-pd-l1-fonc2022857452/verify.py",
+      "note": "비용과 효과의 오차를 허용한 순위와 혼합 지배, 2020–2024년 예산의 코호트별 열 합"
+    },
+    {
+      "id": "analysis20261222T2000B",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T2000BAnalysis_v1.0.0.md",
+      "note": "20만 달러에서 전체군은 화학요법, 고발현군은 아테졸리주맙이 최적이다. 펨브롤리주맙은 고발현군에서 화학요법보다 유리하지만 세 대안 중 최적이 되는 문턱은 없다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3389/fonc.2022.857452",
+    "upstream_url": "https://doi.org/10.3389/fonc.2022.857452",
+    "note": "20만 달러에서 전체군은 화학요법, 고발현군은 아테졸리주맙이 최적이다. 펨브롤리주맙은 고발현군에서 화학요법보다 유리하지만 세 대안 중 최적이 되는 문턱은 없다. docs/TrackB20261222T2000BAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Shen Lin et al. (2022), The Predictive Value of PD-L1 Expression Level in Evaluating the Cost-Effectiveness of Atezolizumab/Pembrolizumab, Frontiers in oncology",
+      "authors": [
+        "Shen Lin",
+        "Yiyuan Li",
+        "Dian Gu",
+        "Shaohong Luo",
+        "Xiaoting Huang"
+      ],
+      "year": 2022,
+      "doi": "10.3389/fonc.2022.857452",
+      "arxiv": null,
+      "url": "https://doi.org/10.3389/fonc.2022.857452",
+      "target_ref": "Frontiers in oncology · PMID:35530317"
+    },
+    "original_question": "Recently, the significant improvement of atezolizumab and pembrolizumab over chemotherapy for treatment-naïve stage IV non-small cell lung cancer (NSCLC) has been demonstrated, but the cost-effectiveness of these regimens remains unknown.",
+    "original_statement": "A Markov model was adapted from the US healthcare perspective to assess the cost-effectiveness of atezolizumab, pembrolizumab, and chemotherapy in treatment-naïve NSCLC.",
+    "original_tree": [
+      {
+        "id": "root",
+        "parent": null,
+        "label": "Recently, the significant improvement of atezolizumab and pembrolizumab over chemotherapy for treatment-naïve stage IV non-small cell lung cancer (NSCLC) has been demonstrated, but",
+        "label_ko": "[임상] 미해결 목표: Recently, the significant improvement of atezolizumab and pembrolizumab over chemotherapy for treatment-naïve stage IV non-small cell lung c",
+        "status": "open",
+        "tier": "open",
+        "artifact": null,
+        "note": "Harvested from https://doi.org/10.3389/fonc.2022.857452 (Frontiers in oncology · PMID:35530317). Ready for L3 reduction, L2 certificate, or L1 Lean 4 formalization."
+      }
+    ],
+    "location": "PMC9076131 · Model outcomes, Tables 2–3, Fig. 3",
+    "scope": "미국 전체·고발현 두 집단에서 세 전략의 모든 쌍, 20만 달러 및 전환점과 연도별 증분 지출을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9076131/",
+    "xml": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9076131.1/PMC9076131.1.xml",
+    "source_sha256": "c398dc6e1819c4399ab910b9635e91a57cc939de58c278c6a1b0e483320186e3",
+    "impact": {
+      "citations": 1,
+      "url": "https://europepmc.org/article/MED/35530317"
+    },
+    "analysis": "docs/TrackB20261222T2000BAnalysis_v1.0.0.md",
+    "remaining": "",
+    "formal_scope": "두 군별 전 실수 문턱에서 중간 전략 배제, 외곽 두 전략의 전환식, 문턱 20만 달러에서 전 순위와 표시 증분 교정",
+    "certificate_scope": "비용과 효과의 오차를 허용한 순위와 혼합 지배, 2020–2024년 예산의 코호트별 열 합",
+    "study_type": "기존 비교 결과 및 예산 재검증",
+    "reasoning": "20만 달러에서 전체군은 화학요법, 고발현군은 아테졸리주맙이 최적이다. 펨브롤리주맙은 고발현군에서 화학요법보다 유리하지만 세 대안 중 최적이 되는 문턱은 없다."
+  }
+}
