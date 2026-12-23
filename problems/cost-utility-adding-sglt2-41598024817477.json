@@ -1,0 +1,149 @@
+{
+  "id": "cost-utility-adding-sglt2-41598024817477",
+  "title": "A cost-utility analysis of adding SGLT2 inhibitors for the management of type 2 diabetes with chronic kidney disease in Thailand",
+  "title_ko": "태국 당뇨병성 신장질환의 세 약제 추가 효과",
+  "discipline": "physiology",
+  "cross_disciplines": [
+    "clinical",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Natthakan Chitpim et al. (2025), A cost-utility analysis of adding SGLT2 inhibitors for the management of type 2 diabetes with chronic kidney disease in Thailand, Scientific reports",
+    "authors": [
+      "Natthakan Chitpim",
+      "Pattara Leelahavarong",
+      "Juthamas Prawjaeng",
+      "Sakditat Ittiphisit",
+      "Varalak Srinonprasert"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s41598-024-81747-7",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-024-81747-7",
+    "target_ref": "Scientific reports · PMID:39747138 · PMC11696104 · Transition probabilities, ICER equation and Table 3"
+  },
+  "biological_context": "Chronic kidney disease (CKD) in type 2 diabetes (T2D) patients is associated with end-stage renal disease and significant economic burden. While sodium glucose cotransporter-2 inhibitors (SGLT2i) show renal benefits in randomized controlled trials (RCTs), their cost-effectiveness in Thailand remains unclear.",
+  "biological_context_ko": "표 총액과 16만 바트 기준에서는 엠파글리플로진이 최적이다. 약제비가 별도라면 표준 치료가 최적이다. 진행확률을 28년으로 연장하면 음수가 된다.",
+  "mathematical_statement": "A lifetime Markov model assessed economic and clinical outcomes.",
+  "equations": [
+    "Transition probabilities의 p(t)=(−7t³+130t²+1710t+460)/100000과 표 3의 비용·생존년·질보정생존년 증분비를 대조했다."
+  ],
+  "open_question": "While sodium glucose cotransporter-2 inhibitors (SGLT2i) show renal benefits in randomized controlled trials (RCTs), their cost-effectiveness in Thailand remains unclear.",
+  "open_question_ko": "태국 당뇨병성 신장질환에서 세 가지 SGLT2 억제제 추가 요법은 표준 치료에 비해 비용효과가 있는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "비용만 고려하면 표준 치료가 최소다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThaiRenalProgression.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThaiRenalProgression.lean"
+    ],
+    "certificate_script": "certificates/cost-utility-adding-sglt2-41598024817477/verify.py",
+    "certificate_json": "certificates/cost-utility-adding-sglt2-41598024817477/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "While sodium glucose cotransporter-2 inhibitors (SGLT2i) show renal benefits in randomized controlled trials (RCTs), their cost-effectiveness in Thailand remains unclear.",
+      "label_ko": "태국 당뇨병성 신장질환에서 세 가지 SGLT2 억제제 추가 요법은 표준 치료에 비해 비용효과가 있는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800EAnalysis_v1.0.0.md",
+      "note": "표 총액과 16만 바트 기준에서는 엠파글리플로진이 최적이다. 약제비가 별도라면 표준 치료가 최적이다. 진행확률을 28년으로 연장하면 음수가 된다. 28년 이상에서 실제로 쓴 전이 규칙 및 진료비 내 약제비 포함 여부를 확인하고 같은 규칙으로 평생 누적량을 다시 계산해야 한다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "28년 이상에서 실제로 쓴 전이 규칙 및 진료비 내 약제비 포함 여부를 확인하고 같은 규칙으로 평생 누적량을 다시 계산해야 한다."
+    },
+    {
+      "id": "formal20261222T1800E",
+      "parent": "root",
+      "label": "ThaiRenalProgression",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ThaiRenalProgression.lean",
+      "note": "진행확률의 부호와 연차별 차이, 확률 범위로의 보정, 생존년과 질보정생존년 기준 전체 선택 구간 및 비용 처리 반례."
+    },
+    {
+      "id": "check20261222T1800E",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-utility-adding-sglt2-41598024817477/verify.py",
+      "note": "연간 다항식의 차분, 정수 극대와 경계, 약제별 효과 역산과 인쇄된 비용 차이 및 순편익 오차."
+    },
+    {
+      "id": "analysis20261222T1800E",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800EAnalysis_v1.0.0.md",
+      "note": "표 총액과 16만 바트 기준에서는 엠파글리플로진이 최적이다. 약제비가 별도라면 표준 치료가 최적이다. 진행확률을 28년으로 연장하면 음수가 된다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s41598-024-81747-7",
+    "upstream_url": "https://doi.org/10.1038/s41598-024-81747-7",
+    "note": "표 총액과 16만 바트 기준에서는 엠파글리플로진이 최적이다. 약제비가 별도라면 표준 치료가 최적이다. 진행확률을 28년으로 연장하면 음수가 된다. docs/TrackB20261222T1800EAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Natthakan Chitpim et al. (2025), A cost-utility analysis of adding SGLT2 inhibitors for the management of type 2 diabetes with chronic kidney disease in Thailand, Scientific reports",
+      "authors": [
+        "Natthakan Chitpim",
+        "Pattara Leelahavarong",
+        "Juthamas Prawjaeng",
+        "Sakditat Ittiphisit",
+        "Varalak Srinonprasert"
+      ],
+      "year": 2025,
+      "doi": "10.1038/s41598-024-81747-7",
+      "arxiv": null,
+      "url": "https://doi.org/10.1038/s41598-024-81747-7",
+      "target_ref": "Scientific reports · PMID:39747138"
+    },
+    "original_question": "While sodium glucose cotransporter-2 inhibitors (SGLT2i) show renal benefits in randomized controlled trials (RCTs), their cost-effectiveness in Thailand remains unclear.",
+    "original_statement": "A lifetime Markov model assessed economic and clinical outcomes.",
+    "location": "PMC11696104 · Transition probabilities, ICER equation and Table 3",
+    "scope": "태국의 신장질환 진행확률식, 표준 요법과 세 약제의 기대비용·생존년·효용, 16만 바트 기준 및 모든 양의 한도에서의 선택을 검증한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696104/",
+    "source_sha256": "3cbf685e3df341329a3e11de7c1d67294c89752e6296d1776f5c275b9f6811a5",
+    "impact": {
+      "citations": 8,
+      "url": "https://europepmc.org/article/MED/39747138"
+    },
+    "analysis": "docs/TrackB20261222T1800EAnalysis_v1.0.0.md",
+    "remaining": "28년 이상에서 실제로 쓴 전이 규칙 및 진료비 내 약제비 포함 여부를 확인하고 같은 규칙으로 평생 누적량을 다시 계산해야 한다.",
+    "formal_scope": "진행확률의 부호와 연차별 차이, 확률 범위로의 보정, 생존년과 질보정생존년 기준 전체 선택 구간 및 비용 처리 반례.",
+    "certificate_scope": "연간 다항식의 차분, 정수 극대와 경계, 약제별 효과 역산과 인쇄된 비용 차이 및 순편익 오차.",
+    "study_type": "기존 보고 결과 재검증과 외삽 오류의 수학적 진단이다.",
+    "reasoning": "표 총액과 16만 바트 기준에서는 엠파글리플로진이 최적이다. 약제비가 별도라면 표준 치료가 최적이다. 진행확률을 28년으로 연장하면 음수가 된다."
+  }
+}

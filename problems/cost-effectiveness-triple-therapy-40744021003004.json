@@ -1,0 +1,146 @@
+{
+  "id": "cost-effectiveness-triple-therapy-40744021003004",
+  "title": "Cost-effectiveness of Triple Therapy vs. Biologic Treatment Sequence as First-line Therapy for Rheumatoid Arthritis Patients after Methotrexate Failure",
+  "title_ko": "류마티스 관절염의 세 약제 병용과 생물학적 제제 순서",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "SiNi Li et al. (2021), Cost-effectiveness of Triple Therapy vs. Biologic Treatment Sequence as First-line Therapy for Rheumatoid Arthritis Patients after Methotrexate Failure, Rheumatology and therapy",
+    "authors": [
+      "SiNi Li",
+      "JianHe Li",
+      "LiuBao Peng",
+      "YaMin Li",
+      "XiaoMin Wan"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s40744-021-00300-4",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s40744-021-00300-4",
+    "target_ref": "Rheumatology and therapy · PMID:33772743 · PMC8217385 · Utility equation, cost-effectiveness analysis, Table 2"
+  },
+  "biological_context": "A clinical trial (RACAT) reported the noninferiority of triple therapy compared to biologic agents (etanercept + methotrexate), and previous studies confirmed that biologic disease-modifying antirheumatic drugs (bDMARDs) are more expensive but less beneficial than triple therapy for patients with rheumatoid arthritis (RA) in whom methotrexate (MTX) fails. However, from the perspective of the Chinese healthcare system, the cost-effectiveness of triple…",
+  "biological_context_ko": "기준 세 쌍에서 30,950달러까지 병용의 순편익이 각각 8천 달러 이상 크다. 가격 25%에서는 두 쌍이 역전된다. 부록 두 곳의 산술 불일치를 확인했다.",
+  "mathematical_statement": "However, from the perspective of the Chinese healthcare system, the cost-effectiveness of triple therapy versus bDMARD treatment sequences as a first-line therapy for patients with RA is still unclear.",
+  "equations": [
+    "Utility와 표 2에서 U(h)=0.74−0.17h이다. 병용이 비용 d를 아끼며 효과 q>0을 잃으면 d−wq ≥ 0에서 병용이 유리하다."
+  ],
+  "open_question": "However, from the perspective of the Chinese healthcare system, the cost-effectiveness of triple therapy versus bDMARD treatment sequences as a first-line therapy for patients with RA is still unclear.",
+  "open_question_ko": "중국 류마티스 관절염 모형에서 세 약제 병용을 먼저 쓰는 순서와 생물학적 제제를 먼저 쓰는 순서 중 어느 쪽이 비용효과적인가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "첫 비교에서 비용만 보면 세 약제 병용이 더 저렴하다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ArthritisSixSequences.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ArthritisSixSequences.lean"
+    ],
+    "certificate_script": "certificates/cost-effectiveness-triple-therapy-40744021003004/verify.py",
+    "certificate_json": "certificates/cost-effectiveness-triple-therapy-40744021003004/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, from the perspective of the Chinese healthcare system, the cost-effectiveness of triple therapy versus bDMARD treatment sequences as a first-line therapy for patients with RA is still unclear.",
+      "label_ko": "중국 류마티스 관절염 모형에서 세 약제 병용을 먼저 쓰는 순서와 생물학적 제제를 먼저 쓰는 순서 중 어느 쪽이 비용효과적인가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800EAnalysis_v1.0.0.md",
+      "note": "기준 세 쌍에서 30,950달러까지 병용의 순편익이 각각 8천 달러 이상 크다. 가격 25%에서는 두 쌍이 역전된다. 부록 두 곳의 산술 불일치를 확인했다. 부록 표 2의 병용 비용 80% 행에서 증분 비용과 비율 중 어떤 입력을 고쳐야 하는지 원계산을 확인해야 한다. 두 해석은 30950에서 선택이 반대다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "부록 표 2의 병용 비용 80% 행에서 증분 비용과 비율 중 어떤 입력을 고쳐야 하는지 원계산을 확인해야 한다. 두 해석은 30950에서 선택이 반대다."
+    },
+    {
+      "id": "formal20261222T1800E",
+      "parent": "root",
+      "label": "ArthritisSixSequences",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ArthritisSixSequences.lean",
+      "note": "효용 환산, 두 효과 지표별 여섯 순서의 최적 구간, 32개 단일 변수 변경과 21개 추가 비교, 부록 반례와 수정식."
+    },
+    {
+      "id": "check20261222T1800E",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/cost-effectiveness-triple-therapy-40744021003004/verify.py",
+      "note": "기준 비용 및 두 효과의 증분비 여섯 개와 QALY 순편익, 교점 및 가장 불리한 반올림 조합."
+    },
+    {
+      "id": "analysis20261222T1800E",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800EAnalysis_v1.0.0.md",
+      "note": "기준 세 쌍에서 30,950달러까지 병용의 순편익이 각각 8천 달러 이상 크다. 가격 25%에서는 두 쌍이 역전된다. 부록 두 곳의 산술 불일치를 확인했다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1007/s40744-021-00300-4",
+    "upstream_url": "https://doi.org/10.1007/s40744-021-00300-4",
+    "note": "기준 세 쌍에서 30,950달러까지 병용의 순편익이 각각 8천 달러 이상 크다. 가격 25%에서는 두 쌍이 역전된다. 부록 두 곳의 산술 불일치를 확인했다. docs/TrackB20261222T1800EAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "SiNi Li et al. (2021), Cost-effectiveness of Triple Therapy vs. Biologic Treatment Sequence as First-line Therapy for Rheumatoid Arthritis Patients after Methotrexate Failure, Rheumatology and therapy",
+      "authors": [
+        "SiNi Li",
+        "JianHe Li",
+        "LiuBao Peng",
+        "YaMin Li",
+        "XiaoMin Wan"
+      ],
+      "year": 2021,
+      "doi": "10.1007/s40744-021-00300-4",
+      "arxiv": null,
+      "url": "https://doi.org/10.1007/s40744-021-00300-4",
+      "target_ref": "Rheumatology and therapy · PMID:33772743"
+    },
+    "original_question": "However, from the perspective of the Chinese healthcare system, the cost-effectiveness of triple therapy versus bDMARD treatment sequences as a first-line therapy for patients with RA is still unclear.",
+    "original_statement": "However, from the perspective of the Chinese healthcare system, the cost-effectiveness of triple therapy versus bDMARD treatment sequences as a first-line therapy for patients with RA is still unclear.",
+    "location": "PMC8217385 · Utility equation, cost-effectiveness analysis, Table 2",
+    "scope": "중국의 메토트렉세이트 실패 후 50년 모형에서 2차 선택별 세 전략 쌍과 전체 여섯 대안을 비교한다. 생존년 및 질보정생존년의 손실과 비용 절감을 구분한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8217385/",
+    "source_sha256": "3f3052166c17e64b624692c202a84c1cf60235ee6eb61c9dd184b7e0a4a3e51e",
+    "impact": {
+      "citations": 4,
+      "url": "https://europepmc.org/article/MED/33772743"
+    },
+    "analysis": "docs/TrackB20261222T1800EAnalysis_v1.0.0.md",
+    "remaining": "부록 표 2의 병용 비용 80% 행에서 증분 비용과 비율 중 어떤 입력을 고쳐야 하는지 원계산을 확인해야 한다. 두 해석은 30950에서 선택이 반대다.",
+    "formal_scope": "효용 환산, 두 효과 지표별 여섯 순서의 최적 구간, 32개 단일 변수 변경과 21개 추가 비교, 부록 반례와 수정식.",
+    "certificate_scope": "기준 비용 및 두 효과의 증분비 여섯 개와 QALY 순편익, 교점 및 가장 불리한 반올림 조합.",
+    "study_type": "보고된 기준 모형 및 가격 변경의 재검증이다. 충돌하는 입력은 두 경우로 분리했다.",
+    "reasoning": "기준 세 쌍에서 30,950달러까지 병용의 순편익이 각각 8천 달러 이상 크다. 가격 25%에서는 두 쌍이 역전된다. 부록 두 곳의 산술 불일치를 확인했다."
+  }
+}
