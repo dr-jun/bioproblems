@@ -1,0 +1,146 @@
+{
+  "id": "effective-dose-epidural-hydromorphone-2147jprs480917",
+  "title": "Effective Dose of Epidural Hydromorphone for Analgesia Following Caesarean Section in Using Modified Dixon Sequential Method",
+  "title_ko": "제왕절개 후 진통 반응식의 백분위 오류",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Qiao-Qiao Liu et al. (2024), Effective Dose of Epidural Hydromorphone for Analgesia Following Caesarean Section in Using Modified Dixon Sequential Method, Journal of pain research",
+    "authors": [
+      "Qiao-Qiao Liu",
+      "Mao Mao",
+      "Ning-Hua Lin",
+      "Chen-Yang Xu",
+      "Qian Li"
+    ],
+    "year": 2024,
+    "doi": "10.2147/JPR.S480917",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/JPR.S480917",
+    "target_ref": "Journal of pain research · PMID:39540032 · PMC11559227 · Results, Figs. 2–3, Discussion and Conclusion"
+  },
+  "biological_context": "A single dose of epidural hydromorphone has been suggested as an alternative method for providing analgesia after caesarean section (CS). Nevertheless, the optimal dosage of epidural hydromorphone for postoperative pain relief following CS has yet to be determined.",
+  "biological_context_ko": "원문 결과절의 1.105는 등재된 프로빗 식의 90% 지점이 될 수 없다. 그림 2에서 재적합하면 1.015로 반올림되어 토의와 결론에 부합한다. 적합도 검정의 P=1.629도 확률 범위를 벗어난다.",
+  "mathematical_statement": "Nevertheless, the optimal dosage of epidural hydromorphone for postoperative pain relief following CS has yet to be determined.",
+  "equations": [
+    "Results, Figs. 2–3. Probit(P)=−2.366+3.592d. Abstract and Results ED90=1.105, Discussion and Conclusion ED90=1.015."
+  ],
+  "open_question": "Nevertheless, the optimal dosage of epidural hydromorphone for postoperative pain relief following CS has yet to be determined.",
+  "open_question_ko": "제왕절개 후 경막외 진통 반응의 50%·90% 지점과 최적 용량에 관한 원문의 수치가 일치하는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "선형 예측식 x−0.658588에는 첫 계산 구간 내부의 영점이 존재한다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/EpiduralProbitCorrection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/EpiduralProbitCorrection.lean"
+    ],
+    "certificate_script": "certificates/effective-dose-epidural-hydromorphone-2147jprs480917/verify.py",
+    "certificate_json": "certificates/effective-dose-epidural-hydromorphone-2147jprs480917/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Nevertheless, the optimal dosage of epidural hydromorphone for postoperative pain relief following CS has yet to be determined.",
+      "label_ko": "제왕절개 후 경막외 진통 반응의 50%·90% 지점과 최적 용량에 관한 원문의 수치가 일치하는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+      "note": "원문 결과절의 1.105는 등재된 프로빗 식의 90% 지점이 될 수 없다. 그림 2에서 재적합하면 1.015로 반올림되어 토의와 결론에 부합한다. 적합도 검정의 P=1.629도 확률 범위를 벗어난다. 원래 검정 통계량과 자유도가 없어서 적합도 유의확률을 복원할 수 없다. 진통과 이상반응을 함께 최적화하는 기준 및 용량별 근거도 남는다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "원래 검정 통계량과 자유도가 없어서 적합도 유의확률을 복원할 수 없다. 진통과 이상반응을 함께 최적화하는 기준 및 용량별 근거도 남는다."
+    },
+    {
+      "id": "formal20261222T1800D",
+      "parent": "root",
+      "label": "EpiduralProbitCorrection",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/EpiduralProbitCorrection.lean",
+      "note": "계수 반올림을 허용한 1.105 반례와 보정 90% 구간, 중앙값의 유일한 해 및 1을 초과하는 유의확률의 불가능성을 증명했다."
+    },
+    {
+      "id": "check20261222T1800D",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/effective-dose-epidural-hydromorphone-2147jprs480917/verify.py",
+      "note": "그림 2의 29명과 인쇄 회귀식을 각각 역산했다. 1.105에서의 반응확률 및 50%·90%·95% 추정값을 구간으로 검증했다."
+    },
+    {
+      "id": "analysis20261222T1800D",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+      "note": "원문 결과절의 1.105는 등재된 프로빗 식의 90% 지점이 될 수 없다. 그림 2에서 재적합하면 1.015로 반올림되어 토의와 결론에 부합한다. 적합도 검정의 P=1.629도 확률 범위를 벗어난다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/JPR.S480917",
+    "upstream_url": "https://doi.org/10.2147/JPR.S480917",
+    "note": "원문 결과절의 1.105는 등재된 프로빗 식의 90% 지점이 될 수 없다. 그림 2에서 재적합하면 1.015로 반올림되어 토의와 결론에 부합한다. 적합도 검정의 P=1.629도 확률 범위를 벗어난다. docs/TrackB20261222T1800DAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Qiao-Qiao Liu et al. (2024), Effective Dose of Epidural Hydromorphone for Analgesia Following Caesarean Section in Using Modified Dixon Sequential Method, Journal of pain research",
+      "authors": [
+        "Qiao-Qiao Liu",
+        "Mao Mao",
+        "Ning-Hua Lin",
+        "Chen-Yang Xu",
+        "Qian Li"
+      ],
+      "year": 2024,
+      "doi": "10.2147/JPR.S480917",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/JPR.S480917",
+      "target_ref": "Journal of pain research · PMID:39540032"
+    },
+    "original_question": "Nevertheless, the optimal dosage of epidural hydromorphone for postoperative pain relief following CS has yet to be determined.",
+    "original_statement": "Nevertheless, the optimal dosage of epidural hydromorphone for postoperative pain relief following CS has yet to be determined.",
+    "location": "PMC11559227 · Results, Figs. 2–3, Discussion and Conclusion",
+    "scope": "29명의 순차 자료, 출판된 프로빗 회귀식과 본문 및 초록의 50%·90% 반응점, 적합도 검사의 유효 범위를 확인한다. 원래의 최적 용량 질문도 유지한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11559227/",
+    "source_sha256": "18d709fa34b771e6a4e2496fb029c161a37d6057a31a76aa55e96d115fae3a87",
+    "impact": {
+      "citations": 3,
+      "url": "https://europepmc.org/article/MED/39540032"
+    },
+    "analysis": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+    "remaining": "원래 검정 통계량과 자유도가 없어서 적합도 유의확률을 복원할 수 없다. 진통과 이상반응을 함께 최적화하는 기준 및 용량별 근거도 남는다.",
+    "formal_scope": "계수 반올림을 허용한 1.105 반례와 보정 90% 구간, 중앙값의 유일한 해 및 1을 초과하는 유의확률의 불가능성을 증명했다.",
+    "certificate_scope": "그림 2의 29명과 인쇄 회귀식을 각각 역산했다. 1.105에서의 반응확률 및 50%·90%·95% 추정값을 구간으로 검증했다.",
+    "study_type": "기존 수치의 오식 반례와 교정이다. 원래 최적성 명제의 완전 반증은 아니다.",
+    "reasoning": "원문 결과절의 1.105는 등재된 프로빗 식의 90% 지점이 될 수 없다. 그림 2에서 재적합하면 1.015로 반올림되어 토의와 결론에 부합한다. 적합도 검정의 P=1.629도 확률 범위를 벗어난다."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "sex-differences-remifentanil-requireme-s128710200951z",
+  "title": "Effect of sex differences in remifentanil requirements for inhibiting the response to a CO2 pneumoperitoneum during propofol anesthesia: an up-and-down sequential allocation trial",
+  "title_ko": "복강경 수술 중 심혈관 반응과 성별 반응점",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Chengwei Yang et al. (2020), Effect of sex differences in remifentanil requirements for inhibiting the response to a CO2 pneumoperitoneum during propofol anesthesia: an up-and-down sequential allocation trial, BMC anesthesiology",
+    "authors": [
+      "Chengwei Yang",
+      "Yuanyuan Feng",
+      "Sheng Wang",
+      "Mingming Han",
+      "Song Wang"
+    ],
+    "year": 2020,
+    "doi": "10.1186/s12871-020-0951-z",
+    "arxiv": null,
+    "url": "https://doi.org/10.1186/s12871-020-0951-z",
+    "target_ref": "BMC anesthesiology · PMID:32013877 · PMC6998344 · Dixon up-and-down rule, Figs. 1–2"
+  },
+  "biological_context": "A CO2 pneumoperitoneum during a laparoscopic procedure causes violent hemodynamic changes. However, the remifentanil required to inhibit the cardiovascular response to a CO2 pneumoperitoneum combined with propofol remains unknown.",
+  "biological_context_ko": "그림 1의 각 여섯 교차쌍에서 남성 평균은 5, 여성은 25/6 ng/mL다. 프로빗 EC50도 남성에서 더 높았다. 남성의 EC95는 그림을 다시 적합한 값 6.37과 보고값 6.19가 일치하지 않았다.",
+  "mathematical_statement": "However, the remifentanil required to inhibit the cardiovascular response to a CO2 pneumoperitoneum combined with propofol remains unknown.",
+  "equations": [
+    "Dixon rule and Figs. 1–2. Start 5, step 0.5. EC50 is the mean midpoint of the first six negative-to-positive pairs."
+  ],
+  "open_question": "However, the remifentanil required to inhibit the cardiovascular response to a CO2 pneumoperitoneum combined with propofol remains unknown.",
+  "open_question_ko": "복강경 수술에서 기복에 따른 심혈관 반응 억제에 필요한 레미펜타닐 반응점은 성별로 어떻게 다른가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "선형 예측식 x−5.160424는 계산 구간의 내부에 영점이 있다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PneumoperitoneumPairs.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PneumoperitoneumPairs.lean"
+    ],
+    "certificate_script": "certificates/sex-differences-remifentanil-requireme-s128710200951z/verify.py",
+    "certificate_json": "certificates/sex-differences-remifentanil-requireme-s128710200951z/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "However, the remifentanil required to inhibit the cardiovascular response to a CO2 pneumoperitoneum combined with propofol remains unknown.",
+      "label_ko": "복강경 수술에서 기복에 따른 심혈관 반응 억제에 필요한 레미펜타닐 반응점은 성별로 어떻게 다른가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+      "note": "그림 1의 각 여섯 교차쌍에서 남성 평균은 5, 여성은 25/6 ng/mL다. 프로빗 EC50도 남성에서 더 높았다. 남성의 EC95는 그림을 다시 적합한 값 6.37과 보고값 6.19가 일치하지 않았다. 남성 EC95를 산출한 원래 분석 집합·회귀 사양과 정확히 20%가 되는 관측의 처리 규칙이 필요하다. 공개 그림의 재구성만으로 두 수치의 차이 원인을 특정할 수 없다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "남성 EC95를 산출한 원래 분석 집합·회귀 사양과 정확히 20%가 되는 관측의 처리 규칙이 필요하다. 공개 그림의 재구성만으로 두 수치의 차이 원인을 특정할 수 없다."
+    },
+    {
+      "id": "formal20261222T1800D",
+      "parent": "root",
+      "label": "PneumoperitoneumPairs",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PneumoperitoneumPairs.lean",
+      "note": "두 군의 교차쌍 평균·표본분산, 반응점 대소 관계, 남성의 EC95 반올림 반례와 보정 범위, 20% 경계의 분류 공백을 증명했다."
+    },
+    {
+      "id": "check20261222T1800D",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/sex-differences-remifentanil-requireme-s128710200951z/verify.py",
+      "note": "두 군 44명의 관측 순서와 수준별 반응 빈도, 남녀 네 프로빗 반응점, 두 EC50의 독립군 왈드 근사를 확인했다."
+    },
+    {
+      "id": "analysis20261222T1800D",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+      "note": "그림 1의 각 여섯 교차쌍에서 남성 평균은 5, 여성은 25/6 ng/mL다. 프로빗 EC50도 남성에서 더 높았다. 남성의 EC95는 그림을 다시 적합한 값 6.37과 보고값 6.19가 일치하지 않았다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1186/s12871-020-0951-z",
+    "upstream_url": "https://doi.org/10.1186/s12871-020-0951-z",
+    "note": "그림 1의 각 여섯 교차쌍에서 남성 평균은 5, 여성은 25/6 ng/mL다. 프로빗 EC50도 남성에서 더 높았다. 남성의 EC95는 그림을 다시 적합한 값 6.37과 보고값 6.19가 일치하지 않았다. docs/TrackB20261222T1800DAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Chengwei Yang et al. (2020), Effect of sex differences in remifentanil requirements for inhibiting the response to a CO2 pneumoperitoneum during propofol anesthesia: an up-and-down sequential allocation trial, BMC anesthesiology",
+      "authors": [
+        "Chengwei Yang",
+        "Yuanyuan Feng",
+        "Sheng Wang",
+        "Mingming Han",
+        "Song Wang"
+      ],
+      "year": 2020,
+      "doi": "10.1186/s12871-020-0951-z",
+      "arxiv": null,
+      "url": "https://doi.org/10.1186/s12871-020-0951-z",
+      "target_ref": "BMC anesthesiology · PMID:32013877"
+    },
+    "original_question": "However, the remifentanil required to inhibit the cardiovascular response to a CO2 pneumoperitoneum combined with propofol remains unknown.",
+    "original_statement": "However, the remifentanil required to inhibit the cardiovascular response to a CO2 pneumoperitoneum combined with propofol remains unknown.",
+    "location": "PMC6998344 · Dixon up-and-down rule, Figs. 1–2",
+    "scope": "남녀 각 22명 자료에서 교차쌍 중점 여섯 개의 평균과 편차, 반응 부호와 다음 수준의 변화, 프로빗 EC50과 EC95를 대조한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6998344/",
+    "source_sha256": "9cd94d8b03f4a9299df289ca08a63a30da898c380e01bb6336dddf3c3663e1b2",
+    "impact": {
+      "citations": 7,
+      "url": "https://europepmc.org/article/MED/32013877"
+    },
+    "analysis": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+    "remaining": "남성 EC95를 산출한 원래 분석 집합·회귀 사양과 정확히 20%가 되는 관측의 처리 규칙이 필요하다. 공개 그림의 재구성만으로 두 수치의 차이 원인을 특정할 수 없다.",
+    "formal_scope": "두 군의 교차쌍 평균·표본분산, 반응점 대소 관계, 남성의 EC95 반올림 반례와 보정 범위, 20% 경계의 분류 공백을 증명했다.",
+    "certificate_scope": "두 군 44명의 관측 순서와 수준별 반응 빈도, 남녀 네 프로빗 반응점, 두 EC50의 독립군 왈드 근사를 확인했다.",
+    "study_type": "기존 성별 차이와 교차쌍 추정량을 재검증했다. 그림에 근거한 프로빗 보정은 명시한 모형을 전제로 한다.",
+    "reasoning": "그림 1의 각 여섯 교차쌍에서 남성 평균은 5, 여성은 25/6 ng/mL다. 프로빗 EC50도 남성에서 더 높았다. 남성의 EC95는 그림을 다시 적합한 값 6.37과 보고값 6.19가 일치하지 않았다."
+  }
+}

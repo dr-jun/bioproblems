@@ -1,0 +1,146 @@
+{
+  "id": "preoperative-anxiety-impact-median-147dddts482019",
+  "title": "Preoperative Anxiety's Impact on the Median Effective Dose of Esketamine for Alleviating Propofol Injection Pain in Patients Undergoing Painless abortion: A Randomized, Double-Blind, Controlled Trial",
+  "title_ko": "시술 전 불안과 주사 통증 억제 반응",
+  "discipline": "clinical",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Yanping Shen et al. (2024), Preoperative Anxiety's Impact on the Median Effective Dose of Esketamine for Alleviating Propofol Injection Pain in Patients Undergoing Painless abortion: A Randomized, Double-Blind, Controlled Trial, Drug design",
+    "authors": [
+      "Yanping Shen",
+      "Lijun Yin",
+      "Binnan Hu",
+      "Yilun Xia",
+      "Liangguang Zhang"
+    ],
+    "year": 2024,
+    "doi": "10.2147/DDDT.S482019",
+    "arxiv": null,
+    "url": "https://doi.org/10.2147/DDDT.S482019",
+    "target_ref": "Drug design, development and therapy · PMID:39670280 · PMC11635161 · Methods, Table 2 and Fig. 2"
+  },
+  "biological_context": "Propofol injection pain (PIP) is a frequent adverse effect during anesthesia induction, impacting patient comfort and satisfaction. Esketamine has been shown to alleviate PIP, but the optimal dose, especially in relation to preoperative anxiety levels, remains unclear.",
+  "biological_context_ko": "표 2의 점수 0~1을 통증 억제로 정의하면 불안군의 ED50 추정치가 더 크다. 본문의 0.018은 재계산한 차이에 가깝고 두 양의 ED50의 비로는 성립하지 않는다.",
+  "mathematical_statement": "Esketamine has been shown to alleviate PIP, but the optimal dose, especially in relation to preoperative anxiety levels, remains unclear.",
+  "equations": [
+    "Table 2, Methods and Fig. 2. Negative pain response = Ambesh 0 or 1. Counts across 0.10,0.12,0.14,0.17,0.20 are (5,9,11,13,15) and (3,6,9,12,14), each out of 15."
+  ],
+  "open_question": "Esketamine has been shown to alleviate PIP, but the optimal dose, especially in relation to preoperative anxiety levels, remains unclear.",
+  "open_question_ko": "시술 전 불안 수준에 따라 주사 통증을 억제하는 에스케타민의 반응점과 최적 용량이 어떻게 달라지는가?",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "비교용 선형 예측식 x−0.142231은 기울기가 양수이고 첫 분석 구간 안에 영점이 있다."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AnxietyPainProbit.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AnxietyPainProbit.lean"
+    ],
+    "certificate_script": "certificates/preoperative-anxiety-impact-median-147dddts482019/verify.py",
+    "certificate_json": "certificates/preoperative-anxiety-impact-median-147dddts482019/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Esketamine has been shown to alleviate PIP, but the optimal dose, especially in relation to preoperative anxiety levels, remains unclear.",
+      "label_ko": "시술 전 불안 수준에 따라 주사 통증을 억제하는 에스케타민의 반응점과 최적 용량이 어떻게 달라지는가?",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+      "note": "표 2의 점수 0~1을 통증 억제로 정의하면 불안군의 ED50 추정치가 더 크다. 본문의 0.018은 재계산한 차이에 가깝고 두 양의 ED50의 비로는 성립하지 않는다. 표 2와 원문의 비율 및 유의성 해석이 일치하려면 실제 회귀에 투입한 용량과 통증 코딩, 비교 통계량이 필요하다. 효능과 이상반응을 함께 고려하는 최적성도 확정되지 않았다."
+    },
+    {
+      "id": "remaining",
+      "parent": "root",
+      "label": "Remaining scope",
+      "label_ko": "문제 분해 (로드맵)",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "표 2와 원문의 비율 및 유의성 해석이 일치하려면 실제 회귀에 투입한 용량과 통증 코딩, 비교 통계량이 필요하다. 효능과 이상반응을 함께 고려하는 최적성도 확정되지 않았다."
+    },
+    {
+      "id": "formal20261222T1800D",
+      "parent": "root",
+      "label": "AnxietyPainProbit",
+      "label_ko": "형식증명 (Lean 4)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AnxietyPainProbit.lean",
+      "note": "표시값과 반올림 범위에서 비의 반례와 보정값, 실제 용량 간격의 비, 호전 및 무통 두 기준의 추정점 순서와 차이 경계를 증명했다."
+    },
+    {
+      "id": "check20261222T1800D",
+      "parent": "root",
+      "label": "Symbolic checks",
+      "label_ko": "수치·기호 검증 (SymPy)",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/preoperative-anxiety-impact-median-147dddts482019/verify.py",
+      "note": "표 2의 150명을 이용해 원래 반응 정의와 무통만 인정한 대안을 독립적으로 추정했다. 각 군의 ED50·ED95와 두 층 차이의 왈드 근사를 검사했다."
+    },
+    {
+      "id": "analysis20261222T1800D",
+      "parent": "root",
+      "label": "Mathematical argument",
+      "label_ko": "별도 수학 논증",
+      "status": "verified",
+      "tier": "L3-reduction",
+      "artifact": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+      "note": "표 2의 점수 0~1을 통증 억제로 정의하면 불안군의 ED50 추정치가 더 크다. 본문의 0.018은 재계산한 차이에 가깝고 두 양의 ED50의 비로는 성립하지 않는다."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    }
+  ],
+  "provenance": {
+    "kind": "independent_verification",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.2147/DDDT.S482019",
+    "upstream_url": "https://doi.org/10.2147/DDDT.S482019",
+    "note": "표 2의 점수 0~1을 통증 억제로 정의하면 불안군의 ED50 추정치가 더 크다. 본문의 0.018은 재계산한 차이에 가깝고 두 양의 ED50의 비로는 성립하지 않는다. docs/TrackB20261222T1800DAnalysis_v1.0.0.md"
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-22",
+  "scope_audit": {
+    "original_source": {
+      "citation": "Yanping Shen et al. (2024), Preoperative Anxiety's Impact on the Median Effective Dose of Esketamine for Alleviating Propofol Injection Pain in Patients Undergoing Painless abortion: A Randomized, Double-Blind, Controlled Trial, Drug design",
+      "authors": [
+        "Yanping Shen",
+        "Lijun Yin",
+        "Binnan Hu",
+        "Yilun Xia",
+        "Liangguang Zhang"
+      ],
+      "year": 2024,
+      "doi": "10.2147/DDDT.S482019",
+      "arxiv": null,
+      "url": "https://doi.org/10.2147/DDDT.S482019",
+      "target_ref": "Drug design, development and therapy · PMID:39670280"
+    },
+    "original_question": "Esketamine has been shown to alleviate PIP, but the optimal dose, especially in relation to preoperative anxiety levels, remains unclear.",
+    "original_statement": "Esketamine has been shown to alleviate PIP, but the optimal dose, especially in relation to preoperative anxiety levels, remains unclear.",
+    "location": "PMC11635161 · Methods, Table 2 and Fig. 2",
+    "scope": "불안 유무별 75명의 다섯 용량·통증 4단계 빈도를 사용한다. 통증 완화의 정의, 두 군의 ED50과 ED95 및 차이와 비의 구분을 검토한다.",
+    "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635161/",
+    "source_sha256": "ba62443084860929cec2389303db257de48d76abd622638ba5d8ace93326fd4e",
+    "impact": {
+      "citations": 8,
+      "url": "https://europepmc.org/article/MED/39670280"
+    },
+    "analysis": "docs/TrackB20261222T1800DAnalysis_v1.0.0.md",
+    "remaining": "표 2와 원문의 비율 및 유의성 해석이 일치하려면 실제 회귀에 투입한 용량과 통증 코딩, 비교 통계량이 필요하다. 효능과 이상반응을 함께 고려하는 최적성도 확정되지 않았다.",
+    "formal_scope": "표시값과 반올림 범위에서 비의 반례와 보정값, 실제 용량 간격의 비, 호전 및 무통 두 기준의 추정점 순서와 차이 경계를 증명했다.",
+    "certificate_scope": "표 2의 150명을 이용해 원래 반응 정의와 무통만 인정한 대안을 독립적으로 추정했다. 각 군의 ED50·ED95와 두 층 차이의 왈드 근사를 검사했다.",
+    "study_type": "표의 집계값에 조건을 둔 회귀 재분석이다. 원문의 권장량 질문은 부분 해결로 남겼다.",
+    "reasoning": "표 2의 점수 0~1을 통증 억제로 정의하면 불안군의 ED50 추정치가 더 크다. 본문의 0.018은 재계산한 차이에 가깝고 두 양의 ED50의 비로는 성립하지 않는다."
+  }
+}
