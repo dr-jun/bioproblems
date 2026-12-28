@@ -1,0 +1,108 @@
+{
+  "id": "interpretable-drug-synergy-prediction-graph-210507082",
+  "title": "Interpretable Drug Synergy Prediction with Graph Neural Networks for Human-AI Collaboration in Healthcare",
+  "title_ko": "[약리] 인간-AI 협업을 위한 해석 가능 그래프 신경망(IDSP) 항암 약물 시너지 예측: 어텐션 엣지 가중치 정규화·집계 상계, S_N 순열 등변성 및 3-홉 국소성 정리, 대칭 쌍선형 디코더(D^T D) PSD 자기쌍 제약, 표 1-2/FWER 감사 및 원논문 4개 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Zehao Dong, Heming Zhang, Yixin Chen & Fuhai Li (2021), Interpretable Drug Synergy Prediction with Graph Neural Networks for Human-AI Collaboration in Healthcare, arXiv:2105.07082",
+    "authors": [
+      "Zehao Dong",
+      "Heming Zhang",
+      "Yixin Chen",
+      "Fuhai Li"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2105.07082",
+    "url": "https://arxiv.org/abs/2105.07082",
+    "target_ref": "arXiv:2105.07082 · Sec. 3-4, Eqs. (1)-(5), Tables 1-2"
+  },
+  "biological_context": "Combinatorial anticancer therapy seeks synergistic drug pairs that overcome monotherapy resistance across heterogeneous tumor cell lines, yet black-box chemical-concatenation models cannot reveal signaling-pathway mechanisms of synergy (MoS) or generalize inductively to unseen genes. Dong, Zhang, Chen & Li (2021, arXiv:2105.07082) introduce IDSP (Interpretable Deep Signaling Pathways), an inductive multi-relational graph neural network combining 46 KEGG cancer signaling pathways (45 signaling + cell cycle, 1,634 genes) and DrugBank target edges for 21 FDA-approved NCI ALMANAC drugs. Using an attention-based edge weight-learning machine (Eqs. 1-2), 3 relational MPNN/R-GCN layers (Eqs. 2-3), and a symmetric bilinear factorization synergy decoder (Eq. 5), IDSP achieves transductive Pearson r = 0.64 without drug chemical descriptors and inductive r = 0.59 with 10% unseen genes while surfacing cell-line-specific core pathway subgraphs (T-47D vs NCI-H460).",
+  "biological_context_ko": "항암 병용요법에서는 종양 세포주별 약물 내성을 극복하는 시너지 약물 조합을 발굴해야 하지만, 화학 구조와 오믹스를 단순 연결하는 블랙박스 딥러닝 모델은 신호전달경로 기반 시너지 기전(MoS)을 설명하지 못하고 미관측 유전자에 대한 귀납적 일반화가 어렵습니다. Dong, Zhang, Chen & Li(2021, arXiv:2105.07082)는 46개 KEGG 핵심 암 신호전달경로(45개 경로 + 세포주기, 1,634개 유전자)와 NCI ALMANAC 21종 FDA 승인 약물의 DrugBank 표적 간선을 통합한 귀납적 다중관계 그래프 신경망(IDSP)을 제안했습니다. 어텐션 기반 엣지 가중치 학습기(식 1-2), 3층 R-GCN/MPNN 메시지 전달(식 2-3), 대칭 쌍선형 인수분해 디코더(식 5)를 통해 화학 구조 입력 없이도 전이 Pearson r = 0.64, 10% 미관측 유전자 귀납 r = 0.59를 달성하고 T-47D·NCI-H460 세포주별 핵심 신호 하위그래프를 추출했습니다.",
+  "mathematical_statement": "For the IDSP/IDWSP inductive multi-relational GNN drug-synergy architecture of Dong et al. (2021, arXiv:2105.07082, Eqs. 1-5, Tables 1-2): (1) **Attention Edge-Weight Machine & Max-Normalization (`Eqs. 1-2`)**: prove ReLU nonnegativity & positive homogeneity, exact `[0, 1]` range, attainment `1` at argmax, positive scale invariance of `maxNormWeight`, and convex-hull norm bound `|weightedNbrAgg nbrs w h| <= M`; (2) **`S_N` Permutation Equivariance & Exact `L`-Hop Locality (`Sec. 3.2, 4.4`)**: prove exact node-permutation equivariance of `gnnLayer`, exact inductive `L`-hop locality (`agreeWithin adj k j x y -> (gnnLayer)^[k] x j = (gnnLayer)^[k] y j`), and an explicit 4-node path `0-1-2-3` witness proving exact dependence on 3-hop frontier node `3` at `L = 3` (`1 != 0`); (3) **Symmetric Bilinear Decoder & PSD Self-Pair Obstruction (`Eq. 5`)**: prove exact equivalence `x_A^T (D^T D) x_B = <D x_A, D x_B>`, exact drug-order symmetry `Score(x_A, x_B) = Score(x_B, x_A)`, Cauchy-Schwarz bound, and the **structural PSD obstruction** `Score(x, x) = ||D x||_2^2 >= 0` proving `D^T D` can never represent antagonistic (`< 0`) identical-embedding drug pairs; (4) **Tables 1-2 Benchmark & Multiple-Testing FWER Audit (`Sec. 4.1-4.3`)**: verify strict 7-model Pearson ordering in Table 1, exact Table 2 inductive MSE increase `471/4085` (`+11.53%`) and RMSE brackets `(6.39, 6.40)` vs `(6.74, 6.75)`, and Welch uncorrected multiple-testing FWER inflation (`> 0.77` over 29 1-hop tests and `> 0.999999999` over 546 2-hop tests); (5) **Verbatim Published Errata Audit (`arXiv:2105.07082`)**: prove **Erratum 1** (`Sec. 3.1, Eq. 1`: `concat(h_i, h_i)` self-concatenation makes edge weight identically independent of destination node `j`), **Erratum 2** (`Sec. 4.3` vs `Table 1`: exact Pearson margins over ElasticNet `0.20` and MLP `0.21` exceed stated `0.17`), **Erratum 3** (`Sec. 4.4`: claiming 3-layer prediction depends only on nodes with shortest path `< 3` drops the provably active distance-3 frontier), and **Erratum 4** (`Sec. 4.2, 4.4`: `t value > 0.05` vs `p < 0.05` & swapped subheadings, duplicate `HRAS` in T-47D 7-item list yielding `6 != 7` unique genes, plus duplicate Sec. `3.1`, duplicate Eq. `(2)`, skipped Eq. `(4)`, and `IDSP/IDWSP` collision).",
+  "equations": [
+    "v_{i,j} = e_{i,j} / max_{k in N_r(j)} e_{k,j} in [0, 1],   |weightedNbrAgg(N, w, h)| <= max_{i in N} |h_i|",
+    "Score(x_A, x_B) = x_A^T D^T D x_B = Score(x_B, x_A),   Score(x, x) = ||D x||_2^2 >= 0",
+    "(gnnLayer(path4, +))^[3] (![0, 0, 0, 1]) 0 = 1 != 0   (3-hop frontier active at L = 3)",
+    "FWER(0.05, 29) = 1 - 0.95^29 > 0.77,   FWER(0.05, 546) = 1 - 0.95^546 > 0.999999999"
+  ],
+  "open_question": "Replacing the positive-semidefinite bilinear decoder D^T D with an indefinite symmetric form (e.g., x_A^T (D_+^T D_+ - D_-^T D_-) x_B) capable of modeling both synergy (> 0) and antagonism (< 0) for structurally or functionally redundant drug pairs, preventing 0/0 max-normalization singularities when all ReLU attention weights vanish, integrating dose-response concentration matrices beyond averaged NCI ALMANAC combo-scores, and prospectively validating inferred signaling subgraphs with FDR-controlled causal perturbations remain open.",
+  "open_question_ko": "동일·중복 기전 약물쌍의 길항작용(< 0)을 표현하지 못하는 양의 준정부호 디코더 D^T D를 부정호 대칭 쌍선형 형식(D_+^T D_+ - D_-^T D_-)으로 일반화하는 문제, 모든 ReLU 어텐션이 0일 때의 0/0 정규화 특이점을 해소하는 문제, 평균 콤보 점수를 넘어 용량-반응 행렬 전체를 예측하는 문제, 그리고 추출된 신호 하위그래프를 FDR 통제 인과 섭동 실험으로 전향적 검증하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Dong et al. (2021) witness (`witnessDong2021`, `nonvacuous`) in Lean 4 and SymPy+NumPy (`90b9eab96c2c`): `46 = 45 + 1` KEGG pathways, `1,634` genes, `21` drugs (`210` unordered pairs), `S_N` equivariance error `< 1e-14`, 4-node path exact 3-hop witness (`1 != 0`), FWER `0.7741` (29 tests) and `> 0.999999999` (546 tests), and all verbatim errata (`concat(h_i, h_i)`, `0.20/0.21 != 0.17`, `< 3` vs `<= 3`, and duplicate `HRAS` `6 != 7`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InterpretableDrugSynergyGNN.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InterpretableDrugSynergyGNN.lean"
+    ],
+    "certificate_script": "certificates/interpretable-drug-synergy-prediction-graph-210507082/verify.py",
+    "certificate_json": "certificates/interpretable-drug-synergy-prediction-graph-210507082/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "IDSP inductive GNN drug-synergy prediction: attention normalization, S_N equivariance & L-hop locality, symmetric bilinear PSD obstruction, Tables 1-2 & FWER audit, and 4 verbatim errata",
+      "label_ko": "IDSP 귀납적 GNN 약물 시너지 예측: 어텐션 정규화, S_N 등변성·L-홉 국소성, 대칭 쌍선형 PSD 제약, 표 1-2·FWER 감사 및 4개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and verbatim errata from arXiv:2105.07082 are formally proved in Lean 4 and verified in SymPy+NumPy; indefinite synergy/antagonism decoders and dose-surface modeling remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 IDSP GNN drug-synergy suites and verbatim published errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 IDSP GNN 약물 시너지 정리군 및 원논문 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InterpretableDrugSynergyGNN.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of all 5 IDSP GNN suites, permutation equivariance, 3-hop witness, FWER, and verbatim errata",
+      "label_ko": "5개 IDSP GNN 정리군, 순열 등변성, 3-홉 반례, FWER 및 원논문 오류 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/interpretable-drug-synergy-prediction-graph-210507082/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 90b9eab96c2c)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Indefinite symmetric synergy/antagonism decoders, zero-activation normalization stabilization, and dose-response surface modeling",
+      "label_ko": "부정호 대칭 시너지/길항 디코더, 영활성 정규화 안정화 및 용량-반응 곡면 모델링",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-combination discovery and interpretable GNN design challenges from Dong et al. (2021)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2105.07082",
+    "upstream_url": "https://arxiv.org/abs/2105.07082",
+    "note": "Original BioProblems formalization and verbatim audit of Dong, Zhang, Chen & Li (2021, arXiv:2105.07082) documenting verbatim published errata: (1) Sec. 3.1 Eq. (1) prints concat(h_i, h_i) instead of concat(h_i, h_j), making edge scores independent of destination node j; (2) Sec. 4.3 claims Pearson gain ~0.17 over ElasticNet and MLP vs exact Table 1 margins 0.20 and 0.21; (3) Sec. 4.4 states 3-layer prediction depends only on shortest path < 3, dropping the provably active distance-3 frontier; (4) Sec. 4.2 writes 't value larger than 0.05' instead of p < 0.05 and swaps 'Gene-gene' / 'Drug-gene' subheadings, Sec. 4.4 lists HRAS twice in 7-gene T-47D set (6 unique), alongside duplicate Sec. 3.1, duplicate Eq. (2), skipped Eq. (4), and IDSP/IDWSP collision."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "bayesian-inference-dynamic-prediction-multiv-i101002sim9214",
+  "title": "Bayesian Inference and Dynamic Prediction of Multivariate Joint Model with Functional Data: An Application to Alzheimer's Disease",
+  "title_ko": "[뇌과학] 알츠하이머병 종단 인지점수·전뇌 MRI 함수형 데이터를 결합한 베이지안 다변량 결합모형(MJM-FD) 및 동적 예측: 카르후넨-뢰브/B-스플라인 투영·공유 랜덤효과 PSD 공분산·동적 조건부 생존 반군·시간의존 ROC/Brier 점수·ADNI 표 1-5 감사 및 원논문 4개 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Haotian Zou, Kan Li, Donglin Zeng & Sheng Luo (2021), Bayesian Inference and Dynamic Prediction of Multivariate Joint Model with Functional Data: An Application to Alzheimer's Disease, Statistics in Medicine 40(30), 6855-6872, doi:10.1002/sim.9214 (PMID:34649301, PMCID:PMC8671252)",
+    "authors": [
+      "Haotian Zou",
+      "Kan Li",
+      "Donglin Zeng",
+      "Sheng Luo"
+    ],
+    "year": 2021,
+    "doi": "10.1002/sim.9214",
+    "pmid": "34649301",
+    "pmcid": "PMC8671252",
+    "arxiv": null,
+    "url": "https://doi.org/10.1002/sim.9214",
+    "target_ref": "Statistics in Medicine 40(30):6855-6872 · PMID:34649301 · PMCID:PMC8671252 · Eqs. (1)-(4), Tables 1-5"
+  },
+  "biological_context": "Mild cognitive impairment (MCI) carries high heterogeneous risk of progression to Alzheimer's disease (AD) dementia (33.6% 5-year conversion in meta-analyses), necessitating joint dynamic prognosis across multiple cognitive scales and high-dimensional whole-brain structural MRI (sMRI) atrophy patterns. Zou, Li, Zeng & Luo (2021, Statistics in Medicine 40(30):6855-6872, DOI:10.1002/sim.9214, PMID:34649301, PMCID:PMC8671252) formulate a Bayesian Multivariate Joint Model with Functional Data (MJM-FD) applied to 742 ADNI MCI participants (3,826 longitudinal visits from 2,253 total ADNI subjects) jointly modeling three skewed longitudinal scores (MMSE, CDR-SB, WMS-LM), whole-brain FDR-screened sMRI functional predictors (324, 69, 1,387, and 972 informative voxels from 1,843,303 Eve-template voxels reduced via FPCA and cubic B-splines), and time to dementia conversion via shared random intercepts/slopes and a piecewise-constant proportional-hazards survival submodel estimated via Stan NUTS.",
+  "biological_context_ko": "경도인지장애(MCI) 환자의 알츠하이머병(AD) 치매 전환 위험은 매우 이질적이며(메타분석 5년 전환율 33.6%), 다중 종단 인지검사(MMSE, CDR-SB, WMS-LM)와 고차원 전뇌 구조 MRI(sMRI) 위축 정보를 통합한 개인 맞춤형 동적 예후 예측이 핵심 과제입니다. Zou, Li, Zeng & Luo(2021, Statistics in Medicine 40(30):6855-6872, DOI:10.1002/sim.9214, PMID:34649301, PMCID:PMC8671252)는 ADNI 전체 2,253명 중 742명 MCI 환자(3,826회 종단 방문)를 대상으로 FDR 선별 전뇌 복셀(MMSE 324, CDR-SB 69, WMS-LM 1,387, 생존 972개)에 함수형 주성분분석(FPCA)과 3차 B-스플라인을 결합하고, 공유 랜덤 절편·기울기 및 구간 상수 기저위험 비례위험 생존모형을 Stan NUTS로 추정하는 베이지안 다변량 함수형 결합모형(MJM-FD)을 제안했습니다.",
+  "mathematical_statement": "For the Bayesian Multivariate Joint Model with Functional Data (MJM-FD) of Zou et al. (2021, Statistics in Medicine 40(30):6855-6872, PMC8671252, Eqs. 1-4, Tables 1-5): (1) **Karhunen-Loeve / B-Spline Functional Projection & Shared Random-Effects Covariance (`Eqs. 1-2`, `Sec. 3.2`)**: prove exact linearity of `functionalProjection` in the B-spline coefficient vector `b`, monotonicity and `[0, 1]` bounds of `PVE(k)`, exact symmetry and sum-of-squares positive semidefiniteness of `sharedRandomCov` for `|rho| <= 1`, strict positive definiteness `bivCovDet > 0 <-> |rho| < 1` (`det = 21/400` in Setting 1), and nonnegativity/monotonicity of linear time splines `(t - tau)_+`; (2) **Proportional-Hazards Dynamic Survival & Semigroup Factorization (`Eqs. 3, 8`)**: prove exact `HasDerivAt` of closed-form piecewise-constant cumulative hazard `cumHazardAffine` matching `affineHazard` for both `eta1 = 0` and `eta1 != 0`, exact Chapman-Kolmogorov semigroup factorization `P(T > T2 | T > T0) = P(T > T1 | T > T0) P(T > T2 | T > T1) in (0, 1]`, and strict convexity `1 + alpha < exp(alpha)` for all `alpha != 0`; (3) **Time-Dependent ROC & Proper Brier Score Geometry (`Sec. 3.4`)**: prove `[0, 1]` range and cutoff monotonicity of weighted time-dependent sensitivity/specificity and exact proper-scoring decomposition `expectedBrier q p = q(1 - q) + (p - q)^2` with unique minimum at `p = q` and random-guess benchmark `1/4`; (4) **ADNI Cohort & Tables 1 & 3 Audit**: verify the exact `815 + 1018 + 390 + 30 = 2,253` ADNI partition, strict Table 1 LOOIC/WAIC dominance of `MJM-FD` over all 5 baselines, and Table 3 AUC dominance across all 6 horizons (`BS` on 5 of 6); (5) **Verbatim Published Errata Audit (`PMC8671252.xml`)**: prove **Erratum 1** (`Table 2` vs `P37`: `alpha(WMS-LM)` printed as positive `+0.162` with inverted 95% CI `[0.248, 0.075]`), **Erratum 2** (`P36` vs `Table 2`: `v_30 = 5.573` falls strictly outside copy-pasted `delta_2` CI `[6.288, 9.933]`, whereas Table 2 gives `[4.398, 6.936]`), **Erratum 3** (`P37` & `P32`: additive log-hazard increments `0.285, 0.300, -0.162` vs true multiplicative hazard ratios `exp(0.285) > 1.329`, `exp(0.300) > 1.349`, `exp(-0.162) > 0.850`, plus APOE-e4 percentages summing to `99.9%`), and **Erratum 4** (`P40` vs `Table 3`: `HM BS = 0.054 < 0.055 = MJM-FD BS` at `(t=1.0, dt=0.25)`, plus `P42` vs `Table 4` `beta_132 = -0.8 != +0.8` and `P47` vs `Table 5` `(1.5, 2, 2.5)` vs `(1.0, 1.5, 2.0)`).",
+  "equations": [
+    "m_ij(t) = beta_0j + x_ijk' beta_j + int_S g_{i,j}(s) B_j(s) ds + v_j0 u_i0 + v_j1 t u_i1",
+    "h_i(t) = h_0(t) exp(w_i' gamma + int_S g_{i,w}(s) B_w(s) ds + sum_j alpha_j m_ij(t))",
+    "P(T_M > T_1 | T_M > T_0, u_M) = exp(-int_{T_0}^{T_1} h_M(t) dt),   H(T_0, T_2) = H(T_0, T_1) + H(T_1, T_2)",
+    "BS(q, p) = q(1 - p)^2 + (1 - q)p^2 = q(1 - q) + (p - q)^2 >= q(1 - q),   BS(q, 1/2) = 1/4"
+  ],
+  "open_question": "Extending baseline-only functional sMRI predictors in MJM-FD to full 2D spatiotemporal longitudinal MRI surfaces B_j(s, t), replacing two-stage ad-hoc FDR voxel screening with unified Bayesian soft-thresholded Gaussian-process spatial variable selection, incorporating multi-locus polygenic risk scores alongside APOE-e4, and accounting for semi-competing death risk in ADNI dementia progression remain open.",
+  "open_question_ko": "기저 시점 단일 sMRI 함수형 예측변수를 2차원 시공간 종단 MRI 표면 B_j(s, t)로 확장하는 문제, 2단계 임시 FDR 복셀 선별을 통합 베이지안 소프트-임계 가우시안 과정 공간 변수선택으로 대체하는 문제, APOE-e4 외 다유전자 위험점수(PRS)를 결합하는 문제, 그리고 ADNI 치매 전환 분석에서 사망이라는 반경쟁위험(semi-competing risk)을 반영하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete ADNI and simulation witnesses (`witnessZou2021`, `nonvacuous`) in Lean 4 and SymPy+NumPy (`227e30e93047`): `2,253` total ADNI subjects (`815+1018+390+30`), Setting 1 covariance determinant `21/400 > 0` (`rho = 0.4`), Table 1 strict LOOIC (`37875.4`) and WAIC (`37395.3`) dominance, and all 4 verbatim errata (`Table 2` `alpha(WMS-LM)` inverted CI `[0.248, 0.075]`, `P36` `v_30 = 5.573 < 6.288`, `exp(0.285) = 1.3298` vs `28.5%`, and `Table 3` `BS 0.055 > 0.054`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerMultivariateFunctionalJoint.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerMultivariateFunctionalJoint.lean"
+    ],
+    "certificate_script": "certificates/bayesian-inference-dynamic-prediction-multiv-i101002sim9214/verify.py",
+    "certificate_json": "certificates/bayesian-inference-dynamic-prediction-multiv-i101002sim9214/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bayesian MJM-FD functional joint model in Alzheimer's disease: KL/B-spline projection, shared random-effect covariance, dynamic conditional survival semigroup, tdROC/Brier geometry, ADNI Tables 1-5 & 4 verbatim errata",
+      "label_ko": "알츠하이머병 베이지안 다변량 함수형 결합모형(MJM-FD): KL/B-스플라인 투영, 공유 랜덤효과 공분산, 동적 조건부 생존 반군, tdROC/Brier 기하, ADNI 표 1-5 및 4개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 4 verbatim published errata from PMC8671252.xml are formally proved in Lean 4 and verified in SymPy+NumPy; 2D longitudinal MRI surfaces and semi-competing mortality risk remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 MJM-FD theorem suites and 4 verbatim published errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 MJM-FD 정리군 및 원논문 4개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerMultivariateFunctionalJoint.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of all 5 MJM-FD suites, ADNI Tables 1-5, and 4 verbatim errata",
+      "label_ko": "5개 정리군, ADNI 표 1-5 및 4개 원논문 오류에 대한 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/bayesian-inference-dynamic-prediction-multiv-i101002sim9214/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 227e30e93047)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "2D spatiotemporal longitudinal MRI functional joint modeling, Bayesian spatial voxel selection, and semi-competing mortality risk",
+      "label_ko": "2차원 시공간 종단 MRI 함수형 결합모형, 통합 베이지안 공간 복셀 선별 및 반경쟁 사망 위험 모형화",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open biostatistical and Alzheimer's neuroimaging prognosis problems from Section 6 of Zou et al. (2021)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8671252",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8671252/",
+    "note": "Original BioProblems formalization and verbatim audit of Zou et al. (2021, Statistics in Medicine 40(30):6855-6872, PMC8671252.xml) documenting 4 verbatim published errata: (1) Table 2 prints alpha(WMS-LM) as +0.162 with inverted 95% CI [0.248, 0.075] contradicting P37 [-0.248, -0.075]; (2) P36 pairs v_30 = 5.573 with copy-pasted delta_2 CI [6.288, 9.933] excluding its own mean (Table 2 gives [4.398, 6.936]); (3) P37 conflates additive log-hazard shifts (0.285, 0.300, -0.162) with percentage hazard changes (true exp(alpha)-1 = +32.98%, +34.99%, -14.96%), and P32 APOE-e4 percentages sum to 99.9%; (4) P40 overstates uniform Table 3 BS superiority over HM despite 0.055 > 0.054 at (t=1.0, dt=0.25), Table 4 prints beta_132 = +0.8 vs P42 -0.8, and P47 prints Table 5 times (1.5, 2, 2.5) vs actual (1.0, 1.5, 2.0)."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}
