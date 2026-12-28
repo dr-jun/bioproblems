@@ -1,0 +1,127 @@
+{
+  "id": "gamt-gine-graph-isomorphism-90ijms27167196",
+  "title": "GAMT-GINE: A Graph Isomorphism Network Integrating Continuous Spatial Awareness and Multi-Task Learning for Protein-Ligand Binding Affinity Prediction",
+  "title_ko": "[약리] 연속 공간 인식 및 다중과제 학습 기반 그래프 동형 신경망(GAMT-GINE) 단백질-리간드 결합 친화도 예측: 결합 열역학·Cheng-Prusoff 분석 편향·E(3) 불변 가우시안 RBF·GINE 집계·BatchNorm 척도 소거·5-폴드 Krogh-Vedelsby 앙상블·Smooth L1 볼록성·표 1–8/PDE10A 정량 감사 및 원논문 원문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Jiarui Li, Hongquan Li, Di Wu, Wei He, Weinan Cao, Hua Yang & Zhen Hou (2026), GAMT-GINE: A Graph Isomorphism Network Integrating Continuous Spatial Awareness and Multi-Task Learning for Protein-Ligand Binding Affinity Prediction, International Journal of Molecular Sciences 27(16), 7196, doi:10.3390/ijms27167196 (PMID:42653201, PMCID:PMC13513052)",
+    "authors": [
+      "Jiarui Li",
+      "Hongquan Li",
+      "Di Wu",
+      "Wei He",
+      "Weinan Cao",
+      "Hua Yang",
+      "Zhen Hou"
+    ],
+    "year": 2026,
+    "doi": "10.3390/ijms27167196",
+    "arxiv": null,
+    "url": "https://doi.org/10.3390/ijms27167196",
+    "target_ref": "International Journal of Molecular Sciences 27(16), 7196 · PMID:42653201 · PMCID:PMC13513052 · Eqs. (1)–(6), Tables 1–8"
+  },
+  "biological_context": "Protein-ligand interactions (PLIs) drive target engagement, lead optimization, and potency ranking across structure-based drug discovery, yet accurately predicting equilibrium protein-ligand binding affinity (PLA) from 3D complex structures remains a central challenge. Existing machine-learning and graph neural network (GNN) scoring functions often suffer from over-reliance on hand-crafted chemical descriptors, spatial discretization artifacts (voxel grids or coarse distance shells), attenuation of absolute interatomic distance scales by batch normalization during deep message passing, and loss of structural coverage when heterogeneous assay labels—specifically substrate-dependent half-maximal inhibitory concentrations (IC50) versus thermodynamic dissociation/inhibition constants (Kd, Ki)—or lower-resolution/NMR/censored complexes are discarded. Li et al. (2026, Int J Mol Sci 27(16):7196, DOI:10.3390/ijms27167196, PMID:42653201, PMCID:PMC13513052) introduce GAMT-GINE, a 237,826-parameter batch-normalization-free Graph Isomorphism Network with Edge features that encodes intermolecular protein-ligand contacts (d_ij < 5.0 Å) via 17-dimensional minimalist elemental one-hot node features and 32-center continuous Gaussian radial basis functions (RBFs) on [0, 5.0] Å, jointly trained with a multi-task Smooth L1 (Huber) objective pairing primary Kd/Ki affinity prediction with an auxiliary IC50 branch (λ = 0.5) and evaluated via 5-fold cross-validation ensemble averaging on CASF-2013 (R_p = 0.791, RMSE = 1.403), CASF-2016 (R_p = 0.831, RMSE = 1.227), structural/affinity filtering ablations, TM-score similarity stratification, and retrospective multi-target prioritization including PDE10A (UniProt Q9Y233).",
+  "biological_context_ko": "단백질-리간드 상호작용(PLI)은 구조 기반 신약개발에서 표적 결합, 선도물질 최적화 및 효능 순위화의 핵심이지만, 3차원 복합체 구조로부터 평형 결합 친화도(PLA)를 정밀 예측하는 일은 여전히 난제로 남아 있습니다. 기존 기계학습 및 그래프 신경망(GNN) 스코어링 함수는 수작업 화학 서술자 과의존, 복셀 격자·거리 껍질 등 공간 이산화 손실, 깊은 메시지 전달 과정의 배치 정규화(BatchNorm)에 의한 절대 원자간 거리 척도 약화, 그리고 기질 농도 의존적 IC50과 열역학적 해리·억제 상수(Kd, Ki) 같은 이질적 분석 라벨이나 저해상도·NMR·중도절단(censored) 데이터를 폐기할 때 발생하는 구조 다양성 상실 문제를 겪습니다. Li et al.(2026, Int J Mol Sci 27(16):7196, DOI:10.3390/ijms27167196, PMID:42653201, PMCID:PMC13513052)은 17차원 최소 원소 원-핫 노드 특성과 [0, 5.0] Å 구간 32-중심 연속 가우시안 방사기저함수(RBF) 거리 인코딩을 결합한 237,826 매개변수 규모의 BatchNorm 비사용 GAMT-GINE을 제안하고, 주 과제(Kd/Ki)와 보조 과제(IC50, λ = 0.5)의 다중과제 Smooth L1(Huber) 손실 및 5-폴드 교차검증 앙상블 평균을 통해 CASF-2013(R_p = 0.791, RMSE = 1.403), CASF-2016(R_p = 0.831, RMSE = 1.227), 구조·라벨 필터링 영향, TM-score 유사도 층화 및 PDE10A(UniProt Q9Y233) 다중표적 후보 우선순위화를 평가했습니다.",
+  "mathematical_statement": "For the GAMT-GINE continuous spatial-awareness and multi-task protein-ligand binding affinity framework of Li et al. (2026, Int J Mol Sci 27(16):7196, PMC13513052, Eqs. 1–6, Tables 1–8): (1) **Binding Affinity Thermodynamic Log-Transformation & Cheng-Prusoff Multi-Task Bias (`Eq. 1`, Sec. 2.1, 3.1, Table 5)**: prove exact order-reversal `C_1 < C_2 ↔ pK(C_2) < pK(C_1)`, exact decade/power-of-10 shift `pK(C · 10^-k) = pK(C) + k`, exact Gibbs free energy equivalence `ΔG = -R T ln(10) pK` with strict thermodynamic monotonicity, competitive inhibition Cheng-Prusoff identity `IC_50 = K_i (1 + [S]/K_m) > K_i` yielding exact additive log bias `pK(K_i) - pK(IC_50) = log_10(1 + [S]/K_m) > 0` strictly increasing in `[S]` (justifying GAMT-GINE's separation of `K_d/K_i` from `IC_50`), and tight verified conversions for all 5 Table 5 PDE10A `K_i → pK` values (`5C2H, 3UI7, 3UUO, 5C28, 4LLX`); (2) **Continuous 3D Spatial Awareness, E(3)-Invariant RBF, GINE Readout & Table 6–8 Accounting (`Sec. 1, 2.5, 3.4, 3.5, Tables 6–8`)**: prove exact `E(3)` rigid-motion invariance (`‖R x + t - (R y + t)‖ = ‖x - y‖` for all orthogonal `R ∈ O(3)` and `t ∈ ℝ^3`) of Euclidean distances, `5.0 Å` contact cutoff graphs, and Gaussian RBF features `φ_k(d) = exp(-γ(d - μ_k)^2)`, strict range `(0, 1]` with unique peak `φ_k(d) = 1 ↔ d = μ_k`, exact `HasDerivAt`, `K = 32` centers spanning `[0, 5.0] Å` with uniform spacing `5/31 Å`, exact permutation invariance of GINE neighborhood aggregation and global mean/max pooling plus ReLU nonnegativity bound, exact affine spatial-scale erasure `BN_0(α z + β) = BN_0(z)` (`α > 0`) analytically motivating GAMT-GINE's BN-free message passing, and exact PyTorch Geometric parameter count `237,826` with 5-fold weight size `5 × 0.921 = 4.605 MB`; (3) **Five-Fold Cross-Validation Ensemble Averaging (`Eq. 2`, Sec. 2.2, 3.2)**: prove exact Krogh-Vedelsby ambiguity decomposition `MSE(y^ens) = mean_f MSE(y_f) - ensAmbiguity` for general `M > 0` folds and `M = 5`, nonnegativity `ensAmbiguity ≥ 0`, exact strict improvement characterization (`MSE(y^ens) < mean_f MSE(y_f) ↔ ∃ i, f_1, f_2, y_{i,f_1} ≠ y_{i,f_2}`), exact Jensen MAE inequality `MAE(y^ens) ≤ mean_f MAE(y_f)`, and a concrete 5-fold strict-improvement witness; (4) **Evaluation Metrics Geometry (`Eqs. 3–5`, Sec. 3.3)**: prove Cauchy-Schwarz `-1 ≤ R_p ≤ 1`, exact positive affine invariance `R_p(a f + b, Y) = R_p(f, Y)` (`a > 0`), exact unit correlations `R_p(a Y + b, Y) = ±1`, exact norm sandwich `MAE ≤ RMSE ≤ √N · MAE`, exact three-way MSE decomposition `MSE = (σ_Y - σ_f)^2 + 2 σ_Y σ_f (1 - R_p) + (μ_Y - μ_f)^2`, and exact optimal affine recalibration MSE `σ_Y^2 (1 - R_p^2)`; (5) **Multi-Task Smooth L1 (Huber) Loss Calculus, Convexity & Pareto Invariance (`Eq. 6`, Sec. 3.6, Table 7)**: prove even symmetry, nonnegativity, unique zero `L(e) = 0 ↔ e = 0`, global `C^1` smoothness (`HasDerivAt` everywhere including `e = ±β` and `1/β`-Lipschitz continuity of `smoothL1Deriv`), uniform gradient cap `|L'(e)| ≤ 1`, global supporting-tangent inequality and `ConvexOn ℝ univ`, sharp global sandwich `0 ≤ L(e) ≤ min(e^2/(2 β), |e|)`, positive Pareto scaling invariance, and GAMT-GINE's `λ = 0.5` auxiliary gradient cap `|λ L'(e)| ≤ 1/2`; (6) **Quantitative Audit of Tables 1–8 & Exact Table 5 PDE10A Analysis (`Tables 1–8`, Sec. 2.1, 2.4, 2.7, 2.10)**: prove all Table 1 and Sec. 2.7 dataset counts and filtering Venn overlaps (`15` on `v2016`, `23` on `v2020.R1`), Sec. 2.7.2 membrane-protein enrichment odds ratios (GPCR `11.09`, other membrane `9.28`, ion channel `2.96`), Sec. 2.10 multi-target prioritization identities (`15/22 = 0.682`, `8/22 = 4/11`, and exact complementarity `mean_g (n_g - 2)/n_g = 1 - mean_g (2/n_g)` yielding `59.1% = 1 - 0.409`), and complete exact Table 5 PDE10A metrics (`MAE = 1.247`, `MSE = 12194979/5000000`, `RMSE ∈ (1.5617, 1.5618) > 1.227`, `R_p ∈ (0.9411, 0.9412)`, range ratio `3883/8200 ≈ 47.35%` i.e. `52.65%` compression, `9/10` concordant pairs with `5C2H`/`3UI7` inversion, and `> 77%` of MSE—`77.64%` exact—driven by affine scale+bias miscalibration); (7) **Verbatim Published Errata Audit (`PMC13513052.xml`)**: prove **Erratum 1a** (Sec. 2.7.2 NMR small-soluble exact 2×2 OR `1943776/53573 ≈ 36.2828 ∈ (36.28, 36.29)` strictly contradicts printed `37.53` by `+3.44%`), **Erratum 1b** (Sec. 2.7.2 exact Pearson `χ^2 > 775` and proved Binomial KL-Chernoff upper-tail bound `< exp(-310) < 10^-130` refute printed BH-adjusted `p = 2.05 × 10^-14` by `> 116` orders of magnitude; exact Fisher `p = 5.924 × 10^-142`, a ~127-order exponent truncation), **Erratum 2** (Sec. 2.1 vs. Sec. 2.7 `v2020.R1` `100 × 17820/18752 = 95.0299% > 95.025%` rounds to `95.03%` summing to `100.00%`, refuting printed `95.02%` summing to `99.99%`), and **Erratum 3** (Sec. 3.3 Eq. 4 XML `FD4-ijms-27-07196` premature `</msqrt>` closing yields `√N · MSE`, coinciding with `RMSE` iff `MSE = 1/N` and inflating error to `> 5.45` on PDE10A and `> 25` on CASF-2016).",
+  "equations": [
+    "pK = -log_10(C_aff),   ΔG = R T ln(C_aff) = -R T ln(10) pK,   pK_i - pIC_50 = log_10(1 + [S] / K_m) > 0",
+    "φ_k(d_ij) = exp(-γ (d_ij - μ_k)^2),   μ_k = 5.0 · k / 31   (k = 0, ..., 31; d_ij = ‖R x_i + t - (R y_j + t)‖_2 < 5.0 Å)",
+    "y_i^ens = (1 / 5) ∑_{f=1}^5 y_{i,f},   MSE(y^ens) = mean_f MSE(y_f) - ensAmbiguity,   MAE(y^ens) ≤ mean_f MAE(y_f)",
+    "MSE = (σ_Y - σ_f)^2 + 2 σ_Y σ_f (1 - R_p) + (μ_Y - μ_f)^2,   MSE(f_cal, Y) = σ_Y^2 (1 - R_p^2)",
+    "L_total = L_SmoothL1(Y_aff, Ŷ_aff) + λ · L_SmoothL1(Y_aux, Ŷ_aux)   (λ = 0.5, |L'_SmoothL1(e)| ≤ 1)"
+  ],
+  "open_question": "Extending GAMT-GINE beyond static crystal poses and minimalist 17-element node encodings to generalize reliably to low-similarity target families (TM-score ≤ 0.5, where CASF-2016 R_p drops to 0.596 and RMSE rises to 1.744), correcting extreme-affinity range compression (e.g., 52.65% compression and 77.64% affine miscalibration MSE share on PDE10A) for single-best Top-1 hit identification, incorporating formal charge, metal-coordination geometry, and conformational/molecular-dynamics ensembles alongside binding kinetics (k_on, k_off, residence time), and prospectively validating sequential AlphaFold 3 / RoseTTAFold All-Atom pose-generation + GAMT-GINE scoring pipelines under predicted-structure distribution shift remain open.",
+  "open_question_ko": "정적 결정 구조 포즈와 17-원소 최소 노드 인코딩을 넘어 저유사도 표적군(TM-score ≤ 0.5에서 CASF-2016 R_p가 0.596으로 하락하고 RMSE가 1.744로 상승)에 대한 일반화 성능을 확보하는 문제, 극단적 고·저친화도 구간의 예측 범위 압축(예: PDE10A의 52.65% 범위 압축 및 77.64% 아핀 오보정 MSE 비중)을 교정해 단일 최상위(Top-1) 선도물질 식별력을 높이는 문제, 형식전하·금속배위 기하학·분자동역학 구조 앙상블 및 결합 속도론(k_on, k_off, 체류시간)을 통합하는 문제, 그리고 AlphaFold 3·RoseTTAFold All-Atom 예측 구조 입력 시 발생하는 분포 이동 하에서 순차적 구조예측-친화도 스코어링 파이프라인을 전향적으로 검증하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete published witness (`witnessLi2026`, `nonvacuous`) in Lean 4 and SymPy+NumPy+SciPy: exact PyG parameter count `237,826` (`d_node=17, d_rbf=32, d_hid=128, n_layers=4, n_heads=2`), 5-model checkpoint size `5 * 0.921 = 4.605 MB`, 32-center RBF on `[0, 5.0] Å` (`spacing = 5/31 ≈ 0.16129 Å`, E(3) max error `1.17e-14` over 20 O(3) rotations/reflections + translations), BatchNorm affine erasure error `6.66e-16`, Smooth L1 `λ = 0.5` finite-difference derivative agreement `2.5e-8` across junctions `±β`, exact Table 5 PDE10A metrics (`MAE = 1.247`, `RMSE = 1.561728`, `R_p = 0.941153`, `9/10` concordant pairs, `52.65%` range compression, `77.64%` affine miscalibration MSE share), and all 3 verbatim errata (`NMR OR = 36.282754` vs `37.53`, exact Fisher `p = 5.924e-142` & KL-Chernoff `4.471e-138` vs `2.05e-14`, `v2020.R1` `95.029863% → 95.03%` vs `95.02%`, Eq. 4 truncated radical `25.4163` on CASF-2016 and `5.4538` on PDE10A)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpatialGraphBindingAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpatialGraphBindingAffinity.lean"
+    ],
+    "certificate_script": "certificates/gamt-gine-graph-isomorphism-90ijms27167196/verify.py",
+    "certificate_json": "certificates/gamt-gine-graph-isomorphism-90ijms27167196/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "GAMT-GINE continuous spatial-awareness and multi-task protein-ligand binding affinity model: affinity thermodynamics & Cheng-Prusoff bias, E(3) Gaussian RBF & BN-free GINE invariance, 5-fold Krogh-Vedelsby ensemble, evaluation metric geometry, Smooth L1 convexity, Tables 1–8/PDE10A audit & 3 verbatim published errata",
+      "label_ko": "GAMT-GINE 연속 공간 인식·다중과제 단백질-리간드 결합 친화도 모형: 친화도 열역학·Cheng-Prusoff 편향, E(3) 가우시안 RBF·BN 비사용 GINE 불변성, 5-폴드 Krogh-Vedelsby 앙상블, 평가지표 기하학, Smooth L1 볼록성, 표 1–8/PDE10A 정량 감사 및 원논문 3개 원문 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Eqs. (1)–(6), Tables 1–8, PDE10A prioritization, and 3 verbatim-verified published mathematical/statistical/XML errata are formally proved in Lean 4 and independently verified in SymPy+NumPy+SciPy; low-similarity target generalization, extreme-affinity range-compression recalibration, metal/electronic/kinetic modeling, and AlphaFold 3 predicted-pose shift validation remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 GAMT-GINE spatial-graph binding affinity theorem suites and 3 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 GAMT-GINE 공간 그래프 결합 친화도 정리군 및 원논문 3개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpatialGraphBindingAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy, NumPy, and SciPy symbolic and numerical verification of all 7 GAMT-GINE theorem suites, Eqs. (1)–(6), Tables 1–8, PDE10A metrics, and 3 published-paper errata",
+      "label_ko": "7개 정리군, 원논문 식 (1)–(6), 표 1–8, PDE10A 지표 및 3개 오류 감사 항목에 대한 SymPy·NumPy·SciPy 기호 및 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/gamt-gine-graph-isomorphism-90ijms27167196/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 4647b22c0c07)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Low-similarity target generalization (TM-score <= 0.5), extreme-affinity calibration, kinetic/conformational ensemble extension, and AlphaFold 3 predicted-structure validation",
+      "label_ko": "저유사도 표적 일반화(TM-score <= 0.5), 극단 친화도 범위 보정, 동역학·구조 앙상블 확장 및 AlphaFold 3 예측 구조 분포 이동 검증",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open generalization, calibration, chemical-representation, and structure-prediction integration challenges identified in Sections 2.6, 2.8–2.10, and 4 of Li et al. (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.3390/ijms27167196",
+    "upstream_url": "https://doi.org/10.3390/ijms27167196",
+    "note": "Original BioProblems formalization and verbatim mathematical/statistical audit of Jiarui Li, Hongquan Li, Di Wu, Wei He, Weinan Cao, Hua Yang & Zhen Hou (2026), International Journal of Molecular Sciences 27(16), 7196, DOI:10.3390/ijms27167196, PMID:42653201, PMCID:PMC13513052 (verified directly against PMC13513052.xml, all 6 display equations FD1–FD6, and all 8 tables Tables 1–8), authored by @dr-jun. Documents 3 rigorously proved verbatim published errata (4 sub-items): (1) Erratum 1a (Sec. 2.7.2, NMR Small Soluble Protein Odds Ratio Contradiction): Verbatim text reports 278/304 (91.4%) small soluble proteins in excluded NMR structures vs. 4121/18,105 (22.8%) in retained non-NMR structures, yet prints 'an odds ratio of 37.53'; exact 2x2 arithmetic gives OR = (278 * 13984)/(26 * 4121) = 1943776/53573 = 36.282754 in (36.28, 36.29) < 37.53 (+3.44%, discrepancy > 1.24), and even the rounded-percentage ratio (91.4/8.6)/(22.8/77.2) = 35.98 < 36.0 < 37.53; (2) Erratum 1b (Sec. 2.7.2, BH-Adjusted p-Value ~127-Order-of-Magnitude Exponent Truncation): For the exact same 2x2 contingency table [[278, 26], [4121, 13984]], verbatim text prints 'a BH-adjusted p-value of 2.05 x 10^-14'; exact Pearson chi^2 = 775.6091 > 775, proved Binomial KL-Chernoff upper-tail bound gives P(Bin(304, 4399/18409) >= 278) <= exp(-304 D_KL) < exp(-310) < 10^-130 (exact Chernoff bound 4.471 x 10^-138), and exact two-sided Fisher test gives p = 5.924 x 10^-142 (~127.54 orders of magnitude smaller than 2.05 x 10^-14, consistent with 3-digit negative exponent truncation 10^-14x -> 10^-14); (3) Erratum 2 (Sec. 2.1 vs. Sec. 2.7, v2020.R1 Resolution Proportion Rounding Deficit): Under the exact v2020.R1 training-set partition 17,820 (<= 3.0 A) + 628 (> 3.0 A) + 304 (NMR) = 18,752, Sec. 2.1 prints verbatim '95.02%, 3.35%, and 1.62%' (summing to 99.99%), whereas exact 100 * 17820 / 18752 = 95.029863% > 95.025% rounds to 95.03% (restoring the exact 100.00% sum); (4) Erratum 3 (Sec. 3.3, Eq. 4 XML FD4-ijms-27-07196 Premature </msqrt> Radical Termination): In the published PMC MathML XML, </msqrt> closes prematurely after the opening parenthesis '(' before '(Y_i - f(x_i))^2', parsing as sqrt(1/N) * sum (Y_i - f(x_i))^2 = sqrt(N) * MSE rather than RMSE = sqrt(MSE); this coincides with true RMSE iff MSE = 1/N, and inflates the error to 5.4538 (> 5.45 vs. true RMSE = 1.5617) on Table 5 PDE10A and 25.4163 (> 25 vs. true RMSE = 1.227) on CASF-2016."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}

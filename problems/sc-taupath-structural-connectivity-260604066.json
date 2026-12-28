@@ -1,0 +1,128 @@
+{
+  "id": "sc-taupath-structural-connectivity-260604066",
+  "title": "SC-TauPath: A Structural Connectivity Attribution Framework for Mapping Tau Propagation Pathways in Alzheimer's Disease",
+  "title_ko": "[뇌과학] 알츠하이머병 구조적 연결성 기반 타우 전파 경로 귀속 프레임워크(SC-TauPath): 쌍별 차분·PCA 중심화 불변성·릿지 정규화 폐형식·직교 불변성·에지/허브 악수 정리·쌍별-개체 등가성 및 원논문 5개 수식·통계 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Jing Zhang, Norman Scheel, Minheng Chen, Tong Chen, Yanjun Lyu, David C. Zhu, Rong Zhang & Dajiang Zhu (2026), SC-TauPath: How Structural Connectivity Differences Shape Tau Distribution in Alzheimer's Disease (arXiv:2606.04066, MICCAI 2026, q-bio.NC, cs.LG)",
+    "authors": [
+      "Jing Zhang",
+      "Norman Scheel",
+      "Minheng Chen",
+      "Tong Chen",
+      "Yanjun Lyu",
+      "David C. Zhu",
+      "Rong Zhang",
+      "Dajiang Zhu"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2606.04066",
+    "url": "https://arxiv.org/abs/2606.04066",
+    "target_ref": "arXiv:2606.04066 (MICCAI 2026, q-bio.NC, cs.LG) · Eqs. (1)–(8), Sections 2–3, Table 1, Figs. 1–4"
+  },
+  "biological_context": "Tau neurofibrillary tangle pathology in Alzheimer's disease (AD) progresses hierarchically along white-matter structural connectivity (SC) pathways from medial temporal epicenters (entorhinal/parahippocampal cortex, Braak stages I–II) through limbic and inferior temporal cortices (stages III–IV) to widespread neocortical association regions (stages V–VI). Classical network diffusion models (NDM) simulate longitudinal tau propagation on a fixed connectome graph Laplacian, leaving open how inter-individual anatomical variation in diffusion MRI (dMRI)-derived white-matter connectivity drives inter-individual heterogeneity in 18F-Flortaucipir tau PET deposition both across and within clinical diagnostic stages (CN, MCI, AD). Jing Zhang et al. (2026, arXiv:2606.04066, MICCAI 2026) propose SC-TauPath, a linear pairwise-difference attribution framework evaluated on 234 ADNI participants (122 CN, 83 MCI, 29 AD) parcellated into R = 246 Brainnetome Atlas (BNA) regions with d = 30,873 SC features (30,135 upper-triangular fiber-count edges plus 738 node-level strength, fractional anisotropy, and radial diffusivity features). By projecting pairwise SC differences Δx_{ij} = x_i − x_j through training-set PCA (P^T) and fitting L2-regularized Ridge regression (W, b) to pairwise tau PET SUVR differences Δτ_{ij} = τ_i − τ_j, SC-TauPath analytically composes an original-space edge-to-region operator Θ = W P^T ∈ R^{R×d} and extracts multi-scale attributions: edge importance Imp(k) = ||Θ_{·,k}||_1, multi-hop Braak I–II → V–VI structural pathways (converging on the right parahippocampal PhG[R] ↔ left inferior temporal ITG[L] axis), and normalized hub centrality Hub_tilde(r) = Hub(r) / max_{r'} Hub(r') (peaking at right middle frontal gyrus MFG[R] = 1.000), achieving 3.1× higher out-of-fold spatial Pearson correlation than NDM (r = 0.236 ± 0.040 vs. 0.077 ± 0.042).",
+  "biological_context_ko": "알츠하이머병(AD)의 타우 신경섬유매듭 병리는 백질 구조적 연결성(SC) 경로를 따라 내측 측두엽 기원지(내후각·해마곁피질, Braak I–II기)에서 변연계 및 하측두피질(III–IV기)을 거쳐 광범위한 신피질 연합영역(V–VI기)으로 계층적으로 진행합니다. 기존의 네트워크 확산 모형(NDM)은 고정된 연결체 그래프 라플라시안 위에서 시간에 따른 타우 확산을 모사할 뿐, 확산 MRI(dMRI) 기반 백질 구조적 연결성의 개체 간 변이가 임상 단계(CN, MCI, AD) 간 및 동일 임상 단계 내에서 18F-Flortaucipir 타우 PET 분포의 개체 간 이질성을 어떻게 설명하는지는 미해결 과제로 남아 있습니다. Jing Zhang 등(2026, arXiv:2606.04066, MICCAI 2026)은 234명의 ADNI 참가자(CN 122명, MCI 83명, AD 29명)를 Brainnetome 지도(BNA, R = 246개 ROI)로 분할하고 d = 30,873차원 SC 특징(상삼각 백질 섬유수 에지 30,135개 + 노드 강도·FA·RD 특징 738개)을 추출한 쌍별 차분 귀속 프레임워크 SC-TauPath를 제안했습니다. 쌍별 SC 차분 Δx_{ij} = x_i − x_j를 PCA 부공간(P^T)으로 사영하고 릿지 회귀(W, b)로 쌍별 타우 PET 차분 Δτ_{ij} = τ_i − τ_j를 예측한 뒤, 합성 연산자 Θ = W P^T ∈ R^{R×d}를 해석적으로 분해하여 에지 중요도 Imp(k) = ||Θ_{·,k}||_1, 다중 홉 Braak I–II → V–VI 구조 경로(PhG[R] ↔ ITG[L] 축 수렴), 그리고 정규화 허브 중심성 Hub_tilde(r) = Hub(r) / max_{r'} Hub(r')(MFG[R] = 1.000)을 도출하며, 교차검증 공간 피어슨 상관계수에서 NDM 대비 3.1배 성능 향상(r = 0.236 ± 0.040 vs. 0.077 ± 0.042)을 보고했습니다.",
+  "mathematical_statement": "For the SC-TauPath pairwise structural-connectivity attribution framework of Jing Zhang et al. (2026, arXiv:2606.04066, MICCAI 2026, `MICCAI2026.tex`, Sections 2–3, Eqs. `eq:lin_map`–`eq:stage_edge_importance`, Table 1): (1) **Pairwise Difference & PCA Centering Algebra (`Section 2.2`)**: prove exact self-cancellation `Δx_{ii} = 0`, antisymmetry `Δx_{ji} = -Δx_{ij}` and `Δτ_{ji} = -Δτ_{ij}`, cocycle / triangle identity `Δx_{ik} = Δx_{ij} + Δx_{jk}`, shift invariance, exact training-mean cancellation under PCA projection `Δz_{ij} = P^T (x_i - μ) - P^T (x_j - μ) = P^T Δx_{ij}`, and exact zero-sum conservation over any reversal-symmetric pair set `S`; (2) **Ridge Objective Convexity, First-Order Optimality & Verbatim Erratum 1 (`Eqs. eq:lin_map, eq:ridge_obj, eq:compose_operator`)**: prove exact second-order quadratic expansion, strict convexity for `α > 0` on any nonempty pair set `S`, exact equivalence between global optimality and the first-order normal equations, global uniqueness of `(W*, b*)`, exact intercept vanishing `b* = 0` on every reversal-symmetric pair set (reducing the weight normal equation to `W* (G + α I) = C`), and **Verbatim Erratum 1** (proving that on any asymmetric or directed pair set such as strictly ordered `i < j` or directed cross-stage `CN-AD`, `b* = mean(Δτ - W* Δz)` is generically nonzero—with explicit counterexample `W* = 0, b* = -1 ≠ 0`—refuting the unconditioned dropping of `b` in Eq. `eq:compose_operator`); (3) **Closed-Form Matrix Ridge Solution, Frobenius Shrinkage, Orthogonal Invariance & Spectral Bounds (`Eqs. eq:ridge_obj, eq:theta_operator`)**: prove strict positive-definiteness and invertibility of `G + α I` for `α > 0`, exact closed-form solution `W*(α) = C (G + α I)^{-1}`, strict monotonic decrease of `||W*(α)||_F^2` in `α > 0` (whenever `W*(α_1) ≠ 0`), universal energy bound `||W*(α)||_F^2 ≤ (1/α) ∑_e ||Δτ_e||_2^2`, exact diagonalized/SVD Ridge formula with AM-GM spectral bound `|σ / (σ^2 + α)| ≤ 1 / (2 √α)`, exact **orthogonal subspace invariance** of the composed operator `Θ = W P^T` and Ridge objective under any orthogonal rotation `Q` (`P' = P Q`, `W' = W Q`), and exact orthonormal PCA back-projection Frobenius isometry `||W P^T||_F^2 = ||W||_F^2`; (4) **Edge-Level L1 Attribution, Norm Sandwiches & Verbatim Erratum 4 (`Eq. eq:edge_importance`)**: prove non-negativity, null-column characterization, absolute scaling homogeneity, subadditivity, exact Cauchy-Schwarz L2–L1 sandwich `||Θ_{·,k}||_2 ≤ Imp(k) ≤ √R ||Θ_{·,k}||_2`, sum conservation `∑_k Imp(k) = ||Θ||_{1,1}` and Frobenius sandwich `||Θ||_F^2 ≤ ||Θ||_{1,1}^2 ≤ R d ||Θ||_F^2`, and **Verbatim Erratum 4** (proving that `Θ ∈ R^{246 × 30873}` contains `738 = 3 × 246` node-level feature columns outside the `30,135 = 246 × 245 / 2` undirected edges, creating a strict block-partition conservation gap `2 ||Θ_node||_{1,1} > 0` omitted from Eqs. `eq:edge_importance, eq:hub_norm`); (5) **Connectome Hub Handshaking Lemma, Normalized Centrality & Stage-Dependent Operator Bounds (`Eqs. eq:hub_norm, eq:stage_edge_importance`)**: prove exact undirected simple connectome edge count `2 |E| = R (R - 1)` and uniform ROI degree `|E(r)| = R - 1`, exact weighted **connectome handshaking lemma** `∑_r Hub(r) = 2 ∑_{e ∈ E} Imp(e)`, exact bounds `0 ≤ Hub_tilde(r) ≤ 1` with maximizer achieving `1`, positive scaling invariance and rank preservation of `Hub_tilde`, stage monotonicity, reverse-triangle Lipschitz bounds `|Imp^{(c_1)}(k) - Imp^{(c_2)}(k)| ≤ Imp(Θ^{(c_1)} - Θ^{(c_2)}, k)` and hub-difference bounds, and multi-hop Braak pathway additivity and total-mass bound; (6) **Validation Pearson Correlation Invariances, Pairwise-to-Subject Ridge Equivalence & Bipartite Cross-Stage Mean Absorption (`Eq. eq:val_score`, `Sections 2.2–2.3`)**: prove Cauchy-Schwarz bounds `[-1, 1]` and exact invariance of `pearsonCorr` and `score(α)` under positive scaling `a > 0`, uniform shift `c`, and simultaneous pair reversal `(-u, -v)` (justifying unordered evaluation), prove the exact **pairwise-to-subject centered Ridge equivalence** on all ordered pairs `i ≠ j` with effective penalty `α_eff = α / (2 N)` (explaining why `α = 10^7` scales by `2 N_fit ≈ 318` to match `d = 30,873`), and prove the **bipartite cross-stage decomposition** showing that free intercept `b` on directed `A × B` absorbs 100% of the between-group mean contrast whereas symmetrized `(A × B) ∪ (B × A)` forces `b* = 0` and retains the between-group contrast with weight `2 n_A n_B`; (7) **Published ADNI Cohort Witnesses & Complete 5-Errata Audit (`Sections 2–3`, `Table 1`)**: verify exact ADNI cohort sums (`122 + 83 + 29 = 234`), BNA feature counts (`30,135 + 738 = 30,873`), 5-fold within-fold OOF pair count (`4 C(47,2) + C(46,2) = 5,359`, `< 20%` of `27,261` total pairs), unique algebraic reconstruction of Fold 5's non-stratified split `(30 CN, 9 MCI, 7 AD)`, and prove all 5 verbatim errata including **Erratum 2** (`3^2 = 9 ≠ 6` ordered vs. unordered pair categories), **Erratum 3** (`rank(H X) ≤ N - 1` vs. uncentered `rank(X_train) = N`), and **Erratum 5** (Table 1 pooled OOF weighted mean `1181510 / 5359000 ≈ 0.220472` vs. reported `0.236` exceeding `30×` rounding tolerance, `MCI-AD` tie-bolding violation `0.161 ± 0.087` vs. bold `0.161 ± 0.088`, cross-stage prose vs. `MCI-AD < MCI-MCI < CN-CN`, and `NDM*` `MCI-MCI = 0.001 ± 0.079` SNR `< 1/70`).",
+  "equations": [
+    "Δx_{ij} = x_i - x_j,   Δτ_{ij} = τ_i - τ_j,   z_s = P^T (x_s - μ),   Δz_{ij} = P^T Δx_{ij}",
+    "min_{W, b} ∑_{(i,j) ∈ S} ||Δτ_{ij} - W Δz_{ij} - b||_2^2 + α ||W||_F^2   [b* = 0 on symmetric S; W*(α) = C (G + α I)^{-1}]",
+    "Θ ≜ W P^T ∈ R^{R × d}   (orthogonal invariant under P' = P Q, W' = W Q; ||Θ||_F = ||W||_F when P^T P = I)",
+    "Imp(k) = ∑_{r=1}^R |Θ_{r,k}| = ||Θ_{·,k}||_1,   Hub(r) = ∑_{k ∈ E(r)} Imp(k),   ∑_{r=1}^R Hub(r) = 2 ∑_{k ∈ E} Imp(k),   Hub_tilde(r) = Hub(r) / max_{r'} Hub(r')",
+    "ridgeObj(allOrderedPairs N, α) = 2 N · subjectCenteredRidgeObj(α / (2 N)) + N(N - 1) ||b||_2^2"
+  ],
+  "open_question": "Extending SC-TauPath from cross-sectional linear pairwise Ridge regression to longitudinal within-subject tau-accumulation trajectories, resolving the cross-sectional causal identifiability ambiguity between white-matter tract facilitation of transsynaptic tau spread versus tau-induced axonal degeneration (reverse causality), integrating non-linear graph neural network operators while preserving exact multi-scale attribution conservation across both edge-level and node-level (FA/RD/strength) features, incorporating cross-fold OOF pair evaluation (recovering the 80.3% held-out cross-fold pairs), and validating Braak pathway attribution hubs against post-mortem neuropathology and multimodal functional connectivity remain open.",
+  "open_question_ko": "SC-TauPath를 횡단면 선형 쌍별 릿지 회귀에서 종단적 개체 내 타우 축적 궤적으로 확장하는 문제, 백질 경로가 시냅스 간 타우 전파를 촉진하는 기전과 타우 병리가 축삭 변성을 유발하는 역인과성 간의 횡단면 인과 식별 모호성을 해소하는 문제, 에지 특징(30,135개)과 노드 특징(FA·RD·강도 738개)을 모두 포함하는 다중 스케일 귀속 보존성을 유지하면서 비선형 그래프 신경망 연산자를 통합하는 문제, 교차 폴드 평가 쌍(현재 제외된 80.3%)을 복원한 비편향 검증, 그리고 Braak 경로 귀속 허브를 사후 신경병리 및 다중모달 기능적 연결성과 연계해 임상 검증하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete ADNI cohort and matrix/graph witnesses in Lean 4 (`witnessSCTauPath2026`, `nonvacuous`) and SymPy+NumPy: 234 ADNI subjects (`122 CN + 83 MCI + 29 AD = 234`), BNA `R = 246` (`30,135` undirected edges with uniform degree `245`, `738 = 3 × 246` node features, `d = 30,873`), 5-fold within-fold OOF pairs (`4 C(47,2) + C(46,2) = 5,359`, coverage `19.66%` of `27,261`, uniquely forcing Fold 5 = `(30 CN, 9 MCI, 7 AD)`), `α = 10^7` (`α_eff = 10^7 / 318 ≈ 31,446.5` for `N_fit = 159`), full `R = 246` connectome handshaking residual `< 1e-13`, orthogonal invariance & PCA isometry errors `< 1e-14`, directed bipartite cross-stage mean absorption error `< 1e-13`, and all 5 verbatim errata witnesses (`b* = -1 ≠ 0` on single directed pair, `3^2 = 9 ≠ 6`, `I_2` uncentered rank `2` vs. centered rank `1`, `d - |E| = 738`, and exact pooled OOF weighted mean `1181510 / 5359000 = 0.220472` vs. reported `0.236`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerTauConnectivityAttribution.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerTauConnectivityAttribution.lean"
+    ],
+    "certificate_script": "certificates/sc-taupath-structural-connectivity-260604066/verify.py",
+    "certificate_json": "certificates/sc-taupath-structural-connectivity-260604066/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "SC-TauPath pairwise structural-connectivity attribution framework: difference & PCA algebra, Ridge convexity & closed form, orthogonal invariance, edge/hub handshaking, validation score invariances, pairwise-to-subject equivalence & 5 verbatim errata",
+      "label_ko": "SC-TauPath 구조적 연결성 타우 귀속 프레임워크: 쌍별 차분·PCA 대수, 릿지 볼록성·폐형식·직교 불변성, 에지/허브 악수 정리, 검증 상관계수 불변성, 쌍별-개체 등가성 및 원논문 5개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Sections 2–3, Eqs. (1)–(8), Table 1, and 5 verbatim-verified mathematical/statistical errata from MICCAI2026.tex are formally proved in Lean 4 and independently verified in SymPy+NumPy; longitudinal causal directionality, nonlinear GNN attribution conservation, and multimodal neuropathological validation remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 SC-TauPath analytical theorem suites and 5 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 SC-TauPath 해석 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerTauConnectivityAttribution.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy numerical verification of all 7 SC-TauPath theorem suites, full BNA R=246 handshaking, and 5 verbatim errata",
+      "label_ko": "7개 정리군, 전체 BNA R=246 연결체 악수 정리 및 5개 오류 감사 항목에 대한 SymPy 기호 및 NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/sc-taupath-structural-connectivity-260604066/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 3960f0578819)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Longitudinal causal SC-to-tau identifiability, edge+node conserved nonlinear GNN attribution, and post-mortem/multimodal validation",
+      "label_ko": "종단 인과 SC→타우 식별성, 에지+노드 보존 비선형 GNN 귀속, 및 사후 병리·다중모달 임상 검증",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open neurobiological, causal, and modeling challenges identified in Sections 3–4 of Zhang et al. (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2606.04066",
+    "upstream_url": "https://arxiv.org/abs/2606.04066",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Jing Zhang, Norman Scheel, Minheng Chen, Tong Chen, Yanjun Lyu, David C. Zhu, Rong Zhang & Dajiang Zhu (2026), arXiv:2606.04066 (MICCAI 2026 LaTeX source `MICCAI2026.tex`, titled 'SC-TauPath: How Structural Connectivity Differences Shape Tau Distribution in Alzheimer's Disease', indexed under arXiv title 'SC-TauPath: A Structural Connectivity Attribution Framework for Mapping Tau Propagation Pathways in Alzheimer's Disease'), authored by @dr-jun. Documents 5 rigorously proved verbatim mathematical/statistical errata plus verbatim editorial notes audited directly against `MICCAI2026.tex`: (1) Erratum 1 (Unjustified Intercept Omission in `eq:compose_operator` vs. `eq:lin_map`/`eq:ridge_obj` & Cross-Stage Mean-Absorption Paradox): Eq. (1) (`eq:lin_map`) defines `Δτ_hat_{ij} = W Δz_{ij} + b` and Eq. (2) (`eq:ridge_obj`) minimizes jointly over `(W, b)`, yet Section 2.3 (`eq:compose_operator`) drops `b` without proof or symmetry caveat (`Δτ_hat_{ij} = W P^T Δx_{ij}`); we prove `b* = 0` holds identically on reversal-symmetric pair sets `(i, j) ∈ S ↔ (j, i) ∈ S`, whereas on asymmetric / directed pair sets (e.g., strictly ordered `i < j` or directed cross-stage `A × B`) `b* = mean(Δτ - W* Δz)` is generically nonzero (counterexample: single directed pair gives `W* = 0, b* = -1 ≠ 0`), and on directed bipartite cross-stage pairs `A × B` free `b` absorbs 100% of the between-group mean contrast `(τ_bar_A - τ_bar_B) - W(z_bar_A - z_bar_B)` so `W*` learns purely within-group variance unless symmetrized to `(A × B) ∪ (B × A)`; (2) Erratum 2 (Ordered vs. Unordered Diagnostic Pair Category Count Contradiction, Section 2.2): `MICCAI2026.tex` states verbatim 'based on the ordered labels (l_i, l_j) with l ∈ {CN, MCI, AD}, yielding six pair categories: CN-CN, CN-MCI, CN-AD, MCI-MCI, MCI-AD, and AD-AD', yet ordered pairs of 3 labels have cardinality `3^2 = 9 ≠ 6` (omitting `MCI-CN, AD-CN, AD-MCI`), while 6 is the cardinality of unordered 2-multisets `C(3+1, 2) = 6`, creating ambiguity in training-time bidirectional augmentation `(i, j)/(j, i)` for stage-specific sets `P_c`; (3) Erratum 3 (PCA Rank Specification Omits Mean Centering, Section 2.2): `MICCAI2026.tex` states `z_s = P^T (x_s - μ)` with `p = rank(X_train)`, omitting mean centering; every centered matrix `H_N X_train = X_train - 1 μ^T` satisfies `1^T (H_N X_train) = 0`, forcing `rank(H_N X_train) ≤ N_fit - 1`, whereas uncentered `X_train` generically has full row rank `N_fit` (witness: `I_2` has rank 2 while `H_2 I_2` has rank 1); (4) Erratum 4 (Effective Operator Column Dimension vs. Edge/Hub Attribution Partition Omission, Sections 2.2–2.3): `Θ = W P^T ∈ R^{246 × 30873}` has `d = 30,873` columns comprising `30,135 = 246 × 245 / 2` upper-triangular edges plus `738 = 3 × 246` node-level features (strength, FA, RD), yet Eqs. `eq:edge_importance` and `eq:hub_norm` apply `Imp(k)` and `Hub(r)` only to edges without explicit block-partition notation `Θ = [Θ_edge | Θ_node]`, leaving a strict conservation gap `2 ||Θ||_{1,1} - ∑_r Hub(r) = 2 ||Θ_node||_{1,1} > 0` whenever any node feature carries nonzero weight; (5) Erratum 5 (Table 1 Internal Quantitative, Bolding & Prose Inconsistencies + Out-of-Order Figure Counters): (5a) Section 3.1 defines the primary metric as the global pooled OOF mean over all `n = 5,359 = 4 C(47,2) + C(46,2)` within-fold pairs (which cover `< 20%` of `C(234,2) = 27,261` pairs and uniquely determine non-stratified Fold 5 = `(30 CN, 9 MCI, 7 AD)`), yet exact partition additivity over the 6 disjoint categories yields `1181510 / 5359000 = 0.220472` (`± 0.0005` rounding), contradicting Table 1's reported `Overall = 0.236` by `+0.015528 > 31 × 0.0005` (likewise `SC-TauPath+NDM` `0.219888` vs. `0.235`, `NDM` `0.072322` vs. `0.077`); (5b) Table 1's `MCI-AD` column violates its own caption rule 'Bold denotes the best value per column (ties shared)' by leaving `SC-TauPath*` `0.161 ± 0.087` unbolded while bolding `SC-TauPath+NDM*` `0.161 ± 0.088`; (5c) Results prose states cross-stage contrasts yielded the highest correlations whereas `MCI-AD` (`0.161`) is strictly lower than both `CN-CN` (`0.221`) and `MCI-MCI` (`0.188`) and `CN-MCI` ties `CN-AD` (`0.241`) with `5.3×` lower std (`0.028` vs. `0.149`), while Table 1's `$^*$` (`p < 0.001` for all pair types) is attached to `NDM*` despite `MCI-MCI = 0.001 ± 0.079` (`SNR = 0.0127 < 1/70`, 5-fold `t = 0.0283`); (5d) manual `\\setcounter{figure}` (`0, 1, 3, 2`) places Figure 4 before Figure 3 in document order, plus minor LaTeX typos (`whrere`, `ITGis`, `In our experimental`)."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}

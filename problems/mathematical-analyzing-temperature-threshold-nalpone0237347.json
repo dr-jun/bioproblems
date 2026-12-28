@@ -1,0 +1,122 @@
+{
+  "id": "mathematical-analyzing-temperature-threshold-nalpone0237347",
+  "title": "A mathematical model analyzing temperature threshold dependence in cold sensitive neurons",
+  "title_ko": "[뇌과학] 냉감각 뉴런의 온도 역치 의존성 수리모형(HH+TRPM8): 불변 포획영역·제거가능 특이점·TRPM8 열역학 볼츠만 냉활성화·Kv1 상쇄기울기·4×4 화살행렬 야코비안 호프분기 및 원논문 5개 수식·인용 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Kees McGahan & James Keener (2020), A mathematical model analyzing temperature threshold dependence in cold sensitive neurons, PLoS ONE 15(8): e0237347, doi:10.1371/journal.pone.0237347 (PMID:32785272, PMCID:PMC7423123)",
+    "authors": [
+      "Kees McGahan",
+      "James Keener"
+    ],
+    "year": 2020,
+    "doi": "10.1371/journal.pone.0237347",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pone.0237347",
+    "target_ref": "PLoS ONE 15(8): e0237347 · PMID:32785272 · PMCID:PMC7423123 · Eqs. (1)–(13), Figs. 1–15"
+  },
+  "biological_context": "Somatosensory dorsal root and trigeminal ganglion cold thermosensors split functionally into low-threshold cool thermoreceptors (activating between 20°C and 30°C) and high-threshold cold nociceptors (activating between 8°C and 20°C). Experimental constellation pharmacology and electrophysiology (Madrid et al., 2009; Teichert et al., 2014; Voets et al., 2004, 2007) indicate that the balance between cold-activated inward cation currents through TRPM8 channels (reversal potential E_m8 ≈ 0 mV) and hyperpolarizing outward voltage-gated potassium currents (Kv1-like, E_K = -77 mV) determines the firing activation threshold temperature, whereas extreme cold can silence spiking via depolarization block or engage additional cold-resistant channels such as Na_v1.8 and TRPA1. McGahan & Keener (2020, PLoS ONE 15(8):e0237347, DOI:10.1371/journal.pone.0237347, PMID:32785272, PMCID:PMC7423123) couple the classical 1952 Hodgkin-Huxley conductance-based neuron (with Q_10 = 3 kinetic temperature scaling Φ(T) = 3^{(T-6.3)/10}) to the Voets thermodynamic Boltzmann model of TRPM8 open probability a_m8(V, T) = [1 + exp((ΔH - (T + 273.15)ΔS - z F V / 1000)/(R(T + 273.15)))]^{-1}, demonstrating via two-parameter bifurcation analysis (XPPAUT) and MATLAB temperature-ramp simulations how g_m8 and g_K counterbalance to tune the Hopf and saddle-node-periodic (SNP) firing thresholds while g_Na and g_l shape the width of the active temperature window and low-temperature depolarization-block inactivation.",
+  "biological_context_ko": "체성감각 후근신경절(DRG) 및 삼차신경절(TG)의 냉감각 온도수용체 뉴런은 기능적으로 저역치 냉온도수용체(20–30°C 활성화)와 고역치 냉통각수용체(8–20°C 활성화)로 구분됩니다. 별자리 약리학(constellation pharmacology) 및 전기생리학 연구(Madrid et al., 2009; Teichert et al., 2014; Voets et al., 2004, 2007)는 냉자극으로 열리는 TRPM8 채널의 내향 양이온 전류(역전전위 E_m8 ≈ 0 mV)와 전압의존성 칼륨 채널(Kv1 계열, E_K = -77 mV)의 외향 과분극 전류 간 밀도 비율이 발화 역치 온도를 결정하며, 극저온에서는 탈분극 차단(depolarization block) 또는 Na_v1.8·TRPA1 채널이 관여함을 제시했습니다. McGahan & Keener(2020, PLoS ONE 15(8):e0237347, DOI:10.1371/journal.pone.0237347, PMID:32785272, PMCID:PMC7423123)는 1952년 호지킨-헉슬리(Hodgkin-Huxley) 뉴런(Q_10 = 3 온도계수 Φ(T) = 3^{(T-6.3)/10})에 Voets 열역학 볼츠만 TRPM8 개방확률 a_m8(V, T)를 결합한 4차원 상미분방정식 모형을 구축하고, XPPAUT 2-매개변수 분기 해석 및 MATLAB 온도 램프 시뮬레이션을 통해 g_m8과 g_K의 상쇄 작용이 호프(Hopf) 및 안장-마디 주기(SNP) 발화 역치를 조절하고 g_Na·g_l이 활성 온도 창의 폭과 저온 불활성화를 미세조정함을 규명했습니다.",
+  "mathematical_statement": "For the 4D Hodgkin-Huxley + TRPM8 cold-sensitive neuron ODE system of McGahan & Keener (2020, PLoS ONE 15(8):e0237347, PMC7423123, Eqs. 1–13, Figs. 1–15): (1) **Invariant Trapping Region, Q10 Scaling & Bidirectional TRPM8 Sign Law (`Eqs. 1–5, 12`)**: prove strict positivity, reference identity `Φ(T_0) = 1`, exact `HasDerivAt` derivative `Φ'(T) = (ln Q_10 / 10) Φ(T) > 0`, strict monotonicity, and 10°C multiplicative shift `Φ(T + 10) = Q_10 Φ(T)` of `Φ(T) = Q_10^{(T - T_0)/10}`; prove strict inward boundary vector field on the gating hypercube `[0, 1]^3` (`dj/dt > 0` at `j = 0`, `dj/dt < 0` at `j = 1`) with affine relaxation identity `dj/dt = (j_∞ - j)/τ_j`; prove strict inward membrane voltage trapping on `[E_K, E_Na] = [-77, 50] mV` for all `(m, n, h) ∈ [0, 1]^3` and all `T`; and prove the bidirectional TRPM8 sign law (`I_m8 < 0` inward iff `V < E_m8 = 0`, `I_m8 > 0` outward during spike overshoot iff `V > 0`); (2) **Hodgkin-Huxley Rate Functions, Removable Singularities & Steady-State Monotonicity (`Eqs. 6–11`)**: prove global strict positivity, continuity, strict decrease (`StrictAnti`), and exact removable singularity `Filter.Tendsto` limit `lim_{x→0} x/(e^x - 1) = 1`, yielding exact limits `lim_{V→V_r+25} a_m(V) = 1` and `lim_{V→V_r+10} a_n(V) = 1/10`; prove global positivity of all 6 extended HH rates, open-interval bounds `m_∞, h_∞, n_∞ ∈ (0, 1)`, strict physiological monotonicity (`m_∞, n_∞` strictly increasing, sodium inactivation `h_∞` strictly decreasing), and cooling-induced slowing `τ_j(V, T_2) < τ_j(V, T_1)` for `T_1 < T_2`; (3) **TRPM8 Thermodynamic Boltzmann Channel, Cold-Activation Boundary & Half-Activation Manifolds (`Eq. 13`)**: prove `0 < a_m8(V, T) < 1`, exact `HasDerivAt` partial derivatives `∂a_m8/∂T` and `∂a_m8/∂V > 0`, the exact necessary-and-sufficient cold-activation theorem `∂a_m8/∂T < 0 ↔ ΔH - z F V / 1000 < 0 ↔ V > V_crit := 1000 ΔH / (z F)` (`V_crit = -1858.43 mV` under SI `ΔH = -156000 J/mol`), and exact closed-form half-activation manifolds `T_{1/2}(V) = (ΔH - z F V / 1000)/ΔS - 273.15` and `V_{1/2}(T) = (1000/(z F))(ΔH - (T + 273.15)ΔS)` with exact slope `dV_{1/2}/dT = -1000 ΔS / (z F) = +6.5521 mV/°C > 0` and `dT_{1/2}/dV = +0.1526 °C/mV > 0`; (4) **Steady-State I-V Curve, Base-HH Temperature Invariance & Depolarization Shift**: prove exact `T`-invariance of base Hodgkin-Huxley (`g_m8 = 0`) equilibria (proving Figs. 1–3 temperature sensitivity operates solely via `Φ(T)` in the Jacobian), Intermediate Value Theorem existence of an equilibrium `V* ∈ (E_K, E_Na)` for all `T`, and exact `HasDerivAt` sensitivities showing cooling (`dT < 0`), raising `g_m8`, lowering `g_K`, or raising `g_Na` strictly supplies inward depolarizing drive (`dI_∞ < 0`) throughout `(max(E_K, V_crit), E_m8)` while raising `g_l` reverses from depolarizing (`V < E_l`) to shunting/repolarizing (`V > E_l`); (5) **Threshold Sensitivity, TRPM8–Kv1 Counterbalance & 4×4 Arrow-Matrix Jacobian**: prove the exact constant-equilibrium TRPM8/Kv1 counterbalance slope `dg_m8/dg_K = n_∞(V*)^4 (V* - E_K) / (a_m8(V*, T)(E_m8 - V*)) > 0` (Figs. 11–12), exact iso-depolarization temperature threshold sensitivities (`∂T_th/∂g_m8 > 0`, `∂T_th/∂g_K < 0`, `∂T_th/∂g_Na > 0`, `∂T_c/∂ΔH < 0`, `∂T_c/∂ΔS > 0`), exact 4×4 arrow-matrix Jacobian trace `tr(J) = -c_1`, characteristic polynomial `det(μ I - J) = μ^4 + c_1 μ^3 + c_2 μ^2 + c_3 μ + c_4`, exact steady-state I-V determinant factorization `det(J) = (Φ(T)^3 λ_m λ_n λ_h / C_m) I_∞'(V*)` (proving `I_∞'(V*) > 0` strictly excludes fold bifurcations and forces instability onset via Andronov–Hopf bifurcation), and exact Routh–Hurwitz Hopf criterion `H_3 = c_1 c_2 c_3 - c_3^2 - c_1^2 c_4 = 0` with `ω^2 = c_3 / c_1`; (6) **Verbatim Erratum 1 (`Eq. 13` Enthalpy Unit Mismatch `ΔH = -156 kJ/mol` vs. `J/mol`)**: prove all 3 quantitative failures of substituting literal `ΔH_raw = -156` alongside `ΔS = -550 J/(mol K)`, `R = 8.3144 J/(mol K)`, and `z F V / 1000` (`J/mol`): open-probability collapse `a_m8 < e^{-65}` at `10°C`, **thermodynamic sign inversion from cold-activated to heat-activated (`∂a_m8/∂T > 0`) for every subthreshold voltage `V ≤ -2 mV`** (since `V_crit_raw = -1.8584 mV ∈ (-2, -1)`), and cryogenic `T_{1/2}(0) = -272.87°C < -272°C`; (7) **Published Witnesses & Verbatim Errata 2, 3, 4 & 5**: verify Fig. 4 `T_{1/2}(V)` hierarchy (`0.57, 5.91, 10.49, 13.54°C`), exact `Φ(T)` powers of 3, Verbatim Erratum 2 (Eq. 1 unsubscripted `1/(C m)` inflating `|dV/dt|` by `1/m > 1`, `18.89×` at rest; Eq. 2 `b_j` vs. Eqs. 7, 9, 11 `B_m, B_h, B_n`), Verbatim Erratum 3 (unextended `0/0` singularities at `-55 mV` and `-40 mV` strictly inside `(-77, 50) mV`), Verbatim Erratum 4 (off-by-one figure cross-references & slice-orientation contradictions in Figs. 2, 7, 8, 10), and Verbatim Erratum 5 (`I_∞^HH(-65) = -0.004224 < 0` strictly at `V_r = -65 mV` with `E_l = V_r + 10.613`, and depolarization-block Hopf inactivation already occurring at `g_m8 = 5`, `T = 2.472°C > 0°C`).",
+  "equations": [
+    "dV/dt = (1/C_m)(-I_Na - I_K - I_l - I_m8),   dj/dt = Φ(T)[a_j(V)(1 - j) - b_j(V) j] = (j_∞(V) - j)/τ_j(V, T),   Φ(T) = 3^((T - 6.3)/10)",
+    "I_Na = g_Na m^3 h (V - E_Na),   I_K = g_K n^4 (V - E_K),   I_l = g_l (V - E_l),   I_m8 = g_m8 a_m8(V, T)(V - E_m8)",
+    "a_m8(V, T) = 1 / (1 + exp((ΔH - (T + 273.15)ΔS - z F V / 1000) / (R(T + 273.15)))),   V_crit = 1000 ΔH / (z F),   dV_{1/2}/dT = -1000 ΔS / (z F)",
+    "∂g_m8 / ∂g_K |_{V*, T} = n_∞(V*)^4 (V* - E_K) / (a_m8(V*, T)(E_m8 - V*)) > 0",
+    "det(J) = (Φ(T)^3 λ_m λ_n λ_h / C_m) dI_∞/dV(V*),   H_3 = c_1 c_2 c_3 - c_3^2 - c_1^2 c_4 = 0  (Hopf)"
+  ],
+  "open_question": "Analytically characterizing the global saddle-node-periodic (SNP) limit-cycle fold and codimension-2 generalized Hopf (Bautin) bifurcation boundaries in `(T, g_m8, g_K, g_Na, g_l)` parameter space (proving exact subcritical-to-supercritical first Lyapunov coefficient sign changes along the Hopf curve in Figs. 1, 3, 7, 9, 11–15), rigorously quantifying temperature-ramp hysteresis asymmetry between cooling and rewarming ramps (Fig. 6) via slow-fast delayed Hopf bifurcation analysis, and extending the 4D conductance-based framework to incorporate menthol-coupled Monod-Wyman-Changeux TRPM8 kinetics, intracellular Ca2+ adaptation, and cold-resistant Na_v1.8 / TRPA1 channels to resolve extreme-cold (< 8°C) nociceptor firing remain open.",
+  "open_question_ko": "`(T, g_m8, g_K, g_Na, g_l)` 매개변수 공간에서 안장-마디 주기(SNP) 극한주기 겹침 분기 곡선과 공차원-2 일반화 호프(Bautin) 분기점(Figs. 1, 3, 7, 9, 11–15에서 호프 곡선 상 제1 랴푸노프 계수의 부호 전환)을 해석적으로 규명하는 문제, 냉각·재가온 램프 간 비대칭 히스테리시스(Fig. 6)를 느린-빠른 지연 호프 분기 이론으로 정량화하는 문제, 그리고 멘톨 결합 MWC TRPM8 동역학·세포내 칼슘 적응·저온 내성 Na_v1.8 및 TRPA1 채널을 통합해 극저온(< 8°C) 통각 발화 기전을 설명하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete McGahan & Keener (2020) parameter witness in Lean 4 (`witnessMK2020`) and SymPy+NumPy+SciPy: `V_r = -65 mV`, `E_K = -77 < E_l = -54.387 < E_m8 = 0 < E_Na = 50 mV`, `g_Na = 120`, `g_K = 36`, `g_l = 0.3`, `g_m8 = 3 mS/cm^2`, `C_m = 1 uF/cm^2`, `Q_10 = 3`, `T_0 = 6.3 C`, SI-consistent `ΔH = -156000 J/mol`, `ΔS = -550 J/(mol K)`, `z = 0.87`, `R = 8.3144 J/(mol K)`, `F = 96485 C/mol`, yielding `V_crit = -1858.43 mV`, `dV_{1/2}/dT = +6.5521 mV/C`, Fig. 4 `T_{1/2}` values `{0.566, 5.908, 10.486, 13.539} C`, RK4 4D ODE trajectories strictly trapped in `[-77, 50] mV x [0, 1]^3`, exact 4x4 arrow-matrix Jacobian determinant agreement (`rel err < 2.2e-9`), and Hopf onset shifts `13.48 C (g_m8=3)` to `23.63 C (g_m8=50)` and `19.53 C (g_K=20)` vs. `11.08 C (g_K=45)`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ColdSensitiveTRPM8Neuron.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ColdSensitiveTRPM8Neuron.lean"
+    ],
+    "certificate_script": "certificates/mathematical-analyzing-temperature-threshold-nalpone0237347/verify.py",
+    "certificate_json": "certificates/mathematical-analyzing-temperature-threshold-nalpone0237347/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "4D Hodgkin-Huxley + TRPM8 cold thermosensor ODE model: invariant trapping box, HH removable singularities, TRPM8 cold-activation thermodynamics, TRPM8-Kv1 counterbalance, 4x4 arrow-matrix Jacobian Hopf structure, and 5 verbatim published errata",
+      "label_ko": "4차원 HH+TRPM8 냉감각 뉴런 ODE 모형: 불변 포획영역·HH 제거가능 특이점·TRPM8 냉활성화 열역학·TRPM8-Kv1 상쇄·4×4 화살행렬 야코비안 호프분기 구조 및 원논문 5개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Eqs. (1)–(13) and Figs. 1–15 plus 5 verbatim-verified published mathematical/notational/cross-reference errata are formally proved in Lean 4 and independently verified in SymPy+NumPy+SciPy; analytical Bautin/SNP global limit-cycle boundaries, slow-fast temperature-ramp hysteresis, and Na_v1.8/TRPA1 extreme-cold extensions remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 cold-sensitive TRPM8 neuron theorem suites and verbatim published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 냉감각 TRPM8 뉴런 정리군 및 원논문 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ColdSensitiveTRPM8Neuron.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic + NumPy/SciPy RK4 & 4x4 Jacobian Hopf numerical verification of all 7 suites, Eqs. (1)–(13), and verbatim published errata",
+      "label_ko": "7개 정리군, 원논문 식 (1)–(13), 4D RK4 수치 적분, 4×4 야코비안 호프 분기 및 원논문 오류 감사 항목에 대한 SymPy/NumPy/SciPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-analyzing-temperature-threshold-nalpone0237347/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix 71899934e068)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global SNP/Bautin codimension-2 limit-cycle analysis, slow-fast ramp hysteresis quantification, and Na_v1.8/TRPA1 extreme-cold channel integration",
+      "label_ko": "전역 SNP/Bautin 공차원-2 극한주기 분기 해석, 느린-빠른 온도 램프 히스테리시스 정량화 및 극저온 Na_v1.8/TRPA1 채널 통합",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open dynamical-systems and neurophysiological modeling questions arising from Results and Discussion of McGahan & Keener (2020)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pone.0237347",
+    "upstream_url": "https://doi.org/10.1371/journal.pone.0237347",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Kees McGahan & James Keener (2020), PLoS ONE 15(8):e0237347, DOI:10.1371/journal.pone.0237347, PMID:32785272, PMCID:PMC7423123 (verified directly against primary source PMC7423123.xml MathML Eqs. 1–13, inline formulas, figure captions, and peer-review decision letters), authored by @dr-jun. Documents 5 rigorously verified verbatim published mathematical/notational/cross-reference errata: (1) Erratum 1 (CRITICAL — Eq. 13 Enthalpy Unit-Conversion Inconsistency & Cold-to-Heat Activation Sign Inversion): Eq. (13) explicitly includes '/1000' on z F V / 1000 so that voltage energy is in J/mol matching (T + 273.15)ΔS (ΔS = -550 J/(mol K)) and R(T + 273.15) (R = 8.3144 J/(mol K)), yet prints ΔH = -156 kJ/mol with no 1000x unit factor; substituting literal ΔH_raw = -156 yields (1a) open-probability collapse a_m8 < exp(-65) (< 2e-29) at 10°C for V = -65 and 0 mV, (1b) exact sign inversion of ∂a_m8/∂T from cold-activated to HEAT-activated (∂a_m8/∂T > 0) for every subthreshold voltage V ≤ -2 mV (since V_crit_raw = -1.8584 mV ∈ (-2, -1) vs. SI V_crit = -1858.43 mV), and (1c) cryogenic T_{1/2}(0) = -272.87°C (0.284 K) vs. SI 10.486°C; (2) Erratum 2 (Display-Equation Notation & Symbol Collisions in Eqs. 1, 2, 7, 9, 11): (2a) Eq. (1) MathML prints unsubscripted '1 / (C m)' (<mml:mrow><mml:mi>C</mml:mi><mml:mi>m</mml:mi></mml:mrow>) instead of '1 / C_m', colliding with gating variable m and inflating |dV/dt| by 1/m > 1 (18.89x at resting m_∞(-65) = 0.05293); (2b) Eq. (2) and prose define closing rates as lowercase b_j(V) whereas Eqs. (7), (9), and (11) print uppercase B_m(V), B_h(V), B_n(V); (3) Erratum 3 (Unextended 0/0 Removable Singularities in Eqs. 6 & 10 Inside Active Spiking Range): raw Eqs. (6) and (10) divide by zero at V = V_r + 25 = -40 mV and V = V_r + 10 = -55 mV, both strictly inside the active spiking range (-77, 50) mV without piecewise extension, though both admit exact positive limits 1 and 1/10 (proved via Filter.Tendsto); (4) Erratum 4 (Systematic Off-by-One Figure Cross-Reference Shifts & Slice-Orientation Contradictions): caused by inserting a time-series figure during Revision 1 without updating captions — Fig. 7 caption calls Fig. 7b 'a zoomed in version of Fig 6a' (Fig. 6a is temperature ramp T(t); should be Fig. 7a); Fig. 8 caption reads 'Horizontal one parameter bifurcation slices of Fig 6' (should be Fig. 7); Fig. 10 caption reads 'A horizontal slice from Fig 8. Temperature is set to 20 degrees Celsius and g_m8 is set to 3' (double contradiction: Fig. 10 slices Fig. 9, not Fig. 8, and fixing T = 20°C while varying g_K is a VERTICAL slice as stated in Results prose 'A representative vertical slice in Fig 10'); and Results prose introduces a vertical slice at 15°C pointing to Fig. 2 whereas Fig. 2b caption sets 25°C (a 10°C mismatch; plus minor Discussion typo 'TRPVA1' instead of 'TRPA1'); (5) Erratum 5 (Base-HH Resting Potential Residual & Low-Conductance Depolarization-Block Threshold): (5a) with published E_l = V_r + 10.613 = -54.387 mV, exact I_∞^HH(-65) = -0.004224 < 0 strictly (proved in Lean 4; exact zero at V_r = -65 mV requires E_l - V_r = 10.59892 mV, so true equilibrium is V* = -64.99638 mV, strictly T-invariant for g_m8 = 0); (5b) Discussion states depolarization-block inactivation occurs for 'g_m8 ... near or above 10', whereas numerical Jacobian continuation proves lower Hopf inactivation already occurs at g_m8 = 5 (T = 2.4717°C > 0°C, matching Fig. 6c)."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "doloris-dual-conditional-diffusion-250621107",
+  "title": "Doloris: Dual Conditional Diffusion Implicit Bridges with Sparsity Masking Strategy for Unpaired Single-Cell Perturbation Estimation",
+  "title_ko": "[유전체] 비쌍 단일세포 교란 예측을 위한 희소 마스킹 이중 조건부 확산 암묵 브리지(Doloris): 순방향 VP 확산 SNR·DDIM 가역성·PF-ODE 최적수송 Monge 사상·희소 마스크 MSE 지배비·마스크 BCE/일관 샘플링·차원저주 SNR·E-거리/EMD 및 원논문 6개 수식 오류감사",
+  "discipline": "genomics",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Changxi Chi, Jun Xia, Yufei Huang, Zhuoli Ouyang, Cheng Tan, Yunfan Liu, Jingbo Zhou, Chang Yu, Liangyu Yuan, Siyuan Li, Zelin Zang & Stan Z. Li (2025 / ICLR 2026), Doloris: Dual Conditional Diffusion Implicit Bridges with Sparsity Masking Strategy for Unpaired Single-Cell Perturbation Estimation, arXiv:2506.21107 (cs.LG, q-bio.MN)",
+    "authors": [
+      "Changxi Chi",
+      "Jun Xia",
+      "Yufei Huang",
+      "Zhuoli Ouyang",
+      "Cheng Tan",
+      "Yunfan Liu",
+      "Jingbo Zhou",
+      "Chang Yu",
+      "Liangyu Yuan",
+      "Siyuan Li",
+      "Zelin Zang",
+      "Stan Z. Li"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2506.21107",
+    "url": "https://arxiv.org/abs/2506.21107",
+    "target_ref": "arXiv:2506.21107 (cs.LG, q-bio.MN) · ICLR 2026 · Eqs. (1)–(28), Tables 1–2, Figs. 1–7"
+  },
+  "biological_context": "Single-cell RNA sequencing (scRNA-seq) requires irreversible cell lysis, making it physically impossible to measure the same cell before and after genetic CRISPR knockout or small-molecule drug treatment. Perturbation datasets such as Adamson (87 single-gene CRISPR perturbations), Norman (single- and double-gene knockouts), and sci-Plex3 (3 cancer cell lines × 188 drugs × 4 dosages, including out-of-distribution drugs targeting epigenetic regulation, tyrosine kinase signaling, and cell-cycle control) are therefore fundamentally unpaired, high-dimensional, and >90% zero-inflated (sparse), with many differentially expressed (DE) genes exhibiting bimodal single-cell response distributions. Chi et al. (2025 / ICLR 2026, arXiv:2506.21107) propose Doloris (v2 title: Unlasting), a generative single-cell perturbation and virtual drug screening framework combining: (i) Dual Conditional Diffusion Implicit Bridges (DDIB) with a source diffusion model encoding control cells into a shared Gaussian latent prior and a target diffusion model decoding perturbed responses conditioned on cell type, control statistics (or control cell at inference), and GRN-GAT / Uni-Mol perturbation embeddings; (ii) a Hurdle-like sparsity masking strategy that trains the diffusion denoiser only over expressed genes while a separate Mask Model predicts gene activation probabilities and synthesizes coherent binary masks via training-reference matching and threshold clamping (δ_l = 0.05, δ_h = 0.95); and (iii) population- and gene-level distributional evaluation via Energy Distance (E-distance) and coordinate-averaged 1D Earth Mover's Distance (EMD).",
+  "biological_context_ko": "단일세포 RNA 시퀀싱(scRNA-seq)은 비가역적 세포 용해를 수반하므로 동일한 세포의 교란 전후 전사체를 동시에 측정할 수 없습니다. 따라서 Adamson(87종 단일 유전자 CRISPR 녹아웃), Norman(단일·이중 유전자 녹아웃), sci-Plex3(3개 암세포주 × 188개 약물 × 4개 용량, 후성유전·티로신 키나아제·세포주기 표적 분포 외 약물 포함) 등 단일세포 교란 데이터는 본질적으로 비쌍(unpaired)·고차원·90% 이상 희소(sparse)하며, 주요 차등발현(DE) 유전자들이 이봉(bimodal) 분포를 보입니다. Chi et al.(2025 / ICLR 2026, arXiv:2506.21107)이 제안한 Doloris는 (i) 대조군 세포를 공유 가우시안 잠재 공간으로 사상하는 소스 확산 모델과 세포유형·대조군 통계량·GRN-GAT/Uni-Mol 교란 임베딩 조건부로 교란 세포 분포를 복원하는 타깃 확산 모델을 결합한 이중 조건부 확산 암묵 브리지(DDIB), (ii) 발현 유전자에서만 확산 손실을 계산하고 별도의 마스크 모델이 유전자 활성 확률과 임계치 클램핑(δ_l = 0.05, δ_h = 0.95) 기반 일관 이진 마스크를 생성하는 허들(Hurdle)형 희소 마스킹 전략, (iii) 집단·유전자 수준 분포 정합을 평가하는 에너지 거리(E-distance)와 1차원 유전자별 토양이동거리(EMD)를 결합하여 미관측 유전자·약물 교란 반응을 예측합니다.",
+  "mathematical_statement": "For the Doloris Dual Conditional Diffusion Implicit Bridges + Sparsity Masking framework of Chi et al. (2025 / ICLR 2026, arXiv:2506.21107, `iclr2026_conference.tex` Eqs. 1–28, Tables 1–2): (1) **Forward VP Diffusion, SNR Monotonicity, `x_0 ↔ ε` Bijection & Verbatim Erratum 1 (`Eqs. 1, 2, 6, 7, 11, 12`)**: prove exact marginal variance preservation `Var(x_t) = ᾱ_t v_0 + (1 - ᾱ_t)` with `N(0, 1)` stationarity, strict monotonicity and inversion of the true channel SNR `SNR(ᾱ) = ᾱ / (1 - ᾱ)`, exact `x_0 ↔ ε` bijection (`Eq. 6`) with vector MSE conversion identity `∑ (ε_i - ε̂_i)^2 = SNR(ᾱ) ∑ (x_{0,i} - x̂_{0,i})^2`, noisy control moment scaling and negative-orthant leakage (`Eq. 12`, `0 < μ < σ → μ - σ < 0`), and **Verbatim Erratum 1** (refuting line 111's claim that `ᾱ_t` is the signal-to-noise ratio via `SNR(ᾱ) - ᾱ = ᾱ^2 / (1 - ᾱ) > 0` for all `ᾱ ∈ (0, 1)`, `SNR(1/2) = 1 ≠ 1/2`, unboundedness of `SNR` vs. `ᾱ < 1`, and unweighted objective inequivalence whenever `ᾱ ≠ 1/2`); (2) **DDIM Determinism (`η = 0`), Bidirectional Invertibility, Finite-NFE Contraction & Verbatim Erratum 2 (`Eq. 3`)**: prove exact one-step oracle consistency at `η = 0`, exact stochastic noise-variance conservation on `0 ≤ η^2 ≤ 1 - ᾱ_{t-1}`, exact bidirectional DDIM invertibility (`ddimDetInvStep ∘ ddimDetStep = id` and converse), exact discrete finite-step cosine contraction `√(ᾱ_{t-1} ᾱ_t) + √((1 - ᾱ_{t-1})(1 - ᾱ_t)) < 1` for `ᾱ_{t-1} ≠ ᾱ_t` (explaining Appendix A.3 low-NFE degradation), and **Verbatim Erratum 2** (proving Eq. 3's raw scalar `η` breaks real-domain validity universally at canonical DDPM `η = 1` for all `ᾱ_{t-1} > 0` and at `ᾱ_0 = 1` for all `η ≠ 0`, contrasted with Song et al. 2021's corrected `σ_t(η)^2` which satisfies `1 - ᾱ_{t-1} - σ_t(η)^2 > 0` strictly for all `0 < ᾱ_t < ᾱ_{t-1} < 1` and `η ∈ [0, 1]`, plus the forward/reverse prose swap on lines 119 & 123); (3) **Continuous VP PF-ODE, DDIB Monge Optimal Transport & Verbatim Erratum 3 (`Eqs. 4, 5, 15, 16`)**: prove via exact `HasDerivAt` that the VP PF-ODE `dx/dt = (ᾱ'/(2ᾱ))(x - ε*/√(1 - ᾱ))` is solved identically for any Gaussian `N(μ, σ_0^2)` by `x(t) = √ᾱ(t) μ + √(v(t)) z`, proving exact DDIB cycle consistency (`s → l → t → l → s`), identity bridge, group transitivity (`s → m → t`), and exact Gaussian 2-Wasserstein Monge optimal transport optimality `E[(X - Y)^2] ≥ (μ_t - μ_s)^2 + (σ_t - σ_s)^2` with equality iff `ρ = 1`, and **Verbatim Erratum 3** (proving via `HasDerivAt` that Doloris's verbatim Eq. 4 integrand `dx/dt = ε*(t, x)` AND Eqs. 15–16 unconverted `dx/dt = x_0*(t, x)` both destroy `N(0, 1)` stationarity on `ᾱ(t) = 1 - t`, inflating latent variance from `1` to `exp(4/3) ≈ 3.7937 > 3.7`); (4) **Sparsity Masking Operator, Normalized Masked MSE, Hurdle Rescaling & Verbatim Erratum 4 (`Eqs. 9, 10, 13, 17`)**: prove exact idempotence of `M_i = 1_{x_{0,i} ≠ 0}`, exact zero-gradient invariance on silent genes, exact dominance ratio `L_masked / L_unmasked = d / |supp(x)| = 1 / (1 - s)` on expressed-gene errors (`10×` at 90% sparsity), exact zero-collapse dilution `L_unmasked(0) = (1 - s) L_masked(0)`, exact Hurdle rescaling round-trip (`Eq. 17`), and **Verbatim Erratum 4** (exact `0/0` all-zero cell division-by-zero singularity in unregularized Eqs. 9 & 13); (5) **Mask Model BCE, Coherent Thresholded Sampling & Verbatim Errata 5 & 6 (`Eqs. 14, 23–28`)**: prove exact Gibbs/KL proper scoring rule `H(q, p) = H(q) + D_KL(q || p)`, **Verbatim Erratum 5** (Eq. 14's omitted gene index `i`, read literally as uniform scalar `p`, is minimized at `q̄` with strictly positive Jensen/KL excess loss `(1/N) ∑ D_KL(q_i || q̄) > 0` whenever genes have heterogeneous activation rates), coherent mask well-definedness (`δ_l < δ_h`), binary output preservation, interior pairwise co-expression preservation vs. `N`-fold total active-gene count variance collapse of independent Bernoulli sampling (`Eq. 23`), **Verbatim Erratum 6a** (empty unseen-perturbation set `D_cond = ∅` forces `S' = ∅` with zero cardinality in Eq. 25), and **Verbatim Erratum 6b** (exact hard-clamping marginal bias `p > 0` / `1 - p > 0` and variance collapse on `(0, 0.05]` and `[0.95, 1)` in Eq. 27 even for calibrated references); (6) **Curse-of-Dimensionality SNR Dilution & Latent-Reuse Complexity (`Eqs. 18, 19`, `Appendix A.4–A.5`)**: prove exact SNR dilution threshold `B_+ / W_+ < SNR(B_1, W_1)`, pure-noise `O(1/G)` Relative SNR decay, balanced ANOVA total-variance decomposition, and Appendix A.4 exact latent-reuse threshold `costReuse < costNaive ↔ m < k n` with exact `1.03×` overhead over standard diffusion at `N = 50, k = n = m = 100`; (7) **Evaluation Metrics (E-Distance & Marginal EMD) & Published Benchmark Witnesses (`Eqs. 20, 21`, `Tables 1–2`)**: prove E-distance symmetry, self-zero, singleton identity, diversity-collapse penalty, exact **bimodal collapse theorem** (`mean-RMSE = 0` vs. `D_E = EMD = (b - a)/2 > 0`), exact **marginal-EMD co-expression blindness theorem** (correlated `{(0,0),(1,1)}` vs. anti-correlated `{(0,1),(1,0)}` has `D_EMD = 0` identically while `D_E = 2 - √2 > 0`), and verify all 18 Table 2 `ΔScore` margins and Table 1 Adamson & sci-Plex3 witnesses.",
+  "equations": [
+    "x_t = sqrt(ᾱ_t) x_0 + sqrt(1 - ᾱ_t) ε,   SNR(ᾱ_t) = ᾱ_t / (1 - ᾱ_t),   ||ε - ε̂||^2 = SNR(ᾱ_t) ||x_0 - x̂_0||^2",
+    "dx_t / dt = (ᾱ'_t / (2 ᾱ_t)) (x_t - ε_θ(t, x_t) / sqrt(1 - ᾱ_t)),   T_DDIB(x^(s)) = μ_t + (σ_t / σ_s)(x^(s) - μ_s)",
+    "L^(s) = ||M^c ⊙ (x_0^c - x̂_0^c)||^2 / ∑_i M_i^c,   M_i = 1_{x_{0,i} ≠ 0},   L_masked / L_unmasked = d / |supp(x)| = 1 / (1 - s)",
+    "L_mask = -(1/N) ∑_i [M_i^t log m̂_{θ,i} + (1 - M_i^t) log(1 - m̂_{θ,i})],   M̂_i = 1 (p_i ≥ 0.95), 0 (p_i ≤ 0.05), m̃_i (else)",
+    "D_E(X,Y) = (2/nm)∑||X_i-Y_j||_2 - (1/n^2)∑||X_i-X_j||_2 - (1/m^2)∑||Y_i-Y_j||_2,   D_EMD(X,Y) = (1/N)∑_j W_1(X_{:,j}, Y_{:,j})"
+  ],
+  "open_question": "Extending DDIB optimal transport equivalence from Gaussian/affine score models to nonlinear multimodal high-dimensional scRNA-seq perturbation manifolds, resolving out-of-support denoiser drift on masked zero genes during continuous PF-ODE integration prior to post-hoc Eq. (17) masking, replacing hard-threshold reference-subset mask sampling (Eqs. 24–27) with an unbiased, differentiable joint binary-gene sampler that preserves both calibrated rare-gene marginals (p ≤ 0.05) and full gene-gene co-expression structure under truly unseen OOD drug/combinatorial perturbations, and establishing non-asymptotic sample-complexity and generalization guarantees for unseen chemical and multi-gene perturbations remain open.",
+  "open_question_ko": "가우시안·아핀 스코어 모형에서 성립하는 DDIB 최적수송 Monge 사상 등가성을 비선형 다봉(multimodal) 고차원 단일세포 교란 다양체로 일반화하는 문제, 사후 마스킹(Eq. 17) 이전의 연속 PF-ODE 적분 과정에서 비발현 유전자 좌표의 무지도 표류(out-of-support drift)를 제어하는 문제, 임계치 하드 클램핑 및 관측조건 참조 부분집합 선택(Eqs. 24–27)을 대체하여 희소 발현 유전자(p ≤ 0.05)의 주변 확률 편향 없이 유전자 공발현 공분산 구조를 보존하는 미분가능 결합 이진 마스크 생성기 설계 문제, 그리고 분포 외(OOD) 신약 및 다중 유전자 조합 교란에서의 비점근 일반화 보장은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Doloris hyperparameters and Table 1–2 published witnesses in Lean 4 (`witnessDoloris2025`) and SymPy+NumPy: `T = 500`, `N_DDIM = 50`, `δ_l = 0.05 < δ_h = 0.95`, `Adamson 87 perturbations`, `sci-Plex3 188 drugs × 4 doses × 3 cell lines`; Erratum 1 (`SNR(1/2) = 1 ≠ 1/2`, `SNR(0.99) = 99`); Erratum 2 (`1 - 0.9 - 1^2 = -0.9 < 0` vs. Song et al. `+0.044444 > 0`); Erratum 3 (true VP PF-ODE RK4 max error `< 1e-7`, Eq. 4 & Eqs. 15–16 ODEs inflate `N(0,1)` variance to `exp(4/3) = 3.793668 > 3.7`); Erratum 4 (`10×` masked dominance at 90% sparsity, `0/0` all-zero singularity); Erratum 5 (scalar-collapse Jensen/KL excess loss `0.214560 > 0`); Erratum 6 (`D_cond = ∅`, clamping bias `0.05`, Bernoulli `50×` count-variance collapse); Appendix A.4 reuse overhead `1.03×` at `N = 50, k = n = m = 100`; bimodal `mean-RMSE = 0` vs. `D_E = EMD = 1.0`, co-expression `D_EMD = 0` vs. `D_E = 2 - √2 = 0.585786`, and all 18 Table 2 `ΔScore` entries verified to exact precision."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DualDiffusionDrugPerturbation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DualDiffusionDrugPerturbation.lean"
+    ],
+    "certificate_script": "certificates/doloris-dual-conditional-diffusion-250621107/verify.py",
+    "certificate_json": "certificates/doloris-dual-conditional-diffusion-250621107/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Doloris dual conditional diffusion implicit bridges with sparsity masking for unpaired single-cell perturbation estimation: VP diffusion SNR & x_0/ε bijection, DDIM invertibility, PF-ODE Monge OT equivalence, masked MSE dominance, BCE/coherent sampling, SNR dilution & reuse complexity, E-distance/EMD separation & 6 verbatim published errata",
+      "label_ko": "Doloris 희소 마스킹 이중 조건부 확산 암묵 브리지: VP 확산 SNR 및 x_0/ε 전단사·DDIM 가역성·PF-ODE Monge 최적수송·희소 마스크 MSE 지배비·BCE/일관 샘플링·차원저주 SNR/계산복잡도·E-거리/EMD 분리 정리 및 원논문 6개 수식 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Eqs. (1)–(28), Tables 1–2, and 6 verbatim-verified published mathematical/equation errata are formally proved in Lean 4 and independently verified in SymPy+NumPy; nonlinear multimodal DDIB optimal transport, out-of-support denoiser coupling control, unbiased joint binary mask generation, and OOD drug generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 Doloris theorem suites and 6 verbatim-verified published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 Doloris 정리군 및 원논문 6개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DualDiffusionDrugPerturbation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy RK4 numerical verification of all 7 Doloris theorem suites, Eqs. (1)–(28), Tables 1–2, and 6 published errata",
+      "label_ko": "7개 정리군, 원논문 식 (1)–(28), 표 1–2, PF-ODE RK4 적분 및 6개 오류 감사 항목에 대한 SymPy 기호 및 NumPy 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/doloris-dual-conditional-diffusion-250621107/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix d496527f2ff9)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonlinear multimodal DDIB optimal transport, out-of-support denoiser coupling control, unbiased correlated binary mask synthesis, and OOD drug perturbation generalization bounds",
+      "label_ko": "비선형 다봉 다양체 DDIB 최적수송 일반화, 비발현 유전자 표류 제어, 무편향 공발현 이진 마스크 생성 및 분포 외 약물 교란 일반화 보장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical and computational biology problems for unpaired single-cell perturbation and virtual drug screening modeling."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2506.21107",
+    "upstream_url": "https://arxiv.org/abs/2506.21107",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of Changxi Chi, Jun Xia, Yufei Huang, Zhuoli Ouyang, Cheng Tan, Yunfan Liu, Jingbo Zhou, Chang Yu, Liangyu Yuan, Siyuan Li, Zelin Zang & Stan Z. Li (2025 / ICLR 2026), arXiv:2506.21107 (verified directly against full LaTeX primary source `iclr2026_conference.tex`, `math_commands.tex`, and `table.tex`, covering all 28 display equations and Tables 1–2), authored by @dr-jun. Documents 6 rigorously proved verbatim published mathematical/equation errata plus minor verbatim editorial notes: (1) Verbatim Erratum 1 (SNR vs. Signal Retention Weight Misidentification & Unweighted Loss Equivalence, lines 111 & 160 after Eqs. 1 & 6): Line 111 states verbatim '$\\bar{\\alpha}_t$ is the signal-to-noise ratio at step $t$', whereas in VP diffusion Eq. (1) `x_t = sqrt(ᾱ_t) x_0 + sqrt(1 - ᾱ_t) ε`, the true Signal-to-Noise Ratio is `SNR(t) = ᾱ_t / (1 - ᾱ_t)` which strictly exceeds `ᾱ_t` everywhere on `(0, 1)` by `ᾱ_t^2 / (1 - ᾱ_t) > 0`, equals `1 ≠ 1/2` at `ᾱ_t = 1/2`, and diverges to `+∞` as `ᾱ_t -> 1-` while `ᾱ_t < 1`; moreover, Eq. (6) induces `||ε - ε̂||^2 = SNR(ᾱ_t) ||x_0 - x̂_0||^2`, so unweighted `x_0`-MSE and unweighted `ε`-MSE differ by `SNR(ᾱ_t) ≠ 1` whenever `ᾱ_t ≠ 1/2`; (2) Verbatim Erratum 2 (DDIM Eq. 3 Unconstrained Stochasticity Parameter `η` Real-Domain Breakdown & Direction Reversal, lines 119–123): Eq. (3) replaces Song, Meng & Ermon (2021)'s schedule-dependent `σ_t(η) = η sqrt((1 - ᾱ_{t-1})/(1 - ᾱ_t)) sqrt(1 - ᾱ_t/ᾱ_{t-1})` with a raw scalar `η`, causing the radicand `1 - ᾱ_{t-1} - η^2` to become strictly negative whenever `η^2 > 1 - ᾱ_{t-1}` (failing universally at canonical DDPM `η = 1` for every `ᾱ_{t-1} > 0` and at clean step `ᾱ_0 = 1` for every `η ≠ 0`), whereas the corrected Song et al. variance satisfies `1 - ᾱ_{t-1} - σ_t(η)^2 > 0` strictly for all `0 < ᾱ_t < ᾱ_{t-1} < 1` and `η ∈ [0, 1]`; line 123 also states verbatim 'stochasticity in the forward process' despite Eq. (3) being the reverse step `x_t -> x_{t-1}`; (3) Verbatim Erratum 3 (DDIB Eq. 4 `ODESolve` Integrand Failure & Eqs. 15–16 Unconverted `x̂_0` Substitution, lines 128–137 & 234–242): Eq. (4) defines `ODESolve(x_{t_0}; ε_θ, t_0, t_1) = x_{t_0} + ∫ ε_θ(t, x_t) dt` instead of the VP Probability Flow ODE `dx_t/dt = (ᾱ'_t/(2ᾱ_t))(x_t - ε_θ(t, x_t)/sqrt(1 - ᾱ_t))`, and Eqs. (15)–(16) pass clean-data predictors `x̂_θ^(s), x̂_θ^(t)` directly into `ODESolve`; we prove via `HasDerivAt` that on the linear schedule `ᾱ(t) = 1 - t` for stationary standard Gaussian `N(0, 1)` (where the true PF-ODE has identically zero drift and preserves `Var = 1`), BOTH verbatim Eq. (4) (`dx/dt = sqrt(t) x`) and verbatim Eqs. (15)–(16) (`dx/dt = sqrt(1 - t) x`) inflate latent variance to `exp(4/3) ≈ 3.7937 > 3.7`; (4) Verbatim Erratum 4 (All-Zero Cell `0/0` Division-by-Zero Singularity in Masked Losses Eqs. 9 & 13, lines 173–190 & 204–211): Unlike Eq. (18) SNR which adds `+ ε`, Eqs. (9) and (13) divide by unregularized `∑_i M_i`, hitting exact `0/0` whenever a cell has zero expressed genes in the modeled panel; (5) Verbatim Erratum 5 (Missing Gene Subscript `i` in Mask Cross-Entropy Eq. 14 & Scalar-Collapse Jensen/KL Gap, lines 223–226): Eq. (14) omits index `i` on vector output `m̂_θ(cov^(t)) ∈ [0, 1]^N` inside `∑_{i=1}^N`; read literally as a uniform scalar `p`, expected cross-entropy minimizes at cell mean `q̄` with strictly positive Jensen/KL excess loss `(1/N) ∑ D_KL(Bern(q_i) || Bern(q̄)) > 0` whenever gene activation probabilities are heterogeneous; (6) Verbatim Erratum 6 (Appendix A.10 Mask Prediction Strategy Eqs. 24–27 Type/Unseen-Condition Contradiction & Hard-Clamping Bias, lines 700–728): Eq. (24) declares `S_cond ∈ D_cond` (element), Eq. (25) minimizes over subsets `S' ⊂ D_cond` of 'all observed cells under the same perturbation condition' (which is `∅` for every unseen test perturbation, forcing `S' = ∅` with undefined `0/0` empirical marginals and empty `UniformSample`, contradicting Sec. 3.6's search over training condition groups), Eq. (26) omits `*` on `S_cond^*`, and Eq. (27)'s hard thresholds `δ_l = 0.05, δ_h = 0.95` induce exact marginal bias `p > 0` / `1 - p > 0` and variance collapse on `(0, 0.05]` and `[0.95, 1)` even for perfectly calibrated references. Minor verbatim editorial notes also documented: duplicate LaTeX label `\\label{eq:ODE_add_noise_inference}` on both Eq. (15) (line 236) and Eq. (16) (line 241) referenced as `Eq. 16. b` on line 571; Appendix A.6 line 635 writes `R^{n x N}` then defines unused `D` as number of genes and Eq. (21) line 652 treats scalar `N` as a set (`1/|N| ∑_{j ∈ N}`) while switching `j -> g` on line 654; symbol `N` overloaded across genes, DDIM steps, and cells; and prose typos 'purpose a solution' (line 698), 'representationfor' (line 673), and 'Zero Expression Carry' (line 686)."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}
