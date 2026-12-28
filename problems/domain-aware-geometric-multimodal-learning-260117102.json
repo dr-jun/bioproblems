@@ -1,0 +1,122 @@
+{
+  "id": "domain-aware-geometric-multimodal-learning-260117102",
+  "title": "Domain-Aware Geometric Multimodal Learning for Multi-Domain Protein-Ligand Affinity Prediction",
+  "title_ko": "[약리] 도메인 인식 기하학적 다중모달 학습(DAGML) 다중도메인 단백질-리간드 결합 친화도 예측: 도메인 잔차 주입 대칭성·E(3) 불변 도메인 간 희소 그래프·대칭 정규화 MPNN 수축성·교차모달 어텐션 심플렉스·4-클래스 MECE 계면 분류·표 I–II 정량 감사 및 원논문 원문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 57,
+  "source": {
+    "citation": "Shuo Zhang & Jian K. Liu (2026), Domain-Aware Geometric Multimodal Learning for Multi-Domain Protein-Ligand Affinity Prediction, arXiv:2601.17102",
+    "authors": [
+      "Shuo Zhang",
+      "Jian K. Liu"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2601.17102",
+    "url": "https://arxiv.org/abs/2601.17102",
+    "target_ref": "arXiv:2601.17102 · Eqs. (1)–(5), Sec. II–IV, Tables I–II, Figs. 1–5"
+  },
+  "biological_context": "Protein-ligand binding affinity prediction is central to structure-based drug discovery, yet a large fraction of eukaryotic drug targets are multi-domain proteins composed of distinct structural units connected by flexible linkers. Monolithic protein graph neural networks (GNNs) suffer from over-smoothing across dense intra-domain neighborhoods and flexible linker noise, diluting geometric and energetic signals at inter-domain clefts that frequently mediate allosteric regulation and cryptic pocket recognition. Shuo Zhang & Jian K. Liu (2026, arXiv:2601.17102) introduce DAGML (Domain-Aware Geometric Multimodal Learning), which initializes alpha-carbon residue graphs with ESM-GearNet (ESM-2 + GearNet), injects learnable Pfam domain embeddings `e_dom(delta(i))` into residue features, constructs a sparse inter-domain interface graph `E_inter` (`||x_i - x_j|| < 8 Å`, `delta(i) != delta(j)`, `delta(i), delta(j) != 0`) for symmetric-normalized residual message passing, and fuses updated protein residues with a motif-centric MotiL ligand fingerprint via scaled dot-product cross-modal attention and an MLP regressor. Evaluated on a temporally split (`>= 2019` test) 16,310-complex PDBbind/Pfam benchmark stratified into four binding topologies (Single-Domain, Single-Domain Binder, Linker Binder, Interface Binder), DAGML-ID achieves MSE = 1.712, RMSE = 1.308, PCC = 0.726, SCC = 0.707, and C-index = 0.738 versus Basic (MSE = 2.740, PCC = 0.517) and DAGML-DE (MSE = 2.173, PCC = 0.635).",
+  "biological_context_ko": "단백질-리간드 결합 친화도 예측은 구조 기반 신약개발의 핵심이지만, 진핵생물 약물 표적의 상당수는 유연한 링커(flexible linker)로 연결된 다중 도메인 단백질입니다. 기존 단일체(monolithic) 단백질 그래프 신경망(GNN)은 조밀한 도메인 내부 간선과 무질서한 링커 노이즈로 인한 과평활화(over-smoothing) 문제를 겪어 알로스테릭 조절 및 잠재적(cryptic) 결합 포켓이 형성되는 도메인 간 계면 틈(cleft)의 기하·에너지 신호를 희석시킵니다. Shuo Zhang & Jian K. Liu(2026, arXiv:2601.17102)는 ESM-GearNet(ESM-2 + GearNet)으로 잔기 그래프를 초기화하고 Pfam 도메인 임베딩 `e_dom(delta(i))`를 잔차 주입한 뒤, 링커를 배제한 희소 도메인 간 계면 그래프 `E_inter`(`||x_i - x_j|| < 8 Å`, `delta(i) != delta(j)`, `delta(i), delta(j) != 0`) 위에서 대칭 정규화 메시지 전달을 수행하고 MotiL 모티프 중심 리간드 임베딩과 스케일 내적 교차모달 어텐션으로 융합하는 DAGML 프레임워크를 제안했습니다. 2019년 기준 시간 분할 16,310개 PDBbind/Pfam 복합체를 4가지 결합 위상(단일도메인, 단일도메인 결합자, 링커 결합자, 계면 결합자)으로 층화 평가한 결과, DAGML-ID는 Basic(MSE 2.740, PCC 0.517) 및 DAGML-DE(MSE 2.173, PCC 0.635) 대비 MSE 1.712, RMSE 1.308, PCC 0.726, SCC 0.707, C-index 0.738을 달성했습니다.",
+  "mathematical_statement": "For the DAGML domain-aware geometric multimodal protein-ligand affinity architecture of Shuo Zhang & Jian K. Liu (2026, arXiv:2601.17102, Eqs. 1–5, Sec. II–IV, Tables I–II): (1) **Hierarchical Domain-Awareness Injection (`Sec. II.A, Eq. 1`)**: prove exact residue-permutation (`S_N`) equivariance of `h_i = h_i^(struct) + e_dom(delta(i))`, exact structural disambiguation of locally identical residues across distinct domains iff `e_dom(delta(i)) != e_dom(delta(j))`, exact iff characterization proving domain-label relabeling invariance holds iff `e_dom` is constant on `{1, ..., K}` (so any non-constant domain embedding breaks domain-identity permutation invariance), and exact intra-domain contrast conservation `h_i - h_j = h_i^(struct) - h_j^(struct)` when `delta(i) = delta(j)`; (2) **Sparse Inter-Domain Interface Graph & E(3) Invariance (`Sec. II.B, Conditions 1–3`)**: prove exact `E(3)` rigid-motion invariance (`||R x + t - (R y + t)|| = ||x - y||` for every `R in O(3)` and `t in R^3`) of Euclidean distances, `E_inter`, `N_inter(i)`, and degrees `d_i`, along with irreflexivity, symmetry, `K`-partite zero intra-domain edges, complete linker isolation (`delta(i) = 0 -> N_inter(i) = emptyset`), exact Single-Domain empty-graph collapse (`forall i, delta(i) <= 1 -> E_inter = emptyset`, covering `12,289/16,310 = 75.35%` of the dataset and `272/344 = 79.07%` of the test set), strict endpoint degree positivity (`1 <= d_i` and `1 <= d_j` on every active edge, eliminating division by zero), and `S_N` degree equivariance; (3) **Symmetric-Normalized Inter-Domain MPNN Contraction & Equivariance (`Sec. II.B, Eqs. 2–3`)**: prove exact `l_2` non-expansive contraction `||D^(-1/2) A_inter D^(-1/2) m||_2^2 <= ||m||_2^2` (spectral norm `<= 1`) and Rayleigh bound `|v^T A_sym v| <= ||v||_2^2` via Cauchy-Schwarz and symmetry, exact sharpness witness attaining eigenvalues `+1` and `-1` on a two-domain interface, exact `E(3)` invariance and `S_N` equivariance of `interUpdate`, and exact zero-message collapse `h'_i = h_i + phi_update(h_i, 0)` on every Single-Domain protein and linker residue; (4) **Scaled Dot-Product Cross-Modal Attention & End-to-End Invariance (`Sec. II.D, Eqs. 4–5`)**: prove strict positivity `0 < alpha_j <= 1`, exact simplex conservation `sum_j alpha_j = 1`, exact logit shift invariance, coordinate-wise convex-hull containment `L <= c_k <= U` and constant-value preservation, exact dot-product variance normalization `sum_{r=1}^{d_k} (1/sqrt(d_k))^2 = 1`, and exact `S_N` and `E(3)` invariance of the end-to-end context vector `c = alpha V`; (5) **Four-Class Geometric Partition & Benchmark Audit (`Sec. III.B, Tables I–II, Sec. IV.B–D, Fig. 3`)**: prove the exact four-class MECE partition theorem for all annotated complexes (`N_dom >= 1`), all Table I row/column sums (`16,310` complexes), Table II `|sqrt(MSE) - RMSE| < 5e-4` rounding checks and strict five-metric monotonic ordering, algebraic three-way reduction chaining laws (`1 - r_AC = (1 - r_AB)(1 - r_BC)` and `1 - r_RMSE = sqrt(1 - r_MSE)`), and Section IV.C–D ablations (`+Linker` MSE increase `461/1712 = 26.93% -> 26.9%`, matching `DAGML-DE` MSE `2.173`); (6) **Verbatim Published Errata Audit (`main.tex`)**: formally prove **Erratum 1** (`Sec. II.D, Eq. 4, line 129`, misplaced closing parenthesis `\\text{softmax}(\\frac{QK^T)}{\\sqrt{d_k}}` yields post-softmax row sum `1/sqrt(d_k) = 1 <-> d_k = 1`, breaking simplex conservation by `87.5%` and constant-value preservation at `d_k = 64`), **Erratum 2** (`Sec. III.B, Item 3, line 150` & `line 146`, cardinality–empty-set type error `|D(R_contact)| = emptyset` corrected via `D = emptyset <-> |D| = 0`, and necessity of excluding `delta(i) = 0` since naive image under `#R_contact >= 10` forces `|D_naive| >= 1`, contradicting `453` Linker Binders), **Erratum 3** (`Abstract, line 42` vs. `Table II` & `Sec. IV.B`, Abstract pairs `21%` MSE reduction with `PCC = 0.726` whereas exact `Basic -> DAGML-ID` MSE reduction is `257/685 = 37.52%`, compounding `567/2740 = 20.69%` and `461/2173 = 21.21%`, while `21%` matches single-stage MSE or `Basic -> ID` RMSE reduction `347/1655 = 20.97%`), and **Erratum 4** (`Sec. II.B, Eq. 3, line 113` vs. `Sec. II.A`, undefined/colliding `d_i, d_j`; substituting domain indices `delta(i), delta(j)` breaks contraction on a degree-3 star interface with energy ratio `9/2 / 3 = 1.5 > 1`, whereas degree normalization `d_i = |N_inter(i)|` guarantees contraction `<= 1`).",
+  "equations": [
+    "h_i = h_i^(struct) + e_dom(delta(i))   (delta(i) in {0, ..., K})",
+    "e_ij in E_inter  <=>  ||x_i - x_j||_2 < tau  /\\  delta(i) != delta(j)  /\\  delta(i) != 0  /\\  delta(j) != 0   (tau = 8 Å)",
+    "m_{i<-j} = phi_msg(h_j),   h'_i = h_i + phi_update(h_i, sum_{j in N_inter(i)} (1 / sqrt(d_i d_j)) m_{i<-j}),   ||D^(-1/2) A_inter D^(-1/2)||_2 <= 1",
+    "alpha = softmax(Q K^T / sqrt(d_k)),   c = alpha V   (sum_j alpha_j = 1, c in conv{V_j})",
+    "D(R_contact) = {delta(i) | i in R_contact, delta(i) != 0},   1 - r_AC = (1 - r_AB)(1 - r_BC)"
+  ],
+  "open_question": "Resolving the linker-filtering trade-off (where excluding `delta(i) = 0` sharpens rigid inter-domain cleft signals but degrades Linker Binder ranking by -16.7% in C-index and -33.3% in SCC vs. DAGML-DE) via confidence-weighted dynamic graphs (e.g., AlphaFold pLDDT-gated edges), disentangling why DAGML-ID achieves a 10.5% MSE reduction over DAGML-DE on Single-Domain complexes despite `E_inter = emptyset` identically (residual capacity vs. multi-domain transfer), extending single-vector global MotiL queries to genuine multi-motif cross-attention, and evaluating conformational ensembles and prospective cryptic/allosteric multi-domain pocket prediction remain open.",
+  "open_question_ko": "유연한 링커(`delta(i) = 0`)를 일괄 배제할 때 강체 도메인 계면 신호는 선명해지지만 링커 결합자(Linker Binder)의 순위 지표(C-index -16.7%, SCC -33.3%)가 저하되는 상충 문제를 pLDDT 신뢰도 가중 동적 그래프 등으로 해소하는 문제, 단일도메인(Single-Domain) 복합체에서 `E_inter = emptyset`임에도 DAGML-ID가 DAGML-DE 대비 10.5% MSE 감소를 달성하는 원인(잔차 self-update 용량 대 다중도메인 전이학습 정규화)을 정량 분리하는 문제, 단일 전역 MotiL 벡터 질의를 다중 모티프 토큰 행렬 교차 어텐션으로 확장하는 문제, 그리고 동적 구조 앙상블 및 전향적 알로스테릭·잠재 포켓 발굴 검증은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete published witness (`witnessZhangLiu2026`, `twoDomCoords`/`twoDomLabels`, `starCoords`/`starLabels`, `nonvacuous`) in Lean 4 and SymPy+NumPy+SciPy: exact Table I counts (`16,310` total: `12,289` SD, `2,406` SDB, `453` LB, `1,162` IB; `75.35%` SD overall, `79.07%` SD test), exact Table II metrics (`Basic 2.740/1.655/0.517`, `DAGML-DE 2.173/1.474/0.635`, `DAGML-ID 1.712/1.308/0.726`, max `|sqrt(MSE) - RMSE| = 4.34e-4`), E(3) distance max error `1.421e-14` over 20 O(3) rotations/reflections + translations, symmetric-normalized spectral radius `1.0` with exact two-domain sharpness eigenvalues `[-1.0, +1.0]`, attention simplex error `0.0` and `S_N` invariance error `1.11e-16`, Fig. 3 chaining max rounding diff `0.125` pp with LP feasibility `True`, and all 4 verbatim published errata (`Eq. 4` row sum `0.125` at `d_k = 64` = `87.5%` mass loss, naive linker cardinality `1` vs corrected `0`, `Basic -> ID` exact MSE reduction `37.5182%` vs Abstract `21%` gap `+16.52` pp and RMSE reduction `20.9668%`, and `Eq. 3` star-interface domain-index energy ratio `1.5 > 1` vs degree-normalized `1.0`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DomainAwareGeometricAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DomainAwareGeometricAffinity.lean"
+    ],
+    "certificate_script": "certificates/domain-aware-geometric-multimodal-learning-260117102/verify.py",
+    "certificate_json": "certificates/domain-aware-geometric-multimodal-learning-260117102/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "DAGML domain-aware geometric multimodal protein-ligand affinity model: domain injection symmetry, E(3)-invariant inter-domain interface graph, symmetric-normalized MPNN contraction, cross-modal attention simplex/convex-hull geometry, 4-class MECE taxonomy, Tables I–II/Fig. 3 audit & 4 verbatim published errata",
+      "label_ko": "DAGML 도메인 인식 기하학적 다중모달 단백질-리간드 친화도 모형: 도메인 주입 대칭성, E(3) 불변 도메인 간 계면 그래프, 대칭 정규화 MPNN 수축성, 교차모달 어텐션 심플렉스·볼록껍질, 4-클래스 MECE 분류, 표 I–II/그림 3 감사 및 원논문 4개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 6 analytical theorem suites covering Eqs. (1)–(5), Sec. II–IV, Tables I–II, Fig. 3, and 4 genuine verbatim published errata audited directly against main.tex are formally proved in Lean 4 and independently verified in SymPy+NumPy+SciPy; adaptive pLDDT linker gating, Single-Domain transfer disentanglement, multi-motif token attention, and conformational-ensemble validation remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 6 DAGML geometric multimodal affinity theorem suites and 4 verbatim-verified published errata (6 solution_* theorems + nonvacuous)",
+      "label_ko": "6개 DAGML 기하학적 다중모달 결합 친화도 정리군 및 원논문 4개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 6개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DomainAwareGeometricAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (6 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy, NumPy, and SciPy symbolic and numerical verification of all 6 DAGML theorem suites, Eqs. (1)–(5), Tables I–II, Fig. 3, and 4 published-paper errata",
+      "label_ko": "6개 정리군, 원논문 식 (1)–(5), 표 I–II, 그림 3 및 4개 오류 감사 항목에 대한 SymPy·NumPy·SciPy 기호 및 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/domain-aware-geometric-multimodal-learning-260117102/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy verification with SHA-256 certificate (6/6 check suites passed, sha256 prefix cb1d1814c0eb)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Adaptive pLDDT-gated linker modeling, Single-Domain transfer disentanglement, multi-motif cross-attention, and dynamic conformational ensemble evaluation",
+      "label_ko": "pLDDT 기반 적응형 링커 게이팅, 단일도메인 전이 효과 분리, 다중 모티프 교차 어텐션 및 동적 구조 앙상블 평가",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open architectural and biophysical challenges identified in Sections IV.C, IV.D, and V of Shuo Zhang & Jian K. Liu (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2601.17102",
+    "upstream_url": "https://arxiv.org/abs/2601.17102",
+    "note": "Original BioProblems formalization and verbatim mathematical/quantitative audit of Shuo Zhang & Jian K. Liu (2026), arXiv:2601.17102 (verified directly against main.tex, all 5 display equations Eqs. 1–5, Tables I–II, and Figure 3 ablation_types.pdf), authored by @dr-jun. Documents 4 rigorously proved verbatim published errata: (1) Erratum 1 (Sec. II.D, Eq. 4, main.tex line 129 — Misplaced Closing Parenthesis in Scaled Dot-Product Attention): Verbatim LaTeX writes '\\alpha=\\text{softmax}(\\frac{\\mathbf{Q}\\mathbf{K}^\\intercal)}{\\sqrt{d_k}}', placing ')' inside the fraction numerator; literally parsed as post-softmax scaling softmax(Q K^T)/sqrt(d_k), every row sums to 1/sqrt(d_k), conserving the probability simplex iff d_k = 1 and strictly violating simplex normalization (< 1) and constant-value preservation for every d_k >= 2 (at d_k = 64, row sum = 1/8 = 0.125, an 87.5% mass deficit that shrinks constant value vector v0 = 1 to 0.125 outside conv{V_j}); (2) Erratum 2 (Sec. III.B, Item 3, main.tex line 150 & line 146 — Cardinality–Empty-Set Type Error & Omitted Linker Exclusion): Verbatim text specifies Linker Binders by '|\\mathcal{D}(\\mathcal{R}_{contact})|=\\varnothing', equating an integer cardinality to the empty set (corrected via D = emptyset <-> |D| = 0), and omits explicit exclusion of linker label delta(i) = 0 in defining D(R_contact); under naive inclusion of delta(i) = 0, the quality-control filter #R_contact >= 10 (line 154) forces |D_naive(R_contact)| >= 1, rendering the Linker Binder class provably empty in contradiction with Table I's 453 Linker Binders; (3) Erratum 3 (Abstract, main.tex line 42 vs. Table II, lines 193–196 & Sec. IV.B, lines 206–207 — Abstract 21% MSE Reduction vs. Exact 37.52% Total Reduction): Abstract claims 'a 21% reduction in MSE and a Pearson correlation of 0.726 compared to strong baselines', whereas Table II gives DAGML-ID (PCC = 0.726) MSE = 1.712 vs. Basic MSE = 2.740, an exact reduction of (2.740 - 1.712)/2.740 = 257/685 = 37.5182% (gap +16.52 percentage points), compounding Basic -> DAGML-DE (567/2740 = 20.6934%) and DAGML-DE -> DAGML-ID (461/2173 = 21.2149%) multiplicatively, while 21% matches only a single-stage MSE step or the Basic -> DAGML-ID RMSE reduction (347/1655 = 20.9668%); (4) Erratum 4 (Sec. II.B, Eq. 3, main.tex line 113 vs. Sec. II.A, lines 79 & 82 — Undefined/Colliding Normalization Symbols d_i, d_j): Eq. 3 introduces 1/sqrt(d_i d_j) without defining d_i, d_j while Sec. II.A defines d as ESM-2 hidden dimension and d_1..d_K as structural domains; substituting domain indices delta(i), delta(j) violates l_2 non-expansiveness (concrete 4-residue star interface yields output/input energy ratio (9/2)/3 = 1.5 > 1), whereas degree normalization d_i = |N_inter(i)| guarantees strict endpoint positivity (d_i, d_j >= 1 on every active edge) and exact spectral contraction <= 1."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}

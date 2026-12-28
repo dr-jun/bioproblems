@@ -1,0 +1,124 @@
+{
+  "id": "multimodal-out-distribution-individual-42256025011512",
+  "title": "Multimodal out-of-distribution individual uncertainty quantification enhances binding affinity prediction for polypharmacology",
+  "title_ko": "[약리] 다중약리 결합 친화도 예측을 위한 다중모달 분포 외(OOD) 개별 불확실성 정량화(eMOSAIC): 마할라노비스 거리·티호노프 정규화·k-평균 국소 OOD 분리·신뢰도 게이팅 및 AUSE 최적성·TrustAffinityNet/Tanimoto 불변성·다중라벨 지표·표 1 전수감사 및 원논문 4개 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 64,
+  "source": {
+    "citation": "Amitesh Badkul, Li Xie, Shuo Zhang & Lei Xie (2025), Multimodal out-of-distribution individual uncertainty quantification enhances binding affinity prediction for polypharmacology, Nature Machine Intelligence 7(12), 1985–1995, doi:10.1038/s42256-025-01151-2 (PMID:41537122, PMCID:PMC12798713)",
+    "authors": [
+      "Amitesh Badkul",
+      "Li Xie",
+      "Shuo Zhang",
+      "Lei Xie"
+    ],
+    "year": 2025,
+    "doi": "10.1038/s42256-025-01151-2",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s42256-025-01151-2",
+    "target_ref": "Nature Machine Intelligence 7(12), 1985–1995 · PMID:41537122 · PMCID:PMC12798713 · Eq. (1), Methods, Table 1, Figs. 1–4"
+  },
+  "biological_context": "Polypharmacology and off-target safety profiling require predicting binding affinities across novel chemical scaffolds and unseen protein targets where deep learning models face severe out-of-distribution (OOD) shift (e.g., Tanimoto similarity ≤ 0.4). Standard conformal prediction and ensemble variance methods often yield uncalibrated or uniform uncertainty intervals that fail to separate reliable from unreliable individual predictions across multimodal protein-ligand chemical space. Badkul, Xie, Zhang & Xie (2025, Nature Machine Intelligence 7(12):1985–1995, DOI:10.1038/s42256-025-01151-2, PMID:41537122, PMCID:PMC12798713) introduce eMOSAIC, a model-agnostic multimodal OOD individual uncertainty quantification framework paired with TrustAffinityNet (trained on 350,400 ChEMBL pairs, evaluated on 50,944 OOD test pairs, 7 LIT-PCBA targets, and 1,246 AlphaFill pockets across 429 proteins). By clustering learned protein-ligand embeddings via k-means (50 clusters) and scoring test points by local cluster Mahalanobis distance (`Eq. 1`) with confidence threshold `τ = 0.5`, eMOSAIC outperforms docking (AutoDock Vina, KarmaDock; 100×–3,000× faster) and deep baselines (BIND, BACPI, DeepDTA, DeepPurpose, EHIGN) in OOD affinity prediction, sparsification AUSE, and GPCR/Kinase polypharmacology screening (Table 1).",
+  "biological_context_ko": "다중약리학(polypharmacology)과 비표적(off-target) 안전성 프로파일링에서는 학습 데이터와 화학 골격(Tanimoto 유사도 ≤ 0.4)이나 표적 단백질이 크게 다른 분포 외(OOD) 영역에서 단백질-리간드 결합 친화도를 정확히 예측해야 합니다. 기존 등각 예측(conformal prediction)이나 앙상블 분산 기법은 다중모달 화학 공간에서 개별 예측의 신뢰도를 정밀하게 변별하지 못하는 한계가 있습니다. Badkul, Xie, Zhang & Xie(2025, Nature Machine Intelligence 7(12):1985–1995, DOI:10.1038/s42256-025-01151-2, PMID:41537122, PMCID:PMC12798713)는 350,400개 ChEMBL 쌍으로 학습하고 50,944개 OOD 시험 쌍·7개 LIT-PCBA 표적·429개 단백질 1,246개 AlphaFill 결합포켓에서 평가한 모델 비의존 다중모달 OOD 개별 불확실성 정량화 프레임워크 eMOSAIC과 TrustAffinityNet을 제안했습니다. eMOSAIC은 단백질-리간드 임베딩을 k-평균(50개 군집)으로 군집화하고 국소 군집 마할라노비스 거리(`Eq. 1`)와 신뢰도 임계치 `τ = 0.5`로 개별 불확실성을 산출하여, 도킹(AutoDock Vina·KarmaDock 대비 100~3,000배 고속) 및 기존 딥러닝 기법 대비 OOD 회귀·희소화 AUSE·GPCR/키나아제 다중약리 스크리닝(Table 1) 성능을 크게 향상시켰습니다.",
+  "mathematical_statement": "For the eMOSAIC multimodal OOD individual uncertainty quantification and TrustAffinityNet polypharmacology framework of Badkul, Xie, Zhang & Xie (2025, Nature Machine Intelligence 7(12):1985–1995, PMC12798713, Eq. 1, Methods, Table 1, Figs. 1–4): (1) **Mahalanobis Distance Metric, Affine Invariance & Regularized Cluster Covariance (`Eq. 1`)**: prove exact row-column transpose equivalence `(x - μ) Σ^{-1} (x - μ)^T = (x - μ)^T Σ^{-1} (x - μ)`, full metric axioms (nonnegativity, definiteness, symmetry, generalized Cauchy-Schwarz and triangle inequality) for symmetric positive-definite precision `P`, exact affine whitening invariance under invertible `x ↦ A x + b`, diagonal z-score reduction, PSD property of empirical cluster covariance, explicit rank-deficient singular-cluster obstruction (`collinearCluster2` in `ℝ^2`), and strict positive-definiteness restoration via Tikhonov ridge regularization `Σ + λ I` (`λ > 0`); (2) **k-Means Embedding Clustering & Multimodal Local vs. Global Anomaly Separation**: prove exact parallel-axis/bias-variance decomposition showing cluster mean uniquely minimizes WCSS, Lloyd reassignment monotonicity, and an explicit 2-cluster multimodal witness where an OOD origin point yields `MD_global = 0` (blind to unimodal OOD scoring) yet `min_k MD_k = 10 > 1 = min_k MD_k(x_ID)`; (3) **Individual UQ, Confidence Gating (`τ = 0.5`) & Sparsification/AUSE**: prove calibrated residual-gating bounds (`MAE < τ + ε`, `RMSE < τ + ε` on retained high-confidence predictions), oracle sparsification optimality and `AUSE ≥ 0`, strict RMSE reduction upon discarding above-average residual subsets, and zero-covariance degeneracy of uniform conformal intervals vs. strictly positive covariance of comonotone UQ scores; (4) **TrustAffinityNet Architecture, OOD Tanimoto Geometry, Docking Alignment & Screening Scale**: prove GIN sum-pooling permutation invariance, softmax attention-pooling simplex/shift invariance and convex-hull bounds, full Steinhaus–Marczewski / Jaccard metric triangle inequality (`T ≤ 0.4 ↔ d_J ≥ 0.6`), docking-score affine z-score alignment preserving exact ranking/mean/variance/Pearson `r`, sharp Enrichment Factor cap `EF_α ≤ min(1/α, N/hits)` (`≤ 1000` at top `0.1%`), and exact screening speedups (`100×` vs. KarmaDock, `3000×` vs. AutoDock Vina, `< 3 h` for `10^6` pairs); (5) **Multilabel Polypharmacology Metrics & Macro-vs-Micro Divergence**: prove exact micro-F1 harmonic-mean identity `2 TP / (2 TP + FP + FN) = 2 P R / (P + R)`, sharp sandwich `min(P, R) ≤ H(P, R) ≤ max(P, R)`, AM–HM inequality, `Acc + HL = 1`, universal `< 100%` upper bound on relative reduction of any nonnegative loss, and an explicit macro-F1 Jensen witness with `F1_macro < min(P_macro, R_macro)`; (6) **Complete Table 1 Quantitative Audit (16 GPCR & Kinase Rows)**: prove exact GPCR dominance of `eMOSAIC_T` across all 5 metrics and exact rational gains over `BIND`, exact Kinase metric leaders, and `Acc + HL ≤ 1` consistency; (7) **Verbatim Published Errata Audit (`PMC12798713.xml`)**: prove **Erratum 1** (`P27`, Table 1 impossible `166.7%` GPCR Hamming-loss reduction implying negative loss `-0.16008 < 0`, caused by inverted denominator `(H_base - H_new)/H_new = 5/3 = 166.67%` vs. true `5/8 = 62.5%`, and parallel Kinase `8.33%` vs. true `7.69%`), **Erratum 2** (`P26, P43`, Table 1 micro-F1 harmonic-mean violation across 13 of 16 rows and `F1 < min(P, R)` across 9 of 16 rows surviving `±0.005` rounding), **Erratum 3** (`P27` vs. Table 1: text claims `eMOSAIC_T` leads Kinase F1, refuted by Table 1 `BIND = 0.63 > eMOSAIC_T = 0.62`), and **Erratum 4** (`P39` vs. `P41`/`P17`: exact 1,000-fold / 3-log-unit `nM` vs. `μM` `pK_i` threshold contradiction).",
+  "equations": [
+    "MD(x) = sqrt((x - μ) Σ^{-1} (x - μ)^T),   Σ_reg = Σ + λ I ≻ 0   (λ > 0)",
+    "WCSS(c, μ) = ∑_i ||z_i - μ_{c(i)}||_2^2,   d_J(A, B) = 1 - |A ∩ B| / |A ∪ B| ≥ 0.6  (T ≤ 0.4)",
+    "AUSE = (1/M) ∑_k (RMSE_u(k) - RMSE_oracle(k)) ≥ 0,   EF_α = (hits_top / n_top) / (hits_total / N) ≤ min(1/α, N/hits)",
+    "F1_micro = 2 TP / (2 TP + FP + FN) = 2 P R / (P + R) ∈ [min(P, R), max(P, R)],   Acc + HL = 1",
+    "RelRed(H_base, H_new) = (H_base - H_new) / H_base < 1   [vs. inverted (H_base - H_new) / H_new = 166.67% on GPCR]"
+  ],
+  "open_question": "Establishing finite-sample coverage and calibration guarantees for cluster-local Mahalanobis UQ under non-Gaussian, heavy-tailed, or rank-deficient deep protein-ligand embedding manifolds without assuming isotropic sub-Gaussianity, jointly optimizing k-means cluster granularity and Tikhonov covariance shrinkage against downstream sparsification AUSE, resolving the nM-versus-μM activity-threshold discrepancy across ChEMBL/GPCR/Kinase benchmarks, and prospectively validating eMOSAIC individual uncertainty gating on de novo dark-proteome drug discovery campaigns remain open.",
+  "open_question_ko": "비등방성·비가우시안·계수 부족(rank-deficient) 심층 단백질-리간드 임베딩 다양체에서 국소 군집 마할라노비스 불확실성 정량화의 유한표본 피복률 및 보정(calibration) 보장을 확립하는 문제, k-평균 군집 수와 티호노프 공분산 축소 계수를 희소화 AUSE와 결합 최적화하는 문제, ChEMBL·GPCR·키나아제 벤치마크의 nM 대 μM 활성 역치 불일치를 해소하는 문제, 그리고 미개척 단백질군(dark proteome) 신약 탐색에서 eMOSAIC 개별 신뢰도 게이팅을 전향적으로 검증하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Badkul et al. (2025) witness in Lean 4 (`witnessBadkul2025`, `nonvacuous`) and SymPy+NumPy (`verify.py`, 7/7 suites, sha256 `fc30e18b6e0d`): `350,400` ChEMBL pairs, `50,944` OOD test pairs, `50` clusters, `τ = 0.5`, `T ≤ 0.4 ↔ d_J ≥ 0.6`, affine invariance error `9.77e-15`, bimodal OOD `MD_global = 0` vs. `min_k MD_k = 10` (`10×` ID separation), `100×` KarmaDock / `3,000×` AutoDock Vina speedup (`2.78 h` for `10^6` pairs), and all 4 verbatim errata (`166.67%` vs. true `62.5%` GPCR HL reduction, `13/16` micro-F1 harmonic-mean violations, Kinase F1 `BIND 0.63 > eMOSAIC_T 0.62`, and `3`-log-unit `pK_i` nM/μM shift)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MultimodalOODDrugUncertainty.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MultimodalOODDrugUncertainty.lean"
+    ],
+    "certificate_script": "certificates/multimodal-out-distribution-individual-42256025011512/verify.py",
+    "certificate_json": "certificates/multimodal-out-distribution-individual-42256025011512/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "eMOSAIC multimodal OOD individual uncertainty quantification for polypharmacology: Mahalanobis geometry & ridge regularization, k-means local OOD separation, sparsification/AUSE, TrustAffinityNet/Tanimoto invariants, multilabel metrics, Table 1 audit & 4 verbatim errata",
+      "label_ko": "다중약리 eMOSAIC 다중모달 OOD 개별 불확실성 정량화: 마할라노비스 기하·티호노프 정규화, k-평균 국소 OOD 분리, 희소화/AUSE, TrustAffinityNet/Tanimoto 불변성, 다중라벨 지표, 표 1 감사 및 4개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Eq. (1), Methods, Table 1, and 4 verbatim-verified published errata are formally proved in Lean 4 and verified in SymPy+NumPy; non-Gaussian finite-sample OOD calibration guarantees and prospective dark-proteome validation remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 eMOSAIC / TrustAffinityNet theorem suites and 4 verbatim published errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 eMOSAIC·TrustAffinityNet 정리군 및 원논문 4개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MultimodalOODDrugUncertainty.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy numerical verification of all 7 eMOSAIC suites, Table 1 polypharmacology rows, and 4 verbatim errata",
+      "label_ko": "7개 정리군, 표 1 다중약리 지표 및 4개 오류 감사 항목에 대한 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multimodal-out-distribution-individual-42256025011512/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix fc30e18b6e0d)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample non-Gaussian local Mahalanobis calibration guarantees, joint cluster/shrinkage AUSE optimization, and dark-proteome prospective screening",
+      "label_ko": "비가우시안 국소 마할라노비스 유한표본 보정 보장, 군집·정규화-AUSE 결합 최적화 및 미개척 단백질군 전향적 스크리닝",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open statistical uncertainty-quantification and AI drug-discovery challenges arising from Badkul et al. (2025)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1038/s42256-025-01151-2",
+    "upstream_url": "https://doi.org/10.1038/s42256-025-01151-2",
+    "note": "Original BioProblems formalization and verbatim mathematical/statistical audit of Amitesh Badkul, Li Xie, Shuo Zhang & Lei Xie (2025), Nature Machine Intelligence 7(12):1985–1995, DOI:10.1038/s42256-025-01151-2, PMID:41537122, PMCID:PMC12798713 (verified directly against PMC12798713.xml, Eq. 1, Methods, Table 1), authored by @dr-jun. Documents 4 rigorously proved verbatim published errata: (1) Erratum 1 (P27 & Table 1 Impossible 166.7% Hamming-Loss Reduction via Denominator Inversion): text claims eMOSAIC_T reduces GPCR Hamming loss by 166.7% over BIND (which would imply negative Hamming loss -0.16008 < 0); exact Table 1 relative reduction is (0.24 - 0.09)/0.24 = 5/8 = 62.5%, whereas the inverted ratio (0.24 - 0.09)/0.09 = 5/3 = 166.67% reproduces the printed figure (and identically on Kinase: inverted (0.26 - 0.24)/0.24 = 8.33% vs. true (0.26 - 0.24)/0.26 = 7.69%); (2) Erratum 2 (P26, P43 & Table 1 Micro-F1 Harmonic-Mean Impossibility): Methods states all precision/recall/F1 values are micro-averaged, yet 13 of 16 Table 1 rows violate F1 = 2 P R / (P + R) beyond ±0.005 rounding (and 9 of 16 rows satisfy F1 + 0.005 < min(P - 0.005, R - 0.005), e.g., Kinase BACPI P=0.68, R=0.41 -> H=0.5116 vs. printed F1=0.31); (3) Erratum 3 (P27 vs. Table 1 Kinase F1 Leader Contradiction): prose claims eMOSAIC_T achieved the best Kinase F1, directly contradicted by Table 1 where BIND (0.63, bold) strictly beats eMOSAIC_T (0.62, underlined); (4) Erratum 4 (P39 vs. P41 & P17 1,000-Fold nM vs. μM pK_i Unit Contradiction): Methods Dataset defines pK_i = -log_10(K_i) with K_i in nM, yet Results/Baselines define 1, 10, 100 μM activity cutoffs as pK_i > 0, -1, -2 (true for μM units; in nM they are -3, -4, -5, whereas 0, -1, -2 select 1, 10, 100 nM — a 1,000-fold shift)."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}

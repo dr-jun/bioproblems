@@ -1,0 +1,130 @@
+{
+  "id": "improved-protein-ligand-binding-affinity-200507704",
+  "title": "Improved Protein-ligand Binding Affinity Prediction with Structure-Based Deep Fusion Inference",
+  "title_ko": "[약리] 구조 기반 심층 융합 추론(3D-CNN + SG-CNN Mid/Late Fusion) 단백질-리간드 결합 친화도 예측: 복셀 SO(3) 비불변성·가우시안 블러, E(3) 공간 그래프·Softsign·GRU, Softmax 게이트 어텐션·리간드 집계, 볼록 최적 융합 가중치, PDBBind 2016 표 1–3/도킹 Top-10 감사 및 원논문 5개 원문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Derek Jones, Hyojin Kim, Xiaohua Zhang, Adam Zemla, Garrett Stevenson, William D. Bennett, Dan Kirshner, Sergio Wong, Felice Lightstone & Jonathan E. Allen (2020), Improved Protein-ligand Binding Affinity Prediction with Structure-Based Deep Fusion Inference, arXiv:2005.07704 (LLNL-JRNL-804162)",
+    "authors": [
+      "Derek Jones",
+      "Hyojin Kim",
+      "Xiaohua Zhang",
+      "Adam Zemla",
+      "Garrett Stevenson",
+      "William D. Bennett",
+      "Dan Kirshner",
+      "Sergio Wong",
+      "Felice Lightstone",
+      "Jonathan E. Allen"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": "2005.07704",
+    "url": "https://arxiv.org/abs/2005.07704",
+    "target_ref": "arXiv:2005.07704 (LLNL-JRNL-804162) · Sec. 2–4, Tables 1–3, SI Eqs. (1)–(7), Table S1"
+  },
+  "biological_context": "Structure-based drug discovery relies on accurate and scalable scoring functions to predict equilibrium protein-ligand binding affinity (pKi/pKd) from 3D complex structures across both experimental crystal poses and noisy docked poses. Physics-based end-point free-energy methods such as MM/GBSA improve pose ranking over empirical docking scores like AutoDock Vina but remain roughly an order of magnitude more computationally expensive, whereas individual 3D deep learning representations exhibit distinct structural trade-offs: 3D convolutional neural networks (3D-CNNs) implicitly encode full pocket geometry on a 48×48×48 (1 Å resolution, Gaussian-blurred σ = 1) voxel grid with higher parameter complexity and sensitivity to low-resolution coordinate noise (> 2.5 Å), while spatial graph convolutional neural networks (SG-CNNs) explicitly encode covalent (α_c = 1.5 Å) and non-covalent (α_nc = 4.5 Å) pairwise interatomic distances via GRU message passing, Softsign edge networks, gated attention, and ligand-subgraph summation using fewer parameters but omitting explicit bond-angle geometry. Jones et al. (2020, arXiv:2005.07704, open-source LLNL FAST) introduce mid-level cross-layer concatenation fusion and late-fusion averaging combining independently trained 3D-CNN (PDBBind 2016 refined) and SG-CNN (PDBBind 2016 general + refined) models, achieving Pearson r = 0.810 and RMSE = 1.308 on PDBBind 2016 core crystal complexes (outperforming individual CNNs, Pafnucy, Vina, and MM/GBSA) and Pearson r = 0.685 on top-10 Vina docked poses across 257 test complexes, alongside LGA/GDC pocket-based structural clustering (4,464 complexes into 830 clusters) and bind/no-bind extreme-affinity screening.",
+  "biological_context_ko": "구조 기반 신약개발에서는 실험 결정 구조뿐만 아니라 오차가 포함된 도킹 포즈에서도 단백질-리간드 평형 결합 친화도(pKi/pKd)를 정확하고 빠르게 예측하는 스코어링 함수가 핵심입니다. MM/GBSA 같은 물리 기반 자유에너지 재채점 기법은 AutoDock Vina 대비 정확도를 높이지만 계산 비용이 약 10배 크며, 단일 3차원 딥러닝 표현은 구조적 장단점이 뚜렷하게 갈립니다. 3D-CNN은 48×48×48(1 Å 간격, σ = 1 가우시안 블러) 복셀 격자에 결합 포켓의 3차원 형태를 암묵적으로 인코딩하지만 매개변수 수가 많고 2.5 Å 초과 저해상도 좌표 잡음에 민감한 반면, SG-CNN은 공유결합(α_c = 1.5 Å) 및 비공유결합(α_nc = 4.5 Å) 거리 임계 그래프 위에서 GRU 메시지 전달·Softsign 엣지 신경망·게이트 어텐션·리간드 부분그래프 합산을 수행하여 매개변수를 줄이되 결합각 기하학을 명시적으로 포착하지 못합니다. Jones et al.(2020, arXiv:2005.07704, 오픈소스 LLNL FAST)은 PDBBind 2016 refined로 학습한 3D-CNN과 general+refined로 학습한 SG-CNN의 독립 은닉 활성화를 교차층 연결(mid-level fusion) 및 예측 평균(late fusion)으로 결합하여 PDBBind 2016 core 결정 구조에서 Pearson r = 0.810, RMSE = 1.308(개별 CNN·Pafnucy·Vina·MM/GBSA 상회)을 달성하고, 257개 도킹 복합체의 상위 10개 Vina 포즈 평가(r = 0.685), LGA/GDC 포켓 구조 군집화(4,464개 복합체→830개 군집) 및 결합/비결합 분류를 검증했습니다.",
+  "mathematical_statement": "For the structure-based 3D-CNN + SG-CNN deep fusion binding affinity framework of Jones et al. (2020, arXiv:2005.07704, Sec. 2–4, Tables 1–3, SI Eqs. 1–7, Table S1): (1) **3D-CNN Voxel Representation, SO(3) Non-Invariance, Gaussian Blur & ResNet (`Sec. 2.1–2.2, 3`)**: prove exact translation invariance of ligand-centered coordinates `centerCoords (x + t) (c + t) = centerCoords x c`, explicit 45-degree `SO(3)` rotation witness `rotZ45` (`R^T R = I_3`) preserving Euclidean norm `1` on `e_1 = (1, 0, 0)` while strictly altering axis-aligned `l_1` (`√2 > 1`) and `l_∞` (`√2/2 < 1`) grid geometry, separable 3D Gaussian blur (`σ = 1`) positivity/evenness/unique peak at `0`/radial monotonicity, linearity of discrete convolution over elementwise atomic collision addition plus total-mass conservation (`∑ K = 1`), ResNet skip-gradient floor `1 - |f'| ≤ |1 + f'|`, and low-resolution displacement bound `‖δ‖_2 > 2.5 Å ⇒ ‖δ‖_∞ > 1.44 Å`; (2) **SG-CNN Spatial Graph, E(3) Invariance, Softsign Calculus & GRU Stability (`Sec. 2.3`, `SI Eqs. 1–4`)**: prove exact `E(3)` invariance (`R ∈ O(3), t ∈ ℝ^3`), symmetry, zero diagonal, and triangle inequality for pairwise Euclidean distances and thresholded covalent (`α_c = 1.5 Å`) / non-covalent (`α_nc = 4.5 Å`) adjacency tensors, strict edge nesting (`adjThreshold α_c ≠ 0 ⇒ adjThreshold α_nc = adjThreshold α_c`), complete calculus of true Softsign `φ(x) = x / (1 + |x|)` (odd symmetry, `φ(0) = 0`, range `(-1, 1)`, strict monotonicity, global `HasDerivAt` with `φ'(x) = 1 / (1 + |x|)^2 ∈ (0, 1]`), and convex-combination sandwich / norm-bound preservation of GRU state updates across `K = 2` rounds; (3) **Softmax Gated Attention, Sigmoid Contraction & Ligand Gather (`SI Eqs. 5–7`)**: prove strict positivity, simplex sum `1`, shift invariance, and strict `< 1` bound for softmax (`d ≥ 2`), exact zero-logit contraction factors `1/8` (`d = 16` covalent) and `1/6` (`d = 12` non-covalent) relative to logistic sigmoid `sigmoid(0) = 1/2`, coordinatewise and `l_1` gated-attention norm control, and exact node-permutation and receptor-perturbation invariance of `h_gather = ∑_{v ∈ G_ligand} h_v`; (4) **Mid-Level Cross-Layer Concatenation, Late Fusion Complementarity & Optimal Convex Weights (`Sec. 2.4`)**: prove exact convex late-fusion MSE identity `MSE(y_w) = w MSE_1 + (1 - w) MSE_2 - w(1 - w) MSD(y_1, y_2)`, equal-weight (`w = 1/2`) strict superiority iff `MSD > 2 (MSE_2 - MSE_1)`, RMSE geometric envelope `|RMSE_2 - RMSE_1|/2 ≤ RMSE_late ≤ (RMSE_1 + RMSE_2)/2`, Jensen MAE bound, closed-form optimal weight `w* = 1/2 + (MSE_2 - MSE_1)/(2 MSD)` with exact completion-of-squares optimality and excess gain `(MSE_2 - MSE_1)^2 / (4 MSD)`, and algebraic dominance of mid-level cross-layer concatenation over no-skip and additive-skip fusion; (5) **Evaluation Metrics Geometry (`R^2 ≤ r_p^2`) & Exact Table 1 PDBBind 2016 Audit (`Sec. 3`, `Table 1`)**: prove Cauchy-Schwarz `-1 ≤ r_p ≤ 1`, positive affine invariance of `r_p`, `MAE ≤ RMSE ≤ √N · MAE`, exact calibration-deficit identity `r_p^2 - R^2 = ((σ_f - r_p σ_Y)^2 + (μ_Y - μ_f)^2) / Var(Y) ≥ 0`, exact common PDBBind 2016 core ground-truth variance `Var(Y) = 4.725` (`σ_Y ∈ (2.173, 2.174)`) inside all 8 Table 1 models' 3-decimal rounding intervals, crystal Late Fusion complementarity (`MSD ∈ (1.254, 1.255) > 0.725`), and Mid-level Fusion dominance over all constituents and Pafnucy; (6) **Docking Top-10 Pose Aggregation, Table 3 Optimal-Weight Rescue & Dataset Accounting (`Sec. 2.1, 2.5, 3, 4`, `Tables 2–3`, `SI`)**: prove `mean ≤ max` top-10 pose selection shift, subadditivity `max_p ((f_1 + f_2)/2) ≤ (max_p f_1 + max_p f_2)/2` with strict-gap witness, exact Table 3 Krogh-Vedelsby diagnosis (`MSD = 4.985126 < 5.681926 = 2 (MSE_3D - MSE_SG)`) explaining equal-weight Late Fusion's `RMSE = 1.701 > 1.649` alongside exact optimal convex weight `w* ∈ (0.784, 0.785)` rescuing `RMSE(w*) = 1.5775 < 1.649`, and exact PDBBind 2016 (`13308 = 9251 + 3767 + 290`), CASF-2016 (`57 × 5 = 285`), and LGA clustering (`4464 / 830 > 5.37`, `6 + 4 ≤ 41`) identities; (7) **Verbatim LaTeX Errata Audit (`arXiv:2005.07704` `.tex` sources)**: prove all 5 genuine verbatim errata: **Erratum 1** (`si.tex` L74–78: Softsign printed as `1/1 + |x|`—strictly disjoint from true `x/(1+|x|)` everywhere on `ℝ` under literal precedence, while `1/(1+|x|)` agrees iff `x = 1`—plus `f_{θ_1}, f_{θ_2}` vs `f_{θ_0}, f_{θ_1}` subscript mismatch), **Erratum 2** (`si.tex` L63–70: double neighborhood aggregation composing `∑_{j ∈ N(i)} f_e(h_j)` with PyG `NNConv` `f_e(h_i)` causing 2-hop leakage `δ h_2 · w_{12}` in round `k = 1` on path `0 - 1 - 2` and self-weight replacement), **Erratum 3** (`si.tex` L81: undefined symbol `q(b^K)` vs `q(h^K)` breaking gated attention at every differing coordinate), **Erratum 4** (`sec02_01_data.tex` vs `sec02_02_method_3dcnn.tex` & `si.tex`: `20` enumerated atomic features vs `19` stated for 3D-CNN, a `48^3 = 110,592`-scalar voxel discrepancy), and **Erratum 5** (`sec03_results.tex` vs `si.tex`: `243` vs `242` crystal subset count contradiction, Table 1/2 label misreference, and Table S1 Bind ROC-AUC gains `0.032` and `0.018 < 0.04` plus `Mid-level Fusion = 0.806 < 0.82`).",
+  "equations": [
+    "G_σ(x) = exp(-‖x‖_2^2 / (2 σ^2)) = ∏_{k=0}^2 exp(-x_k^2 / (2 σ^2))   (σ = 1, 48×48×48 grid, 1 Å voxel)",
+    "A_{ij,α} = ‖x_i - x_j‖_2 if ‖x_i - x_j‖_2 < α else 0   (α_c = 1.5 Å, α_nc = 4.5 Å; E(3)-invariant)",
+    "φ(x) = x / (1 + |x|) ∈ (-1, 1),   φ'(x) = 1 / (1 + |x|)^2 ∈ (0, 1]   (true Softsign vs. printed 1/1 + |x|)",
+    "h^{K'} = softmax(p(h^K, h^0)) ⊙ q(h^K),   h_gather = ∑_{v ∈ G_ligand} h_v   (corrected from printed q(b^K))",
+    "MSE(w y_1 + (1-w) y_2) = w MSE_1 + (1-w) MSE_2 - w(1-w) MSD(y_1, y_2),   w* = 1/2 + (MSE_2 - MSE_1) / (2 MSD)"
+  ],
+  "open_question": "Closing the crystal-to-docking accuracy gap (where Pearson r drops from 0.810 to 0.685 and 3D-CNN RMSE degrades from 1.501 to 2.358 due to incorrect top-10 Vina poses, with only 77% refined-set complexes having a pose within 2 Å RMSD), incorporating explicit bond-angle / SE(3)-equivariant angular features into SG-CNN and rotation-equivariant convolutions into 3D-CNN, joint end-to-end multi-task pose-classification plus binding-affinity training with optimal adaptive fusion weights (such as w* ≈ 0.785 on docking poses), and resolving per-pocket-cluster generalization heterogeneity (MAE varying from ~0.5 to > 2.0 log units across the 57 CASF-2016 categories and 41 test LGA pocket clusters) remain open.",
+  "open_question_ko": "결정 구조 대비 도킹 포즈 예측 성능 저하(Pearson r이 0.810에서 0.685로 하락하고 3D-CNN RMSE가 1.501에서 2.358로 악화되며, refined 세트 기준 상위 10개 Vina 포즈 내 2 Å RMSD 이내 정답 포즈 포함률이 77%에 그치는 문제)를 해소하는 과제, SG-CNN에 명시적 결합각·SE(3) 등변 기하 표현을 도입하고 3D-CNN에 회전 등변 합성곱을 적용하는 과제, 올바른/잘못된 포즈 판별과 결합 친화도 예측의 종단간 다중과제 학습 및 도킹 환경 적응형 최적 융합 가중치(w* ≈ 0.785) 학습, 그리고 57개 CASF-2016 표적군 및 41개 테스트 LGA 포켓 군집 간 오차 이질성(MAE 약 0.5~2.0 로그 단위 초과) 극복 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete published witness (`witnessJones2020`, `nonvacuous`) in Lean 4 and SymPy+NumPy: 3D-CNN 48^3×19 = 2,101,248 voxel scalars vs. 20 enumerated atomic features (`48^3 = 110,592` gap), ligand-centering translation error `3.55e-15`, 45-degree SO(3) rotation preserving `‖e_1‖_2 = 1` while shifting `‖R e_1‖_1 = 1.4142` and `‖R e_1‖_∞ = 0.7071`, E(3) invariance max error `1.42e-14` over 20 O(3) trials for `α_c = 1.5 Å` and `α_nc = 4.5 Å`, Softsign finite-difference derivative error `1.0e-7` across `x = 0`, softmax zero-logit ratios `1/8` (`d=16`) and `1/6` (`d=12`) vs. sigmoid, Table 1 common PDBBind 2016 core variance `Var(Y) ∈ [4.71974, 4.72939]` (`σ_Y ≈ 2.1739`), crystal Late Fusion `MSD = 1.254148 > 0.724752`, docking Table 3 optimal weight `w* = 0.784944` lowering RMSE from `1.701`/`1.649` to `1.577543`, and all 5 verbatim LaTeX errata."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DeepFusionProteinLigandAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DeepFusionProteinLigandAffinity.lean"
+    ],
+    "certificate_script": "certificates/improved-protein-ligand-binding-affinity-200507704/verify.py",
+    "certificate_json": "certificates/improved-protein-ligand-binding-affinity-200507704/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Structure-based 3D-CNN + SG-CNN deep fusion binding affinity model: voxel SO(3) non-invariance & Gaussian blur, E(3) spatial graph & Softsign/GRU, softmax attention & ligand gather, convex/mid-level fusion optimality, PDBBind 2016 Table 1–3/docking top-10 audit & 5 verbatim LaTeX errata",
+      "label_ko": "구조 기반 3D-CNN + SG-CNN 심층 융합 결합 친화도 모형: 복셀 SO(3) 비불변성·가우시안 블러, E(3) 공간 그래프·Softsign·GRU, Softmax 어텐션·리간드 집계, 볼록·중간층 융합 최적성, PDBBind 2016 표 1–3/도킹 Top-10 감사 및 원논문 5개 원문 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 7 analytical theorem suites covering Sec. 2–4, Tables 1–3, SI Eqs. (1)–(7), Table S1, and 5 verbatim-verified LaTeX errata are formally proved in Lean 4 and independently verified in SymPy+NumPy; crystal-to-docking pose robustness, SE(3)-equivariant angular geometry, joint pose-validity + affinity multi-task training, and cross-cluster pocket generalization remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 7 structure-based deep fusion theorem suites and 5 verbatim LaTeX errata (7 solution_* theorems + nonvacuous)",
+      "label_ko": "7개 구조 기반 심층 융합 정리군 및 원논문 5개 원문 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 7개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DeepFusionProteinLigandAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (7 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy symbolic and numerical verification of all 7 deep fusion theorem suites, Tables 1–3, Table S1, SI Eqs. (1)–(7), and 5 verbatim LaTeX errata",
+      "label_ko": "7개 정리군, 표 1–3, 표 S1, SI 식 (1)–(7) 및 5개 원문 오류 감사 항목에 대한 SymPy·NumPy 기호 및 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/improved-protein-ligand-binding-affinity-200507704/verify.py",
+      "note": "Reproducible SymPy + NumPy verification with SHA-256 certificate (7/7 check suites passed, sha256 prefix fcac8a855cae)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Crystal-to-docking pose generalization, SE(3)-equivariant angular modeling, joint pose-classification + affinity multi-task training, and pocket-cluster heterogeneity reduction",
+      "label_ko": "결정-도킹 포즈 일반화 격차 해소, SE(3) 등변 결합각 모델링, 포즈 판별-친화도 다중과제 학습 및 포켓 군집 간 성능 이질성 완화",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open modeling, pose-ranking sensitivity, and structural-generalization challenges identified in Sections 3–5 of Jones et al. (2020, arXiv:2005.07704)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2005.07704",
+    "upstream_url": "https://arxiv.org/abs/2005.07704",
+    "note": "Original BioProblems formalization and verbatim mathematical/quantitative audit of Derek Jones, Hyojin Kim, Xiaohua Zhang, Adam Zemla, Garrett Stevenson, William D. Bennett, Dan Kirshner, Sergio Wong, Felice Lightstone & Jonathan E. Allen (2020), arXiv:2005.07704 (LLNL-JRNL-804162; verified directly against all 12 arXiv LaTeX source files main.tex, sec00-sec05*.tex, and si.tex, all 7 SI SG-CNN equations, Tables 1-3, and Table S1), authored by @dr-jun. Documents 5 rigorously proved verbatim errata (plus minor typographical notes: 'intialization' in si.tex Eq. 1 tag, 'PBDBbind' in sec01_intro.tex Fig. 1, 'PDBBind 20016' and 'abd' in si.tex Fig. S5): (1) Erratum 1 (si.tex L74-78, Inner Edge Network Softsign Definition & Subscript Mismatch): prints Softsign verbatim as '1/1 + |x|' instead of true Softsign phi(x) = x/(1+|x|) (Turian et al. 2009); under literal precedence 1/1 + |x| = 1 + |x| >= 1 > phi(x) everywhere on R (empty agreement set), and even parenthesized 1/(1+|x|) omits numerator x, is even/positive/decreasing on [0,inf), equals 1 != 0 at x=0, and agrees with phi(x) iff x = 1; moreover the equation composes f_{theta_1} and f_{theta_2} while the legend defines f_{theta_0} and f_{theta_1}; (2) Erratum 2 (si.tex L63-70, SG-CNN Double Neighborhood Aggregation / 2-Hop Leakage): literally substituting PyG NNConv outer edge network f_e(h_i) = Theta h_i + sum_{j in N(i)} h_j f_theta(e_{i,j}) into Eq. 2's sum_{j in N^{(e)}(v_i)} f_e(h_j) (which also omits superscript k-1 on h_j) creates a 2-hop operator in round k=1 leaking h_2 with weight w_{12} on path 0-1-2 and replacing self-weight Theta h_0 with backtrack h_0 w_{10} (counterexample 1 != 2 at theta=2, w=1, h=![1,0,0]); (3) Erratum 3 (si.tex L81, Attention Equation Undefined Symbol q(b^K)): writes sigma(p(h^K, h^{k=0})) odot (q(b^K)) with undefined b^K (typo for h^K) and unbalanced \\big( delimiter, diverging from the intended gated attention at every coordinate where q(b^K)_c != q(h^K)_c since softmax > 0 everywhere; (4) Erratum 4 (sec02_01_data.tex vs. sec02_02_method_3dcnn.tex & si.tex, Atomic Feature Dimension Mismatch): Subsection 2.1 enumerates 8 feature groups summing to 9+1+1+1+5+1+1+1 = 20 (matching si.tex SG-CNN input dimension 20), whereas Subsection 2.2 states C = 19 as 'the number of atomic features described in Subsection 2.1' without noting omission of the 1-float Van der Waals radius (48^3 = 110,592 scalar voxel difference per complex); (5) Erratum 5 (sec03_results.tex vs. si.tex, Crystal Subset Count & Table S1 ROC-AUC Arithmetic): Table 2 reports 243 all-methods crystal complexes vs. 242 in si.tex Fig. S2 (243 != 242), Table 1 lacks \\label while Table 2 holds \\label{tab:results_crystal} causing mis-referenced SG-CNN/3D-CNN prose, si.tex claims both MM/GBSA and Fusion improve Bind ROC-AUC by 0.04 over Vina (0.788) whereas exact gains are 0.040 (MM/GBSA), 0.032 (Late Fusion, -20%), and 0.018 (Mid-level Fusion, -55%), and sec03_results.tex claims Table S1 ROC-AUC values are '>= 0.82' despite Mid-level Fusion Bind ROC-AUC = 0.806 < 0.82."
+  },
+  "created_at": "2026-12-28",
+  "updated_at": "2026-12-28"
+}
