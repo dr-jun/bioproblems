@@ -1,0 +1,110 @@
+{
+  "id": "activity-mediated-accumulation-potassium-ind-nalpcbi1008510",
+  "title": "Activity-mediated accumulation of potassium induces a switch in firing pattern and neuronal excitability type",
+  "title_ko": "[뇌과학] 활동 매개 세포외 칼륨(K+) 축적에 의한 뉴런 발화 패턴·흥분성 유형 전환: GHK 누설전위 포위, 칼륨 질량보존·3:2 펌프 화학양론, 이중지수 감쇠 볼록성 및 원논문 Eq. (8) 펌프 부호·불연속 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Susana Andrea Contreras, Jan-Hendrik Schleimer, Allan T. Gulledge & Susanne Schreiber (2021), Activity-mediated accumulation of potassium induces a switch in firing pattern and neuronal excitability type, PLoS Computational Biology 17(5):e1008510, doi:10.1371/journal.pcbi.1008510 (PMID:34043638, PMCID:PMC8205125)",
+    "authors": [
+      "Susana Andrea Contreras",
+      "Jan-Hendrik Schleimer",
+      "Allan T. Gulledge",
+      "Susanne Schreiber"
+    ],
+    "year": 2021,
+    "doi": "10.1371/journal.pcbi.1008510",
+    "pmid": "34043638",
+    "pmcid": "PMC8205125",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1008510",
+    "target_ref": "PLoS Comput. Biol. 17(5):e1008510 · PMID:34043638 · PMCID:PMC8205125 · Eqs. (1)-(13)"
+  },
+  "biological_context": "High-frequency neuronal firing elevates extracellular potassium concentration [K+]_o and intracellular sodium [Na+]_i, reshaping reversal potentials and Na+/K+-ATPase electrogenic pump currents to induce qualitative switches in excitability class and seizure-like bursting. Contreras et al. (2021, PLoS Computational Biology 17(5):e1008510, DOI:10.1371/journal.pcbi.1008510, PMID:34043638, PMCID:PMC8205125) formulate an ion-concentration Hodgkin-Huxley model with GHK leak potential, intracellular/extracellular ion-conservation ODEs, electrogenic Na+/K+ pump current, and bi-exponential adaptation decay (Eqs. 1-13).",
+  "biological_context_ko": "고빈도 신경 발화는 세포외 칼륨 농도([K+]_o)와 세포내 나트륨 농도([Na+]_i)를 상승시켜 평형전위와 Na+/K+-ATPase 전기발생 펌프 전류를 변화시키며, 이를 통해 뉴런의 흥분성 유형과 발화 패턴의 질적 전환을 유발합니다. Contreras 등(2021, PLoS Computational Biology 17(5):e1008510, DOI:10.1371/journal.pcbi.1008510, PMID:34043638, PMCID:PMC8205125)은 GHK 누설평형전위, 이온 농도 보존 미분방정식, Na+/K+ 펌프 전류 및 이중지수 적응 감쇠 모형(Eqs. 1-13)을 정식화했습니다.",
+  "mathematical_statement": "For the electrogenic ion-concentration Hodgkin-Huxley model of Contreras et al. (2021, PLoS Comput. Biol. 17(5):e1008510, PMC8205125.xml, Eqs. 1-13): (1) **Nernst & GHK Leak Reversal Potential Enclosure (`Eqs. 5-7`)**: prove `min(E_K, E_Na) <= E_L <= max(E_K, E_Na)` for all nonnegative permeabilities `P_K + P_Na > 0` and exact reduction to `E_K` (`P_Na = 0`) and `E_Na` (`P_K = 0`); (2) **Potassium Mass Conservation & 3:2 Pump Stoichiometry (`Eqs. 9-11`)**: prove exact total potassium conservation `Vol_e * d[K+]_o/dt + Vol_i * d[K+]_i/dt = 0` and exact cancellation of `I_pump` in `2 d[Na+]_i/dt + 3 d[K+]_i/dt`; (3) **Bi-Exponential Adaptation Decay Monotonicity & Convexity (`Eq. 13`)**: prove `D_ss < f(t)`, strict monotonic decay for `t_1 < t_2`, and exact midpoint convexity; (4) **Corrected Physiological Sodium Pump Activation**: prove `I_maxp / (1 + exp(-k_Na([Na+]_i - [Na]_s)))` lies strictly in `(0, I_maxp)`, equals `I_maxp / 2` at `[Na]_s`, and strictly increases with `[Na+]_i` for `k_Na > 0`; (5) **Verbatim Published `Eq. (8)` Errata Audit**: under the paper's stated parameters (`k_Na = 0.1 / mM > 0`, `[Na]_s = 20 mM`), prove printed `Eq. (8)` has BOTH (a) a strict jump discontinuity at `[Na+]_i = [Na]_s` (`0` vs right limit `I_maxp / 2`, strictly `>= I_maxp / 4` on `(naS, naS + log(3)/k_Na]`) and (b) reversed monotonicity due to `+k_Na * ([Na+]_i - [Na]_s)`, causing `I_pump` to strictly DECREASE toward `0` as `[Na+]_i` rises above `[Na]_s`.",
+  "equations": [
+    "E_K = (RT/F) ln([K+]_o / [K+]_i),   E_Na = (RT/F) ln([Na+]_o / [Na+]_i),   E_L = (RT/F) ln((P_K [K+]_o + P_Na [Na+]_o) / (P_K [K+]_i + P_Na [Na+]_i))",
+    "d[Na+]_i/dt = (rho/F)(-3 I_pump - I_Na - I_LNa),   d[K+]_i/dt = (rho/F)(2 I_pump - I_K - I_LK),   d[K+]_o/dt = -(d[K+]_i/dt)(Vol_i / Vol_e)",
+    "I_pump^corrected = I_maxp / (1 + exp(-k_Na ([Na+]_i - [Na]_s)))   [printed Eq. (8) uses piecewise 0 & +k_Na, causing jump discontinuity & reversed monotonicity]",
+    "f(t) = D_fast exp(-t / tau_fast) + D_slow exp(-t / tau_slow) + D_ss"
+  ],
+  "open_question": "Establishing sharp global bifurcation thresholds separating Type-I SNIC, Type-II Hopf, bursting, and depolarization-block regimes in full multi-compartment electrodiffusive neuron-glia models with extracellular volume shrinkage remains an open mathematical neuroscience problem.",
+  "open_question_ko": "세포외 부피 수축과 성상교세포 완충이 결합된 다구획 전기확산 뉴런-교세포 모형에서 1형 SNIC, 2형 홉프, 군발 발화 및 탈분극 차단 영역을 가르는 전역 분기 임계조건을 해석적으로 규명하는 문제는 미해결 수리뇌과학 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 ion-concentration HH/GHK/pump suites and both verbatim Eq. (8) errata (`nonvacuous`, jump discontinuity `0 -> 5` at `[Na]_s = 20 mM` and reversed monotonicity `p(30) < p(25) < 5` for `k_Na = 0.1/mM`) in Lean 4 and SymPy+NumPy (`137beac42b38`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PotassiumAccumulationExcitabilitySwitch.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PotassiumAccumulationExcitabilitySwitch.lean"
+    ],
+    "certificate_script": "certificates/activity-mediated-accumulation-potassium-ind-nalpcbi1008510/verify.py",
+    "certificate_json": "certificates/activity-mediated-accumulation-potassium-ind-nalpcbi1008510/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Electrogenic potassium-accumulation Hodgkin-Huxley model: GHK enclosure, K+ conservation, 3:2 pump stoichiometry & verbatim Eq. (8) errata",
+      "label_ko": "칼륨 축적 전기발생 호지킨-헉슬리 모형: GHK 포위, 칼륨 질량보존, 3:2 펌프 화학양론 및 Eq. (8) 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC8205125.xml are formally proved in Lean 4 and verified in SymPy+NumPy; full electrodiffusive neuron-glia bifurcation boundaries remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 ion-dynamics suites and Eq. (8) errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "이온 동역학 5개 정리군 및 Eq. (8) 오식 보정 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PotassiumAccumulationExcitabilitySwitch.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (5)-(13) and Eq. (8) jump/sign erratum witnesses",
+      "label_ko": "Eqs. (5)-(13) 및 Eq. (8) 불연속·부호 오식 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/activity-mediated-accumulation-potassium-ind-nalpcbi1008510/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 137beac42b38)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global excitability-class bifurcation boundaries in spatially extended neuron-astrocyte electrodiffusion models",
+      "label_ko": "공간 확장 뉴런-성상교세포 전기확산 모형의 전역 흥분성 유형 분기 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open biophysical neuroscience problem from Contreras et al. (2021)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC8205125",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8205125/",
+    "note": "Original BioProblems formalization and verbatim audit of Contreras et al. (2021, PLoS Comput. Biol. 17(5):e1008510, PMC8205125.xml); formally proves two verbatim defects in printed Eq. (8) under published k_Na = 0.1/mM > 0: a jump discontinuity of I_maxp/2 at [Na+]_i = [Na]_s and reversed sigmoid monotonicity (+k_Na instead of -k_Na)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "postsynaptic-burst-reactivation-hippocampal-7554elife81071",
+  "title": "Postsynaptic burst reactivation of hippocampal neurons enables associative plasticity of temporally discontiguous inputs",
+  "title_ko": "[뇌과학·해마 기억] 해마 뉴런 시냅스후 군발 재활성화 기반 연합 가소성: 적격흔적 감쇠 ODE, Skaggs 공간정보(SI) 비음수성·균일장 영점·스케일 불변성·점유하한 상계 및 Eq. (5) Delta 누락 오식 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Tanja Fuchsberger, Claudia Clopath, Przemyslaw Jarzebowski, Zuzanna Brzosko, Hongwei Wang & Ole Paulsen (2022), Postsynaptic burst reactivation of hippocampal neurons enables associative plasticity of temporally discontiguous inputs, eLife 11:e81071, doi:10.7554/eLife.81071 (PMID:36226826, PMCID:PMC9612916)",
+    "authors": [
+      "Tanja Fuchsberger",
+      "Claudia Clopath",
+      "Przemyslaw Jarzebowski",
+      "Zuzanna Brzosko",
+      "Hongwei Wang",
+      "Ole Paulsen"
+    ],
+    "year": 2022,
+    "doi": "10.7554/eLife.81071",
+    "pmid": "36226826",
+    "pmcid": "PMC9612916",
+    "arxiv": null,
+    "url": "https://doi.org/10.7554/eLife.81071",
+    "target_ref": "eLife 11:e81071 · PMID:36226826 · PMCID:PMC9612916 · Eqs. (1)-(8)"
+  },
+  "biological_context": "Hippocampal CA1 place cells must bridge seconds-long delays between spatial experience and delayed reward feedback to form cognitive maps. Fuchsberger, Clopath, Jarzebowski, Brzosko, Wang, and Paulsen (2022, eLife 11:e81071, DOI:10.7554/eLife.81071, PMID:36226826, PMCID:PMC9612916) show that synaptic eligibility traces gated by dopamine and postsynaptic burst reactivation enable associative LTP of temporally discontiguous inputs, modeling the circuit with LIF neurons, eligibility/burst trace ODEs, three-factor weight updates, and Skaggs spatial information (Eqs. 1-8).",
+  "biological_context_ko": "해마 CA1 장소세포는 공간 탐색과 지연된 보상 신호 사이의 수 초 간극을 연결해 인지 지도를 형성해야 합니다. Fuchsberger, Clopath 등(2022, eLife 11:e81071, DOI:10.7554/eLife.81071, PMID:36226826, PMCID:PMC9612916)은 시냅스 적격흔적(eligibility trace)이 도파민과 시냅스후 군발(burst) 재활성화에 의해 게이팅될 때 시간적으로 분리된 입력 간 연합 가소성이 성립함을 규명하고, LIF 뉴런·적격흔적 ODE·3인자 학습규칙 및 Skaggs 공간정보(Eqs. 1-8)로 정식화했습니다.",
+  "mathematical_statement": "For the hippocampal three-factor burst-plasticity and place-field model of Fuchsberger et al. (2022, eLife 11:e81071, PMC9612916.xml, Eqs. 1-8): (1) **Eligibility Trace Exact Relaxation ODE & LIF Steady State (`Eqs. 2, 4`)**: prove `e(t) = e_0 exp(-t/tau_e)` satisfies `HasDerivAt e (-e(t)/tau_e) t`, stays strictly positive, decays monotonically, and `Eq. (2)` vanishes identically at the steady-state LIF voltage; (2) **Skaggs Spatial Information Exact Nonnegativity (`Eq. 8`)**: prove `SI = sum_i p_i (lam_i / lamBar) log2(lam_i / lamBar) >= 0` for any occupancy distribution `sum_i p_i = 1` (`p_i >= 0`) and positive firing rates `lam_i > 0` via the Gibbs/KL inequality; (3) **Uniform Place-Field Zero & Multiplicative Rate-Scale Invariance (`Eq. 8`)**: prove `SI = 0` on any constant firing map `lam_i = c > 0` and exact invariance `SI(c * lam) = SI(lam)` for every `c > 0`; (4) **Occupancy-Floor Information Upper Bound (`Eq. 8`)**: prove `SI <= log2(1 / p_min)` whenever every spatial bin has occupancy `p_i >= p_min > 0`; (5) **Verbatim Audit of Printed `Eq. (5)` Omitting `Delta`**: prove that omitting the increment symbol `Delta` in printed `Eq. (5)` (`w_{inp->o} = alpha_LTP d e b`) relative to `Eq. (1)` (`Delta w_{inp->o} = alpha_LTP e d b`) introduces an exact `-w_old` offset and erases stored synaptic weights to `0` whenever dopamine `d = 0` or burst `b = 0`.",
+  "equations": [
+    "Delta w_{inp->o} = alpha_LTP * e * d * b   [printed Eq. (5) omits Delta: w_{inp->o} = alpha_LTP * d * e * b]",
+    "tau_e * de/dt = -e + x_pre * x_post,   tau_v * dv/dt = -v + w_{inp->o} I_inp + w_{inst->o} I_inst + w_{read->o} I_read + I_intrinsic",
+    "Spatial Information = sum_{i=1}^N p_i * (lambda_i / lambdaBar) * log2(lambda_i / lambdaBar),   lambdaBar = sum_i p_i lambda_i",
+    "0 <= SI(p, lambda) <= log2(1 / p_min),   SI(p, c * lambda) = SI(p, lambda)"
+  ],
+  "open_question": "Analytically characterizing the multi-trial storage capacity and interference bounds of overlapping hippocampal place-field sequences learned under three-factor eligibility-trace and burst-reactivation dynamics remains an open computational memory problem.",
+  "open_question_ko": "3인자 적격흔적 및 군발 재활성화 동역학 하에서 중첩된 해마 장소세포 서열의 다회 시행 기억 용량과 간섭 한계를 해석적으로 규명하는 문제는 계산기억 이론의 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 hippocampal eligibility-trace and Skaggs spatial-information suites plus the verbatim Eq. (5) missing-Delta audit (`nonvacuous`, `w_eq1 = 1/2` vs `w_eq5_printed = 0` at `d = 0`) in Lean 4 and SymPy+NumPy (`5847e5186bbf`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HippocampalBurstAssociativePlasticity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HippocampalBurstAssociativePlasticity.lean"
+    ],
+    "certificate_script": "certificates/postsynaptic-burst-reactivation-hippocampal-7554elife81071/verify.py",
+    "certificate_json": "certificates/postsynaptic-burst-reactivation-hippocampal-7554elife81071/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Hippocampal postsynaptic burst reactivation plasticity: eligibility ODE, Skaggs spatial information bounds & Eq. (5) missing-Delta audit",
+      "label_ko": "해마 시냅스후 군발 재활성화 가소성: 적격흔적 ODE, Skaggs 공간정보 경계 및 Eq. (5) Delta 누락 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC9612916.xml are formally proved in Lean 4 and verified in SymPy+NumPy; multi-sequence storage capacity under three-factor burst gating remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 hippocampal plasticity and Skaggs SI suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "해마 가소성·Skaggs 공간정보 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HippocampalBurstAssociativePlasticity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of eligibility ODE, Skaggs SI bounds, and Eq. (5) missing-Delta discrepancy",
+      "label_ko": "적격흔적 ODE, Skaggs 공간정보 경계 및 Eq. (5) Delta 누락 불일치 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/postsynaptic-burst-reactivation-hippocampal-7554elife81071/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 5847e5186bbf)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Capacity and interference bounds for overlapping place-field associations under three-factor burst plasticity",
+      "label_ko": "3인자 군발 가소성 하 중첩 장소세포 연합 기억의 용량·간섭 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open memory-plasticity problem from Fuchsberger et al. (2022)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC9612916",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9612916/",
+    "note": "Original BioProblems formalization and verbatim audit of Fuchsberger et al. (2022, eLife 11:e81071, PMC9612916.xml); audits the missing increment Delta in printed Eqs. (5) and (7) relative to Eq. (1), which erases stored weights to 0 when d = 0 or b = 0."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

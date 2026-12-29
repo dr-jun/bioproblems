@@ -1,0 +1,110 @@
+{
+  "id": "homotopic-mapping-current-conductance-synapses-151000427",
+  "title": "A homotopic mapping between current-based and conductance-based synapses in a mesoscopic neural model of epilepsy",
+  "title_ko": "[뇌과학·뇌전증] 뇌전증 중규모 신경장 모형의 전류-전도도 시냅스 호모토피 사상: 시그모이드 로지스틱 도함수, 션팅 시정수 압축 tau_h <= tau_1, 평형전압 h-불변 조건 및 Eq. (2) 정상상태 gamma^2 스케일 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 56,
+  "source": {
+    "citation": "Andre D. H. Peterson, Hamish Meffin, Mark J. Cook, David B. Grayden, Iven M. Y. Mareels & Anthony N. Burkitt (2015), A homotopic mapping between current-based and conductance-based synapses in a mesoscopic neural model of epilepsy, arXiv:1510.00427",
+    "authors": [
+      "Andre D. H. Peterson",
+      "Hamish Meffin",
+      "Mark J. Cook",
+      "David B. Grayden",
+      "Iven M. Y. Mareels",
+      "Anthony N. Burkitt"
+    ],
+    "year": 2015,
+    "doi": null,
+    "arxiv": "1510.00427",
+    "url": "https://arxiv.org/abs/1510.00427",
+    "target_ref": "arXiv:1510.00427 (homotopy_paper.tex) · Eqs. (1)-(10)"
+  },
+  "biological_context": "Mesoscopic cortical models of epileptic seizure transitions routinely approximate multiplicative conductance-based synapses with additive current-based synapses, omitting shunting inhibition that alters membrane time constants and stability boundaries. Peterson et al. (2015, arXiv:1510.00427) introduce a continuous linear homotopy parameter h in [0, 1] deforming calibrated current-based synapses (h=0) into biophysical conductance-based synapses (h=1) inside a Robinson-style cortical neural field model (Eqs. 1-10).",
+  "biological_context_ko": "뇌전증 발작 전이를 다루는 중규모 피질 신경장 모형은 흔히 곱셈형 전도도 기반 시냅스를 덧셈형 전류 기반 시냅스로 근사하지만, 이 과정에서 션팅(shunting) 억제에 의한 막 시정수 단축과 안정성 경계 이동이 누락됩니다. Peterson 등(2015, arXiv:1510.00427)은 호모토피 매개변수 h ∈ [0, 1]을 도입해 전류 기반 시냅스(h=0)를 전도도 기반 시냅스(h=1)로 연속 변형하는 중규모 뇌전증 신경장 모형(Eqs. 1-10)을 정식화했습니다.",
+  "mathematical_statement": "For the current-to-conductance synaptic homotopy neural field model of Peterson et al. (2015, arXiv:1510.00427, homotopy_paper.tex, Eqs. 1-10): (1) **Sigmoid Firing-Rate Bounds, Monotonicity & Exact Logistic Derivative (`Eq. 3`)**: prove `0 < Q(V) < Q_max`, `Q(theta) = Q_max / 2`, strict monotonicity in `V`, and exact derivative `HasDerivAt Q (Q(V) * (1 - Q(V)/Q_max) / sigma) V`; (2) **Homotopy Current Equivalence & `V_bar` Invariance (`Eqs. 7-8`)**: prove `(1-h) I_cur + h I_con = -g (h(V - V_bar) + V_bar - E_b)` identically, exact endpoint recovery at `h = 0, 1`, and complete `h`-invariance at `V = V_bar`; (3) **Shunting Effective Time-Constant Compression (`Eq. 10`)**: prove `tau_h = 1 / (1/tau_1 + h G_tot)` satisfies `0 < tau_h <= tau_1`, strict compression `tau_h < tau_1` for `h > 0, G_tot > 0`, and strict monotonic decrease as `h` increases; (4) **Exact Equilibrium Voltage `h`-Invariance Criterion (`Eqs. 9-10`)**: prove the 3-population `(e, i, x)` equilibrium satisfies `V*(h) = V_bar` uniformly for all `h` iff the calibration identity `V_bar / tau_1 = (E_e - V_bar) mu_e phi_e + (E_i - V_bar) mu_i phi_i + (E_x - V_bar) mu_x phi_x` holds; (5) **Verbatim Audit of `Eq. (2)` Steady-State `gamma^2` Scaling**: prove that printed `Eq. (2)` (`[1/gamma + d/dt]^2 phi = Q[V]`) yields steady state `phi* = gamma^2 * Q[V*]` (scaled by `gamma^2 != 1` whenever `gamma != 1`), whereas canonical Robinson normalization `[1 + (1/gamma) d/dt]^2 phi = Q[V]` yields `phi* = Q[V*]`.",
+  "equations": [
+    "Q(V) = Q_max / (1 + exp(-(V - theta) / sigma)),   Q'(V) = Q(V) * (1 - Q(V) / Q_max) / sigma",
+    "I_b^{syn}(t, h) = (1 - h) I_b^{cur} + h I_b^{con} = -g_b(t) * (h * (V - V_bar) + V_bar - E_b)",
+    "1 / tau_h(t) = 1 / tau_1 + h * sum_{b=e,i,x} mu_b phi_b(t)   =>   0 < tau_h(t) <= tau_1",
+    "Eq. (2) printed steady state: (1 / gamma)^2 * phi* = Q[V*]  =>  phi* = gamma^2 * Q[V*] != Q[V*] for gamma != 1"
+  ],
+  "open_question": "Characterizing the complete codimension-2 (h, Psi) homotopy bifurcation surface—where Hopf and saddle-node seizure-onset curves fail to be topologically conjugate between current-based (h=0) and conductance-based (h=1) cortical models—remains an open dynamical-systems problem.",
+  "open_question_ko": "전류 기반(h=0) 모형과 전도도 기반(h=1) 피질 모형 사이에서 홉프 및 안장-마디 발작 개시 곡선의 위상 켤레성이 깨지는 여차원-2 (h, Ψ) 호모토피 분기 곡면의 완전한 분류는 미해결 동역학 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 synaptic-homotopy suites and the verbatim Eq. (2) steady-state gamma^2 scaling audit (`nonvacuous`, `tauH 10 1 (1/10) = 5 < 10`, `gamma^2 * Q != Q` for `gamma != 1`) in Lean 4 and SymPy+NumPy (`9a5bdacb6d8e`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SynapticCurrentConductanceHomotopy.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SynapticCurrentConductanceHomotopy.lean"
+    ],
+    "certificate_script": "certificates/homotopic-mapping-current-conductance-synapses-151000427/verify.py",
+    "certificate_json": "certificates/homotopic-mapping-current-conductance-synapses-151000427/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Current-to-conductance synaptic homotopy in mesoscopic epilepsy neural fields: logistic derivative, shunting compression & Eq. (2) scaling audit",
+      "label_ko": "뇌전증 중규모 신경장 전류-전도도 시냅스 호모토피: 로지스틱 도함수, 션팅 압축 및 Eq. (2) 스케일 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:1510.00427 (homotopy_paper.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; codimension-2 (h, Psi) seizure bifurcation classification remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 synaptic-homotopy suites and Eq. (2) scaling audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "시냅스 호모토피 5개 정리군 및 Eq. (2) 스케일 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SynapticCurrentConductanceHomotopy.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (2)-(10) and Eq. (2) steady-state gamma^2 scaling",
+      "label_ko": "Eqs. (2)-(10) 및 Eq. (2) 정상상태 gamma^2 스케일 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/homotopic-mapping-current-conductance-synapses-151000427/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 9a5bdacb6d8e)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Complete codimension-2 (h, Psi) topological non-conjugacy classification of seizure onset across synaptic homotopy",
+      "label_ko": "시냅스 호모토피의 여차원-2 (h, Ψ) 발작 개시 위상 비켤레성 완전 분류",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mesoscopic epilepsy dynamics problem from Peterson et al. (2015)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1510.00427",
+    "upstream_url": "https://arxiv.org/abs/1510.00427",
+    "note": "Original BioProblems formalization and verbatim audit of Peterson et al. (2015, arXiv:1510.00427, homotopy_paper.tex); audits Eq. (2)'s unnormalized operator [1/gamma + d/dt]^2 phi = Q[V] producing steady state gamma^2 * Q[V*] instead of Q[V*]."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

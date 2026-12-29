@@ -1,0 +1,109 @@
+{
+  "id": "scaffoldgpt-scaffold-gpt-drug-optimization-250206891",
+  "title": "ScaffoldGPT: A Scaffold-based GPT Model for Drug Optimization",
+  "title_ko": "[AI 신약개발·약리] ScaffoldGPT 골격 기반 약물 최적화 생성모델: 자기회귀 NLL 연쇄법칙, 다중 비평가 보상 경계, Best-of-N 평균 지배성, REINFORCE 기준선 불편성 및 Eq. (11) 인수 순서 반전 부호 오식 보정",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Xuefeng Liu, Songhao Jiang, Ian Foster, Jinbo Xu & Rick Stevens (2025), ScaffoldGPT: A Scaffold-based GPT Model for Drug Optimization, arXiv:2502.06891",
+    "authors": [
+      "Xuefeng Liu",
+      "Songhao Jiang",
+      "Ian Foster",
+      "Jinbo Xu",
+      "Rick Stevens"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2502.06891",
+    "url": "https://arxiv.org/abs/2502.06891",
+    "target_ref": "arXiv:2502.06891 (algorithm.tex) · Eqs. (1)-(11)"
+  },
+  "biological_context": "Lead optimization in drug discovery requires preserving a validated core molecular scaffold while simultaneously improving drug-likeness, solubility, synthetic accessibility, and target docking affinity. Liu, Jiang, Foster, Xu, and Stevens (2025, arXiv:2502.06891) train ScaffoldGPT across three autoregressive pretraining phases followed by Best-of-N (BoN) sampling and Advantage-Preference Reinforcement Learning (`algorithm.tex`, Eqs. 1-11) relative to the source scaffold's multi-critic reward.",
+  "biological_context_ko": "신약 선도물질 최적화는 검증된 핵심 분자 골격(scaffold)을 유지하면서 약물유사성, 용해도, 합성용이성 및 표적 도킹 친화도를 동시에 개선해야 합니다. Liu, Jiang, Foster, Xu, Stevens(2025, arXiv:2502.06891)는 3단계 자기회귀 사전학습에 Best-of-N(BoN) 탐색과 원 골격 대비 이점-선호 강화학습(`algorithm.tex`, Eqs. 1-11)을 결합한 ScaffoldGPT를 제안했습니다.",
+  "mathematical_statement": "For the autoregressive pretraining and advantage-preference RL formulation of ScaffoldGPT (Liu et al., 2025, arXiv:2502.06891, algorithm.tex, Eqs. 1-11): (1) **Autoregressive NLL Nonnegativity & Chain-Rule Factorization (`Eq. 1`)**: prove `NLL = -sum_t log p_t >= 0` for `p_t in (0, 1]`, `NLL = 0` at `p_t = 1`, and exact equality `-log(prod_t p_t) = -sum_t log p_t`; (2) **Normalized Multi-Critic Reward Enclosure (`Eq. 5`)**: prove `R^{norm} = lam * r_tan + sum_i lam * r_i in [0, (K + 1) * lam]` for `[0, 1]` critics and `R^{norm} in [0, 1]` under uniform weight `lam = 1 / (K + 1)`; (3) **Best-of-N (`BoN`) Selection Dominance over Mean (`Eq. 6`)**: prove `max_j R(Y_j) >= (1/N) sum_j R(Y_j)` for all `N > 0` with strict inequality whenever two sampled candidates have distinct rewards; (4) **Advantage-Preference Antisymmetry & REINFORCE Baseline Unbiasedness (`Eqs. 10-11`)**: prove `R^{AP}(S, S) = 0`, antisymmetry `R^{AP}(S, Y) = -R^{AP}(Y, S)`, transitivity `R^{AP}(Z, X) = R^{AP}(Z, Y) + R^{AP}(Y, X)`, and exact policy-gradient unbiasedness under scaffold-baseline subtraction whenever `sum_m gradPi_m = 0`; (5) **Verbatim Published `Eq. (11)` Argument-Order Sign-Flip Erratum**: `Eq. (10)` defines `R^{AP}(Y, S) = R_c(Y) - R_c(S)`, whereas printed `Eq. (11)` (`eq:adv:preference`) evaluates `R^{AP}(S, Y)`, which identically NEGATES the entire policy gradient (`gradPrinted = -gradCorrected`), turning reward ascent into descent on any improved ligand `R_c(Y) > R_c(S)` (witness `R_c(Y)=0.8, R_c(S)=0.4 -> +0.4` vs `-0.4`).",
+  "equations": [
+    "NLL = -log P(Y | S) = -sum_{t=1}^T log pi_theta(y_t | y_{1:t-1}, S) >= 0",
+    "R^{norm}(Y | S) = lambda * Norm(C^{Tanimoto}(S, Y)) + sum_{i=0}^{K-1} lambda * Norm(C_i(Y))",
+    "R^{AP}(Y, S) = R_c(Y) - R_c(S),   sum_Y (grad pi(Y|S)) * (R_c(Y) - R_c(S)) = sum_Y (grad pi(Y|S)) * R_c(Y)",
+    "Eq. (11) erratum: printed R^{AP}(S, Y) = -R^{AP}(Y, S) negates the REINFORCE policy gradient"
+  ],
+  "open_question": "Establishing finite-sample convergence and Pareto-optimality guarantees for multi-objective scaffold-constrained RL drug optimization under imperfect docking oracles and reward hacking remains an open AI drug-discovery problem.",
+  "open_question_ko": "불완전한 도킹 오라클과 보상 해킹(reward hacking) 위험 하에서 다목적 골격 제약 강화학습 약물 최적화의 유한표본 수렴성 및 파레토 최적성 보증 이론은 AI 신약개발의 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 ScaffoldGPT RL/NLL/BoN suites and the verbatim Eq. (11) argument-order sign-flip erratum (`nonvacuous`, `R^{AP}(0.8, 0.4) = +0.4` vs printed `R^{AP}(0.4, 0.8) = -0.4`) in Lean 4 and SymPy+NumPy (`cc7db71a9355`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ScaffoldGPTDrugOptimizationRL.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ScaffoldGPTDrugOptimizationRL.lean"
+    ],
+    "certificate_script": "certificates/scaffoldgpt-scaffold-gpt-drug-optimization-250206891/verify.py",
+    "certificate_json": "certificates/scaffoldgpt-scaffold-gpt-drug-optimization-250206891/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "ScaffoldGPT autoregressive and advantage-preference RL drug optimization: NLL, BoN dominance, baseline unbiasedness & Eq. (11) sign-flip erratum",
+      "label_ko": "ScaffoldGPT 자기회귀·이점선호 강화학습 약물 최적화: NLL, BoN 지배성, 기준선 불편성 및 Eq. (11) 부호 반전 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:2502.06891 (algorithm.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; multi-objective Pareto optimality under noisy docking oracles remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 ScaffoldGPT RL/NLL suites and Eq. (11) sign-flip erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "ScaffoldGPT 강화학습·NLL 5개 정리군 및 Eq. (11) 부호 반전 오식 보정 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ScaffoldGPTDrugOptimizationRL.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(11) and Eq. (11) gradient sign-negation witness",
+      "label_ko": "Eqs. (1)-(11) 및 Eq. (11) 경사 부호 반전 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/scaffoldgpt-scaffold-gpt-drug-optimization-250206891/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix cc7db71a9355)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Reward-hacking-resistant multi-objective Pareto convergence in scaffold-constrained generative drug RL",
+      "label_ko": "골격 제약 생성 약물 강화학습의 보상 해킹 방지 다목적 파레토 수렴성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open generative AI drug-optimization problem from Liu et al. (2025)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2502.06891",
+    "upstream_url": "https://arxiv.org/abs/2502.06891",
+    "note": "Original BioProblems formalization and verbatim audit of Liu et al. (2025, arXiv:2502.06891, algorithm.tex); formally proves the verbatim argument-order swap in Eq. (11) (R^{AP}(S, Y) vs Eq. 10's R^{AP}(Y, S) = R_c(Y) - R_c(S)), which negates the REINFORCE policy gradient."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

@@ -1,0 +1,110 @@
+{
+  "id": "surgbsa-learning-representations-molecular-dyn-250903084",
+  "title": "SurGBSA: Learning Representations From Molecular Dynamics Simulations",
+  "title_ko": "[AI 신약개발·약리] SurGBSA 분자동역학 기반 MM-GBSA 결합자유에너지 대리모델: EGNN 쌍별 제곱거리 E(3) 불변성, 좌표갱신 E(3) 등변성, 대칭 가중치 질량중심 보존, 평균 풀링 L2 경계 및 데이터셋 잔존율(73.11% vs 76%) 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 56,
+  "source": {
+    "citation": "Derek Jones, Yue Yang, Felice C. Lightstone, Niema Moshiri, Jonathan E. Allen & Tajana S. Rosing (2025), SurGBSA: Learning Representations From Molecular Dynamics Simulations, arXiv:2509.03084",
+    "authors": [
+      "Derek Jones",
+      "Yue Yang",
+      "Felice C. Lightstone",
+      "Niema Moshiri",
+      "Jonathan E. Allen",
+      "Tajana S. Rosing"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2509.03084",
+    "url": "https://arxiv.org/abs/2509.03084",
+    "target_ref": "arXiv:2509.03084 (method.tex) · Eqs. (1)-(7), Sec. Dataset"
+  },
+  "biological_context": "Physics-based MM-GBSA end-point free-energy calculations over atomistic molecular dynamics (MD) trajectories rank protein-ligand binding affinities far more reliably than static docking, yet require prohibitive compute for virtual screening. Jones, Yang, Lightstone, Moshiri, Allen, and Rosing (2025, arXiv:2509.03084) generate 1,464,000 MD snapshots across 244 PDBBind Core protein-ligand complexes and train E(3)-equivariant graph neural networks (EGCL) with global average pooling (`method.tex`, Eqs. 1-7) to learn fast MM-GBSA surrogate representations.",
+  "biological_context_ko": "원자 수준 분자동역학(MD) 궤적에 기반한 MM-GBSA 자유에너지 계산은 정적 도킹보다 단백질-리간드 결합 친화도를 훨씬 정밀하게 순위화하지만 대규모 가상 스크리닝에 적용하기에는 계산 비용이 과도합니다. Jones, Yang, Lightstone, Moshiri, Allen, Rosing(2025, arXiv:2509.03084)은 PDBBind Core 244개 복합체의 1,464,000 프레임 MD 데이터셋을 구축하고, E(3)-등변 그래프 신경망(EGCL)과 전역 평균 풀링(`method.tex`, Eqs. 1-7)으로 고속 MM-GBSA 대리 모델을 학습했습니다.",
+  "mathematical_statement": "For the SurGBSA E(3)-equivariant MD representation-learning model of Jones et al. (2025, arXiv:2509.03084, method.tex, Eqs. 1-7, Sec. Dataset): (1) **EGNN Squared-Distance `E(3)` Invariance (`Eq. 4`)**: prove `||(Q u + t) - (Q v + t)||^2 = ||u - v||^2` for every norm-preserving orthogonal matrix `Q` and translation `t in R^3`, ensuring edge messages `m_{ij}` are strictly `E(3)`-invariant; (2) **Exact `E(3)` Equivariance of EGCL Coordinate Update (`Eq. 5`)**: prove `egclCoordUpdate C (Q x + t) w i = Q (egclCoordUpdate C x w i) + t` coordinatewise for all `Q`, `t`, `C`, and edge weights `w_{ij}`; (3) **Exact Center-of-Mass Conservation (`Eq. 5`)**: prove `sum_i x_i^{l+1} = sum_i x_i^l` identically whenever edge weights are symmetric `w_{ij} = w_{ji}`; (4) **Global Average Pooling Convex-Hull Enclosure & L2 Norm Bound (`Eq. 6`)**: prove `lo <= avgPool(h)_k <= hi` whenever `lo <= h_{ik} <= hi` and Cauchy-Schwarz bound `||avgPool(h)||_2^2 <= (1/V) sum_i ||h_i||_2^2` for `V > 0`; (5) **MM-GBSA Target Scaling & Dataset Retention Percentage Audit (`Sec. Dataset`)**: prove `y_scaled = Delta G / (-10)` maps `[-100, -10]` strictly order-reversingly onto `[1, 10]`, and audit the printed retention percentage: `244 * 6 * 1000 = 1,464,000` total frames with `1,070,272` retained equals `73.11%` (`731/1000 < 1070272/1464000 < 732/1000`), NOT the printed `76%` (which instead divides `1,070,272` by the rounded text figure `1.4 million` giving `76.45%`, a 2.89 percentage-point discrepancy).",
+  "equations": [
+    "m_{ij} = phi_e(h_i^l, h_j^l, ||x_i^l - x_j^l||^2, a_{ij}),   ||(Q x_i + t) - (Q x_j + t)||^2 = ||x_i - x_j||^2",
+    "x_i^{l+1} = x_i^l + C * sum_{j != i} (x_i^l - x_j^l) * phi_x(m_{ij})   =>   sum_i x_i^{l+1} = sum_i x_i^l  (if w_{ij} = w_{ji})",
+    "h^G = (1 / |V|) * sum_{i in V} h_i^L,   ||h^G||_2^2 <= (1 / |V|) * sum_{i in V} ||h_i^L||_2^2",
+    "y_scaled = Delta G / (-10) in [1, 10],   1,070,272 / 1,464,000 = 73.11% (printed 76% divides by rounded 1.4M)"
+  ],
+  "open_question": "Establishing transferability bounds from short 10 ns implicit-solvent MM-GBSA trajectory surrogates to absolute experimental binding free energies across unseen protein families and induced-fit pocket rearrangements remains an open AI drug-discovery problem.",
+  "open_question_ko": "10 ns 단기 암묵적 용매 MM-GBSA 궤적 대리모델이 미관측 단백질 계열과 유도적합(induced-fit) 포켓 재배열에서 절대 실험 결합자유에너지로 전이되는 오차 경계를 확립하는 문제는 AI 신약개발의 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 SurGBSA E(3)-equivariant EGNN/pooling suites and the verbatim Sec. Dataset retention-percentage audit (`nonvacuous`, `1,070,272 / 1,464,000 = 73.11%` vs printed `76%`) in Lean 4 and SymPy+NumPy (`0d2ebfeb37b1`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SurGBSAEquivariantMDBinding.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SurGBSAEquivariantMDBinding.lean"
+    ],
+    "certificate_script": "certificates/surgbsa-learning-representations-molecular-dyn-250903084/verify.py",
+    "certificate_json": "certificates/surgbsa-learning-representations-molecular-dyn-250903084/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "SurGBSA E(3)-equivariant MD binding-energy surrogate: EGCL invariance/equivariance, COM conservation, pooling bound & dataset retention audit",
+      "label_ko": "SurGBSA E(3)-등변 MD 결합에너지 대리모델: EGCL 불변·등변성, 질량중심 보존, 풀링 경계 및 데이터셋 잔존율 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:2509.03084 (method.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; out-of-distribution experimental affinity transfer bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 SurGBSA E(3) EGCL/pooling suites and dataset audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "SurGBSA E(3) EGCL·풀링 5개 정리군 및 데이터셋 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SurGBSAEquivariantMDBinding.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of EGCL E(3) equivariance, COM conservation, and 73.11% vs 76% retention audit",
+      "label_ko": "EGCL E(3) 등변성, 질량중심 보존 및 73.11% vs 76% 잔존율 감사 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/surgbsa-learning-representations-molecular-dyn-250903084/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 0d2ebfeb37b1)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Experimental binding free-energy generalization bounds from short-trajectory implicit-solvent MD surrogates",
+      "label_ko": "단기 암묵적 용매 MD 대리모델의 실험 결합자유에너지 일반화 오차 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI molecular-dynamics drug-discovery problem from Jones et al. (2025)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2509.03084",
+    "upstream_url": "https://arxiv.org/abs/2509.03084",
+    "note": "Original BioProblems formalization and verbatim audit of Jones et al. (2025, arXiv:2509.03084, method.tex); formally proves exact E(3) equivariance and center-of-mass conservation of EGCL while documenting the 73.11% vs printed 76% MD frame retention discrepancy (1,070,272 / 1,464,000 vs 1,070,272 / 1,400,000)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

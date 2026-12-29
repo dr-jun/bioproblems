@@ -1,0 +1,107 @@
+{
+  "id": "synthesis-driven-design-3d-molecules-230100167",
+  "title": "Synthesis-driven design of 3D molecules for structure-based drug discovery using geometric transformers",
+  "title_ko": "[AI 신약개발·약리] 기하 트랜스포머 기반 합성 지향 3D 분자 설계: 3D 가우시안 전자밀도장 SE(3) 불변성, Softmax 심플렉스·이동 불변성, 3D Invariant Point Attention(IPA) SE(3) 불변성·거리 감쇠 및 si.tex Eq. [11] 인덱스 교환 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Yibo Li, Jianfeng Pei & Luhua Lai (2022), Synthesis-driven design of 3D molecules for structure-based drug discovery using geometric transformers, arXiv:2301.00167",
+    "authors": [
+      "Yibo Li",
+      "Jianfeng Pei",
+      "Luhua Lai"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2301.00167",
+    "url": "https://arxiv.org/abs/2301.00167",
+    "target_ref": "arXiv:2301.00167 (si.tex) · Eqs. [1]-[18]"
+  },
+  "biological_context": "Structure-based de novo drug design frequently produces 3D ligands that fit target protein pockets geometrically yet are synthetically inaccessible in wet labs. Li, Pei, and Lai (2022, arXiv:2301.00167) integrate purchasable building-block reaction trees with a 3D geometric transformer combining Gaussian atomic density fields and 3D Invariant Point Attention (IPA) over target-pocket and synthon frames (`si.tex`, Eqs. 1-18) so every generated 3D binder carries an explicit synthesis route.",
+  "biological_context_ko": "구조 기반 신약 설계(SBDD) 모델은 표적 단백질 포켓에 입체적으로 들어맞더라도 실제 실험실에서 합성이 불가능한 분자를 생성하는 한계가 있습니다. Li, Pei, Lai(2022, arXiv:2301.00167)는 구매 가능한 빌딩블록 화학반응 트리와 3D 가우시안 밀도장·3D 불변점 어텐션(IPA) 기반 기하 트랜스포머(`si.tex`, Eqs. 1-18)를 결합해 합성 경로가 보장된 3D 표적 결합 분자를 생성했습니다.",
+  "mathematical_statement": "For the 3D geometric transformer and IPA framework of Li, Pei, and Lai (2022, arXiv:2301.00167, si.tex, Eqs. 1-18): (1) **3D Gaussian Atomic Density Positivity & Global Bound (`Eq. 2`)**: prove `0 <= f(x) <= sum_i p_i` for `p_i >= 0, alpha_i >= 0` and strict positivity `0 < f(x)` for `N > 0, p_i > 0`; (2) **Exact `SE(3)` Rigid-Body Invariance of 3D Gaussian Density (`Eqs. 2, 4`)**: prove `|| (R u + t) - (R v + t) ||^2 = || u - v ||^2` for every norm-preserving orthogonal matrix `R` and translation `t in R^3`, yielding exact `SE(3)` invariance `f_{R x_i + t}(R x + t) = f_{x_i}(x)`; (3) **Softmax Attention Probability Simplex & Shift Invariance (`Eqs. 6, 15`)**: prove `softmax_j(s) > 0`, `sum_j softmax_j(s) = 1` for `L > 0`, and exact translation invariance `softmax(s + c) = softmax(s)`; (4) **3D IPA `SE(3)` Invariance & Distance-Penalty Monotonicity (`Eqs. 13-15`)**: prove the IPA attention logit `w_L (q.k/sqrt(d) + b_{ij} - (gamma^h w_C / 2) sum_p ||q'_i - k'_j||^2)` is strictly invariant under global rigid motions `(R_0, t_0) in SE(3)` and strictly decreases as total squared 3D point separation increases when `w_L, gamma^h, w_C > 0`; (5) **Verbatim Audit of `si.tex` Eq. `[11]` Source/Target Index Swap**: document that while Eqs. `[5]` and `[13]` consistently index source keys/values by `j in 1..l_s` and target queries by `i in 1..l_t`, Eq. `[11]` swaps them (`h_i^s`, `h_j^t`), causing an out-of-bounds dimension mismatch whenever `l_s != l_t` (witness `l_s = 10, l_t = 3`).",
+  "equations": [
+    "f(x) = sum_{i=1}^N p_i * exp(-alpha_i * ||x - x_i||^2),   f_{R x_i + t}(R x + t) = f_{x_i}(x)",
+    "a_{ij}^h = softmax_j(w_L * (q_i^h . k_j^h / sqrt(d) + b_{ij}^h - (gamma^h w_C / 2) * sum_{p=1}^P ||q'_i^{ph} - k'_j^{ph}||^2))",
+    "||(R_0 q' + t_0) - (R_0 k' + t_0)||^2 = ||q' - k'||^2   for all (R_0, t_0) in SE(3)",
+    "si.tex Eq. [11] audit: swaps source j in 1..l_s and target i in 1..l_t relative to Eqs. [5] and [13]"
+  ],
+  "open_question": "Establishing sample-complexity and search-tree optimality guarantees for joint 3D binding-affinity maximization and multi-step reaction-route feasibility over million-compound purchasable building-block catalogs remains an open AI drug-discovery problem.",
+  "open_question_ko": "수백만 종의 구매 가능 빌딩블록 라이브러리 위에서 3D 표적 결합 친화도 최대화와 다단계 화학합성 경로 실현가능성을 동시 최적화하는 탐색 트리의 표본복잡도·최적성 보증은 AI 신약개발의 미해결 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 3D Gaussian-field and SE(3) IPA geometric-transformer suites plus the verbatim si.tex Eq. [11] index-swap audit (`nonvacuous`, SE(3) error `< 1e-12`) in Lean 4 and SymPy+NumPy (`6fb48f0b561f`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SynthesisDriven3DMolecularIPA.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SynthesisDriven3DMolecularIPA.lean"
+    ],
+    "certificate_script": "certificates/synthesis-driven-design-3d-molecules-230100167/verify.py",
+    "certificate_json": "certificates/synthesis-driven-design-3d-molecules-230100167/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Synthesis-driven 3D molecular geometric transformer: SE(3) Gaussian density & IPA invariance, softmax simplex & si.tex Eq. [11] audit",
+      "label_ko": "합성 지향 3D 분자 기하 트랜스포머: SE(3) 가우시안 밀도·IPA 불변성, Softmax 심플렉스 및 si.tex Eq. [11] 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:2301.00167 (si.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; synthesis-tree search optimality remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 3D Gaussian-density and SE(3) IPA suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "3D 가우시안 밀도·SE(3) IPA 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SynthesisDriven3DMolecularIPA.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of SE(3) Gaussian density, IPA invariance, and Eq. [11] index swap",
+      "label_ko": "SE(3) 가우시안 밀도, IPA 불변성 및 Eq. [11] 인덱스 교환 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/synthesis-driven-design-3d-molecules-230100167/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 6fb48f0b561f)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Joint binding-affinity and multi-step synthetic-accessibility search optimality over large reactant catalogs",
+      "label_ko": "대규모 반응물 카탈로그에서의 결합친화도·다단계 합성가능성 동시 탐색 최적성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI structure-based drug design problem from Li, Pei, and Lai (2022)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2301.00167",
+    "upstream_url": "https://arxiv.org/abs/2301.00167",
+    "note": "Original BioProblems formalization and verbatim audit of Li, Pei, and Lai (2022, arXiv:2301.00167, si.tex); formally proves exact SE(3) invariance of the Gaussian atomic density field and 3D IPA logits while documenting the source/target (i, j) index swap in si.tex Eq. [11] relative to Eqs. [5] and [13]."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

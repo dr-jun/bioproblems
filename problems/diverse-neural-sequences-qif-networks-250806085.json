@@ -1,0 +1,106 @@
+{
+  "id": "diverse-neural-sequences-qif-networks-250806085",
+  "title": "Diverse Neural Sequences in QIF Networks: An Analytically Tractable Framework for Synfire Chains and Hippocampal Replay",
+  "title_ko": "[뇌과학·해마 재생] QIF 신경망의 시냅스 연쇄·해마 재생(replay) 서열 동역학: 평균장 평형 축약, 블록순환 DFT 고유값, 단위원 Re sqrt(a + e^{i theta}) 엄밀 상한(Eqs. 19-20) 및 Eq. (12) 행렬 기호 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Genki Shimizu & Taro Toyoizumi (2025), Diverse Neural Sequences in QIF Networks: An Analytically Tractable Framework for Synfire Chains and Hippocampal Replay, arXiv:2508.06085 (DOI:10.1007/978-981-95-4378-6_29)",
+    "authors": [
+      "Genki Shimizu",
+      "Taro Toyoizumi"
+    ],
+    "year": 2025,
+    "doi": "10.1007/978-981-95-4378-6_29",
+    "arxiv": "2508.06085",
+    "url": "https://arxiv.org/abs/2508.06085",
+    "target_ref": "arXiv:2508.06085 (qif-sequence.tex) · Eqs. (4)-(20)"
+  },
+  "biological_context": "Sequential neural activity underlies both cortical synfire chains and hippocampal sharp-wave-ripple replay during memory consolidation. Shimizu and Toyoizumi (2025, arXiv:2508.06085) reduce a P-assembly spiking quadratic integrate-and-fire (QIF) network with temporally asymmetric Hebbian (TAH) coupling to exact Montbrió-Pazó-Roxin firing-rate equations (FRE), diagonalizing the block-circulant Jacobian via DFT to obtain exact sequence-instability spectra and maximal growth rates (Eqs. 4-20).",
+  "biological_context_ko": "순차적 신경 발화 서열은 피질 시냅스 연쇄(synfire chain)와 기억 공고화 과정의 해마 재생(hippocampal replay)의 핵심 기전입니다. Shimizu와 Toyoizumi(2025, arXiv:2508.06085)는 시간 비대칭 헤브 결합(TAH)을 갖는 P-집단 이차 적분발화(QIF) 스파이킹 신경망을 정확한 Montbrió-Pazó-Roxin 평균장 발화율 방정식으로 축약하고, 블록순환 자코비안의 DFT 대각화로 서열 불안정성 스펙트럼과 최대 성장률(Eqs. 4-20)을 해석적으로 유도했습니다.",
+  "mathematical_statement": "For the QIF sequential-replay mean-field theory of Shimizu and Toyoizumi (2025, arXiv:2508.06085, qif-sequence.tex, Eqs. 4-20): (1) **Homogeneous QIF Equilibrium Reduction (`Eq. 5`)**: prove `r_dot = 0 <-> v* = -Delta / (2 pi r*) < 0` for `Delta, r* > 0` and exact substitution into the voltage steady-state equation; (2) **`2x2` DFT Mode Characteristic Polynomial & `k = 0` Cancellation (`Eqs. 16-18`)**: prove `lam^2 - tr(B_k) lam + det(B_k) = (lam - 2 v*)^2 - 2 r* s` and exact feedforward cancellation `(J_2 - 2 pi^2 r*) + J_1 - P(J_1/P) = J_2 - 2 pi^2 r*` in `B_0 = C_1 + C_2 - P C_3`; (3) **Sharp Unit-Circle Supremum of `(Re sqrt(a + e^{i theta}))^2` (`Eqs. 19-20`)**: prove for all `a in R` and `c = cos(theta) in [-1, 1]` that `0 <= X(a, c) <= a + 1` for `a >= -1/2` (attained at `c = 1`) and `X(a, c) <= 1 / (4(-a))` for `a < -1/2` (proved via exact perfect-square residual `(c - 1/(2(-a)))^2 >= 0` and attained at `c = -1/(2a) in (-1, 1)`); (4) **Piecewise Growth-Rate Continuity (`Eq. 7`)**: prove `growthFactor a = sqrt(maxSqReSqrt a)` in both regimes and exact value continuity `sqrt(-1/2 + 1) = 1 / (2 sqrt(1/2))` at the transition `J_1 + 2 J_2 = 4 pi^2 r*`; (5) **Verbatim Audit of `Eq. (12)` Matrix-Symbol Typo**: audit `eq:jacobian_matrices` which prints matrix symbols `C_2, C_1` inside the entries of `C_1, C_2, C_3` instead of scalar couplings `J_2, J_1` (confirming true scalar `B_0` invariance and strict `k != 0` determinant separation in `J_1`).",
+  "equations": [
+    "r_k' = Delta / pi + 2 r_k v_k,   v_k' = v_k^2 + etaBar + J_1 (r_{k-1} - rBar) + J_2 r_k - (pi r_k)^2",
+    "lambda_k^{+-} = 2 v* +- sqrt(2 r* (J_2 - 2 pi^2 r* + J_1 (1 - delta_{k,0}) zeta_P^k))",
+    "max_{theta} (Re sqrt(a + exp(i theta)))^2 = a + 1 (a >= -1/2),   1 / (4 |a|) (a < -1/2)   [attained at cos(theta) = -1/(2a)]",
+    "Eq. (12) verbatim typo: C_1, C_2, C_3 print matrix symbols C_2, C_1 instead of scalar couplings J_2, J_1"
+  ],
+  "open_question": "Analytically predicting nonlinear sequence propagation velocities, finite-size fluctuation survival times, and multistable competition among overlapping hippocampal replay sequences beyond linear stability of the homogeneous state remains open.",
+  "open_question_ko": "균일 정상상태의 선형 안정성 해석을 넘어 비선형 서열 전파 속도, 유한 크기 잡음 하 서열 유지 시간, 그리고 중첩된 다중 해마 재생 서열 간 다안정 경쟁을 해석적으로 예측하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 QIF spectral-stability and unit-circle supremum suites plus the verbatim Eq. (12) matrix-symbol typo audit (`nonvacuous`, `sqReSqrt (-1) (1/2) = 1/4 = maxSqReSqrt (-1)`) in Lean 4 and SymPy+NumPy (`dbc224cf1904`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/QIFNeuralSequenceSpectrum.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/QIFNeuralSequenceSpectrum.lean"
+    ],
+    "certificate_script": "certificates/diverse-neural-sequences-qif-networks-250806085/verify.py",
+    "certificate_json": "certificates/diverse-neural-sequences-qif-networks-250806085/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "QIF neural-sequence mean-field theory: block-circulant DFT spectrum, sharp Re sqrt(a + e^{i theta}) supremum & Eq. (12) matrix-symbol typo audit",
+      "label_ko": "QIF 신경 서열 평균장 이론: 블록순환 DFT 스펙트럼, Re sqrt(a + e^{i theta}) 엄밀 상한 및 Eq. (12) 행렬 기호 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:2508.06085 (qif-sequence.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; nonlinear replay speeds and overlapping-sequence competition remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 QIF spectral-stability and unit-circle supremum suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "QIF 스펙트럼 안정성·단위원 상한 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/QIFNeuralSequenceSpectrum.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (5)-(20), unit-circle supremum, and Eq. (12) symbol collision",
+      "label_ko": "Eqs. (5)-(20), 단위원 상한 및 Eq. (12) 기호 충돌 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/diverse-neural-sequences-qif-networks-250806085/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix dbc224cf1904)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonlinear sequence velocity and multi-pattern replay competition in finite-size QIF networks",
+      "label_ko": "유한 크기 QIF 신경망의 비선형 서열 전파 속도 및 다중 패턴 재생 경쟁 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open sequential-neurodynamics problem from Shimizu and Toyoizumi (2025)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2508.06085",
+    "upstream_url": "https://arxiv.org/abs/2508.06085",
+    "note": "Original BioProblems formalization and verbatim audit of Shimizu and Toyoizumi (2025, arXiv:2508.06085, qif-sequence.tex); formally proves the exact unit-circle supremum of Re sqrt(a + e^{i theta}) and audits Eq. (12) printing matrix symbols C_2, C_1 inside C_1, C_2, C_3 instead of scalar J_2, J_1."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
