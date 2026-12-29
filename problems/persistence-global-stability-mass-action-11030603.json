@@ -1,0 +1,105 @@
+{
+  "id": "persistence-global-stability-mass-action-11030603",
+  "title": "On the persistence and global stability of mass-action systems",
+  "title_ko": "[생화학·질량작용 화학반응망] 질량작용 반응망 영속성·전역 안정성(Pantea 2011): 4-종 보존법칙, 약가역-내향성 함의, 지배 보조정리, 사영 아핀 리프팅 및 L2780·L2785 열 중복 특이행렬 오식 보정",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 83,
+  "source": {
+    "citation": "Casian Pantea (2011), On the persistence and global stability of mass-action systems, arXiv:1103.0603",
+    "authors": [
+      "Casian Pantea"
+    ],
+    "year": 2011,
+    "doi": null,
+    "arxiv": "1103.0603",
+    "url": "https://arxiv.org/abs/1103.0603",
+    "target_ref": "arXiv:1103.0603 (Persistence2_FINAL.tex) · Eq. eq:exMA, Remark rem:wrEndo, Lemma lem:staysInside, Remarks rem:AfromMu/a_s/injective, L2780-L2785"
+  },
+  "biological_context": "Biochemical signaling and metabolic networks modeled by non-autonomous mass-action kinetics must remain strictly positive (persistent) to prevent irreversible extinction of essential enzymes or pharmacological effectors. Casian Pantea (2011, arXiv:1103.0603) proved persistence of lower-endotactic networks with 2D stoichiometric subspaces and global stability of complex-balanced systems with 3D stoichiometric subspaces via 2D-reduced projections and the Domination Lemma.",
+  "biological_context_ko": "비자율 질량작용 동역학으로 모형화되는 생화학 신호전달·대사 반응망에서는 핵심 효소나 약리 매개체의 농도가 0으로 소멸하지 않는 영속성(persistence) 보장이 필수적입니다. Casian Pantea(2011, arXiv:1103.0603)는 2차원 사영 환원과 지배 보조정리(Domination Lemma)를 통해 2차원 화학양론 부분공간 하내향(lower-endotactic) 반응망의 영속성과 3차원 복합균형 반응망의 전역 안정성을 증명했습니다.",
+  "mathematical_statement": "For the mass-action persistence and global stability theory of Casian Pantea (2011, arXiv:1103.0603, Persistence2_FINAL.tex): (1) **4-Species Conservation Laws (`Eq. eq:exMA`, `L506-L513`)**: prove exact invariance `d/dt(c_A + c_D) = 0` and `d/dt(c_B + c_C) = 0` for arbitrary time-varying rate functions `kappa_1..kappa_6(t)`; (2) **Weak Reversibility Implies Endotacticity (`Remark rem:wrEndo`, `L1096-L1101`)**: prove that when every product complex is also a source complex, every reaction originating on the `v`-essential support satisfies `(P' - P) . v >= 0`; (3) **The Domination Lemma (`Lemma lem:staysInside`, `L1598-L1615`)**: prove formally in arbitrary finite reaction count `R` that with `mu = (sum_r B_r) / d_0 > 0` (`|dr_r| <= B_r`), `K_0 > mu K_r` forces strict positive projected drift `K_0 d_0 + sum_r K_r dr_r > 0`; (4) **Rate-Bound Transfer & Affine Coordinate Lifting (`Remarks rem:AfromMu, rem:a_s, rem:injective`, `L1620-L1632, L2306-L2355`)**: prove monomial domination transfer `m_0 > (mu/eta^2) m => k_0 m_0 > mu k m` and exact projection coordinates `pi_{k,l}(a_s) = (0, 0)`, `pi_{k,l}(a_s + Theta Q) = Q`; (5) **Verbatim Published Errata (`L2780`, `L2785`, plus `L1612` reversed arrow)**: prove that the duplicated columns `Theta = (v^1, v^1)` (`L2780`) and `Psi_{k,l} = (pi_W v^2, pi_W v^2)` (`L2785`) annihilate `[1, -1]^T` and have identically zero `2 x 2` minors, destroying injectivity required by `Remark rem:injective`.",
+  "equations": [
+    "d(c_A + c_D)/dt = 0,   d(c_B + c_C)/dt = 0   (Eq. eq:exMA, L506-L513)",
+    "mu = (sum_r B_r) / d_0,   forall r: mu K_r < K_0  ==>  K_0 d_0 + sum_r K_r dr_r > 0   (Lemma lem:staysInside, L1598-L1615)",
+    "a_s = gamma - gamma_l v^1 - gamma_k v^2  ==>  pi_{k,l}(a_s) = (0,0),  pi_{k,l}(a_s + Theta Q) = Q   (L2320-L2355)",
+    "Verbatim errata: L2780 Theta=(v^1,v^1) and L2785 Psi=(pi_W v^2, pi_W v^2) repeat identical columns (kernel [1,-1]^T, det=0); L1612 reverses P'_0 -> P_0"
+  ],
+  "open_question": "Extending the geometric 2D-reduced persistence proof and the Global Attractor Conjecture from stoichiometric dimension s <= 3 to arbitrary high-dimensional weakly reversible and endotactic biochemical networks remains open.",
+  "open_question_ko": "기하학적 2차원 사영 영속성 증명과 전역 끌개 추측을 화학양론 차원 s <= 3에서 임의 고차원 약가역·내향 생화학 반응망으로 확장하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 mass-action persistence suites and the verbatim L2780/L2785 singular repeated-column errata (`nonvacuous`) in Lean 4 and SymPy+NumPy (`ce578806dd91`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MassActionPersistenceGlobalStability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MassActionPersistenceGlobalStability.lean"
+    ],
+    "certificate_script": "certificates/persistence-global-stability-mass-action-11030603/verify.py",
+    "certificate_json": "certificates/persistence-global-stability-mass-action-11030603/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mass-action persistence, Domination Lemma, 2D projection lifting, and verbatim L2780/L2785 errata audit",
+      "label_ko": "질량작용 영속성, 지배 보조정리, 2D 사영 리프팅 및 L2780·L2785 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and the verbatim L2780/L2785 repeated-column errata from arXiv:1103.0603 are formally proved in Lean 4 and verified in SymPy+NumPy; general dimension s >= 4 persistence/GAC remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of conservation laws, endotacticity, Domination Lemma, affine lifting, and L2780/L2785 errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "보존법칙, 내향성, 지배 보조정리, 아핀 리프팅 및 L2780·L2785 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MassActionPersistenceGlobalStability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of 4-species conservation, Domination Lemma, lifting, and singular minors",
+      "label_ko": "4-종 보존법칙, 지배 보조정리, 리프팅 및 특이 소행렬식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/persistence-global-stability-mass-action-11030603/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix ce578806dd91)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Persistence and Global Attractor Conjecture for weakly reversible mass-action systems in stoichiometric dimension s >= 4",
+      "label_ko": "화학양론 차원 s >= 4 약가역 질량작용 반응망의 영속성 및 전역 끌개 추측",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open high-dimensional persistence and GAC problem beyond Pantea (2011)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1103.0603",
+    "upstream_url": "https://arxiv.org/abs/1103.0603",
+    "note": "Original BioProblems formalization and verbatim audit of Casian Pantea (2011, arXiv:1103.0603, Persistence2_FINAL.tex); proves conservation laws, endotacticity, Domination Lemma, affine projection lifting, and audits L2780/L2785 singular repeated-column errata."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

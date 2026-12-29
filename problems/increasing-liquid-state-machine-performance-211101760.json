@@ -1,0 +1,106 @@
+{
+  "id": "increasing-liquid-state-machine-performance-211101760",
+  "title": "Increasing Liquid State Machine Performance with Edge-of-Chaos Dynamics Organized by Astrocyte-modulated Plasticity",
+  "title_ko": "[뇌과학·별아교세포 시냅스 가소성] 별아교세포 조절 가소성 기반 액체상태머신(NALSM) 혼돈 경계 동역학: LIF·가우시안 연결, STDP 균형, LIM 별아교세포 임계 분기점, E/I 지표 및 L177 손실함수 괄호 누락 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Vladimir A. Ivanov & Konstantinos P. Michmizos (2021), Increasing Liquid State Machine Performance with Edge-of-Chaos Dynamics Organized by Astrocyte-modulated Plasticity, arXiv:2111.01760",
+    "authors": [
+      "Vladimir A. Ivanov",
+      "Konstantinos P. Michmizos"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2111.01760",
+    "url": "https://arxiv.org/abs/2111.01760",
+    "target_ref": "arXiv:2111.01760 (main.tex) · Eqs. (eq:neuron_voltage)-(eq:302), L102-L405"
+  },
+  "biological_context": "Astrocytes form tripartite synapses with cortical neurons and release gliotransmitters that homeostatically modulate spike-timing-dependent plasticity (STDP) to keep recurrent spiking circuits near the edge of chaos. Ivanov and Michmizos (2021, arXiv:2111.01760) introduce the Neuron-Astrocyte Liquid State Machine (NALSM) with a leaky integrate-and-modulate (LIM) astrocyte model that self-organizes spiking reservoirs to critical branching factor BF = 1.",
+  "biological_context_ko": "별아교세포(astrocyte)는 피질 뉴런과 삼자 시냅스(tripartite synapse)를 형성해 교세포전달물질로 STDP 가소성을 항상성 조절함으로써 재귀 스파이킹 회로를 혼돈 경계(edge of chaos)에 유지합니다. Ivanov와 Michmizos(2021, arXiv:2111.01760)는 누설 적분-조절(LIM) 별아교세포 모형으로 스파이킹 저수지를 임계 분기계수 BF = 1로 자가조직화하는 NALSM을 제안했습니다.",
+  "mathematical_statement": "For the neuron-astrocyte liquid state machine (NALSM) theory of Ivanov and Michmizos (2021, arXiv:2111.01760, main.tex): (1) **LIF Membrane Equilibrium & Gaussian Spatial Connectivity (`L102, L109`)**: prove `-(1/tau_v) v + u = 0 <-> v = tau_v u` and strict `(0, C]` bounds and radial monotonicity of `P(i, j) = C exp(-(D / lam)^2)`; (2) **STDP Mean-Rate Trace Equilibrium (`L118-L126`)**: prove exact mean weight drift `(A_+ a_+ - A_- a_-) r_pre r_post` and depression-dominance criterion `A_+ a_+ < A_- a_-`; (3) **LIM Astrocyte Critical Branching Fixed Point (`L133, L137`)**: prove exact equivalence `A_-^{astro,*} = b_astro <-> BF_proxy = 1` and exact homeostatic feedback sign for supercritical (`BF_proxy > 1`) and subcritical (`BF_proxy < 1`) regimes; (4) **Edge-of-Chaos E/I Balance & Autocorrelation Bounds (`L394, L398, L405`)**: prove `W_{E/I} in [-1, 1]` with `W_{E/I} = 0 <-> n_+ = n_-`, `f_{E/I} >= 0`, and binary spike autocorrelation `A_spikes in [0, 1]`; (5) **Verbatim Published Erratum in `Eq. eq:207` (`L177`)**: prove that omitting outer parentheses around `y_i log(yHat_i) + (1 - y_i) log(1 - yHat_i)` flips the sign of the `(1 - y)` cross-entropy term, creating exact gap `-2(1 - y) log(1 - yHat)`, yielding strictly negative loss at `y = 0` for every `yHat in (0, 1)` and diverging to `-infty` as `yHat -> 1`.",
+  "equations": [
+    "P(i, j) = C exp(-(D(i, j) / lambda)^2) in (0, C],   dw/dt_mean = (A_+ a_+ - A_- a_-) r_pre r_post   (L109, L118)",
+    "A_-^{astro,*} = w_astro (r_liq - r_inp) + b_astro = b_astro  <==>  BF_proxy = r_liq / r_inp = 1   (L133, L137)",
+    "W_{E/I} = (n_+ - n_-) / (n_+ + n_-) in [-1, 1],   A_spikes(tau) in [0, 1]   (L394, L405)",
+    "Verbatim erratum (L177): missing parentheses in BCE flips (1-y)log(1-yHat) sign -> strictly negative and unbounded below as yHat -> 1 at y=0"
+  ],
+  "open_question": "Establishing rigorous mean-field stability and finite-size convergence proofs that tripartite astrocyte-modulated STDP drives general heterogeneous spiking reservoirs to exact critical Lyapunov exponent lambda_max = 0 remains open.",
+  "open_question_ko": "삼자 별아교세포 조절 STDP가 일반 이질적 스파이킹 저수지 신경망을 정확한 임계 리아푸노프 지수 lambda_max = 0으로 수렴시킨다는 엄밀한 평균장 안정성 및 유한 크기 수렴 증명은 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 NALSM neuron-astrocyte suites and the verbatim Eq. (eq:207) L177 BCE-parentheses erratum (`nonvacuous`) in Lean 4 and SymPy+NumPy (`b1edb5c82fef`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AstrocyteEdgeOfChaosLSM.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AstrocyteEdgeOfChaosLSM.lean"
+    ],
+    "certificate_script": "certificates/increasing-liquid-state-machine-performance-211101760/verify.py",
+    "certificate_json": "certificates/increasing-liquid-state-machine-performance-211101760/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Astrocyte-modulated STDP edge-of-chaos LSM dynamics and verbatim L177 BCE loss erratum audit",
+      "label_ko": "별아교세포 조절 STDP 혼돈 경계 액체상태머신 동역학 및 L177 교차엔트로피 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and the verbatim L177 BCE-loss erratum from arXiv:2111.01760 are formally proved in Lean 4 and verified in SymPy+NumPy; mean-field convergence to exact Lyapunov criticality remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of LIF/Gaussian connectivity, STDP balance, LIM criticality, E/I bounds, and L177 erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "LIF·가우시안 연결, STDP 균형, LIM 임계성, E/I 유계 및 L177 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AstrocyteEdgeOfChaosLSM.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of NALSM equilibria, autocorrelation bounds, and L177 BCE sign flip",
+      "label_ko": "NALSM 평형점, 자기상관 유계 및 L177 BCE 부호 반전 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/increasing-liquid-state-machine-performance-211101760/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix b1edb5c82fef)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Mean-field convergence proof for astrocyte-modulated STDP self-organization to Lyapunov exponent zero",
+      "label_ko": "별아교세포 조절 STDP의 리아푸노프 지수 0 자가조직화 평균장 수렴 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open neuromorphic neurobiology problem from Ivanov and Michmizos (2021)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2111.01760",
+    "upstream_url": "https://arxiv.org/abs/2111.01760",
+    "note": "Original BioProblems formalization and verbatim audit of Ivanov and Michmizos (2021, arXiv:2111.01760, main.tex); proves LIF/STDP/LIM/E-I theorems and audits the verbatim BCE-parentheses erratum in L177."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

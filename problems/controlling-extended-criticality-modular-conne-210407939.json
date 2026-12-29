@@ -1,0 +1,107 @@
+{
+  "id": "controlling-extended-criticality-modular-conne-210407939",
+  "title": "Controlling extended criticality via modular connectivity",
+  "title_ko": "[뇌과학·모듈형 뇌 커넥톰 임계성] 모듈형 연결성 기반 확장 임계성(그리피스 상) 제어: 감수율 분산 비음성, 전역 효율성·엔트로피 유계, SIS 회복확률 및 L373·L110 출판 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Nikita Gutjahr, Philipp Hövel & Aline Viol (2021), Controlling extended criticality via modular connectivity, arXiv:2104.07939",
+    "authors": [
+      "Nikita Gutjahr",
+      "Philipp Hövel",
+      "Aline Viol"
+    ],
+    "year": 2021,
+    "doi": null,
+    "arxiv": "2104.07939",
+    "url": "https://arxiv.org/abs/2104.07939",
+    "target_ref": "arXiv:2104.07939 (main_arXiv.tex) · Eqs. (L102)-(L175), (L367)-(L373)"
+  },
+  "biological_context": "Mammalian brain connectomes exhibit modular architecture that expands critical neural avalanche dynamics from a fine-tuned point into an extended Griffiths phase, supporting robust information processing and homeostatic regulation. Gutjahr, Hövel, and Viol (2021, arXiv:2104.07939) analyze SIS activity spreading on modular brain-inspired graphs via susceptibility, global efficiency, geodesic and degree entropies, and Gillespie event-driven simulation.",
+  "biological_context_ko": "포유류 뇌 커넥톰의 모듈 구조는 신경 눈사태(neural avalanche) 임계 동역학을 단일 미세조정 지점에서 넓은 그리피스 상(Griffiths phase)으로 확장하여 안정적 정보처리를 가능하게 합니다. Gutjahr, Hövel, Viol(2021, arXiv:2104.07939)은 모듈형 뇌 모방 네트워크 위의 활성 전파 과정을 감수율, 전역 효율성, 측지·차수 엔트로피 및 길레스피(Gillespie) 시뮬레이션으로 정량 분석했습니다.",
+  "mathematical_statement": "For the modular-connectome extended criticality framework of Gutjahr, Hövel, and Viol (2021, arXiv:2104.07939, main_arXiv.tex): (1) **Susceptibility Nonnegativity & Variance Identity (`L102`)**: prove `chi = N (mean(rho^2) - mean(rho)^2) / mean(rho) = N * mean((rho - mean(rho))^2) / mean(rho) >= 0` for any positive activity trace; (2) **Global Efficiency & Extended Clustering Bounds (`L142, L175`)**: prove `0 < E <= 1` whenever off-diagonal shortest-path distances satisfy `d(i, j) >= 1` for `N >= 2`, and `c_i^d in [0, 1]`; (3) **Geodesic & Degree Shannon Entropy Bounds (`L150-L170`)**: prove via Gibbs's inequality that `0 <= -sum_{r=1}^K p_r log(p_r) <= log(K)` for any positive probability distribution; (4) **SIS Recovery Probability & Griffiths-Phase Width (`L120, L367`)**: prove `p = mu N_inf / (mu N_inf + lam k_inf) in (0, 1)`, exact complement `1 - p`, and strict monotonicity in `lam`; (5) **Two Verbatim Published Errata (`L373` & `L110`)**: prove that `L373` omits the minus sign in Gillespie waiting time `tau = ln(u) / (mu N_inf + lam k_inf) < 0` for every `u in (0, 1)`, and `L110` divides `sum_{t=t'}^T rho(t)^n` by `T` instead of `T - t' + 1`, underestimating a constant signal `1` by `(t' - 1) / T` (`0.5` vs `1.0` at `T = 100, t' = 51`).",
+  "equations": [
+    "chi = N (mean(rho^2) - mean(rho)^2) / mean(rho) = N * mean((rho - mean(rho))^2) / mean(rho) >= 0   (L102)",
+    "0 < E = (1/(N(N-1))) sum_{i!=j} 1/d(i,j) <= 1,   0 <= -sum p_r log(p_r) <= log(K)   (L142-L170)",
+    "p = mu N_inf / (mu N_inf + lam k_inf) in (0, 1),   Delta GP = lam_c - lam_low   (L120, L367)",
+    "Verbatim errata: L373 omits minus sign (tau = ln(u)/(rate) < 0 for u in (0,1)); L110 divides [t',T] sum by T instead of T-t'+1"
+  ],
+  "open_question": "Deriving closed-form analytical scaling laws linking inter-modular and intra-modular degree distributions to Griffiths-phase width Delta GP and spectral localization in finite empirical brain connectomes remains open.",
+  "open_question_ko": "유한 크기 실측 뇌 커넥톰에서 모듈 간·모듈 내 차수 분포로부터 그리피스 상 폭(Delta GP)과 스펙트럼 국소화를 직접 예측하는 닫힌형 해석적 척도 법칙은 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 modular-connectome criticality suites and both verbatim published errata in L373 and L110 (`nonvacuous`) in Lean 4 and SymPy+NumPy (`5be0e1a1145c`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ModularConnectomeExtendedCriticality.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ModularConnectomeExtendedCriticality.lean"
+    ],
+    "certificate_script": "certificates/controlling-extended-criticality-modular-conne-210407939/verify.py",
+    "certificate_json": "certificates/controlling-extended-criticality-modular-conne-210407939/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Modular brain-network Griffiths-phase metrics, SIS rates, and verbatim L373 & L110 errata audit",
+      "label_ko": "모듈형 뇌 네트워크 그리피스 상 지표, SIS 전이율 및 L373·L110 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 verbatim published errata from arXiv:2104.07939 are formally proved in Lean 4 and verified in SymPy+NumPy; closed-form Griffiths-phase width laws remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of susceptibility, efficiency, Gibbs entropy, SIS rates, and 2 errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "감수율, 전역 효율성, 깁스 엔트로피, SIS 확률 및 2건 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ModularConnectomeExtendedCriticality.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of susceptibility variance, entropy bounds, and L373/L110 errata",
+      "label_ko": "감수율 분산, 엔트로피 유계 및 L373·L110 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/controlling-extended-criticality-modular-conne-210407939/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 5be0e1a1145c)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical scaling laws for Griffiths-phase width from modular connectome topology",
+      "label_ko": "모듈형 커넥톰 위상에서 그리피스 상 폭을 예측하는 해석적 척도 법칙",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open connectome criticality problem from Gutjahr, Hövel, and Viol (2021)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2104.07939",
+    "upstream_url": "https://arxiv.org/abs/2104.07939",
+    "note": "Original BioProblems formalization and verbatim audit of Gutjahr, Hövel, and Viol (2021, arXiv:2104.07939, main_arXiv.tex); proves susceptibility/efficiency/entropy/SIS theorems and audits two verbatim errata in L373 and L110."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

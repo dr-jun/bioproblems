@@ -1,0 +1,107 @@
+{
+  "id": "simplified-pacemaker-spiking-raphe-locus-150805468",
+  "title": "Simplified models of pacemaker spiking in raphe and locus coeruleus neurons",
+  "title_ko": "[뇌과학·뇌간 세로토닌·노르아드레날린 신경] 등쪽솔기핵(DRN)·청반핵(LC) 페이스메이커 발화 축약 모형: 3차 영경사 부호·야코비안 분기, 볼츠만 개폐·시간상수 유계 및 L576·L477 출판 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Henry C. Tuckwell, Ying Zhou & Nicholas J. Penington (2015), Simplified models of pacemaker spiking in raphe and locus coeruleus neurons, arXiv:1508.05468",
+    "authors": [
+      "Henry C. Tuckwell",
+      "Ying Zhou",
+      "Nicholas J. Penington"
+    ],
+    "year": 2015,
+    "doi": null,
+    "arxiv": "1508.05468",
+    "url": "https://arxiv.org/abs/1508.05468",
+    "target_ref": "arXiv:1508.05468 (TZPJUL15-2015.tex) · Eqs. (1)-(16), L298-L776"
+  },
+  "biological_context": "Autonomous low-frequency pacemaker neurons in the dorsal raphe nucleus (serotonergic) and locus coeruleus (noradrenergic) regulate sleep-wake states, spatial working memory, depression, and early neurodegenerative vulnerability in Alzheimer's and Parkinson's diseases. Tuckwell, Zhou, and Penington (2015, arXiv:1508.05468) construct a 2-component FitzHugh-Nagumo-type pacemaker ODE and a reduced 2-current Na-K Hodgkin-Huxley model reproducing Hodgkin Type 2 firing and prolonged afterhyperpolarizations.",
+  "biological_context_ko": "등쪽솔기핵(DRN)의 세로토닌성 뉴런과 청반핵(LC)의 노르아드레날린성 뉴런은 수면-각성 주기, 작업기억, 우울증 및 알츠하이머·파킨슨병 초기 퇴행 취약성을 조절하는 자발적 저주파 페이스메이커 세포입니다. Tuckwell, Zhou, Penington(2015, arXiv:1508.05468)은 피츠휴-나구모형 2-성분 상미분방정식과 축약 Na-K 호지킨-헉슬리 모형으로 제2형(Type 2) 발화와 장시간 후과분극을 재현했습니다.",
+  "mathematical_statement": "For the brainstem pacemaker spiking models of Tuckwell, Zhou, and Penington (2015, arXiv:1508.05468, TZPJUL15-2015.tex): (1) **Cubic Nullcline Sign Structure & Tangent-Case Refutation (`L310, L477-L478`)**: prove the complete four-interval sign structure of `f(V) = (1/alpha)(V - V_1)(V - V_2)(V_3 - V)` for `V_1 < V_2 < V_3`, and prove in the tangent case `V_1 = V_2 < V_3` that `f(V) >= 0` holds iff `V <= V_3` while `f(V) < 0` strictly for all `V > V_3` (refuting the `L477-L478` claim that `f(V)` is never negative); (2) **Two-Component Jacobian & Bifurcation Identities (`L298-L300, L578, L602`)**: prove exact trace `f'(V) + k V`, determinant `k V f'(V) + lam(g'(V) + k R)`, Hopf and saddle-node equilibrium relations, and exact cubic derivative expansion; (3) **Hodgkin-Huxley Boltzmann Gating (`L662, L668, L679`)**: prove strict `(0, 1)` bounds, `m_inf(V_half) = 1/2`, complementarity `m_inf + h_inf = 1`, and strict opposing monotonicity; (4) **Channel Time-Constant Bounds & Current Threshold (`L664, L670, L681, L764`)**: prove exact bounds `a < tau(V) <= a + b` with maximum `a + b` at `V = V_0` for both Gaussian and hyperbolic-secant relaxation rates; (5) **Verbatim Published Errata (`L576` & `L477-L478`)**: prove that `Eq. equilibriumEqn` (`L576`) omits `1 / (k V)` from the `R`-nullcline (`L563-L564`), flipping its sign from strictly positive to strictly negative for every subthreshold `V < 0` (and erring by factor `1/(k V) approx -317.5` at `V = -60 mV`), and exhibit the concrete tangent-cubic refutation `f(21) = -6561 / alpha < 0`.",
+  "equations": [
+    "dV/dt = (1/alpha)(V - V_1)(V - V_2)(V_3 - V) - lambda R + I_App,   dR/dt = eps / (1 + exp(-(V - V_a)/k_a)) + k R V   (L298-L300)",
+    "tr(J) = f'(V) + k V,   det(J) = k V f'(V) + lambda (g'(V) + k R)   (L578, L602)",
+    "a < a + b / cosh((V - V_0)/k_0) <= a + b,   m_inf(V) + h_inf(V) = 1   (L662-L681)",
+    "Verbatim errata: L576 omits 1/(k V) (flipping sign for all V < 0, factor ~ -317.5 at V=-60); L477-L478 tangent f(21) = -6561/alpha < 0"
+  ],
+  "open_question": "Establishing analytical interspike-interval distributions, phase-response curves, and stochastic pacemaker stability under coupled serotonergic-noradrenergic synaptic noise remains open.",
+  "open_question_ko": "세로토닌성-노르아드레날린성 시냅스 잡음이 결합된 뇌간 페이스메이커 모형에서 해석적 발화간격(ISI) 분포, 위상응답곡선 및 확률적 페이스메이커 안정성을 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 raphe/LC pacemaker suites and both verbatim published errata in L576 and L477-L478 (`nonvacuous`: tangent f(21) = -6561) in Lean 4 and SymPy+NumPy (`4dc66a4231c8`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RapheLocusCoeruleusPacemaker.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RapheLocusCoeruleusPacemaker.lean"
+    ],
+    "certificate_script": "certificates/simplified-pacemaker-spiking-raphe-locus-150805468/verify.py",
+    "certificate_json": "certificates/simplified-pacemaker-spiking-raphe-locus-150805468/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Brainstem DRN/LC pacemaker ODEs, reduced Na-K gating bounds, and verbatim L576 & L477-L478 errata audit",
+      "label_ko": "뇌간 DRN/LC 페이스메이커 상미분방정식, 축약 Na-K 개폐 유계 및 L576·L477 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 verbatim published errata from arXiv:1508.05468 are formally proved in Lean 4 and verified in SymPy+NumPy; stochastic ISI distribution analysis under synaptic noise remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of cubic nullclines, Jacobian bifurcations, Boltzmann gating, time constants, and 2 errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "3차 영경사, 야코비안 분기, 볼츠만 개폐, 시간상수 및 2건 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RapheLocusCoeruleusPacemaker.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Jacobian invariants, gating monotonicity, and L576/L477-L478 errata",
+      "label_ko": "야코비안 불변량, 개폐 단조성 및 L576·L477 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/simplified-pacemaker-spiking-raphe-locus-150805468/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 4dc66a4231c8)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Stochastic interspike-interval distributions for coupled DRN/LC pacemaker networks under synaptic noise",
+      "label_ko": "시냅스 잡음 하 결합 DRN/LC 페이스메이커 회로의 확률적 발화간격 분포 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open brainstem neuromodulation modeling problem from Tuckwell, Zhou, and Penington (2015)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1508.05468",
+    "upstream_url": "https://arxiv.org/abs/1508.05468",
+    "note": "Original BioProblems formalization and verbatim audit of Tuckwell, Zhou, and Penington (2015, arXiv:1508.05468, TZPJUL15-2015.tex); proves cubic/Jacobian/Boltzmann/time-constant theorems and audits two verbatim errata in L576 and L477-L478."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
