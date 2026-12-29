@@ -1,0 +1,106 @@
+{
+  "id": "subthreshold-oscillations-map-neuron-qbio0406007",
+  "title": "Subthreshold oscillations in a map-based neuron model",
+  "title_ko": "[뇌과학·이산 사상 뉴런·분기오식 감사] Shilnikov-Rulkov 2D 사상 뉴런 역치하 진동(arXiv:q-bio/0406007): 포물선 꼭짓점 연속성·고정점, Neimark-Sacker 분기곡선·회전 정규형 켤레, 부록 역사상 정확복원 및 L335 제1 리아푸노프 계수(실제 -1/4 vs 출판 -(2-mu)/(4(4-mu)))·L201 꼭짓점 부호 오식 2건 반례·보정 증명",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Andrey L. Shilnikov & Nikolai F. Rulkov (2004), Subthreshold oscillations in a map-based neuron model, Phys. Lett. A 328:177-184, arXiv:q-bio/0406007",
+    "authors": [
+      "Andrey L. Shilnikov",
+      "Nikolai F. Rulkov"
+    ],
+    "year": 2004,
+    "doi": "10.1016/j.physleta.2004.05.062",
+    "arxiv": "q-bio/0406007",
+    "url": "https://arxiv.org/abs/q-bio/0406007",
+    "target_ref": "arXiv:q-bio/0406007 / Phys. Lett. A 328:177-184 (q-bio.CB, q-bio.NC) · Fast-slow parabolic map (L103-L124), Fixed point & domain audit (L201-L210), Andronov-Hopf/Neimark-Sacker curve (L222-L238), Rotation conjugacy (L274-L312), First Lyapunov L329 vs printed L335 erratum (L329-L335), Appendix inverse map (L636-L650)"
+  },
+  "biological_context": "Many cortical and subcortical neurons generate self-sustained subthreshold membrane oscillations before transitioning to tonic or bursting spikes. Shilnikov and Rulkov (2004, Phys. Lett. A 328:177-184, arXiv:q-bio/0406007) introduced a fast-slow 2D piecewise-parabolic map neuron capturing supercritical Neimark-Sacker (discrete Andronov-Hopf) birth of subthreshold oscillations and their canard-like transformation into full action potentials.",
+  "biological_context_ko": "다수의 대뇌 피질 및 피질하 뉴런은 강직성·군발성 스파이크로 전이하기 전에 자발적인 역치하 막전위 진동(subthreshold oscillations)을 생성합니다. Shilnikov와 Rulkov(2004, Phys. Lett. A 328:177-184, arXiv:q-bio/0406007)는 초임계 Neimark-Sacker(이산 Andronov-Hopf) 분기를 통한 역치하 진동의 탄생과 카나드 유사 스파이크 전이를 포착하는 2차원 빠름-느림 조각포물선 사상 뉴런 모델을 정립했습니다.",
+  "mathematical_statement": "For the 2D piecewise-parabolic fast-slow map neuron of Shilnikov and Rulkov (2004, Phys. Lett. A 328:177-184, arXiv:q-bio/0406007): (1) **Parabolic Continuity & Fixed Point (`L119-L120, L206-L210`)**: prove exact matching `fastParabola(-1 - alpha/2) = fastPlateau = -alpha^2/4 - alpha + y + beta`, global minimum property on the parabolic branch, unique fixed point `(sigma - 1, (sigma - 1)(1 - alpha) - sigma^2 - beta)`, and exact parabolic-branch membership equivalence `-alpha/2 <= sigma <= 1`; (2) **Neimark-Sacker Curve & Unit-Circle Multipliers (`L222-L238`)**: prove Jacobian `tr(J) = alpha + 2 sigma + 1`, `det(J) = alpha + mu + 2 sigma`, exact Neimark-Sacker locus `alpha_AH = -2 sigma + 1 - mu` yielding `det(J) = 1`, `tr(J) = 2 - mu`, and unit-circle modulus `(1 - mu/2)^2 + (sqrt(mu(4 - mu))/2)^2 = 1` for `0 < mu < 4`; (3) **Rotation Normal-Form Conjugacy (`L274-L301`)**: prove `det(P) = -sin(psi)`, exact similarity `A P = P R(psi)`, half-angle identity `(cos psi - 1)/sin psi = -tan(psi/2)`, and quadratic pullback `P [ -tan(psi/2), 1 ]^T = [1, 0]^T`; (4) **Exact First Lyapunov Coefficient & Audit of 2 Published Errata (`L201, L329-L335`)**: evaluate Kuznetsov's formula `L329` on `(c20, c11, c02)` to prove `lyapunovL329(psi) = -1/4` identically for all `sin(psi) != 0, cos(psi) != -1`, formally refuting the published `L335` formula `-(2 - mu)/(4(4 - mu))` (which differs by `-1/(2(4 - mu)) != 0` and erroneously flips sign to `+1/12 > 0` at `mu = 5/2`, confirmed by direct orbit iteration), and audit the `L201` vertex sign typo (`alpha^2/2 != -alpha^2/4` for `alpha != 0`); (5) **Appendix Inverse Map Recovery (`L636-L650`)**: prove exact algebraic recovery `inverseMapX(x_bar, y_bar) = x` for every `x >= -1 - (alpha + mu)/2`.",
+  "equations": [
+    "f_alpha(x, y+beta) = alpha x + (x+1)^2 + y + beta,   f_alpha(-1 - alpha/2) = -alpha^2/4 - alpha + y + beta   (L119-L120)",
+    "alpha_AH = -2 sigma + 1 - mu  ==>  det(J) = 1,  tr(J) = 2 - mu;   A P = P R(psi)   (L222-L295)",
+    "L1_exact(L329) = -1/4  !=  L1_printed(L335) = -(2 - mu)/(4(4 - mu))   [discrepancy -1/(2(4-mu)); L1_printed(5/2) = +1/12 > 0]   (L329-L335)",
+    "L201 audit: alpha^2/2 != -alpha^2/4 (alpha != 0);   inverseMapX(fastParabola(x,y), slowMap(x,y)) = x   (L201, L649-L650)"
+  ],
+  "open_question": "Establishing a complete global invariant-circle persistence and border-collision/canard bifurcation diagram for the piecewise-parabolic Rulkov neuron map across the transition from subthreshold oscillations to chaotic bursting remains open.",
+  "open_question_ko": "조각포물선 Rulkov 뉴런 사상에서 역치하 진동이 경계충돌(border-collision) 및 카나드 분기를 거쳐 혼돈 군발 발화로 전이하는 전역 불변원 지속성·분기 도표를 완전히 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 parabolic fixed-point, Neimark-Sacker curve, rotation conjugacy, exact L1 = -1/4 proof with L335/L201 published errata refutation, and Appendix inverse-map theorems (`nonvacuous`) in Lean 4 and SymPy+NumPy orbit tests (`5690cc792eec`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ShilnikovRulkovMapNeuronBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ShilnikovRulkovMapNeuronBifurcation.lean"
+    ],
+    "certificate_script": "certificates/subthreshold-oscillations-map-neuron-qbio0406007/verify.py",
+    "certificate_json": "certificates/subthreshold-oscillations-map-neuron-qbio0406007/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Neimark-Sacker bifurcation, exact first Lyapunov coefficient L1 = -1/4, published L335/L201 errata audit, and inverse map of the Shilnikov-Rulkov map neuron",
+      "label_ko": "Shilnikov-Rulkov 사상 뉴런 Neimark-Sacker 분기, 제1 리아푸노프 계수 L1=-1/4, L335·L201 출판 오식 감사 및 역사상",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 bifurcation, normal-form, errata-audit (L335 first Lyapunov coefficient and L201 vertex sign), and inverse-map theorems from arXiv:q-bio/0406007 are formally proved in Lean 4 and verified symbolically plus via direct map orbit iteration; global border-collision/canard transition to bursting remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of parabolic fixed point, Neimark-Sacker curve, rotation conjugacy, exact L1 = -1/4 + L335/L201 errata refutation, and inverse map (5 solution_* theorems + nonvacuous)",
+      "label_ko": "포물선 고정점, Neimark-Sacker 곡선, 회전 켤레, 정확한 L1=-1/4 및 L335·L201 오식 반증, 역사상 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ShilnikovRulkovMapNeuronBifurcation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy orbit-contraction verification of L1 = -1/4 vs printed L335 formula at mu = 0.5 and mu = 2.5, plus conjugacy and inverse map",
+      "label_ko": "mu=0.5·2.5 직접 궤도 수축 시뮬레이션 포함 L1=-1/4 대 L335 출판식 반증, 회전 켤레 및 역사상 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/subthreshold-oscillations-map-neuron-qbio0406007/verify.py",
+      "note": "Reproducible SymPy + NumPy orbit certificate (5/5 suites passed, sha256 prefix 5690cc792eec)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global invariant-circle persistence and border-collision/canard bifurcation diagram to chaotic bursting",
+      "label_ko": "역치하 불변원 지속성 및 경계충돌·카나드 혼돈 군발 전이 전역 분기 도표 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open discrete-neuron bifurcation problem from Shilnikov and Rulkov (2004)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:q-bio/0406007",
+    "upstream_url": "https://arxiv.org/abs/q-bio/0406007",
+    "note": "Original BioProblems formalization and verbatim audit of Andrey L. Shilnikov and Nikolai F. Rulkov (2004, Phys. Lett. A 328:177-184, arXiv:q-bio/0406007); proves parabolic continuity and fixed point, Neimark-Sacker curve and unit-circle multipliers, rotation normal-form conjugacy, Appendix inverse-map recovery, and audits two published errata: (i) Kuznetsov formula L329 evaluates identically to L1 = -1/4 whereas L335 prints -(2-mu)/(4(4-mu)) differing by -1/(2(4-mu)) and falsely turning positive (+1/12) for 2 < mu < 4, and (ii) L201 prints alpha^2/2 instead of -alpha^2/4."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
