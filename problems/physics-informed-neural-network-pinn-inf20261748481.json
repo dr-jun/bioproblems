@@ -1,0 +1,113 @@
+{
+  "id": "physics-informed-neural-network-pinn-inf20261748481",
+  "title": "A Physics Informed Neural Network (PINN) Framework for Fractional Order Modeling of Alzheimer's Disease",
+  "title_ko": "[뇌과학] 알츠하이머병 분수계(Caputo) 5-구획 신경퇴행 모델 및 물리정보 신경망(PINN) 프레임워크: 평형점·기본감염재생산수 R_0 문턱값, 총질량 소산·불변 단단체·수축사상, 제어 야코비안 안정화 문턱, Grünwald-Letnikov 가중치·표 3-4 감사 및 원논문 6개 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Adnan Mehmood, Muhammad Farman, Farkhanda Afzal, Kottakkaran Sooppy Nisar, Mohammed Altaf Ahmed & Mohamed Hafez (2026), A Physics Informed Neural Network (PINN) framework for fractional order modeling of Alzheimer's disease, Frontiers in Neuroinformatics 20, 1748481, doi:10.3389/fninf.2026.1748481 (PMID:41788860, PMCID:PMC12957160)",
+    "authors": [
+      "Adnan Mehmood",
+      "Muhammad Farman",
+      "Farkhanda Afzal",
+      "Kottakkaran Sooppy Nisar",
+      "Mohammed Altaf Ahmed",
+      "Mohamed Hafez"
+    ],
+    "year": 2026,
+    "doi": "10.3389/fninf.2026.1748481",
+    "pmid": "41788860",
+    "pmcid": "PMC12957160",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fninf.2026.1748481",
+    "target_ref": "Front. Neuroinform. 20:1748481 · PMID:41788860 · PMCID:PMC12957160 · Eqs. (1)-(66), Tables 1-4"
+  },
+  "biological_context": "Alzheimer's disease (AD) is a chronic, history-dependent neurodegenerative disorder driven by coupled feedback loops among functional neurons (F_N), amyloid-stressed/infected neurons (I_N), extracellular amyloid-beta peptide aggregation (A_beta), intracellular hyperphosphorylated tau propagation (T_mu), and resident CNS microglial immune clearance and chronic neuroinflammation (M_rho). Mehmood et al. (2026, Front. Neuroinform. 20:1748481, DOI:10.3389/fninf.2026.1748481, PMID:41788860, PMCID:PMC12957160) formulate a 5-compartment Caputo fractional-order dynamical model (order sigma in (0, 1]) coupled to measurable clinical biomarkers (cortical volume/MMSE, CSF Abeta42/amyloid PET, CSF p-tau/tau PET, and TSPO-PET neuroinflammation) and integrate Grünwald-Letnikov fractional discretization into a Physics-Informed Neural Network (PINN) with two therapeutic control inputs (z_1, z_2) targeting amyloid accumulation and neurodegeneration under noisy longitudinal observations.",
+  "biological_context_ko": "알츠하이머병(AD)은 기능성 뉴런(F_N), 아밀로이드 손상·감염 뉴런(I_N), 세포외 아밀로이드-베타(A_beta) 플라크 축적, 세포내 과인산화 타우(T_mu) 단백질 확산, 그리고 중추신경계 미세아교세포(M_rho)의 제거 및 만성 신경염증 사이의 비선형 피드백으로 진행되는 만성·기억의존적 신경퇴행 질환입니다. Mehmood 등(2026, Front. Neuroinform. 20:1748481, DOI:10.3389/fninf.2026.1748481, PMID:41788860, PMCID:PMC12957160)은 Caputo 분수계 미분(차수 sigma in (0, 1]) 기반 5-구획 모델을 임상 바이오마커(피질 부피/MMSE, CSF A_beta42/아밀로이드 PET, CSF p-tau/타우 PET, TSPO-PET)와 연결하고, Grünwald-Letnikov 이산화를 물리정보 신경망(PINN) 및 이중 치료 제어(z_1, z_2)에 통합하여 잡음 관측하의 궤적 복원과 치료 최적화를 분석했습니다.",
+  "mathematical_statement": "For the 5-compartment Caputo fractional-order Alzheimer's disease system (`Eq. 9` / `EQ13`, `Tables 1-4`) and PINN framework of Mehmood et al. (2026, Front. Neuroinform. 20:1748481, PMC12957160.xml, Corrected Version of Record 2026-03-19): (1) **Equilibria, Next-Generation Matrix & Exact `R_0 > 1` Threshold (`Secs. 3.4-3.5`)**: prove exact DFE closure `E^0 = (Pi_N/phi_1, 0, 0, 0, 0)`, exact 3x3 NGM characteristic factorization `det(K - lam I) = -lam(lam^2 - R_0^2)`, positivity of the effective loss denominator `(gamma + phi_2)(d_beta + kappa)(d_mu + rho) - rho*kappa*gamma > 0`, exact closed-form microglia-free endemic equilibrium `E^*` (`M_rho^* = 0`) positive iff `R_0 > 1`, and Table 1 (`R_0^2 = 3400/17163 < 1`) vs Section 3.9 (`R_0^2 = 4760000000/51489 > 92446`) regimes; (2) **Quasi-Positivity, Exact Total-Mass Dissipation & Contraction (`Secs. 3.1-3.3`)**: prove boundary inward-pointing on `R_>=0^5`, exact nonlinear/transfer cancellation `sum_i f_i = Pi_N - (phi_1 F_N + phi_2 I_N + d_beta A_beta + d_mu T_mu + phi_3 M_rho)` yielding the positively invariant simplex `N_tot <= Pi_N / mu_min` (`100000/19` for Table 1), corrected pointwise comparison lower bounds, and Schauder ball closure (`EQ30`) with necessity of `psi_m tau^sigma / Gamma(sigma + 1) < 1`; (3) **Controlled DFE Jacobian & Feedback Stabilization (`EQ77`, `EQ90`)**: prove exact 4x4 block-triangular factorization, uncontrolled identity `det_M(0,0) = (gamma + phi_2)(d_beta + kappa)(1 - R_0^2)`, real-spectrum Hurwitz dichotomy `lam_+ < 0 <-> det_M > 0`, and sharp equal-feedback threshold (`w = 13` unstable, `w = 14` stable) for Section 3.9 parameters; (4) **PINN Composite Loss, Grünwald-Letnikov Weights & Tables 3-4 Audit (`Secs. 2, 5, 6`)**: prove PINN composite loss nonnegativity and exact zero characterization, strict memory-tail negativity `w_k^(sigma) < 0` (`k >= 1`) and `S_n(sigma) > 0` for `0 < sigma < 1`, exact integer-order collapse at `sigma = 1`, Caputo-shifted constant annihilation, and Tables 3-4 benchmark ratios (`>632x` loss reduction, `>131x` `MSE F_N` reduction vs integer PINN, `3700x` `MSE F_N` gap vs Baseline); (5) **Audit of 6 Verbatim Published Errata (`PMC12957160.xml`)**: prove **Erratum 1** (`EQ90-EQ91`: controlled Jacobian has `det_M = -8767764622/30000000 < 0` and unstable eigenvalue `lam_4 > 11.308`, while printed `EQ91` flips `+11.3265217160782` to `-11.3265217160782` and uses flipped `+kappa` with trace gap `2*kappa = 0.05`), **Erratum 2** (`EQ42 (38)`: missing factor `rho` on `Pi_N d_beta` in `F_N^*` numerator, a 40x term error at Table 1 `rho = 0.025`), **Erratum 3** (`EQ9` Def. 2.3 kernel `(t-v)^(1-sigma)` instead of `(t-v)^(sigma-1)` giving `1/(2-sigma) != 1/sigma` on `g = 1`, plus `EQ6/EQ94` raw GL failing to annihilate nonzero constants), **Erratum 4** (`EQ17-EQ19`: dropped `+gamma` reversing the `I_N` lower bound and supremum substitution reversing the `M_rho` lower bound into an upper bound), **Erratum 5** (`EQ83-EQ87`: exact algebraic gap `rhs83 - (Upsilon_1 - Upsilon_2) = -phi_2(I_N - I_N^*)^2/I_N + beta_2(M_rho^* - M_rho)(A_beta - A_beta^*)^2/A_beta`), and **Erratum 6** (`EQ92 (65)`: `2 ln(1+delta) < ln((1+delta)/(1-delta))` for all `delta in (0,1)`, creating a `+5.272%` upward bias at `delta = 0.1`).",
+  "equations": [
+    "D_0^sigma F_N = Pi_N + rho T_mu - alpha F_N A_beta - phi_1 F_N,  sum_i f_i = Pi_N - (phi_1 F_N + phi_2 I_N + d_beta A_beta + d_mu T_mu + phi_3 M_rho)",
+    "R_0 = sqrt((alpha gamma Pi_N) / (phi_1 (d_beta + kappa)(gamma + phi_2))),  E^* > 0 (M_rho^* = 0) <=> R_0 > 1",
+    "det_M(w_2, w_3) = (gamma + phi_2 + w_2)(d_beta + kappa + w_3) - alpha gamma Pi_N / phi_1 > 0 <=> lam_+ < 0",
+    "w_0^(sigma) = 1,  w_{k+1}^(sigma) = w_k^(sigma) (k - sigma)/(k + 1) < 0 (k >= 0),  S_n(sigma) = sum_{k=0}^n w_k^(sigma) > 0 for sigma in (0, 1)"
+  ],
+  "open_question": "Establishing rigorous global asymptotic stability of the interior microglia-positive endemic equilibrium (M_rho^* > 0) for the Caputo fractional-order Alzheimer's system (repairing the invalid variable shift and algebraic mismatch in Section 3.8), proving a priori generalization and convergence-rate bounds for fractional Caputo-shifted PINNs under sparse noisy clinical PET/CSF biomarker observations, and resolving longitudinal patient-specific identifiability of fractional order sigma together with amyloid/tau kinetic rates from clinical cohorts (e.g., ADNI) remain open.",
+  "open_question_ko": "Caputo 분수계 알츠하이머병 5-구획 모델에서 미세아교세포 양성 내부 풍토 평형점(M_rho^* > 0)의 엄밀한 전역 점근안정성 증명(3.8절의 비유효 변수 치환 및 대수 불일치 보완), 희소·잡음 임상 PET/CSF 바이오마커 관측하에서의 Caputo 보정 분수계 PINN 사전 일반화·수렴률 상계 확립, 그리고 종단 임상 코호트(ADNI 등)에서 분수 차수 sigma와 아밀로이드·타우 반응속도 상수의 환자별 동시 식별 가능성 규명은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified positive parameter sets (`table1Params`, `sec39Params`), nonnegative initial state `table1Init` strictly inside the invariant simplex (`0.160002 < 100000/19`), exact DFE closure, exact `R_0^2 = 3400/17163` (`Table 1`) vs `4760000000/51489` (`Sec. 3.9`), all 5 analytical theorem suites, and all 6 verbatim published errata in Lean 4.33.1 (`nonvacuous` + 5 `solution_*` theorems) and SymPy+NumPy (`5/5` checks, sha256 prefix `f5cde84e1601`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AlzheimerFractionalPINNModel.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AlzheimerFractionalPINNModel.lean"
+    ],
+    "certificate_script": "certificates/physics-informed-neural-network-pinn-inf20261748481/verify.py",
+    "certificate_json": "certificates/physics-informed-neural-network-pinn-inf20261748481/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Fractional-order Alzheimer's disease 5-compartment PINN model: equilibria & R_0 threshold, total-mass invariant simplex, feedback stabilization, GL weights & Tables 3-4 audit, and 6 verbatim errata",
+      "label_ko": "알츠하이머병 분수계 5-구획 PINN 모델: 평형점·R_0 문턱값, 총질량 불변 단단체, 피드백 안정화, GL 가중치·표 3-4 감사 및 6개 원논문 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 6 verbatim published errata from PMC12957160.xml are formally proved in Lean 4 and verified in SymPy+NumPy; interior M_rho > 0 global stability, fractional PINN generalization bounds, and clinical PET/CSF identifiability remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 fractional Alzheimer's PINN suites and 6 verbatim published errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 알츠하이머 분수계 PINN 정리군 및 원논문 6개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AlzheimerFractionalPINNModel.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of all 5 analytical suites, Maple forensic reconstruction, Tables 1-4 audit, and 6 verbatim errata",
+      "label_ko": "5개 해석 정리군, Maple 고유값 역추적, 표 1-4 감사 및 6개 원논문 오류 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/physics-informed-neural-network-pinn-inf20261748481/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix f5cde84e1601)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global stability of the interior microglia-positive endemic equilibrium, Caputo-PINN convergence/generalization bounds, and longitudinal PET/CSF parameter identifiability",
+      "label_ko": "미세아교세포 양성 내부 평형점 전역안정성, Caputo-PINN 수렴·일반화 오차 상계 및 종단 PET/CSF 파라미터 식별성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open fractional dynamical systems, scientific ML, and clinical neurodegeneration calibration problems from Mehmood et al. (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12957160",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12957160/",
+    "note": "Original BioProblems formalization and verbatim audit of Mehmood et al. (2026, Front. Neuroinform. 20:1748481, PMC12957160.xml, Corrected Version of Record 2026-03-19) documenting 6 verbatim published errata: (1) Sec 3.9 EQ90-EQ91 controlled Jacobian has det_M = -8767764622/30000000 < 0 and unstable positive eigenvalue lam_4 > 11.308 (approx +11.308595), while printed EQ91 flips +11.3265217160782 to -11.3265217160782 and uses flipped +kappa (-12.485 vs -12.535, trace gap 2*kappa = 0.05) with 10-digit rounded 1866666.667, plus Sec 3.9 (Pi_N=700, phi_1=3e-5, R_0 approx 304) silently contradicts Table 1 (Pi_N=1, phi_1=0.02 per year, R_0 approx 0.445); (2) Sec 3.4 EQ42 (38) omits factor rho on Pi_N*d_beta in F_N^* numerator (exact gap Pi_N*d_beta*(rho-1), 40x error in that term at Table 1 rho=0.025) and leaves I_N^* = I_N^* unsolved; (3) Sec 2 EQ9 Def 2.3 prints kernel (t-v)^(1-sigma) instead of (t-v)^(sigma-1) (yielding 1/(2-sigma) != 1/sigma on g=1) and EQ6/EQ94 apply raw Riemann-Liouville GL sum to Caputo derivative without subtracting u(0) (non-vanishing on nonzero constants since S_n(sigma) > 0 for sigma in (0,1)); (4) Sec 3.1-3.2 EQ17-EQ19 drop +gamma inside negated I_N bound (reversing inequality) and substitute suprema with positive sign in M_rho bound (producing upper bound instead of lower bound); (5) Sec 3.8 EQ82-EQ87 apply an invalid nonlinear variable shift X -> X - X^* and print Upsilon_1 - Upsilon_2 differing algebraically from EQ83/EQ84 by -phi_2(I_N-I_N^*)^2/I_N + beta_2(M_rho^*-M_rho)(A_beta-A_beta^*)^2/A_beta; (6) Sec 3.10 EQ92 (65) uses asymmetric denominator 2*ln(1+delta) < ln((1+delta)/(1-delta)) for all delta in (0,1), causing a +5.272% upward bias at delta = 0.1."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

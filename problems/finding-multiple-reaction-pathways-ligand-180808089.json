@@ -1,0 +1,106 @@
+{
+  "id": "finding-multiple-reaction-pathways-ligand-180808089",
+  "title": "Finding Multiple Reaction Pathways of Ligand Unbinding",
+  "title_ko": "[약리] 리간드 해리의 다중 반응경로 탐색(T4 리소자임 L99A-벤젠): 유카와 접촉 손실함수 단조성·볼록성·충돌 특이점, 메트로폴리스 상세균형·기하 냉각, 방향성 적응 조향 편향 V(x) 힘·E(3) 불변성, 조건부 평균 편향 V(s)·볼츠만 부등식·표 1 전수감사 및 원논문 5개 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Jakub Rydzewski & Omar Valsson (2018), Finding Multiple Reaction Pathways of Ligand Unbinding, The Journal of Chemical Physics 150, 221101 (2019), arXiv:1808.08089, doi:10.1063/1.5108638",
+    "authors": [
+      "Jakub Rydzewski",
+      "Omar Valsson"
+    ],
+    "year": 2018,
+    "doi": "10.1063/1.5108638",
+    "arxiv": "1808.08089",
+    "url": "https://arxiv.org/abs/1808.08089",
+    "target_ref": "J. Chem. Phys. 150:221101 · arXiv:1808.08089 · Eqs. (1)-(4), Table 1, Fig. 3, Supporting Information (sup.pdf) Fig. S2"
+  },
+  "biological_context": "Drug-target residence time and unbinding kinetics (k_off) govern pharmacological efficacy in vivo, yet buried binding pockets in flexible proteins open only through rare, transient conformational tunnels inaccessible to unbiased millisecond-scale molecular dynamics (MD). Rydzewski & Valsson (2018/2019, J. Chem. Phys. 150:221101, arXiv:1808.08089, DOI:10.1063/1.5108638) introduce an adaptive enhanced-sampling protocol (implemented in PLUMED 2.5 maze) that combines a steric screened-Coulomb/Yukawa ligand-protein contact loss s = sum exp(-r_i)/r_i, simulated-annealing Metropolis-Hastings local minimization within a dynamically updated tunnel sphere of radius r_s = min_i r_i, and a curvilinear adaptive harmonic steering potential V(x) requiring only the crystallographic bound structure. Applied to 300 10-ns MD trajectories of benzene unbinding from the buried L99A cavity of T4 lysozyme (PDB 4W52), the method recovers all four previously known tunnels (pwa D/F/G, pwb C/D, pwc F/G/H, pwd H/J) and discovers a fifth dominant exit pathway (pwe D/G, 92/300 trajectories) with heterogeneous unbinding bias barriers.",
+  "biological_context_ko": "약물-표적 체류시간과 해리 속도상수(k_off)는 생체 내 약효 지속성을 결정하지만, 단백질 내부 깊은 결합포켓은 동적 요동으로 일시 개방되는 과도 터널을 통해서만 열려 비편향 분자동역학(MD)으로 밀리초 단위 해리 경로를 직접 표집하기 어렵습니다. Rydzewski & Valsson(2018/2019, J. Chem. Phys. 150:221101, arXiv:1808.08089, DOI:10.1063/1.5108638)은 결정구조 초기 결합상태만으로 다중 해리경로를 탐색하는 PLUMED 2.5(maze) 적응형 강화표집 기법을 제안했습니다. 입체 배제용 유카와 접촉 손실함수 s = sum exp(-r_i)/r_i, 동적 표집반경 r_s = min_i r_i 내 모의담금질 메트로폴리스-헤이스팅스 국소 최적화, 곡선 적응형 조화 조향 편향 V(x)를 결합해 T4 리소자임 L99A-벤젠(PDB 4W52) 300개 10 ns 궤적에서 기존 4개 경로(pwa-d)를 재현하고 신규 최다 빈도 경로 pwe(D/G 나선, 92/300)와 경로별 이질적 편향 장벽을 규명했습니다.",
+  "mathematical_statement": "For the adaptive ligand-unbinding pathway-sampling framework of Rydzewski & Valsson (2018/2019, J. Chem. Phys. 150:221101, arXiv:1808.08089, Eqs. 1-4, Table 1, sup.pdf): (1) **Yukawa / Screened-Coulomb Contact Kernel & Loss (`Eq. 1`)**: prove strict positivity, exact first and second derivatives `phi'(r) = -(r+1)exp(-r)/r^2 < 0` and `phi''(r) = (r^2+2r+2)exp(-r)/r^3 > 0`, `StrictAntiOn` and `StrictConvexOn` on `(0, infty)`, multi-pair strict monotonicity, constructive steric-clash blowup `r -> 0+`, far-field decay `r -> +infty`, and exact length-scale invariance of `r_i = lambda d_i`; (2) **Simulated-Annealing Metropolis-Hastings & Detailed Balance (`Eq. 2`, `sup.pdf`)**: prove exact equivalence `p = min(1, exp(-beta (s' - s)))`, bounds `0 < p <= 1` (`p < 1 <-> s < s'`), exact Boltzmann detailed balance `exp(-beta s_1) p(s_1, s_2) = exp(-beta s_2) p(s_2, s_1)` and ratio `exp(-beta (s_2 - s_1))`, geometric cooling recurrence `T_{j+1} = k T_j`, and strict decrease of uphill acceptance along cooling (`T_0 = 300, k = 0.95`); (3) **Directional Adaptive Steering Bias `V(x)`, Force Vector & `E(d)` Invariance (`Eq. 3`, `\\label{eq:2}`)**: prove unit-direction normalization `||u_i||^2 = 1`, nonnegativity and zero-energy hyperplane characterization, exact transverse orthogonality (`V(x + w) = V(x)` and `F(x) . w = 0` for `w perp u_i`), exact directional derivative giving conservative force `F = -grad_x V = 2 alpha r(x) u_i`, and full Euclidean `E(d)` translation + orthogonal `O(d)` invariance; (4) **Conditioned Mean Bias `V(s)`, Boltzmann-Jarzynski Convexity/Bounds & Table 1 Pathway Statistics (`Eq. 4`, `Table 1`)**: prove convex-hull bounds on conditional weighted means, Boltzmann-Jarzynski cumulant Jensen inequality `m <= -beta^-1 ln sum p_n exp(-beta V_n) <= sum p_n V_n <= M`, log-partition midpoint convexity via Cauchy-Schwarz, and exact Table 1 audit (`sum = 300`, strict count ordering `pwd < pwc < pwa < pwb < pwe`, time ordering `2.29 < 2.45 < 2.61 < 2.68 < 3.37 ns`, radius ordering `2.31 < 2.34 < 2.36 < 2.37 < 2.41 A`, ensemble-weighted mean unbinding time `40571/15000 = 2.704733 ns` and mean radius `70441/30000 = 2.348033 A`); (5) **Verbatim Published Errata Audit (`lb99.tex` & `sup.pdf`)**: prove **Erratum 1** (`lb99.tex` L284 & `sup.pdf` p. 3: `alpha = 3.6 kcal/(mol A)` has wrong length exponent `-1 != -2`, giving `[V] = E L^1 != E`), **Erratum 2** (`sup.pdf` p. 4 Fig. S2: printed `f(t) = 1 - exp(t/tau)` is strictly negative and decreasing for all `t, tau > 0`, missing the minus sign of `1 - exp(-t/tau)`), **Erratum 3** (`lb99.tex` L361-363 Eq. 4: `V(s) = <delta(s - s(x)) V(x)>_p` omits denominator `<delta(s - s(x))>_p`, scaling constant bias `c` down to `P_p(s) * c < c`), **Erratum 4** (`lb99.tex` L219, L227-233, L269-270: static `v Delta t = 4.0 A` in Eq. 3 exceeds all Table 1 radii `r_s <= 2.41 A` and jumps instantaneously to `57.6 kcal/mol ~ 96.6 k_B T` at `x = x'_{i-1}` vs `0` for running-time `v t`, alongside `x' = min_x s(x)` missing `arg` and strict positivity `s > 0` preventing Step 5 exact zero while `P_l >= 1` with `7 A` cutoff jump `exp(-7)/7`), and **Erratum 5** (`lb99.tex` L167, L212, L345, L376-380: dimensionless `r_s = min_i r_i` reported in `A`, and Table 1 smooth-bias pathway `pwb` has `r_s = 2.31 +/- 0.01 A`, strictly narrower than barrier-bearing `pwe` `2.34 +/- 0.01 A` and `pwd` `2.36 +/- 0.03 A` beyond `1 sigma`: `2.32 < 2.33`).",
+  "equations": [
+    "s = sum_{i=1}^{P_l} exp(-r_i) / r_i,   phi'(r) = -(r+1)exp(-r)/r^2 < 0,   phi''(r) = (r^2+2r+2)exp(-r)/r^3 > 0",
+    "p(x -> x') = min(1, exp(-beta_j (s(x') - s(x)))),   exp(-beta s_1) p(s_1, s_2) = exp(-beta s_2) p(s_2, s_1)",
+    "V(x) = alpha (v t - (x - x'_{i-1}) . u_i)^2,   F(x) = -grad_x V(x) = 2 alpha (v t - (x - x'_{i-1}) . u_i) u_i",
+    "E_p[V | s] = <delta(s - s(x)) V(x)>_p / <delta(s - s(x))>_p,   -beta^-1 ln <exp(-beta V)> <= <V>"
+  ],
+  "open_question": "Converting non-equilibrium adaptive-steering pathway ensembles into quantitatively unbiased free-energy surfaces Delta G(s) and absolute unbinding rate constants k_off (resolving Jarzynski/reweighting convergence for irreversible stiff-spring trajectories across multiple competing transient tunnels), designing smooth cutoff-free steric contact CVs without 7 A neighbor-list discontinuities, and predicting pathway hopping ratios across arbitrary flexible drug targets from static X-ray structures remain open.",
+  "open_question_ko": "다중 경쟁 과도 터널을 따라 생성된 비평형 적응 조향 궤적 앙상블로부터 비편향 자유에너지 곡면 ΔG(s)와 절대 해리속도상수 k_off를 정량 복원하는 문제(비가역 경질 스프링 궤적의 자르진스키 재가중 수렴성), 7 Å 이웃목록 불연속성이 없는 매끄러운 접촉 집단변수(CV) 설계, 그리고 단일 X-선 결정구조만으로 임의의 유연 약물 표적의 경로 분기비와 경로 호핑 동역학을 예측하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified the complete T4 lysozyme L99A - benzene Table 1 five-pathway dataset (`sum = 300` trajectories, `nonvacuous`) in Lean 4 and SymPy+NumPy (`83fd155026ad`), including Yukawa calculus (`phi' < 0`, `phi'' > 0`), Metropolis detailed balance (`T_0 = 300`, `k = 0.95`, `T_1 = 285`), 3D `E(3)` invariance (`< 1e-13`), Boltzmann-Jarzynski cumulant Jensen bounds, and all 5 verbatim published errata (`kcal/(mol A)` vs `kcal/(mol A^2)`, Fig. S2 `1 - exp(t/tau) < 0`, Eq. 4 missing denominator, static `v Delta t = 4 A` `57.6 kcal/mol` jump & `s > 0`, and `pwb` `2.32 < 2.33` radius counterexample)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LigandUnbindingPathwaySampling.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LigandUnbindingPathwaySampling.lean"
+    ],
+    "certificate_script": "certificates/finding-multiple-reaction-pathways-ligand-180808089/verify.py",
+    "certificate_json": "certificates/finding-multiple-reaction-pathways-ligand-180808089/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Adaptive ligand unbinding pathway sampling (T4 lysozyme L99A - benzene): Yukawa contact loss, Metropolis detailed balance, E(d)-invariant steering bias V(x), conditioned mean bias V(s) & Table 1 audit, and 5 verbatim errata",
+      "label_ko": "적응형 리간드 해리 다중 경로 탐색(T4L L99A-벤젠): 유카와 접촉 손실, 메트로폴리스 상세균형, E(d)-불변 조향 편향 V(x), 조건부 평균 편향 V(s)·표 1 감사 및 5개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 5 verbatim published errata from arXiv:1808.08089 (lb99.tex & sup.pdf) are formally proved in Lean 4 and verified in SymPy+NumPy; unbiased multi-pathway k_off and free-energy reweighting remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 ligand-unbinding pathway-sampling suites and 5 verbatim published errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 리간드 해리 경로표집 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LigandUnbindingPathwaySampling.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of all 5 ligand-unbinding suites, E(3) invariance, Table 1 exact arithmetic, and 5 verbatim errata",
+      "label_ko": "5개 리간드 해리 정리군, E(3) 불변성, 표 1 정밀 산술 및 5개 원논문 오류 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/finding-multiple-reaction-pathways-ligand-180808089/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 83fd155026ad)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Unbiased free-energy & absolute k_off reconstruction across competing transient tunnels, smooth cutoff-free steric CVs, and pathway-hopping prediction",
+      "label_ko": "경쟁 과도 터널 간 비편향 자유에너지·절대 해리속도(k_off) 복원, 무절단 매끄러운 접촉 CV 및 경로 호핑 예측",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational pharmacology and enhanced-sampling molecular-dynamics challenges from Rydzewski & Valsson (2018/2019)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1808.08089",
+    "upstream_url": "https://arxiv.org/abs/1808.08089",
+    "note": "Original BioProblems formalization and verbatim audit of Rydzewski & Valsson (2018/2019, J. Chem. Phys. 150:221101, arXiv:1808.08089, lb99.tex + anc/sup.pdf) documenting 5 verbatim published errata: (1) lb99.tex L284 & sup.pdf p. 3 print force constant alpha = 3.6 kcal/(mol A) instead of kcal/(mol A^2), violating dimensional consistency of Eq. 3 (E*L^1 != E); (2) sup.pdf p. 4 Fig. S2 prints f(t) = 1 - exp(t/tau) missing the minus sign, yielding strictly negative decreasing values for all t, tau > 0; (3) lb99.tex L361-363 Eq. 4 V(s) = <delta(s - s(x)) V(x)>_p omits the normalization denominator <delta(s - s(x))>_p, multiplying conditional means by marginal density P_p(s) and violating constant preservation; (4) lb99.tex L227-233 Eq. 3 writes static v Delta t = 4.0 A (> all Table 1 radii) instead of running time v t, causing an initial 57.6 kcal/mol (~96.6 k_B T) bias jump at x = x'_{i-1} vs 0, alongside x' = min_x s(x) (missing arg) and Step 5 s = 0 unreachable for P_l >= 1 with 7 A cutoff jump exp(-7)/7; (5) lb99.tex L167/L212 define r_s = min_i r_i as dimensionless yet report it in Angstroms in Table 1, where smooth-bias pathway pwb (2.31 +/- 0.01 A) is strictly narrower than barrier-bearing pwe (2.34 +/- 0.01 A) and pwd (2.36 +/- 0.03 A) beyond 1 sigma (2.32 < 2.33)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

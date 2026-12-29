@@ -1,0 +1,124 @@
+{
+  "id": "widedta-prediction-drug-target-binding-190204166",
+  "title": "WideDTA: prediction of drug-target binding affinity",
+  "title_ko": "[약리] WideDTA 4채널 단어 기반 CNN 약물-표적 결합 친화도 예측: Davis pK_d 단조성·배수 스케일링·4채널 단어 조합론, 일치 지수(CI) 불변성·반대칭성, Roy r_m^2 영절편 보정 오차, MSE·피어슨 코시-슈바르츠 분해, 표 1-5·Chk1 전수감사 및 원논문 5개 원문 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry",
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Hakime Öztürk, Elif Ozkirimli & Arzucan Özgür (2019), WideDTA: prediction of drug-target binding affinity, arXiv:1902.04166 (OpenAlex cites=306)",
+    "authors": [
+      "Hakime Öztürk",
+      "Elif Ozkirimli",
+      "Arzucan Özgür"
+    ],
+    "year": 2019,
+    "doi": null,
+    "arxiv": "1902.04166",
+    "url": "https://arxiv.org/abs/1902.04166",
+    "target_ref": "arXiv:1902.04166 (q-bio.QM, cs.LG) · Sec. 2–4, Eqs. (1)–(3) (eq:10–eq:12), Tables 1–5, Chk1 Case Study"
+  },
+  "biological_context": "Predicting quantitative protein-ligand binding affinity (K_d, K_i, IC50, or unified KIBA scores) without requiring 3D protein-ligand co-crystal structures—which exist for only ~30,000 complexes compared to >97M PubChem compounds and ~12K DrugBank entries—is a central bottleneck in computational pharmacology and kinase inhibitor screening. Öztürk, Ozkirimli & Özgür (2019, arXiv:1902.04166) propose WideDTA, a four-channel word-based 1D convolutional neural network (two 1D-CNN layers of 32 and 64 filters + global max pooling per channel, 128-dimensional Keras word embeddings, concatenated into 1024-1024-512 FC layers with 0.3 dropout) that integrates four text-only biomedical modalities: full protein amino-acid 3-mers (PS), PROSITE protein domains and motifs 3-mers (PDM, dominated in kinase benchmarks by PS50011, PS00107, PS00108, and PS00109), DeepSMILES 8-character sliding-window chemical words (LS), and top-100K DeepSMILES-converted maximum common substructures (LMCS). Evaluated on the Davis kinase selectivity benchmark (442 proteins × 68 ligands = 30,056 dense pK_d interactions, 69% at weak-affinity 10,000 nM / pK_d = 5) and filtered KIBA kinase benchmark (229 proteins, 2,111 ligands, 118,254 sparse interactions, 24.46% density), WideDTA outperforms KronRLS, SimBoost, and character-based DeepDTA on KIBA (CI = 0.875 vs. 0.863, p = 0.001; MSE = 0.179 vs. 0.194) and demonstrates that PDM alone matches full-sequence PS performance despite covering a small fraction of each protein sequence.",
+  "biological_context_ko": "3차원 단백질-리간드 공결정 구조가 알려진 복합체는 약 3만 개에 불과해 PubChem(9,700만 종 초과)·DrugBank(약 1만 2천 종) 규모의 화학 공간을 탐색하는 데 한계가 있으므로, 서열 텍스트만으로 정량적 결합 친화도(K_d, K_i, IC50, 통합 KIBA 점수)를 예측하는 기법이 신약개발의 핵심 과제입니다. Öztürk, Ozkirimli & Özgür(2019, arXiv:1902.04166)는 128차원 단어 임베딩과 채널별 2층 1D-CNN(필터 32→64)·전역 최대 풀링·전결합층(1024-1024-512, 드롭아웃 0.3)으로 구성된 4채널 단어 기반 모델 WideDTA를 제안했습니다. WideDTA는 전장 단백질 3-잔기 단어(PS), PROSITE 도메인·모티프 3-잔기 단어(PDM; 키나아제 데이터셋에서 PS50011·PS00107·PS00108·PS00109 지배), DeepSMILES 8-문자 슬라이딩 윈도우 화학 단어(LS), 상위 10만 개 최대 공통 부분구조(LMCS)를 결합합니다. Davis 키나아제 선택성 벤치마크(442×68 = 30,056 밀집 pK_d 상호작용, 69%가 10,000 nM / pK_d = 5 약결합)와 필터링된 KIBA 벤치마크(229 단백질, 2,111 리간드, 118,254 희소 상호작용, 밀도 24.46%) 평가에서 WideDTA는 KIBA에서 문자 기반 DeepDTA를 통계적으로 유의하게 상회(CI 0.875 대 0.863, p = 0.001; MSE 0.179 대 0.194)했으며, 단백질 서열의 일부분만 사용하는 PDM 단독 표현도 전장 PS와 대등한 예측 성능을 달성함을 보였습니다.",
+  "mathematical_statement": "For the four-channel word-based WideDTA drug-target binding affinity framework and benchmark evaluation of Öztürk, Ozkirimli & Özgür (2019, arXiv:1902.04166, `template.tex`, Sec. 2–4, Eqs. 1–3 [`eq:10`–`eq:12`], Tables 1–5, Chk1 case study): (1) **Davis `pK_d` Scaling & 4-Channel Word Architecture (`Sec. 2.1–2.4`)**: prove exact anchors `pK_d(10000 nM) = 5`, `pK_d(1 nM) = 9`, `pK_d(10^9 nM) = 0`, exact bijective inverse `10^(9 - pK_d(K_d)) = K_d`, strict antitonicity `pK_d(K_2) < pK_d(K_1) <-> K_1 < K_2`, multiplicative-to-additive fold-change law `pK_d(c * K_d) = pK_d(K_d) - log_10(c)`, decadic step `-m` for `10^m * K_d`, thermodynamic Gibbs bridge `RT ln(K_2 / K_1) = RT ln(10) * (pK_d(K_1) - pK_d(K_2))`, exact sliding-window combinatorics `kmerCount L k + k = L + 1`, exact 3-reading-frame identity `sum_{r=0}^2 floor((L - r)/3) = L - 2` (`429` 3-mers for SGK1 `O00141`, `L = 431`), SMILES (`18 -> 11`) vs. DeepSMILES (`20 -> 13`) 8-mer counts, and 128-dim Keras embedding tensor scalar counts (`206,720` Davis, `228,480` KIBA) and 64-filter concatenated dims (`128, 192, 256`); (2) **Concordance Index `CI` (`Eq. 1 / eq:10`)**: prove step-function bounds `h(m) in [0, 1]` and anti-symmetry `h(m) + h(-m) = 1`, universal range `CI in [0, 1]`, exact extremizers (`1` for concordant, `1/2` for constant ties, `0` for discordant), anti-symmetry `CI(y, p) + CI(y, -p) = 1`, exact invariance under arbitrary strictly monotone transforms of either predictions or targets, permutation invariance, and Davis `K_d <-> pK_d` concordance equivalence `CI(pK_d(K_d), pK_d(K_d_hat)) = CI(-K_d, -K_d_hat)`; (3) **Companion Roy `r_m^2` Metric Bounds & Zero-Intercept Penalty**: for the companion DeepDTA/Roy QSAR metric `r_m^2 = r^2 * (1 - sqrt(r^2 - r_0^2))` (note: not printed in `arXiv:1902.04166` itself, which evaluates CI, MSE, and Pearson), prove exact finite-sample zero-intercept residual identity `r^2 - r_0^2 = n * alpha_hat^2 * SSP / (SST * sum p_i^2) >= 0` with equality iff OLS intercept `alpha_hat = 0`, `r_m^2 <= r^2` with equality iff `r_0^2 = r^2`, `[0, 1]` range when `0 <= r_0^2 <= r^2 <= 1`, strict monotonicity in `r_0^2`, necessary Roy acceptance bounds `r_m^2 > 1/2 => r^2 > 1/2, r^2 - r_0^2 < (1 - 1/(2 r^2))^2 <= 1/4, r_0^2 > 1/4`, exact Davis-range negativity witness `y = [5, 8], p = [1, 7]` (`r^2 = 1, r_0^2 = -56/25, r_m^2 = -4/5 < 0`), and `y <-> p` asymmetry witness (`17/26 != -4/5`); (4) **MSE (`Eq. 2 / eq:11`) & Pearson Correlation (`Eq. 3 / eq:12`) Geometry**: prove MSE nonnegativity and zero iff `p = y`, exact bias-variance-correlation decomposition `MSE = (mu_p - mu_y)^2 + (sigma_p - sigma_y)^2 + 2 sigma_p sigma_y (1 - r)`, Cauchy-Schwarz `-1 <= r <= 1`, symmetry, positive affine invariance and negative affine sign flip, arbitrary-shift inflation (`r(y + b, y) = 1`, `MSE = b^2`), and sharp variance bound `(1 - r^2) * Var(y) <= MSE(p, y)`; (5) **Tables 1–5 Benchmark Audit & 5 Verbatim Published Errata (`template.tex`, `template.bbl`)**: verify all 5 active published tables, implied test-set target variance upper bounds (`Var(Y_Davis) < 0.80`, `Var(Y_KIBA) < 0.66`), and prove 5 genuine verbatim errata: **Erratum 1** (`Tab:01` L97–102 & L92: 3 header cells vs. 4 declared columns shifting every numeric header left by 1, plus KIBA/Davis ratio `118254/30056 = 3.9345x`, nearly `4x` not `about three-times`, `+28,086` above `3x`), **Erratum 2** (`Eq. 3 / eq:12` L222–226: unsubscripted denominator `sigma p sigma y` vs. `sigma_p sigma_y`, calling Pearson a 'difference' measure despite shift invariance `r(y + 10, y) = 1, MSE = 100`, and mis-citing Kullback–Leibler 1951 `kullback1951information`), **Erratum 3** (L262 vs. Table 3 `tab:kiba1` L273, L280–281: 3-module KIBA `PS+PDM+LS` is strictly worse than 2-module `PS+LS` on ALL 3 metrics `-0.001 CI, +0.001 MSE, -0.001 Pearson` contradicting 'slight improvements', while 4-module MSE ties at `0.179` with larger std `0.008 > 0.005`), **Erratum 4** (L314 & Conclusion L381 vs. Tables 2 & 4: on Davis, `WideDTA (PS+LS)` is strictly worse than DeepDTA on BOTH CI `0.875 < 0.878` and MSE `0.295 > 0.261` [`+0.034`], and even 4-module `WideDTA (best)` has worse MSE `0.262 > 0.261`), and **Erratum 5** (Sec. 3.1 L371 Chk1 case study: full WideDTA cuts MSE `11.57x` from `0.954` to `0.08245` yet BOTH models invert the true order `10.20 < 10.40`, yielding exact `CI = 0` and `r = -1`; plus 9-vs-8 column over-declaration in `tab:davis1`/`tab:kiba1`, protein-vs-ligand swap 'domains and motifs ... appear in five or less ligands' at L289 & L386, and wrong SimBoost citation `he2010predict` at L294).",
+  "equations": [
+    "pK_d = -log_10(K_d / 10^9) = 9 - log_10(K_d)   (K_d in nM; 10000 nM <-> pK_d = 5)",
+    "CI = (1 / Z) * sum_{delta_x > delta_y} h(b_x - b_y) in [0, 1],   h(m) + h(-m) = 1",
+    "r_m^2 = r^2 * (1 - sqrt(r^2 - r_0^2)),   r^2 - r_0^2 = (n * alpha_hat^2 * SSP) / (SST * sum p_i^2) >= 0",
+    "MSE = (mu_p - mu_y)^2 + (sigma_p - sigma_y)^2 + 2 sigma_p sigma_y (1 - r) >= (1 - r^2) * Var(y)",
+    "r(p, y) = cov(p, y) / (sigma_p * sigma_y) in [-1, 1]   (corrected from printed sigma p sigma y)"
+  ],
+  "open_question": "Evaluating whether PROSITE protein domain/motif (PDM) and DeepSMILES maximum common substructure (LMCS) channels yield statistically significant improvements on structurally diverse multi-family datasets beyond kinase-only benchmarks (such as ChEMBL or BindingDB), understanding why LMCS degrades KIBA performance (CI dropping from 0.874 to 0.850, MSE rising from 0.179 to 0.238) while marginally helping Davis, resolving the Davis calibration/MSE gap against DeepDTA (0.262 vs. 0.261) and pairwise rank inversions under low MSE (such as the Chk1 case study with CI = 0), and combining sequence-word CNN representations with 3D/SE(3)-equivariant binding-pocket geometry remain open.",
+  "open_question_ko": "키나아제 단일 계열에 편중된 Davis·KIBA를 넘어 ChEMBL·BindingDB 같은 다중 단백질 계열 데이터셋에서 PROSITE 도메인·모티프(PDM) 및 최대 공통 부분구조(LMCS) 채널이 통계적으로 유의한 일반화 성능 향상을 제공하는지 규명하는 과제, LMCS가 Davis에서는 소폭 개선을 보인 반면 KIBA에서는 성능을 크게 악화(CI 0.874→0.850, MSE 0.179→0.238)시키는 구조적 원인을 해소하는 문제, Davis에서 DeepDTA 대비 MSE 격차(0.262 대 0.261)와 낮은 MSE에서도 발생하는 순위 역전(Chk1 사례의 CI = 0)을 방지하는 순위-보정 동시 최적화, 그리고 서열 단어 CNN 표현과 3차원/SE(3)-등변 결합 포켓 기하학을 통합하는 문제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified published WideDTA witness (`nonvacuous`) in Lean 4.33.1 and SymPy+NumPy (`b48b9aed84b3`): Davis grid `442 * 68 = 30056`, KIBA density `118254 / 483419 = 0.244620` and ratio `3.934456x`, Davis `pK_d(10000 nM) = 5`, SGK1 `429` 3-mers (`143 * 3`), SMILES (`11`) vs. DeepSMILES (`13`) 8-mers, embedding scalars `206,720` (Davis) and `228,480` (KIBA), Roy `r_m^2` Davis-range negativity witness `y = [5, 8], p = [1, 7]` (`r^2 = 1, r_0^2 = -56/25, r_m^2 = -4/5`), `y <-> p` asymmetry witness (`17/26 != -4/5`), Chk1 MSE `0.08245` vs. `0.954` with exact `CI = 0` and `r = -1`, and all 5 verbatim published errata."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/WideDTABindingAffinityMetrics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/WideDTABindingAffinityMetrics.lean"
+    ],
+    "certificate_script": "certificates/widedta-prediction-drug-target-binding-190204166/verify.py",
+    "certificate_json": "certificates/widedta-prediction-drug-target-binding-190204166/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "WideDTA 4-channel word-based CNN drug-target binding affinity model: Davis pK_d scaling & word combinatorics, Concordance Index invariance, Roy r_m^2 zero-intercept penalty, MSE/Pearson geometry, Tables 1–5 audit & 5 verbatim LaTeX errata",
+      "label_ko": "WideDTA 4채널 단어 기반 CNN 약물-표적 결합 친화도 모형: Davis pK_d 스케일링·단어 조합론, 일치 지수(CI) 불변성, Roy r_m^2 영절편 보정 오차, MSE·피어슨 기하학, 표 1–5 감사 및 원논문 5개 원문 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical theorem suites covering Davis pK_d & word-CNN combinatorics, CI, companion Roy r_m^2, MSE & Pearson geometry, Tables 1–5 + Chk1 audit, and 5 verbatim LaTeX errata from arXiv:1902.04166 are formally proved in Lean 4 and independently verified in SymPy+NumPy; multi-family generalization beyond kinases, LMCS KIBA degradation, and joint rank-calibration optimization remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 WideDTA affinity-metric & benchmark suites and 5 verbatim LaTeX errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 WideDTA 결합 친화도 지표·벤치마크 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/WideDTABindingAffinityMetrics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (5 solution_* theorems + nonvacuous, zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms {propext, Classical.choice, Quot.sound} only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of all 5 WideDTA metric suites, Tables 1–5 arithmetic audit, Chk1 case study, and 5 verbatim LaTeX errata",
+      "label_ko": "5개 정리군, 표 1–5 산술 전수감사, Chk1 사례 및 5개 원문 오류 SymPy·NumPy 기호 및 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/widedta-prediction-drug-target-binding-190204166/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 check suites passed, sha256 prefix b48b9aed84b3)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Cross-family generalization beyond kinases (ChEMBL/BindingDB), resolving LMCS degradation on KIBA, and joint ranking + calibration optimization",
+      "label_ko": "키나아제 외 다중 단백질 계열(ChEMBL/BindingDB) 일반화, KIBA에서 LMCS 성능 저하 원인 해소 및 순위·보정 동시 최적화",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open modeling and generalization challenges identified in Sections 3–4 of Öztürk, Ozkirimli & Özgür (2019, arXiv:1902.04166)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1902.04166",
+    "upstream_url": "https://arxiv.org/abs/1902.04166",
+    "note": "Original BioProblems formalization and verbatim mathematical/quantitative audit of Hakime Öztürk, Elif Ozkirimli & Arzucan Özgür (2019), arXiv:1902.04166 (verified directly against raw arXiv LaTeX sources template.tex and template.bbl; active Tables 1-5 [Tab:01, tab:davis1, tab:kiba1, tab:davis2, tab:kiba2], Eqs. 1-3 [eq:10-eq:12], and Sec. 3.1 Chk1 case study; note that template.tex contains 5 active tables plus 2 commented-out tables and does not include r_m^2, which is formalized as the companion DeepDTA/Roy QSAR zero-intercept calibration metric). Documents 5 rigorously proved verbatim published errata: (1) Erratum 1 (Tab:01 L97-102 & L92): Table 1 declares 4 columns (@{}llll@{}) with 4-cell data rows but prints only a 3-cell header row (Proteins & Compounds & Interactions\\), shifting every numeric header left by 1 column; and L92 claims KIBA has 'about three-times more interactions' whereas 118254/30056 = 59127/15028 = 3.934456x (nearly 4x, exceeding 3x by 28,086 interactions, +31.15%); L92 also equates pK_d with 'disassociation constant' rather than -log_10(K_d/10^9); (2) Erratum 2 (Eq. 3 / eq:12 L222-226): prints denominator as unsubscripted '\\sigma p \\sigma y' with singular '\\sigma' instead of '\\sigma_p \\sigma_y', misdescribes Pearson r as measuring 'the difference between the true values and the predicted values' despite exact shift invariance r(y+10, y) = 1 with MSE = 100, and mis-cites Kullback & Leibler (1951, kullback1951information, KL divergence) for Pearson correlation; (3) Erratum 3 (L262 vs. Table 3 tab:kiba1 L273, L280-281): L262 claims 'slight improvements with the three-module and four-module systems' on KIBA, whereas the 3-module system (PS+PDM+LS: CI=0.873, MSE=0.180, r=0.854) is strictly worse than the 2-module baseline (PS+LS: CI=0.874, MSE=0.179, r=0.855) on all 3 metrics, and the 4-module system ties on MSE (0.179) with a larger std (0.008 > 0.005); (4) Erratum 4 (L314 & Conclusion L381 vs. Table 2 tab:davis1 L249 & Table 4 tab:davis2 L305-307): Conclusion L381 claims PS+LS alone outperforms DeepDTA on 'the Davis and KIBA datasets', yet on Davis WideDTA (PS+LS) is strictly worse than DeepDTA on BOTH CI (0.875 < 0.878) and MSE (0.295 > 0.261, +0.034 / +13.03%), and even 4-module WideDTA (best) has strictly worse MSE than DeepDTA on Davis (0.262 > 0.261) despite L314's unqualified claim; (5) Erratum 5 (Sec. 3.1 L371, L289, L294, L386, L245/L269): on the Chk1 KIBA case study (y = [10.20, 10.40]), full WideDTA ([10.60, 10.47]) reduces MSE 11.57x vs. PDM+LMCS ([11.34, 11.18]; 0.08245 vs. 0.954) yet BOTH models invert the true pair order, giving exact CI = 0 and Pearson r = -1; both L289 and L386 misstate that protein domains and motifs appear in 'five or less ligands' instead of proteins; L294 cites SimBoost as he2010predict (Zhisong He et al. 2010) instead of he2017simboost (Tong He et al. 2017); and Tables 2-3 declare 9 columns for 8-column tabulars."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
