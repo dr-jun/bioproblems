@@ -1,0 +1,115 @@
+{
+  "id": "tadpole-challenge-prediction-longitudinal-evol-180503909",
+  "title": "TADPOLE Challenge: Prediction of Longitudinal Evolution in Alzheimer's Disease",
+  "title_ko": "[치매·알츠하이머] TADPOLE 알츠하이머 종단 진행 예측 평가지표: 다중클래스 AUC·균형정확도(BCA)·MAE 볼록성·신뢰구간 가중오차(WES) 축약 및 원논문 Eq. (2) 대각 과다합산 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "epidemiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Razvan V. Marinescu, Neil P. Oxtoby, Alexandra L. Young, Esther E. Bron, Arthur W. Toga, Michael W. Weiner, Frederik Barkhof, Nick C. Fox, Stefan Klein & Daniel C. Alexander (2018), TADPOLE Challenge: Prediction of Longitudinal Evolution in Alzheimer's Disease, arXiv:1805.03909",
+    "authors": [
+      "Razvan V. Marinescu",
+      "Neil P. Oxtoby",
+      "Alexandra L. Young",
+      "Esther E. Bron",
+      "Arthur W. Toga",
+      "Michael W. Weiner",
+      "Frederik Barkhof",
+      "Nick C. Fox",
+      "Stefan Klein",
+      "Daniel C. Alexander"
+    ],
+    "year": 2018,
+    "doi": null,
+    "arxiv": "1805.03909",
+    "url": "https://arxiv.org/abs/1805.03909",
+    "target_ref": "arXiv:1805.03909 (tadpoleWhitePaper.tex) · Eqs. (1)-(7)"
+  },
+  "biological_context": "Accurate longitudinal forecasting of Alzheimer's disease progression across cognitively normal (CN), mild cognitive impairment (MCI), and Alzheimer's disease (AD) clinical stages is critical for enriching clinical trials and evaluating disease-modifying therapies. Marinescu et al. (2018, arXiv:1805.03909) established the TADPOLE Challenge scoring framework on ADNI longitudinal cohorts, formalizing multi-class AUC (mAUC), balanced classification accuracy (BCA), mean absolute error (MAE), inverse-confidence-interval weighted error score (WES), and coverage probability accuracy (CPA) in Eqs. (1)-(7) to benchmark competing dementia trajectory forecasting algorithms.",
+  "biological_context_ko": "인지정상(CN), 경도인지장애(MCI), 알츠하이머 치매(AD) 임상 단계 간 종단 진행을 정밀 예측하는 것은 임상시험 피험자 선별과 질병조절치료제 효과 판정에 필수적입니다. Marinescu 등(2018, arXiv:1805.03909)은 ADNI 종단 코호트 기반 TADPOLE 챌린지의 공식 채점 체계로 다중클래스 AUC(mAUC), 균형 분류 정확도(BCA), 평균 절대 오차(MAE), 역신뢰구간 가중 오차 점수(WES), 커버리지 확률 정확도(CPA)를 Eqs. (1)-(7)로 정식화했습니다.",
+  "mathematical_statement": "For the TADPOLE longitudinal Alzheimer's disease evaluation metrics of Marinescu et al. (2018, arXiv:1805.03909, tadpoleWhitePaper.tex, Eqs. 1-7): (1) **Mann-Whitney Pairwise AUC Bounds & Symmetry (`Eq. 1`)**: prove `0 <= A(c_i | c_j) <= 1` on the rank-sum interval `[n_i(n_i+1)/2, n_i(n_i+1)/2 + n_i n_j]`, exact attainment of `0` and `1` at the endpoints, and symmetry/boundedness of `A_hat(c_i, c_j) = (A(c_i|c_j) + A(c_j|c_i))/2`; (2) **Balanced Classification Accuracy Bounds & Prevalence Invariance (`Eq. 3`)**: prove `0 <= BCA <= 1`, exact `BCA = 1` on error-free classification, `BCA = 1/2` for all-positive or all-negative degenerate classifiers, and invariance under independent class-prevalence scaling `(alpha * TP, beta * FP, beta * TN, alpha * FN)`; (3) **MAE Metric & Ensemble Convexity (`Eq. 4`)**: prove `MAE >= 0`, `MAE(obs, obs) = 0`, and convexity `MAE(t p_1 + (1-t) p_2, obs) <= t MAE(p_1, obs) + (1-t) MAE(p_2, obs)` for `t in [0, 1]`; (4) **WES Enclosure, Uniform-CI Reduction to MAE & CPA Exactness (`Eqs. 5-7`)**: prove WES is enclosed in `[lo, hi]` whenever pointwise errors lie in `[lo, hi]`, reduces identically to `MAE` when all 50% confidence interval widths are uniform `c > 0`, and `0 <= CPA <= 1` with `CPA = 0 <-> ACP = NCP`; (5) **Verbatim Published `Eq. (2)` Erratum Audit (`mAUC` inner-sum upper limit)**: `tadpoleWhitePaper.tex` prints `sum_{i=2}^L sum_{j=1}^i A_hat(c_i, c_j)` instead of `j = 1..(i-1)` (Hand & Till 2001), proving the exact excess `(2/(L(L-1))) sum_{i=2}^L A_hat(i, i)` which breaks the `[0, 1]` probability bound on the 3-class CN/MCI/AD benchmark (`mAUC_printed = 4/3 > 1` with `A(i,i)=1/2` and `5/3 > 1` with `A(i,i)=1`, whereas corrected `mAUC = 1` and stays strictly in `[0, 1]`).",
+  "equations": [
+    "A(c_i | c_j) = (S_i - n_i (n_i + 1) / 2) / (n_i n_j),   A_hat(c_i, c_j) = (A(c_i | c_j) + A(c_j | c_i)) / 2",
+    "mAUC_corrected = (2 / (L (L - 1))) * sum_{i=2}^L sum_{j=1}^{i-1} A_hat(c_i, c_j)   [printed Eq. (2) erroneously uses j = 1..i]",
+    "BCA = (1 / 2) * (TP / (TP + FN) + TN / (TN + FP))",
+    "MAE = (1 / N) * sum_{i=1}^N |M_tilde_i - M_i|,   WES = (sum_i C_tilde_i |M_tilde_i - M_i|) / (sum_i C_tilde_i),   C_tilde_i = (C_+ - C_-)^{-1},   CPA = |ACP - 0.5|"
+  ],
+  "open_question": "Establishing sharp finite-sample minimax bounds and properly calibrated uncertainty intervals (jointly optimizing mAUC, WES, and CPA) under informative longitudinal dropout and multimodal missingness in preclinical-to-dementia ADNI cohorts remains an open statistical challenge.",
+  "open_question_ko": "전임상에서 알츠하이머 치매로 이행하는 ADNI 종단 코호트에서 정보성 중도탈락과 다중모달 결측이 공존할 때 mAUC, WES, CPA를 동시에 최적화하는 유한표본 미니맥스 경계 및 보정된 불확실성 구간 이론 구축은 미해결 과제로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 TADPOLE evaluation-metric suites and the verbatim Eq. (2) mAUC inner-summation erratum (`nonvacuous`, `mAUCCorrected 3 = 1` vs `mAUCPrinted 3 = 4/3 > 1`) in Lean 4 and SymPy+NumPy (`665487677f17`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/TadpoleAlzheimerForecastMetrics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/TadpoleAlzheimerForecastMetrics.lean"
+    ],
+    "certificate_script": "certificates/tadpole-challenge-prediction-longitudinal-evol-180503909/verify.py",
+    "certificate_json": "certificates/tadpole-challenge-prediction-longitudinal-evol-180503909/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "TADPOLE Alzheimer longitudinal forecasting scoring metrics: pairwise AUC, BCA invariance, MAE/WES convexity & Eq. (2) mAUC erratum audit",
+      "label_ko": "TADPOLE 알츠하이머 종단 예측 평가지표: 쌍별 AUC, BCA 불변성, MAE·WES 볼록성 및 Eq. (2) mAUC 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:1805.03909 (tadpoleWhitePaper.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; finite-sample minimax bounds under informative dropout remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 TADPOLE scoring suites and Eq. (2) mAUC erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "TADPOLE 평가지표 5개 정리군 및 Eq. (2) mAUC 오식 보정 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/TadpoleAlzheimerForecastMetrics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(7) and 3-class CN/MCI/AD mAUC diagonal-overcount counterexample",
+      "label_ko": "Eqs. (1)-(7) 및 3-클래스 CN/MCI/AD mAUC 대각 과다합산 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/tadpole-challenge-prediction-longitudinal-evol-180503909/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 665487677f17)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Minimax longitudinal calibration bounds under informative censoring in ADNI multimodal dementia forecasting",
+      "label_ko": "ADNI 다중모달 치매 예측에서 정보성 중도절단 하 미니맥스 종단 보정 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open biostatistical problem motivated by Marinescu et al. (2018)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1805.03909",
+    "upstream_url": "https://arxiv.org/abs/1805.03909",
+    "note": "Original BioProblems formalization and verbatim audit of Marinescu et al. (2018, arXiv:1805.03909, tadpoleWhitePaper.tex); identifies and formally proves the printed Eq. (2) inner-sum upper-bound erratum (j = 1..i instead of j = 1..i-1) that produces mAUC = 4/3 > 1 on the 3-class CN/MCI/AD benchmark."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

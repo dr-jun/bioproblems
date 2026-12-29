@@ -1,0 +1,108 @@
+{
+  "id": "computational-account-spontaneous-activity-s-nalpcbi1005355",
+  "title": "Computational Account of Spontaneous Activity as a Signature of Predictive Coding",
+  "title_ko": "[뇌과학] 예측 부호화 균형 스파이킹 신경망의 자발적 활동: 탐욕적·대사정규화 발화 임계치, 막전위 ODE 정확 유도, 측방억제 행렬 양정치성 및 Eq. (21) 휴지기 상수 오프셋 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Veronika Koren & Sophie Denève (2017), Computational Account of Spontaneous Activity as a Signature of Predictive Coding, PLoS Computational Biology 13(1):e1005355, doi:10.1371/journal.pcbi.1005355 (PMID:28114353, PMCID:PMC5293286)",
+    "authors": [
+      "Veronika Koren",
+      "Sophie Denève"
+    ],
+    "year": 2017,
+    "doi": "10.1371/journal.pcbi.1005355",
+    "pmid": "28114353",
+    "pmcid": "PMC5293286",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1005355",
+    "target_ref": "PLoS Comput. Biol. 13(1):e1005355 · PMID:28114353 · PMCID:PMC5293286 · Eqs. (1)-(17), (21)"
+  },
+  "biological_context": "Isolated cortical circuits spontaneously alternate between high-activity Up states and silent Down states even in the absence of external sensory stimuli. Koren and Denève (2017, PLoS Computational Biology 13(1):e1005355, DOI:10.1371/journal.pcbi.1005355, PMID:28114353, PMCID:PMC5293286) derive a spiking predictive-coding network from greedy minimization of a metabolically regularized reconstruction cost (Eqs. 1-17, 21), showing how balanced recurrent inhibition and finite firing thresholds generate spontaneous Up/Down transitions and traveling cortical waves.",
+  "biological_context_ko": "외부 감각 자극이 차단된 고립 대뇌피질 회로에서도 신경 집단은 고활성 Up 상태와 침묵 Down 상태 사이를 자발적으로 오가는 느린 진동을 보입니다. Koren과 Denève(2017, PLoS Computational Biology 13(1):e1005355, DOI:10.1371/journal.pcbi.1005355, PMID:28114353, PMCID:PMC5293286)는 대사 비용이 정규화된 예측 부호화 목적함수(Eqs. 1-17, 21)의 탐욕적 최소화로부터 균형 스파이킹 신경망을 유도해 자발적 Up/Down 전이와 피질 진행파의 기전을 규명했습니다.",
+  "mathematical_statement": "For the predictive-coding spiking network of Koren and Denève (2017, PLoS Comput. Biol. 13(1):e1005355, PMC5293286.xml, Eqs. 1-17, 21): (1) **Unregularized Greedy Spike Emission Rule (`Eqs. 4-6`)**: prove `||x - (xHat + w_i)||^2 - ||x - xHat||^2 = -2 w_i^T (x - xHat) + ||w_i||^2`, so firing strictly reduces squared error iff `w_i^T (x - xHat) > ||w_i||^2 / 2`; (2) **L1/L2 Metabolically Regularized Cost & Threshold (`Eqs. 9-10, 17`)**: prove `Delta E = -2 (V_i - T_i)` with `V_i = w_i^T (x - xHat) - mu r_i` and `T_i = (||w_i||^2 + mu + nu) / 2`, so firing strictly reduces `E` iff `V_i > T_i`; (3) **Exact Voltage ODE Reduction (`Eqs. 11-15`)**: prove differentiating `V_i` along `x' = -lambda x + s`, `xHat' = -lambda xHat + sum_k w_k o_k`, and `r_i' = -lambda r_i + o_i` yields `V_i' = -lambda V_i + w_i^T s - sum_k Omega_{ik} o_k` identically with `Omega_{ik} = w_i^T w_k + mu delta_{ik}`; (4) **Symmetric PSD Lateral Inhibition & Self-Reset Dominance (`Eq. 15`)**: prove `Omega_{ik} = Omega_{ki}`, `v^T Omega v >= 0` for `mu >= 0`, and `|w_i^T w_k| <= Omega_{ii}` under equal decoding norms via Cauchy-Schwarz; (5) **Verbatim Audit of `Eq. (21)` Two-Neuron Quiescent Voltage**: prove printed `V_1(t) = a^2/2 - a^2 exp(-lambda dt)` matches exact zero-drive resting decay `V_1^exact(t) = -(a^2/2) exp(-lambda dt)` at `dt = 0` (`-a^2/2`), exceeds it by `(a^2/2)(1 - exp(-lambda dt)) > 0` for all `lambda dt > 0`, and turns strictly positive once `exp(-lambda dt) < 1/2` (converging to `+a^2/2` instead of `0`).",
+  "equations": [
+    "E(x, xHat, r) = ||x - xHat||^2 + nu * sum_k r_k + mu * sum_k r_k^2",
+    "V_i = w_i^T (x - xHat) - mu * r_i,   T_i = (||w_i||^2 + mu + nu) / 2",
+    "V_i' = -lambda * V_i + w_i^T s - sum_k Omega_{ik} o_k,   Omega_{ik} = w_i^T w_k + mu * delta_{ik}",
+    "V_1^printed(t) = a^2 / 2 - a^2 * exp(-lambda (t - t'))   vs.   V_1^exact(t) = -(a^2 / 2) * exp(-lambda (t - t'))"
+  ],
+  "open_question": "Analytically characterizing the global bifurcation diagram of spontaneous Up/Down state durations, multi-spike ping-pong bursts, and traveling wave speeds in spatially structured predictive-coding networks with synaptic delays and Dale's law remains an open mathematical neuroscience problem.",
+  "open_question_ko": "시냅스 지연과 데일의 법칙(Dale's law)이 반영된 공간 구조 예측 부호화 신경망에서 자발적 Up/Down 지속시간 분포, 다중 스파이크 핑퐁 군발 및 진행파 속도의 전역 분기 구조를 해석적으로 규명하는 문제는 미해결 수리뇌과학 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 predictive-coding spiking suites and the verbatim Eq. (21) quiescent offset audit (`nonvacuous`, exact reset agreement `-2 = -2`, positive excess `(a^2/2)(1 - exp(-lambda dt))`) in Lean 4 and SymPy+NumPy (`c8b716ccc665`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/PredictiveCodingSpontaneousSpiking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/PredictiveCodingSpontaneousSpiking.lean"
+    ],
+    "certificate_script": "certificates/computational-account-spontaneous-activity-s-nalpcbi1005355/verify.py",
+    "certificate_json": "certificates/computational-account-spontaneous-activity-s-nalpcbi1005355/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Predictive-coding balanced spiking network: regularized threshold derivation, exact voltage ODE, PSD lateral inhibition & Eq. (21) audit",
+      "label_ko": "예측 부호화 균형 스파이킹 신경망: 정규화 발화 임계치, 막전위 ODE 유도, 양정치 측방억제 및 Eq. (21) 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC5293286.xml are formally proved in Lean 4 and verified in SymPy+NumPy; spatial traveling-wave speed and Up/Down duration laws remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 predictive-coding spiking suites and Eq. (21) quiescent offset audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "예측 부호화 스파이킹 5개 정리군 및 Eq. (21) 휴지기 오프셋 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/PredictiveCodingSpontaneousSpiking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(17) and Eq. (21) quiescent decay discrepancy",
+      "label_ko": "Eqs. (1)-(17) 및 Eq. (21) 휴지기 감쇠 불일치 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/computational-account-spontaneous-activity-s-nalpcbi1005355/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix c8b716ccc665)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact traveling-wave speed and Up/Down switching statistics in delayed Dale-constrained predictive-coding networks",
+      "label_ko": "지연·데일 제약 예측 부호화 신경망의 진행파 속도 및 Up/Down 전이 통계 해석해",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open mathematical neuroscience problem from Koren and Denève (2017)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC5293286",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5293286/",
+    "note": "Original BioProblems formalization and verbatim audit of Koren and Denève (2017, PLoS Comput. Biol. 13(1):e1005355, PMC5293286.xml); audits the constant +a^2/2 offset in printed Eq. (21) relative to exact zero-input resting decay -(a^2/2) exp(-lambda dt)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

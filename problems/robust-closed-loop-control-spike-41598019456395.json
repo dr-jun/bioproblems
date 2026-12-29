@@ -1,0 +1,114 @@
+{
+  "id": "robust-closed-loop-control-spike-41598019456395",
+  "title": "Robust closed-loop control of spike-and-wave discharges in a thalamocortical computational model of absence epilepsy",
+  "title_ko": "[뇌과학·뇌전증] 결신 발작 시상피질 극서파 방전(SWD) 폐루프 슬라이딩모드·적응 RBFNN 제어: 리아푸노프 도달 경계, 완전제곱 UUB 영역 및 원논문 Eqs. (13)/(17) 부호 오식·Eq. (25) 음의 근호 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 68,
+  "source": {
+    "citation": "Yanhong Ge, Yi Cao, Guosheng Yi, Chunxiao Han, Yingmei Qin, Jiang Wang & Yanqiu Che (2019), Robust closed-loop control of spike-and-wave discharges in a thalamocortical computational model of absence epilepsy, Scientific Reports 9:9071, doi:10.1038/s41598-019-45639-5 (PMID:31235838, PMCID:PMC6591255)",
+    "authors": [
+      "Yanhong Ge",
+      "Yi Cao",
+      "Guosheng Yi",
+      "Chunxiao Han",
+      "Yingmei Qin",
+      "Jiang Wang",
+      "Yanqiu Che"
+    ],
+    "year": 2019,
+    "doi": "10.1038/s41598-019-45639-5",
+    "pmid": "31235838",
+    "pmcid": "PMC6591255",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-019-45639-5",
+    "target_ref": "Sci. Rep. 9:9071 · PMID:31235838 · PMCID:PMC6591255 · Eqs. (5)-(27)"
+  },
+  "biological_context": "Absence epilepsy manifests as bilateral 2-4 Hz spike-and-wave discharges (SWDs) driven by pathological thalamocortical loop oscillations, and closed-loop deep brain stimulation seeks to suppress SWDs with minimal stimulation energy despite unknown nonlinear neural dynamics. Ge et al. (2019, Scientific Reports 9:9071, DOI:10.1038/s41598-019-45639-5, PMID:31235838, PMCID:PMC6591255) design sliding-mode, adaptive radial-basis-function neural-network (RBFNN), and hybrid switching+adaptive controllers with low-pass chattering suppression (Eqs. 5-27) to abate SWDs in a computational thalamocortical model.",
+  "biological_context_ko": "결신 발작은 비정상적인 시상-피질 루프 진동에 의한 양측성 2~4 Hz 극서파 방전(SWD)으로 발현되며, 미지의 비선형 신경 동역학 하에서도 최소 자극 에너지로 SWD를 억제하는 폐루프 뇌심부자극 제어가 요구됩니다. Ge 등(2019, Scientific Reports 9:9071, DOI:10.1038/s41598-019-45639-5, PMID:31235838, PMCID:PMC6591255)은 슬라이딩모드 제어기, 적응 방사기저함수 신경망(RBFNN) 제어기, 결합 스위칭·적응 제어기 및 저역통과 채터링 필터(Eqs. 5-27)를 제안해 시상피질 모델의 SWD 억제를 해석했습니다.",
+  "mathematical_statement": "For the closed-loop SWD control architecture of Ge et al. (2019, Sci. Rep. 9:9071, PMC6591255.xml, Eqs. 5-27): (1) **Sliding-Mode Reaching Lyapunov Bound (`Eqs. 6-10`)**: prove `s * sign(s) = |s|` under the published `sign(0) = 1` convention, `V' <= -|s|(lambda |s| + rho - L)` whenever `|dist| <= L`, and strict negativity `V' < 0` for all `s != 0` when `rho > L`; (2) **Adaptive RBFNN Cancellation, Norm Bound & Verbatim `Eq. (13)`/`(17)` Sign Erratum**: prove that with corrected update law `thetaHat' = +gamma s phi - k_c gamma |s| thetaHat` the `-s <thetaTilde, phi>` error cancels identically, whereas verbatim printed `Eq. (13)` (`-gamma s phi`) combined with `Eq. (17)` line 2 fails to cancel and doubles `-2 s <thetaTilde, phi>` (explicit witness `-2 != 0`), plus Cauchy-Schwarz bound `||thetaTilde||^2 - ||thetaTilde|| ||theta^*|| <= <thetaTilde, thetaHat>`; (3) **Square Completion & Ultimate Boundedness Regions (`Eqs. 20-22`)**: prove `lambda |s| + k_c(||thetaTilde||^2 - ||thetaTilde|| theta_M) - omega_N = lambda |s| + k_c(||thetaTilde|| - theta_M/2)^2 - (k_c theta_M^2/4 + omega_N)` and both positivity regions (`Eqs. 21-22`), noting `Eq. (20)` line 1 misprints `k_{c1}` for `k_c`; (4) **Combined Controller & Chattering Filter Invariance (`Eqs. 23, 26`)**: prove exact square completion with switching gain `rho` and `[-1, 1]` positive invariance of `tau z' = -z + sign(s)`; (5) **Verbatim Audit of `Eq. (25)` Negative Radicand**: prove that in the robust high-gain regime `rho > k_c theta_M^2 / 4 + omega_N`, the radicand `(k_c theta_M^2/4 + omega_N - rho)/k_c` printed inside `sqrt(...)` in `Eq. (25)` is strictly negative (`-3 < 0` at `k_c=1, theta_M=2, omega_N=1, rho=5`) while the `Eq. (23)` Lyapunov bracket is already unconditionally strictly positive (`>= 3 > 0`) for every `(|s|, ||thetaTilde||)`.",
+  "equations": [
+    "u_{a1} = -lambda * s - rho * sign(s),   V' <= -|s| * (lambda |s| + rho - L)",
+    "thetaHat'_corrected = +gamma * s * phi - k_c * gamma * |s| * thetaHat   [printed Eq. (13) uses -gamma*s*phi, yielding -2*s*<thetaTilde, phi> residual in Eq. (17)]",
+    "lambda |s| + k_c (||thetaTilde||^2 - ||thetaTilde|| theta_M) + rho - omega_N = lambda |s| + k_c (||thetaTilde|| - theta_M / 2)^2 + (rho - k_c theta_M^2 / 4 - omega_N)",
+    "Eq. (25) printed radicand: (k_c theta_M^2 / 4 + omega_N - rho) / k_c < 0   whenever rho > k_c theta_M^2 / 4 + omega_N"
+  ],
+  "open_question": "Extending Lyapunov-certified closed-loop SWD suppression to full delayed biophysical thalamocortical models with strict charge-balanced biphasic DBS constraints, partial EEG observability, and rigorous chattering-filter boundary-layer error bounds remains an open neural control problem.",
+  "open_question_ko": "전하 균형 이상성(biphasic) 뇌심부자극 제약, 부분 EEG 관측성, 시냅스 지연 및 채터링 필터 경계층 오차 한계가 동시에 고려된 완전 생물물리 시상피질 모델에서의 리아푸노프 보장 폐루프 SWD 제어는 미해결 신경공학 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 closed-loop SWD control suites and 3 verbatim published errata (`Eq. 13/17` sign error residual `-2`, `Eq. 20` `k_{c1}` mismatch, `Eq. 25` negative radicand `-3` with global margin `>= 3`) in Lean 4 and SymPy+NumPy (`a145c24122e2`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SlidingModeAbsenceSeizureControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SlidingModeAbsenceSeizureControl.lean"
+    ],
+    "certificate_script": "certificates/robust-closed-loop-control-spike-41598019456395/verify.py",
+    "certificate_json": "certificates/robust-closed-loop-control-spike-41598019456395/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Closed-loop sliding-mode and adaptive RBFNN control of absence epilepsy SWDs: Lyapunov bounds & verbatim Eqs. (13)/(17)/(20)/(25) errata audit",
+      "label_ko": "결신 발작 SWD 폐루프 슬라이딩모드·적응 RBFNN 제어: 리아푸노프 경계 및 Eqs. (13)/(17)/(20)/(25) 원논문 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC6591255.xml are formally proved in Lean 4 and verified in SymPy+NumPy; charge-balanced delayed partial-observation DBS control remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 SWD closed-loop control suites and verbatim Eqs. (13)/(17)/(25) errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "SWD 폐루프 제어 5개 정리군 및 Eqs. (13)/(17)/(25) 오식 보정 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SlidingModeAbsenceSeizureControl.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (5)-(26), Eq. (13)/(17) sign residual, and Eq. (25) negative radicand witness",
+      "label_ko": "Eqs. (5)-(26), Eq. (13)/(17) 부호 잔차 및 Eq. (25) 음의 근호 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/robust-closed-loop-control-spike-41598019456395/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix a145c24122e2)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Charge-balanced partial-output closed-loop DBS stability in delayed thalamocortical SWD models",
+      "label_ko": "지연 시상피질 SWD 모델의 전하균형·부분관측 폐루프 DBS 안정성 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience and control problem from Ge et al. (2019)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC6591255",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6591255/",
+    "note": "Original BioProblems formalization and verbatim audit of Ge et al. (2019, Sci. Rep. 9:9071, PMC6591255.xml); formally proves three verbatim published defects: (1) Eq. (13) prints -gamma*s*phi instead of +gamma*s*phi so Eq. (17) fails to cancel (-2*s*<thetaTilde,phi> residual), (2) Eq. (25) square-root radicand becomes strictly negative (-3 < 0) in the robust regime rho > k_c theta_M^2/4 + omega_N where global Lyapunov negativity already holds, and (3) Eq. (20) line 1 misprints k_{c1} for k_c."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

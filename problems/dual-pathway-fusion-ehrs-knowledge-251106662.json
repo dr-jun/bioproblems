@@ -1,0 +1,106 @@
+{
+  "id": "dual-pathway-fusion-ehrs-knowledge-251106662",
+  "title": "Dual-Pathway Fusion of EHRs and Knowledge Graphs for Predicting Unseen Drug-Drug Interactions",
+  "title_ko": "[AI 신약개발·약리] 미관측 약물-약물 상호작용(DDI) 예측을 위한 EHR-지식그래프 이중경로 게이트 융합 및 지식증류: 볼록껍질 포위·L2 노름 경계, BCE 깁스 부등식·KD 고유 최적해 및 기호 중복 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 56,
+  "source": {
+    "citation": "Franklin Lee & Tengfei Ma (2025), Dual-Pathway Fusion of EHRs and Knowledge Graphs for Predicting Unseen Drug-Drug Interactions, arXiv:2511.06662",
+    "authors": [
+      "Franklin Lee",
+      "Tengfei Ma"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2511.06662",
+    "url": "https://arxiv.org/abs/2511.06662",
+    "target_ref": "arXiv:2511.06662 (10242025_Last_Final.tex) · Eqs. (1)-(6)"
+  },
+  "biological_context": "Unseen drug-drug interactions (DDIs) involving newly approved or rare medications cause severe preventable adverse drug events in clinical practice, yet pharmacologic knowledge graphs (KGs) cannot score drugs absent from the graph while raw electronic health records (EHRs) are noisy and site-specific. Lee and Ma (2025, arXiv:2511.06662) introduce a dual-pathway teacher-student framework that fuses KG relation embeddings with patient EHR context through a learned sigmoid gate (Eqs. 1-2) and distills multi-label DDI predictions across R=86 interaction classes into a zero-shot EHR-only student model (Eqs. 3-6).",
+  "biological_context_ko": "신약이나 희귀 약물이 포함된 미관측 약물-약물 상호작용(DDI)은 임상 현장에서 예방 가능한 심각한 약물 유해사례의 주요 원인이나, 약리 지식그래프(KG)는 그래프 밖 신약에 적용할 수 없고 전자의무기록(EHR) 단독 모델은 잡음과 기관 편향에 취약합니다. Lee와 Ma(2025, arXiv:2511.06662)는 학습된 시그모이드 게이트로 KG 관계 임베딩과 환자 EHR 문맥을 융합하는 교사 모델(Eqs. 1-2)을 구축하고, R=86개 다중라벨 DDI 예측 지식을 제로샷 EHR 전용 학생 모델로 증류하는 프레임워크(Eqs. 3-6)를 제안했습니다.",
+  "mathematical_statement": "For the dual-pathway EHR+KG fusion and multi-label knowledge-distillation DDI framework of Lee and Ma (2025, arXiv:2511.06662, 10242025_Last_Final.tex, Eqs. 1-6): (1) **Sigmoid Gate Bounds & Strict Coordinatewise Convex-Hull Fusion (`Eq. 1`)**: prove `0 < sigma(x) < 1`, coordinatewise enclosure `min(eHat_k, vHat_k) <= z_k <= max(eHat_k, vHat_k)` (strict interiority whenever `eHat_k != vHat_k`), and diagonal idempotency `gatedFuse g e e = e`; (2) **Squared-Norm Convexity Bound of Gated Fusion (`Eq. 1`)**: prove `||z||^2 <= sum_k (g_k eHat_k^2 + (1 - g_k) vHat_k^2) <= ||eHat||^2 + ||vHat||^2` for any `g_k in [0, 1]`; (3) **Gibbs/KL Nonnegativity & Unique Bayes Optimum of Binary Cross-Entropy (`Eq. 4`)**: prove `H(q) <= BCE(q, p)` for all `q, p in (0, 1)` with strict inequality `H(q) < BCE(q, p)` whenever `p != q`; (4) **Exact Equivalence of Combined KD + Supervised Loss to Soft-Hard Target BCE (`Eq. 4`)**: prove `L_KD(alpha, q, y, pred) = alpha avgBCE(q, pred) + (1 - alpha) avgBCE(y, pred) = avgBCE(alpha q + (1 - alpha) y, pred)` identically, `[0, 1]` closure of the interpolated target, and exact midpoint `(q_r + y_r)/2` at the paper's `alpha = 0.5`; (5) **Multi-Label KD Optimality & Temperature `tau = 1` Audit (`Eq. 4`)**: prove the global multi-label lower bound `avgBCE(t, t) <= L_KD` across arbitrary `R` (e.g., `R = 86` DDI types), `sigma(z / 1) = sigma(z)` at published `tau = 1`, and boundary recovery `alpha = 0` (supervised BCE) and `alpha = 1` (pure KD BCE), while auditing notation overloading (`W_1, W_2` reused in `Eqs. 1` and `3`, Appendix `Eqs. 8-9` duplicating `Eqs. 1-2`).",
+  "equations": [
+    "g = sigma(W_2 * ReLU(W_1 * [eHat || vHat])) in (0, 1)^d,   z = g odot eHat + (1 - g) odot vHat",
+    "||z||_2^2 <= sum_{k=1}^d (g_k eHat_k^2 + (1 - g_k) vHat_k^2) <= ||eHat||_2^2 + ||vHat||_2^2",
+    "L_KD = alpha * avgBCE(q, p_S) + (1 - alpha) * avgBCE(y, p_S) = avgBCE(alpha * q + (1 - alpha) * y, p_S)",
+    "argmin_{p_S in (0, 1)^R} L_KD = alpha * q + (1 - alpha) * y   [at alpha = 0.5, tau = 1: p_S^* = (q + y) / 2]"
+  ],
+  "open_question": "Establishing formal zero-shot generalization bounds quantifying how much KG-conditioned teacher reasoning survives distillation into an EHR-only student under cross-hospital covariate shift and severe class imbalance across rare R=86 DDI types remains an open AI pharmacovigilance problem.",
+  "open_question_ko": "병원 간 공변량 이동과 희귀 R=86개 DDI 유형의 극심한 클래스 불균형 하에서 KG 조건부 교사 모델의 추론 능력이 EHR 전용 학생 모델로 얼마나 보존되는지 정량화하는 형식적 제로샷 일반화 경계 수립은 AI 약물감시의 미해결 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 dual-pathway fusion and multi-label KD DDI suites (`nonvacuous`, exact `p_S^* = alpha y + (1-alpha) p_T`, `R = 86` multi-label Gibbs lower bound) in Lean 4 and SymPy+NumPy (`8ceb80eadd75`), confirming clean algebra alongside the `W_1, W_2` symbol-reuse notation audit."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DualPathwayEHRKnowledgeGraphDDI.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DualPathwayEHRKnowledgeGraphDDI.lean"
+    ],
+    "certificate_script": "certificates/dual-pathway-fusion-ehrs-knowledge-251106662/verify.py",
+    "certificate_json": "certificates/dual-pathway-fusion-ehrs-knowledge-251106662/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Dual-pathway EHR-KG gated fusion and multi-label knowledge distillation for unseen DDI prediction: norm bounds, Gibbs uniqueness & KD Bayes target",
+      "label_ko": "미관측 DDI 예측용 EHR-KG 이중경로 게이트 융합 및 다중라벨 지식증류: 노름 경계, 깁스 고유성 및 KD 베이즈 최적해",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:2511.06662 (10242025_Last_Final.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; cross-site zero-shot distillation generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 dual-pathway fusion and KD DDI suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "이중경로 융합·지식증류 DDI 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DualPathwayEHRKnowledgeGraphDDI.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of gated fusion bounds, exact KD optimal target, and R=86 multi-label Gibbs bound",
+      "label_ko": "게이트 융합 경계, KD 최적 타깃 및 R=86 다중라벨 깁스 경계 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dual-pathway-fusion-ehrs-knowledge-251106662/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 8ceb80eadd75)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Cross-site zero-shot distillation generalization bounds for unseen drug-drug interactions under rare-class imbalance",
+      "label_ko": "희귀 클래스 불균형·기관 이동 하 미관측 약물-약물 상호작용 제로샷 증류 일반화 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-safety and pharmacovigilance problem from Lee and Ma (2025)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2511.06662",
+    "upstream_url": "https://arxiv.org/abs/2511.06662",
+    "note": "Original BioProblems formalization and verbatim audit of Lee and Ma (2025, arXiv:2511.06662, 10242025_Last_Final.tex); Eqs. (1)-(6) are algebraically sound, with notation audit noting reuse of W_1, W_2 between Eq. (1) and Eq. (3) and Appendix Eqs. (8)-(9) duplicating Eqs. (1)-(2)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "chaotic-resonance-typical-routes-chaos-4159801701511y",
+  "title": "Chaotic Resonance in Typical Routes to Chaos in the Izhikevich Neuron Model",
+  "title_ko": "[뇌과학] Izhikevich 스파이킹 뉴런의 카오스 경로와 카오스 공명(CR): 안장-마디·홉프 분기 판별식, 리셋 살테이션 행렬 대수, 교차상관 경계 및 Eq. (10) 푸앵카레 사영행렬 전치 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 64,
+  "source": {
+    "citation": "Sou Nobukawa, Haruhiko Nishimura & Teruya Yamanishi (2017), Chaotic Resonance in Typical Routes to Chaos in the Izhikevich Neuron Model, Scientific Reports 7:1331, doi:10.1038/s41598-017-01511-y (PMID:28465524, PMCID:PMC5430992)",
+    "authors": [
+      "Sou Nobukawa",
+      "Haruhiko Nishimura",
+      "Teruya Yamanishi"
+    ],
+    "year": 2017,
+    "doi": "10.1038/s41598-017-01511-y",
+    "pmid": "28465524",
+    "pmcid": "PMC5430992",
+    "arxiv": null,
+    "url": "https://doi.org/10.1038/s41598-017-01511-y",
+    "target_ref": "Sci. Rep. 7:1331 · PMID:28465524 · PMCID:PMC5430992 · Eqs. (1)-(14)"
+  },
+  "biological_context": "Chaotic resonance enables spiking neurons to amplify weak subthreshold periodic signals through intrinsic chaotic fluctuations rather than external stochastic noise. Nobukawa, Nishimura, and Yamanishi (2017, Scientific Reports 7:1331, DOI:10.1038/s41598-017-01511-y, PMID:28465524, PMCID:PMC5430992) compare chaotic resonance across period-doubling and tangent-bifurcation routes to chaos in the hybrid reset Izhikevich neuron model using Jacobian stability, saltation matrices across spike resets, Lyapunov exponents, and Poincaré-section projections (Eqs. 1-14).",
+  "biological_context_ko": "카오스 공명(chaotic resonance)은 외부 확률 잡음 대신 뉴런 자체의 내재적 카오스 요동을 통해 미약한 역치하 주기 신호를 증폭하는 신경 정보처리 기전입니다. Nobukawa, Nishimura, Yamanishi(2017, Scientific Reports 7:1331, DOI:10.1038/s41598-017-01511-y, PMID:28465524, PMCID:PMC5430992)는 Izhikevich 하이브리드 리셋 뉴런 모델에서 주기배가 및 접선 분기 카오스 경로를 자코비안 안정성, 스파이크 리셋 살테이션 행렬, 리아푸노프 지수 및 푸앵카레 단면 사영(Eqs. 1-14)으로 정량 비교했습니다.",
+  "mathematical_statement": "For the Izhikevich hybrid spiking neuron and chaotic-resonance analysis of Nobukawa, Nishimura, and Yamanishi (2017, Sci. Rep. 7:1331, PMC5430992.xml, Eqs. 1-14): (1) **Equilibrium Existence & Saddle-Node Bifurcation Discriminant (`Eqs. 1-2`)**: prove equilibrium reduction to the quadratic `0.04 v^2 + (5 - b) v + (140 + I) = 0` with discriminant `Delta = (5 - b)^2 - 0.16 (140 + I)`, proving no equilibria for `Delta < 0`, a unique double saddle-node equilibrium at `Delta = 0`, and two distinct equilibria for `Delta > 0`; (2) **Jacobian Trace/Determinant & Andronov-Hopf Locus (`Eqs. 1-2`)**: prove `tr(J) = 0.08 v + 5 - a` and `det(J) = a (0.08 v + 5 - b)`, characterizing the Hopf critical curve `tr(J) = 0` (`v_H = (a - 5)/0.08`) with `det(J) = a (a - b) > 0` whenever `a > max(0, b)`; (3) **Reset-Surface Saltation Matrix Algebra (`Eq. 7`)**: prove `det(S_i) = v_dot_+ / v_dot_-`, multiplicative determinant composition across sequential spike resets, and exact flow mapping `S_i (v_dot_-, u_dot_-)^T = (v_dot_+, u_dot_+)^T`; (4) **Chaotic-Resonance Cross-Correlation Boundedness (`Eqs. 11-14`)**: prove `|C(tau)| <= 1` for all nonzero-variance mean-centered spike-rate and signal sequences via Cauchy-Schwarz; (5) **Verbatim Published `Eq. (10)` Erratum Audit (Poincaré Projection Matrix)**: prove the true projection onto `dv = 0` along the flow `P_true = [[0, 0], [-u_dot/v_dot, 1]]` annihilates `(v_dot, u_dot)^T` and is idempotent on `(0, du)^T`, whereas verbatim printed `Eq. (10)` swaps the ratio to `P_printed = [[0, 0], [-v_dot/u_dot, 1]]`, yielding `(u_dot^2 - v_dot^2)/u_dot != 0` whenever `|v_dot| != |u_dot|` (explicit witness `v_dot = 10, u_dot = 2 -> -48 != 0`).",
+  "equations": [
+    "v' = 0.04 v^2 + 5 v + 140 - u + I,   u' = a (b v - u),   if v >= 30 then (v, u) <- (c, u + d)",
+    "Delta = (5 - b)^2 - 0.16 (140 + I),   tr(J) = 0.08 v + 5 - a,   det(J) = a (0.08 v + 5 - b)",
+    "S_i = [[v'_+ / v'_-, 0], [(u'_+ - u'_-) / v'_-, 1]],   det(S_i) = v'_+ / v'_-",
+    "P_true = [[0, 0], [-u' / v', 1]]   [printed Eq. (10) erroneously writes [-v' / u', 1], failing P_printed (v', u')^T = 0]"
+  ],
+  "open_question": "Analytically proving the existence and exact location of the unimodal chaotic-resonance peak in correlation `C(tau)` as a function of the maximal Lyapunov exponent across period-doubling versus tangent-bifurcation routes in hybrid reset spiking neurons remains open.",
+  "open_question_ko": "하이브리드 리셋 스파이킹 뉴런의 주기배가 분기 경로와 접선 분기 경로에서 최대 리아푸노프 지수 함수로서 교차상관 C(τ)의 단봉형 카오스 공명 정점 존재성과 정확한 임계점을 해석적으로 증명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 Izhikevich bifurcation/saltation/CR suites and the verbatim Eq. (10) Poincaré projection matrix erratum (`nonvacuous`, `poincareProjTrue 10 2 10 2 = 0` vs `poincareProjPrinted 10 2 10 2 = -48`) in Lean 4 and SymPy+NumPy (`2f20cd820cac`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/IzhikevichChaoticResonanceBifurcation.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/IzhikevichChaoticResonanceBifurcation.lean"
+    ],
+    "certificate_script": "certificates/chaotic-resonance-typical-routes-chaos-4159801701511y/verify.py",
+    "certificate_json": "certificates/chaotic-resonance-typical-routes-chaos-4159801701511y/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Izhikevich hybrid neuron bifurcation, saltation matrix, chaotic resonance correlation bound & verbatim Eq. (10) Poincaré projection erratum",
+      "label_ko": "Izhikevich 하이브리드 뉴런 분기, 살테이션 행렬, 카오스 공명 상관 경계 및 Eq. (10) 푸앵카레 사영 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC5430992.xml are formally proved in Lean 4 and verified in SymPy+NumPy; analytical unimodal peak law of C(tau) vs maximal Lyapunov exponent remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 Izhikevich bifurcation/saltation suites and Eq. (10) erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "Izhikevich 분기·살테이션 5개 정리군 및 Eq. (10) 오식 보정 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/IzhikevichChaoticResonanceBifurcation.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(14) and Eq. (10) inverted-ratio counterexample",
+      "label_ko": "Eqs. (1)-(14) 및 Eq. (10) 역비율 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/chaotic-resonance-typical-routes-chaos-4159801701511y/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 2f20cd820cac)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical unimodal peak scaling of chaotic-resonance correlation across period-doubling and tangent-bifurcation routes",
+      "label_ko": "주기배가·접선 분기 경로에서 카오스 공명 상관 단봉 정점의 해석적 스케일링 법칙",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear neural dynamics problem from Nobukawa et al. (2017)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC5430992",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5430992/",
+    "note": "Original BioProblems formalization and verbatim audit of Nobukawa, Nishimura, and Yamanishi (2017, Sci. Rep. 7:1331, PMC5430992.xml); formally proves the verbatim Eq. (10) Poincaré projection matrix erratum (-v_dot/u_dot instead of -u_dot/v_dot, failing flow annihilation whenever |v_dot| != |u_dot|)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

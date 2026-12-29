@@ -1,0 +1,112 @@
+{
+  "id": "optimising-anti-seizure-medication-timing-etp20251728848",
+  "title": "Optimising anti-seizure medication timing using a dynamic network model of seizure rhythms",
+  "title_ko": "[신약·뇌과학·약리] 발작 리듬 동적 네트워크 모델의 항발작약(ASM) 시간치료 최적화: 아임계 홉프 쌍안정성, Bateman 구강 약동학 t_max·도함수 정점, 분할투여 AUC 불변량 및 Eqs. (5)-(6) 비인과 음수 농도 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "neuroscience",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 60,
+  "source": {
+    "citation": "James Ahern, Udaya Seneviratne, Wendyl D'Souza, Mark J. Cook & John R. Terry (2025), Optimising anti-seizure medication timing using a dynamic network model of seizure rhythms, Frontiers in Network Physiology 5:1728848, doi:10.3389/fnetp.2025.1728848 (PMID:41685186, PMCID:PMC12891084)",
+    "authors": [
+      "James Ahern",
+      "Udaya Seneviratne",
+      "Wendyl D'Souza",
+      "Mark J. Cook",
+      "John R. Terry"
+    ],
+    "year": 2025,
+    "doi": "10.3389/fnetp.2025.1728848",
+    "pmid": "41685186",
+    "pmcid": "PMC12891084",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fnetp.2025.1728848",
+    "target_ref": "Front. Netw. Physiol. 5:1728848 · PMID:41685186 · PMCID:PMC12891084 · Eqs. (1)-(6)"
+  },
+  "biological_context": "Epileptic seizures and interictal epileptiform discharges follow robust circadian and multidien rhythms, suggesting that matching anti-seizure medication (ASM) chronotherapy timing and morning/evening dose splits to a patient's intrinsic seizure-risk cycle can improve seizure control without increasing total drug exposure. Ahern et al. (2025, Frontiers in Network Physiology 5:1728848, DOI:10.3389/fnetp.2025.1728848, PMID:41685186, PMCID:PMC12891084) couple a bistable subcritical Hopf cortical network model of ictogenesis with a slow excitability oscillator and Bateman oral ASM pharmacokinetics (Eqs. 1-6).",
+  "biological_context_ko": "뇌전증 발작과 발작간기 방전은 뚜렷한 일주기(circadian) 및 다일주기(multidien) 리듬을 따르므로, 총 투여량을 늘리지 않고도 항발작약(ASM)의 투여 시각과 아침·저녁 분할 비율을 환자의 발작 위험 주기에 맞추는 시간치료(chronotherapy)가 발작 억제 효율을 높일 수 있습니다. Ahern 등(2025, Frontiers in Network Physiology 5:1728848, DOI:10.3389/fnetp.2025.1728848, PMID:41685186, PMCID:PMC12891084)은 아임계 홉프 쌍안정 피질 네트워크 모델과 느린 흥분성 진동기, Bateman 구강 약동학(Eqs. 1-6)을 결합해 투여 타이밍 최적화를 분석했습니다.",
+  "mathematical_statement": "For the circadian/multidien seizure-chronotherapy Hopf network model of Ahern et al. (2025, Front. Netw. Physiol. 5:1728848, PMC12891084.xml, Eqs. 1-6): (1) **Subcritical Hopf Bistability & Saddle-Node of Limit Cycles (`Eq. 1`)**: prove the radial factor `lambda - 1 + 2 r^2 - r^4 = lambda - (r^2 - 1)^2` is strictly negative globally for `lambda < 0` (global non-ictal stability), vanishes at the SNLC boundary `lambda = 0` (`r^2 = 1`), and yields two exact positive limit cycles `r^2 = 1 +- sqrt(lambda)` on the bistable window `0 < lambda < 1` (unstable separatrix and stable ictal limit cycle); (2) **Bateman Oral ASM Concentration Positivity & Peak Time `t_max` (`Eq. 5`)**: prove `ASM(0) = 0`, `ASM(eta) > 0` for all `eta > 0` when `C > 0` and `0 < k_e < k_a`, and exact peak stationarity `k_e exp(-k_e t_max) = k_a exp(-k_a t_max)` at `t_max = ln(k_a / k_e) / (k_a - k_e) > 0`; (3) **Exact Bateman Derivative & Unique Stationary Peak (`Eq. 5`)**: prove `HasDerivAt (ASM) (C (-k_e exp(-k_e eta) + k_a exp(-k_a eta))) eta` and exact derivative vanishing at `t_max`; (4) **Bateman AUC Positivity & Split-Dose Chronotherapy Area Invariance (`Eqs. 5-6`)**: prove `AUC = C(1/k_e - 1/k_a) = C(k_a - k_e)/(k_e k_a) > 0` and exact invariance of total cycle suppression area `-a (f * AUC + (1-f) * AUC) = -a * AUC` with respect to morning/evening split fraction `f`, showing chronotherapy efficacy arises purely from phase alignment rather than total exposure change; (5) **Verbatim Audit of Acausal Pre-Dose Negativity (`Eqs. 5-6`)**: prove that because `Eqs. (5)-(6)` omit Heaviside gating `H(eta)`, `ASM(eta) < 0` strictly for every pre-dose time `eta < 0`, flipping `-a * ASM(eta)` from seizure suppression into pro-convulsant excitation `> 0` (noting also symbol overloading of `tau` between excitability relaxation `Eq. 2` and dosing offset `Eq. 6`).",
+  "equations": [
+    "z_j' = (lambda_j - 1 + i omega) z_j + 2 z_j |z_j|^2 - z_j |z_j|^4 + beta sum_k A_{jk} (z_k - z_j) + alpha dW_j",
+    "r' = r * (lambda - (r^2 - 1)^2)   =>   r^2 = 1 +- sqrt(lambda)   on 0 < lambda < 1",
+    "ASM(eta) = C * (exp(-k_e * eta) - exp(-k_a * eta)),   t_max = ln(k_a / k_e) / (k_a - k_e),   AUC = C * (k_a - k_e) / (k_e * k_a)",
+    "Pre-dose acausal defect (eta < 0 without H(eta)): ASM(eta) < 0  =>  -a * ASM(eta) > 0"
+  ],
+  "open_question": "Deriving closed-form optimal chronotherapy dosing phase and morning/evening split-ratio laws that minimize stochastic noise-induced escape rates across the subcritical Hopf separatrix r_-^2 = 1 - sqrt(lambda(t)) in heterogeneous coupled human seizure networks remains an open mathematical pharmacology problem.",
+  "open_question_ko": "이질적 결합 인간 뇌전증 네트워크에서 아임계 홉프 분리면 r_-^2 = 1 - sqrt(λ(t))을 넘는 잡음 유도 발작 탈출률을 최소화하는 최적 시간치료 위상 및 아침·저녁 분할비율의 해석적 닫힌 공식을 도출하는 문제는 미해결 수리약리학 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 Hopf-bistability and Bateman-chronotherapy suites plus the verbatim Eqs. (5)-(6) acausal pre-dose negativity audit (`nonvacuous`, `ASM(-1) < 0`, `-a*ASM(-1) > 0`) in Lean 4 and SymPy+NumPy (`b46e6beb24a6`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AntiSeizureChronotherapyHopfNetwork.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AntiSeizureChronotherapyHopfNetwork.lean"
+    ],
+    "certificate_script": "certificates/optimising-anti-seizure-medication-timing-etp20251728848/verify.py",
+    "certificate_json": "certificates/optimising-anti-seizure-medication-timing-etp20251728848/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Anti-seizure medication chronotherapy on subcritical Hopf seizure-rhythm networks: bistability, Bateman PK, split-dose AUC invariance & Eqs. (5)-(6) acausal audit",
+      "label_ko": "아임계 홉프 발작 리듬 네트워크의 항발작약 시간치료: 쌍안정성, Bateman 약동학, 분할투여 AUC 불변량 및 Eqs. (5)-(6) 비인과 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC12891084.xml are formally proved in Lean 4 and verified in SymPy+NumPy; stochastic escape-rate chronotherapy optimality on coupled networks remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 seizure-chronotherapy suites and Eqs. (5)-(6) acausal audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "발작 시간치료 5개 정리군 및 Eqs. (5)-(6) 비인과 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AntiSeizureChronotherapyHopfNetwork.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of subcritical Hopf SNLC, Bateman t_max/AUC, and pre-dose negativity witness",
+      "label_ko": "아임계 홉프 SNLC, Bateman t_max·AUC 및 투여 전 음수 농도 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimising-anti-seizure-medication-timing-etp20251728848/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix b46e6beb24a6)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Optimal chronotherapy phase and dose-split control minimizing stochastic ictal escape rates in coupled Hopf networks",
+      "label_ko": "결합 홉프 네트워크에서 확률적 발작 탈출률을 최소화하는 최적 시간치료 위상·분할투여 제어",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open chronopharmacology and seizure-dynamics problem from Ahern et al. (2025)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC12891084",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12891084/",
+    "note": "Original BioProblems formalization and verbatim audit of Ahern et al. (2025, Front. Netw. Physiol. 5:1728848, PMC12891084.xml); documents the missing Heaviside gating in Eqs. (5)-(6) causing strictly negative pre-dose ASM concentration (flipping suppression into pro-convulsant excitation) and symbol reuse of tau across Eqs. (2) and (6)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

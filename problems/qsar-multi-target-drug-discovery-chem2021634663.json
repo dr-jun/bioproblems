@@ -1,0 +1,112 @@
+{
+  "id": "qsar-multi-target-drug-discovery-chem2021634663",
+  "title": "QSAR Modeling for Multi-Target Drug Discovery: Designing Simultaneous Inhibitors of Proteins in Diverse Pathogenic Parasites",
+  "title_ko": "[AI 신약개발·약리] 다중표적 QSAR-MLP 신약 설계 모델: 이차 분자지수 2차 동차성·대칭화, Box-Jenkins 정규화 섭동지수(DQI) 영평균·아핀불변성·범위 경계 |DQI| <= 1/p 및 표 2 전수감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 50,
+  "source": {
+    "citation": "Valeria V. Kleandrova, Luciana Scotti, Francisco Jaime Bezerra Mendonça Junior, Eugene Muratov, Marcus Tullius Scotti & Alejandro Speck-Planche (2021), QSAR Modeling for Multi-Target Drug Discovery: Designing Simultaneous Inhibitors of Proteins in Diverse Pathogenic Parasites, Frontiers in Chemistry 9:634663, doi:10.3389/fchem.2021.634663 (PMID:33777898, PMCID:PMC7987820)",
+    "authors": [
+      "Valeria V. Kleandrova",
+      "Luciana Scotti",
+      "Francisco Jaime Bezerra Mendonça Junior",
+      "Eugene Muratov",
+      "Marcus Tullius Scotti",
+      "Alejandro Speck-Planche"
+    ],
+    "year": 2021,
+    "doi": "10.3389/fchem.2021.634663",
+    "pmid": "33777898",
+    "pmcid": "PMC7987820",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fchem.2021.634663",
+    "target_ref": "Front. Chem. 9:634663 · PMID:33777898 · PMCID:PMC7987820 · Eqs. (1)-(4), Table 2"
+  },
+  "biological_context": "Neglected parasitic diseases frequently resist single-target chemotherapies, motivating rational design of multi-target drugs simultaneously inhibiting proteins across diverse pathogenic parasites. Kleandrova et al. (2021, Frontiers in Chemistry 9:634663, DOI:10.3389/fchem.2021.634663, PMID:33777898, PMCID:PMC7987820) construct a multi-target QSAR multilayer perceptron (mt-QSAR-MLP) combining atom-based non-stochastic and stochastic quadratic molecular indices with Box-Jenkins moving-average perturbation descriptors across experimental assay conditions (Eqs. 1-4, Table 2).",
+  "biological_context_ko": "병원성 기생충 질환은 단일 표적 치료제에 대한 약물 내성이 빈번해 여러 기생충 단백질을 동시 저해하는 다중표적 신약 설계가 요구됩니다. Kleandrova 등(2021, Frontiers in Chemistry 9:634663, DOI:10.3389/fchem.2021.634663, PMID:33777898, PMCID:PMC7987820)은 원자 기반 비확률적·확률적 이차 분자지수와 Box-Jenkins 이동평균 섭동 기술자를 다층 퍼셉트론(mt-QSAR-MLP)에 결합해 다중표적 저해제 분류 모델을 구축했습니다(Eqs. 1-4, Table 2).",
+  "mathematical_statement": "For the mt-QSAR-MLP multi-target drug-discovery framework of Kleandrova et al. (2021, Front. Chem. 9:634663, PMC7987820.xml, Eqs. 1-4, Table 2): (1) **Quadratic Molecular Index Homogeneity, Nonnegativity & Symmetrization (`Eqs. 1-2`)**: prove quadratic 2-homogeneity `q_k(alpha x) = alpha^2 q_k(x)`, nonnegativity for nonnegative adjacency/Markov matrices and atomic weights, and exact invariance under matrix symmetrization `M_{ij} -> (M_{ij} + M_{ji})/2`; (2) **Box-Jenkins Moving-Average Exact Zero-Mean Centering (`Eqs. 3-4`)**: prove exact zero-mean centering `sum_{a=1}^m DQI_a(tg) = 0` and exact vanishing on constant molecular index profiles `DQI_a(c) = 0`; (3) **Affine Shift & Nonzero Scale Invariance of `DQI_a(tg)` (`Eq. 4`)**: prove exact invariance under additive shifts `(qi + s, qiMax + s, qiMin + s)` and nonzero scaling `(scale * qi, scale * qiMax, scale * qiMin)` for `m > 0`; (4) **Exact Range Enclosure `|DQI_a(tg)| <= 1 / p(tg)` (`Eq. 4`)**: prove that whenever `qiMin <= qi_k <= qiMax`, `qiMin < qiMax`, and `p(tg) > 0`, the normalized Box-Jenkins perturbation descriptor is strictly enclosed by `|DQI_a(tg)| <= 1 / p(tg)`; (5) **Table 2 Verbatim Confusion-Matrix & MCC Audit**: prove exact rational closure for both Training (`788/676`, `903/756`, total `1691`: `|100*Sn - 85.79| < 0.005`, `|100*Sp - 83.72| < 0.005`, `0.6935^2 < MCC^2 < 0.6945^2`) and Test (`259/208`, `299/236`, total `558`: `|100*Sn - 80.31| < 0.005`, `|100*Sp - 78.93| < 0.005`, `0.5905^2 < MCC^2 < 0.5915^2`), confirming zero arithmetic errata in Table 2.",
+  "equations": [
+    "q_k(x) = sum_{i=1}^n sum_{j=1}^n M_{ij} * x_i * x_j = sum_{i=1}^n sum_{j=1}^n ((M_{ij} + M_{ji})/2) * x_i * x_j",
+    "avg[QI(tg)] = (1 / m) * sum_{a=1}^m QI_a,   DQI_a(tg) = (QI_a - avg[QI(tg)]) / ((QI_max - QI_min) * p(tg))",
+    "sum_{a=1}^m DQI_a(tg) = 0,   |DQI_a(tg)| <= 1 / p(tg)",
+    "Sn = TP / (TP + FN),   Sp = TN / (TN + FP),   MCC^2 = (TP*TN - FP*FN)^2 / ((TP+FP)(TP+FN)(TN+FP)(TN+FN))"
+  ],
+  "open_question": "Establishing formal generalization guarantees and applicability-domain bounds for Box-Jenkins multi-condition mt-QSAR-MLP models when extrapolating to previously untested parasite protein families and scaffold-hopping chemical space remains an open AI drug-discovery problem.",
+  "open_question_ko": "미검증 기생충 단백질 계열과 신규 화학 골격(scaffold-hopping) 공간으로 외삽할 때 Box-Jenkins 다중조건 mt-QSAR-MLP 모델의 형식적 일반화 경계 및 적용영역(applicability domain) 보증 이론은 AI 신약개발의 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 mt-QSAR-MLP algebraic/statistical suites and all Table 2 Training/Test confusion-matrix metrics (`nonvacuous`, exact Training `MCC ≈ 0.6942`, Test `MCC ≈ 0.5911`) in Lean 4 and SymPy+NumPy (`4ba43e7248c2`), confirming zero verbatim errata in Eqs. (1)-(4) and Table 2."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MultiTargetQSARQuadraticIndices.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MultiTargetQSARQuadraticIndices.lean"
+    ],
+    "certificate_script": "certificates/qsar-multi-target-drug-discovery-chem2021634663/verify.py",
+    "certificate_json": "certificates/qsar-multi-target-drug-discovery-chem2021634663/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-target QSAR-MLP quadratic molecular indices, Box-Jenkins centering invariants, MCC bounds & Table 2 clean audit",
+      "label_ko": "다중표적 QSAR-MLP 이차 분자지수, Box-Jenkins 중심화 불변량, MCC 경계 및 표 2 전수감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC7987820.xml are formally proved in Lean 4 and verified in SymPy+NumPy; out-of-distribution scaffold applicability-domain bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 mt-QSAR-MLP suites and Table 2 audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "mt-QSAR-MLP 5개 정리군 및 표 2 전수감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MultiTargetQSARQuadraticIndices.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(4) and Table 2 Training/Test confusion matrices",
+      "label_ko": "Eqs. (1)-(4) 및 표 2 학습·검증 혼동행렬 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/qsar-multi-target-drug-discovery-chem2021634663/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 4ba43e7248c2)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Out-of-distribution generalization and applicability-domain bounds for multi-target QSAR across novel parasite scaffolds",
+      "label_ko": "신규 기생충 화학 골격 대상 다중표적 QSAR 분포외 일반화 및 적용영역 경계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery problem from Kleandrova et al. (2021)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC7987820",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7987820/",
+    "note": "Original BioProblems formalization and verbatim audit of Kleandrova et al. (2021, Front. Chem. 9:634663, PMC7987820.xml); Eqs. (1)-(4) and all Table 2 Training/Test counts and MCC values pass exact rational verification cleanly."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
