@@ -1,0 +1,109 @@
+{
+  "id": "storm-lightweight-structure-free-binding-261123777",
+  "title": "STORM: A Lightweight Structure-Free Model for Binding Affinity Prediction",
+  "title_ko": "[AI 신약개발·결합친화도 예측] STORM 경량 비구조 결합친화도 모델: 분석 내 쌍별 Huber 손실 이동 불변성(Eq. 1), 유사도 가중 레이블 전파 이산 최대원리(Eq. 2), 15-모델 투표 앙상블 유일 정수해(Eq. 3) 및 L2-SP 앵커 정규화(Eq. 4)",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Ayush Pandit, Rohan V. Koodli, Wei Deng, Roxana Daneshjou & Ron O. Dror (2026), STORM: A Lightweight Structure-Free Model for Binding Affinity Prediction, arXiv:2611.23777",
+    "authors": [
+      "Ayush Pandit",
+      "Rohan V. Koodli",
+      "Wei Deng",
+      "Roxana Daneshjou",
+      "Ron O. Dror"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2611.23777",
+    "url": "https://arxiv.org/abs/2611.23777",
+    "target_ref": "arXiv:2611.23777 (storm_arxiv.tex) · Eqs. (1)-(4)"
+  },
+  "biological_context": "Physics-based free-energy perturbation (FEP) and cofolding models like Boltz-2 achieve strong protein-ligand binding affinity accuracy but remain computationally prohibitive for ultra-large virtual screens and rapid assay-specific retraining. Pandit, Koodli, Deng, Daneshjou, and Dror (2026, arXiv:2611.23777) introduce STORM, a structure-free 15-model fusion ensemble combining within-assay pairwise Huber ranking, Tanimoto-weighted label propagation, vote-weighted aggregation, and L2-SP transfer regularization (Eqs. 1-4).",
+  "biological_context_ko": "물리 기반 자유에너지 섭동(FEP) 및 Boltz-2와 같은 공동접힘 모델은 높은 단백질-리간드 결합친화도 정확도를 보이나 초대규모 가상 탐색과 신규 실험 데이터 재학습에 막대한 연산 비용이 소요됩니다. Pandit 등(2026, arXiv:2611.23777)은 3D 구조 없이 분석 내 쌍별 Huber 순위 손실, 유사도 가중 레이블 전파, 15-모델 투표 앙상블 및 L2-SP 전이 정규화(Eqs. 1-4)를 결합한 경량 모델 STORM을 제안했습니다.",
+  "mathematical_statement": "For the structure-free binding affinity framework STORM of Pandit, Koodli, Deng, Daneshjou, and Dror (2026, arXiv:2611.23777, storm_arxiv.tex, Eqs. 1-4): (1) **Huber Loss `H_1(r)` Nonnegativity, Symmetry & `C^1` Seam Matching (`Eq. 1`)**: prove `H_1(r) >= 0`, `H_1(-r) = H_1(r)`, `H_1(r) = 0 <-> r = 0`, and exact boundary value `H_1(+-1) = 1/2`; (2) **Within-Assay Pairwise Ranking Shift Invariance (`Eq. 1`)**: prove exact cancellation of any constant assay offset `c` (`pairRes(y_hat_i + c, y_hat_j + c) = pairRes(y_hat_i, y_hat_j)`), swap antisymmetry, and `H_1` swap symmetry; (3) **Similarity-Weighted Label Propagation Discrete Maximum Principle (`Eq. 2`)**: prove for mixing weight `lambda in [0, 1]` and nonnegative similarities with positive sum that `y_prop` remains strictly enclosed inside `[lo, hi]` of self and neighbor predictions, preserving constant fields exactly; (4) **15-Model Vote-Weighted Ensemble Enclosure & Unique Vote Counts (`Eq. 3`)**: prove convex range enclosure, affine equivariance, and unique integer solution `n_1 = 12, n_2 = 3` to `n_1 + n_2 = 15, n_1 + 2 n_2 = 18`; (5) **L2-SP Anchor Regularization & Notation Audit (`Eq. 4`)**: prove nonnegativity, exact zero characterization `theta = theta_0` for `lambda > 0`, exact quadratic scaling `alpha^2` along anchor perturbations, and record reuse of symbol `lambda` across Eq. (2) mixing weight and Eq. (4) L2-SP weight.",
+  "equations": [
+    "H_1(r) = (1/2) r^2 (|r| <= 1),  |r| - 1/2 (|r| > 1);   pairRes(y_hat_i + c, y_hat_j + c) = pairRes(y_hat_i, y_hat_j)   (Eq. 1)",
+    "y_prop = (1 - lambda) y_self + lambda (sum_j s_j y_j) / (sum_j s_j) in [min, max]   (Eq. 2, lambda = 0.10)",
+    "y_ens = (sum_k v_k y_k) / (sum_k v_k);   n_1 + n_2 = 15, n_1 + 2 n_2 = 18  ==>  (n_1, n_2) = (12, 3)   (Eq. 3)",
+    "R_{L2-SP}(theta) = lambda ||theta - theta_0||_2^2 >= 0  (= 0  <=>  theta = theta_0)   (Eq. 4)"
+  ],
+  "open_question": "Characterizing when structure-free multimodal representation ensembles with within-assay pairwise ranking and L2-SP adaptation can match or surpass 3D physics-based FEP accuracy on novel out-of-distribution binding pockets and activity cliffs remains open.",
+  "open_question_ko": "미지 결합 포켓 및 활성 절벽(activity cliff) 상황에서 3D 구조 없는 다중모달 표현 앙상블·쌍별 순위 학습·L2-SP 적응이 물리 기반 FEP 정확도에 필적하거나 능가할 수 있는 이론적 조건을 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 STORM Huber shift invariance, label-propagation maximum principle, unique 15-model vote counts `(12, 3)`, and L2-SP regularization suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`df26016c9b43`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/STORMStructureFreeBindingAffinity.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/STORMStructureFreeBindingAffinity.lean"
+    ],
+    "certificate_script": "certificates/storm-lightweight-structure-free-binding-261123777/verify.py",
+    "certificate_json": "certificates/storm-lightweight-structure-free-binding-261123777/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "STORM structure-free binding affinity: pairwise Huber shift invariance, label-propagation maximum principle, unique vote ensemble & L2-SP regularization",
+      "label_ko": "STORM 비구조 결합친화도 모델: 쌍별 Huber 이동 불변성, 레이블 전파 최대원리, 유일 투표 앙상블 및 L2-SP 정규화",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and notation audit from arXiv:2611.23777 (storm_arxiv.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; OOD activity-cliff optimality vs 3D FEP remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 STORM mathematical suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "STORM 수리 구조 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/STORMStructureFreeBindingAffinity.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(4), unique vote counts (12, 3), and lambda symbol audit",
+      "label_ko": "Eqs. (1)-(4), 유일 투표 구성 (12, 3) 및 lambda 기호 재사용 감사 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/storm-lightweight-structure-free-binding-261123777/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix df26016c9b43)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Theoretical OOD pocket and activity-cliff generalization limits of structure-free binding affinity ensembles",
+      "label_ko": "비구조 결합친화도 앙상블의 미지 포켓·활성 절벽 분포 외 일반화 한계 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery affinity problem from Pandit et al. (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2611.23777",
+    "upstream_url": "https://arxiv.org/abs/2611.23777",
+    "note": "Original BioProblems formalization and clean-algebra/notation audit of Pandit, Koodli, Deng, Daneshjou, and Dror (2026, arXiv:2611.23777, storm_arxiv.tex); proves within-assay Huber shift invariance, label-propagation discrete maximum principle, unique 15-model vote counts (12, 3), and L2-SP anchor regularization."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

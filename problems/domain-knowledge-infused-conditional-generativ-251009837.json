@@ -1,0 +1,109 @@
+{
+  "id": "domain-knowledge-infused-conditional-generativ-251009837",
+  "title": "Domain Knowledge Infused Conditional Generative Models for Accelerating Drug Discovery",
+  "title_ko": "[AI 신약개발·확산 생성모델] 도메인 지식 주입 조건부 확산 모델(xImagand-DKI): 순방향 분산 보존(Eq. 2), GO InfoNCE 대조 손실 단조성(Eq. 5), 제곱 헬링거 거리 바타차야 항등식(Eq. 6) 및 Eq. (1) 누적 곱 alphaBar_t 누락 오식 보정",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Bing Hu, Jong-Hoon Park, Helen Chen, Young-Rae Cho & Anita Layton (2025), Domain Knowledge Infused Conditional Generative Models for Accelerating Drug Discovery, arXiv:2510.09837",
+    "authors": [
+      "Bing Hu",
+      "Jong-Hoon Park",
+      "Helen Chen",
+      "Young-Rae Cho",
+      "Anita Layton"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2510.09837",
+    "url": "https://arxiv.org/abs/2510.09837",
+    "target_ref": "arXiv:2510.09837 (neurips_ai4d3_2025.tex) · Eqs. (1)-(7)"
+  },
+  "biological_context": "Pharmacokinetic (PK) and Drug-Target Interaction (DTI) datasets curated across independent assays suffer from severe data-overlap sparsity, degrading standard multi-task drug discovery models. Hu, Park, Chen, Cho, and Layton (2025, arXiv:2510.09837) introduce xImagand-DKI, a SMILES/protein-conditioned diffusion model infused with Gene Ontology (GO) contrastive representations and evaluated via squared Hellinger distance and correlation drift (Eqs. 1-7).",
+  "biological_context_ko": "서로 다른 연구에서 수집된 약동학(PK) 및 약물-표적 상호작용(DTI) 데이터셋은 심각한 중첩 희소성(data overlap sparsity)을 보여 다중과제 AI 신약개발 모델의 일반화를 저해합니다. Hu 등(2025, arXiv:2510.09837)은 유전자 온톨로지(GO) 대조 표현과 분자 지문을 주입한 조건부 확산 생성 모델(xImagand-DKI)과 제곱 헬링거 거리·상관 드리프트 평가 지표(Eqs. 1-7)를 제안했습니다.",
+  "mathematical_statement": "For the domain-knowledge-infused conditional diffusion drug-discovery framework of Hu, Park, Chen, Cho, and Layton (2025, arXiv:2510.09837, neurips_ai4d3_2025.tex, Eqs. 1-7): (1) **Forward Diffusion Variance Conservation (`Eq. 2`)**: prove for `alpha in [0, 1]` that `(sqrt(alpha))^2 v_0 + (sqrt(1 - alpha))^2 = alpha v_0 + (1 - alpha)`, preserving unit variance (`v_0 = 1 -> 1`) and enclosing `forwardVar` inside `[min(v_0, 1), max(v_0, 1)]`; (2) **GO Contrastive InfoNCE Positivity & Monotonicity (`Eq. 5`)**: prove `goInfoNCE(s_pos, s_neg) >= 0` (strictly positive for positive negative sum) and strictly decreasing in positive pair similarity `s_pos`; (3) **Squared Hellinger Metric & Bhattacharyya Identity (`Eq. 6`)**: prove symmetry, exact identity `HD^2(p, q) = 1 - sum_i sqrt(p_i) sqrt(q_i)` on probability simplices, `[0, 1]` enclosure, and `HD^2(p, q) = 0 <-> p = q`; (4) **Correlation Drift Metric Bounds (`Eq. 7`)**: prove `|r - s| in [0, 2]`, symmetry, and triangle inequality on `[-1, 1]`; (5) **Verbatim Audit of `Eq. (1)` Per-Step `alpha_t` vs Cumulative `alphaBar_t`**: prove for all `T >= 2` and `alpha_s in (0, 1)` that `0 < prod_{s <= t} alpha_s < alpha_t`, so Eq. (1)'s printed per-step `alpha_t` in the direct marginal `q(x_t | x_0)` strictly understates noise variance `(1 - alpha_t) < (1 - alphaBar_t)`.",
+  "equations": [
+    "Var(x_t) = alpha v_0 + (1 - alpha) in [min(v_0, 1), max(v_0, 1)],   v_0 = 1 ==> Var(x_t) = 1   (Eq. 2)",
+    "L_{GO} = -log(s_pos / (s_pos + sum_j s_neg_j)) > 0   (strictly decreasing in s_pos, Eq. 5)",
+    "HD^2(p, q) = (1/2) sum_i (sqrt(p_i) - sqrt(q_i))^2 = 1 - sum_i sqrt(p_i q_i) in [0, 1]   (Eq. 6)",
+    "Verbatim audit Eq. (1): cumAlpha = prod_{s <= t} alpha_s < alpha_t  ==>  1 - alpha_t < 1 - alphaBar_t"
+  ],
+  "open_question": "Establishing finite-sample generalization error bounds for conditional diffusion generation of joint PK/DTI distributions under non-uniform assay overlap sparsity and out-of-distribution scaffold shifts remains open.",
+  "open_question_ko": "비균일 분석 중첩 희소성과 분포 외(OOD) 분자 골격 이동 환경에서 도메인 지식 주입 조건부 확산 모델의 결합 PK/DTI 분포 복원 유한표본 일반화 오차 상한을 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 diffusion variance, GO InfoNCE, Hellinger-Bhattacharyya, correlation drift, and verbatim Eq. (1) cumulative-product audit suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`c08a475879f6`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DomainKnowledgeDiffusionDrugDesign.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DomainKnowledgeDiffusionDrugDesign.lean"
+    ],
+    "certificate_script": "certificates/domain-knowledge-infused-conditional-generativ-251009837/verify.py",
+    "certificate_json": "certificates/domain-knowledge-infused-conditional-generativ-251009837/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Domain-knowledge conditional diffusion drug discovery: variance conservation, GO InfoNCE, Hellinger-Bhattacharyya & Eq. (1) alphaBar_t audit",
+      "label_ko": "도메인 지식 주입 조건부 확산 신약개발: 분산 보존, GO InfoNCE, 헬링거-바타차야 항등식 및 Eq. (1) 누적 곱 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and Eq. (1) cumulative-schedule audit from arXiv:2510.09837 (neurips_ai4d3_2025.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; OOD PK/DTI generalization bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 conditional diffusion and metric suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "조건부 확산·지표 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DomainKnowledgeDiffusionDrugDesign.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(7) and Eq. (1) alphaBar_t schedule gap",
+      "label_ko": "Eqs. (1)-(7) 및 Eq. (1) 누적 스케줄 오차 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/domain-knowledge-infused-conditional-generativ-251009837/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix c08a475879f6)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample PK/DTI conditional diffusion generalization under assay-overlap sparsity and scaffold shifts",
+      "label_ko": "분석 중첩 희소성 및 골격 이동 하 조건부 확산 PK/DTI 분포 일반화 오차 상한",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open generative-pharmacology problem from Hu et al. (2025)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2510.09837",
+    "upstream_url": "https://arxiv.org/abs/2510.09837",
+    "note": "Original BioProblems formalization and verbatim audit of Hu, Park, Chen, Cho, and Layton (2025, arXiv:2510.09837, neurips_ai4d3_2025.tex); proves forward variance conservation, GO InfoNCE monotonicity, squared Hellinger Bhattacharyya identity, and audits Eq. (1) printing per-step alpha_t instead of cumulative alphaBar_t."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

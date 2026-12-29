@@ -1,0 +1,106 @@
+{
+  "id": "dynamical-mechanisms-flexible-phase-locking-260508014",
+  "title": "Dynamical mechanisms of flexible phase-locking in cortical theta oscillators",
+  "title_ko": "[뇌과학·피질 세타 진동기] 청각 피질 세타 진동기의 유연 위상고정 동역학: 나트륨·초저속 칼륨 게이트 [0,1] 불변성, 지연-주파수 필요조건(D > 1/f_0), 7-채널 유효 역전전위 볼록 포락 및 Table 1 전도도 계층 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Yangyang Wang & Benjamin R. Pittman-Polletta (2026), Dynamical mechanisms of flexible phase-locking in cortical theta oscillators, arXiv:2605.08014",
+    "authors": [
+      "Yangyang Wang",
+      "Benjamin R. Pittman-Polletta"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2605.08014",
+    "url": "https://arxiv.org/abs/2605.08014",
+    "target_ref": "arXiv:2605.08014 (Theta_PL_arXiv_Updated.tex) · Eqs. (1)-(4), Table 1"
+  },
+  "biological_context": "Auditory cortical theta oscillators (4-8 Hz) flexibly synchronize to external speech envelopes whose syllable rates drop well below the intrinsic oscillator frequency. Wang and Pittman-Polletta (2026, arXiv:2605.08014) formulate a seven-channel biophysical cortical theta oscillator combining theta-scale M-current (I_m) and delta-scale superslow potassium current (I_{K_SS}) whose three-timescale interaction yields delayed Hopf bifurcations and flexible sub-intrinsic phase-locking (Eqs. 1-4, Table 1).",
+  "biological_context_ko": "청각 피질 세타 진동기(4-8 Hz)는 고유 진동수보다 훨씬 느린 음성 음절 리듬까지 포함하여 외부 음향 포락선에 유연하게 위상 고정됩니다. Wang과 Pittman-Polletta(2026, arXiv:2605.08014)는 세타 시간척도 M-전류(I_m)와 델타 시간척도 초저속 칼륨 전류(I_{K_SS})를 결합한 7-채널 생물물리 피질 세타 진동기 모형에서 3중 시간척도 상호작용과 지연 호프 분기(DHB)에 의한 유연 위상고정 조건(Eqs. 1-4, Table 1)을 분석했습니다.",
+  "mathematical_statement": "For the seven-channel cortical theta oscillator of Wang and Pittman-Polletta (2026, arXiv:2605.08014, Theta_PL_arXiv_Updated.tex, Eqs. 1-4 and Table 1): (1) **Instantaneous Sodium Gate Bounds & Monotonicity (`Eq. 2`)**: prove for all `alpha, beta > 0` that `m_inf = alpha / (alpha + beta) in (0, 1)`, `m_inf = 1/2 <-> alpha = beta`, and strict monotonicity in `alpha`; (2) **Superslow `I_{K_SS}` Gate Equilibrium & `[0, 1]` Positive Invariance (`Eq. 1`)**: prove `q_dot = -(alpha_q + beta_q)(q - q_inf)` with inward-pointing boundaries `q_dot(0) > 0` and `q_dot(1) < 0`; (3) **Exact Delay-Frequency Phase-Locking Necessity Bound (`Eqs. 3-4`)**: prove that flexible phase-locking to a sub-intrinsic input (`f* < f_0`) with `f* >= 1/D` necessitates post-input spiking delay `D > 1/f_0`, with `1/D` strictly decreasing in `D`; (4) **7-Channel Ohmic Effective Reversal-Potential Convex Enclosure (`Eq. 2`)**: prove `sum_k g_k (V - E_k) = (sum_k g_k)(V - E_eff)` and `e_min <= E_eff <= e_max` for all nonnegative channel conductances with positive total conductance; (5) **Table 1 Conductance & Reversal Hierarchy Audit**: prove exact Table 1 ordering `g_{K_SS} (0.1512) < g_leak (0.27) < g_{NaP} (0.4307) < g_Ca (0.54) < g_m (1.4472) < g_{K_DR} (54) < g_Na (125) nS`, exact rational ratio `g_m / g_{K_SS} = 67/7`, reversal span `[-80, +120] mV`, and document notation overloading (`m_inf(V)` in `dm_{NaP}/dt` omits the `NaP` subscript and `n` denotes M-current rather than `K_DR`).",
+  "equations": [
+    "m_inf = alpha_m / (alpha_m + beta_m) in (0, 1),   dq/dt = -(alpha_q + beta_q)(q - q_inf)",
+    "f* >= 1/D and f* < f_0  ==>  D > 1/f_0   (Eqs. 3-4)",
+    "sum_{k=1}^7 g_k (V - E_k) = (sum_k g_k)(V - E_eff),   E_eff in [-80 mV, +120 mV]",
+    "Table 1 exact hierarchy: g_{K_SS} (0.1512) < g_leak (0.27) < g_{NaP} (0.4307) < g_Ca (0.54) < g_m (1.4472) < g_{K_DR} (54) < g_Na (125),  g_m / g_{K_SS} = 67/7"
+  ],
+  "open_question": "Deriving closed-form analytical delay-duration formulas across the three-timescale delayed Hopf bifurcation (DHB) manifold under quasi-periodic, noisy natural speech stimuli remains open.",
+  "open_question_ko": "준주기적이고 잡음이 포함된 자연 음성 자극 하에서 3중 시간척도 지연 호프 분기(DHB) 다양체를 따른 발화 지연 시간 `D`의 해석적 폐형 공식을 도출하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 cortical theta phase-locking and Table 1 hierarchy suites (`nonvacuous`, `g_m / g_{K_SS} = 67/7`, `E_eff` convex enclosure) in Lean 4 and SymPy+NumPy (`abe0cce5ae30`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CorticalThetaFlexiblePhaseLocking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CorticalThetaFlexiblePhaseLocking.lean"
+    ],
+    "certificate_script": "certificates/dynamical-mechanisms-flexible-phase-locking-260508014/verify.py",
+    "certificate_json": "certificates/dynamical-mechanisms-flexible-phase-locking-260508014/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Cortical theta flexible phase-locking: gating invariance, delay-frequency necessity (D > 1/f_0), 7-channel E_eff enclosure & Table 1 audit",
+      "label_ko": "피질 세타 유연 위상고정: 게이트 불변성, 지연-주파수 필요조건(D > 1/f_0), 7-채널 유효 역전전위 포락 및 Table 1 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and Table 1 audit from arXiv:2605.08014 (Theta_PL_arXiv_Updated.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; closed-form DHB delay formulas under noisy speech remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 cortical theta phase-locking suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "피질 세타 유연 위상고정 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CorticalThetaFlexiblePhaseLocking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(4) and Table 1 conductance/reversal hierarchy",
+      "label_ko": "Eqs. (1)-(4) 및 Table 1 전도도·역전전위 계층 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dynamical-mechanisms-flexible-phase-locking-260508014/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix abe0cce5ae30)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Closed-form three-timescale delayed Hopf bifurcation delay prediction under stochastic natural speech",
+      "label_ko": "확률적 자연 음성 입력 하 3중 시간척도 지연 호프 분기 지연 시간 폐형 예측",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open auditory cortical entrainment problem from Wang and Pittman-Polletta (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2605.08014",
+    "upstream_url": "https://arxiv.org/abs/2605.08014",
+    "note": "Original BioProblems formalization and verbatim audit of Wang and Pittman-Polletta (2026, arXiv:2605.08014, Theta_PL_arXiv_Updated.tex); proves gating positive invariance, D > 1/f_0 necessity, 7-channel ohmic E_eff enclosure, and exact Table 1 conductance hierarchy with notation-overloading audit."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

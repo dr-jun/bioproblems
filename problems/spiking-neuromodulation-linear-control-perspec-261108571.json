@@ -1,0 +1,106 @@
+{
+  "id": "spiking-neuromodulation-linear-control-perspec-261108571",
+  "title": "Spiking neuromodulation: a linear control perspective",
+  "title_ko": "[뇌과학·신경조절] 스파이킹 신경조절의 선형제어 이론: FitzHugh-Nagumo 폐루프 전달함수·Routh-Hurwitz 안정성, Connor-Stevens 이온 미분 이득 부호 법칙 및 Eq. (14) A-형 정적 전도도 누락·Eq. (6) 막용량 C 생략 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 70,
+  "source": {
+    "citation": "Fulvio Forni & Rodolphe Sepulchre (2026), Spiking neuromodulation: a linear control perspective, arXiv:2611.08571",
+    "authors": [
+      "Fulvio Forni",
+      "Rodolphe Sepulchre"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2611.08571",
+    "url": "https://arxiv.org/abs/2611.08571",
+    "target_ref": "arXiv:2611.08571 (root_V5_arxiv.tex) · Eqs. (1)-(16)"
+  },
+  "biological_context": "Neuronal excitability and bursting-to-spiking transitions are dynamically sculpted by neuromodulators acting on voltage-gated ion channels such as the A-type potassium current. Forni and Sepulchre (2026, arXiv:2611.08571) recast spiking neuromodulation as linear feedback control of a capacitive membrane plant coupled to parallel ionic impedances, relating local destabilization and multi-timescale excitability directly to differential ionic gains around equilibrium (Eqs. 1-16).",
+  "biological_context_ko": "신경세포 흥분성과 버스팅-스파이킹 전이는 A-형 칼륨 전류와 같은 전압 개폐 이온 채널에 작용하는 신경조절 물질에 의해 동적으로 조율됩니다. Forni와 Sepulchre(2026, arXiv:2611.08571)는 스파이킹 신경조절을 막용량 플랜트와 병렬 이온 임피던스의 선형 피드백 제어 문제로 재정식화하여 평형점 근방 미분 이온 이득으로부터 국소 불안정화 및 다중 시간척도 흥분성 전환 조건(Eqs. 1-16)을 도출했습니다.",
+  "mathematical_statement": "For the linear-control spiking neuromodulation framework of Forni and Sepulchre (2026, arXiv:2611.08571, root_V5_arxiv.tex, Eqs. 1-16): (1) **FHN Closed-Loop Transfer Function Reduction (`Eqs. 1-8`)**: prove `G(s) / (1 + G(s) Z(s)) = (tau s + b) / (C s (tau s + b) - (1 - v_0^2)(tau s + b) + 1)` with `G(s) = 1 / (C s)` and `Z(s) = -(1 - v_0^2) + 1 / (tau s + b)`; (2) **Routh-Hurwitz Local Stability & Hopf Criticality (`Eq. 2`)**: prove at `C = 1` that `fhnCharPoly / tau = s^2 + c_1 s + c_0`, that `c_1 > 0` and `c_0 > 0` hold iff `1 - v_0^2 < min(b / tau, 1 / b)`, and unconditional stability whenever `|v_0| >= 1`; (3) **Connor-Stevens Differential Ionic Gain Sign Laws (`Eqs. 14, 16`)**: prove for physiological reversal ordering `E_K < v_0 < E_Na`, `E_A <= v_0` and monotone activation/inactivation slopes that `gamma_m <= 0`, `gamma_b <= 0` (positive feedback) while `gamma_h, gamma_n, gamma_a >= 0` (negative feedback); (4) **Strict Sodium Positive Feedback & Static Conductance Nonnegativity**: prove `gamma_m < 0` strictly under positive gating and `gamma_0^{exact} >= 0`; (5) **Verbatim Published Errata in `Eq. (14)` & `Eq. (6)`**: prove that printed `Eq. (14)` omits the A-type static conductance `+g_A a_inf^3(v_0) b_inf(v_0)` present in `Eqs. (9),(13)` (strictly understating `gamma_0` whenever `g_A, a_inf, b_inf > 0`), and that `Eqs. (2),(6)` silently drop capacitance `C` (`C = 1`) compared to `Eqs. (1),(7)`, producing denominator gap `(C - 1) s (tau s + b)`.",
+  "equations": [
+    "T(s) = G(s) / (1 + G(s) Z(s)) = (tau s + b) / (C s (tau s + b) - (1 - v_0^2)(tau s + b) + 1)",
+    "c_1 = b / tau - (1 - v_0^2) > 0,   c_0 = (1 - b (1 - v_0^2)) / tau > 0  <=>  1 - v_0^2 < min(b / tau, 1 / b)",
+    "gamma_m <= 0, gamma_b <= 0 (positive feedback);   gamma_h, gamma_n, gamma_a >= 0 (negative feedback)",
+    "Verbatim errata: Eq. (14) omits +g_A a_inf^3 b_inf from gamma_0(v_0); Eqs. (2),(6) drop C (denominator gap (C - 1) s (tau s + b))"
+  ],
+  "open_question": "Extending linear-impedance neuromodulation control from local equilibrium linearization to global nonlinear limit-cycle robustness, bursting-to-spiking boundary prediction, and multi-compartment dendritic cable neuromodulation remains open.",
+  "open_question_ko": "평형점 근방 선형 임피던스 신경조절 제어 이론을 전역 비선형 극한주기 안정성, 버스팅-스파이킹 경계 예측 및 다중 구획 수상돌기 케이블 신경조절로 확장하는 과제는 미해결로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 linear-control neuromodulation suites plus both verbatim published errata (`nonvacuous`, `fhnCharPoly 2 0 1 1 1 = 3` vs `fhnCharPoly 1 0 1 1 1 = 1`) in Lean 4 and SymPy+NumPy (`3e4678b4bccc`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NeuromodulationLinearControlImpedance.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NeuromodulationLinearControlImpedance.lean"
+    ],
+    "certificate_script": "certificates/spiking-neuromodulation-linear-control-perspec-261108571/verify.py",
+    "certificate_json": "certificates/spiking-neuromodulation-linear-control-perspec-261108571/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Linear-control spiking neuromodulation: FHN transfer function, Connor-Stevens differential gains & verbatim Eq. (14)/Eq. (6) errata audit",
+      "label_ko": "선형제어 스파이킹 신경조절: FHN 전달함수, Connor-Stevens 미분 이득 및 Eq. (14)·Eq. (6) 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 published errata from arXiv:2611.08571 (root_V5_arxiv.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; global nonlinear limit-cycle neuromodulation control remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 linear-control neuromodulation suites and both errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "선형제어 신경조절 5개 정리군 및 2건 출판 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NeuromodulationLinearControlImpedance.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(16) and Eq. (14)/Eq. (6) errata",
+      "label_ko": "Eqs. (1)-(16) 및 Eq. (14)·Eq. (6) 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/spiking-neuromodulation-linear-control-perspec-261108571/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 3e4678b4bccc)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global nonlinear limit-cycle and bursting-boundary neuromodulation control beyond local linearization",
+      "label_ko": "국소 선형화를 넘어선 전역 비선형 극한주기 및 버스팅 경계 신경조절 제어 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open neuromodulation control problem from Forni and Sepulchre (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2611.08571",
+    "upstream_url": "https://arxiv.org/abs/2611.08571",
+    "note": "Original BioProblems formalization and verbatim audit of Forni and Sepulchre (2026, arXiv:2611.08571, root_V5_arxiv.tex); formally proves the FHN closed-loop reduction, Connor-Stevens differential gain signs, and two published errata in Eq. (14) (omitted g_A a_inf^3 b_inf term) and Eqs. (2),(6) (silently dropped membrane capacitance C)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

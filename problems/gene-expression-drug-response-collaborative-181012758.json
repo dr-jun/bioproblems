@@ -1,0 +1,108 @@
+{
+  "id": "gene-expression-drug-response-collaborative-181012758",
+  "title": "From Gene Expression to Drug Response: A Collaborative Filtering Approach",
+  "title_ko": "[AI 신약개발·약물유전체학] 유전자 발현-약물 반응 협업 필터링(CF) 결합 행렬 분해: 블록 프로베니우스 등가성, 피타고라스 분해 기반 교대최소제곱(ALS) 절편·가중치 전역 최적성 및 잠재공간 척도 게이지 불변성(Eqs. 5-16)",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "genomics"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Cheng Qian, Nicholas D. Sidiropoulos, Magda Amiridi & Amin Emad (2018), From Gene Expression to Drug Response: A Collaborative Filtering Approach, arXiv:1810.12758",
+    "authors": [
+      "Cheng Qian",
+      "Nicholas D. Sidiropoulos",
+      "Magda Amiridi",
+      "Amin Emad"
+    ],
+    "year": 2018,
+    "doi": null,
+    "arxiv": "1810.12758",
+    "url": "https://arxiv.org/abs/1810.12758",
+    "target_ref": "arXiv:1810.12758 · Eqs. (5)-(16)"
+  },
+  "biological_context": "Predicting cancer cell-line drug sensitivity from high-dimensional basal gene expression profiles suffers from severe p >> n dimensionality (thousands of genes versus hundreds of cell lines). Qian, Sidiropoulos, Amiridi, and Emad (2018, arXiv:1810.12758) couple low-rank collaborative filtering matrix factorization of the cell-by-gene matrix G with linear drug-response regression in the shared latent space via alternating least squares (Eqs. 5-16).",
+  "biological_context_ko": "고차원 기저 유전자 발현 프로파일로부터 암세포주의 약물 감수성을 예측하는 약물유전체학 문제는 유전자 수 대비 세포주 표본 수가 극히 적은 고차원 소표본(p >> n) 난제에 직면합니다. Qian 등(2018, arXiv:1810.12758)은 세포주-유전자 발현 행렬 G의 저계수 협업 필터링 분해와 공유 잠재공간에서의 약물 반응 선형 회귀를 결합한 교대최소제곱(ALS) 정식화(Eqs. 5-16)를 제시했습니다.",
+  "mathematical_statement": "For the joint collaborative-filtering pharmacogenomics objective of Qian, Sidiropoulos, Amiridi, and Emad (2018, arXiv:1810.12758, Eqs. 5-16): (1) **Exact Block-Matrix Frobenius Stacking Equivalence (`Eqs. 5-6`)**: prove for `rho >= 0` that `||G - A B^T - 1 beta^T||_F^2 + rho ||A w - r + e 1||_2^2` equals the single block-stacked residual norm combining `G - 1 beta^T` and `sqrt(rho)(r - e 1)` against `[B; sqrt(rho) w^T]`; (2) **Exact Global Optimality of ALS Intercept `e*` (`Eq. 12`)**: prove exact Pythagorean decomposition `drugRespLoss(e) = drugRespLoss(e*) + M (e - e*)^2` for `e* = (1/M) sum_m (r_m - (A w)_m)`, yielding global optimality over all `e in R`; (3) **Zero-Mean Residual Centering & Constant Shift Invariance (`Eq. 12`)**: prove `optIntercept(r + c 1) = optIntercept(r) + c` and exact invariance `drugRespLoss(r + c 1, e + c) = drugRespLoss(r, e)`; (4) **Exact Normal-Equation Optimality of `w*` (`Eq. 11`)**: prove whenever `A^T (A w* - r + e 1) = 0` that `drugRespLoss(w) = drugRespLoss(w*) + ||A (w - w*)||_2^2 >= drugRespLoss(w*)` (certifying monotonic ALS descent); (5) **Latent-Space Scaling Gauge Invariance & Clean-Algebra Audit**: prove exact objective invariance under `(A, B, w) -> (c A, c^{-1} B, c^{-1} w)` for every nonzero `c`, confirming algebraic consistency across Eqs. (5)-(16).",
+  "equations": [
+    "J(A, B, beta, w, e) = ||G - A B^T - 1 beta^T||_F^2 + rho ||A w - r + e 1||_2^2   (Eqs. 5-6)",
+    "||A w - r + e 1||_2^2 = ||A w - r + e* 1||_2^2 + M (e - e*)^2,   e* = (1/M) sum_m (r_m - (A w)_m)   (Eq. 12)",
+    "A^T (A w* - r + e 1) = 0  ==>  ||A w - r + e 1||_2^2 = ||A w* - r + e 1||_2^2 + ||A (w - w*)||_2^2   (Eq. 11)",
+    "J(c A, c^{-1} B, beta, c^{-1} w, e) = J(A, B, beta, w, e)  for all c != 0"
+  ],
+  "open_question": "Establishing non-asymptotic sample-complexity recovery guarantees and global non-convex convergence of joint collaborative-filtering ALS under high-dimensional p >> n missingness and biological batch effects remains open.",
+  "open_question_ko": "고차원 소표본(p >> n) 결측 구조와 생물학적 배치 효과가 존재하는 실제 약물유전체 코호트에서 결합 협업 필터링 ALS의 비점근적 표본 복잡도 복원 보장과 비볼록 전역 수렴 조건을 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 joint collaborative-filtering ALS optimality and gauge-invariance suites (`nonvacuous`, exact Pythagorean decompositions for `e*` and `w*`, clean-algebra audit) in Lean 4 and SymPy+NumPy (`71156a7ee3e7`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CollaborativeFilteringDrugResponse.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CollaborativeFilteringDrugResponse.lean"
+    ],
+    "certificate_script": "certificates/gene-expression-drug-response-collaborative-181012758/verify.py",
+    "certificate_json": "certificates/gene-expression-drug-response-collaborative-181012758/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Collaborative filtering gene-expression drug response: Frobenius stacking, ALS Pythagorean optimality & scaling gauge invariance",
+      "label_ko": "유전자 발현-약물 반응 협업 필터링: 프로베니우스 적층 등가성, ALS 피타고라스 최적성 및 척도 게이지 불변성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:1810.12758 (Eqs. 5-16) are formally proved in Lean 4 and verified in SymPy+NumPy; non-convex global recovery bounds under p >> n missingness remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 collaborative-filtering ALS suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "협업 필터링 ALS 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CollaborativeFilteringDrugResponse.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (5)-(16) stacking, ALS optimality and gauge invariance",
+      "label_ko": "Eqs. (5)-(16) 블록 적층, ALS 전역 최적성 및 게이지 불변성 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/gene-expression-drug-response-collaborative-181012758/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 71156a7ee3e7)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global non-convex recovery guarantees for pharmacogenomic collaborative filtering under p >> n missingness",
+      "label_ko": "p >> n 결측 약물유전체 데이터에서 비볼록 결합 행렬 분해의 전역 복원 보장 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open statistical-learning pharmacogenomics problem from Qian et al. (2018)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1810.12758",
+    "upstream_url": "https://arxiv.org/abs/1810.12758",
+    "note": "Original BioProblems formalization and clean-algebra audit of Qian, Sidiropoulos, Amiridi, and Emad (2018, arXiv:1810.12758, Eqs. 5-16); proves block-Frobenius stacking, orthogonal Pythagorean global optimality of e* and w*, and continuous latent-space scaling gauge invariance."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

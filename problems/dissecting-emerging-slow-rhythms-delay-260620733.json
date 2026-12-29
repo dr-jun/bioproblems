@@ -1,0 +1,108 @@
+{
+  "id": "dissecting-emerging-slow-rhythms-delay-260620733",
+  "title": "Dissecting emerging slow rhythms in delay-coupled neural oscillators",
+  "title_ko": "[뇌과학·지연결합 신경진동기] 억제성 지연결합 신경 진동기 고리의 저주파 창발 동역학: 동위상·스플레이 평형 불변성(Eq. 6), FHN 시냅스 경계(Eqs. 8-9), Morris-Lecar 단봉 시정수(Eq. 12), MPR 평균장 평형(Eq. 15) 및 Eq. (11) 첨자 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Xinxin Qie, Matteo Martin, Shenquan Liu & Morten Gram Pedersen (2026), Dissecting emerging slow rhythms in delay-coupled neural oscillators, arXiv:2606.20733",
+    "authors": [
+      "Xinxin Qie",
+      "Matteo Martin",
+      "Shenquan Liu",
+      "Morten Gram Pedersen"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2606.20733",
+    "url": "https://arxiv.org/abs/2606.20733",
+    "target_ref": "arXiv:2606.20733 (ex_article.tex) · Eqs. (6)-(15)"
+  },
+  "biological_context": "Synaptic transmission delays in inhibitory neural rings induce effective slow-fast phase-difference dynamics that generate emergent low-frequency modulations independent of intrinsic cellular slow currents. Qie, Martin, Liu, and Pedersen (2026, arXiv:2606.20733) establish this generic mechanism across ring phase models, FitzHugh-Nagumo, Morris-Lecar, and three-population Montbrio-Pazo-Roxin mean-field circuits (Eqs. 6-15).",
+  "biological_context_ko": "억제성 신경 고리 회로의 시냅스 전달 지연은 세포 내 고유 저속 이온 전류 없이도 위상차 동역학에 유효 완속-급속 구조를 유도하여 저주파 변조 리듬을 창발시킵니다. Qie 등(2026, arXiv:2606.20733)은 고리 위상 모형, FitzHugh-Nagumo, Morris-Lecar 및 3-집단 Montbrio-Pazo-Roxin 평균장 회로(Eqs. 6-15) 전반에서 이 보편적 기전을 규명했습니다.",
+  "mathematical_statement": "For the delay-coupled inhibitory neural oscillator framework of Qie, Martin, Liu, and Pedersen (2026, arXiv:2606.20733, ex_article.tex, Eqs. 6-15): (1) **Ring Phase-Difference In-Phase & Splay Equilibria (`Eq. 6`)**: prove that both in-phase synchronization (`Delta_{1j} = 0`) and uniform splay states (`d_{12} = d, d_{1N} = -d`) are exact equilibria of `ringPhaseDiffDot` for arbitrary coupling `H`, gain `g`, and delay `eta`; (2) **FHN Sigmoidal Synaptic Coupling Bounds & Reversal Sign (`Eqs. 8-9`)**: prove `fhnSynGamma in (0, 1)`, strict monotonicity in presynaptic voltage, and exact reversal-potential sign transition `v_j < v_rev -> g_FHN > 0`, `v_j > v_rev -> g_FHN < 0`; (3) **Morris-Lecar Hyperbolic Gating & Unimodal Time Constant (`Eq. 12`)**: prove `mlGate in (0, 1)`, `tau_w(V) = 1 / cosh((V - V_w) / (2 s_w)) in (0, 1]`, reflection symmetry around `V_w`, and exact peak `tau_w(V_w) = 1`; (4) **MPR 3-Population Mean-Field Equilibrium (`Eq. 15`)**: prove `mprRDot = 0 <-> v = -Delta / (2 tau_m pi r) < 0` for positive parameters; (5) **Verbatim Audit of `Eq. (11)` Subscript Mismatch**: audit printed `I_K(V_i, w_j) = g_K w_j (V_j - E_K)` where LHS argument `V_i` conflicts with RHS `V_j`, proving exact discrepancy `g_K w_j (V_i - V_j) != 0` whenever `g_K, w_j > 0` and `V_i != V_j`.",
+  "equations": [
+    "ringPhaseDiffDot(g, eta, H; 0,0,0,0,0) = 0,   ringPhaseDiffDot(g, eta, H; d,-d,0,d,2d) = 0   (Eq. 6)",
+    "Gamma(v) = 1 / (1 + exp(-100 (v - v_th))) in (0, 1),   g_FHN = Gamma(v_i)(v_rev - v_j)   (Eqs. 8-9)",
+    "tau_w(V) = 1 / cosh((V - V_w) / (2 s_w)) in (0, 1],   tau_w(V_w) = 1   (Eq. 12)",
+    "r_dot = 0 <=> v = -Delta / (2 tau_m pi r) < 0 (Eq. 15);   Eq. (11) erratum: I_K(V_i, w_j) prints V_j instead of V_i"
+  ],
+  "open_question": "Analytically predicting the exact critical delay threshold and slow modulation period of delay-induced canard/slow-fast bursting envelopes across heterogeneous network sizes N remains open.",
+  "open_question_ko": "비균질 네트워크 크기 N 전반에서 시냅스 지연으로 유도되는 완속-급속 변조 리듬의 정확한 임계 지연 문턱값과 저주파 변조 주기를 해석적으로 예측하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 delay-coupled oscillator invariance, synaptic/Morris-Lecar gating, MPR equilibrium, and verbatim Eq. (11) subscript-mismatch audit suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`137533225774`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DelayCoupledSlowRhythmOscillators.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DelayCoupledSlowRhythmOscillators.lean"
+    ],
+    "certificate_script": "certificates/dissecting-emerging-slow-rhythms-delay-260620733/verify.py",
+    "certificate_json": "certificates/dissecting-emerging-slow-rhythms-delay-260620733/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Delay-coupled inhibitory neural oscillators: in-phase/splay equilibria, FHN/Morris-Lecar/MPR analysis & verbatim Eq. (11) subscript audit",
+      "label_ko": "지연결합 억제성 신경 진동기: 동위상·스플레이 평형, FHN·Morris-Lecar·MPR 해석 및 Eq. (11) 첨자 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and Eq. (11) subscript-mismatch audit from arXiv:2606.20733 (ex_article.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; analytical slow-envelope period formulas across general N remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 delay-coupled oscillator suites and Eq. (11) erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "지연결합 신경 진동기 5개 정리군 및 Eq. (11) 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DelayCoupledSlowRhythmOscillators.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (6)-(15) and Eq. (11) V_i/V_j subscript mismatch",
+      "label_ko": "Eqs. (6)-(15) 및 Eq. (11) V_i/V_j 첨자 불일치 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/dissecting-emerging-slow-rhythms-delay-260620733/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 137533225774)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical critical delay and slow modulation period bounds for heterogeneous delay-coupled rings",
+      "label_ko": "비균질 지연결합 신경 고리의 임계 지연 문턱 및 저주파 변조 주기 해석 공식",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open delay-differential neurodynamics problem from Qie et al. (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2606.20733",
+    "upstream_url": "https://arxiv.org/abs/2606.20733",
+    "note": "Original BioProblems formalization and verbatim audit of Qie, Martin, Liu, and Pedersen (2026, arXiv:2606.20733, ex_article.tex); proves in-phase/splay ring equilibria, FHN/Morris-Lecar/MPR identities, and audits Eq. (11) printing I_K(V_i, w_j) = g_K w_j (V_j - E_K) with mismatched voltage subscript."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
