@@ -1,0 +1,109 @@
+{
+  "id": "backpropagation-infinitesimal-inference-limit-220602629",
+  "title": "Backpropagation at the Infinitesimal Inference Limit of Energy-Based Models: Unifying Predictive Coding, Equilibrium Propagation, and Contrastive Hebbian Learning",
+  "title_ko": "[뇌과학·생물학적 신용할당] 에너지 기반 모델(EBM) 무한소 추론 극한에서의 오차 역전파 통합(PC·EP·CHL): 이차 평형전파 극한, 1-단계 예측오차 연쇄, 대조 헤브 가중치 기울기 및 L376·L135·L305 출판 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Beren Millidge, Yuhang Song, Tommaso Salvatori, Thomas Lukasiewicz & Rafal Bogacz (2022), Backpropagation at the Infinitesimal Inference Limit of Energy-Based Models: Unifying Predictive Coding, Equilibrium Propagation, and Contrastive Hebbian Learning, arXiv:2206.02629",
+    "authors": [
+      "Beren Millidge",
+      "Yuhang Song",
+      "Tommaso Salvatori",
+      "Thomas Lukasiewicz",
+      "Rafal Bogacz"
+    ],
+    "year": 2022,
+    "doi": null,
+    "arxiv": "2206.02629",
+    "url": "https://arxiv.org/abs/2206.02629",
+    "target_ref": "arXiv:2206.02629 (main.tex) · Eqs. (EBM_dynamics)-(L376)"
+  },
+  "biological_context": "Understanding how biological cortical circuits perform deep credit assignment using purely local synaptic plasticity rules is a central problem in computational neuroscience. Millidge, Song, Salvatori, Lukasiewicz, and Bogacz (2022, arXiv:2206.02629) unify Predictive Coding (PC), Equilibrium Propagation (EP), and Contrastive Hebbian Learning (CHL) as instances of energy-based models `E = I + lambda L` whose synaptic weight updates converge to exact backpropagation in the infinitesimal inference limit.",
+  "biological_context_ko": "대뇌 피질 회로가 국소 시냅스 가소성 규칙만으로 심층 신경망의 신용 할당(credit assignment)을 수행하는 기전은 계산신경과학의 핵심 난제입니다. Millidge 등(2022, arXiv:2206.02629)은 예측부호화(PC), 평형전파(EP), 대조 헤브 학습(CHL)을 에너지 분해 `E = I + lambda L`의 무한소 추론 극한에서 오차 역전파와 일치하는 단일 에너지 기반 모델(EBM) 프레임워크로 통합했습니다.",
+  "mathematical_statement": "For the unified energy-based biological credit-assignment theory of Millidge, Song, Salvatori, Lukasiewicz, and Bogacz (2022, arXiv:2206.02629, main.tex): (1) **Energy Decomposition Clamped Dynamics & Infinitesimal Bias (`L186, L195, L243`)**: prove exact clamped velocity `-lambda dL/dx` at free-phase equilibrium `dI/dx = 0`, exact EP finite-difference recovery `dL/dW` at zero inference shift `delta_x = 0`, and exact linear bias `H delta_x / lambda`; (2) **Exact Quadratic Equilibrium Propagation Closed Form & `lambda -> 0` Limit (`L175, L289`)**: prove global optimality of `x*(lambda) = (a W + lambda y) / (a + lambda)` and exact finite-difference weight update `(a / (a + lambda)) (W - y)` converging to true backpropagation gradient `W - y` as `lambda -> 0`; (3) **First-Step Prediction-Error Backprop Chain (`L225-L231`)**: prove single-step cancellation `x_l^{t+1} - xBar_l = eps_{l+1}^t df_l` and exact multi-layer chain product telescoping; (4) **Contrastive Hebbian Learning Bilinear Weight Gradient (`L151, L159`)**: prove exact entrywise variation `Delta E_CHL = delta * x_p * x_q`, certifying `Delta W_CHL = -(xTilde xTilde^T - xBar xBar^T)`; (5) **Verbatim Published Errata (`L376`, `L135/L140`, `L305`)**: prove that Appendix `L376` prints `(x . y) / (||x||^2 ||y||^2)` (breaking scale invariance as `c^{-1}` and giving `1/4 != 1` for `x = y = (2)`), `L135` omits factor `1/2` vs `L140` (`d(eps^2)/deps = 2 eps != eps`), and `L305` prints linear `lambda eps_L` which is unbounded below for every `lambda > 0`.",
+  "equations": [
+    "E = I + lambda L;   (dE^lam/dW(x*) - dE^0/dW(xBar)) / lam - dL/dW = H delta_x / lam   (L186, L243)",
+    "(quadGradW(x*(lam)) - quadGradW(x*(0))) / lam = (a / (a + lam)) (W - y)  -->  W - y   (lam -> 0)",
+    "E_CHL(x, W + delta E_{pq}) - E_CHL(x, W) = delta * x_p * x_q   (L151, L159)",
+    "Verbatim errata: L376 (x.y)/(||x||^2 ||y||^2) scales as c^{-1} (1/4 != 1); L135 omits 1/2; L305 linear lam eps_L unbounded below"
+  ],
+  "open_question": "Establishing non-asymptotic finite-step convergence and noise-robustness guarantees for deep nonlinear cortical predictive coding and equilibrium propagation without weight-transport symmetry remains open.",
+  "open_question_ko": "가중치 대칭성 가정 없이 심층 비선형 피질 예측부호화와 평형전파의 유한 단계 비점근 수렴성 및 시냅스 잡음 강건성을 보장하는 이론은 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 unified EBM credit-assignment suites and three verbatim published errata in L376, L135/L140, and L305 (`nonvacuous`) in Lean 4 and SymPy+NumPy (`7545c84abcd9`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/InfinitesimalInferenceEnergyBackprop.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/InfinitesimalInferenceEnergyBackprop.lean"
+    ],
+    "certificate_script": "certificates/backpropagation-infinitesimal-inference-limit-220602629/verify.py",
+    "certificate_json": "certificates/backpropagation-infinitesimal-inference-limit-220602629/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Infinitesimal-inference EBM backprop unification (PC/EP/CHL) & verbatim L376/L135/L305 errata audit",
+      "label_ko": "무한소 추론 EBM 역전파 통합(PC·EP·CHL) 및 L376·L135·L305 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 3 verbatim published errata from arXiv:2206.02629 (main.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; asymmetric deep nonlinear convergence remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 unified EBM credit-assignment suites and 3 errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "통합 EBM 신용할당 5개 정리군 및 3건 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/InfinitesimalInferenceEnergyBackprop.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of quadratic EP limit, CHL weight gradient, and L376/L135/L305 errata",
+      "label_ko": "이차 EP 극한, CHL 가중치 기울기 및 L376·L135·L305 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/backpropagation-infinitesimal-inference-limit-220602629/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 7545c84abcd9)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-step asymmetric convergence guarantees for biologically plausible deep energy-based credit assignment",
+      "label_ko": "가중치 비대칭 심층 에너지 기반 생물학적 신용할당의 유한 단계 수렴 보장 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open biological credit-assignment problem from Millidge et al. (2022)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2206.02629",
+    "upstream_url": "https://arxiv.org/abs/2206.02629",
+    "note": "Original BioProblems formalization and verbatim audit of Millidge, Song, Salvatori, Lukasiewicz, and Bogacz (2022, arXiv:2206.02629, main.tex); proves exact quadratic EP limit, CHL bilinear gradients, and audits three published errata in L376, L135/L140, and L305."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

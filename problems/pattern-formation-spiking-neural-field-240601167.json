@@ -1,0 +1,106 @@
+{
+  "id": "pattern-formation-spiking-neural-field-240601167",
+  "title": "Pattern Formation in a Spiking Neural-Field of Renewal Neurons",
+  "title_ko": "[뇌과학·스파이킹 신경장] 갱신(Renewal) 스파이킹 신경장의 튜링 패턴 형성: 비동기 정상상태, 지수 시냅스 필터, 포아송 극한 Wilson-Cowan 정확 인수분해 및 L629/L369 특성방정식 부호 반전·L1365 지수 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 84,
+  "source": {
+    "citation": "Gregory Dumont & Carmen Oana Tarniceriu (2024), Pattern Formation in a Spiking Neural-Field of Renewal Neurons, arXiv:2406.01167",
+    "authors": [
+      "Gregory Dumont",
+      "Carmen Oana Tarniceriu"
+    ],
+    "year": 2024,
+    "doi": null,
+    "arxiv": "2406.01167",
+    "url": "https://arxiv.org/abs/2406.01167",
+    "target_ref": "arXiv:2406.01167 (Pattern_arxiv.tex) · Eqs. (ss), (SFR), (CE), (tildeq1)"
+  },
+  "biological_context": "Spontaneous spatial activity patterns such as cortical bumps, stripes, and visual hallucinations emerge via Turing instabilities in spatially extended spiking neural networks with refractory dynamics. Dumont and Tarniceriu (2024, arXiv:2406.01167) derive an age-structured refractory-density PDE for renewal neurons on the n-torus and linearize around the asynchronous state to obtain a spectral characteristic equation governing Turing pattern onset.",
+  "biological_context_ko": "피질 국소 활성 범프(bump)와 줄무늬 같은 자발적 공간 신경 패턴은 불응기를 갖는 공간 확장 스파이킹 신경망의 튜링(Turing) 불안정성에서 창발합니다. Dumont와 Tarniceriu(2024, arXiv:2406.01167)는 n-토러스 위 갱신 뉴런 집단의 연령구조 불응밀도 편미분방정식을 유도하고 비동기 정상상태 근방 선형화로 튜링 패턴 임계 특성방정식을 도출했습니다.",
+  "mathematical_statement": "For the age-structured renewal spiking neural-field PDE of Dumont and Tarniceriu (2024, arXiv:2406.01167, Pattern_arxiv.tex): (1) **Asynchronous Renewal Steady-State & Torus Scaling (`Eqs. ss, SFR`)**: prove for constant hazard `mu > 0` that `A_inf = mu / (2 pi)^n > 0` solves `((2 pi)^n A_inf)^{-1} = 1 / mu` with normalized spatial density `1 / (2 pi)^n`; (2) **Exponential Synaptic Filter Laplace Transform (`L608, L633`)**: prove `kappa_0 = 1`, `kappa_lam in (0, 1]` for `tau > 0, lam >= 0`, and strict monotonicity in `lam`; (3) **Exact Wilson-Cowan Factorization of the True Poisson Characteristic Equation**: retaining the minus sign of `L600` (`d/dr q_1 = -(S + lam) q_1 - Jhat A_1 S' q_inf kappa_lam`), prove exact factorization `C_true(lam, k) = (lam / (S + lam)) * (1 - Jhat kappa_lam S' qTot)`, giving exact zero mode `C_true(0, k) = 0` and exact Wilson-Cowan dispersion `1 + tau lam = Jhat S' qTot` for `lam != 0`; (4) **Verbatim Sign Erratum in `L629 / L369`**: prove that flipping the minus sign in `L600` to `+` in `L629` propagates into printed `C_printed(lam, k)` (`L368-L369, L655-L656`), differing from `C_true` by `-2 Jhat kappa_lam S' qTot S / (S + lam)` and evaluating to `-2 Jhat S' qTot < 0` at `lam = 0` (falsely predicting zero-threshold instability); (5) **Verbatim Exponent Erratum in `L1365`**: prove that printed `f_1(A) = (2 pi A)^{-n}` differs from correct `f_2(A) = (A (2 pi)^n)^{-1}` (`L549`) by factor `A^{-(n-1)}` for all `n >= 2, A != 1`.",
+  "equations": [
+    "A_inf = mu / (2 pi)^n,   kappa_lam = 1 / (1 + tau lam) in (0, 1]",
+    "C_true(lam, k) = (lam / (S + lam)) * (1 - Jhat(k) kappa_lam S' q_tot) = 0  <=>  1 + tau lam = Jhat(k) S' q_tot  (lam != 0)",
+    "Verbatim erratum L629/L369: C_printed - C_true = -2 Jhat kappa_lam S' q_tot S / (S + lam),  C_printed(0, k) = -2 Jhat S' q_tot < 0",
+    "Verbatim erratum L1365: printed (2 pi A)^{-n} = (A (2 pi)^n)^{-1} / A^{n-1}  (disagrees for n >= 2, A != 1)"
+  ],
+  "open_question": "Establishing nonlinear weakly-nonlinear amplitude equations and multi-dimensional pattern selection (stripes versus hexagons) for non-Poisson refractory renewal kernels beyond linear Turing onset remains open.",
+  "open_question_ko": "선형 튜링 분기 임계를 넘어 비포아송 불응 갱신 커널을 갖는 다차원 스파이킹 신경장에서 약비선형 진폭 방정식과 줄무늬·육각 패턴 선택 조건을 해석적으로 유도하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 renewal neural-field steady-state, exact Poisson Wilson-Cowan factorization, and verbatim L629/L369 sign-flip plus L1365 exponent errata suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`91ebfcfae2bf`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RenewalSpikingNeuralFieldPatterns.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RenewalSpikingNeuralFieldPatterns.lean"
+    ],
+    "certificate_script": "certificates/pattern-formation-spiking-neural-field-240601167/verify.py",
+    "certificate_json": "certificates/pattern-formation-spiking-neural-field-240601167/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Renewal spiking neural-field patterns: Poisson Wilson-Cowan factorization & verbatim L629/L369 sign-flip and L1365 exponent errata",
+      "label_ko": "갱신 스파이킹 신경장 패턴: 포아송 Wilson-Cowan 인수분해 및 L629/L369 부호 반전·L1365 지수 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 verbatim published errata from arXiv:2406.01167 (Pattern_arxiv.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; nonlinear 2D pattern selection remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 renewal neural-field suites and both errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "갱신 스파이킹 신경장 5개 정리군 및 2건 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RenewalSpikingNeuralFieldPatterns.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Poisson Wilson-Cowan reduction and L629/L369/L1365 errata",
+      "label_ko": "포아송 Wilson-Cowan 축약 및 L629·L369·L1365 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/pattern-formation-spiking-neural-field-240601167/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 91ebfcfae2bf)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Weakly-nonlinear Turing pattern selection (stripes vs hexagons) for non-Poisson refractory renewal fields",
+      "label_ko": "비포아송 불응 갱신 신경장의 약비선형 튜링 패턴 선택(줄무늬 대 육각 격자) 해석",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open spiking neural-field bifurcation problem from Dumont and Tarniceriu (2024)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2406.01167",
+    "upstream_url": "https://arxiv.org/abs/2406.01167",
+    "note": "Original BioProblems formalization and verbatim audit of Dumont and Tarniceriu (2024, arXiv:2406.01167, Pattern_arxiv.tex); proves the exact Wilson-Cowan factorization under the true minus sign from L600 and audits both the sign flip in L629/L369 and the exponent error in L1365."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

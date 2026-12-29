@@ -1,0 +1,113 @@
+{
+  "id": "potentials-mean-force-protein-structure-10084006",
+  "title": "Potentials of Mean Force for Protein Structure Prediction Vindicated, Formalized and Generalized",
+  "title_ko": "[AI 신약개발·단백질 구조 에너지] 단백질 구조·결합 예측을 위한 평균힘 포텐셜(PMF)의 베이즈 참조비 정식화: 볼츠만 가법 자유에너지, 정확한 주변분포 복원·정규화, 1-단계 반복 고정점, Metropolis-Hastings 상세균형 및 KL-발산 I-사영 최적성",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 72,
+  "source": {
+    "citation": "Thomas Hamelryck, Mikael Borg, Martin Paluszewski, Jonas Paulsen, Jes Frellsen, Christian Andreetta, Wouter Boomsma, Sandro Bottaro & Jesper Ferkinghoff-Borg (2010), Potentials of Mean Force for Protein Structure Prediction Vindicated, Formalized and Generalized, PLoS ONE 5(11):e13714 (DOI:10.1371/journal.pone.0013714), arXiv:1008.4006",
+    "authors": [
+      "Thomas Hamelryck",
+      "Mikael Borg",
+      "Martin Paluszewski",
+      "Jonas Paulsen",
+      "Jes Frellsen",
+      "Christian Andreetta",
+      "Wouter Boomsma",
+      "Sandro Bottaro",
+      "Jesper Ferkinghoff-Borg"
+    ],
+    "year": 2010,
+    "doi": "10.1371/journal.pone.0013714",
+    "arxiv": "1008.4006",
+    "url": "https://arxiv.org/abs/1008.4006",
+    "target_ref": "arXiv:1008.4006 (ratio_final_bib.tex) · Eqs. (eq:classic)-(eq:MHratio)"
+  },
+  "biological_context": "Knowledge-based statistical potentials (potentials of mean force, PMFs) underpin structure-based drug design, protein-ligand scoring functions, and de novo fold prediction by converting empirical inter-atomic distance statistics into conformational energies. Hamelryck et al. (2010, PLoS ONE 5(11):e13714, arXiv:1008.4006) establish a rigorous Bayesian reference-state justification `P(X) = (P(Y(X)) / Q_R(Y(X))) Q(X)` generalizing PMFs to arbitrary structural observables and Metropolis-Hastings conformational sampling.",
+  "biological_context_ko": "지식 기반 통계 포텐셜(평균힘 포텐셜, PMF)은 경험적 원자간 거리 분포를 입체구조 에너지로 변환하여 구조 기반 신약 설계, 단백질-리간드 점수 함수 및 단백질 접힘 예측의 핵심 토대를 이룹니다. Hamelryck 등(2010, PLoS ONE 5(11):e13714, arXiv:1008.4006)은 임의의 구조 관측량과 Metropolis-Hastings 샘플링으로 일반화되는 엄밀한 베이즈 참조상태 비 `P(X) = (P(Y(X)) / Q_R(Y(X))) Q(X)` 정식화를 제시했습니다.",
+  "mathematical_statement": "For the generalized Bayesian reference-state PMF theory of Hamelryck et al. (2010, PLoS ONE 5(11):e13714, arXiv:1008.4006, ratio_final_bib.tex): (1) **Boltzmann PMF Additive Free Energy & Partition Offset Invariance (`Eqs. eq:classic-eq:sippl`)**: prove exact cancellation of `-kT ln(Z / Z_R)` in energy differences `Delta F(r_1) - Delta F(r_2)` and exact log-product identity `-kT sum_i ln(r_i) = -kT ln(prod_i r_i)`; (2) **Bayes Reference-Ratio Exact Marginal Recovery & Normalization (`Eqs. eq:ratio, eq:BH`)**: prove for any finite conformation space `Fin N`, observable map `Y : Fin N -> Fin M`, and prior `Q` with positive reference marginal `Q_R(y) = sum_{Y(x)=y} Q(x)` that `P_PMF(x) = (P(Y(x)) / Q_R(Y(x))) Q(x)` recovers every target marginal `P(y)` identically and sums to `1`; (3) **One-Step Iterative PMF Convergence & Fixed Point (`Eq. eq:hbond_iterative`)**: prove a single multiplicative reference update recovers `P(h)` exactly and leaves `P_i` invariant iff `P_{R,i} = P`; (4) **Metropolis-Hastings Proposal Cancellation & Detailed Balance (`Eqs. eq:MetHas, eq:MHratio`)**: prove exact cancellation of `Q(X), Q(X')` leaving acceptance ratio `(P(Y')/P(Y)) (Q_R(Y)/Q_R(Y'))` and exact detailed balance; (5) **Exact KL-Divergence Pythagorean I-Projection Optimality**: prove `KL(R || Q) = KL(R || P_PMF) + KL(P || Q_R)` for every positive distribution `R` sharing marginal `P`, establishing `P_PMF` as the unique minimum-KL I-projection of `Q`.",
+  "equations": [
+    "P_PMF(x) = (P(Y(x)) / Q_R(Y(x))) Q(x),   sum_{Y(x)=y} P_PMF(x) = P(y),   sum_x P_PMF(x) = 1   (Eq. eq:ratio)",
+    "r_MH = (((P(Y')/Q_R(Y')) Q(X')) / ((P(Y)/Q_R(Y)) Q(X))) * (Q(X)/Q(X')) = (P(Y')/P(Y)) * (Q_R(Y)/Q_R(Y'))   (Eq. eq:MHratio)",
+    "Pi(x) Q(x') min(1, r_MH(x -> x')) = Pi(x') Q(x) min(1, r_MH(x' -> x))",
+    "KL(R || Q) = KL(R || P_PMF) + KL(P || Q_R)   (exact I-projection Pythagorean theorem)"
+  ],
+  "open_question": "Constructing tractable, non-degenerate joint reference-state distributions `Q_R(Y_1, ..., Y_k)` when combining multiple correlated high-dimensional protein-ligand structural observables without factorized-independence bias remains open.",
+  "open_question_ko": "상관된 다중 고차원 단백질-리간드 구조 관측량들을 독립성 가정 편향 없이 결합할 때 계산 가능하고 비퇴화인 결합 참조상태 분포 `Q_R(Y_1, ..., Y_k)`를 구성하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 generalized PMF marginal-recovery, iterative fixed-point, Metropolis-Hastings detailed-balance, and KL I-projection Pythagorean suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`90a03a0806ea`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ProteinStructurePMFBayesReference.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ProteinStructurePMFBayesReference.lean"
+    ],
+    "certificate_script": "certificates/potentials-mean-force-protein-structure-10084006/verify.py",
+    "certificate_json": "certificates/potentials-mean-force-protein-structure-10084006/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Generalized Bayesian PMFs for protein structure: exact marginal recovery, MH detailed balance & KL I-projection optimality",
+      "label_ko": "단백질 구조 일반화 베이즈 PMF: 정확한 주변분포 복원, Metropolis-Hastings 상세균형 및 KL I-사영 최적성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:1008.4006 (ratio_final_bib.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; coupled multi-observable joint reference states remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 Bayesian reference-state PMF suites (5 solution_* theorems + nonvacuous)",
+      "label_ko": "베이즈 참조상태 PMF 5개 정리군 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ProteinStructurePMFBayesReference.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of marginal recovery, MH detailed balance, and KL Pythagorean identity",
+      "label_ko": "주변분포 복원, MH 상세균형 및 KL 피타고라스 항등식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/potentials-mean-force-protein-structure-10084006/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 90a03a0806ea)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-factorized joint reference-state estimation for correlated high-dimensional protein-ligand observables",
+      "label_ko": "상관된 고차원 단백질-리간드 구조 관측량의 비인수분해 결합 참조상태 추정",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open statistical-potential drug-design problem from Hamelryck et al. (2010)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1008.4006",
+    "upstream_url": "https://arxiv.org/abs/1008.4006",
+    "note": "Original BioProblems formalization and clean-algebra audit of Hamelryck et al. (2010, PLoS ONE 5(11):e13714, arXiv:1008.4006, ratio_final_bib.tex); proves exact marginal recovery, 1-step iterative fixed point, Metropolis-Hastings detailed balance, and the exact KL-divergence Pythagorean I-projection theorem."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
