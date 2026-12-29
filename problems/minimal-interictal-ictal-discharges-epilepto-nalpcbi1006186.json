@@ -1,0 +1,112 @@
+{
+  "id": "minimal-interictal-ictal-discharges-epilepto-nalpcbi1006186",
+  "title": "Minimal model of interictal and ictal discharges \"Epileptor-2\"",
+  "title_ko": "[뇌과학] 간질 발작간·발작기 방전 최소 생물물리 모형 'Epileptor-2': Na+/K+-ATPase 펌프 3:2 화학량론·단조성, 시냅스 자원 x^D 불변구간 및 포화 상계, 네른스트 전위·빠른 부계 (V, x^D) 분기·이력 기하학, 느린 이온 평형·경계충돌 임계치 및 원논문 5개 오류감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Anton V. Chizhov, Artyom V. Zefirov, Dmitry V. Amakhin, Elena Yu. Smirnova & Aleksey V. Zaitsev (2018), Minimal model of interictal and ictal discharges \"Epileptor-2\", PLoS Computational Biology 14(5):e1006186, doi:10.1371/journal.pcbi.1006186 (PMID:29851959, PMCID:PMC6005638)",
+    "authors": [
+      "Anton V. Chizhov",
+      "Artyom V. Zefirov",
+      "Dmitry V. Amakhin",
+      "Elena Yu. Smirnova",
+      "Aleksey V. Zaitsev"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pcbi.1006186",
+    "pmid": "29851959",
+    "pmcid": "PMC6005638",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006186",
+    "target_ref": "PLoS Comput. Biol. 14(5):e1006186 · PMID:29851959 · PMCID:PMC6005638 · Eqs. (1)-(10), (1')-(5'), (5''), (8'), Figs. 1-10"
+  },
+  "biological_context": "Epileptic seizures alternate between interictal discharges (IIDs, brief isolated spike bursts) and ictal discharges (IDs, sustained ~30 s clusters of IID-like short bursts separated by ~2 min silent intervals). Whereas the canonical Epileptor (Jirsa et al., 2014) describes seizure onset and offset through abstract fold/homoclinic state variables, Chizhov et al. (2018, PLoS Comput. Biol. 14(5):e1006186, DOI:10.1371/journal.pcbi.1006186, PMID:29851959, PMCID:PMC6005638) formulate Epileptor-2 as a minimal four-dimensional slow-fast biophysical population ODE system coupling extracellular potassium `[K]_o`, intracellular sodium `[Na]_i`, mean membrane depolarization `V`, and Tsodyks-Markram short-term synaptic depression resource `x^D`, driving a quadratic integrate-and-fire (QIF) observer neuron `U`. Validated against paired whole-cell and cell-attached recordings in a 4-AP high-K+ rat entorhinal cortex slice model, Epileptor-2 accounts for potassium-driven burst clustering and electrogenic Na+/K+-ATPase pump activation by accumulated `[Na]_i` that reverses `[K]_o` buildup and terminates seizures.",
+  "biological_context_ko": "뇌전증 발작은 짧은 독립 스파이크 군발인 발작간 방전(IID)과 약 30초 동안 IID 유사 단기 군발(SB)이 밀집하고 약 2분 간격으로 반복되는 발작기 방전(ID)을 오갑니다. 기존 Epileptor(Jirsa 등, 2014)가 추상 변수로 발작 전이를 기술한 반면, Chizhov 등(2018, PLoS Comput. Biol. 14(5):e1006186, DOI:10.1371/journal.pcbi.1006186, PMID:29851959, PMCID:PMC6005638)은 세포외 칼륨 `[K]_o`, 세포내 나트륨 `[Na]_i`, 평균 막 탈분극 `V`, Tsodyks-Markram 단기 시냅스 억압 자원 `x^D`의 4차원 느림-빠름 생물물리 상미분방정식계와 2차 적분-발화(QIF) 관찰자 뉴런 `U`를 결합한 Epileptor-2를 제시했습니다. 4-AP 고칼륨 쥐 내후각피질 절편의 쌍기록 패치클램프 실험과 비교하여, `[K]_o` 축적이 단기 군발의 군집화를 유도하고 축적된 `[Na]_i`가 Na+/K+-ATPase 펌프를 활성화해 `[K]_o`를 낮춤으로써 발작을 종결하는 기전을 설명했습니다.",
+  "mathematical_statement": "For the Epileptor-2 slow-fast biophysical ODE system and QIF observer neuron of Chizhov et al. (2018, PLoS Comput. Biol. 14(5):e1006186, PMC6005638, all 17 displayed equations Eqs. 1-10, 1'-5', 5'', 8'): (1) **Na+/K+-ATPase Pump Kinetics & 3:2 Electrogenic Stoichiometry (`Eqs. 1, 2, 8, 8'`)**: prove strict bounds `0 < I_pump(rho, [K]_o, [Na]_i) < rho`, half-activation symmetry `I_pump(rho, 3.5, 25) = rho / 4`, strict monotonicity in both `[K]_o` and `[Na]_i`, exact pump-elimination identity `3 d[K]_o/dt - 2 gamma d[Na]_i/dt`, spike stoichiometric mismatch `3 delta[K]_o - 2 gamma delta[Na]_i = -0.54 mM`, and maximal-flux asymmetry (`delta[K]_o nu_max = 2 < 4 = 2 gamma rho` vs `3 rho = 0.6 < 3 = delta[Na]_i nu_max`); (2) **Synaptic Resource Invariance `x^D in [0, 1]` & Steady-State Depletion (`Eqs. 4, 4', 5, 6`)**: prove inward-pointing boundary drift at `x^D = 0` (`1/tau_D > 0`) and `x^D = 1` (`-delta x^D nu <= 0`), exact strictly decreasing equilibrium `x^D_*(nu) = 1 / (1 + tau_D delta x^D nu) in (0, 1]`, exact excitatory-to-inhibitory balance flip at `nu = 50 Hz`, and exact AM-GM ceiling on steady-state recurrent synaptic drive `G_syn/g_L * nu * (x^D_*(nu) - 1/2) <= 375 - 250 sqrt(2) < 25 mV = V_th`; (3) **Nernst Potential, Fast-Subsystem `(V, x^D)` Geometry & QIF Observer (`Eqs. 3-7, 9-10`)**: prove `[K]_i`-cancellation and strict monotonicity of `V_K([K]_o) - V_K^0`, exact rectified hyperbolic-tangent identity `2/(1 + exp(-2x)) - 1 = tanh(x)`, uniqueness of the baseline equilibrium `(V = 0, x^D = 1)` at `[K]_o = 3 mM` together with downward shift of the U-shaped `V`-nullcline under elevated `[K]_o`, and the completed-square QIF rheobase law `u_rheo = g_U (U_2 - U_1)^2 / 4 = 40 pA`; (4) **Slow Ion Conservation, Peak-Lag Mechanism & Border-Collision Threshold (`Eqs. 1', 2', 5'', 8'`)**: prove the exact silent-branch (`[K]_o < 4.5 mM`) equilibrium line `[Na]_i = [Na]_i^0 - (3 tau_Na / (2 gamma tau_K)) ([K]_bath - [K]_o)`, exact ictal peak-lag identity on `d[K]_o/dt = 0` with positive spike coefficient `delta[Na]_i - 3 delta[K]_o / (2 gamma) = +0.027 mM` explaining why `[Na]_i` keeps rising after `[K]_o` peaks, global positive invariance of `[Na]_i in [9, 70] mM`, and IVT existence/bracketing of the silent-branch border-collision threshold `[Na]_i^* in (9.942, 9.943) mM`, `[K]_bath^crit in (6.40, 6.44) mM` (numerically `6.42016884 mM`); (5) **Verbatim Published Errata Audit (`PMC6005638.xml`)**: prove **Erratum 1** (Discussion claims 'no bifurcation occurs in the fast... system' / 'there are no bifurcations', yet for every `[K]_o in [8.5, 13] mM`—including the basic bath `8.5 mM` and Fig. 9A's `13 mM` dashed curve—the deterministic fast subsystem has at least 3 distinct equilibria `V_0 < 25 < V_1 < 29 < V_2 < 45` via a saddle-node at `[K]_o^SN = 5.2580 mM`, plus a Hopf bifurcation at `17.8929 mM` and a border collision past `V_th = 25 mV` before `[K]_o = 20 mM` inside the `[3, 22] mM` ramp), **Erratum 2** (`Eq. 1` + `Eq. 8` fail positive invariance of `[K]_o > 0` required by Nernst `Eq. 7`, giving `d[K]_o/dt < 0` at `[K]_o = 0` for normal bath `[Na]_i = 25 mM` and basic bath `[Na]_i = 40 mM`), **Erratum 3** (`Eq. 5''` polynomial evaluates to `-147 / 16000000000 = -9.1875e-9 Hz < 0` at `[K]_o = 4.5 mM`, causing a negative firing rate and jump discontinuity at the kink), **Erratum 4** (Results 'Ionic dynamics' claims a `1-2 mM` `[K]_o` jump yields 'about 1 mV according to Eq. 7', whereas `+1 mM` yields `Delta V_K > 6.65 mV` (`7.65 mV`, leak depolarization `3.83 mV`) from `3 mM` and `Delta V_K > 2.66 mV` (`2.96 mV`, leak `1.48 mV`) even from `8.5 mM`), and **Erratum 5** (omitted `g_L` underdetermines absolute current `u` into `Eq. 9` with `u_rheo = 40 pA`, Results compares voltage `V(t)` to current `V_th g_L`, Results prints `V_GABA = -50 mV` vs Fig. 8A `-51 mV`, alongside verbatim cross-reference `Eq 1` under `Eq 2` and Ref. `[36]` vs `[37]` calcium citation shift).",
+  "equations": [
+    "d[K]_o/dt = ([K]_bath - [K]_o)/tau_K - 2 gamma I_pump + delta[K]_o nu(t),   d[Na]_i/dt = ([Na]_i^0 - [Na]_i)/tau_Na - 3 I_pump + delta[Na]_i nu(t)",
+    "C dV/dt = -g_L V + g_{K,leak}(V_K - V_K^0) + G_syn nu(V)(x^D - 0.5) + sigma xi(t),   dx^D/dt = (1 - x^D)/tau_D - delta x^D x^D nu(V)",
+    "nu(V) = nu_max [2 / (1 + exp(-2(V - V_th)/k_nu)) - 1]_+ = nu_max max(0, tanh((V - V_th)/k_nu)),   V_K = 26.6 ln([K]_o / 130)",
+    "I_pump = rho / ((1 + exp(3.5 - [K]_o)) (1 + exp((25 - [Na]_i)/3))),   C_U dU/dt = g_U (U - U_1)(U - U_2) + u"
+  ],
+  "open_question": "Establishing rigorous stochastic large-deviations (Freidlin-Wentzell) escape rates and coherence-resonance mean inter-burst intervals for the non-smooth planar fast SDE (Eqs. 3'-5'), proving global orbital stability and uniqueness of the non-smooth border-collision limit cycle in the full 4D coupled stochastic slow-fast Epileptor-2 system, and extending the minimal ionic reduction to incorporate explicit intracellular chloride `[Cl]_i`, KCC2 reversal dynamics, and interneuron depolarization block remain open.",
+  "open_question_ko": "비평활 평면 빠른 확률미분방정식(Eqs. 3'-5')에 대한 엄밀한 Freidlin-Wentzell 대편차 탈출률과 결맞음 공명 평균 군발 간격을 해석적으로 유도하는 문제, 결합된 전체 4차원 확률 느림-빠름 Epileptor-2 계에서 비평활 경계충돌 극한주기의 대역적 궤도 안정성과 유일성을 증명하는 문제, 그리고 명시적 세포내 염소 `[Cl]_i`·KCC2 역전 동역학 및 개재뉴런 탈분극 차단을 포함한 최소 생물물리 확장 모형의 분기 분류는 미해결 과제로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified the complete basic parameter set (`nonvacuous`) in Lean 4 and SymPy+NumPy+SciPy (`52d2bc03412b`), including `I_pump(0.2, 3.5, 25) = 0.05 mM/s`, baseline equilibrium `(V = 0, x^D = 1)`, QIF rheobase `40 pA`, exact steady-state synaptic drive ceiling `375 - 250 sqrt(2) = 21.4466 mV < 25 mV`, exact border-collision `[K]_bath^crit = 6.42016884 mM`, and all 5 verbatim published errata from `PMC6005638.xml`."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/Epileptor2IctalDynamics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/Epileptor2IctalDynamics.lean"
+    ],
+    "certificate_script": "certificates/minimal-interictal-ictal-discharges-epilepto-nalpcbi1006186/verify.py",
+    "certificate_json": "certificates/minimal-interictal-ictal-discharges-epilepto-nalpcbi1006186/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Epileptor-2 slow-fast ictal/interictal dynamics: Na+/K+-ATPase 3:2 pump kinetics, synaptic depression x^D invariance, fast-subsystem (V, x^D) & QIF geometry, slow ion equilibria & border collision, and 5 verbatim published errata",
+      "label_ko": "Epileptor-2 느림-빠름 발작기·발작간 동역학: Na+/K+-ATPase 3:2 펌프 동역학, 시냅스 억압 x^D 불변성, 빠른 부계 (V, x^D) 및 QIF 기하학, 느린 이온 평형·경계충돌 및 원논문 5개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 deterministic/biophysical theorem suites and 5 verbatim published errata from PMC6005638.xml are formally proved in Lean 4 and certified in SymPy+NumPy+SciPy; stochastic escape-rate theory for the non-smooth SDE and global 4D stochastic slow-fast cycle stability remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 Epileptor-2 biophysical dynamics suites and 5 verbatim published errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 Epileptor-2 생물물리 동역학 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/Epileptor2IctalDynamics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy, NumPy and SciPy verification of all 5 Epileptor-2 suites, bifurcation thresholds, slow limit cycle, and 5 verbatim errata",
+      "label_ko": "5개 Epileptor-2 정리군, 분기 임계치, 느린 극한주기 및 5개 원논문 오류 SymPy·NumPy·SciPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/minimal-interictal-ictal-discharges-epilepto-nalpcbi1006186/verify.py",
+      "note": "Reproducible SymPy + NumPy + SciPy certificate (5/5 suites passed, sha256 prefix 52d2bc03412b)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Freidlin-Wentzell coherence-resonance burst rates for non-smooth fast SDE (Eqs. 3'-5'), global 4D stochastic slow-fast limit-cycle stability, and explicit [Cl]_i/KCC2 coupling",
+      "label_ko": "비평활 빠른 확률미분방정식(Eqs. 3'-5')의 Freidlin-Wentzell 결맞음 공명 군발률, 4차원 확률 느림-빠름 극한주기의 대역적 안정성 및 명시적 [Cl]_i/KCC2 결합",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open stochastic-dynamical and biophysical-modeling challenges arising from Chizhov et al. (2018)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC6005638",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6005638/",
+    "note": "Original BioProblems formalization and verbatim audit of Chizhov et al. (2018, PLoS Comput. Biol. 14(5):e1006186, PMC6005638.xml; note forward PLoS correction PMC6742227) documenting 5 verbatim published errata: (1) Discussion asserts 'no bifurcation occurs in the fast... system' / 'there are no bifurcations', whereas the deterministic fast subsystem undergoes a saddle-node bifurcation at [K]_o = 5.2580 mM (giving 3 equilibria throughout [K]_o in [8.5, 13] mM), a Hopf bifurcation at 17.8929 mM, and a border collision at 19.6546 mM inside the [3, 22] mM ramp; (2) Eq. 1 with Cressman pump Eq. 8 fails positive invariance of [K]_o > 0 at [K]_o = 0; (3) Eq. 5'' polynomial evaluates to -147/16000000000 = -9.1875e-9 Hz < 0 at [K]_o = 4.5 mM; (4) Results 'Ionic dynamics' estimates ~1 mV depolarization for a 1-2 mM [K]_o jump vs exact Nernst Eq. 7 shifts of 7.65 mV (3.83 mV leak-scaled) from 3 mM and 2.96 mV (1.48 mV) from 8.5 mM; (5) omitted g_L underdetermines current u entering QIF Eq. 9 (u_rheo = 40 pA), Results compares voltage V(t) to current V_th g_L, V_GABA is printed as -50 mV in text vs -51 mV in Fig. 8A, Eq. 2 text cites Eq. 1 instead of Eq. 2, and the Discussion calcium-drop sentence cites Ref. [36] (Bernardo et al. 2008) instead of Ref. [37] (Heinemann et al. 1977)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

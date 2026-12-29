@@ -1,0 +1,108 @@
+{
+  "id": "graph-convolution-neural-network-flexible-200812027",
+  "title": "Graph-convolution neural network-based flexible docking utilizing coarse-grained distance matrix",
+  "title_ko": "[약리] 거친 입자(C_alpha) 거리 행렬을 활용한 그래프 합성곱 신경망 기반 유연 도킹(PoseNetDiMa·RerankGAT): 거리 행렬 E(3) 불변성·그램 행렬 양의 준정부호성 및 삼변측량 거울 대칭 모호성, GCNN 순열 등변성, 원자 밀도 점수 볼록성, 95개 표적 4,399개 리간드 교차도킹 감사 및 원논문 5개 오류감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry",
+    "neuroscience"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 58,
+  "source": {
+    "citation": "Amr H. Mahmoud, Jonas F. Lill & Markus A. Lill (2020), Graph-convolution neural network-based flexible docking utilizing coarse-grained distance matrix, arXiv:2008.12027",
+    "authors": [
+      "Amr H. Mahmoud",
+      "Jonas F. Lill",
+      "Markus A. Lill"
+    ],
+    "year": 2020,
+    "doi": null,
+    "arxiv": "2008.12027",
+    "url": "https://arxiv.org/abs/2008.12027",
+    "target_ref": "arXiv:2008.12027 · Sec. 2.2-3.2, Eqs. (1)-(7), Table 1"
+  },
+  "biological_context": "Predicting accurate protein-ligand binding modes for flexible drug targets remains a central bottleneck in structure-based drug design because explicit side-chain conformational sampling causes combinatorial explosion and high false-positive rates in docking engines such as Smina. Mahmoud, Lill & Lill (2020, arXiv:2008.12027) introduce two graph neural network frameworks evaluated via 4-fold cross-validation on PDBbind and a 95-target cross-docking benchmark (4,399 ligands across pharmacological, enzymatic, and CNS/neuroscience targets including beta-secretase BACE1 [262 ligands], AMPA receptor GRIA2 [84], acetylcholinesterase ACES [41], kainate receptor GRIK1 [23], adrenergic receptors ADRB1/ADRB2 [15/9], and MAO-B [3]): RerankGAT re-ranks docked poses via distance-aware gated graph attention, whereas PoseNetDiMa predicts the coarse-grained pairwise distance matrix between ligand heavy atoms and binding-site protein C_alpha atoms from 2D ligand topology and C_alpha coordinates, implicitly absorbing side-chain flexibility for pose re-ranking (boosting cross-docking Top-1 from 47% to 82%) and direct trilateration/density-grid docking.",
+  "biological_context_ko": "유연한 표적 단백질에 대한 단백질-리간드 결합 포즈 예측은 곁사슬 구조 탐색의 조합 폭발과 높은 위양성률 때문에 구조 기반 신약개발의 핵심 난제로 남아 있습니다. Mahmoud, Lill & Lill(2020, arXiv:2008.12027)은 PDBbind 4겹 교차검증과 95개 표적 교차도킹 벤치마크(베타-세크레타제 BACE1 262개, AMPA 수용체 GRIA2 84개, 아세틸콜린에스터라제 ACES 41개, 카이네이트 수용체 GRIK1 23개, 아드레날린 수용체 ADRB1/ADRB2 15/9개, MAO-B 3개 등 약리·생화학·뇌신경 표적 포함 총 4,399개 리간드)에서 두 가지 그래프 신경망 모델을 제안했습니다. RerankGAT은 거리 인식 게이트 그래프 어텐션으로 Smina 포즈를 재순위화하고, PoseNetDiMa는 2D 리간드 위상과 결합 부위 단백질 C_alpha 좌표만으로 리간드 중원자-C_alpha 거친 입자 거리 행렬을 예측하여 곁사슬 유연성을 암묵적으로 반영하며 교차도킹 Top-1 순위 정확도를 47%에서 82%로 향상시키고 삼변측량·밀도격자 기반 직접 도킹을 수행합니다.",
+  "mathematical_statement": "For the PoseNetDiMa and RerankGAT flexible-docking GCNN framework of Mahmoud, Lill & Lill (2020, arXiv:2008.12027, Sec. 2.2-3.2, Eqs. 1-7, Table 1): (1) **Coarse-Grained Distance Matrix `E(3)` Invariance, Gram-Matrix PSD & Trilateration Geometry (`Sec. 2.4.3`, `Sec. 3.2.1`)**: prove exact `E(3) = O(3) x| R^3` invariance of `D_{ij} = ||L_i - P_j||_2`, Euclidean metric & reverse triangle inequalities against known `C_alpha-C_alpha` distances, Law of Cosines & positive semidefiniteness of the centered Gram matrix `G_{ij}`, exact 3-point coplanar trilateration mirror-reflection ambiguity (`reflectZ x != x` preserving all 3 distances), and the exact distance-matrix contraction bound `dmRMSE(X, Y; P) <= poseRMSD(X, Y)`; (2) **PoseNetDiMa GCNN Message-Passing `S_N` Permutation Equivariance & Symmetry (`Eqs. 1-6`)**: prove exact `S_N` node-permutation equivariance across all layers (`gcnnLayer`, `localEnvVec`, `globalAttn`, `globalVec`, `predDist`), Hadamard-sum distributivity & isolated-node collapse beyond the 7 A cutoff in `Eq. (3)`, ReLU nonnegativity of `Eq. (2)`, and exact pairwise symmetry of `alpha_{uv}` (`Eq. 4`) and `d_{uv}` (`Eq. 6`) under symmetric relation features; (3) **Attention Bounds, Atomic Density Scoring Convexity & 5-Bin Encoding (`Eqs. 4, 5, 7`, `Sec. 2.3`)**: prove strict `(0, 1)` bounds, symmetry, and strict monotonicity of `sigmoid`, global vector `L_inf` bound `|g_u k| <= N * M_c`, exact exponential collapse `p_k^i = exp(-(1/2) sum_j (r_{jk} - d_{ji})^2) in (0, 1]` with `p_k^i = 1 <-> forall j, r_{jk} = d_{ji}`, exact quadratic strict convexity identity of `-log p_k^i` in predicted distances `d`, and the exact 5-bin `[2, 7] A` one-hot partition with `5.7 A -> (0,0,0,1,0)`; (4) **Docking RMSD, Pose-Ranking & 95-Target Cross-Docking Benchmark Audit (`Table 1`, `Sec. 3.1-3.2`)**: prove the pure-reranker sampling ceiling `P(Top-k) <= P(native)` (`66%` PDBbind, `81%` cross-docking), exact conditional/overall decompositions (`38.94% -> 51.48%` on PDBbind, `38.07% -> 66.42%` on cross-docking, flat Smina Top-1 gap `0.87 pp < 1 pp`), top-10 target skewness (`2229/4399 = 50.67% > 50%`), and cubic `O(M^3)` triplet scaling (`C(20,3)=1140`, `C(50,3)=19600`); (5) **Verbatim Published Errata Audit (`arXiv:2008.12027`, `main.tex`)**: prove **Erratum 1** (`Eqs. 4 & 6`, `L411, L422`: unconstrained signed readout `d_{uv} = u^T tau(.)` admits negative distances `d_{uv} < 0`, while restricting shared `u >= 0` forces `Eq. 4` attention `alpha_{uv} >= 1/2` universally, and independent entries violate the triangle inequality), **Erratum 2** (`Sec. 2.2 L225` vs `Table 1`: exact sum of 95 rows is `4,399` with mean `4399/95 = 46.3053 > 46`, contradicting stated `around 4500` and `average of 45`, where `95 * 45 = 4,275` leaves gaps of `124` and `225`), **Erratum 3** (`Sec. 2.4.2 L426-430`: active paper omits the regression loss because the commented legacy Jin et al. binary cross-entropy `log(1 - d_{uv})` is real-domain invalid for physical distances `d >= 2 A` and omits parentheses after `-`), **Erratum 4** (`Sec. 2.4.3 Eq. 7, L445-449`: unnormalized Gaussian kernel differs from a product of `M` unit-variance normal PDFs by `(sqrt(2 pi))^M > 1` for all `M >= 1` and flips `(ligand, protein)` subscripts to `d_{ji}`), and **Erratum 5** (`Sec. 2.4.2 L400-402 Eq. 3` & `Sec. 2.3 L352`: prose weight assignment `(W0, W1, W2)` strictly disagrees with `Eq. 3` `(W2, W0, W1)` on a 2D witness `1 != 0`, `[0, 2) A` is unbinned among pairs within `7 A`, alongside `m_{uv}/m_{vu}`, stray `i` in `F_{ij} = (f_{ij}i^(L), f_{ij}^(P))`, undefined `f_{uv}` in `Eq. 6`, and `PoseNetDiMa/PostNetDiMa/rescoreGAT` naming drift).",
+  "equations": [
+    "D_{ij}(Q L + t, Q P + t) = D_{ij}(L, P)  (Q in O(3)),   dmRMSE(X, Y; P) <= poseRMSD(X, Y)",
+    "alpha_{uv} = sigma(u^T tau(P_a c_u + P_a c_v + P_b b_{uv})),   d_{uv} = u^T tau(M_a(g_u+g_v) + M_b f_{uv} + P_a(c_u+c_v))",
+    "p_k^i = prod_{j=1}^M exp(-0.5 (r_{jk} - d_{ji})^2) = exp(-0.5 sum_j (r_{jk} - d_{ji})^2) = (2 pi)^{M/2} prod_j N(r_{jk}; d_{ji}, 1)",
+    "u >= 0  <=>  (forall z >= 0, u^T z >= 0)  ==>  alpha_{uv} >= 1/2,   sum_{t=1}^{95} N_t = 4399 (mean 46.3053 != 45)"
+  ],
+  "open_question": "Enforcing Euclidean distance-matrix realizability (non-negativity, triangle inequalities, and rank-<=3 centered Gram-matrix PSD constraints) and decoupling the shared readout parameter vector u across attention and distance prediction within end-to-end E(3)-equivariant GNNs, replacing O(M^3) triplet enumeration and QT clustering with differentiable chiral-aware 3D coordinate reconstruction (breaking mirror reflection ambiguity), and generalizing coarse-grained C_alpha representations to large backbone/loop rearrangements in flexible drug targets remain open.",
+  "open_question_ko": "종단간 E(3)-등변 GNN 내부에서 비음수성·삼각부등식·랭크 3 이하 중심 그램 행렬 PSD 조건 등 유클리드 거리 행렬 실현 가능성을 보장하고 어텐션과 거리 회귀 간 공유 벡터 u를 분리하는 문제, O(M^3) 삼중쌍 열거와 QT 군집화를 거울 대칭 모호성을 해소하는 미분 가능한 카이랄 인식 3D 좌표 복원으로 대체하는 문제, 그리고 고정 C_alpha 표현을 넘어 대규모 골격·루프 재배열을 포함하는 유연 표적 도킹으로 확장하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified concrete Mahmoud, Lill & Lill (2020) witnesses (`nonvacuous`) in Lean 4 and SymPy+NumPy (`5268a9119cd3`): all 95 Table 1 targets summing to `4,399` ligands (mean `46.3053`, top-10 share `50.67%`), `5.7 A -> (0,0,0,1,0)` 5-bin partition, `E(3)` rotation/reflection error `7.1e-15`, 6-equation `S_N` equivariance error `3.6e-12`, exact `Eq. 7` density collapse & convexity identity, and all 5 verbatim published errata (`u >= 0 -> alpha >= 1/2`, `4399 != 4500`, `46.31 != 45`, `(2 pi)^(M/2)`, and 2D Eq. 3 weight-permutation mismatch `1 != 0`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/FlexibleDockingGCNNGeometry.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/FlexibleDockingGCNNGeometry.lean"
+    ],
+    "certificate_script": "certificates/graph-convolution-neural-network-flexible-200812027/verify.py",
+    "certificate_json": "certificates/graph-convolution-neural-network-flexible-200812027/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "PoseNetDiMa & RerankGAT flexible docking GCNN geometry: E(3) coarse distance matrix & Gram PSD, S_N equivariance, atomic density convexity, 95-target benchmark audit & 5 verbatim errata",
+      "label_ko": "PoseNetDiMa·RerankGAT 유연 도킹 GCNN 기하학: E(3) 거친 거리 행렬·그램 PSD, S_N 등변성, 원자 밀도 볼록성, 95개 표적 벤치마크 감사 및 5개 오류감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 5 verbatim published errata from arXiv:2008.12027 (main.tex) are formally proved in Lean 4 and verified in SymPy+NumPy; end-to-end Euclidean-realizable chiral-aware coordinate generation and large backbone flexibility remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 flexible-docking GCNN geometry suites and 5 verbatim published errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "5개 유연 도킹 GCNN 기하학 정리군 및 원논문 5개 오류 감사 항목 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/FlexibleDockingGCNNGeometry.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of all 5 flexible-docking suites, E(3) & S_N invariance, Table 1 95-target audit, and 5 verbatim errata",
+      "label_ko": "5개 유연 도킹 정리군, E(3)·S_N 불변성, 표 1 95개 표적 전수감사 및 5개 원논문 오류 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/graph-convolution-neural-network-flexible-200812027/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 5268a9119cd3)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Euclidean-realizable end-to-end distance prediction, differentiable chiral-aware 3D reconstruction beyond O(M^3) triplets, and backbone-flexible docking",
+      "label_ko": "유클리드 실현 가능 종단간 거리 예측, O(M^3) 삼중쌍을 넘는 미분 가능 카이랄 3D 복원 및 골격 유연 도킹",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open geometric deep-learning and flexible structure-based drug-design challenges from Mahmoud, Lill & Lill (2020)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2008.12027",
+    "upstream_url": "https://arxiv.org/abs/2008.12027",
+    "note": "Original BioProblems formalization and verbatim audit of Mahmoud, Lill & Lill (2020, arXiv:2008.12027, main.tex) documenting 5 verbatim published errata: (1) Eqs. (4) & (6) unconstrained signed readout d_{uv} = u^T tau(.) admits negative distances d_{uv} < 0 while constraining shared u >= 0 forces Eq. (4) attention alpha_{uv} >= 1/2 universally, and independent entries violate triangle inequalities; (2) Sec. 2.2 claims around 4500 ligands and average 45 across 95 targets vs exact Table 1 sum 4,399 (mean 46.3053 > 46) and internal inconsistency 95*45 = 4,275 (gaps 124 and 225); (3) Sec. 2.4.2 Training omits active regression loss after commenting out legacy binary cross-entropy log(1 - d_{uv}), which fails real domain for physical distances d >= 2 A and omits grouping parentheses; (4) Eq. (7) atomic density omits Gaussian normalization (2 pi)^(-1/2), differing from a product of M unit-variance normal PDFs by (2 pi)^(M/2) > 1 and transposing d_{uv} to d_{ji}; (5) Eq. (3) prose maps (W0,W1,W2) vs equation (W2,W0,W1) (2D witness 1 != 0), [0, 2) A is unbinned among pairs within 7 A, plus m_{uv}/m_{vu}, stray i in F_{ij}=(f_{ij}i^(L), f_{ij}^(P)), undefined f_{uv} in Eq. (6), and PoseNetDiMa/PostNetDiMa/rescoreGAT drift."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
