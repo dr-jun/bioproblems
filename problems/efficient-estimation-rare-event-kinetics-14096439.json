@@ -1,0 +1,106 @@
+{
+  "id": "efficient-estimation-rare-event-kinetics-14096439",
+  "title": "Efficient estimation of rare-event kinetics",
+  "title_ko": "[생화학·약물 표적 해리 희귀사건 동역학] 생체분자 희귀사건 마르코프 상태모델(TRAM) 추정: 3-상태 상세균형·고유값·시간척도 상계, 이중우물·메트로폴리스 균형, 상대오차 불변성 및 PRX L33·L121/L132 출판 오식 보정",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Benjamin Trendelkamp-Schroer & Frank Noe (2014/2016), Efficient estimation of rare-event kinetics, Phys. Rev. X 6:011009, arXiv:1409.6439",
+    "authors": [
+      "Benjamin Trendelkamp-Schroer",
+      "Frank Noe"
+    ],
+    "year": 2016,
+    "doi": "10.1103/PhysRevX.6.011009",
+    "arxiv": "1409.6439",
+    "url": "https://arxiv.org/abs/1409.6439",
+    "target_ref": "Phys. Rev. X 6:011009 / arXiv:1409.6439 (rare_events.tex) · Eqs. (L33), (L121)-(L133), (L1268)-(L2083)"
+  },
+  "biological_context": "Quantifying rare biomolecular transitions—especially drug-target residence times, ligand unbinding kinetics, and protein conformational folding—by direct molecular dynamics is computationally prohibitive due to high free-energy barriers. Trendelkamp-Schroer and Noe (Phys. Rev. X 6:011009, arXiv:1409.6439) introduce reversible Markov state estimation with fixed stationary thermodynamics (dTRAM/MSM) to achieve exponential variance reduction for rare-event transition rates.",
+  "biological_context_ko": "약물-표적 체류시간(residence time), 리간드 해리 속도 및 단백질 접힘 전이 같은 생체분자 희귀사건은 높은 자유에너지 장벽 때문에 직접 분자동역학 시뮬레이션으로 추정하기 어렵습니다. Trendelkamp-Schroer와 Noe(Phys. Rev. X 6:011009, arXiv:1409.6439)는 고정 정상분포 열역학 제약을 결합한 가역 마르코프 상태모델 추정 이론으로 희귀 전이율의 오차를 지수적으로 감축하는 기법을 정립했습니다.",
+  "mathematical_statement": "For the rare-event biomolecular kinetics estimation theory of Trendelkamp-Schroer and Noe (Phys. Rev. X 6:011009, arXiv:1409.6439, rare_events.tex): (1) **3-State Metastable Markov Chain Stationary Distribution & Detailed Balance (`L1268-L1281`)**: prove row stochasticity, stationary normalization `sum_i pi_i = 1`, detailed balance `pi_i P_{ij} = pi_j P_{ji}`, and left-eigenvector invariance `pi^T P = pi^T`; (2) **Exact 3-State Spectrum & Implied Timescale Bound (`L1295-L1300`)**: prove exact characteristic polynomial `(lam - 1)(lam - (1 - eps))(lam + eps)` and exact implied timescale upper bound `-1 / log(1 - eps) <= 1 / eps` for `eps in (0, 1)`; (3) **Double-Well Critical Points & Metropolis-Hastings Detailed Balance (`L1392, L1837`)**: prove exact derivative zeros `{sigma, -sigma, -delta sigma / 4}` and exact Metropolis-Hastings acceptance detailed balance `pi_i q_{ij} min(1, pi_j q_{ji} / (pi_i q_{ij})) = pi_j q_{ji} min(1, pi_i q_{ij} / (pi_j q_{ji}))`; (4) **Fundamental Relative-Error Invariance (`Eq. eq:fundamental_error_relation`, `L2083`)**: prove that fixing positive stationary weights `pi_i, pi_j > 0` leaves relative estimation error `sqrt(c^2 var) / (c mu) = sqrt(var) / mu` strictly invariant under reverse-rate rescaling `c = pi_i / pi_j`; (5) **Two Verbatim Published PRX Errata (`L33` & `L121/L132-L133`, plus minor omissions `L22, L1400`)**: prove that `Eq. eq:transition_kernel` (`L33`) prints `1 / (sqrt(2 pi) sigma^2)` instead of `1 / (sqrt(2 pi) sigma)` (unnormalized integral `1/sigma != 1` for `sigma != 1`, witness `sigma = 2`: `1/2`), and that `L121` defines `q^(+)(x) = P_x(T_A < T_B)` (`1` on `A`, `0` on `B`) whereas `L132-L133` impose the inverted boundary conditions `q_A = 0, q_B = 1` (`1 - q^(+)`).",
+  "equations": [
+    "pi_i P_{ij} = pi_j P_{ji},   det(P - lam I) = -(lam - 1)(lam - (1 - eps))(lam + eps),   -1 / log(1 - eps) <= 1 / eps",
+    "pi_i q_{ij} min(1, pi_j q_{ji} / (pi_i q_{ij})) = pi_j q_{ji} min(1, pi_i q_{ij} / (pi_j q_{ji}))   (L1837)",
+    "sqrt(c^2 var) / (c mu) = sqrt(var) / mu   for c = pi_i / pi_j > 0   (Eq. eq:fundamental_error_relation, L2083)",
+    "Verbatim PRX errata: L33 omits sqrt on sigma^2 (integral 1/sigma != 1); L132-L133 invert L121 committor BCs (q_A=0, q_B=1 vs 1, 0)"
+  ],
+  "open_question": "Establishing non-asymptotic finite-sample error bounds and optimal adaptive umbrella-sampling schedules for multi-barrier protein-ligand dissociation kinetics under non-Markovian discretization errors remains open.",
+  "open_question_ko": "비마르코프 이산화 오차가 존재하는 다중 장벽 단백질-리간드 해리 동역학에서 유한 표본 비점근 오차 한계와 최적 적응형 엄브렐라 샘플링 설계를 확립하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 rare-event Markov kinetics suites and both verbatim Phys. Rev. X 6:011009 errata in L33 and L121/L132-L133 (`nonvacuous`) in Lean 4 and SymPy+NumPy (`bb30c810cb1f`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RareEventBiomolecularKineticsPRX.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RareEventBiomolecularKineticsPRX.lean"
+    ],
+    "certificate_script": "certificates/efficient-estimation-rare-event-kinetics-14096439/verify.py",
+    "certificate_json": "certificates/efficient-estimation-rare-event-kinetics-14096439/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Reversible Markov rare-event kinetics estimation and verbatim Phys. Rev. X 6:011009 L33 & L121/L132 errata audit",
+      "label_ko": "가역 마르코프 희귀사건 동역학 추정 이론 및 Phys. Rev. X 6:011009 L33·L121/L132 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 verbatim published PRX errata from arXiv:1409.6439 are formally proved in Lean 4 and verified in SymPy+NumPy; non-Markovian multi-barrier ligand dissociation error bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of 3-state MSM spectrum/timescale, double-well/MH balance, relative-error invariance, and 2 PRX errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "3-상태 MSM 스펙트럼·시간척도, 이중우물·MH 균형, 상대오차 불변성 및 2건 PRX 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RareEventBiomolecularKineticsPRX.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of 3-state spectrum, Gaussian integral normalization gap, and committor BC inversion",
+      "label_ko": "3-상태 스펙트럼, 가우시안 적분 정규화 오차 및 커미터 경계조건 반전 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/efficient-estimation-rare-event-kinetics-14096439/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix bb30c810cb1f)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-sample optimal adaptive sampling bounds for non-Markovian protein-ligand unbinding kinetics",
+      "label_ko": "비마르코프 단백질-리간드 해리 동역학의 유한 표본 최적 적응형 샘플링 오차 한계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open rare-event kinetics problem from Trendelkamp-Schroer and Noe (Phys. Rev. X 6:011009)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1409.6439",
+    "upstream_url": "https://arxiv.org/abs/1409.6439",
+    "note": "Original BioProblems formalization and verbatim audit of Trendelkamp-Schroer and Noe (Phys. Rev. X 6:011009, arXiv:1409.6439, rare_events.tex); proves 3-state MSM spectral/timescale theorems, MH detailed balance, relative-error invariance, and audits two verbatim published errata in L33 and L121/L132-L133."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

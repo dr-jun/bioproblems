@@ -1,0 +1,106 @@
+{
+  "id": "covering-relations-poset-combinatorial-neural-251204241",
+  "title": "Covering Relations in the Poset of Combinatorial Neural Codes",
+  "title_ko": "[뇌과학·조합 신경부호화] 조합 신경부호 부분순서집합의 피복 관계: 트렁크 반단조성·교집합 법칙, 사상 준동형성, 잉여 뉴런 제거 동형, 교집합 완비 전단사 및 고립 확장 기수 항등식",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "R. Amzi Jeffs & Trong-Thuc Trang (2025), Covering Relations in the Poset of Combinatorial Neural Codes, arXiv:2512.04241",
+    "authors": [
+      "R. Amzi Jeffs",
+      "Trong-Thuc Trang"
+    ],
+    "year": 2025,
+    "doi": null,
+    "arxiv": "2512.04241",
+    "url": "https://arxiv.org/abs/2512.04241",
+    "target_ref": "arXiv:2512.04241 (main.tex) · Proposition L560, Corollary L508, L217, L237, L461-L475, L551"
+  },
+  "biological_context": "Hippocampal place cells fire in convex receptive fields as an animal explores its environment, generating a combinatorial neural code of co-firing patterns. Determining which combinatorial codes admit open convex realizations is studied via Jeffs's poset of neural codes ordered by trunk morphisms; Jeffs and Trang (2025, arXiv:2512.04241) characterize covering relations in this poset to classify minimal obstructions to open convexity.",
+  "biological_context_ko": "해마 장소세포(place cell)는 동물이 공간을 탐색할 때 볼록 수용장 영역에서 동시 발화하여 조합 신경부호(combinatorial neural code)를 형성합니다. 어떤 신경부호가 열린 볼록 집합으로 실현 가능한지 판별하기 위해 트렁크 사상(trunk morphism)에 의한 부분순서집합이 도입되었으며, Jeffs와 Trang(2025, arXiv:2512.04241)은 이 부분순서집합의 피복 관계(covering relations)를 규명해 볼록성 장애 구조를 분류했습니다.",
+  "mathematical_statement": "For the poset of combinatorial neural codes of Jeffs and Trang (2025, arXiv:2512.04241, main.tex): (1) **Trunk Antitonicity & Union-to-Intersection Law (`L217`)**: prove `sigma <= tau => trunk C tau <= trunk C sigma` and `trunk C (sigma U tau) = trunk C sigma n trunk C tau`; (2) **Morphism Empty-Codeword Preservation & Intersection Homomorphism (`L237, L614`)**: prove that any trunk morphism defined by non-empty-sigma trunks maps `empty -> empty` and preserves intersections of codewords when target trunks are simple; (3) **Redundant Neuron Deletion Isomorphism (`Corollary L508`)**: prove injectivity and bijection of deleting a redundant neuron whose firing set is a union/intersection of existing trunks; (4) **Intersection-Complete Trunk Bijection (`Proposition L560`)**: prove that for any intersection-complete code `C`, the principal-trunk map `c |-> trunk C c` is injective and every non-empty trunk equals `trunk C (inter T)`; (5) **Isolated-Subset Covering Extension Cardinality (`L551`) & Clean Audit (`L461-L475`)**: prove exact cardinality `|coveringCode C I mu| = |C| + 1` for every `I <= C` with `mu in I`, verify by finite decision procedure the paper's `C` (6 codewords on 3 neurons, 8 trunks) -> `C^(1)` (5 codewords on 4 neurons, 7 trunks) covering pair, and note minor notation slip `L517` (`C <= [n]` vs `2^{[n]}`).",
+  "equations": [
+    "Tk_C(sigma U tau) = Tk_C(sigma) n Tk_C(tau);   sigma <= tau => Tk_C(tau) <= Tk_C(sigma)   (L217)",
+    "f(c_1 n c_2) = f(c_1) n f(c_2),   f(empty) = empty   (L237, L614)",
+    "|C_{[I]}| = |C| + 1   for isolated subset I <= C with minimal codeword mu in I   (L551)",
+    "Paper example L461-L475: |C|=6 (8 trunks) -> |C^(1)|=5 (7 trunks); clean combinatorics audit (minor notation typo L517)"
+  ],
+  "open_question": "Deciding in full generality whether an arbitrary combinatorial neural code admits an open convex realization in R^d, and classifying all minimal non-convex obstructions via covering relations in the poset of neural codes, remain open.",
+  "open_question_ko": "임의의 조합 신경부호가 유클리드 공간 R^d의 열린 볼록 집합들로 실현 가능한지 일반 판별 알고리즘을 구축하고, 신경부호 부분순서집합의 피복 관계를 통해 모든 극소 비볼록 장애 부호를 완전 분류하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 neural-code poset combinatorics suites and the concrete L461-L475 covering example (`nonvacuous`, `by decide`) in Lean 4 and SymPy+NumPy (`ddd0527fa1e5`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinatorialNeuralCodePoset.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinatorialNeuralCodePoset.lean"
+    ],
+    "certificate_script": "certificates/covering-relations-poset-combinatorial-neural-251204241/verify.py",
+    "certificate_json": "certificates/covering-relations-poset-combinatorial-neural-251204241/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Covering relations, trunk morphisms, and intersection-complete bijections in the neural-code poset",
+      "label_ko": "조합 신경부호 부분순서집합의 피복 관계, 트렁크 사상 및 교집합 완비 전단사 이론",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 combinatorial theorem suites and the L461-L475 example from arXiv:2512.04241 are formally proved in Lean 4 and verified in Python; open convex realizability classification remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of trunk antitonicity, morphism homomorphism, redundant deletion, intersection-complete bijection, and covering cardinality (5 solution_* theorems + nonvacuous)",
+      "label_ko": "트렁크 반단조성, 사상 준동형, 잉여 제거, 교집합 완비 전단사 및 피복 기수 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinatorialNeuralCodePoset.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "Finite combinatorial certificate verifying all 5 neural-code trunk and covering suites including L461-L475",
+      "label_ko": "L461-L475 예제를 포함한 신경부호 트렁크·피복 5개 정리군 유한 조합 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/covering-relations-poset-combinatorial-neural-251204241/verify.py",
+      "note": "Reproducible certificate (5/5 suites passed, sha256 prefix ddd0527fa1e5)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Complete characterization of open convex realizability and minimal obstructions in the poset of combinatorial neural codes",
+      "label_ko": "조합 신경부호의 열린 볼록 실현 가능성 및 극소 장애 부호 완전 분류",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open problem from Jeffs and Trang (2025, arXiv:2512.04241)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2512.04241",
+    "upstream_url": "https://arxiv.org/abs/2512.04241",
+    "note": "Original BioProblems formalization and clean combinatorics audit of Jeffs and Trang (2025, arXiv:2512.04241, main.tex); proves trunk laws, morphism homomorphisms, redundant deletion, intersection-complete bijection, and covering-extension cardinality."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

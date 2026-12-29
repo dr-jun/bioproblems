@@ -1,0 +1,105 @@
+{
+  "id": "global-stability-michaelis-menten-networks-261024351",
+  "title": "Global stability of Michaelis-Menten networks",
+  "title_ko": "[생화학·약물동역학 효소망] 미하엘리스-멘텐 생화학 반응망 전역 안정성: 활성·억제 탄력성 이득 보조정리, 1차원 톰슨 거리 엄격 수축, 로그 야코비안 대각 우세성, 불변 상자 및 지연 수축 하계",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 83,
+  "source": {
+    "citation": "Eduardo D. Sontag (2026), Global stability of Michaelis-Menten networks, arXiv:2610.24351",
+    "authors": [
+      "Eduardo D. Sontag"
+    ],
+    "year": 2026,
+    "doi": null,
+    "arxiv": "2610.24351",
+    "url": "https://arxiv.org/abs/2610.24351",
+    "target_ref": "arXiv:2610.24351 (main.tex) · Lemmas lem:gain, lem:box, Theorem thm:local, Eq. eq:planar, L669-L670"
+  },
+  "biological_context": "Michaelis-Menten enzymatic activation and inhibition reactions govern gene-regulatory circuits, metabolic pathways, and pharmacological receptor-signaling cascades. Determining whether arbitrary sign-mixed biochemical interaction topologies with Hill exponent n = 1 admit oscillations or multistability is central to systems pharmacology and synthetic biology; Sontag (2026, arXiv:2610.24351) establishes global asymptotic stability via Thompson-metric contraction and log-coordinate diagonal dominance.",
+  "biological_context_ko": "미하엘리스-멘텐(Michaelis-Menten) 활성·억제 효소 반응은 유전자 조절 회로, 대사 경로 및 약물 수용체 신호전달 네트워크의 핵심 동역학을 규정합니다. 힐 지수 n = 1인 임의 부호 혼합 효소망에서 진동이나 다중안정성이 배제되는지는 시스템 약리학과 합성생물학의 근본 문제이며, Sontag(2026, arXiv:2610.24351)는 톰슨 거리 수축과 로그 좌표 야코비안 대각 우세성을 통해 전역 점근 안정성을 증명했습니다.",
+  "mathematical_statement": "For the global stability theory of Michaelis-Menten networks by Eduardo D. Sontag (2026, arXiv:2610.24351, main.tex): (1) **Elasticity and Gain Lemma (`Lemma lem:gain`, `L162-L165`)**: prove that both activation `h_act(s) = a s / (k + s)` and inhibition `h_inh(s) = a k / (k + s)` satisfy `s |h'(s)| / h(s) = 1 - h(s)/a in (0, 1)` and `h(s) - s |h'(s)| = h(s)^2 / a > 0`; (2) **Strict 1D Thompson-Metric Contraction (`Eq. eq:contract1d`, `L169`)**: prove `|log h(s) - log h(t)| < |log s - log t|` for all distinct `s, t > 0` for both activation and inhibition; (3) **Log-Coordinate Jacobian Strict Row-Diagonal Dominance (`Theorem thm:local`, `L336-L366`)**: prove `-(f_i / x_i) + sum_j |s_j| / x_i = -q_i / x_i < 0` whenever `b > 0` or some `h_j > 0`, where `q_i = b + sum_j h_j^2 / a_j`; (4) **Forward-Invariant Attracting Box Ceiling (`Lemma lem:box`, `L249-L259`)**: prove uniform bounds `0 <= h_act < a`, `0 < h_inh <= a`, and non-positive upper-boundary drift `-d c_i + b + sum_j h_j <= 0` at `c_i = (b + sum_j a_j) / d`; (5) **Planar Inhibitory Toggle & Delay Contraction Bound (`Eq. eq:planar`, `L587`, `L669-L670`)**: prove exact planar inhibitory diagonal margin `-alpha beta^2 / (x_i (beta + x_j)^2)` and the delay exponential lower bound `(1 - sqrt(kappa)) exp(-R) r <= exp(-sqrt(kappa) r) - exp(-r)` for `0 < sqrt(kappa) < 1` and `0 <= r <= R`.",
+  "equations": [
+    "s |h'(s)| / h(s) = 1 - h(s) / a in (0, 1),   h(s) - s |h'(s)| = h(s)^2 / a   (Lemma lem:gain)",
+    "|log h(s) - log h(t)| < |log s - log t|   for all s != t > 0   (Eq. eq:contract1d, L169)",
+    "-(f_i / x_i) + sum_j s_j |h_j'| / x_i = -(b + sum_j h_j^2 / a_j) / x_i < 0   (Theorem thm:local)",
+    "(1 - sqrt(kappa)) exp(-R) r <= exp(-sqrt(kappa) r) - exp(-r)   (0 <= r <= R, L669-L670)"
+  ],
+  "open_question": "Extending global Thompson-metric contraction and delay-independent stability guarantees to Michaelis-Menten networks with multiplicative combinatorial promoters, Hill exponents n > 1, or state-dependent degradation rates remains open.",
+  "open_question_ko": "승법적 조합 프로모터, 힐 지수 n > 1 협동 결합 또는 상태 의존적 분해율을 포함하는 일반 효소·유전자 반응망으로 톰슨 거리 전역 수축 및 지연 독립 안정성 보장을 확장하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 Michaelis-Menten global-stability suites cleanly (zero errata found in audited algebra; `nonvacuous`) in Lean 4 and SymPy+NumPy (`8651934c769d`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MichaelisMentenNetworkStability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MichaelisMentenNetworkStability.lean"
+    ],
+    "certificate_script": "certificates/global-stability-michaelis-menten-networks-261024351/verify.py",
+    "certificate_json": "certificates/global-stability-michaelis-menten-networks-261024351/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Global stability of Michaelis-Menten biochemical networks via Thompson contraction and log-Jacobian dominance",
+      "label_ko": "톰슨 거리 수축 및 로그 야코비안 대각 우세성 기반 미하엘리스-멘텐 생화학 반응망 전역 안정성",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:2610.24351 are formally proved in Lean 4 and verified in SymPy+NumPy with zero errata; extensions to cooperative Hill n > 1 and multiplicative networks remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of elasticity gain lemma, 1D Thompson contraction, log-Jacobian dominance, invariant box, and delay bound (5 solution_* theorems + nonvacuous)",
+      "label_ko": "탄력성 이득 보조정리, 1D 톰슨 수축, 로그 야코비안 우세성, 불변 상자 및 지연 하계 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MichaelisMentenNetworkStability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of elasticity identities, Thompson metric contraction, and delay exponential bounds",
+      "label_ko": "탄력성 항등식, 톰슨 거리 수축 및 지연 지수 하계 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/global-stability-michaelis-menten-networks-261024351/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 8651934c769d)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global contraction criteria for cooperative (Hill n > 1) and multiplicative biochemical regulatory networks",
+      "label_ko": "협동성(Hill n > 1) 및 승법적 생화학 조절망의 전역 수축 안정성 판정 조건",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open extension beyond additive n = 1 Michaelis-Menten networks in Sontag (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2610.24351",
+    "upstream_url": "https://arxiv.org/abs/2610.24351",
+    "note": "Original BioProblems formalization and clean algebraic audit of Eduardo D. Sontag (2026, arXiv:2610.24351, main.tex); proves elasticity gain lemma, strict Thompson contraction, log-coordinate diagonal dominance, invariant box, and delay contraction lower bound."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

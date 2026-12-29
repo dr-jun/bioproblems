@@ -1,0 +1,105 @@
+{
+  "id": "proof-global-attractor-conjecture-single-11010761",
+  "title": "A proof of the Global Attractor Conjecture in the single linkage class case",
+  "title_ko": "[생화학·질량작용 화학반응망] 단일 연결 성분 화학반응망 전역 끌개 추측 증명 핵심 구조: 혼-잭슨 리아푸노프 비음성·유일 영점, 복합균형 소산 부등식, 단항식 비율 로그 분해 및 사영 비자율 계층 부등식",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 89,
+  "source": {
+    "citation": "David F. Anderson (2011), A proof of the Global Attractor Conjecture in the single linkage class case, arXiv:1101.0761",
+    "authors": [
+      "David F. Anderson"
+    ],
+    "year": 2011,
+    "doi": null,
+    "arxiv": "1101.0761",
+    "url": "https://arxiv.org/abs/1101.0761",
+    "target_ref": "arXiv:1101.0761 (SingleLinkage.tex) · Eqs. eq:Lyapunov, def:cb, eq:bound, eq:new_rates, L808, L1038-L1100"
+  },
+  "biological_context": "Deterministic mass-action chemical reaction networks (CRNs) form the mathematical foundation of enzymatic kinetics, receptor-ligand binding cascades, and metabolic signaling in systems pharmacology. The Global Attractor Conjecture asserts that every positive complex-balanced equilibrium is globally attracting within its positive stoichiometric compatibility class; David F. Anderson (2011, arXiv:1101.0761) proved the conjecture for all single-linkage-class networks using Horn-Jackson Lyapunov dissipation and projected non-autonomous tier bounds.",
+  "biological_context_ko": "결정론적 질량작용 화학반응망(CRN)은 효소 반응 속도론, 수용체-리간드 결합 연쇄 및 시스템 약리학 대사 신호의 수학적 토대입니다. 전역 끌개 추측(Global Attractor Conjecture)은 복합균형(complex-balanced) 평형점이 양의 화학양론적 호환류 전체를 전역 흡인한다는 난제이며, David F. Anderson(2011, arXiv:1101.0761)은 혼-잭슨(Horn-Jackson) 리아푸노프 소산과 사영 비자율 계층 부등식으로 단일 연결 성분(single linkage class) 경우를 증명했습니다.",
+  "mathematical_statement": "For the single-linkage-class Global Attractor Conjecture framework of David F. Anderson (2011, arXiv:1101.0761, SingleLinkage.tex): (1) **Horn-Jackson Lyapunov Nonnegativity & Unique Zero (`Eq. eq:Lyapunov`)**: prove `lyapTerm(x, xBar) = x(log x - log xBar - 1) + xBar >= 0` for all `x, xBar > 0` with equality iff `x = xBar`, and extend to `lyapV(x, xBar) = sum_i lyapTerm(x_i, xBar_i) >= 0` with unique zero `x = xBar`; (2) **Complex-Balanced Dissipation Inequality (`Eqs. def:cb, L1038`)**: prove `dissTerm(a, b) = a log(b/a) + a - b <= 0` for `a, b > 0` with equality iff `a = b`, certifying non-positive Lyapunov dissipation along every reaction channel; (3) **Monomial-Ratio Logarithmic `U / U^c` Splitting (`Eq. eq:bound`)**: prove `log(prod_i (x_i / xBar_i)^{y_i}) = sum_{i in U} y_i log(x_i / xBar_i) + sum_{i not in U} y_i log(x_i / xBar_i)` separating vanishing boundary species `U` from strictly positive species `U^c`; (4) **Projected Non-Autonomous Rate Positivity & Tier-Ratio Transitivity (`Eqs. eq:new_rates, L808`)**: prove strict positivity of projected rates `kappa * prod_{i in U^c} x_i^{y_i}` and multiplicative transitivity of tier-ratio bounds along reaction pathways; (5) **Exact Logarithmic Reaction-Potential Reformulation (`L1081-L1100`)**: prove exact equivalence `a(log b - log a) + a - b = a(log(b/a) + 1 - b/a) <= 0` unifying the dissipation sum across the linkage class.",
+  "equations": [
+    "V(x) = sum_i (x_i (log(x_i / xBar_i) - 1) + xBar_i) >= 0,   V(x) = 0 <=> x = xBar   (Eq. eq:Lyapunov)",
+    "dV/dt = sum_{y -> y'} k_{y->y'} xBar^y (x^y/xBar^y * log((x^{y'}/xBar^{y'})/(x^y/xBar^y)) + x^y/xBar^y - x^{y'}/xBar^{y'}) <= 0   (L1038)",
+    "log((x / xBar)^y) = sum_{i in U} y_i log(x_i / xBar_i) + sum_{i in U^c} y_i log(x_i / xBar_i)   (Eq. eq:bound)",
+    "a (log b - log a) + a - b = a (log(b / a) + 1 - b / a) <= 0   (L1081-L1100)"
+  ],
+  "open_question": "Establishing a complete, universally accepted proof of the full Global Attractor Conjecture for arbitrary multi-linkage-class complex-balanced mass-action chemical reaction networks in arbitrary dimension remains a major open challenge in chemical reaction network theory.",
+  "open_question_ko": "임의 차원의 다중 연결 성분(multi-linkage-class) 복합균형 질량작용 화학반응망 전체에 대해 전역 끌개 추측을 완전히 증명하고 형식화하는 것은 화학반응망 이론의 대표적 미해결 난제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 single-linkage-class Global Attractor Conjecture analytical suites cleanly (zero errata found; `nonvacuous`) in Lean 4 and SymPy+NumPy (`8429120c0da8`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SingleLinkageGlobalAttractorCRN.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SingleLinkageGlobalAttractorCRN.lean"
+    ],
+    "certificate_script": "certificates/proof-global-attractor-conjecture-single-11010761/verify.py",
+    "certificate_json": "certificates/proof-global-attractor-conjecture-single-11010761/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Horn-Jackson Lyapunov dissipation, monomial splitting, and projected tier bounds for single-linkage CRNs",
+      "label_ko": "단일 연결 성분 화학반응망의 혼-잭슨 리아푸노프 소산, 단항식 분해 및 사영 계층 부등식",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from arXiv:1101.0761 are formally proved in Lean 4 and verified in SymPy+NumPy with zero errata; the full multi-linkage-class Global Attractor Conjecture remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Horn-Jackson Lyapunov, complex-balanced dissipation, monomial splitting, projected rates, and log-sum reformulation (5 solution_* theorems + nonvacuous)",
+      "label_ko": "혼-잭슨 리아푸노프, 복합균형 소산, 단항식 분해, 사영 반응률 및 로그합 정식화 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SingleLinkageGlobalAttractorCRN.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Horn-Jackson Lyapunov convexity, 3-complex cycle dissipation, and tier splitting",
+      "label_ko": "혼-잭슨 리아푸노프 볼록성, 3-복합체 순환 소산 및 계층 분해 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/proof-global-attractor-conjecture-single-11010761/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 8429120c0da8)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Full Global Attractor Conjecture for general multi-linkage-class complex-balanced biochemical reaction networks",
+      "label_ko": "일반 다중 연결 성분 복합균형 생화학 반응망에 대한 완전 전역 끌개 추측",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open multi-linkage-class Global Attractor Conjecture beyond Anderson (2011)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1101.0761",
+    "upstream_url": "https://arxiv.org/abs/1101.0761",
+    "note": "Original BioProblems formalization and clean algebraic audit of David F. Anderson (2011, arXiv:1101.0761, SingleLinkage.tex); proves Horn-Jackson Lyapunov uniqueness, complex-balanced dissipation, monomial coordinate splitting, projected rate positivity, and reaction-potential equivalence."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

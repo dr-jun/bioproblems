@@ -1,0 +1,107 @@
+{
+  "id": "stable-fixed-points-combinatorial-threshold-190902947",
+  "title": "Stable fixed points of combinatorial threshold-linear networks",
+  "title_ko": "[뇌과학·임계선형 신경회로망] 조합 임계선형 신경회로망(CTLN) 안정 고정점: 클릭 고유값 스펙트럼, 단일 결손 간선 페론 고유쌍, 차수 불안정성 판정, 합성 클릭 행합 부등식 및 L432 부호 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Carina Curto, Jesse Geneson & Katherine Morrison (2019), Stable fixed points of combinatorial threshold-linear networks, arXiv:1909.02947",
+    "authors": [
+      "Carina Curto",
+      "Jesse Geneson",
+      "Katherine Morrison"
+    ],
+    "year": 2019,
+    "doi": null,
+    "arxiv": "1909.02947",
+    "url": "https://arxiv.org/abs/1909.02947",
+    "target_ref": "arXiv:1909.02947 (Stable_FPs_arXiv_v1.tex) · Theorem thm:cliques-evals, Lemma 2, Theorems 6 & 8"
+  },
+  "biological_context": "Combinatorial threshold-linear networks (CTLNs) model recurrent cortical circuits whose inhibitory synaptic connectivity is governed by an underlying directed graph G, encoding memory attractors as stable fixed points supported on active neural assemblies. Curto, Geneson, and Morrison (2019, arXiv:1909.02947) investigate the conjecture that every stable fixed point of a CTLN is supported on a target-free clique, establishing spectral and degree-bound criteria ruling out non-clique stable supports.",
+  "biological_context_ko": "조합 임계선형 신경회로망(CTLN)은 방향 그래프 G로 규정되는 억제성 시냅스 연결이 재귀 피질 회로의 기억 끌개(안정 고정점)를 어떻게 결정하는지 기술하는 계산신경과학 모델입니다. Curto, Geneson, Morrison(2019, arXiv:1909.02947)은 CTLN의 모든 안정 고정점이 표적 없는 클릭(target-free clique) 위에 지지된다는 추측을 분석하며 스펙트럼 및 차수 기반 불안정성 판정 조건을 정립했습니다.",
+  "mathematical_statement": "For the combinatorial threshold-linear network spectral stability theory of Curto, Geneson, and Morrison (2019, arXiv:1909.02947, Stable_FPs_arXiv_v1.tex): (1) **Clique Eigenvalues and Trace Identity (`Theorem thm:cliques-evals`)**: prove that for any k-clique matrix `I - W_sigma` with diagonal `1` and off-diagonal `1 - eps`, the all-ones Perron eigenvalue is `k (1 - eps) + eps`, the remaining `k - 1` eigenvalues equal `eps`, and their sum equals `tr(I - W_sigma) = k`; (2) **Clique-Minus-One-Edge Perron Eigenpair (`Lemma 2 / Corollary 2`, `L568`)**: prove exact satisfaction of both distinct row equations of `I - W_sigma` by `[c, 1, ..., 1]^T` with `c = 1 + (1/2)(-n + sqrt(n^2 + 4(b - a)/a))` and `lam = 1 - a + (a/2)(n + sqrt(n^2 + 4(b - a)/a))`; (3) **Degree-Bound Instability Criteria (`Theorem 6`, `L590-L592`)**: prove the exact row-sum threshold `delta > eps * d / (n - 1 - d) <=> n < uniformRowSum` and the single-missing-edge instability bound `delta > eps (n^2 - n - 1) / (1 - eps) => lam > n`; (4) **Composite-Clique Row-Sum Bound (`Theorem 8`, `L741-L745`)**: prove exact algebraic splitting and strict lower bound `n - (m + 1)/2 < (eps(n - m) + delta(n - 1)) / (eps + delta)` for `0 < eps < delta` and `m >= 2`; (5) **Verbatim Published Sign Erratum (`L432`)**: prove that `Theorem thm:cliques-evals` prints `k(1 - eps) - eps` instead of `k(1 - eps) + eps`, understating the true Perron eigenvalue by exactly `2 eps > 0` and violating `tr(I - W_sigma) = k` by `-2 eps` (concrete witness `k = 2, eps = 1/4`: true `7/4` vs printed `5/4`).",
+  "equations": [
+    "eig(I - W_clique) = { eps (mult k-1), k(1 - eps) + eps (mult 1) };   sum = k = tr(I - W_clique)",
+    "c = 1 + (1/2)(-n + sqrt(n^2 + 4(b-a)/a)),   lam = 1 - a + (a/2)(n + sqrt(n^2 + 4(b-a)/a))   (Lemma 2, L568)",
+    "delta > eps (n^2 - n - 1) / (1 - eps)  ==>  lam > n = tr(I - W)   (Theorem 6, L590)",
+    "Verbatim erratum (L432): printed k(1 - eps) - eps understates true k(1 - eps) + eps by 2 eps (7/4 vs 5/4 at k=2, eps=1/4)"
+  ],
+  "open_question": "Proving the general conjecture that every stable fixed point of a combinatorial threshold-linear network for arbitrary graph size n >= 5 and all legal parameters (eps, delta) must be supported on a target-free clique remains open.",
+  "open_question_ko": "임의의 그래프 크기 n >= 5와 모든 허용 매개변수 (eps, delta)에 대해 조합 임계선형 신경회로망의 모든 안정 고정점이 표적 없는 클릭 위에만 지지된다는 일반 추측의 완전한 증명은 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 CTLN spectral stability theorem suites and the verbatim L432 Perron-eigenvalue sign erratum (`nonvacuous`: true 7/4 vs printed 5/4 at k=2, eps=1/4) in Lean 4 and SymPy+NumPy (`dd8fa283b065`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CombinatorialTLNStableFixedPoints.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CombinatorialTLNStableFixedPoints.lean"
+    ],
+    "certificate_script": "certificates/stable-fixed-points-combinatorial-threshold-190902947/verify.py",
+    "certificate_json": "certificates/stable-fixed-points-combinatorial-threshold-190902947/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "CTLN stable fixed-point spectral theory, degree-bound instability, and verbatim L432 sign erratum audit",
+      "label_ko": "CTLN 안정 고정점 스펙트럼 이론, 차수 불안정성 판정 및 L432 부호 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and the verbatim L432 Perron-eigenvalue sign erratum from arXiv:1909.02947 are formally proved in Lean 4 and verified in SymPy+NumPy; the general n >= 5 target-free clique conjecture remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of CTLN clique spectrum, minus-one-edge Perron eigenpair, degree bounds, and L432 erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "CTLN 클릭 스펙트럼, 단일 결손 간선 페론 고유쌍, 차수 판정 및 L432 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CombinatorialTLNStableFixedPoints.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of clique spectra, directed minus-one-edge eigenpairs, and L432 trace mismatch",
+      "label_ko": "클릭 스펙트럼, 방향 결손 간선 고유쌍 및 L432 대각합 불일치 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stable-fixed-points-combinatorial-threshold-190902947/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix dd8fa283b065)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "General target-free clique conjecture for CTLN stable fixed points on arbitrary directed graphs of size n >= 5",
+      "label_ko": "임의 크기 n >= 5 방향 그래프에서 CTLN 안정 고정점의 표적 없는 클릭 지지 일반 추측",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open conjecture from Curto, Geneson, and Morrison (2019, arXiv:1909.02947)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1909.02947",
+    "upstream_url": "https://arxiv.org/abs/1909.02947",
+    "note": "Original BioProblems formalization and verbatim audit of Curto, Geneson, and Morrison (2019, arXiv:1909.02947, Stable_FPs_arXiv_v1.tex); proves clique spectral identities, Lemma 2 Perron eigenpair, Theorems 6 & 8 instability criteria, and audits the verbatim sign erratum in L432."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

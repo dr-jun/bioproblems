@@ -1,0 +1,108 @@
+{
+  "id": "local-learning-rules-attenuate-forgetting-180705097",
+  "title": "Local learning rules to attenuate forgetting in neural networks",
+  "title_ko": "[뇌과학·연속학습과 파국적 망각] 국소 시냅스 학습 규칙의 망각 완화: 이진 패턴 4차 모멘트 전개, 헤브 피셔 정보 오목성·상계, 경험 분산 비음성, 곡률 가중 볼록 갱신 및 L151/L157·L207/L216 오식 보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Michael Deistler, Martino Sorbaro, Michael E. Rule & Matthias H. Hennig (2018), Local learning rules to attenuate forgetting in neural networks, arXiv:1807.05097",
+    "authors": [
+      "Michael Deistler",
+      "Martino Sorbaro",
+      "Michael E. Rule",
+      "Matthias H. Hennig"
+    ],
+    "year": 2018,
+    "doi": null,
+    "arxiv": "1807.05097",
+    "url": "https://arxiv.org/abs/1807.05097",
+    "target_ref": "arXiv:1807.05097 (main.tex) · Eqs. (L151)-(L216), Appendices B & C"
+  },
+  "biological_context": "Biological brains acquire new memories sequentially without overwriting older traces, whereas artificial neural networks suffer from catastrophic forgetting unless synaptic plasticity is modulated by curvature (Fisher information). Deistler, Sorbaro, Rule, and Hennig (2018, arXiv:1807.05097) derive biologically plausible local Hebbian estimators of diagonal Fisher information in Boltzmann and Hopfield-like neural networks and analyze curvature-aware synaptic consolidation rules.",
+  "biological_context_ko": "생물학적 뇌는 기존 기억을 덮어쓰지 않고 새로운 패턴을 연속 학습하는 반면, 인공 신경망은 피셔 정보 기반 시냅스 중요도 조절이 없으면 파국적 망각을 겪습니다. Deistler 등(2018, arXiv:1807.05097)은 볼츠만·홉필드 신경망에서 국소 헤브 활성만으로 대각 피셔 정보를 근사하는 생물학적 학습 규칙과 곡률 인식 가중치 통합 방정식을 유도했습니다.",
+  "mathematical_statement": "For the local Fisher-information synaptic consolidation theory of Deistler, Sorbaro, Rule, and Hennig (2018, arXiv:1807.05097, main.tex): (1) **Exact Binary Pattern Fourth-Moment Expansion (`Appendix B`, `L394-L440`)**: prove `(p - s)^2 = p(1 - 2s) + s^2` for binary `p in {0, 1}` and the exact centered fourth-moment algebraic identity for `(p_i - s)^2 (p_j - s)^2`; (2) **Hebbian Diagonal Fisher Concavity & Global Maximum (`L207`)**: prove exact square-completion `hebbianFisher(s, w) = s^2(1 - s)^2 + (1 - 2s)^4 / 4 - (w - (1 - 2s)^2 / 2)^2`, exact upper bound, and dense-limit `[0, 1/4]` range at `s = 0`; (3) **Empirical Hebbian Fisher Variance Nonnegativity (`L167`)**: prove the sample variance decomposition `mean(z^2) - mean(z)^2 = mean((z - mean(z))^2) >= 0` for any finite sample size `N >= 1`; (4) **Curvature-Aware Hebbian Convex Combination (`Appendix C`)**: prove `beta = 1 / (1 + c tau) in (0, 1)` for `c, tau > 0` and exact convex-interpolation bounds for `w_new = beta wHat + (1 - beta) w`; (5) **Two Verbatim Published Errata (`L151/L157`, `L363`, `L207/L216`)**: prove that the Boltzmann temperature factor `1/T` in `L151` forces `F_true = (1/T^2) Cov != Cov` (`L157`) whenever `T != 1` (witness `T = 2`: `1/4` vs `1`), while the sparse approximation `w(1 - w) - 4sw` (`L216`) drops the strictly positive remainder `s^2(1 - s)^2 + 4 s^2 w > 0` (witness `s = w = 1/10`: `0.0121`).",
+  "equations": [
+    "(p_i - s)^2 (p_j - s)^2 = (1-2s)^2 x_i x_j + s(1-s)(1-2s)(x_i + x_j) + s^2(1-s)^2   (Appendix B)",
+    "F_hebb(s, w) = s^2(1-s)^2 + (1-2s)^4/4 - (w - (1-2s)^2/2)^2   (L207)",
+    "beta = 1 / (1 + c tau) in (0, 1),   w_new = beta wHat + (1 - beta) w   (Appendix C)",
+    "Verbatim errata: L151/L157 omits 1/T^2 factor (T=2 -> 1/4 vs 1); L216 drops s^2(1-s)^2 + 4 s^2 w > 0"
+  ],
+  "open_question": "Establishing whether purely local Hebbian Fisher approximations can be combined with multi-layer biological credit assignment to guarantee continual-learning capacity scaling without catastrophic forgetting in deep recurrent cortical networks remains open.",
+  "open_question_ko": "순수 국소 헤브 피셔 정보 근사를 다층 생물학적 신용 할당 메커니즘과 결합해 심층 재귀 피질 회로에서 파국적 망각 없는 연속학습 용량 확장을 수학적으로 보장할 수 있는지는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 local Hebbian Fisher consolidation theorem suites and both verbatim errata in L151/L157 and L207/L216 (`nonvacuous`) in Lean 4 and SymPy+NumPy (`d55ff8ac0e85`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LocalLearningAttenuateForgetting.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LocalLearningAttenuateForgetting.lean"
+    ],
+    "certificate_script": "certificates/local-learning-rules-attenuate-forgetting-180705097/verify.py",
+    "certificate_json": "certificates/local-learning-rules-attenuate-forgetting-180705097/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Local Hebbian Fisher information rules for continual learning and verbatim L151/L157 & L207/L216 errata audit",
+      "label_ko": "연속학습용 국소 헤브 피셔 정보 규칙 및 L151/L157·L207/L216 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 verbatim published errata from arXiv:1807.05097 are formally proved in Lean 4 and verified in SymPy+NumPy; deep multi-layer local continual-learning capacity guarantees remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of binary 4th-moment expansion, Hebbian Fisher concavity, empirical variance, curvature updates, and 2 errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "이진 4차 모멘트, 헤브 피셔 오목성, 경험 분산, 곡률 갱신 및 2건 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LocalLearningAttenuateForgetting.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of binary moments, Fisher concavity, temperature scaling, and sparse approximation gap",
+      "label_ko": "이진 모멘트, 피셔 오목성, 온도 계수 및 희소 근사 잔여항 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/local-learning-rules-attenuate-forgetting-180705097/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix d55ff8ac0e85)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Multi-layer biologically local continual-learning capacity guarantees without catastrophic forgetting",
+      "label_ko": "파국적 망각 없는 다층 국소 시냅스 연속학습 용량 보장 이론",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open conjecture from Deistler, Sorbaro, Rule, and Hennig (2018, arXiv:1807.05097)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1807.05097",
+    "upstream_url": "https://arxiv.org/abs/1807.05097",
+    "note": "Original BioProblems formalization and verbatim audit of Deistler, Sorbaro, Rule, and Hennig (2018, arXiv:1807.05097, main.tex); proves binary fourth-moment expansion, Hebbian Fisher concavity, empirical variance nonnegativity, convex curvature updates, and audits two errata in L151/L157 and L207/L216."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
