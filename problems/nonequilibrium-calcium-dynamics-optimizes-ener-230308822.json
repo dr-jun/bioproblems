@@ -1,0 +1,109 @@
+{
+  "id": "nonequilibrium-calcium-dynamics-optimizes-ener-230308822",
+  "title": "Nonequilibrium calcium dynamics optimizes the energetic efficiency of mitochondrial metabolism",
+  "title_ko": "[생화학·미토콘드리아 생체에너지학] 비평형 Ca2+ 진동 미토콘드리아 대사 효율(arXiv:2303.08822): 18-ODE 5대 보존법칙 및 L257 ER-Ca2+ 부호 오식 보정, 13x24 보존행렬 L*S=0, 비보존력 F_ATPc·F_Hc+ 분해 및 열역학 제2법칙 효율 상한(0≤η≤1)",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Valerie Voorsluijs, Francesco Avanzini, Gianmaria Falasco, Massimiliano Esposito & Alexander Skupin (2023), Nonequilibrium calcium dynamics optimizes the energetic efficiency of mitochondrial metabolism, arXiv:2303.08822",
+    "authors": [
+      "Valerie Voorsluijs",
+      "Francesco Avanzini",
+      "Gianmaria Falasco",
+      "Massimiliano Esposito",
+      "Alexander Skupin"
+    ],
+    "year": 2023,
+    "doi": null,
+    "arxiv": "2303.08822",
+    "url": "https://arxiv.org/abs/2303.08822",
+    "target_ref": "arXiv:2303.08822 (q-bio.MN, cond-mat.other) · 18-ODE system (L250-L267), Stoichiometric matrix S (L386-L414), Conservation matrix L (L424-L440), Nonconservative forces (L533-L570), Second Law efficiency (L619-L650)"
+  },
+  "biological_context": "Intracellular calcium oscillations between the endoplasmic reticulum, cytosol, and mitochondria couple cellular signaling to oxidative phosphorylation, TCA cycle dehydrogenases, and ATP synthesis—mechanisms critically disrupted in neurodegeneration and metabolic disease. Voorsluijs, Avanzini, Falasco, Esposito, and Skupin (2023, arXiv:2303.08822) apply nonequilibrium chemical reaction network thermodynamics to an 18-ODE, 32-species mitochondrial-calcium model to quantify entropy production, driving work, and metabolic efficiency.",
+  "biological_context_ko": "소포체(ER), 세포질 및 미토콘드리아 사이의 세포내 Ca2+ 진동은 세포 신호전달을 산화적 인산화, TCA 회로 탈수소효소 및 ATP 합성에 결합시키며, 이 결합의 교란은 신경퇴행성 및 대사 질환의 핵심 기전입니다. Voorsluijs, Avanzini, Falasco, Esposito 및 Skupin(2023, arXiv:2303.08822)은 18-ODE, 32-화학종 미토콘드리아-칼슘 모델에 비평형 화학반응망 열역학을 적용하여 엔트로피 생성률, 구동 일 및 대사 효율을 정량화했습니다.",
+  "mathematical_statement": "For the nonequilibrium mitochondrial-calcium thermodynamic model of Voorsluijs et al. (2023, arXiv:2303.08822): (1) **18-ODE Moiety & Calcium Conservation + Published L257 Sign Erratum (`L250-L267`)**: prove exact conservation of `[ADP]_c + [ATP]_c`, `[ADP]_m + [ATP]_m`, `[NAD]_m + [NADH]_m`, TCA cycle intermediates, and compartment-weighted `Ca^{2+}` under the physically conserved ER flux `d_t[Ca]_ER = +(f_ER/(gamma*alpha))*(J_SERCA - J_ERout)`, and formally prove that the verbatim printed `L257` equation with a stray leading minus sign violates total intracellular `Ca^{2+}` mass conservation by exact residual `2*(J_ERout - J_SERCA) != 0`; (2) **Exact 13x24 Conservation Matrix Left-Nullspace (`Eq. eq:stoichioMatrix`, `L386-L414`; `Eq. eq:conserLaws`, `L424-L440`)**: machine-verify `L * S = 0` identically over `Q` across all `13 x 11 = 143` entries (with `rank(S) = 11`, `rank(L) = 13`); (3) **Nonconservative Force Decompositions (`L533 = L563`, `L539 = L570`)**: prove for arbitrary chemical potentials `mu : Fin 24 -> R` that `F_ATPc = Delta_r G'_ANT + (10/11) Delta_r G'_F1 + (3/11) Delta_r G'_OX + (1/11) Delta_r G'_TCA` and `F_Hc+ = -(1/33) Delta_r G'_F1 + (1/11) Delta_r G'_OX + (1/33) Delta_r G'_TCA` identically; (4) **Second Law Thermodynamic Efficiency Bound (`L105, L125, L639-L650`)**: prove `0 <= eta_bar <= 1` with `eta_bar = 1 <-> T*sigma_bar = 0`; (5) **Reaction Entropy Production & Net TCA Internal Cancellation (`L276, L623`)**: prove `sigma_rho = -J_rho * Delta_r G'_rho / T >= 0`, periodic driving-work balance `w_driv = T*sigma - w_nc`, and exact cancellation of all 8 internal TCA intermediates in `Delta_r G'_TCA`.",
+  "equations": [
+    "(gamma/f_c) d_t[Ca]_c + (delta*gamma/f_m) d_t[Ca]_m + (alpha*gamma/f_ER) d_t[Ca]_ER_true = 0;  printed L257 minus sign gives residual 2*(J_ERout - J_SERCA)",
+    "L * S = 0  (13x24 conservation matrix L times 24x11 stoichiometric matrix S;  rank(S)=11, rank(L)=13)   (L386-L440)",
+    "F_ATPc = dG_ANT + (10/11) dG_F1 + (3/11) dG_OX + (1/11) dG_TCA;   F_Hc+ = -(1/33) dG_F1 + (1/11) dG_OX + (1/33) dG_TCA   (L533-L570)",
+    "0 <= eta_bar = -w_out / (w_in + w_driv) <= 1,   eta_bar = 1  <==>  T*sigma_bar = 0   (L639-L650)"
+  ],
+  "open_question": "Analytically characterizing the exact IP3 stimulation threshold and cusp bifurcation at which oscillatory Ca2+ spiking maximizes mitochondrial thermodynamic efficiency eta_bar over steady-state regimes remains open.",
+  "open_question_ko": "주기적 Ca2+ 스파이킹이 정상상태 대비 미토콘드리아 열역학 효율 eta_bar를 극대화하는 정확한 IP3 자극 임계치와 첨점(cusp) 분기 조건을 해석적으로 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 mitochondrial bioenergetics suites, exact 13x24 * 24x11 rational matrix multiplication L*S=0, and the verbatim L257 ER-Ca2+ sign erratum (`nonvacuous`) in Lean 4 and SymPy (`cc9034637b0c`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MitochondrialCalciumEnergetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MitochondrialCalciumEnergetics.lean"
+    ],
+    "certificate_script": "certificates/nonequilibrium-calcium-dynamics-optimizes-ener-230308822/verify.py",
+    "certificate_json": "certificates/nonequilibrium-calcium-dynamics-optimizes-ener-230308822/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Mitochondrial-calcium 18-ODE conservation laws, L*S=0 topology, nonconservative forces, Second Law efficiency, and L257 sign erratum",
+      "label_ko": "미토콘드리아-Ca2+ 18-ODE 보존법칙, L*S=0 위상, 비보존력 분해, 열역학 제2법칙 효율 및 L257 부호 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and the verbatim L257 d_t[Ca]_ER stray-minus-sign erratum from arXiv:2303.08822 are formally proved in Lean 4 and verified in SymPy; analytic prediction of the efficiency-maximizing oscillatory IP3 bifurcation remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of 18-ODE invariants and L257 erratum, 13x24 L*S=0, F_ATPc/F_Hc+ decompositions, efficiency bound, and TCA cycle cancellation (5 solution_* theorems + nonvacuous)",
+      "label_ko": "18-ODE 불변량·L257 오식, 13x24 L*S=0, F_ATPc·F_Hc+ 분해, 효율 상한 및 TCA 순환 상쇄 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MitochondrialCalciumEnergetics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy exact linear algebra verification of L*S=0 (rank 11/13), force decompositions, efficiency bound, and L257 residual",
+      "label_ko": "L*S=0(계수 11/13), 비보존력 분해, 효율 상한 및 L257 잔차 SymPy 엄밀 선형대수 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/nonequilibrium-calcium-dynamics-optimizes-ener-230308822/verify.py",
+      "note": "Reproducible SymPy exact linear-algebra certificate (5/5 suites passed, sha256 prefix cc9034637b0c)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical characterization of the efficiency-maximizing Ca2+ spiking cusp bifurcation in the 18-ODE open CRN",
+      "label_ko": "18-ODE 열린 화학반응망에서 대사 효율을 극대화하는 Ca2+ 스파이킹 첨점 분기의 해석적 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonequilibrium bioenergetics problem from Voorsluijs et al. (2023)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2303.08822",
+    "upstream_url": "https://arxiv.org/abs/2303.08822",
+    "note": "Original BioProblems formalization and verbatim audit of Voorsluijs, Avanzini, Falasco, Esposito, and Skupin (2023, arXiv:2303.08822); proves all 5 dynamical conservation laws, exact 13x24 left-nullspace L*S=0, F_ATPc and F_Hc+ force decompositions, Second Law efficiency bound 0 <= eta_bar <= 1, and audits the verbatim L257 stray leading minus sign in d_t[Ca]_ER."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

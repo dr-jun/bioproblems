@@ -1,0 +1,107 @@
+{
+  "id": "projection-argument-differential-inclusions-ap-12080874",
+  "title": "A Projection Argument for Differential Inclusions, with Applications to Persistence of Mass-Action Kinetics",
+  "title_ko": "[생화학·질량작용 영속성] 미분포함식 사영 논증과 질량작용 반응망 영속성(SIGMA 2013): 균일 반발 vs 영속성 분리, 부분집합 단조성, 초입방체 중심축소·사영 섬유붕괴, 대전 꼭짓점 2^|R| 계수 및 강내향성(strongly endotactic) 반응망 판정",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 83,
+  "source": {
+    "citation": "Manoj Gopalkrishnan, Ezra Miller & Anne Shiu (2013), A Projection Argument for Differential Inclusions, with Applications to Persistence of Mass-Action Kinetics, SIGMA 9:025, arXiv:1208.0874",
+    "authors": [
+      "Manoj Gopalkrishnan",
+      "Ezra Miller",
+      "Anne Shiu"
+    ],
+    "year": 2013,
+    "doi": "10.3842/SIGMA.2013.025",
+    "arxiv": "1208.0874",
+    "url": "https://arxiv.org/abs/1208.0874",
+    "target_ref": "SIGMA 9:025 (DOI:10.3842/SIGMA.2013.025) / arXiv:1208.0874 (math.DS, eess.SY) · Remarks r:repelled==>persistent & r:subsetTrajectory (L204-L296), Hypercube shrinking & projection (L361-L434), Def. d:charged (L482-L495), Def. def:endotactic (L855-L889)"
+  },
+  "biological_context": "Persistence of mass-action biochemical kinetics—ensuring no essential metabolite, enzyme, or signaling intermediate goes extinct in finite or infinite time—is foundational to cellular homeostasis, pharmacokinetics, and metabolic robustness. Gopalkrishnan, Miller, and Shiu (2013, SIGMA 9:025, arXiv:1208.0874) introduce strongly endotactic reaction networks and a geometric hypercube-projection framework for differential inclusions to prove persistence and permanence under time-varying rate constants.",
+  "biological_context_ko": "질량작용 생화학 동역학의 영속성(persistence)—필수 대사체, 효소 또는 신호전달 중간체가 유한 또는 무한 시간 내에 소멸하지 않도록 보장하는 성질—은 세포 항상성, 약동학 및 대사 강건성의 핵심입니다. Gopalkrishnan, Miller 및 Shiu(2013, SIGMA 9:025, arXiv:1208.0874)는 강내향성(strongly endotactic) 반응망과 미분포함식 초입방체 사영 논증을 도입해 시변 반응속도상수 하에서의 영속성과 영구성을 규명했습니다.",
+  "mathematical_statement": "For the differential-inclusion projection and endotactic CRNT framework of Gopalkrishnan, Miller, and Shiu (2013, SIGMA 9:025, arXiv:1208.0874): (1) **Uniform Repulsion vs Family Persistence (`Remark r:repelled==>persistent`, `L204-L205`; `Remark L745-L755`)**: prove `FamilyRepelled F => FamilyPersistent F`, and construct the explicit family `x_n(t) = 1/(n+1)` proving that persistence does not imply uniform repulsion; (2) **Subset Monotonicity (`Remark r:subsetTrajectory`, `L291-L296`)**: prove `F <= G` inherits both `FamilyRepelled` and `FamilyPersistent`; (3) **Centered Hypercube Shrinking & Coordinate Projection (`L361-L434`)**: for `0 < eps < 1/2`, prove `eta_eps(t) = eps + (1 - 2 eps) t` fixes `1/2`, maps `[0,1]` strictly monotonically into `[eps, 1-eps]`, and prove `pi_U` is surjective on `(0,1)^S` and collapses every `(S \\ U)`-fiber to a single point; (4) **Charged Vertices & Boundary Dichotomy (`Definition d:charged`, `L482-L495`)**: prove the origin is always charged, exact cardinality `|chargedVertices R| = 2^|R|`, `chargedFace R <= cubeBoundary` whenever `R != univ`, and `chargedFace univ cap cubeBoundary = cubeBoundary` (while noting the minor `L705` type-level notation slip `S <= cal(S)` vs `S in cal(S)`); (5) **Strongly Endotactic Reaction Networks (`Definition def:endotactic`, `L855-L889`)**: prove every strongly endotactic network is endotactic and prove every reversible single-linkage reaction pair `{(y, y'), (y', y)}` in `R^d` is strongly endotactic.",
+  "equations": [
+    "FamilyRepelled(F) ==> FamilyPersistent(F),   converse fails via F = {t |-> 1/(n+1) : n in N}   (L204, L745-L755)",
+    "eta_eps(t) = eps + (1 - 2*eps)*t:   eta_eps(1/2) = 1/2,   eta_eps([0,1]) = [eps, 1-eps];   pi_U((0,1)^S) = (0,1)^U   (L361-L434)",
+    "|chargedVertices(R)| = 2^|R|;   R != univ ==> chargedFace(R) <= partial([0,1]^S)   (Def. d:charged, L482-L495)",
+    "IsStronglyEndotactic(N) ==> IsEndotactic(N);   for all y, y' in R^d, {(y, y'), (y', y)} is strongly endotactic   (L855-L889)"
+  ],
+  "open_question": "Proving global persistence and permanence for general endotactic (not merely strongly endotactic or 2-species) variable-rate mass-action reaction networks in arbitrary dimension—including the general Persistence Conjecture—remains open.",
+  "open_question_ko": "임의 차원의 일반 내향성(endotactic) 시변 질량작용 반응망(강내향성 또는 2-화학종 특수 사례를 넘어선 일반 경우) 및 일반 영속성 추측(Persistence Conjecture)에 대한 전역 영속성·영구성 증명은 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 differential-inclusion projection, charged-vertex cardinality, and strongly-endotactic CRNT theorems (`nonvacuous`) in Lean 4 and SymPy+NumPy (`1d502e0a37ca`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DifferentialInclusionMassActionPersistence.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DifferentialInclusionMassActionPersistence.lean"
+    ],
+    "certificate_script": "certificates/projection-argument-differential-inclusions-ap-12080874/verify.py",
+    "certificate_json": "certificates/projection-argument-differential-inclusions-ap-12080874/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Differential-inclusion repulsion vs persistence, hypercube projection geometry, charged faces, and strongly endotactic CRNT",
+      "label_ko": "미분포함식 반발·영속성 분리, 초입방체 사영 기하, 대전면 계수 및 강내향성 반응망 구조",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 geometric, topological, and CRNT suites from SIGMA 9:025 (arXiv:1208.0874) are formally proved in Lean 4 and verified in SymPy+NumPy; general high-dimensional endotactic persistence remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of repulsion vs persistence separation, subset monotonicity, shrinking/projection, 2^|R| charged vertices, and strongly endotactic pairs (5 solution_* theorems + nonvacuous)",
+      "label_ko": "반발·영속성 분리, 부분집합 단조성, 축소·사영, 2^|R| 대전 꼭짓점 및 강내향성 반응쌍 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DifferentialInclusionMassActionPersistence.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy, combinatorial, and NumPy verification of hypercube shrinking, 2^|R| charged vertices (d=1..5), and reversible strong endotacticity",
+      "label_ko": "초입방체 축소, d=1..5 대전 꼭짓점 2^|R| 계수 및 가역 강내향성 SymPy·조합·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/projection-argument-differential-inclusions-ap-12080874/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 1d502e0a37ca)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global persistence and permanence for general high-dimensional endotactic and weakly reversible mass-action networks",
+      "label_ko": "고차원 일반 내향성 및 약가역 질량작용 반응망의 전역 영속성·영구성 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open Persistence Conjecture in chemical reaction network theory from Gopalkrishnan, Miller, and Shiu (SIGMA 2013)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1208.0874",
+    "upstream_url": "https://arxiv.org/abs/1208.0874",
+    "note": "Original BioProblems formalization and verbatim audit of Gopalkrishnan, Miller, and Shiu (2013, SIGMA 9:025, DOI:10.3842/SIGMA.2013.025, arXiv:1208.0874); proves repulsion vs persistence separation, subset monotonicity, centered hypercube shrinking and projection fiber collapse, charged vertex cardinality 2^|R| and boundary dichotomy, and strong endotacticity of reversible reaction pairs."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
