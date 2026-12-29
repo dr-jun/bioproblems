@@ -1,0 +1,110 @@
+{
+  "id": "multisecond-ligand-dissociation-dynamics-atomi-200104212",
+  "title": "Multisecond ligand dissociation dynamics from atomistic simulations",
+  "title_ko": "[신약개발·약리] 원자 수준 분자동역학의 소산 보정 표적화 MD(dcTMD) 리간드 해리 동역학: 랑주뱅 열잡음 분산, 자르진스키 2차 누적량 소산 하계, 온도 스케일링 군법칙·반트호프 정합성 및 표 1 전수감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 52,
+  "source": {
+    "citation": "Steffen Wolf, Benjamin Lickert, Simon Bray & Gerhard Stock (2020), Multisecond ligand dissociation dynamics from atomistic simulations, Nature Communications 11:2918, doi:10.1038/s41467-020-16655-1 (PMID:32522984, PMCID:PMC7286908, arXiv:2001.04212)",
+    "authors": [
+      "Steffen Wolf",
+      "Benjamin Lickert",
+      "Simon Bray",
+      "Gerhard Stock"
+    ],
+    "year": 2020,
+    "doi": "10.1038/s41467-020-16655-1",
+    "pmid": "32522984",
+    "pmcid": "PMC7286908",
+    "arxiv": "2001.04212",
+    "url": "https://doi.org/10.1038/s41467-020-16655-1",
+    "target_ref": "Nat. Commun. 11:2918 · PMID:32522984 · PMCID:PMC7286908 · arXiv:2001.04212 · Eqs. (1)-(4), Table 1"
+  },
+  "biological_context": "Drug residence time (1 / k_off) often governs in vivo pharmacological efficacy more strongly than equilibrium affinity K_D, yet slow unbinding of drug-like ligands from targets such as Hsp90 occurs on second-to-hour timescales unreachable by unbiased atomistic molecular dynamics. Wolf, Lickert, Bray, and Stock (2020, Nature Communications 11:2918, DOI:10.1038/s41467-020-16655-1, PMID:32522984, PMCID:PMC7286908) combine dissipation-corrected targeted molecular dynamics (dcTMD) with memory-free Langevin equation simulations (Eqs. 1-4) to reconstruct equilibrium free-energy landscapes Delta G(x), position-dependent friction profiles Gamma(x), and multisecond ligand dissociation kinetics across NaCl, trypsin-benzamidine, and Hsp90-inhibitor complexes.",
+  "biological_context_ko": "약물 체류 시간(1 / k_off)은 평형 결합 친화도(K_D)보다 생체 내 약효를 더 강하게 지배하는 경우가 많으나, Hsp90 저해제 같은 신약 후보 물질의 해리는 수 초에서 수 시간 척도로 일어나 일반 비편향 원자 분자동역학으로 직접 시뮬레이션하기 어렵습니다. Wolf 등(2020, Nature Communications 11:2918, DOI:10.1038/s41467-020-16655-1, PMID:32522984, PMCID:PMC7286908)은 소산 보정 표적화 분자동역학(dcTMD)과 비기억 랑주뱅 방정식(Eqs. 1-4)을 결합해 자유에너지 지형 ΔG(x), 위치 의존 마찰계수 Γ(x), 그리고 NaCl·트립신-벤즈아미딘·Hsp90 복합체의 수 초 단위 리간드 해리 속도를 정량 예측했습니다.",
+  "mathematical_statement": "For the dcTMD Langevin ligand-dissociation framework of Wolf et al. (2020, Nat. Commun. 11:2918, PMC7286908, Eqs. 1-4, Table 1): (1) **dcTMD Dissipation & Second-Order Jarzynski Cumulant Bound (`Eq. 2`)**: prove `Delta G(x) = <W(x)> - v_c * int Gamma <= <W(x)>` for `v_c >= 0, int Gamma >= 0`, exact zero-velocity/zero-friction equality, and exact equivalence with second-order cumulant dissipation `W_diss = <delta W^2> / (2 k_B T) >= 0`; (2) **Fluctuation-Dissipation Thermal Noise Amplitude (`Eq. 1`)**: prove `(sqrt(2 k_B T Gamma))^2 = 2 k_B T Gamma`, positivity, zero-friction characterization, and `sqrt(c)` temperature scaling; (3) **Temperature-Scaling Rate Group Law & Barrier Inversion (`Eq. 4`)**: prove identity, transitive semigroup composition, inverse symmetry, positivity, and exact barrier recovery `Delta G^ddagger = -ln(k_2 / k_1) / (beta_2 - beta_1)`; (4) **Arrhenius Heating Monotonicity & van 't Hoff Consistency (`Eq. 4`)**: prove heating (`beta_2 < beta_1`) strictly accelerates dissociation iff `Delta G^ddagger > 0` and coupled association/dissociation scaling preserves `K_D(beta_2) = K_D(beta_1) exp(-(Delta G_off^ddagger - Delta G_on^ddagger)(beta_2 - beta_1))`; (5) **Table 1 Quantitative Kinetics Audit**: verify all 6 printed rows (`NaCl`, `Trypsin`, `Hsp90` LE vs reference) satisfy `|K_D^exact - K_D^printed| < 0.05` (exact `1.5 = 1.5` for `NaCl LE`, clean rounding across all rows, and exact LE-vs-experiment unbinding ratios `9/20` for Trypsin and `4/85` for Hsp90).",
+  "equations": [
+    "m x''(t) = -dG/dx - Gamma(x) x' + sqrt(2 k_B T Gamma(x)) xi(t) + f_c(t)",
+    "Delta G(x) = <W(x)> - v_c * int_{x_0}^x Gamma(x') dx' = <W(x)> - <delta W^2> / (2 k_B T)",
+    "Gamma(x) = (1 / (k_B T)) * int_{t_0}^{t(x)} <delta f_c(t) delta f_c(t')> dt'",
+    "k_2 = k_1 * exp(-Delta G^ddagger * (beta_2 - beta_1)),   K_D = k_off / k_on"
+  ],
+  "open_question": "Extending dcTMD beyond the Gaussian second-order cumulant approximation to capture multi-pathway non-Gaussian unbinding work distributions, non-Markovian memory kernels in flexible binding pockets, and ab initio force-field accuracy sufficient to remove the order-of-magnitude Hsp90 k_off offset (1.6e-3 vs 34.0e-3 s^-1) remain open challenges in computational drug discovery.",
+  "open_question_ko": "다중 해리 경로에서 발생하는 비가우시안 작업량 분포를 포착하기 위해 2차 누적량 근사를 넘어선 dcTMD 일반화, 유연한 결합 포켓의 비마르코프 기억 핵(memory kernel) 정식화, 그리고 Hsp90 k_off의 한 자릿수 오차(1.6e-3 vs 34.0e-3 s^-1)를 해소할 정밀 분자역장 구축은 계산 신약개발의 미해결 난제로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 dcTMD thermodynamic/kinetic suites and all 6 Table 1 kinetic rows (`nonvacuous`) in Lean 4 and SymPy+NumPy (`7fabbbc328fe`), confirming exact `NaCl LE` closure `2.4/1.6 = 1.5`, `< 0.05` 1-decimal rounding across all 6 Table 1 rows, and zero verbatim algebraic errata in Eqs. (1)-(4)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/DcTMDLigandDissociationKinetics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/DcTMDLigandDissociationKinetics.lean"
+    ],
+    "certificate_script": "certificates/multisecond-ligand-dissociation-dynamics-atomi-200104212/verify.py",
+    "certificate_json": "certificates/multisecond-ligand-dissociation-dynamics-atomi-200104212/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "dcTMD Langevin multisecond ligand dissociation kinetics: Jarzynski cumulant dissipation, thermal noise variance, Arrhenius group law & Table 1 audit",
+      "label_ko": "dcTMD 랑주뱅 수 초 단위 리간드 해리 동역학: 자르진스키 누적량 소산, 열잡음 분산, 아레니우스 군법칙 및 표 1 전수감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC7286908.xml are formally proved in Lean 4 and verified in SymPy+NumPy; non-Gaussian multi-pathway friction and force-field accuracy remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 dcTMD ligand-dissociation suites and Table 1 audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "dcTMD 리간드 해리 동역학 5개 정리군 및 표 1 전수감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/DcTMDLigandDissociationKinetics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of dcTMD equations (1)-(4) and Table 1 kinetic ratios",
+      "label_ko": "dcTMD 방정식 (1)-(4) 및 표 1 속도상수 비율 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multisecond-ligand-dissociation-dynamics-atomi-200104212/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 7fabbbc328fe)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-Gaussian multi-pathway cumulant corrections and non-Markovian friction kernels for drug residence time prediction",
+      "label_ko": "약물 체류 시간 예측을 위한 비가우시안 다중 경로 누적량 보정 및 비마르코프 마찰 핵 정식화",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open statistical-mechanics and drug-kinetics problems from Wolf et al. (2020)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC7286908",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7286908/",
+    "note": "Original BioProblems formalization and verbatim audit of Wolf et al. (2020, Nat. Commun. 11:2918, PMC7286908.xml); Eqs. (1)-(4) and all 6 Table 1 rows pass verbatim arithmetic audit cleanly within 1-decimal rounding (< 0.05)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

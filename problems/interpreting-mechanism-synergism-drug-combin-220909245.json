@@ -1,0 +1,112 @@
+{
+  "id": "interpreting-mechanism-synergism-drug-combin-220909245",
+  "title": "Interpreting the Mechanism of Synergism for Drug Combinations Using Attention-Based Hierarchical Graph Pooling",
+  "title_ko": "[AI 신약개발] 어텐션 기반 계층적 그래프 풀링을 이용한 병용약물 시너지 기전 해석(MGAE-DC/AttPool): 랜덤워크 GCN L∞ 축약, 대칭 양반정치 쌍선형 시너지 디코더 및 원논문 식 (2) 노름 제곱근 오식 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "oncology",
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 50,
+  "source": {
+    "citation": "Zehao Dong, Heming Zhang, Yixin Chen, Philip R. O. Payne & Fuhai Li (2023), Interpreting the Mechanism of Synergism for Drug Combinations Using Attention-Based Hierarchical Graph Pooling, Cancers 15(17):4210 (arXiv:2209.09245), doi:10.3390/cancers15174210 (PMID:37686486, PMCID:PMC10486573)",
+    "authors": [
+      "Zehao Dong",
+      "Heming Zhang",
+      "Yixin Chen",
+      "Philip R. O. Payne",
+      "Fuhai Li"
+    ],
+    "year": 2023,
+    "doi": "10.3390/cancers15174210",
+    "pmid": "37686486",
+    "pmcid": "PMC10486573",
+    "arxiv": "2209.09245",
+    "url": "https://doi.org/10.3390/cancers15174210",
+    "target_ref": "Cancers 15(17):4210 · PMID:37686486 · PMCID:PMC10486573 · arXiv:2209.09245 · Eqs. (1)-(6)"
+  },
+  "biological_context": "Combinatorial drug therapies overcome monotherapy resistance and dose-limiting toxicity in cancer and complex diseases, yet high-throughput screening cannot exhaustively test all drug-pair, cell-line, and dosing combinations. Dong, Zhang, Chen, Payne, and Li (2023, Cancers 15(17):4210 / arXiv:2209.09245, DOI:10.3390/cancers15174210, PMID:37686486, PMCID:PMC10486573) construct an interpretable graph neural network over biological signaling networks using random-walk graph convolution (Eq. 1), attention-based hierarchical graph pooling (Eqs. 2-5), and a symmetric bilinear drug-synergy decoder (Eq. 6) to identify synergistic drug pairs and their causal signaling subgraphs.",
+  "biological_context_ko": "병용 약물 치료는 암 및 복합 질환에서 단일 약물 내성과 용량 제한 독성을 극복하는 핵심 전략이나, 약물 쌍·세포주·용량 조합 공간이 방대해 고속 스크리닝만으로 전수 탐색이 불가능합니다. Dong 등(2023, Cancers 15(17):4210 / arXiv:2209.09245, DOI:10.3390/cancers15174210, PMID:37686486, PMCID:PMC10486573)은 생물학적 신호전달 네트워크 위에서 랜덤워크 그래프 합성곱(Eq. 1), 어텐션 기반 계층적 그래프 풀링(Eqs. 2-5), 대칭 쌍선형 시너지 디코더(Eq. 6)를 결합해 병용 시너지 점수와 핵심 신호 경로를 동시에 예측·해석하는 AI 신약개발 모델을 제안했습니다.",
+  "mathematical_statement": "For the attention-based hierarchical graph pooling drug-synergy architecture of Dong et al. (2023, Cancers 15(17):4210, PMC10486573 & arXiv:2209.09245, Eqs. 1-6): (1) **Random-Walk GCN Row-Stochasticity & `L_infty` Contraction (`Eq. 1`)**: prove `sum_j (D_tilde^(-1) A_tilde)_{i,j} = 1`, exact constant-signal preservation, and `L_infty` non-expansiveness `|(P x)_i| <= max_j |x_j|`; (2) **Corrected Cosine-Similarity Attention (`Eq. 2`)**: prove Cauchy-Schwarz boundedness `|Att_corr(p, H)| <= 1`, exact positive scale invariance `Att_corr(lam p, mu H) = Att_corr(p, H)`, and unit self-attention `Att_corr(p, p) = 1`; (3) **ReLU-MLP Edge Weights (`Eq. 4`)**: prove nonnegativity, exact zero-thresholding `relu(z) = 0 <-> z <= 0`, and positive 1-homogeneity; (4) **Bilinear Drug-Synergy Decoder (`Eq. 6`, `score = u_1^T D^T D u_2`)**: prove exact drug-order permutation invariance `score(u_1, u_2) = score(u_2, u_1)`, positive semidefiniteness `score(u, u) >= 0`, bilinearity, and exact Cauchy-Schwarz cross-synergy ceiling `score(u_1, u_2)^2 <= score(u_1, u_1) * score(u_2, u_2)`; (5) **Verbatim Published `Eq. (2)` Norm-Exponent Erratum (`PMC10486573.xml` & `arXiv:2209.09245`)**: both the published *Cancers* XML and arXiv LaTeX print `Att_i^t = (p^t)^T H_i^t / (||p^t||^(1/2) ||H_i^t||^(1/2))` with an erroneous `1/2` power on the vector norm; prove this destroys scale invariance (`Att_printed(lam p, mu H) = sqrt(lam) sqrt(mu) Att_printed(p, H)`) and breaks cosine boundedness (`p = H = (4, 0)` yields `Att_printed = 4 > 1` vs `Att_corr = 1`; `p = H = (1/4, 0)` yields `Att_printed = 1/4 != 1`).",
+  "equations": [
+    "H^t = f(D_tilde^(-1) A_tilde Z^t Theta^t),   sum_j (D_tilde^(-1) A_tilde)_{i,j} = 1",
+    "Erratum (Eq. 2 printed): Att_i^t = (p^t)^T H_i^t / (||p^t||^(1/2) ||H_i^t||^(1/2))  [corrected: ||p^t||_2 ||H_i^t||_2]",
+    "e_{i,j}^t = relu(MLP(H_i^t || H_j^t)) >= 0",
+    "score(u_1, u_2) = u_1^T D^T D u_2 = score(u_2, u_1),   score(u_1, u_2)^2 <= score(u_1, u_1) score(u_2, u_2)"
+  ],
+  "open_question": "Establishing causal identifiability guarantees that attention-selected hierarchical signaling subgraphs recover true biochemical synergy mechanisms (such as Loewe/Bliss pathway cross-talk) under incomplete interactome graphs and out-of-distribution unseen drug scaffolds remains open.",
+  "open_question_ko": "불완전한 단백질 상호작용 그래프와 미학습 약물 골격 분포 외(OOD) 환경에서 어텐션 기반 계층 풀링이 선별한 부분 그래프가 실제 생화학적 병용 시너지 인과 경로(Loewe/Bliss 교차 신호)를 일관되게 식별함을 보장하는 이론은 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 graph-attention and bilinear-synergy suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`275647887733`), proving the verbatim published `Eq. (2)` norm-`1/2` erratum with explicit counterexamples `p = H = (4, 0)` (`Att_printed = 4 > 1`) and `(1/4, 0)` (`Att_printed = 1/4 != 1`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/HierarchicalGraphDrugSynergyAttention.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/HierarchicalGraphDrugSynergyAttention.lean"
+    ],
+    "certificate_script": "certificates/interpreting-mechanism-synergism-drug-combin-220909245/verify.py",
+    "certificate_json": "certificates/interpreting-mechanism-synergism-drug-combin-220909245/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Attention-based hierarchical graph pooling for drug synergy: RW-GCN contraction, bilinear PSD decoder & verbatim Eq. (2) norm-sqrt erratum",
+      "label_ko": "병용약물 시너지 해석용 어텐션 계층 그래프 풀링: 랜덤워크 GCN 축약, 양반정치 쌍선형 디코더 및 원논문 식 (2) 노름 제곱근 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and the verbatim Eq. (2) erratum from PMC10486573.xml and arXiv:2209.09245 are formally proved in Lean 4 and verified in SymPy+NumPy; causal pathway identifiability remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 graph-attention synergy suites and Eq. (2) erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "그래프 어텐션 약물 시너지 5개 정리군 및 식 (2) 오식 반례·보정 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/HierarchicalGraphDrugSynergyAttention.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(6) and Eq. (2) norm-exponent counterexamples",
+      "label_ko": "방정식 (1)-(6) 및 식 (2) 노름 지수 반례 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/interpreting-mechanism-synergism-drug-combin-220909245/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 275647887733)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Causal identifiability of biochemical synergy subgraphs under incomplete interactomes and OOD drug pairs",
+      "label_ko": "불완전 상호작용 그래프 및 미학습 약물 쌍에서의 생화학적 시너지 부분그래프 인과 식별성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open AI drug-discovery interpretability problem from Dong et al. (2023)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC10486573",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486573/",
+    "note": "Original BioProblems formalization and verbatim audit of Dong et al. (2023, Cancers 15(17):4210, PMC10486573.xml & arXiv:2209.09245), proving the verbatim Eq. (2) erratum where ||p^t||^(1/2) ||H_i^t||^(1/2) breaks scale invariance (scales as sqrt(lambda*mu)) and violates [-1,1] boundedness (p = H = (4,0) gives 4 > 1)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

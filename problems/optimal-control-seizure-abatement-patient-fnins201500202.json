@@ -1,0 +1,114 @@
+{
+  "id": "optimal-control-seizure-abatement-patient-fnins201500202",
+  "title": "Optimal control based seizure abatement using patient derived connectivity",
+  "title_ko": "[뇌과학] 환자 맞춤형 뇌 연결성 기반 발작 억제 최적제어 모형: 기저 ε 시그모이드 최대 기울기, 시상피질 4집단 제어 채널 불변량·시상 해석 소거, 야코비안 발산 수축 조건 및 원논문 h_re 누락 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 54,
+  "source": {
+    "citation": "Peter N. Taylor, Jijju Thomas, Nishant Sinha, Justin Dauwels, Marcus Kaiser, Thomas Thesen & Justin Ruths (2015), Optimal control based seizure abatement using patient derived connectivity, Frontiers in Neuroscience 9:202, doi:10.3389/fnins.2015.00202 (PMID:26089775, PMCID:PMC4453481)",
+    "authors": [
+      "Peter N. Taylor",
+      "Jijju Thomas",
+      "Nishant Sinha",
+      "Justin Dauwels",
+      "Marcus Kaiser",
+      "Thomas Thesen",
+      "Justin Ruths"
+    ],
+    "year": 2015,
+    "doi": "10.3389/fnins.2015.00202",
+    "pmid": "26089775",
+    "pmcid": "PMC4453481",
+    "arxiv": null,
+    "url": "https://doi.org/10.3389/fnins.2015.00202",
+    "target_ref": "Front. Neurosci. 9:202 · PMID:26089775 · PMCID:PMC4453481 · Eqs. (1)-(2)"
+  },
+  "biological_context": "Absence and generalized spike-and-wave discharge (SWD) epileptic seizures arise from bistable nonlinear oscillations across coupled cortical pyramidal (PY), inhibitory interneuron (IN), thalamocortical relay (TC), and thalamic reticular (RE) populations. Taylor et al. (2015, Frontiers in Neuroscience 9:202, DOI:10.3389/fnins.2015.00202, PMID:26089775, PMCID:PMC4453481) combine diffusion-MRI patient-derived structural connectomes with a four-population thalamocortical neural-mass ODE (Eqs. 1-2) and pseudospectral optimal control to design minimal-energy electrical stimulation pulses u(t) that drive ictal SWD trajectories back into the interictal resting basin.",
+  "biological_context_ko": "결신 발작 및 전반 극서파 방전(SWD) 뇌전증 발작은 피질 추체세포(PY), 억제성 개재뉴런(IN), 시상피질 중계세포(TC), 시상망상핵(RE)의 4개 집단이 결합된 쌍안정 비선형 진동에서 비롯됩니다. Taylor 등(2015, Frontiers in Neuroscience 9:202, DOI:10.3389/fnins.2015.00202, PMID:26089775, PMCID:PMC4453481)은 확산 MRI 기반 환자 맞춤형 구조 커넥톰과 4집단 시상피질 신경집단 상미분방정식(Eqs. 1-2)에 의사스펙트럼 최적제어를 결합해, 발작 진동을 최소 에너지 자극 u(t)로 정상 기저 상태로 복귀시키는 제어 전략을 제시했습니다.",
+  "mathematical_statement": "For the four-population thalamocortical seizure optimal-control ODE of Taylor et al. (2015, Front. Neurosci. 9:202, PMC4453481, Eqs. 1-2): (1) **Base-`epsilon` Sigmoid Identity, Bounds & Reflection Symmetry (`Eq. 2`)**: prove `f[x] = 1/(1 + exp(-x ln eps)) = 1/(1 + eps^(-x))` for `eps > 0`, strict bounds `0 < f[x] < 1`, odd-reflection symmetry `f[x] + f[-x] = 1`, `f[0] = 1/2`, and strict monotonicity for `eps > 1`; (2) **Exact Derivative & Tight Slope Ceiling (`Eq. 2`)**: prove `f'[x] = ln(eps) f[x](1 - f[x]) in (0, ln(eps)/4]`; (3) **Cortical Control-Channel Invariant & Closed-Form Thalamic Steady-State Elimination (`Eq. 1`)**: prove shared cortical stimulation `u(t)` cancels identically from `PY' - IN'`, and the 2x2 linear thalamic subsystem (`s[x] = ax + b`) has determinant `Delta_th = 1 + C_4 a + C_5 C_6 a^2 >= 1 > 0` yielding unique closed-form `(TC*, RE*)` as affine functions of `f[PY*]`; (4) **4x4 Jacobian Trace & Volume Contraction Criterion (`Eq. 1`)**: prove exact trace upper bound and strict phase-space contraction `tr(J) < 0` whenever `C_1 ln(eps) < 4`; (5) **Quadratic Optimal-Control Convexity, Energy Bound & Verbatim Text Audit (`PMC4453481.xml`)**: prove strict convexity of `q x^2 + r u^2` in `u` (`r > 0`), discrete Cauchy-Schwarz control-energy lower bound `(sum u_i)^2 <= n sum u_i^2`, and document the verbatim text omission immediately after `Eq. (1)` listing `h_{py,in,tc}` while omitting `h_re` despite `RE*` depending linearly on `h_re` with exact sensitivity `1 / Delta_th`.",
+  "equations": [
+    "PY' = tau_1 (h_py - PY + C_1 f[PY] - C_3 f[IN] + C_9 f[TC]) + u(t),   IN' = tau_2 (h_in - IN + C_2 f[PY]) + u(t)",
+    "TC' = tau_3 (h_tc - TC - C_6 s[RE] + C_7 f[PY]),   RE' = tau_4 (h_re - RE - C_4 s[RE] + C_5 s[TC] + C_8 f[PY])",
+    "f[x] = 1 / (1 + eps^(-x)),   f'[x] = ln(eps) f[x] (1 - f[x]) <= ln(eps) / 4",
+    "Delta_th = 1 + C_4 a + C_5 C_6 a^2 > 0,   tr(J) <= -tau_1(1 - C_1 ln(eps)/4) - tau_2 - tau_3 - tau_4(1 + C_4 a)"
+  ],
+  "open_question": "Establishing global controllability and analytical basin-of-attraction separation certificates for high-dimensional patient-specific multi-region coupled thalamocortical networks under amplitude-bounded closed-loop stimulation and model-parameter uncertainty remains open.",
+  "open_question_ko": "진폭 제약이 있는 폐루프 뇌자극 및 환자별 모수 불확실성 하에서 고차원 다중영역 환자 맞춤형 시상피질 네트워크의 전역 제어 가능성과 발작-정상 흡인 영역 분리 조건을 해석적으로 증명하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 thalamocortical dynamical and optimal-control suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`188457856c89`), including exact symbolic 4x4 Jacobian trace, closed-form thalamic elimination, and the verbatim `h_re` parameter-list omission audit after Eq. (1)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ThalamocorticalSeizureOptimalControl.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ThalamocorticalSeizureOptimalControl.lean"
+    ],
+    "certificate_script": "certificates/optimal-control-seizure-abatement-patient-fnins201500202/verify.py",
+    "certificate_json": "certificates/optimal-control-seizure-abatement-patient-fnins201500202/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Thalamocortical 4-population seizure optimal control: base-epsilon sigmoid, control cancellation, thalamic elimination, Jacobian contraction & h_re audit",
+      "label_ko": "시상피질 4집단 발작 최적제어: 기저 ε 시그모이드, 제어 소거, 시상 해석 소거, 야코비안 수축 및 h_re 누락 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites from PMC4453481.xml are formally proved in Lean 4 and verified in SymPy+NumPy; global multi-region closed-loop controllability remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 thalamocortical optimal-control suites and h_re text audit (5 solution_* theorems + nonvacuous)",
+      "label_ko": "시상피질 발작 최적제어 5개 정리군 및 h_re 누락 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ThalamocorticalSeizureOptimalControl.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(2), 4x4 Jacobian trace, and control energy bounds",
+      "label_ko": "방정식 (1)-(2), 4×4 야코비안 대각합 및 제어 에너지 하계 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/optimal-control-seizure-abatement-patient-fnins201500202/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 188457856c89)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global controllability and robust closed-loop abatement bounds for heterogeneous patient connectome networks",
+      "label_ko": "이질적 환자 커넥톰 네트워크에서의 전역 제어 가능성 및 강건 폐루프 발작 억제 한계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear optimal-control and computational-epilepsy challenges from Taylor et al. (2015)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC4453481",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453481/",
+    "note": "Original BioProblems formalization and verbatim audit of Taylor et al. (2015, Front. Neurosci. 9:202, PMC4453481.xml), documenting the verbatim parameter-list omission of h_re in the text following Eq. (1) and proving exact RE* sensitivity d(RE*)/d(h_re) = 1 / (1 + C_4 a + C_5 C_6 a^2)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

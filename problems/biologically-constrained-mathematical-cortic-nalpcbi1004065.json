@@ -1,0 +1,112 @@
+{
+  "id": "biologically-constrained-mathematical-cortic-nalpcbi1004065",
+  "title": "A biologically constrained, mathematical model of cortical wave propagation preceding seizure termination",
+  "title_ko": "[뇌과학] 발작 종료 직전 대뇌피질 진행파 전파의 신경장(neural-field) 수리 모형: 특성고유치·실수/복소 고유벡터, 과감쇠 펄스 C⁰ 연속성, 표 2 임상 적응 임계치 β₀*=81/40 및 원논문 식 (20)·(26) 오식 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 60,
+  "source": {
+    "citation": "Laura R. Gonzalez-Ramirez, Omar J. Ahmed, Sydney S. Cash, C. Eugene Wayne & Mark A. Kramer (2015), A Biologically Constrained, Mathematical Model of Cortical Wave Propagation Preceding Seizure Termination, PLoS Computational Biology 11(2):e1004065, doi:10.1371/journal.pcbi.1004065 (PMID:25689136, PMCID:PMC4331426)",
+    "authors": [
+      "Laura R. Gonzalez-Ramirez",
+      "Omar J. Ahmed",
+      "Sydney S. Cash",
+      "C. Eugene Wayne",
+      "Mark A. Kramer"
+    ],
+    "year": 2015,
+    "doi": "10.1371/journal.pcbi.1004065",
+    "pmid": "25689136",
+    "pmcid": "PMC4331426",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1004065",
+    "target_ref": "PLoS Comput. Biol. 11(2):e1004065 · PMID:25689136 · PMCID:PMC4331426 · Eqs. (1)-(27), Tables 1-2"
+  },
+  "biological_context": "Invasive human microelectrode array recordings show that focal epileptic seizures frequently end with stereotypical one-dimensional traveling waves of local field potential activity sweeping across cortex before sudden termination. Gonzalez-Ramirez, Ahmed, Cash, Wayne, and Kramer (2015, PLoS Computational Biology 11(2):e1004065, DOI:10.1371/journal.pcbi.1004065, PMID:25689136, PMCID:PMC4331426) formulate a biologically constrained 1D excitatory neural-field integro-differential equation with linear adaptation (u, q) and exponential synaptic connectivity kernel, deriving exact traveling-pulse waveforms and matching conditions (Eqs. 1-27) constrained against eight human clinical seizures (Tables 1-2).",
+  "biological_context_ko": "인간 대뇌피질 침습 미세전극 어레이 기록에서는 국소 뇌전증 발작이 종료되기 직전 정형화된 1차원 진행파가 피질을 가로질러 전파된 뒤 발작이 급격히 멈추는 현상이 관찰됩니다. Gonzalez-Ramirez 등(2015, PLoS Computational Biology 11(2):e1004065, DOI:10.1371/journal.pcbi.1004065, PMID:25689136, PMCID:PMC4331426)은 선형 적응 변수 q와 지수 시냅스 결합 핵을 갖춘 1차원 흥분성 신경장 적분-미분 방정식을 세우고, 8건의 인간 임상 발작 기록(표 1-2)에 정합되는 해석적 진행 펄스 해와 임계치 정합 방정식(Eqs. 1-27)을 도출했습니다.",
+  "mathematical_statement": "For the cortical traveling-wave neural-field model of Gonzalez-Ramirez et al. (2015, PLoS Comput. Biol. 11(2):e1004065, PMC4331426, Eqs. 1-27, Tables 1-2): (1) **Discriminant Equivalence & Characteristic Eigenvalues (`Eqs. 4, 10`)**: prove `(delta + alpha)^2 - 4 delta(alpha + beta) = (delta - alpha)^2 - 4 beta delta`, exact Vieta trace/determinant identities for `lambda_+, lambda_-`, characteristic polynomial vanishing, and strict positivity `0 < lambda_- < lambda_+` in the overdamped regime; (2) **Real & Complex Eigenvectors and Particular Ceiling (`Eqs. 11, 14, 16`)**: prove `A V_± = lambda_± V_±` for both real and complex underdamped eigenvectors and exact particular solution `U_p = (alpha/(alpha+beta), alpha/(alpha+beta))^T` with `0 < U_p < 1`; (3) **Overdamped Pulse `C^0` Continuity (`Eq. 18`)**: prove exact boundary matching `u(w^-) = 0 = u(w^+)` and `u(0^-) = u(0^+)`; (4) **Table 2 Clinical Phase Boundary (`delta = alpha/10, beta = alpha beta_0`)**: prove `Delta = alpha^2 (81/100 - 2/5 beta_0)`, identifying the exact overdamped/underdamped critical threshold `beta_0^* = 81/40 = 2.025` straddled by all eight clinical seizures (`beta_0 in [2, 2.2]..[2, 4]`); (5) **Verbatim Published Errata Audit (`PMC4331426.xml`)**: prove **Erratum 1 (`Eq. 20`)**: in the underdamped regime `4 delta(alpha + beta) > (delta + alpha)^2`, the printed denominator radicand `(delta + alpha)^2 - 4 delta(alpha + beta)` is strictly negative (`-156 < 0` at Table 2 witness `alpha=20, beta=60, delta=2`), contradicting the positive negated radicand `4 beta delta - (delta - alpha)^2` in `Eqs. (13, 21, 23)`; and **Erratum 2 (`Eq. 26`)**: the tail bracket `2c [2c(c_1 f sigma + c_1) - c_2 r sigma] / (r [4(c f sigma + c)^2 + r^2 sigma^2])` is added twice in `Eq. (26)`, strictly corrupting `k_1` whenever nonzero, while `overdampedK1 > 0` (`Eq. 24`) holds strictly for all positive overdamped parameters.",
+  "equations": [
+    "u_t = -alpha u + alpha H((1/(2 sigma)) int exp(-|x-y|/sigma) u(y,t) dy + P - k) - alpha beta_0 q,   q_t = delta(u - q)",
+    "Delta = (delta + alpha)^2 - 4 delta(alpha + beta) = (delta - alpha)^2 - 4 beta delta,   lambda_+- = ((delta+alpha) +- sqrt(Delta)) / (2c)",
+    "Table 2 (delta = alpha/10, beta = alpha beta_0): Delta = alpha^2 (81/100 - (2/5) beta_0) => beta_0^* = 81/40 = 2.025",
+    "Erratum (Eq. 20): sqrt((delta+alpha)^2 - 4 delta(alpha+beta)) < 0 in underdamped regime (corrected: sqrt(4 beta delta - (delta-alpha)^2))"
+  ],
+  "open_question": "Proving nonlinear orbital stability of two-dimensional spiral and planar traveling pulses in the coupled excitatory-inhibitory neural field (Eq. 2) with smooth sigmoid firing rates and spatially heterogeneous clinical cortical connectivity remains open.",
+  "open_question_ko": "매끄러운 시그모이드 발화율과 공간 이질적 임상 피질 연결성을 갖춘 흥분-억제 결합 2차원 신경장 모형(Eq. 2)에서 나선파 및 평면 진행 펄스의 비선형 궤도 안정성을 해석적으로 증명하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 cortical traveling-wave suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`a2813028cd9e`), proving exact clinical phase threshold `beta_0^* = 81/40 = 2.025` and 2 verbatim published errata (`Eq. 20` negative radicand `-156` at `(20,60,2)` and `Eq. 26` duplicated tail bracket)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/CorticalWaveSeizureTermination.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/CorticalWaveSeizureTermination.lean"
+    ],
+    "certificate_script": "certificates/biologically-constrained-mathematical-cortic-nalpcbi1004065/verify.py",
+    "certificate_json": "certificates/biologically-constrained-mathematical-cortic-nalpcbi1004065/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Cortical traveling-wave neural field preceding seizure termination: eigenstructure, C^0 pulse matching, Table 2 boundary beta_0*=81/40 & Eqs. (20, 26) errata",
+      "label_ko": "발작 종료 직전 대뇌피질 진행파 신경장 모형: 고유구조, C⁰ 펄스 정합, 표 2 임계치 β₀*=81/40 및 식 (20)·(26) 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 2 verbatim published errata from PMC4331426.xml are formally proved in Lean 4 and verified in SymPy+NumPy; 2D E-I smooth-rate orbital stability remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 cortical-wave suites and Eqs. (20, 26) errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "대뇌피질 진행파 5개 정리군 및 식 (20)·(26) 오식 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/CorticalWaveSeizureTermination.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of eigenstructure, pulse continuity, beta_0*=81/40, and Eqs. (20, 26) errata",
+      "label_ko": "고유구조, 펄스 연속성, β₀*=81/40 임계치 및 식 (20)·(26) 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/biologically-constrained-mathematical-cortic-nalpcbi1004065/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix a2813028cd9e)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Nonlinear orbital stability of 2D excitatory-inhibitory cortical pulses with smooth firing rates",
+      "label_ko": "매끄러운 발화율을 갖는 2차원 흥분-억제 결합 대뇌피질 진행 펄스의 비선형 궤도 안정성",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open neural-field PDE stability problem from Gonzalez-Ramirez et al. (2015)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC4331426",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4331426/",
+    "note": "Original BioProblems formalization and verbatim audit of Gonzalez-Ramirez et al. (2015, PLoS Comput. Biol. 11(2):e1004065, PMC4331426.xml), proving 2 verbatim errata: (1) Eq. (20) prints sqrt((delta+alpha)^2 - 4*delta*(alpha+beta)) in the denominator, which is strictly negative in the underdamped regime (-156 at alpha=20, beta=60, delta=2); (2) Eq. (26) duplicates the tail integral bracket twice."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

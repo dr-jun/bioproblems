@@ -1,0 +1,116 @@
+{
+  "id": "molpif-parameter-interpolation-flow-molecule-rmaticsbtag323",
+  "title": "MolPIF: a parameter interpolation flow model for molecule generation",
+  "title_ko": "[AI 신약개발] 3D 분자 생성용 모수 보간 흐름 모형(MolPIF): 지수 스케줄 단조성, 디리클레 단순체 보존·내부 양수성, 등분산 가우시안 KL 엄밀 도출 및 원논문 식 (10)·(9)·(4) 3대 오식 감사",
+  "discipline": "pharmacology",
+  "cross_disciplines": [
+    "biochemistry"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 56,
+  "source": {
+    "citation": "Yu Jin, J. Wang, Y. Tang, W. Xiang, D. Cao, D. Teng, Z. Fan, J. Xiong, X. Sheng & C. Zeng (2026), MolPIF: a parameter interpolation flow model for molecule generation, Bioinformatics (Oxford), doi:10.1093/bioinformatics/btag323 (PMID:42184281, PMCID:PMC13242795)",
+    "authors": [
+      "Yu Jin",
+      "J. Wang",
+      "Y. Tang",
+      "W. Xiang",
+      "D. Cao",
+      "D. Teng",
+      "Z. Fan",
+      "J. Xiong",
+      "X. Sheng",
+      "C. Zeng"
+    ],
+    "year": 2026,
+    "doi": "10.1093/bioinformatics/btag323",
+    "pmid": "42184281",
+    "pmcid": "PMC13242795",
+    "arxiv": null,
+    "url": "https://doi.org/10.1093/bioinformatics/btag323",
+    "target_ref": "Bioinformatics (Oxford) btag323 · PMID:42184281 · PMCID:PMC13242795 · Eqs. (1)-(13), Tables 1-3"
+  },
+  "biological_context": "Structure-based de novo drug design requires simultaneously generating continuous 3D atomic coordinates and discrete atom types inside protein binding pockets while minimizing conformational strain energy and maximizing docking affinity. Jin et al. (2026, Bioinformatics btag323, DOI:10.1093/bioinformatics/btag323, PMID:42184281, PMCID:PMC13242795) introduce Molecular Parameter Interpolation Flow (MolPIF), which unifies continuous Gaussian coordinate flows and discrete Dirichlet atom-type flows by linearly interpolating distribution parameters under an exponential schedule f(t) = 1 - gamma^t (Eqs. 1-11) and optimizing KL divergence on CrossDocked2020.",
+  "biological_context_ko": "구조 기반 신규 신약 분자 설계(de novo drug design)는 단백질 결합 포켓 내부에서 연속 3차원 원자 좌표와 이산 원자 유형을 동시에 생성하면서 구조 변형 에너지를 낮추고 도킹 결합력을 극대화해야 합니다. Jin 등(2026, Bioinformatics btag323, DOI:10.1093/bioinformatics/btag323, PMID:42184281, PMCID:PMC13242795)은 연속 가우시안 좌표 분포와 이산 디리클레 원자 유형 분포의 모수를 지수 스케줄 f(t) = 1 - γ^t로 선형 보간하고 KL 발산으로 학습하는 MolPIF 모형(Eqs. 1-11)을 제안했습니다.",
+  "mathematical_statement": "For the MolPIF parameter-interpolation flow model of Jin et al. (2026, Bioinformatics btag323, PMC13242795, Eqs. 1-11, Table 3): (1) **Exponential Schedule Bounds & Variance Positivity (`Eqs. 5, 7, 9`)**: prove `f(0) = 0`, `0 <= f(t) < 1`, strict monotonicity in `t`, and strictly positive coordinate std `eps_t = (1 - f(t)) eps_0 = gamma^t eps_0 > 0` for `gamma in (0, 1)`; (2) **Dirichlet Simplex Conservation & Interior Positivity (`Eqs. 6, 8`)**: prove exact total concentration `sum_i theta_{v,t,i} = 1` and strict interior positivity `theta_{v,t,i} > 0` for all `f in [0, 1)`; (3) **Dirichlet Target-Class Dominance**: prove `theta_{v,t,i0} - theta_{v,t,j} = f(t)` and strict separation `theta_{v,t,j} < 1/K < theta_{v,t,i0}` for `K >= 2, f > 0`; (4) **Exact Equal-Variance Gaussian KL Derivation (`Eqs. 1, 5, 7, 9`)**: prove `KL(N(mu_hat_t, eps_t^2 I) || N(mu_t, eps_t^2 I))` has exact prefactor `w_exact(t) = (1 - gamma^t)^2 / (2 gamma^(2t) eps_0^2)`; (5) **Three Verbatim Published Errata (`PMC13242795.xml`)**: prove **Erratum 1 (`Eq. 10` missing factor-of-2 exponent)**: `Eq. (10)` prints `(1 - gamma^t)^2 / (2 gamma^t eps_0^2) = gamma^t * w_exact(t) < w_exact(t)`, underestimating the exact Gaussian KL weight by `100x` at Table 3 ablation `gamma = 0.01, t = 1` (`9801/200` vs `9801/2`); **Erratum 2 (`Eq. 9` terminal boundary gap)**: `f(1) = 1 - gamma < 1` leaves nonzero terminal noise `gamma eps_0 > 0` (`f(1) = 49/50` at `gamma = 0.02`); and **Erratum 3 (`Eq. 4` Dirichlet boundary singularity)**: `theta_{v,data} = Onehot(v_data)` assigns `alpha_j = 0` to all non-target atom classes, where `Dir(v; alpha)` is undefined without the `f -> 1^-` limit.",
+  "equations": [
+    "f(t) = 1 - gamma^t,   theta_{x,t} = (f(t) x_data, gamma^t eps_0),   theta_{v,t} = f(t) Onehot(v_data) + (1 - f(t))(1/K,...,1/K)",
+    "sum_{i=1}^K theta_{v,t,i} = 1,   theta_{v,t,i} > 0 (f in [0, 1)),   theta_{v,t,i0} - theta_{v,t,j} = f(t)",
+    "Exact Gaussian KL weight: (1 - gamma^t)^2 / (2 gamma^(2t) eps_0^2)",
+    "Erratum (Eq. 10 printed): (1 - gamma^t)^2 / (2 gamma^t eps_0^2) = gamma^t * w_exact  (100x underestimation at gamma=0.01, t=1)"
+  ],
+  "open_question": "Establishing finite-step discretization error bounds, exact SE(3)-equivariant Wasserstein-2 optimality under coupled coordinate-type updates, and physical bond-length/strain-energy guarantees for parameter-interpolation flows in protein binding pockets remain open.",
+  "open_question_ko": "단백질 결합 포켓 내에서 원자 좌표-유형 결합 갱신 하의 유한 단계 이산화 오차 한계, SE(3)-등변 바서슈타인-2 최적성 및 생성 분자의 물리적 결합길이·변형에너지 보장을 엄밀히 증명하는 과제는 미해결입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 MolPIF parameter-interpolation flow suites (`nonvacuous`) in Lean 4 and SymPy+NumPy (`e2462de2078a`), proving exact Dirichlet simplex conservation and 3 verbatim published errata (`Eq. 10` 100x `gamma^t` vs `gamma^(2t)` underestimation, `Eq. 9` terminal gap `f(1) = 1 - gamma`, `Eq. 4` zero-concentration boundary)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MolPIFParameterInterpolationFlow.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MolPIFParameterInterpolationFlow.lean"
+    ],
+    "certificate_script": "certificates/molpif-parameter-interpolation-flow-molecule-rmaticsbtag323/verify.py",
+    "certificate_json": "certificates/molpif-parameter-interpolation-flow-molecule-rmaticsbtag323/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "MolPIF parameter interpolation flow for 3D drug generation: schedule monotonicity, Dirichlet simplex conservation, exact Gaussian KL & Eqs. (10, 9, 4) errata",
+      "label_ko": "3D 신약 분자 생성 MolPIF 모수 보간 흐름: 스케줄 단조성, 디리클레 단순체 보존, 엄밀 가우시안 KL 및 식 (10)·(9)·(4) 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical suites and 3 verbatim published errata from PMC13242795.xml are formally proved in Lean 4 and verified in SymPy+NumPy; finite-step SE(3) discretization and strain bounds remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of all 5 MolPIF suites and Eqs. (10, 9, 4) errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "MolPIF 모수 보간 흐름 5개 정리군 및 식 (10)·(9)·(4) 오식 감사 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MolPIFParameterInterpolationFlow.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy verification of Eqs. (1)-(11) and 100x Gaussian KL underestimation erratum",
+      "label_ko": "방정식 (1)-(11) 및 가우시안 KL 100배 과소평가 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/molpif-parameter-interpolation-flow-molecule-rmaticsbtag323/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix e2462de2078a)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Finite-step SE(3)-equivariant discretization bounds and physical strain-energy guarantees for pocket-conditioned molecule flows",
+      "label_ko": "포켓 조건부 분자 흐름의 유한 단계 SE(3)-등변 이산화 오차 및 물리적 변형에너지 보장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open generative-chemistry and AI drug-discovery problem from Jin et al. (2026)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pmc",
+    "upstream_id": "PMC13242795",
+    "upstream_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242795/",
+    "note": "Original BioProblems formalization and verbatim audit of Jin et al. (2026, Bioinformatics btag323, PMC13242795.xml), documenting 3 verbatim errata: (1) Eq. (10) prints gamma^t instead of gamma^(2t) in the Gaussian KL denominator (100x underestimation at gamma=0.01, t=1); (2) Eq. (9) f(1) = 1 - gamma < 1 leaves residual terminal noise gamma*eps_0 > 0; (3) Eq. (4) Dir(v; Onehot(v_data)) places zero concentration on K-1 classes without a limit."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
