@@ -1,0 +1,108 @@
+{
+  "id": "structured-mean-field-variational-191105943",
+  "title": "Structured Mean-field Variational Inference and Learning in Winner-take-all Spiking Neural Networks",
+  "title_ko": "[뇌과학·구조화 평균장 변분추론 WTA 스파이킹 신경망·오식 6건 감사] Shukla 등(2019, arXiv:1911.05943) 다구획 로그-수상돌기 WTA 신경망: 자유에너지·스코어 기울기, 하드 WTA 깁스 표집·마르코프 담요, Robbins-Monro·STDP·양방향 가중치 미러링, 소프트 WTA 신념전파·Campbell 분산 스케일링 및 출판 오식 6건(2절, 식 5·11–12·21·32·36·48–50) 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 66,
+  "source": {
+    "citation": "Shashwat Shukla et al. (2019), Structured Mean-field Variational Inference and Learning in Winner-take-all Spiking Neural Networks, arXiv (q-bio.NC)",
+    "authors": [
+      "Shashwat Shukla",
+      "Hideaki Shimazaki",
+      "Udayan Ganguly"
+    ],
+    "year": 2019,
+    "doi": null,
+    "arxiv": "1911.05943",
+    "url": "https://arxiv.org/abs/1911.05943",
+    "target_ref": "arXiv:1911.05943 (q-bio.NC)"
+  },
+  "biological_context": "Under the Bayesian brain hypothesis and Free Energy Principle, cortical microcircuits invert hierarchical generative models of sensory causes using spike-based dynamics and local synaptic plasticity. Shukla, Shimazaki, and Ganguly (2019, arXiv:1911.05943, q-bio.NC) propose a unified spiking neural network (SNN) built from multi-compartment pyramidal neurons—whose basal dendrites perform logarithmic compression of topologically segregated variational-posterior inputs while apical dendrites receive generative feedback—coupled into stochastic winner-take-all (WTA) microcircuits. Modulating lateral inhibition switches the same circuit between temporally coded hard-WTA Gibbs sampling and rate-coded soft-WTA feedforward message passing, paired with error-modulated local Spike-Timing-Dependent Plasticity (STDP) and weight-decay synaptic mirroring.",
+  "biological_context_ko": "베이지안 뇌 가설과 자유에너지 원리(FEP)에 따르면 피질 미세회로는 스파이크 기반 동역학과 국소 시냅스 가소성을 이용해 감각 원인의 계층적 생성 모형을 역추론합니다. Shukla, Shimazaki, Ganguly(2019, arXiv:1911.05943, q-bio.NC)는 기저 수상돌기가 위상적으로 분리된 변분 사후 입력에 로그 압축을 수행하고 첨단 수상돌기가 생성 피드백을 수용하는 다구획 피라미드 뉴런과 확률적 승자독식(WTA) 미세회로로 구성된 통합 스파이킹 신경망(SNN)을 제안했습니다. 측방 억제 강도 조절만으로 동일 회로가 시간 부호화 하드 WTA 깁스 표집과 발화율 부호화 소프트 WTA 순방향 메시지 전달 사이를 전환하며, 오차 조절 국소 STDP와 가중치 감쇠 기반 양방향 시냅스 미러링으로 학습합니다.",
+  "mathematical_statement": "For the structured mean-field variational inference and WTA spiking neural network framework of Shukla, Shimazaki, and Ganguly (2019, *arXiv:1911.05943*, `draft.tex`, Eqs. `(1)-(55)`): (1) **Variational Free-Energy Decomposition, Score-Function Gradients & Section 2 / Eqs. `(11)-(12)` / `(5)` Errata Audit (Eqs. `(1)-(5)`, `(11)-(14)`)**: prove the exact ELBO/free-energy identity `F(x, theta, phi) = -log P_theta(x) + D_KL(Q_phi || P_theta)` (Eq. `(1)`), Gibbs' inequality `D_KL >= 0` with equality iff `Q = P_post` (so `-F <= log P_theta(x)` is a lower bound, correcting Section 1's prose 'upper bound'), the exact score-function zero-mean identity `E_Q[nabla_phi log Q] = 0`, and exact score-function gradients Eqs. `(2)-(3)`; formally audit Erratum 1 (Section 2 inline `-log P_theta(x) = -sum_h log P_theta(x, h)` swaps `log` and `sum`, strictly exceeding `-log(sum_h P_theta(x, h))` for all `|H| >= 2`, e.g. `M log M > 0` vs `0` for uniform `1/M`) and Erratum 2 (verbatim Eqs. `(11)-(12)` place `1 / Z` inside `prod_{i=1}^K` without exponent `delta(z_c = i)`, yielding `theta_{i0} / Z^K` and log-derivative `1/theta_{i0} - K/Z != 1/theta_{i0} - 1/Z` for every `K >= 2` even at `Z = 1`, contradicting Eqs. `(22)-(23)`; additionally, Eq. `(5)/(12)` with column-normalized factors sums strictly below `1` whenever a hidden node has `R >= 2` children and `K >= 2` states, e.g. uniform mass `K^{1-R} < 1`); (2) **Hard-WTA Softmax Spiking, Multi-Compartment Logarithmic Dendrites & Simplified Markov Blanket (Eqs. `(6)`, `(15)-(18)`)**: prove strict positivity and unit total circuit firing rate `sum_i rho_c^i = 1` for softmax WTA Eq. `(6)`, exact logarithmic-dendrite collapse `exp(u_c^i) = prod_{r=1}^{R+1} phi_r^{i, state(r)}` under one-hot hard-WTA currents (Eqs. `(15)-(17)`), exact cancellation of all external and sibling/co-parent factors in Eq. `(18)` establishing exact continuous-time Gibbs sampling even for unnormalized multi-child factor graphs, and strict synaptic parameter reduction `R * K < K^R` for `K >= 3, R >= 2` (paper example `20 < 100` at `K = 10, R = 2`); (3) **Online Hard-WTA Rescaled STDP Learning & Errata 3, 4, 5 Audit (Eqs. `(19)-(36)`)**: prove exact column-sum preservation `Delta Z_c' = Delta Z_r = 0` (Eqs. `(30)-(31)`), probability-simplex invariance for `xi in [0, 1]`, and stationary-point / sign preservation of the rescaled updates Eqs. `(28)-(29)`; formally audit Erratum 3 (printed Eq. `(21)` states `sum_{t=1}^infty (xi(t))^2 = infty` instead of `< infty`, directly contradicted by the paper's own harmonic choice `xi(n) = 1/(n+1)` whose squares sum to `pi^2 / 6 < infty`, whereas `1/sqrt(n+1)` satisfies printed Eq. `(21)` while violating Robbins-Monro square-summability), Erratum 4 (printed Eq. `(32)` writes `W(t) = w_0 (exp(-1/tau_a) - exp(-1/tau_b))` omitting `t`, yielding `W'(t) = 0` and linearly diverging `int_0^T W(s) ds = T W(0)` that invalidates Eq. `(55)`), and Erratum 5 (Eq. `(36)` bidirectional weight mirroring assumes only `e in [-1, 1]` and `lambda > 1/N_r`, omitting the upper stability bound `e/N_r + lambda < 2` and `d != 0`: at `N_r = 1, e = 1`, every `lambda > 1` produces strict divergence `|d + Delta d| > |d|`, uniform contraction over `e in [-1, 1]` holds iff `1/N_r < lambda < 2 - 1/N_r` requiring `N_r > 1`, and weight decay breaks Eq. `(31)` normalization invariance with `Delta Z_r^j = -lambda`); (4) **Soft-WTA Rate-Coding Double-Exponential Kernel, Campbell Variance Scaling & Feedforward BP (Eqs. `(7)`, `(37)-(46)`)**: prove positivity, unique positive peak at `t_* = (tau_f tau_s / (tau_s - tau_f)) log(tau_s / tau_f)` with `kappa(t_*) = (1/tau_s) exp(-t_*/tau_s)`, exact unit integral `int_0^infty kappa(t) dt = 1`, exact `L^2` norm `int_0^infty kappa(t)^2 dt = 1 / (2 (tau_f + tau_s))`, and exact finite-time transient `1 - (tau_s exp(-T/tau_s) - tau_f exp(-T/tau_f))/(tau_s - tau_f)` for `kappa_0 = 1/(tau_f - tau_s)`; prove Campbell steady-state mean invariance `rho` and `rho / (2 lambda_0 (tau_f + tau_s)) -> 0` variance reduction (Eqs. `(44)-(46)`); and prove sum-product distributivity Eq. `(38)` showing logarithmic-dendrite soft-WTA circuits yield `softmaxWTA u_c i = q_f(z_c = i) / sum_k q_f(z_c = k)` (exact equality for `R = 1`, strict renormalization above `q_f` for `R >= 2`); (5) **Soft-WTA Message-Passing Learning, Tree-BP Pairwise Beliefs & Section 4.2 Erratum 6 Audit (Eqs. `(47)-(55)`)**: prove exact generative expectation Eq. `(47)`, normalization invariance Eq. `(51)`, and M-step optimality `theta_c^{ij} = q(z_c=i, z_{pa(c)}=j)/q(z_{pa(c)}=j)` for Eq. `(49)`; formally audit Erratum 6 (Section 4.2 claims `E_Q[e(x,h)] = D_KL(Q||P) > 0` above Eq. `(49)` whereas exact `E_Q[e(x,h)] = log P_theta(x) - D_KL(Q||P) = -F <= 0`, strictly `< 0` whenever `P_x < 1` or `Q != P_post`, flipping the gradient sign; simultaneously, decoupling Eq. `(48)` ignores `E_Q[nabla_phi log Q] = 0`, placing 100% of `-nabla_phi F = Cov_Q(e, nabla_phi log Q)` in the discarded covariance term and collapsing Eqs. `(48)` and `(50)` to `Delta phi = 0` on chains—witnessed on a 2-state chain `P = (3/8, 1/8)`, `Q(p) = (p, 1-p)` at `p = 1/4` where `E_Q[e] < 0` and `-F'(1/4) = log 9 > 0` while Eq. `(50)` gives `0`); prove the exact tree-BP pairwise belief identity (first line of Eqs. `(53)-(54)`) and quantify the cavity-substitution discrepancy of Eq. `(54)`'s second line (`2/5` vs `1/2` on a 2-node chain); and prove Eq. `(55)`'s steady-state Poisson STDP expectation `rho_post rho_pre` under the corrected unit-integral STDP kernel.",
+  "equations": [
+    "F(x, theta, phi) = -log P_theta(x) + D_KL(Q_phi || P_theta);   Sec. 2 erratum: -sum_h log P(x,h) > -log(sum_h P(x,h));   Eqs. (11)-(12): d/d theta_i0 log(theta_i0 / Z^K) = 1/theta_i0 - K/Z != 1/theta_i0 - 1/Z   (Eqs. 1-5, 11-14)",
+    "rho_c^i = exp(sum_{r=1}^{R+1} log(sum_j I_r^j phi_r^{ij})) / Z = Q_phi(z_c = i | h \\ z_c, x)   (co-parents cancel; R*K < K^R)   (Eqs. 6, 15-18)",
+    "Eq. (21) erratum: sum (1/(n+1))^2 = pi^2/6 < infty vs printed = infty;   Eq. (32): W'(t) = 0;   Eq. (36): |d + Delta d| < |d| <-> 0 < e/N_r + lam < 2   (Eqs. 21, 28-36)",
+    "int_0^infty kappa(t) dt = 1,   int_0^infty kappa(t)^2 dt = 1 / (2 (tau_f + tau_s)),   Var(I_c^i) = rho / (2 lambda_0 (tau_f + tau_s));   exp(u_c^i) = q_f(z_c = i)   (Eqs. 7, 37-46)",
+    "Sec. 4.2 erratum: E_Q[e(x,h)] = log P_theta(x) - D_KL(Q||P) = -F <= 0 (not +D_KL > 0) & E_Q[nabla_phi log Q] = 0 ==> -nabla_phi F = Cov_Q(e, nabla_phi log Q), Eq. (48)/(50) = 0 on chains   (Eqs. 47-55)"
+  ],
+  "open_question": "Constructing a biologically plausible, strictly local, low-variance spiking neural circuit that simultaneously (i) implements exact bidirectional cavity-marginal belief propagation (without extra message-dedicated neuron pools or full-marginal double counting), (ii) accounts for the phi-dependent partition function Z_phi(x) of multi-child (R >= 2) product-of-experts variational posteriors, and (iii) estimates the exact non-vanishing score-function covariance gradient -nabla_phi F(x) = Cov_Q(e(x,h), nabla_phi log Q_phi(h|x)) with guaranteed normalization-preserving bidirectional weight alignment remains open.",
+  "open_question_ko": "(i) 추가 메시지 전용 뉴런 풀이나 전체 주변확률 이중계산 없이 정확한 양방향 캐비티-주변 신념전파를 구현하고, (ii) 다중 자식(R >= 2) 곱-전문가 변분 사후분포의 phi-의존 분배함수 Z_phi(x)를 정합적으로 반영하며, (iii) 정규화 보존 양방향 가중치 정렬 하에 소실되지 않는 정확한 스코어-함수 공분산 기울기 -nabla_phi F(x) = Cov_Q(e(x,h), nabla_phi log Q_phi(h|x))를 저분산 국소 시냅스 규칙으로 추정하는 생물학적으로 타당한 스파이킹 신경회로의 구성 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical and errata-audit theorems plus `nonvacuous` witness in Lean 4.33.1 + Mathlib (zero sorry, zero warnings, standard axioms [propext, Classical.choice, Quot.sound] only) and SymPy + NumPy symbolic/numerical verification (`4deee6d0188d`, 5/5 suites passed in 0.478s)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/StructuredMeanFieldWTASpiking.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/StructuredMeanFieldWTASpiking.lean"
+    ],
+    "certificate_script": "certificates/structured-mean-field-variational-191105943/verify.py",
+    "certificate_json": "certificates/structured-mean-field-variational-191105943/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Variational free-energy decomposition & score-function gradients, hard-WTA log-dendrite Gibbs sampling & Markov blanket, rescaled STDP & weight mirroring, soft-WTA rate-coding Campbell variance & feedforward BP, tree-BP pairwise beliefs, and verbatim audit of 6 published errata in Shukla, Shimazaki, & Ganguly (2019)",
+      "label_ko": "Shukla 등(2019) 구조화 평균장 WTA 스파이킹 신경망의 자유에너지 분해·스코어 기울기, 하드 WTA 로그-수상돌기 깁스 표집·마르코프 담요, 재척도 STDP·가중치 미러링, 소프트 WTA Campbell 분산·순방향 신념전파, 트리-BP 쌍별 신념 및 출판 오식 6건 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core analytical and errata-audit theorems from Shukla, Shimazaki, & Ganguly (2019, arXiv:1911.05943) are formally proved in Lean 4 and verified in SymPy + NumPy; local low-variance spiking circuits for exact covariance-gradient learning, multi-child partition-function normalization, and bidirectional cavity BP remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of free-energy/ELBO & Sec. 2/Eqs. (11)-(12)/(5) errata, hard-WTA Gibbs sampling & co-parent-free Markov blanket, rescaled STDP & Eqs. (21)/(32)/(36) errata, soft-WTA kernel peak/moments/Campbell variance & sum-product BP, and soft-WTA M-step/tree-BP & Sec. 4.2 Eq. (48)/(50) erratum (5 solution_* theorems + nonvacuous)",
+      "label_ko": "자유에너지·ELBO 및 2절·식 (11)-(12)·(5) 오식, 하드 WTA 깁스 표집·공동부모 소거 마르코프 담요, 재척도 STDP 및 식 (21)·(32)·(36) 오식, 소프트 WTA 커널 극대·적률·Campbell 분산·합-곱 BP, 소프트 WTA M-단계·트리-BP 및 4.2절 식 (48)·(50) 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/StructuredMeanFieldWTASpiking.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms [propext, Classical.choice, Quot.sound] only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy symbolic calculus and graphical-model audit covering all 5 theorems, exact improper integrals & numerical quadrature, hard/soft WTA numerical simulations, tree-BP cavity witness, and all 6 published errata counterexamples",
+      "label_ko": "5개 정리 전체, 정확한 이상적분·수치적분, 하드/소프트 WTA 수치 검증, 트리-BP 캐비티 반례 및 출판 오식 6건 반례에 대한 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/structured-mean-field-variational-191105943/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed in 0.478s, sha256 prefix 4deee6d0188d)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Biologically plausible local low-variance spiking neural circuit for exact covariance-gradient variational learning -nabla_phi F = Cov_Q(e, nabla_phi log Q), normalized multi-child (R >= 2) structured posteriors, and bidirectional cavity message passing",
+      "label_ko": "정확한 공분산 기울기 변분 학습 -nabla_phi F = Cov_Q(e, nabla_phi log Q), 정규화된 다중 자식(R >= 2) 구조화 사후분포, 양방향 캐비티 메시지 전달을 동시 구현하는 생물학적으로 타당한 국소 저분산 스파이킹 신경회로 설계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience problem from Shukla, Shimazaki, & Ganguly (2019, arXiv:1911.05943)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1911.05943",
+    "upstream_url": "https://arxiv.org/abs/1911.05943",
+    "note": "Original BioProblems formalization and exhaustive 55-equation audit of Shukla, Shimazaki, & Ganguly (2019, arXiv:1911.05943, q-bio.NC, draft.tex); proves the variational free-energy decomposition and score-function gradients (Eqs. 1-3), hard-WTA softmax logarithmic-dendrite Gibbs sampling and co-parent-free Markov blanket (Eqs. 6, 15-18), rescaled STDP normalization invariance and simplex preservation (Eqs. 28-31), double-exponential EPSP kernel positivity, exact peak, unit integral, exact L^2 norm 1/(2*(tau_f + tau_s)), finite-time transient, Campbell 1/lambda_0 variance scaling, and sum-product feedforward BP (Eqs. 7, 37-46), exact generative M-step, tree-BP pairwise belief identity, and Poisson STDP expectation (Eqs. 47, 49, 51, 53-55), and formally audits six genuine published errata: (1) Sec. 2 inline surprise equation swapping log and sum (plus Sec. 1 calling -F an upper bound on log P_theta(x)), (2) Eqs. (11)-(12) placing 1/Z inside prod_{i=1}^K yielding Z^{-K} and log-derivative -K/Z != -1/Z for K >= 2 plus Eq. (5)/(12) multi-child non-normalization for R >= 2, (3) Eq. (21) Robbins-Monro printing sum xi(t)^2 = infty instead of < infty (contradicted by xi(n) = 1/(n+1)), (4) Eq. (32) omitting time variable t from W(t) exponents, (5) Eq. (36) omitting upper weight-mirroring stability bound e/N_r + lambda < 2 (diverging for all lambda > 1 at N_r = 1, e = 1) and weight-decay norm drift -lambda, and (6) Sec. 4.2 claiming E_Q[e(x,h)] = D_KL > 0 (exact is log P_theta(x) - D_KL = -F <= 0) while decoupling Eq. (48)/(50) to identically zero on normalized chains via E_Q[nabla_phi log Q] = 0."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-30"
+}

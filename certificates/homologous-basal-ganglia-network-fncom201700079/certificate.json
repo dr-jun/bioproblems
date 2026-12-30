@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "conv_Ri_h_matches_eq9": true,
+      "erratum_eq17_corrected_K_D2_FSI": 20.3258,
+      "erratum_eq17_verbatim_K_D2_FSI": 35.8657,
+      "erratum_inline_psc_factor": "tau_s",
+      "erratum_row10a_exact_mVs": -6.849078,
+      "erratum_row10a_printed_mVs": -0.04,
+      "erratum_row10a_ratio": 171.23,
+      "erratum_row3_J_GPi_GPe_exact_mVs": -0.4644864,
+      "erratum_row3_J_GPi_GPe_printed_mVs": -0.78,
+      "erratum_row3_overestimate_pct": 67.93,
+      "erratum_row9_exact_4p5_mVs": -0.59049,
+      "erratum_row9_exact_4p8_mVs": -0.629856,
+      "erratum_row9_printed_mVs": -0.65,
+      "erratum_row9a_exact_mVs": -9.335253,
+      "erratum_row9a_printed_mVs": -0.06,
+      "erratum_row9a_ratio": 155.59,
+      "name": "lif_synaptic_kernel_and_table2_errata",
+      "ode_residual": 0,
+      "passed": true,
+      "v_bar_formula": "R * I * tau_s (independent of tau_m)",
+      "v_peak_formula": "R * I * exp(-t_star / tau_s) < R * I"
+    },
+    {
+      "banach_fixed_point_gap_at_half_acrit": 0.0,
+      "gpi_block_det_factorization_verified": true,
+      "gpi_eigenvalue_num_err": 0.0,
+      "gpi_eigenvalue_s_inv": -66.6667,
+      "max_jacobian_real_eig_s_inv": -66.6666,
+      "name": "mean_field_invariance_gpi_decoupling_and_contraction",
+      "passed": true,
+      "phys_median_contraction_a_crit": 0.002909,
+      "sigmoid_lipschitz_sharp_at_theta": "a * lambda_max / 4"
+    },
+    {
+      "core_steady_state_constraints": 6,
+      "erratum_fig4a_printed_whisker_inversion": "W_lo_printed - W_hi_printed = 2*(Q3 - Q1) > 0",
+      "erratum_table5_J_D1_CTX_phys_Q3": 13.4,
+      "erratum_table5_J_FSI_CTX_park_Q3": 13.2,
+      "erratum_table5_search_upper_bound": 13.0,
+      "free_parameters": 20,
+      "full_replace_by_mean_residual": 7.105427357601002e-15,
+      "homology_fiber_dimension": 14,
+      "max_member_residual": 1.4210854715202004e-14,
+      "name": "homology_manifold_2x_shuffle_law_and_fig4a_table5_errata",
+      "passed": true,
+      "shuffle_to_mean_mse_ratio": 2.0
+    },
+    {
+      "dp_Hopf_d_dTI_positive_for_d2_ge_1": true,
+      "name": "indirect_pathway_hopf_bifurcation_and_phase_switching",
+      "park_phase_split_window": [
+        0.125,
+        0.6667
+      ],
+      "passed": true,
+      "phys_phase_split_window": [
+        2.0444,
+        4.25
+      ],
+      "three_cycle_beta_freq_15ms_Hz": 18.3776,
+      "three_cycle_freq_1ms_Hz": 275.6644,
+      "three_pop_hopf_witness_freq_Hz": 12.861,
+      "three_pop_hopf_witness_p_hopf": 10.7309,
+      "three_pop_hopf_witness_p_saddle": 18.15,
+      "three_pop_no_D2_self_inhib_gap": "p_Hopf - p_saddle = d_TI + 2 > 0 (Hopf impossible)",
+      "two_pop_GPeTI_STN_max_real_eig": "-1/tau < 0 (Hopf impossible)"
+    },
+    {
+      "GS_strict_upper_bound": 1.0,
+      "SE_norm_random_range": [
+        0.837468,
+        0.946478
+      ],
+      "SO_norm_dirac": 1.0,
+      "SO_norm_scale_invariant": true,
+      "SO_norm_uniform": 0.0,
+      "erratum_eq22_uniform_N100_A10_SE": -500.0,
+      "erratum_eq22_uniform_N100_A10_SO": 501.0,
+      "erratum_sec34_triangular_upper_limit": 1.07,
+      "name": "dynamical_feature_space_gpi_suppression_and_eq22_erratum",
+      "passed": true
+    }
+  ],
+  "method": "sympy_symbolic_calculus_berkowitz_routh_hurwitz_and_numpy_network_audit",
+  "problem_id": "homologous-basal-ganglia-network-fncom201700079",
+  "sha256": "718db2d5cb539283b518424095c6eac3e374ffbcccaa58e5863f7a18d88e0d0c",
+  "source_ref": "Bahuguna et al. (2017), Front. Comput. Neurosci. 11:79 (DOI:10.3389/fncom.2017.00079, PMC5572265, PMID:28878643)",
+  "summary": "Verified all 5 analytical and errata-audit theorems for the 7-population Wilson-Cowan basal ganglia mean-field network of Bahuguna et al. (2017): (1) exact LIF impulse response, double-exponential PSP convolution/ODE/area independence of tau_m, peak amplitude bound V_peak < R*I, and verbatim audit of Section 2.1.1 inline PSC extra tau_s, Eq. (17) swapped FSI-MSN probabilities (35.87 vs 20.33), Table 2 Row 3 J_GPi,GPe (-0.4645 vs -0.78 mVs), and Table 2 Rows 9a/10a (-9.335/-6.849 vs -0.06/-0.04 mVs, reversing the 10x smaller claim); (2) sigmoid global Lipschitz bound a*lambda_max/4, 7D positively invariant hypercube, exact GPi sink decoupling det(mu I_7 - M) = (mu + 1/tau)*det(mu I_6 - M_core), Banach contraction uniqueness, and complex Gershgorin stability; (3) exact 14D affine homology manifold, full replace-by-mean preservation, exact 2x shuffle-vs-mean MSE perturbation law, and Fig. 4A IQR = Q1 - Q3 whisker-inversion plus Table 5 search-bound violations (13.4, 13.2 > 13); (4) impossibility of zero-delay Hopf oscillations in isolated 2-pop GPe-TI-STN and in 3-pop D2-TI-STN without D2 lateral self-inhibition (d_2 = 1), exact Routh-Hurwitz Hopf threshold p_Hopf < p_saddle with strict monotonicity in GPe-TI self-inhibition d_TI, 3-cycle 18.38 Hz beta-band resonance scaling as 1/tau, and GPe-TA/TI phase-reversal ratio window; (5) Fano-factor separation, GPi suppression GS < 1 and Go/No-Go sign equivalence, normalized Shannon-Gibbs bounds 0 <= SO_norm <= 1, and verbatim refutation of unnormalized Eq. (22) spectral entropy (SE = -500, SO = 501 at N=100, A=10).",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

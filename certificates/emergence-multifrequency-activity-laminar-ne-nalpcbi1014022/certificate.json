@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "alpha_kernel_ode_residual": 0,
+      "dc_gain_formula": "A / a",
+      "erratum_4_table1_r_param": 0.56,
+      "erratum_4_table1_sigmoid_slope_at_v0": 0.7,
+      "name": "synaptic_kernel_filter_and_sigmoid_slope",
+      "passed": true,
+      "table1_laminar_crossover_freq_hz": 13.007935,
+      "table1_laminar_crossover_omega_sq": 6680
+    },
+    {
+      "baseline_p0_lower_eq": {
+        "y1": 0.002088,
+        "y4": 0.001832,
+        "y5": -0.013701
+      },
+      "baseline_snic_fold_p1_hz": 103.8693,
+      "baseline_snic_fold_phi_e1_mV": 3.3758,
+      "erratum_3_raw_107_s1_upper_bound": 8.216e-07,
+      "erratum_3_raw_107_v1_lower_bound_mV": 32.86,
+      "name": "equilibrium_reduction_and_input_scaling_audit",
+      "passed": true,
+      "scale_factor_AA_over_aA": 0.0325,
+      "y_excit_max_mV": 0.1625
+    },
+    {
+      "charpoly_10d_berkowitz_residual": 0,
+      "erratum_2_actual_dim": 10,
+      "erratum_2_claimed_eigenvalue_total": 8,
+      "name": "jacobian_factorization_and_spectrum_audit",
+      "passed": true,
+      "saddle_node_det_identity_residual": 0,
+      "table1_p0_lower_branch_counts": {
+        "complex_pairs": 4,
+        "real": 2
+      },
+      "table1_p0_max_real_eig": -40.4658,
+      "table1_trace_10d": -1140.0
+    },
+    {
+      "full_10d_p0_corrected_max_re": -40.4658,
+      "full_10d_p0_verbatim_unstable_eig": [
+        1.0332,
+        16.8261
+      ],
+      "isolated_pv_hamiltonian_dE_dt": 0,
+      "name": "verbatim_eq5j_destabilization_audit",
+      "passed": true,
+      "ping_4d_H3_verbatim_formula": "-4*aA^2*gamma_c/(1 + 2*aGf)",
+      "ping_4d_s001_corrected_max_re": -94.2658,
+      "ping_4d_s001_verbatim_max_re": 0.0544,
+      "table1_1_plus_2aGf": 441,
+      "table1_trace_10d_verbatim": -700.0
+    },
+    {
+      "full_10d_p2_0_hopfs_C7_150": [
+        {
+          "freq_hz": 0.5,
+          "p1_hz": -204.03
+        },
+        {
+          "freq_hz": 9.15,
+          "p1_hz": 261.21
+        }
+      ],
+      "full_10d_p2_0_hopfs_C7_300": [
+        {
+          "freq_hz": 0.84,
+          "p1_hz": -108.72
+        },
+        {
+          "freq_hz": 47.82,
+          "p1_hz": 320.83
+        },
+        {
+          "freq_hz": 10.25,
+          "p1_hz": 358.15
+        }
+      ],
+      "full_10d_p2_0_hopfs_C7_550": [
+        {
+          "freq_hz": 1.23,
+          "p1_hz": -65.2
+        },
+        {
+          "freq_hz": 10.8,
+          "p1_hz": 370.36
+        },
+        {
+          "freq_hz": 40.31,
+          "p1_hz": 455.64
+        }
+      ],
+      "name": "pv_dysfunction_gamma_extinction_and_frequency_bands",
+      "passed": true,
+      "ping_H3_sos_residual": 0,
+      "table1_C7_0_P2_bistability_aA2_minus_alphaMax": -5925.0,
+      "table1_C7_extinct_exact": "17600/91",
+      "table1_C7_extinct_float": 193.406593,
+      "table1_freq_sq_ratio_aGf_over_aGs": 4.4,
+      "table1_jr_inh_alpha_hz": 11.254,
+      "table1_ping_gamma_band_hz": [
+        16.7314,
+        64.9179
+      ],
+      "table1_ping_uncoupled_hz": 23.6065
+    }
+  ],
+  "method": "sympy_symbolic_berkowitz_and_numpy_bifurcation_audit",
+  "problem_id": "emergence-multifrequency-activity-laminar-ne-nalpcbi1014022",
+  "sha256": "b2ed21290e8900db4b7f9aebbaa5150d1b9c7feeba38f43b1a581f2214b9aa53",
+  "source_ref": "de Palma Aristides R, Clusella P, Sanchez-Todo R, Ruffini G & Garcia-Ojalvo J (2026), PLOS Computational Biology (DOI:10.1371/journal.pcbi.1014022, PMID:41931533, PMC13075798)",
+  "summary": "Verified all 5 analytical and errata-audit theorems of de Palma Aristides et al. (2026, PMC13075798): (1) synaptic alpha-kernel Green-function ODE, peak h(1/a)=A/e, DC gain A/a, Fourier low-pass magnitude |H(jw)|=|A|a/(a^2+w^2), Table 1 laminar crossover f_cross=sqrt(6680)/(2pi)=13.008 Hz, and Erratum 4 refuting Table 1's sigmoid-slope description (sigma'(v0)=0.70 Hz/mV != 0.56 mV^-1 = r); (2) global uniqueness and antitonicity of the PV equilibrium y5*(y1,y4), exact 2D equilibrium surface (y1,y4)->(Phi1,Phi2), and Erratum 3 auditing raw vs A_A/a_A-scaled external inputs (raw phi_e1>=107 mV forces v1>32.86 mV, s1<8.22e-7, and D_JR(0)>aA^4 aGs^2/2); (3) exact 10D Jacobian trace -1140 s^-1, Berkowitz characteristic-polynomial decomposition into D_JR, D_PING, and cross-laminar coupling, exact saddle-node determinant identity det(J10) proportional to det(DPhi), and Erratum 2 refuting Sect. 3.2's 3-complex-pairs+2-real eigenvalue count (8 != 10; actual Table 1 resting spectrum is 4 complex pairs + 2 real); (4) full monic-quartic Routh-Hurwitz equivalence and Erratum 1 proving verbatim Eq. (5j) (-2 a_Gf y10_dot) eliminates PV damping (tr=-700 vs -1140), makes isolated PV Hamiltonian (dE/dt=0), yields H3_verb=-4 aA^2 gamma_c/(1+2 aGf) < 0 identically (universal 4D PING instability), and destabilizes the 10D Table 1 resting equilibrium (+1.0332 +- 16.8261j vs corrected -40.4658 +- 17.4461j); (5) exact PING H3 sum-of-squares decomposition deriving the sharp Alzheimer's PV-dysfunction gamma extinction threshold C7_extinct=8 aGf C10/(phi0 r AA C9)=17600/91 (193.41), complete PV-loss C7=0 factorization & P2 bistability, PING gamma band 16.73-64.92 Hz, and deep JR SST-inhibition necessity with alpha/gamma frequency-squared ratio aGf/aGs=22/5.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

@@ -1,0 +1,113 @@
+{
+  "checks": [
+    {
+      "eq1_elbo_residual": 0,
+      "eq2_eq3_gradient_residuals": [
+        0,
+        0
+      ],
+      "erratum1_surprise_uniform_witnesses": {
+        "M=2": {
+          "exact": 0.0,
+          "printed": 1.386294
+        },
+        "M=4": {
+          "exact": 0.0,
+          "printed": 5.545177
+        },
+        "M=8": {
+          "exact": 0.0,
+          "printed": 16.635532
+        }
+      },
+      "erratum2_eq11_K3_Z1_dlog_verbatim_vs_corrected": [
+        0,
+        2
+      ],
+      "erratum2_eq5_uniform_mass_K_R": {
+        "K=10,R=2": 0.1,
+        "K=2,R=2": 0.5,
+        "K=2,R=3": 0.25,
+        "K=3,R=2": 0.333333
+      },
+      "name": "free_energy_elbo_score_gradients_and_errata1_errata2",
+      "passed": true,
+      "score_function_mean": 0
+    },
+    {
+      "co_parents_cancelled": true,
+      "max_gibbs_conditional_error": 5.55e-17,
+      "name": "hard_wta_log_dendrite_gibbs_and_markov_blanket",
+      "paper_synapse_count_K10_R2": {
+        "factored": 20,
+        "unfactored": 100
+      },
+      "passed": true,
+      "wta_rate_sum": 1.0
+    },
+    {
+      "eq30_eq31_norm_preservation_residuals": [
+        0,
+        0
+      ],
+      "erratum3_eq21_harmonic_sq_sum": "pi^2/6 (< infty, refuting printed = infty)",
+      "erratum4_corrected_W_integral": 1,
+      "erratum4_eq32_printed_dW_dt": 0,
+      "erratum5_divergence_witness_Nr1_e1_lam2_factor": 2.0,
+      "erratum5_eq36_exact_contraction_window": "0 < e/N_r + lambda < 2 (uniform over e in [-1,1] iff 1/N_r < lambda < 2 - 1/N_r, requiring N_r > 1)",
+      "erratum5_weight_decay_Delta_Z": "-lambda",
+      "name": "hard_wta_learning_robbins_monro_stdp_and_weight_mirroring_errata",
+      "passed": true
+    },
+    {
+      "int_kappa": 1,
+      "int_kappa_sq": "1 / (2*(tau_f + tau_s))",
+      "name": "soft_wta_kernel_campbell_variance_and_feedforward_bp",
+      "passed": true,
+      "quadrature_err_I1_tf2ms_ts10ms": 4.17e-09,
+      "quadrature_err_I2_tf2ms_ts10ms": 7.11e-15,
+      "soft_wta_bp_sum_R3_K4_unnormalized": 0.079025,
+      "sum_product_max_error": 6.94e-18,
+      "var_scaled": "rho / (2*lambda_0*(tau_f + tau_s))"
+    },
+    {
+      "eq54_cavity_substitution_witness_exact_vs_approx": {
+        "eq54_normalized_approx": [
+          [
+            0.4,
+            0.3
+          ],
+          [
+            0.0,
+            0.3
+          ]
+        ],
+        "exact": [
+          [
+            0.5,
+            0.25
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ]
+      },
+      "eq55_stdp_expectation_verified": true,
+      "erratum6_chain_p025_DKL_exact": 0.54930614,
+      "erratum6_chain_p025_EQ_e_exact": -1.24245332,
+      "erratum6_chain_p025_eq48_eq50_printed": 0.0,
+      "erratum6_chain_p025_neg_grad_exact": 2.19722458,
+      "name": "soft_wta_learning_tree_bp_and_erratum6",
+      "passed": true,
+      "tree_bp_pairwise_identity_max_error": 2.78e-17
+    }
+  ],
+  "method": "sympy_symbolic_calculus_and_numpy_graphical_model_audit",
+  "problem_id": "structured-mean-field-variational-191105943",
+  "sha256": "4deee6d0188dbb0226a1c536b38536fef7ca84197d759d81be5ef31339e26d2d",
+  "source_ref": "Shukla, Shimazaki, & Ganguly (2019), arXiv:1911.05943 (q-bio.NC)",
+  "summary": "Verified the variational free-energy decomposition and score-function gradients (Eqs. 1-3), hard-WTA softmax logarithmic-dendrite Gibbs sampling and co-parent-free Markov blanket (Eqs. 6, 15-18), rescaled STDP normalization invariance and simplex preservation (Eqs. 28-31), double-exponential EPSP kernel exact peak, unit integral, exact L^2 norm 1/(2*(tau_f+tau_s)), Campbell 1/lambda_0 variance scaling, and sum-product feedforward belief propagation (Eqs. 7, 37-46), exact generative M-step, tree-BP pairwise belief identity, and Poisson STDP expectation (Eqs. 47, 49, 51, 53-55), while formally auditing six published errata in arXiv:1911.05943: (1) Sec. 2 inline surprise swapping log and sum (plus Sec. 1 calling -F an upper bound), (2) Eqs. (11)-(12) placing 1/Z inside prod_{i=1}^K yielding Z^{-K} and log-derivative -K/Z != -1/Z for K >= 2 plus Eq. (5)/(12) non-normalization for R >= 2, (3) Eq. (21) Robbins-Monro printing sum xi^2 = oo instead of < oo (refuted by xi(n) = 1/n), (4) Eq. (32) omitting t from W(t) exponents, (5) Eq. (36) omitting upper stability bound e/N_r + lambda < 2 (diverging for all lambda > 1 at N_r = 1, e = 1) and weight-decay norm drift -lambda, and (6) Sec. 4.2 claiming E_Q[e(x,h)] = D_KL > 0 (exact is log P_theta(x) - D_KL = -F <= 0) while decoupling Eq. (48)/(50) to identically zero on normalized posteriors because E_Q[grad log Q] = 0.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}
