@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "critical_frequency": "sqrt(2*k2*k4)",
+      "name": "equilibrium_jacobian_and_routh_hurwitz",
+      "numerical_regimes": {
+        "critical_k1_eq": {
+          "k1": 5.0,
+          "max_real_part": 0.0
+        },
+        "stable_k1_gt": {
+          "k1": 7.0,
+          "max_real_part": -0.1792001192
+        },
+        "unstable_k1_lt": {
+          "k1": 3.0,
+          "max_real_part": 0.2236587538
+        }
+      },
+      "passed": true,
+      "routh_hurwitz_invariant": "2*sqrt(k1*k3*k4^3/k2)*(k1 - k2 - k3)"
+    },
+    {
+      "V_minus_H_offset": "2*k4*(log(k2/k4) + 1)",
+      "general_dV_dt": "2*z*(k2*x*y - k4)*(k1 - k2 - k3)",
+      "name": "first_integral_diffeomorphism_and_hamiltonian",
+      "passed": true,
+      "rk4_max_V_drift_T4": 3.531e-12
+    },
+    {
+      "contraction_rate_K": 5.325989,
+      "exact_r_axis_solution": "log((1 + c*exp(-2*alpha*t)) / (1 - c*exp(-2*alpha*t)))",
+      "max_observed_over_bound_ratio": 0.996112,
+      "name": "stable_manifold_exact_flow_and_fiber_contraction",
+      "passed": true
+    },
+    {
+      "G2_sum_derivative": "2*k4",
+      "max_Y0Z0_on_minus6_to_6": 0.976012,
+      "min_Z0_on_minus6_to_6": 0.158483,
+      "name": "boundary_trap_gaussian_mills_and_facet_uniqueness",
+      "passed": true
+    },
+    {
+      "may_leonard_dI_dt_at_a_eq_2b": 0,
+      "name": "comparative_networks_rank3_lotka_ivanova_may_leonard",
+      "passed": true,
+      "published_errata_count": 0,
+      "stoichiometric_rank": 3,
+      "stoichiometric_submatrix_det": -2
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_rk4_verification",
+  "problem_id": "smallest-bimolecular-mass-action-system-221006119",
+  "sha256": "c4a3a7bfef3e244d7745649ec8bfc2b03a3fabcc77fb2a92a0322cfda741619f",
+  "source_ref": "arXiv:2210.06119 / Appl. Math. Lett. 143:108671 (Banaji, Boros, & Hofbauer, 2023)",
+  "summary": "Verified all 5 suites for the smallest bimolecular mass-action system with a vertical Andronov-Hopf bifurcation (arXiv:2210.06119): equilibrium uniqueness and Routh-Hurwitz trichotomy across k1 = k2 + k3, first integral V and global diffeomorphism Psi to Hamiltonian (p,q) plus contracting r-fiber, exact r-axis stable manifold and exponential fiber contraction bound, boundary trap yz <= 2*k4/k3 and unique complete Gaussian-Mills facet solution, and comparative rank-3/Lotka/Ivanova/May-Leonard vertical-Hopf analysis. Full equation audit confirmed 0 published errata.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

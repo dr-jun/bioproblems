@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "cv0_peak_value": "te^2 / (tlc * (2*te + tlc))",
+      "cv0_peak_w_star": "tlc / (te + tlc)",
+      "monte_carlo": {
+        "emp_burst_mean": 3.9909,
+        "emp_mean": 1.9993,
+        "emp_var": 7.0924,
+        "n_samples": 300000,
+        "theo_burst_mean": 4.0,
+        "theo_mean": 2.0,
+        "theo_var": 7.09
+      },
+      "mu_isi": "te*w + tlc",
+      "name": "isi_mixture_laplace_moments_cv_peak_and_burst_renewal",
+      "passed": true,
+      "super_poisson_threshold": "te > (1 + sqrt(2)) * tlc",
+      "var_isi": "siglc**2*tlc**3 - te**2*w**2 + 2*te**2*w"
+    },
+    {
+      "L648_fpe_flux_erratum": "flux = (3/4)*U'(y)*p_L648 != 0; quadratic barrier residual at y=0 is -(3/4)*lam1*N",
+      "L667_splitting_sde_test": {
+        "dlc": 0.7,
+        "exact_from_L645": 0.1611,
+        "printed_L667": 0.3103,
+        "sde_empirical": 0.1585
+      },
+      "L835_plus_L850_net_kramers_exponent_ratio": "1/2",
+      "L850_cubic_barrier_erratum": "printed +a/12 instead of -a/12 gives dU_L850 = 2 * dU_exact at critical points",
+      "name": "fokker_planck_splitting_and_kramers_errata_audit",
+      "passed": true
+    },
+    {
+      "L712_slope_ratio_printed_over_exact": "sqrt(2)",
+      "convex_overestimation_verified_on_0_05_to_0_80": true,
+      "crossover_fraction_u_cross": 0.828427,
+      "name": "limit_cycle_distance_and_homoclinic_scaling_L712_audit",
+      "passed": true
+    },
+    {
+      "L770_exact_mode": "tlc * (sqrt(1 + 9/16 * tlc^2 * Dlc^2) - 3/4 * tlc * Dlc)",
+      "L985_printed_mode": "tlc * (sqrt(1 + 9/4 * tlc^2 * Dlc^2) - 3/2 * tlc * Dlc)",
+      "dlog_L770_at_L985_mode_tlc1_Dlc05": 3.0,
+      "mixture_local_maxima_count": 1,
+      "name": "inverse_gaussian_mode_L985_audit_and_hom_unimodality",
+      "passed": true,
+      "t_mode_fp": 1.599,
+      "t_mode_lc": 0.861,
+      "volterra_ode_max_residual": 6e-06
+    },
+    {
+      "L1209_erratum": "printed D = -(J*Sigma + Sigma*J^T) = 2*D_exact omits factor 1/2 relative to L1113 D = (1/2)*B*B^T",
+      "L1517_erratum": "printed +taun*lam1 vs true -taun*n_inf'(v)*lam1 (wrong sign & missing factor)",
+      "L1521_erratum": "printed +taun*lam1 vs true -taun^2*(dF0/dn)*lam1 (wrong sign & missing factor)",
+      "biorthogonality_l1_dot_r2": 0,
+      "hopf_ellipse_mahalanobis_radius_sq": "eps^2",
+      "hopf_lyapunov_exact": "J*Sigma + Sigma*J^T = 2*alpha*Sigma",
+      "name": "saddle_eigenvectors_appendixC_audit_and_hopf_uniform_exit",
+      "passed": true
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_sde_convolution_verification",
+  "problem_id": "firing-statistics-bistable-regime-neurons-190200951",
+  "sha256": "31b1962739564e01aaca04df0fa8251a60ca042b2fa3d2d4d2ff3a95c1043db4",
+  "source_ref": "arXiv:1902.00951 / Phys. Rev. E 103(1):012407 (Schleimer, Hesse, Contreras & Schreiber, 2021)",
+  "summary": "Verified all 5 theorems from arXiv:1902.00951 / Phys. Rev. E 103:012407 (2021): (1) exact ISI mixture Laplace moments, super-Poissonian CV^2 peak at w* = tlc/(te+tlc) with threshold te > (1+sqrt(2))*tlc, and geometric burst-length renewal series; (2) projected 1D Fokker-Planck stationary density audit (L648 factor-of-4 exponent erratum), Gaussian splitting probability SDE test (L667 factor-of-2 erf erratum), and cubic saddle-node barrier height audit (L850 sign erratum doubling Delta U_sn; net factor-of-2 Kramers exponent error with L835); (3) limit-cycle distance d_lc(I) convex envelope, L712 sqrt(2) linearization erratum (overestimating d_lc across 0 < u < 2*sqrt(2)-2), and homoclinic logarithmic period scaling; (4) exact L770 inverse Gaussian mode vs L985 mismatch erratum plus Volterra convolution ODE and HOM mixture unimodality; (5) exact 2D saddle eigenvectors/biorthogonality, Appendix C L1517/L1521 perturbation errata, and Hopf uniform-exit Lyapunov equation with L1209 factor-of-2 audit.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}
