@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "gauge_shift_audit_mV": {
+        "Theta_minus_EL": 15.0,
+        "Vr_minus_EL": 0.0,
+        "unshifted_Theta_at_mu0": -50.0
+      },
+      "lif_ode_residual": 0,
+      "lif_voltage_area_exact": "J * tau_s * tau_m / C_m",
+      "name": "lif_subthreshold_psp_and_diffusion_calibration",
+      "ou_lyapunov_residual": 0,
+      "passed": true,
+      "table3_calibration": {
+        "R_m_MOhm": 40.0,
+        "V_peak_mV": 0.149985,
+        "t_peak_ms": 1.576701,
+        "target_table2_mV": 0.15,
+        "w_eff_mV": 0.1756
+      },
+      "table3_ou_variances_at_sigma1": {
+        "prose_erratum_sigma": 1.0,
+        "var_Is": 10.0,
+        "var_V": "10/21"
+      }
+    },
+    {
+      "architecture_invariants": {
+        "area_pairs": 496,
+        "ext_drive_6E_at_kappa_1p125": "17/12",
+        "populations": 254
+      },
+      "dphi_dmu_fd_vs_exact_rel_err": 9.06e-11,
+      "ei_balance_det_identity_residual": 0,
+      "ei_balance_witness": {
+        "chiI_star": 1.666667,
+        "chi_SN_at_chiI1": 6.5,
+        "det_G_minus_I_at_chiI1_chi7": -0.12,
+        "det_G_minus_I_at_chiI2_chi7": 2.4
+      },
+      "gamma_fourcaud_brunel": 1.032627,
+      "name": "fourcaud_brunel_transfer_stability_and_ei_balance",
+      "passed": true,
+      "siegert_integral_rep_max_rel_err": 9.2e-08,
+      "table3_firing_rates_Hz": {
+        "mu10_sigma5_ts0_whitenoise": 16.7602,
+        "mu10_sigma5_ts0p5": 11.6571,
+        "mu15_sigma5_ts0p5": 37.0213,
+        "mu5_sigma5_ts0p5": 0.7532
+      }
+    },
+    {
+      "bellman_ford_30_random_pf_normalized": {
+        "min_cycle_dist_1_2_3": 0.000913,
+        "negative_individual_edges_seen": 28
+      },
+      "e024_inhibitory_sign_flip": {
+        "at_J_minus_0p5": "-3/16",
+        "at_J_minus_2": 12
+      },
+      "e024_printed_collapse": "tau_m * K^2 * (|J| * J + J^4)",
+      "eq1_dmu_dvar_rate_independent": true,
+      "eq3_exact_voltage_scale_invariant": true,
+      "name": "gain_matrix_erratum_and_bellman_ford_cycle_bound",
+      "passed": true,
+      "signed_ei_counterexample": {
+        "Re_lambda_max": 0.5,
+        "self_loop_dist_neg": -1.386294,
+        "two_cycle_dist_neg": -2.772589
+      }
+    },
+    {
+      "e018_e019_printed_sum_symbolic": 0,
+      "e018_e019_upper_triangle_symbolic": "2*h1 - 2*h3 - t12 - t13 - t23 (unbounded below)",
+      "e020_exact_balance_lhs_vs_rhs": [
+        0.0,
+        "2 * I_E"
+      ],
+      "e020_strict_triangle_violations_50_ei_trials": 50,
+      "hodge_pythagorean_residual_3x3": 0,
+      "max_hodge_pythagorean_err_50_32x32_trials": 2.33e-10,
+      "max_printed_sum_50_32x32_trials": 4.55e-13,
+      "name": "temporal_hierarchy_erratum_and_hodge_solution",
+      "passed": true,
+      "psc_exponential_L1_integral": "tau_s"
+    },
+    {
+      "balloon_E0_cancels_in_ODE": true,
+      "baseline_jacobian_eigenvalues": [
+        "-5/26",
+        "-1/3"
+      ],
+      "gamma_kernel_L1_and_mean_verified_k1_to_4": true,
+      "linearized_bold_gain": "111/5000",
+      "name": "balloon_hemodynamic_bold_model_and_audit",
+      "omitted_k_fwhm_audit": {
+        "2": {
+          "inv_fwhm": 0.294579,
+          "u1": 0.76124,
+          "u2": 4.155921
+        },
+        "3": {
+          "inv_fwhm": 0.24206,
+          "u1": 1.394137,
+          "u2": 5.52535
+        },
+        "4": {
+          "inv_fwhm": 0.2103,
+          "u1": 2.082776,
+          "u2": 6.837882
+        }
+      },
+      "passed": true,
+      "step_response_bold": {
+        "exact_nonlinear_steady_state": 0.007316,
+        "initial_dip_min": -0.001347,
+        "simulated_t40s": 0.007318
+      },
+      "untruncated_h3_at_t_minus1": -0.453047,
+      "viscoelastic_slowing_factor": "13/3"
+    }
+  ],
+  "method": "sympy_symbolic_lif_meanfield_hodge_balloon_and_numpy_spectral_audit",
+  "problem_id": "multi-scale-layer-resolved-spiking-nalpcbi1006359",
+  "sha256": "73ce397d8e498e4464e16f6c03d627810533d996404b5c75b803a9249f355f5c",
+  "source_ref": "Schmidt M et al. (2018), PLoS Comput. Biol. 14(10): e1006359 (DOI:10.1371/journal.pcbi.1006359, PMC6193609, PMID:30335761)",
+  "summary": "Verified all 11 display equations, Tables 2-3 parameters, and analytical methods of Schmidt et al. (2018, PLoS Comput. Biol. 14(10): e1006359): (1) exact subthreshold LIF + exponential-PSC impulse response, 0.15 mV peak calibration at J = 87.8 pA, exact 2D colored-noise OU Lyapunov covariance (auditing the prose slip calling sigma the current variance vs Var(I_s) = 10 sigma^2 and the unstated -E_L gauge shift); (2) exact Fourcaud-Brunel / Siegert Eq. (1) transfer integral representation, monotonicity, dPhi/dmu > 0, finite-tau_s suppression, scale invariance, Eq. (2)-(3) stability, exact 2-population cortico-cortical E-I balance threshold chi_I*, and e007 rank-1 indegree scaling; (3) dominant-path gain matrix erratum (e024-e025 collapsing to tau_m K^2 (|J| J + J^4), failing rate dependence, K-linearity, dimensional invariance, and inhibitory positivity) plus general N-node Perron-Frobenius / Collatz-Wielandt Bellman-Ford non-negative cycle bound at lambda = 1; (4) temporal hierarchy objective erratum (e018-e019 identically 0 for antisymmetric tau, unbounded below on A < B), exact Pythagorean Hodge minimizer h*(A) = (1/n) sum_B tau_{AB} for corrected least squares, and e020 synaptic current triangle-inequality audit; (5) Balloon hemodynamic BOLD model (e021-e023) gamma kernel normalization/peak/mean, unique FWHM identification of omitted k = 3 from tau_h / tau_f = 0.242, explicit E_0-independent viscoelastic ODE elimination, Hurwitz eigenvalues (-5/26, -1/3), initial dip, and steady-state BOLD positivity.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

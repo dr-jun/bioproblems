@@ -1,0 +1,134 @@
+{
+  "checks": [
+    {
+      "M4_det_identity_residual": 0,
+      "alpha1_all_to_all_vs_sparse": [
+        1.85,
+        2.075
+      ],
+      "eq14_line_residual": 0,
+      "eq15_erratum_drift_at_m0": [
+        0.5,
+        0.8,
+        0.5,
+        0.8
+      ],
+      "eq9_erratum_K1000_E0p3": {
+        "exact_E_I": [
+          9.486833,
+          0.0
+        ],
+        "excess_E_I": [
+          9.486833,
+          18.973666
+        ],
+        "printed_all_pops": 18.973666
+      },
+      "name": "linear_reciprocal_and_balanced_continuum",
+      "paper_symmetric_fp": [
+        0.25,
+        0.1,
+        0.25,
+        0.1
+      ],
+      "passed": true
+    },
+    {
+      "biorthogonal_eigenvectors_verified": true,
+      "block_charpoly_residual": 0,
+      "finite_K_paper_criticality": {
+        "Jt_crit_K1000_T0": 1.7117,
+        "Jt_crit_K1000_T1_0p8": 1.702083,
+        "Jt_crit_K500_T1_0p8": 1.778923,
+        "eq15_flipped_trace_K1000_T0": 8.490947,
+        "lam_minus_minus_K1000_T0": -12.990947,
+        "lam_plus_minus_K1000_T0": -4.44e-15,
+        "sym_fp_K1000_T0": [
+          0.19537,
+          0.092891
+        ],
+        "trace_T_K1000_T0": -12.990947
+      },
+      "name": "symmetric_jacobian_nullcline_and_lambda_erratum",
+      "passed": true,
+      "rational_witness": {
+        "det_M_plus": 165,
+        "eq15_flipped_trace": "33/4",
+        "f14_crit": -11,
+        "lam_minus_minus": "-51/4",
+        "lam_plus_minus": 0.0,
+        "trace_T": "-51/4"
+      }
+    },
+    {
+      "eq19_21_negative_lag_oob_verified": true,
+      "eq20_factor_of_2_max_err": 1.39e-17,
+      "eq23_24_tauE10_vs_tauI8_ratio": 1.25,
+      "fig7C_n50_ordered_vs_unordered_pairs": [
+        2450,
+        1225
+      ],
+      "max_auto_cross_decomp_err": 1.39e-17,
+      "name": "short_time_diffusion_and_estimator_errata",
+      "passed": true,
+      "poisson_update_1ms_exact_vs_linear": {
+        "E_10ms": [
+          0.095163,
+          0.1
+        ],
+        "I_8ms": [
+          0.117503,
+          0.125
+        ]
+      }
+    },
+    {
+      "counterexample_B1": [
+        [
+          -1,
+          -4
+        ],
+        [
+          2,
+          -5
+        ]
+      ],
+      "counterexample_Sigma_det": "1/26",
+      "max_exact_res_across_lags": 6.28e-16,
+      "min_printed_spurious_norm_0p05_to_0p5": 2.693243,
+      "name": "noise_covariance_inversion_and_eq31_sign_erratum",
+      "passed": true,
+      "printed_eq31_spurious_at_0plus": [
+        [
+          8,
+          -2
+        ],
+        [
+          10,
+          4
+        ]
+      ],
+      "printed_eq31_sym_part_min_eig": 1.527864,
+      "psd_factorization_verified": true,
+      "white_noise_ou_exact_annihilation": true
+    },
+    {
+      "eq33_antisymmetric_doubling_verified": true,
+      "fig4C_S1_memory_SNR_sq_at_1s": 2.197292,
+      "name": "wiener_khinchin_ou_and_diffusivity_scaling",
+      "nonresonant_and_resonant_bochner_verified": true,
+      "ou_stationary_averaging_bridge_verified": true,
+      "ou_uncond_to_cond0_ratio_at_dt_eq_inv_mu": 1.462117,
+      "passed": true,
+      "quadrature_err_mu0p5_g3_t1p2": 1.38e-07,
+      "white_noise_limit_verified": true
+    }
+  ],
+  "method": "sympy_symbolic_calculus_matrix_algebra_and_numpy_audit",
+  "problem_id": "slow-diffusive-dynamics-chaotic-nalpcbi1005505",
+  "sha256": "2f6a6a05d3ae138c8d89dda659e466e28637c5892e494b645275fe2782492c25",
+  "source_ref": "Shaham N & Burak Y (2017), PLoS Comput. Biol. 13(5): e1005505 (DOI:10.1371/journal.pcbi.1005505, PMC5432195, PMID:28459813)",
+  "summary": "Verified all 43 display equations and analytical derivations of Shaham & Burak (2017, PLoS Comput. Biol. 13(5): e1005505, PMC5432195): (1) linear mutual-inhibition toy model Eqs. (1)-(2), 4-population large-K balanced continuum Eq. (4) & Eq. (14) with non-saturation bounds and all-to-all vs sparse-random input variances Eqs. (11)-(12), plus verbatim audits of Eq. (9) (sqrt(K) E_0^l summed over l=1..4, doubling E drive and adding 2 sqrt(K) E_0 to I) and Eq. (15) (omitted minus sign inside H(u_i/sqrt(alpha_i)), violating equilibrium by 1 - 2 m_i and flipping the Jacobian trace positive); (2) exact 4x4 symmetric-fixed-point Jacobian Eq. (38) block factorization into M_+ and M_-, Eq. (39) spectrum, exact equivalence dm_1/dm_3 = -1 <-> det(M_-) = 0 (Eqs. (40)-(43)), exact finite-K biorthogonal slow eigenvectors (Eqs. (17)-(18)), and verbatim audit of the final sentence after Eq. (43) (lambda_+^- = 0 vanishes at stable balanced fixed points T < 0 while lambda_-^- = T < 0 != 0); (3) short-time 1/N diffusion scaling Eqs. (22)-(28), binary identity, cusp one-sided derivative t -> 0^+, auto/cross decomposition, and verbatim audits of Eq. (20) (factor-of-2 overcounting of sum_{i!=j} / (0.5 n(n-1))), Eqs. (19)/(21) (negative-lag out-of-bounds a + m < 0), and Eqs. (23)-(24) (tau_k vs tau_i swap); (4) exact noise-covariance inversion and PSD factorization from Eq. (29), white-noise OU annihilation, and verbatim audit of the Eq. (31) first-derivative commutator sign error yielding a strictly positive-definite spurious matrix [[8, -2], [10, 4]] at t = 0^+ in 2D E-I dynamics; (5) exact Bochner-integral evaluation of Wiener-Khinchin Eq. (35) for non-resonant and resonant colored exponential noise, white-noise limit, exact OU stationary-averaging bridge and X=0 ratio 2/(1 + exp(-mu dt)) between unconditional Eq. (36) and conditional Eq. (6), Eq. (33) doubling, and linear-in-N working-memory SNR^2 scaling.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

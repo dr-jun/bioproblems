@@ -1,0 +1,111 @@
+{
+  "id": "multi-scale-layer-resolved-spiking-nalpcbi1006359",
+  "title": "A multi-scale layer-resolved spiking network model of resting-state dynamics in macaque visual cortical areas",
+  "title_ko": "[뇌과학·마카크 시각피질 다중척도 스파이킹 신경망·오식 감사] Schmidt et al.(2018, PLoS Comput. Biol. 14:e1006359) 32개 영역·254개 신경집단 휴지기 동역학: LIF 지수 시냅스 PSP 보정·색잡음 OU Lyapunov 공분산, Fourcaud-Brunel/Siegert 전달함수 단조성·피질간 E-I 균형 임계값 χ_I*, 지배경로 이득행렬 오식(e024–e025)·Bellman-Ford 임계 스펙트럼 순환 하한, 시간위계 목적함수 오식(e018–e019)·Hodge 닫힌해 및 시냅스전류 삼각부등식(e020), Balloon BOLD 모델(누락 차수 k=3 FWHM 규명·초기 딥) 형식화 및 출판 오식 4건 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Schmidt M et al. (2018), A multi-scale layer-resolved spiking network model of resting-state dynamics in macaque visual cortical areas, PLoS computational biology",
+    "authors": [
+      "Schmidt M",
+      "Bakker R",
+      "Shen K",
+      "Bezgin G",
+      "Diesmann M",
+      "van Albada SJ"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pcbi.1006359",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006359",
+    "target_ref": "PLoS computational biology · PMID:30335761"
+  },
+  "biological_context": "Linking microscopic single-neuron spiking statistics to macroscopic resting-state functional connectivity across cortical hierarchies is a foundational problem in systems neuroscience. Schmidt et al. (2018, PLoS Computational Biology 14(10): e1006359, PMC6193609, PMID:30335761) built the first full-density multi-scale, layer- and population-resolved spiking network model of macaque visual cortex, spanning 32 FV91 cortical areas (254 excitatory/inhibitory laminar populations, 4.13 million leaky integrate-and-fire neurons, and 2.42 × 10^10 exponential-current synapses). Using mean-field stability analysis, dominant-path graph theory, temporal hierarchy estimation, and a viscoelastic Balloon hemodynamic BOLD forward model, they showed that resting-state V1 spiking spectra and macaque fMRI functional connectivity emerge in a metastable regime stabilized by stronger cortico-cortical excitation onto inhibitory than onto excitatory populations (chi_I = 2 at chi = 1.9).",
+  "biological_context_ko": "단일 뉴런의 미시적 스파이킹 통계와 대뇌 피질 위계 전반의 거시적 휴지기 기능적 연결성(fMRI FC)을 연결하는 것은 시스템 뇌과학의 핵심 과제입니다. Schmidt 등(2018, PLoS Computational Biology 14(10): e1006359, PMC6193609, PMID:30335761)은 마카크 시각피질 32개 FV91 영역(254개 층별 흥분·억제 신경집단, 413만 개 LIF 뉴런, 2.42×10^10개 지수 시냅스)을 원밀도로 구현한 최초의 다중척도 스파이킹 신경망 모델을 구축하고, 평균장 안정성·지배경로 그래프 이론·시간위계 추정·점탄성 Balloon BOLD 모델을 통해 억제 집단으로의 더 강한 피질간 결합(χ_I = 2, χ = 1.9)으로 안정화된 준안정(metastable) 상태에서 V1 스파이킹 스펙트럼과 마카크 휴지기 fMRI 기능적 연결성이 동시에 재현됨을 보였습니다.",
+  "mathematical_statement": "For the multi-scale layer-resolved LIF spiking network, Fourcaud-Brunel mean-field stability, dominant-path spectral graph theory, temporal hierarchy optimization, synaptic current proxy, and viscoelastic Balloon BOLD model of Schmidt et al. (2018, *PLoS Comput. Biol.* 14(10): e1006359, PMC6193609): (1) **Subthreshold LIF + Exponential-PSC Calibration & 2D Colored-Noise OU Diffusion Audit (Tables 2–3, `e012`)**: prove the exact impulse response `Delta V(t) = (J tau_m tau_s / (C_m (tau_m - tau_s))) (e^{-t/tau_m} - e^{-t/tau_s})` solves the Table 2 LIF ODE with unique global maximum `lifPeakAmp = (J tau_s / C_m) (tau_s / tau_m)^(tau_s / (tau_m - tau_s))` at `t_peak = (tau_m tau_s / (tau_m - tau_s)) ln(tau_m / tau_s)` and exact integrated voltage area `J tau_s tau_m / C_m`, confirm Table 3's `0.15 mV` calibration at `J = 87.8 pA, C_m = 250 pF, tau_m = 10 ms, tau_s = 0.5 ms` (`0.149 < Delta V_peak < 0.151 mV`, `w_eff = 439/2500 mV`, `R_m = 40 MOhm`), solve the exact continuous-time Lyapunov equation `A Sigma + Sigma A^T + D = 0` for the 2D colored-noise OU SDE (`e012`) uniquely (`Var(V) = sigma^2 tau_m / (2 (tau_m + tau_s)) < sigma^2 / 2`, `Var(I_s) = sigma^2 tau_m / (2 tau_s)`), and audit both the prose slip calling `sigma` the current variance (`Var(I_s) = 10 sigma^2` at Table 3 parameters, i.e., `10 != 1` at `sigma = 1`) and the unstated `-E_L` resting-potential shift between Tables 2–3 (`E_L = V_r = -65 mV, Theta = -50 mV -> 0, 15 mV`) and Eq. `(1)`; (2) **Fourcaud-Brunel / Siegert Transfer Function, Pseudo-Time Stability, Cortico-Cortical E-I Balance & Architecture (Eqs. `(1)–(3)`, `e007`)**: prove the exact integral identity `F(x) = e^{x^2}(1 + erf x) = (2 / sqrt pi) int_0^inf exp(2 x u - u^2) du`, strict positivity, strict monotonicity, and exact derivative `F'(x) = 2 x F(x) + 2 / sqrt pi`; deduce for Eq. `(1)` `0 < Phi(mu, sigma) < 1 / tau_r`, strict monotonicity in `mu`, exact positive susceptibility `dPhi/dmu = Phi^2 (tau_m sqrt pi / sigma) (F(b) - F(a)) > 0`, strict finite-`tau_s` firing-rate suppression `Phi(tau_s > 0) < Phi(0)`, and voltage-unit scale invariance; prove Eq. `(2)`–`(3)` fixed-point / exponential-Euler / `2 x 2` Hurwitz equivalence (`Re(lambda(G)) < 1`), derive the exact 2-population cortico-cortical E-I balance threshold `chi_I^* = (1 + w_II) c_E / (w_EI c_I)` showing saddle-node loss of stability for `chi_I < chi_I^*` vs stabilization for `chi_I > chi_I^*` (explaining `chi_I = 2`), prove the rank-1 proportionality equivalence for `e007` preserving E/I indegree ratios across all 32 areas, and verify architectural invariants (`31 * 8 + 6 = 254`, `C(32, 2) = 496`, `pi (sqrt(1/pi))^2 = 1`, `K_{6E,ext}/K_ext = 17/12` at `kappa = 9/8`); (3) **Dominant-Path Gain Matrix Erratum (`e024`–`e025` vs Eq. `(3)`) & General `N`-Node Bellman-Ford Cycle Bound**: prove `dmu_i/dnu_j = tau_m K_ij J_ij` and `d(sigma_i^2)/dnu_j = tau_m K_ij J_ij^2` are strictly independent of firing rates `nu`, prove exact voltage-scale invariance of Eq. `(3)` `G_ij^exact` vs collapse of verbatim printed `e024` to `tau_m K_ij^2 (|J_ij| J_ij + J_ij^4)` (breaking rate dependence, `K`-linearity, dimensional homogeneity under `J -> c J`, and inhibitory positivity: `-3/16` at `J = -1/2` vs `+12` at `J = -2`), and prove the general `N`-node Perron-Frobenius / Collatz-Wielandt directed-cycle theorem guaranteeing `prod g_r <= lambda^k` and `sum log(1/g_r) >= -k log lambda` (hence zero negative cycles at critical scaling `lambda = 1`, even with negative individual edges breaking Dijkstra as on `[[0, 2], [1/2, 0]]`, whereas supercritical `lambda > 1` or signed E-I normalization on `[[2, -2], [2, -1]]` creates negative cycles breaking Bellman-Ford); (4) **Temporal Hierarchy Objective Erratum (`e018`–`e019`), Exact Hodge Minimizer & `e020` Triangle-Inequality Audit**: prove verbatim printed `S = sum_{A,B} (h(A) - h(B) - tau_{AB})` is identically independent of `h` (`0` for all antisymmetric `tau`) and unbounded below even over `A < B`; prove the exact Pythagorean Hodge identity `S_LS(h) = S_LS(h^*) + 2 n sum_A (h(A) - hbar - h^*(A))^2` for corrected least squares yielding the unique-up-to-translation closed-form minimizer `h^*(A) = (1/n) sum_B tau_{AB}` and `[0, 1]`-normalization uniqueness; refute verbatim `e020`'s equality `|I_i(t)| = sum_j K_ij |J_ij| (nu_j * PSC_j)(t)` for any simultaneously active E-I network (`0` vs `2 I_E` at exact E-I balance) and prove `int_0^inf exp(-t / tau_s) dt = tau_s`; (5) **Viscoelastic Balloon Hemodynamic BOLD Model & Omitted `k = 3` FWHM Audit (`e021`–`e023`)**: prove unit `L^1` normalization, peak latency `k tau_h`, and mean transit time `(k + 1) tau_h` of `h(t)`, uniquely identify the paper's omitted integer shape parameter `k = 3` from `tau_h / tau_f = 0.242` (`1 / FWHM in (0.2415, 0.2428)`, ruling out `k = 2` `> 0.29` and `k = 4` `< 0.22`) while auditing `h_3(t) < 0` for `t < 0` without `Theta(t)`, prove exact explicit `E_0`-independent ODE elimination of `e022`, unique positive steady state `(f^alpha, m f^(alpha - 1))`, exact lower-triangular Hurwitz eigenvalues (`lambda_v = -5/26, lambda_q = -1/3` at baseline, viscoelastic slowing `13/3`), delayed-flow initial dip (`Delta S / S < 0`), and exact linearized (`111/5000`) and nonlinear steady-state BOLD positivity at `f_1 = 3/2, m_1 = 5/4`.",
+  "equations": [
+    "Delta V_peak = (J tau_s / C_m) (tau_s / tau_m)^(tau_s / (tau_m - tau_s)) ~ 0.15 mV;  A Sigma + Sigma A^T + D = 0 => Var(V) = sigma^2 tau_m / (2(tau_m + tau_s)), Var(I_s) = sigma^2 tau_m / (2 tau_s)  (Tables 2-3, e012)",
+    "1/Phi_i = tau_r + tau_m sqrt(pi) int_{(V_r-mu_i)/sigma_i + c}^{(Theta-mu_i)/sigma_i + c} e^{x^2}(1+erf x) dx;  det(G(chi,chi_I)-I) = det(G_0-I) + chi(w_EI c_I chi_I - (1+w_II) c_E)  (Eqs. 1-3, e007)",
+    "G_ij^printed(e024) = tau_m K_ij^2 (|J_ij| J_ij + J_ij^4)  vs  G_ij^exact = tau_m K_ij (J_ij dPhi_i/dmu_i + J_ij^2 dPhi_i/dsigma_i^2);  G' v <= lambda v => sum_C log(1/g'_e) >= -k log lambda  (Eq. 3, e024-e026)",
+    "S_printed(e018-e019) = sum_{A,B} (h(A)-h(B)-tau_{AB}) == 0  vs  S_LS(h) = S_LS(h^*) + 2 n sum_A (h(A)-hbar-h^*(A))^2, h^*(A) = (1/n) sum_B tau_{AB};  |sum K J r| < sum K |J| r  (e018-e020)",
+    "dv/dt = (f - v^(1/alpha)) / (tau_MTT + tau),  dq/dt = (1/tau_MTT)(m - (q/v) f_out),  lambda_v = -5/26, lambda_q = -1/3;  k = 3 uniquely from tau_h / tau_f = 0.242  (e021-e023)"
+  ],
+  "open_question": "Deriving analytical conditions on the 254-population macaque visual connectome and cortico-cortical E-I coupling factors (chi, chi_I) that quantitatively predict the global basin-of-attraction volume of the low-activity metastable state, the emergence of multi-second feedback-propagating population bursts, and the resting-state fMRI functional connectivity correlation peak near chi = 1.9 without petascale spiking simulation remains open.",
+  "open_question_ko": "초대규모 스파이킹 시뮬레이션 없이 254개 신경집단의 마카크 시각 커넥톰과 피질간 흥분-억제 결합 계수(χ, χ_I)로부터 저활성 준안정 상태의 전역 끌개 영역(basin of attraction) 부피, 수 초 규모의 피드백 전파 집단 버스트 출현, 그리고 χ = 1.9 부근의 휴지기 fMRI 기능적 연결성 상관 정점을 해석적으로 예측하는 조건을 도출하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical and errata-audit theorems plus `nonvacuous` witness in Lean 4.33.1 + Mathlib (zero sorry, zero warnings, standard axioms only) and SymPy + NumPy symbolic/numerical verification (`73ce397d8e49`, 5/5 suites passed)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MultiScaleLayerSpikingCortex.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MultiScaleLayerSpikingCortex.lean"
+    ],
+    "certificate_script": "certificates/multi-scale-layer-resolved-spiking-nalpcbi1006359/verify.py",
+    "certificate_json": "certificates/multi-scale-layer-resolved-spiking-nalpcbi1006359/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Multi-scale LIF/OU calibration, Fourcaud-Brunel/Siegert mean-field stability & cortico-cortical E-I balance, dominant-path Bellman-Ford spectral cycle bound, Hodge temporal hierarchy, Balloon BOLD model, and verbatim audit of 4 published errata in Schmidt et al. (2018)",
+      "label_ko": "Schmidt 등(2018)의 다중척도 LIF/OU 보정, Fourcaud-Brunel/Siegert 평균장 안정성·피질간 E-I 균형, 지배경로 Bellman-Ford 스펙트럼 순환 하한, Hodge 시간위계, Balloon BOLD 모델 및 출판 오식 4건 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core analytical and errata-audit theorem groups from Schmidt et al. (2018, PLoS Comput. Biol. 14(10): e1006359) are formally proved in Lean 4 and verified in SymPy + NumPy; quantitative analytical prediction of global metastable basin volume and resting-state fMRI FC emergence directly from the 254-population connectome remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of LIF PSP calibration & 2D OU Lyapunov covariance, Fourcaud-Brunel/Siegert transfer monotonicity/susceptibility & 2-population E-I balance threshold chi_I*, gain matrix e024-e025 erratum & general N-node Bellman-Ford cycle bound, temporal hierarchy e018-e019 erratum / Hodge minimizer & e020 triangle-inequality audit, and Balloon hemodynamic BOLD model / omitted k=3 FWHM identification (5 solution_* theorems + nonvacuous)",
+      "label_ko": "LIF PSP 보정·2D OU Lyapunov 공분산, Fourcaud-Brunel/Siegert 전달함수 단조성·감수성·2집단 E-I 균형 임계값 χ_I*, 이득행렬 e024–e025 오식·일반 N노드 Bellman-Ford 순환 하한, 시간위계 e018–e019 오식·Hodge 최소해·e020 삼각부등식 감사, Balloon BOLD 모델·누락 k=3 FWHM 규명 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MultiScaleLayerSpikingCortex.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of LIF PSP & OU Lyapunov algebra, 64-point Gauss-Legendre Siegert transfer & dPhi/dmu check + E-I balance, e024 erratum & 30-matrix Perron-Frobenius Bellman-Ford cycle check, 50-trial 32x32 Hodge Pythagorean identity & e020 E-I triangle violations, and Balloon ODE/FWHM/RK4 initial-dip verification",
+      "label_ko": "LIF PSP·OU Lyapunov 대수, 64점 Gauss-Legendre Siegert 전달함수·dPhi/dmu·E-I 균형, e024 오식·30개 행렬 Perron-Frobenius Bellman-Ford 순환 검증, 50회 32×32 Hodge 피타고라스 항등식·e020 삼각부등식 위반, Balloon ODE·FWHM·초기 딥 궤적 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/multi-scale-layer-resolved-spiking-nalpcbi1006359/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 73ce397d8e49)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical prediction of global metastable basin-of-attraction volume, multi-second feedback-propagating burst statistics, and resting-state fMRI functional connectivity correlation peak near chi = 1.9 directly from the 254-population macaque visual connectome",
+      "label_ko": "254개 신경집단 마카크 시각 커넥톰으로부터 χ = 1.9 부근의 전역 준안정 끌개 부피, 수 초 규모 피드백 버스트 통계 및 휴지기 fMRI 기능적 연결성 상관 정점을 직접 해석적으로 예측하는 문제",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience problem from Schmidt et al. (2018, PLoS Comput. Biol. 14(10): e1006359)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1006359",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1006359",
+    "note": "Original BioProblems formalization and exhaustive equation audit of Schmidt et al. (2018, PLoS Comput. Biol. 14(10): e1006359, PMC6193609, PMID:30335761); proves the exact subthreshold LIF exponential-PSC impulse response and 0.15 mV calibration at J = 87.8 pA, unique 2D colored-noise OU Lyapunov covariance, exact Fourcaud-Brunel / Siegert Eq. (1) integral representation / strict monotonicity / dPhi/dmu > 0 / finite-tau_s suppression / scale invariance, 2-population cortico-cortical E-I balance threshold chi_I*, general N-node Perron-Frobenius / Collatz-Wielandt Bellman-Ford non-negative cycle bound at critical scaling lambda = 1, exact Pythagorean Hodge closed-form minimizer for least-squares temporal hierarchies, and exact viscoelastic Balloon ODE elimination / Hurwitz stability / initial-dip & steady-state BOLD positivity; formally audits four verified published errata: (i) temporal hierarchy objective e018-e019 S = sum_{A,B}(h(A)-h(B)-tau_{AB}) being identically constant (0 for antisymmetric tau, unbounded below on A < B), (ii) dominant-path gain matrix e024-e025 swapping transfer susceptibilities dPhi_i/dmu_i, dPhi_i/dsigma_i^2 for constant input derivatives dmu_i/dnu_j, d(sigma_i^2)/dnu_j (with double-index typo nu_ij and omitted tau_m), collapsing to tau_m K_ij^2(|J_ij| J_ij + J_ij^4) with dimensional breakdown and inhibitory sign flip (-3/16 vs +12), (iii) area-averaged synaptic input current e020 equating |I_i(t)| with sum_j K_ij |J_ij| (nu_j * PSC_j)(t) in violation of the strict triangle inequality whenever E and I inputs are simultaneously active (0 vs 2 I_E at exact E-I balance), and (iv) calibration/specification omissions across e012/Eq. (1)/e021-e023 (calling sigma the current variance when Var(I_s) = 10 sigma^2, unstated -E_L resting-potential shift between Tables 2-3 and Eq. (1), omitted gamma kernel shape order uniquely identified as k = 3 via tau_h / tau_f = 0.242, negative un-truncated h_3(t) for t < 0, and missing separator in a_2 = 1V_0 = 0.03)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-30"
+}

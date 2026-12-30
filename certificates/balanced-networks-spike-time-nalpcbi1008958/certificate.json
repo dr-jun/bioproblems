@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "Twin_inconsistency_ratio_250_over_200": 1.25,
+      "async_1_over_N_scaling_exact": true,
+      "balanced_rate_residual": 0,
+      "correlated_rank1_det": 0,
+      "eq19_missing_1_over_K_witnesses": {
+        "2": {
+          "mle_1_over_K": 0.25,
+          "printed_eq19": 0.5,
+          "unbiased_1_over_Km1": 0.5
+        },
+        "20": {
+          "mle_1_over_K": 0.25,
+          "printed_eq19": 5.0,
+          "unbiased_1_over_Km1": 0.263158
+        },
+        "400": {
+          "mle_1_over_K": 0.25,
+          "printed_eq19": 100.0,
+          "unbiased_1_over_Km1": 0.250627
+        }
+      },
+      "max_neumann_remainder_err_20_networks": 2.78e-15,
+      "name": "balanced_rates_covariances_neumann_and_eq19_audit",
+      "passed": true
+    },
+    {
+      "classical_antihebbian_mean_field": 0,
+      "classical_hebbian_mean_field": 0,
+      "eq12_homo_collapse_discrepancy": "-eta * J_ee * r_e / 2 (factor-of-2 error)",
+      "hermitian_csd_identity_exact": true,
+      "name": "stdp_kernel_table1_and_eq12_eq15_errata",
+      "passed": true,
+      "stdp_kernel_ft_exact": true,
+      "stdp_kernel_integral_equals_tau": true,
+      "weight_dep_hebbian_matches_eq15": true
+    },
+    {
+      "correlated_k0p85_roots_wm_wp": [
+        0.732408,
+        1.934259
+      ],
+      "correlation_increases_stable_weight_and_shrinks_basin": true,
+      "eq20_silent_presyn_update_printed_vs_pregated": [
+        -0.02,
+        -0.0
+      ],
+      "kappa_crit_Ae5_D08_b3": 1.066667,
+      "name": "kohonen_saddle_node_bifurcation_and_eq20_audit",
+      "ode_convergence_to_wm1_verified": true,
+      "passed": true,
+      "subcritical_k0p6_roots_wm_wp": [
+        0.451416,
+        2.21525
+      ]
+    },
+    {
+      "counterexample_eta_eq_1_unstable": {
+        "det_J": 30.0,
+        "det_W_star": 0.5,
+        "max_real_eig": 9.260399,
+        "tr_J": 12.5,
+        "w_ei_star": -0.75,
+        "w_ii_star": -1.25
+      },
+      "coupled_istdp_hopf_threshold": "eta_ei / eta_ii > wbar_ee / |wbar_ei*|",
+      "eq23_missing_qi_sqrtN_scaling": {
+        "1000": {
+          "exact_O1_correction": -18.407037,
+          "missing_factor_qi_sqrtN": 6.3246,
+          "verbatim_cov_Eq23": -2.910408
+        },
+        "10000": {
+          "exact_O1_correction": -20.683298,
+          "missing_factor_qi_sqrtN": 20.0,
+          "verbatim_cov_Eq23": -1.034165
+        },
+        "5000": {
+          "exact_O1_correction": -20.139299,
+          "missing_factor_qi_sqrtN": 14.1421,
+          "verbatim_cov_Eq23": -1.424063
+        }
+      },
+      "name": "inhibitory_stdp_manifold_eq23_and_coupled_hopf_stability",
+      "passed": true,
+      "witness_eta_ei_0p5_lt_eta_ii_1_stable": {
+        "det_J": 1.2,
+        "det_W_star": 5.0,
+        "max_real_eig": -0.3,
+        "tr_J": -0.6,
+        "w_ei_star": -4.0,
+        "w_ii_star": -3.0
+      }
+    },
+    {
+      "det_W3_identically_zero": true,
+      "istdp_pins_unique_detailed_balance": true,
+      "name": "optogenetic_three_pop_singularity_and_detailed_balance",
+      "passed": true,
+      "smallest_singular_value_W3_at_equilibrium": 1.43e-16,
+      "static_equal_weight_inconsistency_norm": 1.06066,
+      "stimulated_weight_shift": "-(wbar_{e1 x2} * r_{x2}) / r_i*",
+      "unstimulated_weight_and_ri_invariant": true
+    }
+  ],
+  "method": "sympy_symbolic_mean_field_algebra_and_numpy_stability_audit",
+  "problem_id": "balanced-networks-spike-time-nalpcbi1008958",
+  "sha256": "662f53443c989cab6842198adc4389065dbfd973c355cedc34242a7efba81663",
+  "source_ref": "Akil AE, Rosenbaum R & Josi\u0107 K (2021), PLoS Comput. Biol. 17(5): e1008958 (DOI:10.1371/journal.pcbi.1008958, PMC8143429, PMID:33979336)",
+  "summary": "Verified all 28 display equations and all 6 plasticity rules in Table 1 of Akil, Rosenbaum & Josi\u0107 (2021, PLoS Comput. Biol. 17(5): e1008958): (1) exact 2x2 balanced firing rates, positivity/stability inequality chain, EE-potentiation monotonicity, correlated rank-1 vs asynchronous O(1/N) spike-count covariance scaling, exact Neumann perturbation remainder H^2 W_p^{-1} with strict EE underestimation, and verbatim audit of Eq. (19) (omitted 1/K normalization diverging as O(K)) plus T_win = 250 ms vs 200 ms conflict; (2) STDP eligibility-trace kernel ODE/integral/Fourier transform, exact Hermitian CSD symmetry for Eqs. (25)/(27)/(28), role-indexed mean-field averaging over {post, pre}, Table 1 specializations, and verbatim audits of Eq. (12)-(13) (homo-population factor-of-2 and role collapse) and Eq. (15) (misattributed to Classical EE Hebbian, which averages identically to 0, rather than Weight-dependent EE Hebbian); (3) Kohonen's rule exact quadratic saddle-node bifurcation at kappa_crit = D_0^2 / (4 b A_e), correlation-induced shift of w_- and basin shrinking of w_+, rate-vs-covariance ratio invariance, and verbatim audit of the prose contradiction after Eq. (20); (4) homeostatic EI and coupled EI+II iSTDP sign invariance, exact finite-population Eq. (23) derivation exposing the missing q_i sqrt(N) scaling factor (20x at N=10^4, q_i=0.2; vanishing in lim_{N->inf}), exact 1D fixed-point manifold w_ei* = w_ei_MF - c_ei/r_i*, and exact coupled EI+II Hopf stability criterion eta_ei/eta_ii > wbar_ee/|wbar_ei*| refuting eta_ei >= eta_ii as neither sufficient nor necessary; (5) permanent 3x3 singularity det(Wbar) = 0 of Eq. (26) invalidating direct application of Eqs. (3) and (5), broken static detailed balance under optogenetic drive, exact range/compatibility condition, and unique steady-state pinning and post-stimulus recovery under Eqs. (27)-(28).",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

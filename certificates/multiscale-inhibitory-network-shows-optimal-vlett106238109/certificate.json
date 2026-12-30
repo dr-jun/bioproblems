@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "biophysical_synapse_samples": {
+        "15Hz": {
+          "ripple": 0.984465,
+          "s_eq_smooth": 1.5,
+          "s_max_per": 2.044907,
+          "s_min_per": 1.060442
+        },
+        "40Hz": {
+          "ripple": 0.959808,
+          "s_eq_smooth": 4.0,
+          "s_max_per": 4.498283,
+          "s_min_per": 3.538475
+        },
+        "50Hz": {
+          "ripple": 0.94985,
+          "s_eq_smooth": 5.0,
+          "s_max_per": 5.489164,
+          "s_min_per": 4.539314
+        }
+      },
+      "erratum1_eq1_eq3_driving_force_mV": 26.437,
+      "erratum1_exact_vs_printed_neg_Isyn_at_g1": [
+        -26.437,
+        26.437
+      ],
+      "erratum2_theta_discrepancy": "alpha * t_r * (m - 1) * C",
+      "erratum2_witness_m20_Cneg10_Idc2": {
+        "exact_rate": 30.0,
+        "printed_rate": 0.0
+      },
+      "name": "conductance_synapse_reduction_and_errata",
+      "passed": true,
+      "periodic_time_average_residual": 0,
+      "ripple_identity_residual": 0
+    },
+    {
+      "eq8_20neuron_max_residual": 1.04e-17,
+      "erratum3_20neuron_mgc_ratio_lmax_neg_over_pos": 0.352281,
+      "erratum3_printed_bifurcation_at_rho2": 3.0,
+      "erratum3_two_pop_printed_bifurcation_p_lambda": "(rho + 1) / (rho - 1)",
+      "erratum4_biophysical_15_40Hz_exact": [
+        1.5,
+        4.0
+      ],
+      "erratum4_biophysical_15_40Hz_printed": [
+        0.00015,
+        0.0004
+      ],
+      "erratum4_ratio_printed_over_exact": "(beta / (alpha * t_r))^2",
+      "name": "stability_scaling_baseline_and_errata",
+      "passed": true
+    },
+    {
+      "asymptotic_10x_eps_drop_ratio_exact_vs_printed": [
+        99.13,
+        9.97
+      ],
+      "erratum5_ff_ratio_printed_over_exact": 0.5,
+      "erratum5_first_order_discrepancy": "(gamma_c / (2 beta)) * (G - G^T)",
+      "erratum5_rev_exact_vs_printed_sigma2": [
+        "0",
+        "-I * gamma_c^2 * g / (2 * beta^2)"
+      ],
+      "name": "linearized_disinhibition_and_eq10_erratum",
+      "neumann_order1_residual_O_eps2_verified": true,
+      "passed": true
+    },
+    {
+      "erratum6_phi_exact_minus_printed": "gamma_c * (u^2 + b^2) / (a - b)",
+      "erratum6_witness_beta1_gam1_s1_2": {
+        "at_u_neg1_exact_vs_printed": [
+          -1.0,
+          -6.0
+        ],
+        "at_u_neg2_exact_vs_printed": [
+          -1.5,
+          -9.5
+        ]
+      },
+      "footnote21_exact_integral_residual": 0,
+      "monte_carlo_100k_max_abs_err": 3.31e-05,
+      "name": "mean_field_nonlinearity_and_phi_erratum",
+      "passed": true,
+      "phi_exact_C1_knot_matching_verified": true,
+      "phi_exact_quadratic_excess_residual": 0
+    },
+    {
+      "dynamic_range_curve_dB_N5_15_rho2": {
+        "p=0.001": 13.6275,
+        "p=0.2": 13.5134,
+        "p=0.5": 13.6122,
+        "p=0.8": 14.3297,
+        "p=0.9": 15.3623,
+        "p=0.99": 22.2109,
+        "p=0.995": 24.9568,
+        "p=0.999": 31.7227
+      },
+      "dynamic_range_feedforward_dB": 13.6287,
+      "dynamic_range_homogeneous_rF1_dB": 12.7875,
+      "erratum7_exact_gain_sign": "negative (-gamma_c^2 kappa P rho N_+ / (lambda_1 lambda_2))",
+      "exact_closed_form_fp_max_residual": 3.55e-15,
+      "name": "mean_field_bifurcation_gain_erratum_and_dynamic_range",
+      "passed": true,
+      "rho_crit_N5_15": 0.864099,
+      "supercritical_symmetry_breaking_M10_rho2": {
+        "p=1.05": {
+          "branch": "partial_silencing",
+          "exceeds_linear_zone_s_min": true,
+          "sigma_minus": -2.353541,
+          "sigma_plus": 2.416839
+        },
+        "p=1.5": {
+          "branch": "saturated",
+          "exceeds_linear_zone_s_min": true,
+          "sigma_minus": -2.75,
+          "sigma_plus": 3.367347
+        }
+      }
+    }
+  ],
+  "method": "sympy_symbolic_calculus_matrix_algebra_and_numpy_bifurcation_audit",
+  "problem_id": "multiscale-inhibitory-network-shows-optimal-vlett106238109",
+  "sha256": "b4e91f56d87b8c72150596fad4dc62d5be17fadbcbf6f3857a0736e6f93bdc75",
+  "source_ref": "Buckley CL & Nowotny T (2011), Phys. Rev. Lett. 106(23): 238109 (DOI:10.1103/PhysRevLett.106.238109, PMC3276847, PMID:21770552)",
+  "summary": "Verified all 11 display equations, inline formulas, and footnotes [20]-[21] of Buckley & Nowotny (2011, Phys. Rev. Lett. 106(23): 238109): (1) exact periodic steady state of Eq. (2) matching Eq. (5) by period time-average with ripple < alpha t_r, plus Erratum #1 (Eqs. (1)&(3) double-negative inhibitory synaptic current turning depolarizing for V > -90 mV) and Erratum #2 (theta_i = I_DC + C missing /m); (2) exact Eq. (8) baseline bias and Footnote [20] eigenvalue shift, plus Erratum #3 (kappa missing minus sign inside lambda_max(-gamma_c G_tilde), delaying bifurcation to (rho+1)/(rho-1)) and Erratum #4 (inverted s* = beta F / (alpha t_r), off by 10^-4 in kHz/ms units); (3) exact Eq. (9) linearized disinhibition and eigendecomposition, plus Erratum #5 (Eq. (10) spurious symmetrization (G + G^T)/2 refuted on nilpotent feedforward and reverse 2x2 networks); (4) exact Footnote [21] and C^1 mean-field nonlinearity Phi_exact(u) with quadratic excess gamma_c (a - u)^2 / (2(a - b)), plus Erratum #6 (+ (u^2 + b^2)/2 sign flip causing jumps at both knots and negative firing rates); (5) 2D mean-field real distinct spectrum, disinhibitory eigenvector, exact threshold rho_c = sqrt((N_+-1)(N_--1)/(N_+N_-)), Erratum #7 (missing minus sign in Section S6 gain formulas), total-activity decrease approaching criticality, exact closed-form dynamic range proving unbounded DR divergence as p_lambda -> 1^-, baseline-heterogeneity necessity, weak-coupling dip for N_- > 1, and exact supercritical symmetry-breaking equilibria.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}
