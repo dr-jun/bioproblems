@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "cauchy_binet_residual": 0,
+      "degeneracy_det_zero": true,
+      "generic_3x5_child_selections": 4,
+      "mm_ratio": "1/((1 + a1*x)*x)",
+      "name": "cauchy_binet_and_michaelis_menten_independence",
+      "passed": true
+    },
+    {
+      "example1": {
+        "B": 2,
+        "G": 0,
+        "det": 1,
+        "signed_det": -1
+      },
+      "example2": {
+        "B": 0,
+        "G": 1,
+        "det": -2,
+        "signed_det": 2
+      },
+      "name": "main_theorem_completions_and_parity",
+      "passed": true,
+      "random_matrices_verified": 200,
+      "two_disjoint_bad_cycles_4x4": {
+        "B": 2,
+        "G": 1,
+        "det": 0,
+        "good_completion_cycles": 2
+      }
+    },
+    {
+      "L899_erratum": {
+        "M_2good_G2_B0": {
+          "det": -3,
+          "printed_1_minus_G_plus_B": -1,
+          "true_1_plus_G_minus_B": 3
+        },
+        "corrected_formula": "1 + G - B >= 0 (with B<=1 bad, G<=1 good)",
+        "discrepancy": "2*(B - G)",
+        "example1_bad_G0_B2": {
+          "printed_1_minus_G_plus_B": 3,
+          "true_1_plus_G_minus_B": -1
+        },
+        "example2_good_G1_B0": {
+          "printed_1_minus_G_plus_B": 0,
+          "true_1_plus_G_minus_B": 2
+        },
+        "printed_formula": "1 - G + B >= 0 (with swapped G<=1 bad, B<=1 good)"
+      },
+      "cor42_5_networks_checked": 73,
+      "cor42_5_nonzero_all_well_behave": 51,
+      "name": "corollary_42_and_published_erratum_L899",
+      "passed": true
+    },
+    {
+      "L951_remainder_note": {
+        "shows_remainder_is_O_eps_not_literal_plus_eps": true,
+        "u_2_w_2_eps_0p1_remainder": -0.2
+      },
+      "det_family": "-eps*u - u + w",
+      "name": "change_of_stability_bifurcation_and_L951_refinement",
+      "passed": true,
+      "sign_reversal": {
+        "det_neg": -1.2,
+        "det_pos": 0.9,
+        "zero_locus_u": "w/(eps + 1)"
+      }
+    },
+    {
+      "AcCoA_off_child_slopes_cancel": true,
+      "J1_tca": {
+        "B": 0,
+        "G": 0,
+        "behavior": "good",
+        "det": 1
+      },
+      "J2_glyoxylate": {
+        "B": 2,
+        "G": 0,
+        "bad_cycle_lengths": [
+          5,
+          6
+        ],
+        "behavior": "bad",
+        "det": -1
+      },
+      "block_diagonal_10x10_dets": {
+        "J1_full": 1,
+        "J2_full": -1
+      },
+      "eigenvalue_transition": {
+        "Bifurcation_xi_zero": {
+          "det_G": 0.0,
+          "max_real_eigenvalue": 0.0,
+          "xi": 0.0
+        },
+        "Glyoxylate_unstable_xi_neg": {
+          "det_G": -1.5,
+          "max_real_eigenvalue": 0.078375,
+          "xi": -1.5
+        },
+        "TCA_stable_xi_pos": {
+          "det_G": 1.0,
+          "max_real_eigenvalue": -0.060164,
+          "xi": 1.0
+        }
+      },
+      "exact_child_selection_count": 2,
+      "exact_jacobian_det": "r17_OAA*r18_CIT*r21_SUC*r22_FUM*r23_MAL*r27_Gly*rdd8_Ac*(r19_ICT - r26_ICT)",
+      "name": "ecoli_tca_glyoxylate_switch_and_block_decoupling",
+      "passed": true
+    }
+  ],
+  "method": "sympy_symbolic_combinatorial_and_numpy_spectral_verification",
+  "problem_id": "good-bad-children-metabolic-networks-190512272",
+  "sha256": "739319ee684984bed8e0ceae5c8a9e211a93bd29a38d0c2f84470ba2061d3c73",
+  "source_ref": "arXiv:1905.12272 / Math. Biosci. Eng. 17(6):7621-7644 (Nicola Vassena, 2020)",
+  "summary": "Verified Proposition 2.1 Cauchy-Binet Child Selection expansion and Michaelis-Menten rate-derivative decoupling, Theorem 3.1 (-1)^M det(S^J) = 1 + G - B across examples and 200 random networks, Corollary 4.2(1)-(5) exhaustively across 73 synthesis+monomolecular networks together with the verbatim L899 published erratum (swapped G/B and printed 1 - G + B >= 0 vs true 1 + G - B >= 0), Theorem 5.1 & Lemma 8.1 Change of Stability (with L951 O(eps) remainder refinement), and the exact 8-metabolite, 9-reaction E. coli TCA-Glyoxylate switch proving det(G) = (r19_ICT - r26_ICT) * prod_{m != ICT} r_{J1(m),m} with Hurwitz-to-unstable eigenvalue crossing at xi = 0.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

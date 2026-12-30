@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "L138_erratum": "printed Psi(1)=Phi yields marginal Phi+1 != Phi; true Psi(1)=Phi-1 matches L167",
+      "L150_collapse_witness": {
+        "Z_111": {
+          "corrected_marginal_M20": 2.972439,
+          "printed_L150_marginal_M20": 1.0,
+          "target_Phi": 2.972438
+        }
+      },
+      "L150_erratum": "printed (1/2) z^T V x collapses every nonzero state marginal to 1 as M->inf",
+      "max_corrected_rel_error_M20": 2.624e-08,
+      "name": "boltzmann_auxiliary_reduction_and_L138_L150_errata",
+      "passed": true,
+      "second_order_exact": true
+    },
+    {
+      "L300_erratum": "printed 4 * [d sigma_tilde / d u_eff]^-1 = 16*alpha (16x overestimate vs exact (1/4)*slope^-1 = alpha)",
+      "markov_chain_verification": {
+        "tau_2": {
+          "active_marginal_err": 0.0,
+          "flux_reverse": 0.167619,
+          "flux_tau_to_tau_minus_1": 0.334094,
+          "stationary_residual": 5.55e-17
+        },
+        "tau_4": {
+          "active_marginal_err": 0.0,
+          "flux_reverse": 0.0,
+          "flux_tau_to_tau_minus_1": 0.167047,
+          "stationary_residual": 2.78e-17
+        },
+        "tau_8": {
+          "active_marginal_err": 0.0,
+          "flux_reverse": 0.0,
+          "flux_tau_to_tau_minus_1": 0.083523,
+          "stationary_residual": 0.0
+        }
+      },
+      "midpoint_derivative": "1/(4*alpha)",
+      "name": "neural_computability_refractory_markov_and_L300_erratum",
+      "passed": true
+    },
+    {
+      "L274_erratum": "printed exp(+(t-t_s)/tau_syn) diverges; at t=50 ms (5*tau_syn) L274 PSP exceeds true PSP by >20000x",
+      "L274_to_true_PSP_ratio_at_50ms": 21593.73,
+      "L328_erratum_table1_noisy": {
+        "E_l_printed_L328_mV": -25.0,
+        "E_l_true_mV": -50.0,
+        "slope_true_vs_printed": [
+          2.0,
+          0.5
+        ],
+        "u_eff_resulting_from_L328_mV": -37.5,
+        "u_eff_target_mV": -50.0
+      },
+      "name": "conductance_lif_bias_L328_and_synaptic_kernel_L274_errata",
+      "passed": true,
+      "peak_time_standard_ms": 0.4622
+    },
+    {
+      "alpha_kernel_roots": [
+        0.231961,
+        2.678347
+      ],
+      "hcs_limit_verified": true,
+      "integral_matching_residual": 0,
+      "mlif_exact_zero_tail_last_weight": -0.83205,
+      "mlif_table2_tail_vs_single": [
+        0.01705,
+        0.37908
+      ],
+      "name": "psp_weight_translation_beta_hcs_limit_tm_renewing_alpha_and_mlif",
+      "passed": true,
+      "tm_renewing_max_drift_50_spikes": 0.0
+    },
+    {
+      "kk_demo_posteriors": {
+        "P_Z1_given_sawtooth_cube": 0.8269,
+        "P_Z1_given_sawtooth_cylinder": 0.3971
+      },
+      "kk_explaining_away_determinant": "p1*(1-p1)*p2*(1-p2)*(c1-c0)*(r1*s0-r0*s1)/(D0*D1)",
+      "name": "knill_kersten_explaining_away_norm_kl_and_dirichlet_variance",
+      "norm_kl_sample": 0.24355,
+      "passed": true,
+      "symmetric_beta_mean": "1/2",
+      "symmetric_beta_variance": "1/(4*(2*eta+1))"
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_numerical_verification",
+  "problem_id": "probabilistic-inference-discrete-spaces-can-14105212",
+  "sha256": "09e371b8b9ded80f0dbda3c51554cb0af6b8e73713a36037f7b9bd33d8a9ec42",
+  "source_ref": "arXiv:1410.5212 / Front. Comput. Neurosci. 9:13 (Probst et al., 2015)",
+  "summary": "Verified all 5 formalized theorems for Probst et al. (2015, Front. Comput. Neurosci. 9:13, arXiv:1410.5212): Bayesian-to-Boltzmann auxiliary reduction with finite-M Hamming-distance marginalization, non-reversible tau-step refractory Markov chain stationarity & detailed-balance failure, conductance-based LIF steady state and HCS double-exponential PSP ODE, area-matching weight translation factor beta with HCS limit and Tsodyks-Markram renewing synapses, and Knill-Kersten Bayesian explaining away with normalized KL divergence and symmetric Dirichlet variance, while formally refuting 5 verbatim published errata at L138, L150, L274, L300, and L328.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

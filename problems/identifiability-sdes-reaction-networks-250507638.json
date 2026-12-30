@@ -1,0 +1,123 @@
+{
+  "id": "identifiability-sdes-reaction-networks-250507638",
+  "title": "Identifiability of SDEs for reaction networks",
+  "title_ko": "[생화학·약물동역학·화학 랑주뱅 SDE 식별성 및 5건 출판오식 감사] Faul-Hoessly-Xia (EJAM 2026, arXiv:2505.07638) 반응네트워크 SDE 식별성·혼동성·선형켤레·k-단분자/1종 분류 및 정리 3.3(2) L404 양화사 오식·정리 3.6/예제 3.9 선형켤레 오식·예제 4.1 L647·예제 3.4 L459/L473/L476 확산행렬 오식 완전 보정·형식증명",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 71,
+  "source": {
+    "citation": "Louis Faul, Linard Hoessly & Panqiu Xia (2026), Identifiability of SDEs for reaction networks, European Journal of Applied Mathematics 37(6):1487-1505, arXiv:2505.07638",
+    "authors": [
+      "Louis Faul",
+      "Linard Hoessly",
+      "Panqiu Xia"
+    ],
+    "year": 2026,
+    "doi": "10.1017/S0956792526100382",
+    "arxiv": "2505.07638",
+    "url": "https://arxiv.org/abs/2505.07638",
+    "target_ref": "arXiv:2505.07638 / EJAM 37(6):1487-1505 (math.PR, q-bio.MN; OpenAlex cites=2, FWCI=1.75) · Gene expression Eq. (1.1) (L245), CLE drift/diffusion (L296-L357), Thm 3.3 / Thm 5.6 / Lem 7.2 reaction-identifiability & Thm 3.3(2) L404 erratum (L392-L411, L764-L820, L927-L971), Example 3.4 & L459/L473/L476 matrix errata (L413-L481), Thm 3.6 / Prop 3.7 / Example 3.9 linear conjugacy & L537/L540-L544/L559/L581-L585 errata (L535-L591, L1049-L1098), Section 4 special classes & Example 4.1 L647 erratum (L596-L648), Thm 5.9 confoundability (L836-L871, L973-L1044)"
+  },
+  "biological_context": "Biochemical and pharmacological reaction networks—ranging from intracellular gene expression and enzyme kinetics to cancer cell birth-death dynamics and drug-target binding—are commonly simulated at intermediate molecule counts via the Chemical Langevin Equation (CLE) diffusion approximation. Determining whether reaction rate constants and network topology can be uniquely recovered from full stochastic trajectories is essential for reliable parameter inference and mechanistic model selection in systems biology and quantitative pharmacology.",
+  "biological_context_ko": "유전자 발현, 효소 반응속도론, 암세포 생사(birth-death) 동역학, 약물-표적 결합 등 생화학·약리학 반응네트워크는 중간 분자 수 영역에서 화학 랑주뱅 방정식(Chemical Langevin Equation, CLE) 확산 근사로 모델링됩니다. 관측된 확률과정 분포로부터 반응속도상수와 네트워크 위상을 유일하게 복원할 수 있는지(구조적 식별성과 비혼동성)를 엄밀히 규명하는 것은 시스템생물학과 정량약리학의 매개변수 추정 및 기전 모델 선택에 필수적입니다.",
+  "mathematical_statement": "For finite mass-action reaction networks on `n` species modeled by the Chemical Langevin Equation `dX_t = A(X_t) dt + sigma(X_t) dW_t` with drift `A_i(x) = sum_r (y'_{i,r} - y_{i,r}) kappa_r x^{y_r}` and diffusion matrix `B_{i,j}(x) = sum_r (y'_{i,r} - y_{i,r})(y'_{j,r} - y_{j,r}) kappa_r x^{y_r}` (Faul, Hoessly & Xia, 2026, EJAM 37(6):1487-1505, arXiv:2505.07638): (1) **Monomial Independence & Reaction-Identifiability (`Lem 7.2 L927-L936, Thm 3.3(1) L396-L401, Thm 5.6 L764-L777, Lem 5.7-5.8 L785-L820, Ex 1.1/5.4/5.8`)**: prove multivariable monomial independence on arbitrary nonempty open sets `U subset R^n`, the 3-way equivalence between global generator identifiability on `R^n_{>0}`, local identifiability on a nonempty bounded open `U subset R^n_{>0}`, and source-wise linear independence of generalized reaction vectors `(y' - y, (y' - y)(y' - y)^T)`, ODE-to-SDE identifiability hierarchy, subnetwork non-identifiability inheritance (fixing L819's `R^{d-d'}` typo), strict separation on the cancer birth-death network `0 <- S -> 2S`, and non-identifiability of Example 1.1; (2) **Confoundability, Trace Positivity & Erratum #1 (`Thm 5.9 L836-L838, Rem 5.11 L855-L859, Lem 5.12-5.13 L862-L871, Ex 5.10 L842-L853, Thm 3.3(2) L404`)**: prove strict trace positivity `tr(B_y) > 0` for nontrivial source cones forcing identical source complexes for generator-confoundable networks, the exact confoundability equivalence `SameSources and forall y, Cone_R(y) cap Cone_R'(y) != empty`, ODE-to-SDE unconfoundability and common-reaction preservation, Example 5.10 (`A(s) = 9-s, B(s) = s+21`), and formally refute **Erratum #1 (Thm 3.3(2) L404)** whose De Morgan negation erroneously prints `forall y, Cone_R(y) cap Cone_R'(y) = empty` instead of `exists y` (counterexample `N1 = {0->S, S->2S}` vs `N2 = {0->S, S->3S}`); (3) **General Linear Conjugacy `G = D P` & Errata #2-#3 (`Thm 3.6 L535-L546, Prop 3.7 L550-L564, Ex 3.9 L571-L586`)**: prove the corrected necessary and sufficient linear-conjugacy characterization under `G = D P` (`h(x) = G^{-1} x`) with source matching `IsSource net1 y <-> IsSource net2 (P^T y)` and transformed cones evaluated at `P^T y`, prove Proposition 3.7's explicit rate formula `kappa'_r = beta_r c^{y_r}` (fixing L559's `(N, kappa')` typo), refute **Erratum #2 (Ex 3.9 L581-L585)** by proving `S1 -alpha-> 3S1` and `S1 -alpha'-> 2S1` are linearly conjugated iff `c1 = 2` and `alpha' = 2*alpha` (never for printed `alpha' = alpha`), and refute **Erratum #3 (Thm 3.6 L537 & L540-L544)** showing product complexes need not match and `Cone^G_{R'}` must be evaluated at `P^T y` (via the 2-species swap `S1 -> 2S1` vs `S2 -> 2S2`); (4) **Special Identifiable Classes & Erratum #4 (`Sec 4.1 L596-L614, Ex 4.1 L623-L648`)**: prove ODE and SDE identifiability of arbitrary `n`-species `k`-unary networks and distinct-source networks, prove the exact `<= 2` outgoing reactions per source characterization for simple 1-species RNs (Vandermonde determinant `l1 l2 (l2 - l1) != 0` vs `finrank R^2 = 2`), verify Counterexample 4.1 (`(2,7,5)` vs `(5,4,6)` both give `A = (31x, 31x), B = 75x [[1,1],[1,1]]`), and refute **Erratum #4 (L647)** by proving that removing `X -> 4X+3Y` yields an SDE-identifiable network that is NOT ODE-identifiable (`l2 = 2 l1`, `(3,1)` and `(1,2)` both give `A = (5x, 5x)`); (5) **Example 3.4, Erratum #5 & Gene Expression (`Eq. 1.1 L245, Ex 3.4 L413-L481`)**: prove Craciun-Pantea Fig. 3 networks are ODE-confoundable (`A = (-x0, 5/9 x0, 2/9 x0, 11/9 x0)`) yet SDE-unconfoundable, refute **Erratum #5 (L459, L473, L476)** documenting 4 printed diffusion-matrix entry errors (including asymmetric printed `B_R` with `-alpha3` vs `-2*alpha3` at `(0,3)`), and prove ODE and SDE identifiability of the gene-expression network `0 <-> S1, S2 -> 0, S1 -> S1 + S2`.",
+  "equations": [
+    "A_i(x) = sum_r (y'_{i,r} - y_{i,r}) kappa_r x^{y_r},   B_{i,j}(x) = sum_r (y'_{i,r} - y_{i,r})(y'_{j,r} - y_{j,r}) kappa_r x^{y_r}   (L351, L356)",
+    "GenReactionIdentifiable(N)  <=>  forall y, LinearIndependent_R { (y'-y, (y'-y)(y'-y)^T) | y -> y' in R }   (Thm 3.3(1), Thm 5.6; L398, L764)",
+    "Unconfoundable(N, N')  <=>  (Src(N) != Src(N')) or (exists y in Src(N), Cone_R(y) cap Cone_{R'}(y) = empty)   [corrects Thm 3.3(2) L404 'forall y' erratum]",
+    "LinearlyConjugated(G=DP): Src(N') = P^T Src(N) and forall y, Cone_R(y) cap Cone^G_{R'}(P^T y) != empty;  S1 -a-> 3S1 ~ S1 -a'-> 2S1 <=> c1=2 and a'=2a   [corrects L537, L544, L585]",
+    "Simple 1-species RN: GenIdentifiable <=> forall y, #{y -> y' in R} <= 2;   Ex 4.1 reduced: SDE-identifiable (rank 2) and NOT ODE-identifiable (rank 1)   [corrects L647]"
+  ],
+  "open_question": "Extending structural identifiability, unconfoundability, and linear-conjugacy characterizations from unconstrained mass-action Chemical Langevin Equations with full species observation to reflected/constrained Langevin approximations (CLA) on the positive orthant boundary, non-mass-action kinetics (e.g., Michaelis-Menten and Hill kinetics), and partially observed or discretely sampled biochemical networks remains open.",
+  "open_question_ko": "완전 관측 질량작용 화학 랑주뱅 방정식(LA)에서 규명된 구조적 식별성·비혼동성·선형켤레 조건을 양의 팔분공간 경계 반사 조건이 포함된 제약 랑주뱅 근사(CLA), 비질량작용 속도론(Michaelis-Menten, Hill kinetics), 그리고 부분 관측 또는 이산 시점 관측 생화학 네트워크로 일반화하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 general CLE reaction-identifiability, confoundability, linear conjugacy, special-class, and Example 3.4 theorems plus all 5 verbatim published errata refutations (`nonvacuous` + 5 `solution_*` theorems) in Lean 4.33.1 + Mathlib and SymPy+NumPy (`31eef59796bf`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ReactionNetworkSDEIdentifiability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ReactionNetworkSDEIdentifiability.lean"
+    ],
+    "certificate_script": "certificates/identifiability-sdes-reaction-networks-250507638/verify.py",
+    "certificate_json": "certificates/identifiability-sdes-reaction-networks-250507638/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Structural identifiability, confoundability, linear conjugacy, special-class criteria, and 5-errata audit of Chemical Langevin Equation SDEs for mass-action reaction networks",
+      "label_ko": "질량작용 반응네트워크 화학 랑주뱅 SDE의 구조적 식별성·혼동성·선형켤레·특수군 분류 및 5건 출판오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core CLE identifiability, confoundability, general G=DP linear-conjugacy, k-unary/1-species classification, and Example 3.4 theorems from Faul, Hoessly & Xia (2026, arXiv:2505.07638) are formally proved in Lean 4 and verified symbolically/numerically, along with formal refutations and corrections for 5 published errata (L404, L459/L473/L476, L537/L540-L544, L559/L581-L585, L647); extension to constrained Langevin reflections (CLA), non-mass-action kinetics, and partial observability remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of multivariable monomial independence, CLE reaction-identifiability, confoundability, G=DP linear conjugacy, k-unary & 1-species criteria, and 5 published errata refutations (5 solution_* theorems + nonvacuous)",
+      "label_ko": "다변수 단항식 독립성, CLE 반응-식별성, 혼동성, G=DP 선형켤레, k-단분자·1종 분류 및 5건 출판오식 반증 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ReactionNetworkSDEIdentifiability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy Euler-Maruyama SDE verification of all 5 theorem suites and all 5 published errata counterexamples",
+      "label_ko": "전체 5개 정리군 및 5건 출판오식 반례의 SymPy 기호검증 및 NumPy Euler-Maruyama SDE 수치검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/identifiability-sdes-reaction-networks-250507638/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 31eef59796bf)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Structural identifiability for constrained/reflected Langevin approximations (CLA), non-mass-action kinetics, and partially observed species",
+      "label_ko": "제약/반사 랑주뱅 근사(CLA), 비질량작용 속도론 및 부분 관측 화학종에 대한 구조적 식별성 확장",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open structural identifiability problems posed in Section 6 (L874-L876) of Faul, Hoessly & Xia (2026)."
+    }
+  ],
+  "contributors": [
+    {
+      "handle": "dr-jun",
+      "role": "curator"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "statement-author"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "prover"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "certifier"
+    },
+    {
+      "handle": "dr-jun",
+      "role": "auditor"
+    }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:2505.07638",
+    "upstream_url": "https://arxiv.org/abs/2505.07638",
+    "note": "Original BioProblems formalization and verbatim audit of Louis Faul, Linard Hoessly, and Panqiu Xia (2026, European Journal of Applied Mathematics 37(6):1487-1505, DOI:10.1017/S0956792526100382, arXiv:2505.07638); proves multivariable monomial independence (Lem 7.2), reaction-identifiability (Thm 3.3(1), Thm 5.6, Lem 5.7-5.8), generator confoundability and trace positivity (Thm 5.9, Rem 5.11, Lem 5.12-5.13), general G=DP linear conjugacy (Thm 3.6, Prop 3.7), k-unary & 1-species criteria (Sec 4.1), and audits 5 verbatim published errata: (1) Thm 3.3(2) L404 De Morgan quantifier bug ('for every source complex y' instead of 'there exists a source complex y'), (2) Ex 3.9 L581-L585 rate-constant error (falsely claims alpha' = alpha instead of alpha' = 2*alpha via Eq. 3.6, plus Prop 3.7 L559 typo '(N, kappa')'), (3) Thm 3.6 L537 & L540-L544 (requires all complexes instead of source complexes, and evaluates Cone^G_{R'} at unpermuted y instead of P^T y), (4) Ex 4.1 L647 (falsely claims removing X -> 4X+3Y yields ODE identifiability when l2 = 2 l1), and (5) Ex 3.4 L459/L473/L476 (4 diffusion-matrix entry typos, including asymmetric printed B_R)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

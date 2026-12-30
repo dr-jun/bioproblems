@@ -1,0 +1,112 @@
+{
+  "id": "probabilistic-inference-discrete-spaces-can-14105212",
+  "title": "Probabilistic inference in discrete spaces can be implemented into networks of LIF neurons",
+  "title_ko": "[뇌과학·LIF 스파이킹 신경망 베이지안 추론·출판오식 5건 감사] Probst-Petrovici-Meier (2015) 전도도 기반 LIF 네트워크 이산 확률 추론(arXiv:1410.5212): 볼츠만 보조변수 해밍거리 주변화, 비가역 불응기 마르코프 연쇄 정상분포·세부균형 위배, HCS 이중지수 PSP·가중치 변환 β·Tsodyks-Markram 갱신 시냅스, Knill-Kersten 착시 설명배제 및 L138·L150·L274·L300·L328 오식 5건 형식 반증·보정",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 65,
+  "source": {
+    "citation": "Dimitri Probst, Mihai A. Petrovici, Ilja Bytschok, Johannes Bill, Dejan Pecevski, Johannes Schemmel, and Karlheinz Meier (2015), Probabilistic inference in discrete spaces can be implemented into networks of LIF neurons, Frontiers in Computational Neuroscience 9:13, DOI:10.3389/fncom.2015.00013, arXiv:1410.5212",
+    "authors": [
+      "Dimitri Probst",
+      "Mihai A. Petrovici",
+      "Ilja Bytschok",
+      "Johannes Bill",
+      "Dejan Pecevski",
+      "Johannes Schemmel",
+      "Karlheinz Meier"
+    ],
+    "year": 2015,
+    "doi": "10.3389/fncom.2015.00013",
+    "arxiv": "1410.5212",
+    "url": "https://arxiv.org/abs/1410.5212",
+    "target_ref": "arXiv:1410.5212 / Front. Comput. Neurosci. 9:13 (q-bio.NC) · Bayesian-to-Boltzmann auxiliary reduction & L138/L150 audit (L128-L168, L309-L317), Neural computability condition, non-reversible tau-step refractory Markov chain & L300 audit (L199-L229, L285-L300), Conductance-based LIF steady state L328 audit & HCS PSP kernel L274 audit (L267-L275, L328-L338), PSP area-matching weight translation beta, HCS limit, Tsodyks-Markram renewing synapses, alpha PSP & mLIF chain (L344-L400, Tab. 2), Knill-Kersten explaining away, normalized KL divergence & symmetric Dirichlet variance (L455-L487, L563-L574)"
+  },
+  "biological_context": "Cortical circuits perform rapid probabilistic inference over ambiguous sensory stimuli despite operating with deterministic, conductance-based spiking dynamics and absolute refractory periods rather than abstract reversible Gibbs samplers. Probst et al. (2015, Front. Comput. Neurosci. 9:13, arXiv:1410.5212) establish a mechanistic translation mapping arbitrary discrete Bayesian networks into recurrent networks of leaky integrate-and-fire (LIF) neurons in the in-vivo high-conductance state (HCS), demonstrating Bayesian 'explaining away' in the Knill-Kersten optical illusion and robustness to neuromorphic substrate imperfections.",
+  "biological_context_ko": "대뇌 피질 신경회로는 추상적인 가역 깁스 샘플러가 아닌 결정론적 전도도 기반 스파이크 동역학과 절대 불응기를 지닌 뉴런으로 구성되어 있음에도 모호한 감각 자극에 대한 베이지안 확률 추론을 신속하게 수행합니다. Probst 등(2015, Front. Comput. Neurosci. 9:13, arXiv:1410.5212)은 임의의 이산 베이지안 네트워크를 생체 내 고전도도 상태(HCS)의 누수 적분-발화(LIF) 뉴런 순환망으로 번역하는 이론 틀을 정립하고, Knill-Kersten 착시의 설명배제(explaining away) 추론과 신경모사 하드웨어 잡음 강건성을 입증했습니다.",
+  "mathematical_statement": "For the conductance-based LIF Bayesian-inference framework of Probst et al. (2015, Front. Comput. Neurosci. 9:13, arXiv:1410.5212): (1) **Bayesian-to-Boltzmann Auxiliary Reduction & L138/L150 Errata (`L138-L168, L309-L317`)**: prove exact 2nd-order Boltzmann encoding `exp(W_12 z_1 z_2 + b_1 z_1 + b_2 z_2) = Phi(z_1, z_2)/Phi(0,0)`, exact $n$-th-order auxiliary MRF marginalization under `Psi(1) = Phi - 1` (refuting printed `L138` `Psi(1) = Phi`, which yields `Phi + 1 != Phi`), exact finite-`M` Hamming-distance Boltzmann exponent identity `V(Z,z) + a(z) = log(Phi(z) - 1) - d_H(Z,z) M` with exact marginal `Phi(Z) * prod_{z != Z}(1 + (Phi(z)-1) exp(-d_H(Z,z) M)) -> Phi(Z)` as `M -> +infty`, refuting the printed `L150` spurious `1/2` in `(1/2) z^T V x` (which collapses every nonzero state's matching auxiliary factor to `1 != Phi(z)` as `M -> +infty`), and log-domain positivity of the `mu`-shifted bias `L315`; (2) **Neural Computability Condition, Non-Reversible Refractory Markov Chain & 16-Fold L300 Erratum (`L199-L229, L285-L300`)**: prove logistic NCC equivalence and Boltzmann log-odds `b_k + sum_{i != k} W_{ki} z_i`, exact stationarity `pi P = pi`, active marginal `sum_{m=1}^tau pi_m = sigma(v)`, and strict failure of detailed balance `pi(tau-1) P(tau-1,tau) < pi(tau) P(tau,tau-1)` for all `tau >= 2`, renewal-reward burst activation bounds `L285`, and midpoint derivative `d sigma_tilde / d u_eff(u_0) = 1/(4 alpha)` (refuting printed `L300` `4 [d sigma_tilde / d u_eff]^-1 = 16 alpha`, a 16-fold overestimate vs. exact `(1/4) [d sigma_tilde / d u_eff]^-1 = alpha`); (3) **Conductance-Based LIF Steady State (`L328` Erratum) & HCS PSP Kernel (`L274` Erratum) (`L267, L274, L328, L335-L338`)**: prove exact leak-potential translation `E_l^true = (g^tot/g_l) u_eff^b - (g_exc E_exc + g_inh E_inh)/g_l` (refuting printed `L328` `u_eff^b (g_l/g^tot)`, which inverts the conductance ratio—causing a `(g^tot/g_l)^2` slope distortion and yielding `u_eff = -37.5 mV` instead of `-50 mV` on Table 1 noisy parameters—and omits the background reversal offset), exact ODE satisfaction, positivity, peak time `t* = (tau_eff tau_syn/(tau_syn - tau_eff)) log(tau_syn/tau_eff)`, and decay of the double-exponential HCS PSP `L335-L338`, while refuting the printed `L274` positive exponent `exp(+(t - t_s)/tau_syn)` (which diverges to `+infty` and drives a blowing-up PSP strictly exceeding `L335-L338` for all `t > 0`); (4) **PSP Area-Matching Weight Translation `beta`, HCS Limit, Renewing Synapses, Alpha Kernel & mLIF Chain (`L344-L400, Tab. 2`)**: prove `tau -> tau(1 - exp(-tau_ref/tau))` is strictly increasing on `(0, infty)`, exact area-matching integral `(1/alpha) int_0^{tau_ref} u_PSP(beta W, t) dt = W tau_ref`, sign preservation, and exact HCS limit `tau_eff -> 0+` yielding `alpha g^tot tau_ref / (dE tau_syn (1 - exp(-tau_ref/tau_syn)))`, exact Tsodyks-Markram renewing conductance invariance `g_n = w` across arbitrary spike trains at `U_0 = 1, tau_rec = tau_syn`, alpha-shaped PSP unimodality and bounds, and exact interneuron-chain tail cancellation; (5) **Knill-Kersten Bayesian Explaining Away, Normalized KL Divergence & Symmetric Dirichlet Variance (`L455-L487, L563-L574`)**: prove Knill-Kersten joint normalization, marginal independence `Z_1 _|_ Z_4`, exact determinant iff characterization `P(Z_1=1|Z_3=1,Z_4=0) > P(Z_1=1|Z_3=1,Z_4=1) <-> (c_1 - c_0)(r_1 s_0 - r_0 s_1) > 0`, Gibbs' inequality and zero characterization `D_KL^norm(q||p) = 0 <-> q = p` with `H(p) > 0`, and exact symmetric 2D Dirichlet mean `1/2` and strictly decreasing variance `1/(4(2 eta + 1))`.",
+  "equations": [
+    "V(Z,z) + a(z) = log(Phi(z) - 1) - d_H(Z,z) M   ==>   Z_aux(Z; M) = Phi(Z) * prod_{z != Z}(1 + (Phi(z)-1) exp(-d_H(Z,z) M)) -> Phi(Z)   [L138/L150 audits]",
+    "pi P = pi,  sum_{m=1}^tau pi_m = sigma(v),  pi(tau-1) P(tau-1,tau) < pi(tau) P(tau,tau-1) (tau >= 2);   alpha = (1/4)[sigma_tilde'(u_0)]^-1 != 4[sigma_tilde'(u_0)]^-1 = 16 alpha   (L199-L229, L300)",
+    "E_l^true = (g^tot/g_l) u_eff^b - (g_exc E_exc + g_inh E_inh)/g_l   !=   E_l^L328 = u_eff^b (g_l/g^tot);   C_m u_PSP' + g^tot u_PSP = w dE exp(-t/tau_syn)   [L274/L328 audits]",
+    "(1/alpha) int_0^{tau_ref} u_PSP(beta W, t) dt = W tau_ref,   lim_{tau_eff->0+} beta = alpha g^tot tau_ref / (dE tau_syn (1 - exp(-tau_ref/tau_syn))),   g_n = w (TM renewing)   (L344-L386)",
+    "P(Z_1=1|Z_3=1,Z_4=0) > P(Z_1=1|Z_3=1,Z_4=1)  <->  (c_1 - c_0)(r_1 s_0 - r_0 s_1) > 0;   D_KL^norm(q||p) >= 0 (= 0 <-> q = p);   Var(Dir(eta,eta)) = 1/(4(2 eta + 1))   (L467-L574)"
+  ],
+  "open_question": "Extending the rigorous abstract-to-spiking translation from conductance-based LIF neurons with absolute refractoriness to biophysical Hodgkin-Huxley neurons with relative refractoriness, and establishing provable convergence of local STDP learning rules to emerge the auxiliary winner-take-all subnetworks required for arbitrary higher-order Bayesian graphs, remain open (Probst et al., 2015, Sec. 4 L620-L625).",
+  "open_question_ko": "절대 불응기를 갖는 전도도 기반 LIF 뉴런에서 상대 불응기를 내재한 생물물리학적 Hodgkin-Huxley 뉴런으로의 엄밀한 신경 샘플링 번역 규칙 정립과, 임의의 고차 베이지안 그래프 구현에 필요한 보조 승자독식(WTA) 부분망이 국소 STDP 학습 규칙을 통해 자발적으로 형성·수렴함을 증명하는 문제는 미해결 과제입니다(Probst 등, 2015, Sec. 4 L620-L625).",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 Bayesian-to-Boltzmann, non-reversible refractory Markov chain, conductance-based LIF steady-state & HCS PSP ODE, weight-translation integral & Tsodyks-Markram renewing-synapse, and Knill-Kersten explaining-away / normalized KL / Dirichlet variance theorems together with 5 verbatim published errata audits (L138, L150, L274, L300, L328) (`nonvacuous`) in Lean 4 and SymPy+NumPy (`09e371b8b9de`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LIFNetworkDiscreteInference.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LIFNetworkDiscreteInference.lean"
+    ],
+    "certificate_script": "certificates/probabilistic-inference-discrete-spaces-can-14105212/verify.py",
+    "certificate_json": "certificates/probabilistic-inference-discrete-spaces-can-14105212/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Bayesian-to-Boltzmann auxiliary reduction, non-reversible refractory MCMC, conductance-based LIF parameter translation, Knill-Kersten explaining away, and audit of 5 published errata (L138, L150, L274, L300, L328)",
+      "label_ko": "베이지안-볼츠만 보조변수 환원, 비가역 불응기 MCMC, 전도도 기반 LIF 매개변수 번역, Knill-Kersten 설명배제 및 출판 오식 5건(L138·L150·L274·L300·L328) 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core mathematical theorems and 5 verbatim published errata audits from Probst et al. (2015, arXiv:1410.5212) are formally proved in Lean 4 and certified in SymPy+NumPy; biophysical Hodgkin-Huxley mapping with relative refractoriness and provable STDP emergence of auxiliary WTA subnetworks remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Bayesian-to-Boltzmann Hamming marginalization, non-reversible tau-step Markov chain, HCS LIF ODE & beta area matching, Tsodyks-Markram renewing synapses, Knill-Kersten explaining away, normalized KL, and 5 errata refutations (5 solution_* theorems + nonvacuous)",
+      "label_ko": "볼츠만 해밍거리 주변화, 비가역 불응기 마르코프 연쇄, HCS LIF ODE·β 면적정합, Tsodyks-Markram 갱신 시냅스, Knill-Kersten 설명배제·정규화 KL 및 오식 5건 반증 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LIFNetworkDiscreteInference.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy symbolic and numerical certification of all 5 theorems, Table 1/Table 2 parameter audits, and all 5 verbatim published errata (L138, L150, L274, L300, L328)",
+      "label_ko": "5개 핵심 정리, Table 1·2 매개변수 수치 검증 및 출판 오식 5건(L138·L150·L274·L300·L328) SymPy·NumPy 기호·수치 인증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/probabilistic-inference-discrete-spaces-can-14105212/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 09e371b8b9de)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact neural-sampling translation for Hodgkin-Huxley neurons with relative refractoriness and provable STDP emergence of higher-order auxiliary WTA subnetworks",
+      "label_ko": "상대 불응기 Hodgkin-Huxley 뉴런 신경 샘플링 번역 및 고차 베이지안 보조 WTA 부분망의 STDP 자발 형성·수렴 증명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience questions from Probst et al. (2015), Sec. 4 L620-L625."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1410.5212",
+    "upstream_url": "https://arxiv.org/abs/1410.5212",
+    "note": "Original BioProblems formalization and verbatim audit of Dimitri Probst, Mihai A. Petrovici, Ilja Bytschok, Johannes Bill, Dejan Pecevski, Johannes Schemmel, and Karlheinz Meier (2015, Front. Comput. Neurosci. 9:13, DOI:10.3389/fncom.2015.00013, arXiv:1410.5212); proves exact Bayesian-to-Boltzmann auxiliary marginalization, non-reversible refractory Markov chain stationarity and detailed-balance violation, conductance-based LIF steady-state and HCS double-exponential PSP ODE, area-matching weight translation factor beta with HCS limit and Tsodyks-Markram renewing synapses, Knill-Kersten Bayesian explaining away, normalized KL Gibbs inequality, and symmetric Dirichlet variance monotonicity, while formally auditing 5 verbatim published errata: (i) L138 Psi(1)=Phi yields marginal Phi+1 instead of Phi (requires Phi-1 matching L167), (ii) L150 spurious 1/2 in (1/2) z^T V x collapses every nonzero state's auxiliary marginal to 1 as M -> +infty, (iii) L274 missing minus sign in exp(+(t-t_s)/tau_syn) yields unbounded synaptic conductance and diverging PSP, (iv) L300 alpha = 4 [d sigma_tilde/d u_eff]^-1 is a 16-fold overestimate vs. exact (1/4)[d sigma_tilde/d u_eff]^-1, and (v) L328 E_l = u_eff^b (g_l/<g^tot>) inverts the conductance ratio and omits the background reversal offset (yielding u_eff = -37.5 mV instead of -50 mV on Table 1 noisy parameters)."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

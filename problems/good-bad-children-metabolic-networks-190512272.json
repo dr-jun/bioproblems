@@ -1,0 +1,105 @@
+{
+  "id": "good-bad-children-metabolic-networks-190512272",
+  "title": "Good and bad children in metabolic networks",
+  "title_ko": "[생화학·대사네트워크·분기·오식 감사] Vassena 대사 네트워크 Child Selection 야코비안 부호 이론(arXiv:1905.12272): Cauchy-Binet 전개·Michaelis-Menten 기울기 독립성, 완성 순환 항등식 (-1)^M det(S^J)=1+G-B, 따름정리 4.2(5) 임의차원 증명 및 L899 출판 오식(G·B 교환 및 1-G+B>=0 반례·보정), 안정성 전환 분기정리, 대장균 TCA-글리옥실산 회로 스위치(ICT: r19 vs r26) 완전 형식화",
+  "discipline": "biochemistry",
+  "cross_disciplines": [
+    "pharmacology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "Nicola Vassena (2020), Good and bad children in metabolic networks, Mathematical Biosciences and Engineering 17(6):7621-7644, arXiv:1905.12272",
+    "authors": [
+      "Nicola Vassena"
+    ],
+    "year": 2020,
+    "doi": "10.3934/mbe.2020388",
+    "arxiv": "1905.12272",
+    "url": "https://arxiv.org/abs/1905.12272",
+    "target_ref": "arXiv:1905.12272 / Math. Biosci. Eng. 17(6):7621-7644 (math.DS) · Michaelis-Menten rate-slope decoupling (L266-L295), Cauchy-Binet Child Selection expansion (Prop. 2.1, L392-L406, L824-L842), Signed determinant completion identity (Thm. 3.1, L500-L538, L673-L682, L846-L873), Corollary 4.2(1)-(5) & verbatim L899 erratum audit (L437-L479, L686-L699, L886-L901), Lemma 8.1 & Change of Stability (Thm. 5.1, L710-L720, L905-L954), E. coli TCA-Glyoxylate switch (Sec. 6, Fig. 3, L734-L785)"
+  },
+  "biological_context": "Metabolic networks sustain cellular respiration and biosynthesis through enzymatic reaction kinetics such as Michaelis-Menten saturation, where quantitative kinetic constants are rarely known precisely yet structural saddle-node bifurcations and multistationarity govern metabolic switches and pharmacological control. Vassena (2020, Math. Biosci. Eng. 17(6):7621-7644, arXiv:1905.12272) classified metabolic Jacobian determinant sign changes purely from network stoichiometry via good and bad Child Selections, pinpointing the isocitrate (ICT) branch point between the tricarboxylic acid (TCA) cycle (isocitrate dehydrogenase, reaction 19) and the glyoxylate bypass (isocitrate lyase, reaction 26) as a localized stability-change switch in Escherichia coli central carbon metabolism.",
+  "biological_context_ko": "세포 호흡과 생합성을 담당하는 대사 네트워크는 Michaelis-Menten 포화 동역학과 같은 효소 반응식으로 구동되며, 정량적 속도 상수가 불확실하더라도 구조적 안장-마디 분기와 다중정상상태가 대사 경로 전환 및 약리학적 표적 제어를 좌우합니다. Vassena(2020, Math. Biosci. Eng. 17(6):7621-7644, arXiv:1905.12272)는 좋은/나쁜 Child Selection 개념으로 화학양론 구조만으로 야코비안 행렬식 부호 변화를 완전히 분류하고, 대장균 중심 탄소 대사에서 이소시트르산(ICT) 분기점의 TCA 회로(반응 19) 대 글리옥실산 우회로(반응 26)가 국소 안정성 전환 스위치임을 규명했습니다.",
+  "mathematical_statement": "For metabolic reaction networks `x_dot = S r(x)` with reactivity matrix `R` and Jacobian `G = S R` (Vassena 2020, Math. Biosci. Eng. 17(6):7621-7644, arXiv:1905.12272, `goodandbadv3.tex`): (1) **Cauchy-Binet Child Selection Expansion & Michaelis-Menten Decoupling (`Prop. 2.1, L266-L295, L392-L406, L824-L842`)**: prove for arbitrary `M × N` stoichiometric matrix `S` and reactivity matrix `R` that `det(S * R) = sum_{J ∈ CS(S)} det(S^J) * prod_m R_{J(m), m}` (vanishing identically if `N < M`), prove mass action rigidly locks `r'(x) = r(x)/x`, and prove via `HasDerivAt` that Michaelis-Menten kinetics `k x / (1 + a x)` has derivative `k / (1 + a x)^2`, ratio `1 / ((1 + a x) x)`, and independently realizes every equilibrium flux `v > 0` and slope `d ∈ (0, v / xbar)`; (2) **Main Theorem on Good/Bad Completions (`Thm. 3.1, L500-L538, L673-L682, L846-L873`)**: prove for every `M × M` unit Child Selection matrix `A` with entries in `{-1, 0, 1}` and `-1` diagonal that `(-1)^M * det(A) = 1 + G - B` with exact good/bad/zero behavior trichotomy, prove single-cycle parity (good iff odd count of negative non-selected edges), multi-cycle completion parity (good iff good-cycle count matches `numCycles` parity), and metabolite relabeling invariance `det(A.submatrix σ σ) = det(A)`; (3) **Corollary 4.2(1)-(5) & Verbatim L899 Published Erratum Audit (`L437-L479, L686-L699, L886-L901`)**: prove Corollary 4.2(1)-(4) and exact counts for Example 1 (`det = +1, G = 0, B = 2`) and Example 2 (`det = -2, G = 1, B = 0`), prove Corollary 4.2(5) in arbitrary dimension `M` (any monomolecular cycle forces `det(A) = 0`, and any nonzero Child Selection with monomolecular/outflow reactions plus one synthesis reaction `mA + mB -> mC` satisfies `G <= 1`, `B <= 1`, and `0 < (-1)^M * det(A)`), and formally refute the verbatim L899 proof erratum that swaps `G`/`B` bounds and prints `1 - G + B >= 0` instead of `1 + G - B >= 0` (differing by `2*(B - G)`, falsely positive `+3` on bad Example 1, zero on good Example 2, and falsely negative `-1` on a 3×3 two-good-cycle witness with `det = -3, G = 2, B = 0`); (4) **Lemma 8.1 & Change of Stability Bifurcation (`Thm. 5.1, L710-L720, L905-L954`)**: prove Hamming distance `csDist` metric axioms, Lemma 8.1 (`propSNB`), rigorous quantitative `O(eps)` remainder bound (refining L951's loose `+ eps`), and constructive existence of strictly positive reactivity matrices `R+, R-, R0` achieving `det(S * R+) > 0`, `det(S * R-) < 0`, and exact saddle-node crossing `det(S * R0) = 0`; (5) **E. coli TCA-Glyoxylate Switch & Block-Diagonal Decoupling (`Sec. 6, Fig. 3, L734-L785`)**: prove the exact 8-metabolite, 9-reaction TCA-Glyoxylate subnetwork has precisely two Child Selections `ecoliJ1` (`ICT -> r19`, `G=0, B=0, det=+1`) and `ecoliJ2` (`ICT -> r26`, `G=0, B=2, det=-1`) at distance 1, prove the exact closed-form identity `det(ecoliStoich * R) = (r19_ICT - r26_ICT) * r17_OAA * r18_CIT * r27_Glyox * r21_SUC * r22_FUM * r23_MAL * rdd8_AcCoA` (showing complete cancellation of `r17_AcCoA` and `r27_AcCoA`), and prove block-diagonal sign factorization `(-1)^(M1+M2) det(fromBlocks A 0 0 B) = ((-1)^M1 det A) * ((-1)^M2 det B)`.",
+  "equations": [
+    "det(S * R) = sum_{J in CS(S)} det(S^J) * prod_{m} R_{J(m), m};   r_MM'(x)/r_MM(x) = 1/((1 + a x) x)   (Prop. 2.1, L284-L293, L395)",
+    "(-1)^M * det(S^J) = 1 + G - B   (Thm. 3.1, eq. (27), L531-L538, L870)",
+    "L899 erratum: printed 1 - G + B >= 0 (swapped G<=1 bad, B<=1 good) != true 1 + G - B >= 0 [discrepancy 2*(B-G); Example 1: +3 vs -1; 2-good witness: -1 vs +3]   (Cor. 4.2(5), L899)",
+    "det(S_ecoli * R) = (r_{19,ICT} - r_{26,ICT}) * r_{17,OAA} r_{18,CIT} r_{27,Glyox} r_{21,SUC} r_{22,FUM} r_{23,MAL} r_{dd8,AcCoA}   (Sec. 6, Fig. 3, L758-L780)"
+  ],
+  "open_question": "Establishing global equilibrium existence, saddle-node continuation branches, and exact multistationarity parameter regions for the full 30-metabolite, 58-reaction Escherichia coli central carbon metabolism under explicit enzymatic (Michaelis-Menten and mass-action) rate laws remains open.",
+  "open_question_ko": "명시적인 효소 동역학(Michaelis-Menten 및 질량작용 법칙) 하에서 30개 대사물질·58개 반응으로 이루어진 대장균 중심 탄소 대사 전체 네트워크의 전역 평형 존재성, 안장-마디 분기 연속화 가지 및 정확한 다중정상상태 매개변수 영역을 규명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 Cauchy-Binet/Michaelis-Menten, Theorem 3.1 completion-parity, Corollary 4.2(1)-(5) + L899 erratum refutation, Lemma 8.1/Theorem 5.1 Change of Stability, and 8×9 E. coli TCA-Glyoxylate switch theorems (`nonvacuous`) in Lean 4.33.1 and SymPy+NumPy spectral verification (`739319ee6849`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/MetabolicNetworkChildSelection.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/MetabolicNetworkChildSelection.lean"
+    ],
+    "certificate_script": "certificates/good-bad-children-metabolic-networks-190512272/verify.py",
+    "certificate_json": "certificates/good-bad-children-metabolic-networks-190512272/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Child Selection Jacobian sign theory, completion-cycle determinant identity, Corollary 4.2(5) & L899 erratum audit, Change of Stability bifurcation, and E. coli TCA-Glyoxylate switch",
+      "label_ko": "대사 네트워크 Child Selection 야코비안 부호 이론, 완성 순환 행렬식 항등식, 따름정리 4.2(5) 및 L899 오식 감사, 안정성 전환 분기 및 대장균 TCA-글리옥실산 스위치",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 structural Jacobian determinant, completion-cycle, Corollary 4.2(1)-(5), L899 published erratum audit, Change of Stability bifurcation (with L951 quantitative O(eps) remainder refinement), and E. coli TCA-Glyoxylate switch theorems from arXiv:1905.12272 are formally proved in Lean 4 and certified in SymPy+NumPy; full 30-metabolite global nonlinear equilibrium continuation remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Proposition 2.1, Theorem 3.1, Corollary 4.2(1)-(5) + L899 erratum counterexamples, Lemma 8.1 & Theorem 5.1, and 8×9 E. coli TCA-Glyoxylate switch (5 solution_* theorems + nonvacuous)",
+      "label_ko": "명제 2.1, 정리 3.1, 따름정리 4.2(1)-(5)·L899 오식 반례, 보조정리 8.1·정리 5.1 및 8×9 대장균 TCA-글리옥실산 스위치 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/MetabolicNetworkChildSelection.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings under -DwarningAsError=true -DautoImplicit=false, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy and NumPy symbolic, exhaustive combinatorial (200 random + 73 synthesis networks), and E. coli 8×8 spectral eigenvalue-crossing verification",
+      "label_ko": "SymPy·NumPy 기호 검증, 200개 무작위·73개 합성 반응 네트워크 전수 조합 검증 및 대장균 8×8 야코비안 고유값 안정성 전이 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/good-bad-children-metabolic-networks-190512272/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 739319ee6849)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Global equilibrium continuation and multistationarity region characterization for the full 30-metabolite, 58-reaction E. coli central carbon metabolism",
+      "label_ko": "30개 대사물질·58개 반응 대장균 중심 탄소 대사 전체 모델의 전역 평형 연속화 및 다중정상상태 영역 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open nonlinear biochemical bifurcation problem from Vassena (2020)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1905.12272",
+    "upstream_url": "https://arxiv.org/abs/1905.12272",
+    "note": "Original BioProblems formalization and verbatim audit of Nicola Vassena (2020, Math. Biosci. Eng. 17(6):7621-7644, arXiv:1905.12272, goodandbadv3.tex); proves Proposition 2.1 Cauchy-Binet Child Selection expansion & Michaelis-Menten rate-slope decoupling, Theorem 3.1 (-1)^M det(S^J) = 1 + G - B & parity characterizations, Corollary 4.2(1)-(5) in full arbitrary dimension, Lemma 8.1 & Theorem 5.1 Change of Stability with quantitative O(eps) remainder refinement (fixing L951's loose +eps), the exact 8-metabolite E. coli TCA-Glyoxylate switch at ICT, and formally audits the verbatim L899 published erratum where the proof of Corollary 4.2(5) swaps G/B bounds and prints 1 - G + B >= 0 instead of 1 + G - B >= 0."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}
