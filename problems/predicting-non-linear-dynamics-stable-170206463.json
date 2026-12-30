@@ -1,0 +1,106 @@
+{
+  "id": "predicting-non-linear-dynamics-stable-170206463",
+  "title": "Predicting non-linear dynamics by stable local learning in a recurrent spiking neural network",
+  "title_ko": "[뇌과학·스파이킹 RNN·FOLLOW 안정성·오식 3건 감사] Gilra-Gerstner (2017, eLife 6:e28295, arXiv:1702.06463) FOLLOW 국소학습 리아푸노프 안정성·Barbălat 수렴 및 L388 LIF 발화율 부호 오식·L722/L731 τ_s 누락(50배 과대추정)·L833 SGD 경사상승 부호 오식 3건 반례·보정 증명",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 62,
+  "source": {
+    "citation": "Aditya Gilra & Wulfram Gerstner (2017), Predicting non-linear dynamics by stable local learning in a recurrent spiking neural network, eLife 6:e28295, arXiv:1702.06463",
+    "authors": [
+      "Aditya Gilra",
+      "Wulfram Gerstner"
+    ],
+    "year": 2017,
+    "doi": "10.7554/eLife.28295",
+    "arxiv": "1702.06463",
+    "url": "https://arxiv.org/abs/1702.06463",
+    "target_ref": "arXiv:1702.06463 / eLife 6:e28295 (q-bio.NC, cs.LG) · LIF dynamics & L388 rate-sign erratum (L360, L387-L388, L561, L767), Auto-encoder equivalence & fast fixed-point Jacobian (L297, L397, L404-L410, L624-L637), FOLLOW Lyapunov stability (L647-L703), Barbalat L2 convergence & L722/L731 missing-tau_s erratum (L699, L722-L741), Supplementary SGD L833 ascent erratum + shifted Lorenz & two-link arm passivity (L448-L532, L809-L835)"
+  },
+  "biological_context": "To plan and control motor actions, biological brains must acquire forward predictive models of nonlinear musculoskeletal and environmental dynamics using synaptic plasticity rules that are online, synaptically local, and dynamically stable. Gilra and Gerstner (2017, eLife 6:e28295, arXiv:1702.06463) introduced Feedback-based Online Local Learning Of Weights (FOLLOW) in heterogeneous recurrent spiking integrate-and-fire networks, feeding low-dimensional observable prediction errors back via fixed random weights matched to pre-learned readout decoders to drive local weight updates proven stable via Lyapunov and Barbalat analysis.",
+  "biological_context_ko": "생물학적 뇌는 운동 계획을 수립하고 제어하기 위해 온라인·국소 시냅스 가소성 규칙만으로 비선형 근골격 및 외부 환경 역학의 순방향 예측 모델을 안정적으로 학습해야 합니다. Gilra와 Gerstner(2017, eLife 6:e28295, arXiv:1702.06463)는 이질적 순환 스파이킹 LIF 신경망에서 관측 가능한 저차원 예측 오차를 고정 무작위 피드백 가중치로 되먹임하여 리아푸노프 안정성과 Barbălat 점근 수렴을 보장하는 국소 온라인 학습 규칙 FOLLOW를 정립했습니다.",
+  "mathematical_statement": "For the FOLLOW recurrent spiking neural network learning theory of Gilra and Gerstner (2017, eLife 6:e28295, arXiv:1702.06463): (1) **Synaptic Filter, Exact LIF Rate & L388 Sign Erratum (`L360, L387-L388, L561, L767`)**: prove `kappa(t) = exp(-t/tau_s)/tau_s > 0`, `tau_s * kappa'(t) = -kappa(t)`, `int_0^T kappa(t) dt = 1 - exp(-T/tau_s) -> 1`, exact LIF membrane ODE `tau_m V' = -V + z` reaching threshold `1` at `T_isi = -tau_m ln(1 - 1/z) > 0`, strict monotonicity and refractory ceiling `0 < lifRateTrue < 1/tau_r`, and formally refute the verbatim printed L388 formula `1 / (tau_r + tau_m ln(1 - 1/z))` which diverges at `z* = 1 / (1 - exp(-tau_r/tau_m))` (~10.5083 for paper parameters `tau_r = 2 ms, tau_m = 20 ms`), yields unphysical negative firing rates for all `1 < z < z*` (e.g., `-84.30 Hz` vs `+63.04 Hz` at `z = 2`), and exceeds the refractory maximum `1/tau_r = 500 Hz` for all `z > z*`; (2) **Auto-Encoder Loss Equivalence & Fast-Timescale Error Feedback (`L297, L397, L404-L410, L624-L637`)**: prove the exact diagonal/off-diagonal decomposition of compressive loss `L'` showing `L' = c * L` whenever `E^T E = c I`, exact equivalence of the momentary fixed point `y^dagger = (k/(k+1)) y* + (1/(k+1)) drive`, uniform tracking error bound `|y^dagger - y*| <= (B1 + Mx)/(k(1+xi) + 1)` under noisy decoder overlap `xi > -1`, and strict negative definiteness of the fast-timescale Jacobian `J = -(k+1)I + A` (`v^T J v <= -((k+1) - N B2) ||v||^2 < 0`, forcing all real eigenvalues `lambda <= -(k+1) + N B2 < 0`) when `k + 1 > N B2`; (3) **FOLLOW Lyapunov Function & Global Uniform Stability (`L647-L703`)**: prove positive definiteness, sharp sandwich `||z||^2/(2 cMax) <= V <= ||z||^2/(2 cMin)`, verbatim L669/L671 strict radial-unboundedness and decrescence bounds away from `0`, exact derivative `dV/dt = -((k+1)/tau_s) sum_i eTilde_i^2 <= 0` along differentiable FOLLOW trajectories (canceling both recurrent `psi_{ij}` and feedforward `phi_{il}` weight-error cross terms), monotonicity `V(t) <= V(s)`, and uniform global state-norm stability `||z(t)||^2 <= (cMax/cMin) ||z(0)||^2`; (4) **First-Principles Barbalat Convergence & L722/L731 Missing-`tau_s` Erratum (`L699, L722-L741`)**: prove existence of `V_inf = lim_{t->oo} V(t) in [0, V(0)]`, exact FTC energy identity `sum_i int_0^T eTilde_i(s)^2 ds = (tau_s/(k+1))(V(0) - V(T)) -> (tau_s/(k+1))(V(0) - V_inf)`, first-principles L2 Barbalat lemma establishing `eTilde_i(t) -> 0` as `t -> oo` for every neuron under bounded weights and spike traces, and formally refute the verbatim L722/L731 erratum dropping `tau_s` (overestimating the L2 integral by `1/tau_s = 50x` at `tau_s = 0.02 s`, confirmed by RK4 simulation); (5) **Supplementary SGD L833 Sign Erratum & Benchmark System Invariants (`L448-L532, L809-L835`)**: prove that the verbatim L833 SGD rule `dw_{ji}/dt = -eta eps_j a_i` produces strict gradient ascent `dL_rec/dt = +2 eta sum (eps_j a_i)^2 >= 0` opposite to L825 descent `-2 eta sum (eps_j a_i)^2 <= 0`, prove exact shifted-Lorenz conjugacy (`x3_tilde = x3 - 28`), and prove global positive definiteness of the two-link planar arm inertia matrix `M(theta_2)`, exact Coriolis zero-work passivity `1/2 omega^T M_dot omega = omega^T C`, exact mechanical energy balance `dE/dt = omega^T tau - omega^T B omega` with `omega^T B omega >= 0`, and piecewise-linear torque-limiter bounds `0 <= sigma_tilde <= 1`, `|tau_eff| <= |u|`, `u * tau_eff >= 0`.",
+  "equations": [
+    "a_true(z) = 1 / (tau_r - tau_m ln(1 - 1/z))  !=  a_printed_L388(z) = 1 / (tau_r + tau_m ln(1 - 1/z))   [pole z* = 1/(1 - exp(-tau_r/tau_m)) ~= 10.5083; negative for 1 < z < z*]   (L360, L388)",
+    "V(eTilde, psi, phi) = 1/2 sum eTilde_i^2 + 1/(2 eta1) sum psi_ij^2 + 1/(2 eta2) sum phi_il^2;   dV/dt = -((k+1)/tau_s) sum eTilde_i^2 <= 0   (L661, L696-L699)",
+    "sum_i int_0^oo eTilde_i(s)^2 ds = (tau_s / (k+1)) (V(0) - V_inf)  !=  L731 printed (1/(k+1))(V(0) - V_inf)   [50x overestimate at tau_s = 0.02 s];   eTilde_i(t) -> 0   (L699, L722-L741)",
+    "L833 printed dw_ji/dt = -eta eps_j a_i  ==>  dL_rec/dt = +2 eta sum (eps_j a_i)^2 >= 0 (ascent) vs L825 descent;   dE_arm/dt = omega^T tau - omega^T B omega   (L483-L532, L825-L835)"
+  ],
+  "open_question": "Establishing rigorous non-asymptotic convergence guarantees and parameter-drift bounds for FOLLOW learning in non-realizable finite-size spiking networks with shot noise, finite auto-encoder approximation error, Dale's law sign constraints, and slower error filter kappa^epsilon without requiring ideal realizability or a priori weight boundedness remains open.",
+  "open_question_ko": "이상적 실현 가능성이나 사전 가중치 유계성 가정 없이, 유한 크기 스파이킹 신경망의 샷 노이즈, 오토인코더 근사 오차, Dale의 법칙 부호 제약 및 느린 오차 필터 κ^ε 하에서 FOLLOW 학습의 비점근적 수렴과 가중치 드리프트 한계를 엄밀히 증명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 FOLLOW stability, first-principles Barbalat convergence, auto-encoder/fast-Jacobian, two-link arm passivity, and 3 verbatim published errata audit theorems (`L388`, `L722/L731`, `L833`, plus `nonvacuous`) in Lean 4.33.1 and SymPy+NumPy RK4 simulation (`3b3fa431d5bc`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/SpikingRNNStableLocalLearning.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/SpikingRNNStableLocalLearning.lean"
+    ],
+    "certificate_script": "certificates/predicting-non-linear-dynamics-stable-170206463/verify.py",
+    "certificate_json": "certificates/predicting-non-linear-dynamics-stable-170206463/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "FOLLOW local learning Lyapunov stability, Barbalat convergence, benchmark invariants, and verbatim audit of 3 published errata (L388, L722/L731, L833)",
+      "label_ko": "FOLLOW 국소학습 리아푸노프 안정성, Barbălat 수렴, 벤치마크 불변량 및 출판 오식 3건(L388, L722/L731, L833) 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 FOLLOW stability, Barbalat convergence, auto-encoder/fast-Jacobian, two-link arm passivity, and verbatim published errata theorems from arXiv:1702.06463 / eLife 6:e28295 are formally proved in Lean 4 and certified symbolically plus via RK4 simulation; non-realizable finite-N spiking convergence with shot noise and Dale's law remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of LIF rate & L388 erratum, auto-encoder & fast Jacobian, FOLLOW Lyapunov stability, first-principles Barbalat convergence & L722/L731 erratum, and SGD L833 erratum + Lorenz/arm invariants (5 solution_* theorems + nonvacuous)",
+      "label_ko": "LIF 발화율·L388 오식, 오토인코더·고속 야코비안, FOLLOW 리아푸노프 안정성, Barbălat 수렴·L722/L731 오식, SGD L833 오식 및 Lorenz·2링크 팔 불변량 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/SpikingRNNStableLocalLearning.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy symbolic and NumPy RK4 ODE verification of all 5 theorems and 3 verbatim published errata (L388 pole/negative rate, L731 50x overestimate, L833 gradient ascent)",
+      "label_ko": "5개 정리 및 출판 오식 3건(L388 극점·음수 발화율, L731 50배 과대추정, L833 경사상승) SymPy 기호 및 NumPy RK4 수치 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/predicting-non-linear-dynamics-stable-170206463/verify.py",
+      "note": "Reproducible SymPy + NumPy RK4 certificate (5/5 suites passed, sha256 prefix 3b3fa431d5bc)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-asymptotic convergence and drift control in non-realizable finite-N spiking FOLLOW networks with shot noise and Dale's law",
+      "label_ko": "비실현 가능 유한 크기 스파이킹 FOLLOW 신경망의 샷 노이즈·Dale 법칙 하 비점근적 수렴 및 가중치 드리프트 제어",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open spiking-network adaptive control problem from Gilra and Gerstner (2017)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "arxiv",
+    "upstream_id": "arXiv:1702.06463",
+    "upstream_url": "https://arxiv.org/abs/1702.06463",
+    "note": "Original BioProblems formalization and verbatim audit of Aditya Gilra and Wulfram Gerstner (2017, eLife 6:e28295, DOI:10.7554/eLife.28295, arXiv:1702.06463, OpenAlex cites=108, FWCI=4.16, Crossref cites=85); proves exponential synaptic filter normalization, auto-encoder compressive/expansive loss equivalence, high-gain fast-timescale fixed point and Jacobian stability, FOLLOW Lyapunov stability, first-principles Barbalat asymptotic error convergence eTilde_i(t) -> 0, shifted Lorenz conjugacy, and two-link planar arm positive-definite inertia and mechanical energy balance, while formally auditing three verbatim published errata: (i) L388 static LIF rate prints 1/(tau_r + tau_m ln(1 - 1/z)) instead of 1/(tau_r - tau_m ln(1 - 1/z)), producing a pole at z* = 1/(1 - exp(-tau_r/tau_m)) (~10.5083), negative rates on (1, z*), and refractory-cap violations above z*; (ii) L722 and L731 drop the tau_s factor from dV/dt and the Barbalat L2 integral, overestimating sum int eTilde_i^2 dt by 1/tau_s = 50x at tau_s = 0.02 s; and (iii) L833 flips the Supplementary SGD sign to -eta, turning gradient descent (L825) into strict gradient ascent."
+  },
+  "created_at": "2026-12-29",
+  "updated_at": "2026-12-29"
+}

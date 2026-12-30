@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "L388_pole_z_star": 10.508332,
+      "name": "lif_rate_synaptic_filter_and_L388_erratum",
+      "passed": true,
+      "refractory_cap_Hz": 500.0,
+      "synaptic_kernel_integral": 1,
+      "z_20_rate_printed_L388_Hz": 1026.5527,
+      "z_20_rate_true_Hz": 330.4839,
+      "z_2_rate_printed_L388_Hz": -84.2961,
+      "z_2_rate_true_Hz": 63.04
+    },
+    {
+      "fixed_point_residual": 0,
+      "jacobian_bound": -4.0,
+      "jacobian_max_sym_eig": -5.313785,
+      "loss_decomposition_residual": 0,
+      "name": "autoencoder_equivalence_fast_fixed_point_and_jacobian",
+      "passed": true
+    },
+    {
+      "dV_dt_formula": "-(k + 1)/tau_s * sum_i eTilde_i^2",
+      "dV_dt_residual": 0,
+      "name": "lyapunov_function_exact_follow_derivative",
+      "passed": true
+    },
+    {
+      "V_monotone_nonincreasing": true,
+      "final_error_norm": 0.001174,
+      "name": "barbalat_convergence_and_L731_missing_tau_s_erratum",
+      "passed": true,
+      "printed_L731_integral": 0.046823,
+      "printed_L731_overestimate_factor": 50.0,
+      "relative_error_vs_true": 0.0,
+      "simulated_L2_integral": 0.000936,
+      "true_formula_L2_integral": 0.000936
+    },
+    {
+      "arm_Li2006_min_det_M": 0.007523,
+      "arm_coriolis_work_residual": 0,
+      "arm_gravity_gradient_residual": 0,
+      "lorenz_conjugacy_residual": 0,
+      "lorenz_divergence": "-41/3",
+      "name": "sgd_L833_erratum_lorenz_and_twolink_arm_passivity",
+      "passed": true,
+      "sgd_L825_dL_dt": "-2 * eta * sum (eps_j * a_i)^2 <= 0",
+      "sgd_L833_printed_dL_dt": "+2 * eta * sum (eps_j * a_i)^2 >= 0 (ascent erratum)"
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_rk4_verification",
+  "problem_id": "predicting-non-linear-dynamics-stable-170206463",
+  "sha256": "3b3fa431d5bc33b6d1f6fe251e8a9de86c956856e72316dddccde922c7971a0b",
+  "source_ref": "arXiv:1702.06463 / eLife 6:e28295 (Gilra & Gerstner, 2017)",
+  "summary": "Verified exponential synaptic kernel, exact LIF firing rate, compressive-vs-expansive auto-encoder loss equivalence, fast-timescale tracking and Jacobian stability, FOLLOW Lyapunov stability dV/dt = -(k+1)/tau_s * sum eTilde_i^2 <= 0, Barbalat convergence eTilde_i(t) -> 0 via RK4 simulation, shifted Lorenz conjugacy, and two-link planar arm passivity, while formally auditing 3 verbatim published errata: (1) L388 static LIF rate sign error yielding negative rates below z* = 10.5083 and violating the 500 Hz refractory cap above z*; (2) L722/L731 missing tau_s factor in dV/dt and the L2 integral (50x overestimate at tau_s = 0.02 s); (3) L833 Supplementary SGD sign error flipping descent into strict gradient ascent.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}
