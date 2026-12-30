@@ -1,0 +1,104 @@
+{
+  "id": "stability-through-plasticity-finding-pnas2500077122",
+  "title": "Stability through plasticity: Finding robust memories through representational drift",
+  "title_ko": "[뇌과학·표상 표류·오식 감사] Natrajan-Fitzgerald 2층 유계-ReLU 기억 네트워크(PNAS 122:e2500077122, PMC12625983): η-좌표 해공간 다양체·제한확산 불변성 및 최대 임계클램핑 τ*, 무간섭 할당·직교입력 붕괴 정리, 고차원 구 부피집중 및 k-관여 층 열역학적 감수율 dE_R[k]/dR = -Var_R(k)/R, 학습가능성-강건성 보존법칙·동적 해소 및 Eq.[10]·i186-i187·i154-i156·Eq.[1] 출판 오식 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 74,
+  "source": {
+    "citation": "Maanasa Natrajan & James E. Fitzgerald (2025), Stability through plasticity: Finding robust memories through representational drift, Proceedings of the National Academy of Sciences of the United States of America 122:e2500077122",
+    "authors": [
+      "Maanasa Natrajan",
+      "James E. Fitzgerald"
+    ],
+    "year": 2025,
+    "doi": "10.1073/pnas.2500077122",
+    "arxiv": null,
+    "url": "https://doi.org/10.1073/pnas.2500077122",
+    "target_ref": "PNAS 122:e2500077122 · PMID:41201824 · PMC12625983 · Clipped-ReLU two-layer memory network (Eqs. [1]-[3], bias dim erratum after Eq. [1]), eta = U X_ext basis & restricted manifold diffusion with maximal tau* clamping (Eqs. [4]-[7], Fig. 3, inline i154-i156 & i186-i187 errata), Allocation & zero-interference continual learning vs. U-space GD (Eqs. [8]-[10], Fig. 4, Eq. [10] & i296 erratum), Entropic volume concentration & sparsity bias (Fig. 2B, Fig. 5-6, SI Appendix 2A-B), Robustness-learnability trade-off & allocation+drift resolution (Fig. 2C-F, Fig. 6D-E, Fig. 7, SI Appendix 2C)"
+  },
+  "biological_context": "Memories are believed to be stored in synaptic weights and retrieved by reactivating neural ensembles, yet neural representations in regions such as hippocampal CA1, visual, somatosensory, and piriform cortex continuously evolve over time without apparent learning or forgetting—a phenomenon known as representational drift. Natrajan and Fitzgerald (2025, PNAS 122:e2500077122, PMC12625983) modeled representational drift as bounded diffusion inside the nonlinear synaptic-weight solution manifold of a two-layer clipped-threshold-linear network, demonstrating that random drift entropically uncovers sparsely engaged, perturbation-robust memories that gradient-based learning struggles to find, and that pairing drift with targeted neural allocation dynamically resolves the learnability-robustness trade-off in continual learning.",
+  "biological_context_ko": "기억은 시냅스 가중치에 저장되고 신경 집단의 재활성화로 인출된다고 여겨지지만, 해마 CA1 및 시각·체성감각·이상피질 등 여러 뇌 영역에서는 학습이나 망각 없이도 신경 표상이 시간에 따라 계속 변하는 표상 표류(representational drift)가 관측됩니다. Natrajan과 Fitzgerald(2025, PNAS 122:e2500077122, PMC12625983)는 2층 절단-임계선형(clipped-ReLU) 신경망의 비선형 시냅스 해공간 다양체 내부의 유계 확산으로 표상 표류를 정식화하여, 무작위 표류가 엔트로피적 이유로 희소 관여·섭동 강건 기억을 자연스레 탐색하며, 이를 표적 신경 할당(allocation)과 결합함으로써 지속학습의 학습가능성-강건성 상충관계를 동적으로 해소함을 보였습니다.",
+  "mathematical_statement": "For the two-layer clipped-threshold-linear memory network `z = W Phi_alpha(U x + b)` and solution-space drift framework of Natrajan and Fitzgerald (2025, PNAS 122:e2500077122, PMC12625983): (1) **Eta-Basis Transformation, Restricted Drift Invariance, Maximal Clamping & Dimension Conservation (`Eqs. [1]-[7], Fig. 3`)**: prove exact equivalence `Phi_alpha(v) = min(max(v, 0), alpha)`, monotonicity, and 1-Lipschitzness; exact bijection `U <-> eta = U X_ext` reducing `Z = W Phi_alpha(U X + B)` to `Z_{i,mu} = sum_j W_{i,j} Phi_alpha(eta_{j,mu} + b_j)`; exact global readout invariance under all four branches of restricted manifold drift (`Eq. [7]` with corrected `ker(W^mu)` invariance); exact closed-form maximal threshold-clamping step `tau*(v, d) in [0, 1]` keeping all engaged neurons in `[0, alpha]` and inside `ker(W^mu)` while attaining exact boundary contact (`0` or `alpha`) and strict crossing for every `t > tau*` whenever `tau* < 1`; and exact local solution-manifold dimension conservation `N_y(N_x - P) + sum_mu (|I^mu| + |S^mu| + |E^mu| - N_z) = N_y N_x - P N_z` contrasted with the `+N_z` dimensional jump at discrete all-disengaged readouts; (2) **Targeted Allocation, Zero-Interference Continual Learning & Orthogonal-Input Collapse (`Eqs. [8]-[10], Fig. 4, Fig. 7`)**: prove exact zero cross-memory interference (`(U' X)_{j,mu} = (U X)_{j,mu}`, identical readout for all `mu != nu`) when modifying column `nu` in `eta`-coordinates and mapping back via `U' = eta' X_ext^{-1}`; prove disengaged local-optimum trapping (`etaGradStep = id`) versus center-allocated (`alpha/2`) exact geometric residual contraction `J_1 = (1 - 2 lambda S_W) J_0` and one-step convergence at `lambda = 1/(2 S_W)`; derive exact physical `U`-space cross-memory interference `Delta eta_{i,mu}^{(U)} = -2 lambda J_nu w_i Phi'_alpha(eta_{i,nu}) <x_nu, x_mu>` (`Eq. [9]`), proving the orthogonal-input collapse theorem (`<x_nu, x_mu> = 0 =>` zero interference and exact equivalence to rescaled `eta`-gradient descent), plus the explicit Fig. 4 dense-vs-sparse perturbation witness (`2|delta|` vs `|delta|`); (3) **Verbatim Audit of Published Errata (`Eq. [10], i186-i187, i154-i156, Eq. [1]`)**: (A) prove via Mathlib `HasDerivAt` that verbatim Display Eq. `[10]` (`id='eqn10'`, plus companion `i296` after Eq. `[9]`) erroneously equates `d J_2 / d eta_{i,2}` with `2 J_2 w_i Phi'_{eta_{i,2}}` (missing the square on `J_2`, discrepancy `(2 J_2 - 1) w_i`), refuted at Fig. 4's allocated point (`12` vs `1`), solution point (`0` vs `1`), and chain-rule-plugged sign-reversal point `(1/2, 1/2)` (increasing squared loss from `1` to `9/4` vs exact descent to `9/16`); (B) prove that verbatim inline `i186`-`i187` places a spurious neuron index `i` on mode amplitude `delta eta_{i,mu}^{E,j}`, breaking `ker(W^mu)` invariance (`Delta z = 1/sqrt(2) > 0` and variance factor `1 > 0` vs exact `0` on Fig. 4); (C) prove that inline `i154`-`i156` (`sigma_{s,mu}`) achieves exact per-mode norm variance `sigma^2`, trace conservation `sum_j Var(delta U_{i,j}) = N_x sigma^2`, and entrywise isotropy for orthogonal `X_ext`, while refuting literal entrywise equal variance on Fig. 4's `X^{-1}` (`13/10 sigma^2` vs `7/10 sigma^2`), alongside the Eq. `[1]` text erratum labeling bias `b` as an `N_x`-vector rather than `N_y`-vector; (4) **Entropic Volume Concentration & Sparsity Bias (`Fig. 2B, Fig. 6A-B, SI Appendix 2A-B`)**: prove via `intervalIntegral` the exact `n`-ball radial CDF `(r/R)^n` and moments `E[||u||] = n/(n+1) R`, `E[||u||^2] = n/(n+2) R^2`, exponential shell concentration `(1 - eps)^n <= exp(-eps n)` (with `N_x = 15` outer 10%-shell mass `> 0.79`), exact 2-neuron Euclidean-disk sparse-vs-dense crossover `R_* = sqrt(3/2) z`, and general `N_y`-neuron `k`-engaged stratum volume `V(N_y, k; R, z) = C(N_y, k) sqrt(k) / (k-1)! z^{k-1} R^{N_y - k}` with exact large-`R` sparsity dominance (`R > (N_y - 1)/sqrt(2) z`), small-`R` density reversal, and thermodynamic susceptibility identity `d/dR E_R[k] = -Var_R(k) / R < 0` establishing strict decrease of expected engagement in `R`; (5) **Analytical Learnability-Robustness Trade-Off & Dynamic Resolution (`Fig. 2C-F, Fig. 5F, Fig. 6D-E, Fig. 7, SI Appendix 2C`)**: prove exact small-perturbation readout error `Delta z = sum_{j in E} w_j Delta v_j`, global finite-perturbation subthreshold/suprathreshold margin bound `|Phi_alpha(v + dv) - Phi_alpha(v)| <= max(|dv| - delta, 0)`, exact normalized RMS drift-robustness gain `1 - sqrt(f_post / f_pre)`, exact static conservation invariant `sigma_U^2 L(E) = 4 J^2 V(E)` precluding simultaneous static optimality, and exact two-stage dynamic resolution via allocation + drift in `eta`-coordinates.",
+  "equations": [
+    "Z = W Phi_alpha(U X + B) = W Phi_alpha(eta_{:,1:P} + B),  eta = U X_ext,  U = eta X_ext^{-1},  d_sol = N_y N_x - P N_z   (Eqs. [1]-[7])",
+    "Delta eta_{i,mu}^{(U)} = -2 lambda J_nu w_i Phi'_alpha(eta_{i,nu}) <x_nu, x_mu>;  eta-allocation/GD => Delta Z_mu = 0 (mu != nu)   (Eqs. [8]-[10])",
+    "Errata audit: Eq.[10] prints dJ_2/d eta_{i,2} = 2 J_2 w_i Phi' (exact w_i Phi', 12 vs 1; chain-rule loss 9/4 vs 9/16); i186-i187 spurious index i gives Delta z = 1/sqrt(2); i156 Fig.4 entry vars 13/10 vs 7/10 sigma^2; Eq.[1] text b in R^{N_x} vs R^{N_y}",
+    "V(N_y, k; R, z) = C(N_y, k) sqrt(k)/(k-1)! z^{k-1} R^{N_y - k},  dE_R[k]/dR = -Var_R(k)/R < 0;  sigma_U^2 L(E) = 4 J^2 V(E),  |Phi_alpha(v+dv)-Phi_alpha(v)| <= max(|dv|-delta, 0)"
+  ],
+  "open_question": "Extending the exact solution-manifold characterization, entropic volume-ratio asymptotics, and biologically plausible local plasticity approximations to the over-capacity regime (P > N_x), nonzero readout error tolerances, multi-layer/plastic readout weights, and experimentally observed nonlinear stable manifolds remains open.",
+  "open_question_ko": "기억 용량 초과 영역(P > N_x), 비영(nonzero) 판독 오차 허용 해공간, 다층·가소적 판독 가중치, 그리고 실험적으로 관측되는 비선형 안정 다양체로 정확한 해공간 다양체 정식화·엔트로피 부피비 점근해석 및 생물학적으로 타당한 국소 가소성 근사를 확장하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 solution-manifold invariance, zero-interference allocation, published errata audit (Eq. [10], i186-i187, i154-i156), entropic volume concentration and susceptibility, and learnability-robustness trade-off/resolution theorems (`nonvacuous`) in Lean 4.33.1 and SymPy+NumPy manifold simulations (`865bae1f03ab`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/RepresentationalDriftRobustMemory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/RepresentationalDriftRobustMemory.lean"
+    ],
+    "certificate_script": "certificates/stability-through-plasticity-finding-pnas2500077122/verify.py",
+    "certificate_json": "certificates/stability-through-plasticity-finding-pnas2500077122/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Solution-space manifold geometry, zero-interference eta-allocation, entropic sparsity bias, learnability-robustness trade-off & dynamic resolution, and verbatim errata audit of Natrajan & Fitzgerald (2025, PNAS)",
+      "label_ko": "Natrajan-Fitzgerald(2025, PNAS) 2층 유계-ReLU 기억망의 해공간 다양체 기하학, 무간섭 η-할당, 엔트로피 희소성 편향, 학습가능성-강건성 상충·동적 해소 및 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical and verbatim errata-audit theorems for the P <= N_x exact-readout linear-decoder regime of PNAS 122:e2500077122 are machine-proved in Lean 4 and verified via SymPy+NumPy; over-capacity (P > N_x), nonzero-error manifolds, and biologically local allocation/nonlinear readouts remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of eta-basis restricted drift & maximal tau* clamping, zero-interference allocation & orthogonal-input collapse, verbatim Eq.[10]/i186-i187/i154-i156 errata audit, n-ball/stratum entropic susceptibility dE_R[k]/dR = -Var_R(k)/R, and learnability-robustness trade-off & dynamic resolution (5 solution_* theorems + nonvacuous)",
+      "label_ko": "η-기저 제한확산·최대 τ* 클램핑, 무간섭 할당·직교입력 붕괴, Eq.[10]·i186-i187·i154-i156 오식 감사, 고차원 구·층 엔트로피 감수율 및 학습가능성-강건성 상충·동적 해소 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/RepresentationalDriftRobustMemory.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of 25-step restricted manifold drift (Nx=15, Ny=12, P=8, 34 tau* clamping hits), zero-interference allocation & orthogonal collapse, Eq.[10]/i186-i187/i154-i156 errata counterexamples, Ny=2..12 thermodynamic susceptibility, and 40,000-trial perturbation MSE & margin bound",
+      "label_ko": "25단계 제한 다양체 확산(Nx=15, Ny=12, P=8, 34회 τ* 클램핑), 무간섭 할당·직교 붕괴, Eq.[10]·i186-i187·i154-i156 오식 반례, Ny=2..12 열역학적 감수율 및 40,000회 섭동 MSE·마진 한계 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stability-through-plasticity-finding-pnas2500077122/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 865bae1f03ab)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Over-capacity (P > N_x) solution-manifold volume/dimensionality, nonzero-error drift manifolds, and biologically local synaptic/excitability implementations of interference-free allocation with nonlinear readouts",
+      "label_ko": "기억 용량 초과(P > N_x) 해공간 부피·차원, 비영 오차 표류 다양체 및 비선형 판독 하의 생물학적 국소 무간섭 할당 메커니즘 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open theoretical neuroscience problem explicitly highlighted in the Discussion of Natrajan & Fitzgerald (2025, PNAS)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1073/pnas.2500077122",
+    "upstream_url": "https://doi.org/10.1073/pnas.2500077122",
+    "note": "Formalized from primary PNAS full-text XML (PMC12625983, PMID:41201824, Natrajan & Fitzgerald 2025); machine-proves all 5 solution-space, allocation/continual-learning, verbatim errata audit (Display Eq. [10] missing square on J_2, inline i186-i187 spurious neuron index i breaking ker W^mu, inline i154-i156 trace vs. entrywise isotropy, Eq. [1] text bias dimension N_x vs. N_y), entropic volume concentration and thermodynamic susceptibility dE_R[k]/dR = -Var_R(k)/R < 0, and learnability-robustness trade-off/resolution theorems in Lean 4 + SymPy+NumPy."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-30"
+}

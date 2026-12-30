@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "max_readout_drift_25_steps": 5.196e-14,
+      "methods_network_dims": {
+        "Nx": 15,
+        "Ny": 12,
+        "Nz": 1,
+        "P": 8,
+        "d_sol": 172
+      },
+      "name": "eta_basis_restricted_drift_and_tau_clamping",
+      "passed": true,
+      "threshold_clamping_hits": 34
+    },
+    {
+      "fig4_dot_x1_x2": "-3/2",
+      "max_eta_allocation_interference": 3.553e-14,
+      "max_orthogonal_U_GD_interference": 6.939e-18,
+      "name": "allocation_zero_interference_and_orthogonal_collapse",
+      "orthogonal_eta_equivalence_err": 1.388e-17,
+      "passed": true
+    },
+    {
+      "eqn10_alloc_exact_vs_printed": [
+        1,
+        12
+      ],
+      "eqn10_chain_sign_reversal_loss_exact_vs_plugged": [
+        "9/16",
+        "9/4"
+      ],
+      "eqn10_sol_exact_vs_printed": [
+        1,
+        0
+      ],
+      "eqn1_text_bias_dim_erratum": "printed N_x-vector, required N_y-vector (e.g. N_x=15 vs N_y=12)",
+      "i156_fig4_entry_vars_over_sigma2": [
+        "13/10",
+        "7/10"
+      ],
+      "i156_trace_sum_over_sigma2": 2,
+      "i186_iid_readout_var_factor": 1,
+      "i186_readout_violation_exact_vs_printed": [
+        "0",
+        "1/sqrt(2)"
+      ],
+      "name": "published_errata_audit_eqn10_i186_i156",
+      "passed": true
+    },
+    {
+      "ball_Nx15_E_norm_over_Umax": "15/16",
+      "ball_Nx15_outer_10pct_shell_mass": 0.794109,
+      "disk_2neuron_crossover_R_over_z": "sqrt(3/2)",
+      "name": "entropic_volume_concentration_and_sparsity_bias",
+      "passed": true,
+      "thermo_susceptibility_dEk_dR_eq_neg_Vark_over_R": {
+        "Ny_12": {
+          "E_frac_R1": 0.28966,
+          "E_frac_R5": 0.16381,
+          "E_frac_R50": 0.09542
+        },
+        "Ny_2": {
+          "E_frac_R1": 0.70711,
+          "E_frac_R5": 0.56195,
+          "E_frac_R50": 0.50697
+        },
+        "Ny_3": {
+          "E_frac_R1": 0.57894,
+          "E_frac_R5": 0.41212,
+          "E_frac_R50": 0.34258
+        },
+        "Ny_4": {
+          "E_frac_R1": 0.50201,
+          "E_frac_R5": 0.33488,
+          "E_frac_R50": 0.26034
+        },
+        "Ny_6": {
+          "E_frac_R1": 0.41009,
+          "E_frac_R5": 0.254,
+          "E_frac_R50": 0.17802
+        }
+      }
+    },
+    {
+      "global_margin_bound_max_excess": 0.0,
+      "mc_mse_dense_emp_vs_theory": [
+        0.330355,
+        0.332183
+      ],
+      "mc_mse_sparse_emp_vs_theory": [
+        0.104432,
+        0.103702
+      ],
+      "name": "robustness_learnability_tradeoff_and_resolution",
+      "passed": true,
+      "tradeoff_invariant": "sigma_U^2 * L(E) = 4 * J^2 * V(E)"
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_manifold_drift_simulation",
+  "problem_id": "stability-through-plasticity-finding-pnas2500077122",
+  "sha256": "865bae1f03ab3e702fa91e8a00fe37de5b50cd4b47167f6989e994bc47b10d7e",
+  "source_ref": "PNAS 122:e2500077122 / PMID:41201824 / PMC12625983 (Natrajan & Fitzgerald, 2025)",
+  "summary": "Verified the two-layer bounded-ReLU memory network and eta = U X_ext solution manifold (Eqs. [1]-[7]), exact readout invariance under restricted manifold diffusion with maximal threshold-clamping rescaling tau* and local dimension conservation N_y N_x - P N_z, targeted allocation and zero-interference continual learning in eta-coordinates vs. physical U-space interference (Eq. [9]) and orthogonal-input collapse, entropic volume concentration in the N_x-ball and general N_y-neuron k-engaged stratum thermodynamic susceptibility dE_R[k]/dR = -Var_R(k)/R < 0, exact analytical learnability-robustness conservation sigma_U^2 L(E) = 4 J^2 V(E) with global subthreshold margin bound and dynamic allocation+drift resolution, and audited published errata in Display Eq. [10] (id='eqn10', missing square on J_2 in dJ_2/d eta_{i,2}), inline engaged drift (id='i186'-'i187', spurious neuron index i breaking ker W^mu), inline variance scaling (id='i154'-'i156', trace vs. entrywise isotropy on Fig. 4 matrix), and Eq. [1] bias-vector dimension (N_x vs. N_y).",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

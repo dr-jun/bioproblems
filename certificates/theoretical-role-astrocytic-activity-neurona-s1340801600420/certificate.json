@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "greens_fn_residuals": [
+        0,
+        0
+      ],
+      "jacobian_det_identity_residual": 0,
+      "jacobian_trace_formula": "-(4*a + 2*b)",
+      "jacobian_trace_table1": -500.0,
+      "name": "nmm_reduction_and_6d_jacobian_saddle_node",
+      "passed": true,
+      "table1_y_SN1_at_v1_0": 0.017554,
+      "table1_y_SN2_at_v1_0": 0.069863
+    },
+    {
+      "gaba_quadratic_residual": 0,
+      "glu_equilibrium_residual": 0,
+      "name": "astrocytic_compartment_equilibria_and_sect25_erratum",
+      "passed": true,
+      "table1_gaba_blowup_threshold_S_I": 4.309701,
+      "table1_glu_blowup_threshold_S_P": 3.078358,
+      "table1_glu_deficient_blowup_threshold_S_P": 0.307836,
+      "table1_high_S_I_45_Jgam_star": "402/55",
+      "table1_high_S_P_4_JG_star": "1072/165",
+      "table1_low_S_P_001_negative_Glu_star_uM": -0.36257,
+      "table1_sMax": 5.0,
+      "table1_unit_errata": [
+        "v_gamma printed as uM^-1 instead of uM",
+        "V_G^c and V_gamma^c printed as uM*s^-1 instead of s^-1"
+      ]
+    },
+    {
+      "df_dv2_formula": "a / A",
+      "discussion_textual_erratum": "Discussion states neurons tend to fire more when GABA uptake is slower, inverting Prop. 3.1 and Sect. 3",
+      "gaba_deficiency_delta_p_SNIC": 10.706282,
+      "gaba_deficiency_u_normal_vs_deficient_uM": [
+        13.041595,
+        26.34537
+      ],
+      "gaba_deficiency_v2_normal_vs_deficient_mV": [
+        0.192319,
+        0.540274
+      ],
+      "name": "prop31_gaba_affine_threshold_and_uptake_deficiency",
+      "passed": true,
+      "table1_slope_a_over_A": "400/13"
+    },
+    {
+      "bordered_hessian_cancellation_residual": 0,
+      "counterexNMM_exact_gyy_gvv_detH_p_pp": [
+        "-352/9",
+        "-8/3",
+        "-90112/243",
+        "8/33"
+      ],
+      "erratum_2A_dg_dv1_at_mu_eq_chi_X_1": 0,
+      "name": "prop41_critical_points_bordered_hessian_and_errata",
+      "passed": true,
+      "table1_chi_exact": "2079/200",
+      "table1_cusp_no_SN_at_v1_4": true,
+      "table1_mu_938254_v1starstar_SN1_local_min": {
+        "Psi_prime": 7939.33,
+        "g_vv": -50.4547,
+        "g_yy": -49531.75,
+        "p_SNIC_second_deriv": 8.0873,
+        "v1_star_star": 5.617719,
+        "y0": 0.045492
+      }
+    },
+    {
+      "erratum_2C_table1_y0_0155_h_08_vs_h_10": [
+        0.249981,
+        0.248955
+      ],
+      "fig8_regimes_verified": {
+        "1.7": "strictly_increasing",
+        "2.43": "interior_minimum",
+        "3.2": "strictly_decreasing"
+      },
+      "name": "glutamate_regime_trichotomy_and_h_monotonicity_erratum",
+      "passed": true,
+      "table1_I1_exact_noncircular": 1.830999,
+      "table1_I2_exact_noncircular": 3.16102,
+      "table1_mu_243_circular_I1_I2_at_y0_star": [
+        1.879074,
+        3.067278
+      ],
+      "table1_mu_243_v1_star": 0.515372
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_bifurcation_audit",
+  "problem_id": "theoretical-role-astrocytic-activity-neurona-s1340801600420",
+  "sha256": "bc7cae6cfdbb67ad3c9ecd358bde2129583f1cdc1849f9a7cfadc1927479cd31",
+  "source_ref": "Garnier, Vidal & Benali (2016), J. Math. Neurosci. 6:12 (DOI:10.1186/s13408-016-0042-0, PMC5177605)",
+  "summary": "Verified all 5 analytical and errata-audit theorems of Garnier, Vidal, and Benali (2016): (1) synaptic and glial Green functions, Jansen-Rit reduction, Eq. (7) equilibrium locus, and exact 6D NMM Jacobian determinant det(J6) = A^2 a^2 b^2 s_P df/dy0 with trace -(4a+2b); (2) sharp astrocytic Glu/GABA equilibrium existence, positivity, and stability criteria refuting the Sect. 2.5 unconditional-equilibrium claim on Table 1 (Glu blow-up above S_P = 3.078, negative equilibrium at S_P = 0.01, GABA blow-up above S_I = 4.310); (3) Prop. 3.1 exact affine SNIC shift p_SNIC = (a/A) v2 + q with Table 1 slope 400/13 and full GABA uptake deficiency monotonicity chain; (4) Prop. 4.1 critical quadratic Eq. (15)-(18), exact bordered-Hessian cancellation g_yy g_vv - g_vy^2 = Psi'(y0) g_vv, corrected proof for mu = chi and same-y0* SN1 pairing, and refutation of both boundary mu = chi zero-freeness and SN2/v1** local-maximum claims via both exact positive-rational counterexNMM (p_SNIC'' = 8/33 > 0) and Table 1 at mu = 9.38254; (5) exact unimodality of h(y0, v1) refuting Sect. 4's unconditional monotonicity claim at Table 1 y0 = 0.155, and non-circular branch-level three-regime trichotomy with exact thresholds I1_exact = 1.8310 and I2_exact = 3.1610.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

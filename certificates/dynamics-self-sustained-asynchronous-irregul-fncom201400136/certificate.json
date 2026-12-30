@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "Rm_k_max_mV_per_pA_at_20GOhm": 1.208888,
+      "int_PSP": "e * A * R_m * tau_syn",
+      "int_PSP_sq": "e^2 * A^2 * R_m^2 * tau_syn^2 * (2*tau_m + tau_syn) / (4*(tau_m + tau_syn)^2)",
+      "k_max": 0.06044442,
+      "name": "alpha_psp_kernel_ode_moments_and_table2c_erratum",
+      "ode_residual": 0,
+      "passed": true,
+      "quadrature_err_I1": 2.95e-09,
+      "quadrature_err_I2": 1.39e-17,
+      "t_star_ms": 2.756585,
+      "table2c_exact_A_range_pA": [
+        0.0827,
+        3.7224
+      ],
+      "table2c_inverted_printed_A_range_pA": [
+        0.1209,
+        5.44
+      ]
+    },
+    {
+      "Jc_fig1_r_max_half_inv_tau_ref_mV": 0.593176,
+      "Jc_fig5_r_inv_tau_ref_mV_matches_fig9": 0.640778,
+      "Jc_fig5_r_max_half_inv_tau_ref_mV": 0.824707,
+      "bistable_J1p5_stable_Hz": 41.6507,
+      "bistable_J1p5_unstable_Hz": 1.0365,
+      "eq21_derivative_residual": 0,
+      "name": "abeles_mean_field_transfer_eq21_and_saddle_node",
+      "passed": true,
+      "peak_condition": "mu(nu_*) = -V_thr"
+    },
+    {
+      "corrected_m_EW": "J",
+      "corrected_m_EW2": "J^2 * exp(s^2)",
+      "eq25_mgf_verified": true,
+      "fig8b_J0p5_s_crit_E_only": 1.43843,
+      "fig8b_J0p5_s_crit_both_EI": 0.90752,
+      "name": "lognormal_weight_heterogeneity_and_sec33_erratum",
+      "passed": true,
+      "printed_sec33_m_EW": "J * exp(-s^2 / 2)",
+      "printed_sec33_m_EW2": "J^2 (constant in s; zero variance growth)"
+    },
+    {
+      "eq29_exact_vs_printed_sum": 1,
+      "eq29_unnormalized_integral_factor": "sqrt(2*pi)*sigma",
+      "mills_ratio_lower_bound_ms": 10153.777,
+      "name": "stochastic_escape_lifetime_and_eq29_erratum",
+      "passed": true,
+      "witness_z3_tau0_15ms_P_exact": 0.0013499,
+      "witness_z3_tau0_15ms_P_printed": 0.9986501,
+      "witness_z3_tau0_15ms_T_exact_ms": 11111.95,
+      "witness_z3_tau0_15ms_T_printed_ms": 15.0203
+    },
+    {
+      "eq10_11_max_abs_corr": 1.0,
+      "eq22_binomial_N_checked": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "eq23_fig6d_N200_q02_alpha025": {
+        "var_bernoulli": 9.5,
+        "var_compound_poisson": 12.0,
+        "var_printed": 8.0,
+        "var_scaled": 2.0
+      },
+      "eq6_exact_vs_printed_Hz": [
+        50.0,
+        125000000000.0
+      ],
+      "eq6_inflation_factor": "N * M = 2500000000",
+      "name": "population_rate_count_variance_cv_corr_and_eq6_eq23_errata",
+      "passed": true
+    }
+  ],
+  "method": "sympy_symbolic_integration_and_numpy_bifurcation_audit",
+  "problem_id": "dynamics-self-sustained-asynchronous-irregul-fncom201400136",
+  "sha256": "0f70cacd06c3b91d9d1f56bce1391a9a41ce32240854c1e202bc5a4d01800019",
+  "source_ref": "Kriener et al. (2014), Front. Comput. Neurosci. 8:136 (DOI:10.3389/fncom.2014.00136, PMC4214205, PMID:25400575)",
+  "summary": "Verified the alpha-synapse LIF ODE solution and exact Campbell PSP moments (int PSP = e*A*R_m*tau_syn, int PSP^2 = e^2*A^2*R_m^2*tau_syn^2*(2*tau_m+tau_syn)/(4*(tau_m+tau_syn)^2)), the reduced two-state Abeles firing-rate transfer function, exact Eq. (21) derivative, unique non-monotonic maximum at mu(nu_*) = -V_thr, and saddle-node bifurcation structure, exact lognormal moment-generating identities and Jensen variance amplification (Eqs. 24-26), exact Gaussian escape-probability and Mill's ratio super-exponential lifetime lower bound (Eqs. 28-30), binomial moments, CV and correlation Cauchy-Schwarz bounds (Eqs. 8-11, 22), and audited five published errata: Table 2C inverted A(J) normalization [0.12, 5.44] vs [0.0827, 3.7224] pA, Section 3.3 inline m = log(W) - s^2 missing /2 (freezing E[W^2] = J^2), Eq. (29) sign + normalization error computing P(nu > lambda) and bounding lifetime below 2*tau_0 = 30 ms, Eq. (6) missing 1/(N*M) factor, and Eq. (23) Var[counts] missing a factor of r*Delta t.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

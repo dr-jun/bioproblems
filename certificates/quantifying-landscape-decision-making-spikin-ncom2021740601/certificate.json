@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "lambda_wta_fig2": "183/1700",
+      "max_nmda_slope_on_subthreshold_mV": -0.139949,
+      "name": "hebbian_connectivity_and_nmda_mg_block",
+      "nmda_peak_inward_V_star_mV": -26.9552,
+      "passed": true,
+      "tau_m_E_ms": 20,
+      "tau_m_I_ms": 10,
+      "w_minus_fig2": "1517/1700",
+      "w_minus_fig3": "751/850"
+    },
+    {
+      "integrating_factor_identities_verified": true,
+      "linear_AMPA_50Hz_peak": 1.000045,
+      "linear_GABA_50Hz_peak": 1.018657,
+      "name": "nmda_gating_invariance_and_kinetics",
+      "passed": true,
+      "rk2_100Hz_s_NMDA_max": 0.918729,
+      "wang2002_s_MF_at_50Hz": "5/6"
+    },
+    {
+      "RB1_saddle_derivative": 0,
+      "name": "fokker_planck_landscape_flux_and_onsager_machlup_action",
+      "om_action_splitting_formula": "pi * omega * R^2 / D",
+      "om_time_reversal_swap_verified": true,
+      "passed": true,
+      "rotational_J_dot_grad_U": 0,
+      "rotational_div_J_ss": 0
+    },
+    {
+      "closed_kirchhoff_max_err": 3.469446951953614e-18,
+      "closed_walk_steps": 2032,
+      "name": "discrete_trajectory_flux_kirchhoff_conservation",
+      "open_kirchhoff_max_err": 3.469446951953614e-18,
+      "open_walk_steps": 2000,
+      "passed": true,
+      "plaquette_circulation_at_t100": 0.04
+    },
+    {
+      "E6_kirchhoff_exact_div_at_dr2_1": "0",
+      "E6_kirchhoff_printed_div_at_dr2_1": "-1/2",
+      "E6_uniform_cross_product_distortion": "j1 * j2 * (dr2 - dr1)",
+      "M7_sigma_exact_vs_threshold_0.06pct": [
+        "1/200 (0.50%)",
+        "10x larger, > 8x threshold"
+      ],
+      "M7_sigma_printed_vs_threshold_0.06pct": [
+        "1/2000 (0.05%)",
+        "FALSE PASS < 0.06%"
+      ],
+      "M7_witness_grid_M": 100,
+      "name": "published_methods_errata_audit_M7_and_E6",
+      "passed": true
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_ode_lattice_verification",
+  "problem_id": "quantifying-landscape-decision-making-spikin-ncom2021740601",
+  "sha256": "13e6fdb639257955ed67935dd3f00fac355df7126e8ba07458fa91e7cb12d23a",
+  "source_ref": "Front. Comput. Neurosci. 15:740601 (Ye & Li, 2021; DOI:10.3389/fncom.2021.740601, PMC8581041)",
+  "summary": "Verified Wang (2002) Hebbian weight balance and exact 3x3/4x4 spectral mode hierarchy (0 < lambda_DU < lambda_WTA < 1 with inhibition decoupling), Jahr-Stevens Mg2+ NMDA block negative slope conductance across [-70, -50] mV and N-shaped peak near -27 mV, continuous-time integrating-factor proof of NMDA gating invariance s(t) in [0, 1) and saturating steady state (vs unbounded linear AMPA/GABA peaks > 1), Fokker-Planck force-flux decomposition with divergence-free curl flux, RB1 saddle cancellation (RB1 = U2 - U1 = ln(P1/P2)), Onsager-Machlup semicircular action splitting pi*omega*R^2/D, discrete lattice Trajectory Kirchhoff Conservation Law, and audited two published Section 4.2 Methods errata: inline formula M7 (sigma denominator (sum P^t)^2 vs sum (P_ij^t)^2, falsely passing 0.06% at 0.05% vs 0.50% exact) and Eq. (6) (E6 omitting 1/dr2, 1/dr1 on rectangular boxes, breaking continuum recovery and divergence-freeness: div = -1/2 vs 0).",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

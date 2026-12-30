@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "bulk_radius_rstar_cancellation_residual": 0,
+      "cycle_closure_residual": 0,
+      "name": "woo_roux_thermodynamic_cycle_invariance",
+      "passed": true,
+      "standard_state_scaling_residual": 0,
+      "table_1A_dG_bulk_at_300K_kcal_mol": -2.1462,
+      "table_1B_dG_bind_kcal_mol": -8.82,
+      "table_1B_net_conf_kcal_mol": 9.11,
+      "table_1B_net_orient_kcal_mol": 3.8
+    },
+    {
+      "eq5_gaussian_integral_residual": 0,
+      "eq5_table1B_bulk_13_23_boltzmann_ratio": 2.30221e-10,
+      "eq5_table1B_site_4_12_boltzmann_ratio": 0.0009968786,
+      "eq5_zero_restraint_printed_vs_exact": [
+        1,
+        0
+      ],
+      "eq8_frost_params_Theta0_52_79deg_printed_vs_exact_kcal": [
+        2.795317e-05,
+        6.2507
+      ],
+      "eq8_frost_params_Theta0_90deg_printed_vs_exact_kcal": [
+        3.509834e-05,
+        6.115
+      ],
+      "eq8_so3_haar_norm_zero_restraint_printed_vs_exact": [
+        1,
+        0
+      ],
+      "name": "published_errata_audit_eq5_and_eq8",
+      "passed": true
+    },
+    {
+      "S_star_gaussian_upper_bound_nm2": 0.191987,
+      "S_star_unrestrained_nm2": 153.938,
+      "Zo_bulk_gaussian_upper_bound": 3.514214e-05,
+      "angle_sweep": {
+        "deg_120.0": {
+          "S_star_nm2": 0.166058,
+          "Z_o_bulk": 3.039605e-05,
+          "dG_o_bulk_kcal_mol": 6.2008
+        },
+        "deg_30.0": {
+          "S_star_nm2": 0.095874,
+          "Z_o_bulk": 1.754917e-05,
+          "dG_o_bulk_kcal_mol": 6.5283
+        },
+        "deg_52.79": {
+          "S_star_nm2": 0.152712,
+          "Z_o_bulk": 2.795317e-05,
+          "dG_o_bulk_kcal_mol": 6.2507
+        },
+        "deg_90.0": {
+          "S_star_nm2": 0.191748,
+          "Z_o_bulk": 3.509834e-05,
+          "dG_o_bulk_kcal_mol": 6.115
+        }
+      },
+      "dGo_bulk_universal_lower_bound_kcal_mol": 6.1143,
+      "name": "bulk_angular_integrals_and_gaussian_bounds",
+      "passed": true
+    },
+    {
+      "bidirectional_antisymmetry_err": 4.440892098500626e-16,
+      "gibbs_bogoliubov_sandwich_kJ_mol": [
+        0.953729,
+        1.678844,
+        3.342722
+      ],
+      "name": "fep_zwanzig_gibbs_bogoliubov_and_ti_concavity",
+      "passed": true,
+      "ten_window_telescoping_err": 1.1102230246251565e-15,
+      "ti_first_deriv_residual": 0,
+      "ti_second_deriv_concavity_residual": 0
+    },
+    {
+      "N_pairs": 37,
+      "effective_per_pair_stiffness_kJ_mol_nm2": 21.6216,
+      "name": "drmsd_se3_invariance_and_error_propagation",
+      "pairwise_harmonic_decoupling_err": 3.552713678800501e-15,
+      "passed": true,
+      "se3_invariance_err": 1.1102230246251565e-16,
+      "table_1B_base_variance_exact": "9561/5000",
+      "table_1B_sigma_gauss_upper_lower": [
+        1.5499,
+        1.9678
+      ],
+      "table_1B_sigma_max_upper_lower": [
+        2.54,
+        3.24
+      ]
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_statistical_mechanics_verification",
+  "problem_id": "efficient-accurate-binding-free-01002prot26683",
+  "sha256": "ca537c4fc48b024168881b1787f2806233f3feea25ad3e78e23a64c832d65b88",
+  "source_ref": "Frost, Schwierz & Zacharias (2025), Proteins 93(8):1393-1408 (DOI:10.1002/prot.26683, PMC12260347)",
+  "summary": "Verified Woo-Roux thermodynamic cycle closure (Eq. 1), restraint/reference-angle gauge invariance, radial bulk reference r* Jacobian cancellation in I* S* (Eqs. 2-3), and Table 1B A\u03b29-40 accounting (-8.82 kcal/mol); audited two published display-equation errata \u2014 Eq. (5) (prot26683-disp-0005) and Eq. (8) (prot26683-disp-0008), both omitting -1/beta ln(.) \u2014 via exact Gaussian Lebesgue integration, SO(3) Haar normalization, and numerical quadrature at k_o1=1000, k_o2=500 kJ/(mol rad^2), T=300 K; verified 1D factorization and strict analytical Gaussian bounds on S* and Z_o^bulk; verified bidirectional FEP anti-symmetry, 10-window telescoping, Gibbs-Bogoliubov sandwich, and Thermodynamic Integration concavity d^2G/dlam^2 = -beta Var_lam(u) <= 0; and verified SE(3) invariance, metric axioms, pairwise decoupling of dRMSD (Eqs. 11-12), and Eq. (13) Gaussian vs max error propagation.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}
