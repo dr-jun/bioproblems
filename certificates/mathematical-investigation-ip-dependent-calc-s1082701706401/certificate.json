@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "coord_and_jpartial_residuals": [
+        0,
+        0,
+        0
+      ],
+      "gamma_invariance_max_diff": 0.0,
+      "name": "coordinate_equivalence_invariance_and_basal_equilibrium",
+      "passed": true,
+      "table1_basal_n2_c_cER_ctot": [
+        0.13612,
+        284.4138,
+        52.7527
+      ],
+      "table1_basal_n4_c_cER_ctot": [
+        0.086541,
+        196.7798,
+        36.4908
+      ],
+      "table1_universal_c_bracket": [
+        0.039579,
+        0.716865
+      ]
+    },
+    {
+      "fd7_block_triangular_residual": 0,
+      "fd7_omits_h3_hopf_window_n2": [
+        0.058,
+        0.0708
+      ],
+      "fd7_omits_h3_hopf_window_n4": [
+        0.0663,
+        0.0771
+      ],
+      "fd7_verbatim_maxRe_at_p_025": -0.041169,
+      "name": "jacobian_saddle_node_reduction_resting_stability_and_fd7_erratum",
+      "passed": true,
+      "similarity_and_det_residuals": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "complete_soc_block_cubic_and_hopf_erratum",
+      "passed": true,
+      "sect321_actual_degree": 3,
+      "sect321_table1_discriminant": 4267.71859375,
+      "sect321_table1_three_real_roots": [
+        -7.447798,
+        -0.883448,
+        0.039579
+      ],
+      "sect322_vSOC0_hopf_omega_rad_s": 0.158274,
+      "sect322_vSOC0_hopf_pH_uM": 13.056346,
+      "sect322_vSOC0_p20_limit_cycle_amp_uM": 0.80518,
+      "sect322_vSOC0_trace_at_p_100": 0.019158
+    },
+    {
+      "blocker_hopf_serca50_and_pmca0": {
+        "pmca_0pct": [
+          0.1572,
+          0.5116
+        ],
+        "serca_50pct": []
+      },
+      "fd12_basal_inflation_pct_c_and_cER": [
+        57.29,
+        44.53
+      ],
+      "name": "channel_blocker_comparative_statics_and_fd12_soc_hill_erratum",
+      "passed": true,
+      "sect333_hopf_n4_gamma_5_4054_1_20": {
+        "gamma_1.0": [
+          0.1693,
+          0.3722
+        ],
+        "gamma_20.0": [
+          0.1796,
+          0.3041
+        ],
+        "gamma_5.4054": [
+          0.1711,
+          0.3569
+        ]
+      },
+      "soc_hill_crossover_residual": 0,
+      "verbatim_fd12_n2_hopf_gamma_5_4054_and_20": {
+        "gamma_20.0": [],
+        "gamma_5.4054": [
+          0.1986,
+          0.2899
+        ]
+      },
+      "vin0_basal_pct_change_n4": -10.71,
+      "vin_plus300pct_hopf_n4_vs_n2": {
+        "n2": [],
+        "n4": [
+          0.1776,
+          0.3051
+        ]
+      }
+    },
+    {
+      "auc_integral_residuals": [
+        0,
+        0
+      ],
+      "equal_A_dRise_rRise_monotonicity": [
+        2.1147,
+        3.0547
+      ],
+      "fig3_auc_SP_MP_PL_uM_s": {
+        "MP_fig3B": 16.589,
+        "PL_fig3C": 17.2537,
+        "SP_fig3A": 7.3737
+      },
+      "name": "ip3_waveform_continuity_unimodality_auc_and_table1_errata",
+      "passed": true,
+      "splice_and_calibration_residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "table1_and_text_errata": [
+        "Table 1 lists a2 = 0.04 with units uM s^-1 instead of uM^-1 s^-1 (tau_h requires uM^-1 s^-1)",
+        "Table 1 Row 18 prints d_rise (0.002-12 s^-1, Rate of Exponential Growth) instead of r_rise, duplicating Row 20 d_rise (1-41 s)",
+        "Appendix FD9 prints capital P in denominator of Q2(p) = d2*(p+d1)/(P+d3)",
+        "Sect. 4.6 describes gamma as (ER vol)/(Cyt vol), inverting Table 1 (Cyt vol)/(ER vol) = 5.4054 and c_ER = (c_tot - c)*gamma",
+        "Appendix FD15/FD16 uses s_inf vs S_inf and r_dec vs r_decay"
+      ]
+    }
+  ],
+  "method": "sympy_symbolic_and_numpy_bifurcation_audit",
+  "problem_id": "mathematical-investigation-ip-dependent-calc-s1082701706401",
+  "sha256": "b06c0c78cee86320dbaa3a73d63630ee7792aa4e110d95844f3232039c1d63b3",
+  "source_ref": "Handy, Taheri, White & Borisyuk (2017), J. Comput. Neurosci. 42:257-273 (DOI:10.1007/s10827-017-0640-1, PMC5756620)",
+  "summary": "Verified all 5 analytical and errata-audit theorems of Handy, Taheri, White, and Borisyuk (2017): (1) exact (c, c_tot, h) <-> (c, c_ER, h) equivalence, FD1 J_partial identity, positive invariance of {c>=0, c_ER>=0, h in [0,1]}, Thapsigargin Phase III washout Lyapunov decay, gamma/delta/a2-invariance of equilibria, universal bracket (0.039579, 0.716865) with c_ER* > c*, and unique resting state; (2) exact 3D Jacobian similarity T J_ctot T^-1 = J_cER, saddle-node reduction det(J) = gamma*delta*J_SOC'*(-a2(Q2+c))*dF_eq/dc, unconditional resting-state Routh-Hurwitz stability, and audit of Appendix FD7's omission of h^3 (decoupling h and a2 and collapsing the Hopf window); (3) complete SOC block (v_SOC=0) cubic nullcline refuting Sect. 3.2.1's quartic/real-uniqueness claim (degree 3, discriminant 4267.72, 3 real roots) and formal refutation of Sect. 3.2.2's categorical no-oscillation claim via exact Hopf bifurcation at p_H = 13.0563 uM (tr > 0 at p = 100, 0.80 uM limit cycle at p = 20); (4) exact resting-state comparative statics under SOC/PMCA/SERCA/v_in blockers and audit of Appendix FD12's SOC Hill exponent typo (n=2 vs Cao et al. 2014's n=4, which reproduces all six 4-decimal Sect. 3.3.3 Hopf endpoints [0.1711,0.3569], [0.1693,0.3722], [0.1796,0.3041] whereas verbatim n=2 destroys Hopf at gamma=20 and v_in=0.20 and inflates basal c* by +57.3% and c_ER* by +44.5%); (5) Eq. (4) IP3 waveform continuity, A > 0.005 decay dichotomy, unimodality, exact AUC integrals, strict rise-rate exposure monotonicity, and Table 1/FD9/Sect. 4.6 errata.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

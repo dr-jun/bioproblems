@@ -1,0 +1,109 @@
+{
+  "id": "mathematical-investigation-ip-dependent-calc-s1082701706401",
+  "title": "Mathematical Investigation of IP3-Dependent Calcium Dynamics in Astrocytes",
+  "title_ko": "[뇌과학·성상세포 칼슘 동역학·오식 감사] Handy-Taheri-White-Borisyuk 개방형 성상세포 IP3-의존 칼슘 모델(J. Comput. Neurosci. 42:257-273, PMC5756620): 좌표 동치·양불변성·기저 평형, 3차원 야코비안 안장-마디 환원 및 FD7 h^3 누락 오식, SOC 완전차단 3차 방정식·고IP3 호프 분기 반증, 비경쟁 차단제 비교정학 및 FD12 SOC 힐 지수(2 대 4) 오식 감사, IP3 파형(식 4) 노출 단조성",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 73,
+  "source": {
+    "citation": "G. Handy, M. Taheri, J. A. White & A. Borisyuk (2017), Mathematical investigation of IP3-dependent calcium dynamics in astrocytes, Journal of Computational Neuroscience 42:257-273",
+    "authors": [
+      "Handy G",
+      "Taheri M",
+      "White JA",
+      "Borisyuk A"
+    ],
+    "year": 2017,
+    "doi": "10.1007/s10827-017-0640-1",
+    "arxiv": null,
+    "url": "https://doi.org/10.1007/s10827-017-0640-1",
+    "target_ref": "Journal of Computational Neuroscience 42:257-273 · PMID:28353176 · PMC5756620 · Open-cell (c, c_tot, h) ODE & J_partial decomposition (Eqs. 1-3, FD1, FD4-FD14, Table 1), 3D Jacobian saddle-node reduction & Appendix FD7 h^3-omission erratum (FD7-FD9, Sect. 4.5), Complete SOC block cubic nullcline & high-IP3 Hopf audit (Sect. 3.2.1-3.2.2, FD2, Fig. 4E), Non-competitive channel blockers & Appendix FD12 SOC Hill-exponent erratum (Sect. 3.2-3.3, 4.4, FD3, FD12), Explicit IP3 waveform & AUC monotonicity (Eq. 4, FD15-FD16, Sect. 2.1, 3.1.1)"
+  },
+  "biological_context": "Astrocytes respond to brief extracellular neurotransmitter pulses (such as ATP or glutamate) with intracellular IP3-mediated calcium transients exhibiting four distinct experimental waveforms—Single-Peak (SP), Multi-Peak (MP), Plateau (PL), and Long-Lasting (LL)—that vary markedly across cells, trials, and subcellular compartments. Handy, Taheri, White, and Borisyuk (2017, J. Comput. Neurosci. 42:257-273, PMC5756620) analyzed an open-cell three-variable astrocyte calcium ODE model coupling Li-Rinzel IP3 receptors, SERCA pumps, ER leak, plasma-membrane leak/extrusion, PMCA pumps, and store-operated calcium (SOC) channels driven by a prescribed piecewise-exponential IP3 waveform, showing how Hopf bifurcation structure and non-competitive channel blockers shape response-type distributions and oscillation frequencies.",
+  "biological_context_ko": "성상세포는 ATP나 글루타메이트 같은 짧은 세포외 신경전달물질 자극에 반응하여 단일 피크(SP), 다중 피크(MP), 고원형(PL), 장기 지속형(LL)의 네 가지 구별되는 IP3-의존 세포내 칼슘 과도현상을 나타내며, 이는 세포·시행·세포내 구획에 따라 큰 변이를 보입니다. Handy, Taheri, White, Borisyuk(2017, J. Comput. Neurosci. 42:257-273, PMC5756620)는 Li-Rinzel IP3 수용체, SERCA 펌프, 소포체(ER) 누출, 세포막 누출/배출, PMCA 펌프, 저장고-작동 칼슘(SOC) 채널을 명시적 조각 지수형 IP3 파형과 결합한 개방형 3변수 성상세포 칼슘 ODE 모델을 해석하여, 호프 분기 구조와 비경쟁 채널 차단제가 반응 유형 분포와 진동 주파수를 어떻게 결정하는지 규명했습니다.",
+  "mathematical_statement": "For the open-cell astrocyte IP3-dependent calcium ODE model of Handy, Taheri, White, and Borisyuk (2017, J. Comput. Neurosci. 42:257-273, DOI:10.1007/s10827-017-0640-1, PMC5756620): (1) **Coordinate Equivalence, Positive Invariance, Dissipativity & Basal Equilibrium (`Eqs. 1-3, FD1, FD4-FD14, Sect. 2, 3.2.4, 3.3.3`)**: prove exact equivalence between `(c, c_tot, h)` and `(c, c_ER, h)` under `c_ER = (c_tot - c) gamma` with `dc_ER/dt = -gamma J_ER_net` and exact partial-flux splitting `dc/dt = J_partial + delta J_SOC`, prove inward-pointing positive invariance of `{c >= 0, c_ER >= 0, h in [0, 1]}`, global dissipativity `dc_tot/dt <= delta (v_in + v_SOC - k_out c)`, and strict Thapsigargin Phase III (`v_in = v_SOC = v_SERCA = 0, p = 0`) Lyapunov washout to the unique `(0, 0)` state, prove exact invariance of steady states `(c*, c_ER*, h*)` under `(gamma, delta, a_2)`, universal `p`-independent bounds `c_min < c* < c_max` (`(0.039579, 0.716865)` uM on Table 1) with `c_ER* > c*` and `J_partial = -delta J_SOC` at every equilibrium, equilibrium existence for all `p >= 0`, and strict uniqueness at resting state `p = 0`; (2) **Exact 3D Jacobian Saddle-Node Reduction, Resting Stability & Appendix FD7 `h^3`-Omission Erratum (`Eqs. 1-3, FD7-FD14, Sect. 3.1, 4.5`)**: prove exact similarity `T J_ctot T^{-1} = J_cER` (`det(T) = gamma`), exact determinant identity `det(J) = gamma delta J_SOC'(c_ER*) (-a_2 (Q_2(p) + c*)) (dF_eq/dc)` establishing `det(J) = 0 <-> dF_eq/dc = 0` for `v_SOC > 0` and strict negativity `det(J) < 0` for `v_SOC = 0`, prove unconditional Routh-Hurwitz stability (`c_2, c_1, c_0, H_2 > 0`) at `p = 0` for all valid parameters (including knockouts), and audit Appendix FD7's verbatim omission of `h^3` in `J_IP3R` (proving exact block lower-triangular decoupling of `h` and `a_2` from `(c, c_tot)` contradicting Sect. 4.5, strict flux overestimation `J_IP3R < J_IP3R^verbatim`, and collapse of the default Hopf window from `[0.1711, 0.3569]` to `[0.0580, 0.0708]` uM); (3) **Complete SOC Block (`v_SOC = 0`): Cubic Nullcline Erratum & High-IP3 Hopf Bifurcation Audit (`Sect. 3.2.1-3.2.2, FD2, Fig. 4E, Table 1`)**: refute Sect. 3.2.1's claim that setting `J_SOC = 0` yields a quartic with a unique solution by proving exact equivalence to the degree-3 cubic `k_out c^3 + (v_PMCA - v_in) c^2 + k_out k_PMCA^2 c - v_in k_PMCA^2 = 0`, which on Table 1 has positive discriminant `4267.71859375` and three distinct real roots (`r_1 in (-8, -7)`, `r_2 in (-1, -1/2)`, unique positive root `c_0* in ((223/500)^4, (4461/10000)^4)` near `0.039579` uM), prove exact `p`-invariance of `c* = c_0*` and strict decrease of `c_ER*(p)` for `d_1 < d_3`, prove the exact factored trace identity eliminating `c_ER*`, and formally refute Sect. 3.2.2's unqualified claim that sustained oscillations require `v_SOC > 0` by proving on exact Table 1 parameters that `c_2(0) > 0`, `H_2(0) > 0`, `c_2(100) < 0` (`tr(J(100)) = +0.019158 > 0`), and `c_0(p) > 0` for all `p >= 0`, forcing an exact Hopf bifurcation `p_H in (0, 100)` (`p_H = 13.056346` uM, `omega = 0.158274` rad/s) with purely imaginary eigenvalues `+-i sqrt(c_1(p_H))` and a verified `0.805` uM-amplitude limit cycle at `p = 20` uM (confirming Sect. 3.2.1's realistic-IP3 caveat); (4) **Non-Competitive Blocker Comparative Statics & Appendix FD12 SOC Hill-Exponent Erratum (`Sect. 3.2-3.3, 4.4, FD3, FD12, Table 1`)**: prove exact resting-state comparative statics under SOC block (lowers `c*, c_ER*`), `v_in` reduction (lowers `c*, c_ER*`), PMCA block (raises `c*, c_ER*`), and SERCA block (raises `c*` while depleting `c_ER*`), prove strict IP3 monotonicity of `Q_2(p)`, `h_inf(c, p)`, and `m_inf(p)^3 h_inf(c, p)^3` for `d_1 < d_3`, prove the exact crossover identity `J_SOC^(2) - J_SOC^(4) = v_SOC k_SOC^2 c_ER^2 (c_ER^2 - k_SOC^2) / ((k_SOC^2 + c_ER^2)(k_SOC^4 + c_ER^4))` and double half-saturation steepness `J_SOC^(4)'(k_SOC) = 2 J_SOC^(2)'(k_SOC) = -v_SOC / k_SOC`, and prove on Table 1 that `c_ER,basal* > k_SOC = 90`, proving verbatim FD12 (`n = 2`) strictly inflates resting `c*` (`+57.3%`) and `c_ER*` (`+44.5%`) relative to Cao et al. (2014)'s `n = 4` (which reproduces all six 4-decimal Sect. 3.3.3 Hopf endpoints `[0.1711, 0.3569]`, `[0.1693, 0.3722]`, `[0.1796, 0.3041]`, whereas `n = 2` eliminates Hopf oscillations at `gamma = 20` and `v_in = 0.20`); (5) **Explicit IP3 Transient Waveform (`Eq. 4, FD15-FD16, Sect. 2.1, 3.1.1`) & Exposure Monotonicity**: prove global continuity, `S_inf > A`, exact decay-rate dichotomy (`r_dec > 0 <-> A > 0.005` uM), strict unimodality with unique peak `A` at `t* + d_rise`, exact calibration `p(t* + d_rise + d_decay) = 0.005`, exact one-sided corner derivatives at `t*` and `t* + d_rise`, closed-form rising and decaying AUC integrals, sharp universal bounds `(1/2) A d_rise < AUC_rise < A d_rise`, and strict rise-rate monotonicity of `AUC_rise` in `r_rise`.",
+  "equations": [
+    "dc_ER/dt = -gamma * (J_IP3R + J_ER_leak - J_SERCA),   dc/dt = J_partial + delta * J_SOC(c_ER)   (Eqs. 1-3, FD1)",
+    "det(J_ctot) = det(J_cER) = gamma * delta * J_SOC'(c_ER*) * (-a_2 (Q_2(p) + c*)) * dF_eq/dc   (Saddle-node identity; FD7 ah = 0 decouples h)",
+    "J_ECS_add(c) - J_PMCA(c) = 0  <->  k_out c^3 + (v_PMCA - v_in) c^2 + k_out k_PMCA^2 c - v_in k_PMCA^2 = 0   (Cubic, NOT quartic; Table 1: p_H = 13.0563 uM at v_SOC = 0)",
+    "J_SOC^(2)(c_ER) - J_SOC^(4)(c_ER) = v_SOC * k_SOC^2 * c_ER^2 * (c_ER^2 - k_SOC^2) / ((k_SOC^2 + c_ER^2)(k_SOC^4 + c_ER^4))   (FD12 n=2 vs Cao 2014 n=4)",
+    "AUC_rise = S_inf * d_rise - A / r_rise in ((1/2) A d_rise, A d_rise),   AUC_decay = A * d_decay / log(200 A)   (Eq. 4, FD15-FD16)"
+  ],
+  "open_question": "Establishing analytical global existence, first Lyapunov coefficients (supercritical vs. subcritical Hopf criticality), and exact two-parameter codimension-2 Bautin/Takens-Bogdanov bifurcation boundaries for the full non-autonomous 3D open-cell astrocyte model driven by finite-timescale IP3 transients—together with rigorous response-type classification maps (SP, MP, PL, LL) across the higher-dimensional `(v_SOC, v_SERCA, v_PMCA, a_2, gamma)` parameter space and direct ER-entry SOC coupling—remains open.",
+  "open_question_ko": "유한 시간척도 IP3 과도 파형으로 구동되는 전체 비자율 3차원 개방형 성상세포 칼슘 모델에서 극한주기의 대역적 존재성, 제1 랴푸노프 계수(초임계 대 아임계 호프 임계성), 고차원 `(v_SOC, v_SERCA, v_PMCA, a_2, gamma)` 매개변수 공간에서의 정확한 여차원-2 보탱(Bautin) 분기 경계 및 반응 유형(SP, MP, PL, LL)의 해석적 분류 지도와 직접 ER 유입 SOC 결합 메커니즘 규명은 미해결 과제로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical and errata-audit theorems (coordinate equivalence/positive invariance/Thapsigargin Phase III washout/basal uniqueness, 3D Jacobian saddle-node reduction/resting Hurwitz stability/FD7 h^3-omission decoupling, complete SOC block cubic 3-root refutation & exact high-IP3 Hopf crossing in (0, 100), non-competitive blocker comparative statics & FD12 SOC Hill exponent 2-vs-4 basal distortion, and Eq. (4) IP3 waveform continuity/unimodality/AUC rise-rate monotonicity) plus `nonvacuous` witness on exact Table 1 parameters in Lean 4.33.1 and SymPy+NumPy certificate (`b06c0c78cee8`)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/AstrocyteIP3CalciumDynamics.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/AstrocyteIP3CalciumDynamics.lean"
+    ],
+    "certificate_script": "certificates/mathematical-investigation-ip-dependent-calc-s1082701706401/verify.py",
+    "certificate_json": "certificates/mathematical-investigation-ip-dependent-calc-s1082701706401/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Open-cell astrocyte IP3-dependent calcium ODE invariance, 3D Jacobian saddle-node & Hopf bifurcation structure, non-competitive channel-blocker comparative statics, IP3 waveform AUC analysis, and verbatim published errata audit of Handy et al. (2017)",
+      "label_ko": "Handy 등(2017) 개방형 성상세포 IP3-의존 칼슘 ODE 모델의 불변성, 3차원 야코비안 안장-마디·호프 분기 구조, 비경쟁 채널 차단제 비교정학, IP3 파형 노출 해석 및 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 analytical and errata-audit theorems for Handy, Taheri, White, and Borisyuk (2017, PMC5756620) are formally proved in Lean 4 and verified symbolically and numerically; global non-autonomous response-type classification maps and codimension-2 Bautin/limit-cycle boundaries remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of coordinate equivalence & basal equilibrium, 3D Jacobian saddle-node reduction & FD7 h^3-omission audit, v_SOC=0 cubic 3-root & high-IP3 Hopf existence, blocker comparative statics & FD12 n=2 vs n=4 distortion, and Eq. (4) IP3 waveform AUC monotonicity (5 solution_* theorems + nonvacuous)",
+      "label_ko": "좌표 동치·기저 평형, 3차원 야코비안 안장-마디 환원·FD7 h^3 누락 감사, v_SOC=0 3차 근 3개·고IP3 호프 분기 존재성, 차단제 비교정학·FD12 n=2 대 n=4 왜곡, 식 (4) IP3 파형 AUC 단조성 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/AstrocyteIP3CalciumDynamics.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of Jacobian similarity/determinant, FD7 h^3-omission Hopf collapse, Table 1 cubic discriminant 4267.72 & v_SOC=0 Hopf at p_H=13.0563 uM with 0.805 uM limit cycle, exact 4-decimal reproduction of all 6 Sect. 3.3.3 Hopf endpoints under n_SOC=4 vs FD12 n_SOC=2 failure, and Eq. (4) AUC integrals",
+      "label_ko": "야코비안 유사성·행렬식, FD7 h^3 누락 호프 붕괴, 표 1 3차 판별식 4267.72 및 v_SOC=0 호프(p_H=13.0563 uM)·0.805 uM 극한주기, n_SOC=4에서 3.3.3절 6개 호프 경계값 소수 4자리 정확 재현 대 FD12 n_SOC=2 실패, 식 (4) AUC 적분 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/mathematical-investigation-ip-dependent-calc-s1082701706401/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed in < 1s, sha256 prefix b06c0c78cee8)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Non-autonomous finite-timescale IP3-driven global limit-cycle existence, first Lyapunov coefficients, codimension-2 Bautin boundaries, and rigorous SP/MP/PL/LL classification maps across high-dimensional channel parameter space",
+      "label_ko": "유한 시간척도 비자율 IP3 구동 하의 대역적 극한주기 존재성, 제1 랴푸노프 계수, 여차원-2 보탱 분기 경계 및 고차원 채널 매개변수 공간에서의 엄밀한 SP/MP/PL/LL 분류 지도 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open dynamical-systems and computational-neuroscience problem from Handy, Taheri, White, and Borisyuk (2017)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1007/s10827-017-0640-1",
+    "upstream_url": "https://doi.org/10.1007/s10827-017-0640-1",
+    "note": "Original BioProblems formalization and verbatim mathematical audit of G. Handy, M. Taheri, J. A. White, and A. Borisyuk (2017, J. Comput. Neurosci. 42:257-273, DOI:10.1007/s10827-017-0640-1, PMID:28353176, PMC5756620). Formally proves all 5 core analytical theorems and audits five genuine published errata verified directly against PMC5756620 XML and all six 4-decimal Hopf endpoints reported in Sect. 3.3.3: (i) Appendix FD7 prints J_IP3R = v_IP3R m_inf(p)^3 n_inf(c, p)^3 (c_ER - c), omitting the Li-Rinzel inactivation factor h^3 completely (decoupling h and a_2 from (c, c_tot) in block lower-triangular form, contradicting Sect. 4.5, and shifting the Hopf window from [0.1711, 0.3569] to [0.0580, 0.0708] uM) and mislabeling n_inf(c) as n_inf(c, p); (ii) Appendix FD12 prints SOC reverse Hill exponent n = 2 instead of Cao et al. (2014)'s n = 4—restoring n = 4 with h^3 reproduces all six 4-decimal Hopf endpoints in Sect. 3.3.3 verbatim ([0.1711, 0.3569] at gamma=5.4054, [0.1693, 0.3722] at gamma=1, [0.1796, 0.3041] at gamma=20), whereas verbatim n = 2 gives [0.1986, 0.2899], destroys all Hopf bifurcations at gamma=20 and at 300%-increased v_in=0.20, and inflates resting basal c* by +57.3% (0.1361 vs 0.0865 uM) and c_ER* by +44.5% (284.41 vs 196.78 uM); (iii) Sect. 3.2.1 states that eliminating J_SOC in FD2 yields a quartic with a unique solution, whereas clearing denominators produces a degree-3 cubic with discriminant 4267.71859375 and three distinct real roots (-7.4478, -0.8834, +0.03958) on Table 1 (unique only on [0, inf)); (iv) Sect. 3.2.2 categorically claims sustained oscillations require v_SOC > 0, whereas Lean 4 + Routh-Hurwitz proves tr(J(100)) = +0.019158 > 0 and det(J(p)) < 0 for all p >= 0 at v_SOC = 0, forcing an exact Hopf bifurcation p_H in (0, 100) (numerically p_H = 13.056346 uM with a persistent 0.805 uM-amplitude limit cycle at p = 20 uM, confirming Sect. 3.2.1's realistic-IP3 caveat); (v) Table 1 / FD9 / Sect. 4.6 dimensional & notational errata: a_2 printed as uM s^-1 instead of uM^-1 s^-1, Row 18 prints d_rise (0.002-12 s^-1) instead of r_rise duplicating Row 20 d_rise (1-41 s), FD9 prints capital P in Q_2(p) denominator (P + d_3), Sect. 4.6 inverts gamma as (ER vol)/(Cyt vol) vs Table 1 (Cyt vol)/(ER vol) = 5.4054, and FD15/FD16 mixes s_inf/S_inf and r_dec/r_decay."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-30"
+}

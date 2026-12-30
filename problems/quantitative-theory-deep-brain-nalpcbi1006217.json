@@ -1,0 +1,108 @@
+{
+  "id": "quantitative-theory-deep-brain-nalpcbi1006217",
+  "title": "Quantitative theory of deep brain stimulation of the subthalamic nucleus for the suppression of pathological rhythms in Parkinson's disease",
+  "title_ko": "[뇌과학·파킨슨병 STN-DBS 정량 이론·오식 감사] Müller & Robinson(2018, PLoS Comput. Biol. 14:e1006217) 피질-시상-기저핵(CTBG) 신경장 모형: 시그모이드 이득 식 (22)·비선형 파동 혼합, 시냅스 그린함수·주기적 DBS 펄스열 DC 평균화, 8집단 정상상태 1차원 축약·존재성, GPe–STN 4차 Routh–Hurwitz Hopf 베타(~26 Hz) 분기, STN-DBS 비교정학 및 출판 오식(그림 2(a)·(d), 그림 5(b) 극성 반전, 표 1 Q_s^max 누락·fsolve 단위) 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 59,
+  "source": {
+    "citation": "Eli J Müller & Peter A Robinson (2018), Quantitative theory of deep brain stimulation of the subthalamic nucleus for the suppression of pathological rhythms in Parkinson's disease, PLoS computational biology",
+    "authors": [
+      "Eli J Müller",
+      "Peter A Robinson"
+    ],
+    "year": 2018,
+    "doi": "10.1371/journal.pcbi.1006217",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006217",
+    "target_ref": "PLoS computational biology · PMID:29813060"
+  },
+  "biological_context": "High-frequency (>100–140 Hz) deep brain stimulation (DBS) of the subthalamic nucleus (STN) is a primary clinical therapy for drug-refractory Parkinson's disease (PD), yet its network-level mechanism for suppressing pathological 13–30 Hz beta oscillations and 4–8 Hz tremor rhythms remains actively investigated. Müller & Robinson (2018, PLoS Computational Biology 14(5): e1006217, PMC5993558, PMID:29813060) formulated a nine-population neural field model of the corticothalamic-basal ganglia (CTBG) system coupled to top-hat DBS pulse trains arriving at STN, GPe, and GPi, showing that pathological ~26 Hz beta activity arises from a strengthened GPe–STN–GPe loop amplified by the hyperdirect cortico-STN pathway and is suppressed when high-frequency DBS shifts mean somatic potentials to damp loop gains.",
+  "biological_context_ko": "시상하핵(STN)에 대한 고주파(>100–140 Hz) 심부뇌자극술(DBS)은 약물 불응성 파킨슨병의 핵심 임상 치료법이지만, 병적 13–30 Hz 베타 진동과 4–8 Hz 진전 리듬을 억제하는 신경망 차원의 기전은 여전히 활발히 연구되고 있습니다. Müller & Robinson(2018, PLoS Computational Biology 14(5): e1006217, PMC5993558, PMID:29813060)은 피질-시상-기저핵(CTBG) 9집단 신경장 모형에 STN·GPe·GPi로 입력되는 사각파 DBS 펄스열을 결합하여, 병적 ~26 Hz 베타 진동이 강화된 GPe–STN–GPe 회로의 공명과 과직접(hyperdirect) 피질-STN 경로의 증폭에서 기원하며 고주파 DBS가 평균 세포체 전위 이동을 통해 회로 이득을 감쇠시킴으로써 이를 억제함을 보였습니다.",
+  "mathematical_statement": "For the corticothalamic-basal ganglia (CTBG) neural field and STN-DBS pulse-train model of Müller & Robinson (2018, *PLoS Comput. Biol.* 14(5): e1006217, PMC5993558): (1) **Population Sigmoid Transfer, Eq. `(22)` Gain, Logistic Density & Nonlinear Wave-Wave Mixing (Eqs. `(1)-(2)`, `(21)-(22)`, Figs. 7–8)**: prove exact bounds `0 < S_a(V) < Q_a^max`, inflection symmetry `S_a(theta_a + u) + S_a(theta_a - u) = Q_a^max`, exact 1st, 2nd, and 3rd derivatives confirming Eq. `(22)` `rho_a = (phi_a / sigma')(1 - phi_a / Q_a^max) <= Q_a^max / (4 sigma')` (strict convexity `S_a'' > 0` below threshold `V < theta_a` and `S_a''' > 0` for `S_a/Q_a^max < (3 - sqrt(3))/6`), logistic threshold density normalization `int_{-infty}^V f = S_a/Q_a^max` and `int_{-infty}^infty f = 1`, and exact 2nd-, 3rd-, and 5th-order trigonometric intermodulation identities generating Figs. 7–8's combination peaks `|f_stim ± f_beta|`, `2 f_beta - f_stim`, `2 f_stim - f_beta`, and `3 f_beta - 2 f_stim`; (2) **Synaptodendritic & Axonal Kernels, Periodic DBS Pulse-Train Solution & Fig. 2 Errata Audit (Eqs. `(3)-(7)`, `(23)-(24)`, Fig. 2)**: prove that `h_{alpha,beta}(t) = (alpha beta / (beta - alpha))(e^{-alpha t} - e^{-beta t})` satisfies `D_{alpha,beta} h = 0`, `h(0) = 0`, `h'(0) = alpha beta`, exact moments `int_0^infty h = 1`, `int_0^infty t h = 1/alpha + 1/beta`, `int_0^infty h^2 = alpha beta / (2(alpha + beta))`, unique peak at `t_peak = ln(beta/alpha)/(beta - alpha)` satisfying `1/130 < t_peak < 1/100` (`9.242 ms > 7.692 ms`) at Table 1 `(alpha = 50, beta = 200 s^-1)`, and axonal kernel `g_gamma(t) = gamma^2 t e^{-gamma t}` satisfies `D_a g = 0` with moments `1` and `2/gamma`; construct the exact `C^1`-periodic steady-state solution `(V_on, V_off)` to `D_{alpha,beta} V = A sum_j R(t - j T)` proving exact DC average `Delta V_a = nu_{ax} phi_x^max t_width f_stim`, harmonic attenuation `|H(n omega)|^2 < (alpha beta / (n omega)^2)^2`, and frequency-amplitude trade-off invariance; and audit Fig. 2(a)'s `t_width = 130 ms` erratum at `f_stim = 130 Hz` (`w * f_stim = 16.9 > 1`, at least `16` overlapping pulses at every time `t`, `0 ms` quiescent gap vs text's `~7 ms`, and `1000x` DC inflation vs clinical `130 us`, alongside Fig. 2(d)'s `sigma' = 3.3 mm` unit erratum); (3) **Exact 8-to-5-to-1D CTBG Steady-State Reduction, Global Existence & Table 1 Audit (Eqs. `(8)-(20)`, Table 1)**: prove exact bijective equivalence of the 8-population steady-state system Eqs. `(8)-(15)` and reduced 5-equation system Eqs. `(16)-(20)`, uniqueness of cortical (`phi_e`), striatal (`phi_{d1}, phi_{d2}`), and coupled GPe–STN (`phi_{p2}, phi_zeta`) sub-equilibria under Table 1's inhibitory signs, global existence of a strictly positive 8-population steady state via continuous 1D collapse onto `phi_s in (0, Q_s^max)` for arbitrary DBS offsets, and audit Table 1's omission of `Q_s^max` (which proportionally scales Eq. `(17)`; `300 s^-1` in Ref. [63]), unsubscripted `r = 80 mm`, and `fsolve()` tolerance `10^-15 V` vs firing-rate units `s^-1`; (4) **GPe–STN–GPe Quartic Routh–Hurwitz Hopf Bifurcation & ~26 Hz Beta Frequency (Eqs. `(6)-(7)`, `(21)-(22)`, Figs. 3, 6)**: prove for the linearized GPe–STN–GPe quartic `P(s) = D_{alpha,beta}(s)(D_{alpha,beta}(s) + B) + K = 0` (`B = -G_{p2p2} >= 0`, `K = -G_{p2,zeta} G_{zeta,p2} > 0`) that `H_3 = 4 alpha^2 beta^2 (alpha + beta)^2 (K_crit - K)` with `K_crit(alpha, beta, B) = ((alpha + beta)^2 / (alpha beta))(1 + B/2) + B^2/4 >= (2 + B/2)^2`, exact necessary and sufficient complex-root stability `(all Re(s) < 0 <-> K < K_crit)` and instability `(exists Re(s) > 0 <-> K_crit < K)`, exact factorization and strict Hopf transversality `Re(P'(i omega_H)) = -2 alpha beta (B + 2)(alpha + beta) < 0` at `omega_H = sqrt(alpha beta (1 + B/2))`, and Table 1 beta-band verification `25 Hz < omega_H / (2 pi) < 26.2 Hz` (`25.85 Hz`) with `18.8 < K_crit < 19.6` (`19.168`); (5) **DBS Comparative Statics & Fig. 5(b) Polarity Sign-Reversal Erratum (Eqs. `(14)-(15)`, `(20)-(22)`, Figs. 4–6)**: prove unconditional global STN firing-rate suppression `dV_1 < dV_2 -> phi_zeta(dV_2) < phi_zeta(dV_1)` under main-text DBS `(-Delta V, +Delta V)`, exact 2x2 Jacobian inverse sensitivities (`det = 1 + B + K > 1`, `d phi_zeta / d Delta V < 0`, `d phi_{p2} / d Delta V < 0 <-> nu_{p2,zeta} rho_zeta > 1` with `5.81 > 1` at Table 1, and sub-inflection `dK / d Delta V < 0`), global antisymmetry `phi_zeta^{main} < phi_zeta^0 < phi_zeta^{Fig5b}`, and machine-verified nonlinear Table 1 GPe–STN fixed-point proof (`I_zeta = 10.6 mV`, `I_{p2} = -0.24 mV`, `|Delta V| = 2 mV`) showing main-text polarity strictly stabilizes (`K < K_crit`, all eigenvalues `Re(s) < 0`) whereas verbatim Fig. 5(b) caption polarity (`V_zeta = V_zeta + Delta V`, `V_{p1} = V_{p1} - Delta V`, `V_{p2} = V_{p2} - Delta V`) drives the equilibrium across the Hopf bifurcation (`K > K_crit`, unstable beta pole `Re(s) > 0`), alongside the 3x repeated-subscript typo `v_{p1x}, v_{p1x} = 1.2 mVs`.",
+  "equations": [
+    "S_a(V) = Q_a^max / (1 + exp(-(V - theta_a)/sigma'));   rho_a = (phi_a^(0)/sigma')(1 - phi_a^(0)/Q_a^max)   (Eqs. 1-2, 22)",
+    "h_{alpha,beta}(t) = (alpha beta / (beta - alpha))(e^{-alpha t} - e^{-beta t});   <V_{ax}> = nu_{ax} phi_x^max t_width f_stim   (Eqs. 6-7, 23-24)",
+    "Fig. 2(a) erratum: t_width = 130 ms at f_stim = 130 Hz ==> w * f_stim = 16.9 > 1 (16-17 overlapping pulses, 0 ms gap, 1000x DC inflation vs 130 us)",
+    "K_crit(alpha,beta,B) = ((alpha+beta)^2/(alpha*beta))(1 + B/2) + B^2/4;   omega_H = sqrt(alpha*beta*(1 + B/2)) => f_H = 25.85 Hz   (GPe-STN-GPe Hopf)",
+    "d phi_zeta / d Delta V = -rho_z (1 + B - nu_{zp2} rho_{p2})/(1+B+K) < 0;   d phi_{p2} / d Delta V < 0 <-> nu_{p2z} rho_z > 1;   Fig. 5(b) sign reversal => K > K_crit"
+  ],
+  "open_question": "Deriving an exact global nonlinear bifurcation and Arnold-tongue entrainment theory for the full delayed nine-population CTBG neural field equations—including finite axonal delays (tau_re, tau_se, tau_es), spatially inhomogeneous cortical wave modes (nabla^2 != 0), antidromic cortico-STN activation, and closed-loop adaptive DBS stability margins—remains open.",
+  "open_question_ko": "유한 축삭 지연(tau_re, tau_se, tau_es), 공간 비균질 피질 파동 모드(nabla^2 != 0), 역행성 피질-STN 활성화, 그리고 폐루프 적응형 DBS 안정성 여유를 모두 포함한 완전 지연 9집단 CTBG 신경장 방정식의 전역 비선형 분기 및 Arnold 혀 동조(entrainment) 이론을 해석적으로 도출하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical and errata-audit theorems plus `nonvacuous` witness in Lean 4.33.1 + Mathlib (zero sorry, zero warnings, standard axioms only) and SymPy + NumPy symbolic/numerical verification (`bbffc2c62ef9`, 5/5 suites passed)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/ParkinsonSTNDBSQuantitativeTheory.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/ParkinsonSTNDBSQuantitativeTheory.lean"
+    ],
+    "certificate_script": "certificates/quantitative-theory-deep-brain-nalpcbi1006217/verify.py",
+    "certificate_json": "certificates/quantitative-theory-deep-brain-nalpcbi1006217/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Sigmoid gain & nonlinear wave mixing, synaptodendritic/axonal kernels & periodic DBS pulse-train DC averaging, 8-to-5-to-1D CTBG steady-state reduction & existence, GPe-STN quartic Routh-Hurwitz Hopf ~26 Hz beta bifurcation, DBS comparative statics, and verbatim audit of published errata in Müller & Robinson (2018)",
+      "label_ko": "Müller & Robinson(2018) 파킨슨병 STN-DBS CTBG 신경장 모형의 시그모이드 이득·비선형 파동 혼합, 시냅스/축삭 그린함수·주기적 DBS 펄스열 평균화, 8집단 정상상태 축약·존재성, GPe–STN 4차 Hopf(~26 Hz) 분기, DBS 비교정학 및 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core analytical and errata-audit theorems from Müller & Robinson (2018, PLoS Comput. Biol. 14(5): e1006217) are formally proved in Lean 4 and verified in SymPy + NumPy; full delayed spatially extended CTBG nonlinear limit-cycle and Arnold-tongue entrainment theory remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of sigmoid Eq. (22) & 2nd/3rd/5th wave mixing, synaptodendritic/axonal ODEs & C^1-periodic DBS response + Fig. 2(a) audit, 8-pop CTBG steady-state reduction/existence & Table 1 Q_s^max audit, GPe-STN quartic Hopf criterion & ~26 Hz band, and DBS comparative statics + nonlinear Fig. 5(b) polarity counterexample (5 solution_* theorems + nonvacuous)",
+      "label_ko": "시그모이드 식 (22)·2/3/5차 파동 혼합, 시냅스/축삭 ODE·C^1 주기적 DBS 해·그림 2(a) 오식, 8집단 CTBG 정상상태 축약/존재성·표 1 Q_s^max 오식, GPe–STN 4차 Hopf 판정식·~26 Hz 대역, DBS 비교정학·그림 5(b) 극성 반전 반례 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/ParkinsonSTNDBSQuantitativeTheory.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of logistic derivatives/variance/wave mixing, synaptodendritic C^1-periodic DBS convolution & ripple (<7.1% at 130 Hz vs 105.6% at 26 Hz) + Fig. 2 errata, 8-pop CTBG 1D scalar reduction & full 26.0 Hz spectrum collapse (>960x at dV=1 mV), GPe-STN quartic Routh-Hurwitz & Hopf frequency (25.85 Hz), and DBS comparative statics + Fig. 5(b) instability audit",
+      "label_ko": "로지스틱 도함수·분산·파동 혼합, 시냅스 C^1 주기적 DBS 합성곱·리플(130 Hz <7.1% 대 26 Hz 105.6%)·그림 2 오식, 8집단 CTBG 1차원 축약·26.0 Hz 스펙트럼 >960배 억제, GPe–STN 4차 Routh–Hurwitz·Hopf 진동수(25.85 Hz), DBS 비교정학·그림 5(b) 불안정성 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/quantitative-theory-deep-brain-nalpcbi1006217/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix bbffc2c62ef9)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact global nonlinear limit-cycle, Arnold-tongue entrainment (25.5-26.2 Hz), and adaptive closed-loop stability theory for the full delayed spatially extended 9-population CTBG neural field PDE/DDE system",
+      "label_ko": "완전 지연·공간 확장 9집단 CTBG 신경장 PDE/DDE 계의 전역 비선형 극한주기궤도, Arnold 혀 동조(25.5–26.2 Hz) 및 폐루프 적응형 DBS 안정성 이론 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience and neuromodulation theory problem from Müller & Robinson (2018, PLoS Comput. Biol. 14(5): e1006217)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "pubmed",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1006217",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1006217",
+    "note": "Original BioProblems formalization and exhaustive equation audit of Eli J. Müller & Peter A. Robinson (2018, PLoS Comput. Biol. 14(5): e1006217, PMC5993558, PMID:29813060); proves the logistic sigmoid gain/higher-derivative identities and 2nd/3rd/5th-order nonlinear wave-wave intermodulation spectrum, exact synaptodendritic and axonal Green's functions and C^1-periodic steady-state DBS pulse-train DC averaging and O(1/f_stim^2) harmonic ripple suppression, exact bijective 8-to-5-to-1D reduction and global positive existence of CTBG steady states, exact quartic Routh-Hurwitz & complex-root Hopf bifurcation criterion and ~26 Hz beta frequency for the GPe-STN-GPe loop, and coupled GPe-STN DBS comparative statics; formally audits three genuine published errata groups: (i) Fig. 2(a) pulse width t_width = 130 ms at f_stim = 130 Hz (giving w*f_stim = 16.9 > 1, 16-17 overlapping pulses, 0 ms quiescent gap vs text's ~7 ms, and 1000x DC inflation relative to clinical 130 us) plus Fig. 2(d) sigma' = 3.3 mm unit erratum and Fig. 2(b) swapped rise/decay verbal labels, (ii) Fig. 5(b) caption polarity sign reversal (V_zeta = V_zeta + Delta V, V_{p1} = V_{p1} - Delta V, V_{p2} = V_{p2} - Delta V contradicting main text's -Delta V STN / +Delta V GPi,GPe and driving the exact nonlinear GPe-STN equilibrium across K > K_crit with an unstable Re(s) > 0 beta pole) plus 3x repeated-subscript typo v_{p1x}, v_{p1x} = 1.2 mVs in Fig. 4, Results text, and Fig. 6, and (iii) Table 1 omission of thalamic SRN Q_s^max (required by Eq. 17; 300 s^-1 in Ref. [63]), unsubscripted r = 80 mm, and fsolve() tolerance stated as 10^-15 V for firing-rate residuals in s^-1."
+  },
+  "created_at": "2026-12-11",
+  "updated_at": "2026-12-30"
+}

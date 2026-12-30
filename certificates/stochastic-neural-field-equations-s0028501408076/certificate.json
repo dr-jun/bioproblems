@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "eq217_exact_formula": "exp(-(x^2 + y^2)/4)",
+      "eq217_printed_formula": "exp(-(x - y)^2/4)",
+      "eq217_rank1_exact_vs_printed_at_2_2": [
+        0.135335,
+        1.0
+      ],
+      "example21_hs_sq_vs_bound": [
+        10.371654,
+        39.541393
+      ],
+      "name": "q_wiener_hilbert_schmidt_and_noise_covariance_audit",
+      "passed": true,
+      "sec23_const_state_H_norm_sq": "sqrt(2*pi)",
+      "sec27_missing_Csigma_sq_witness": {
+        "corrected_rhs": 36,
+        "lhs": 9,
+        "printed_rhs": 4
+      }
+    },
+    {
+      "case_ii_weighted_lipschitz_ratio": 0.264162,
+      "kuehn_riedler_C1_integral": 4,
+      "kuehn_riedler_C2_diverges": true,
+      "name": "neural_field_operator_well_posedness_and_kuehn_riedler_audit",
+      "passed": true,
+      "sigmoid_sharp_lipschitz": "1/4",
+      "thm22c_missing_square_witness": {
+        "L": 4,
+        "corrected_rhs": 64,
+        "lhs": 64,
+        "printed_rhs": 32
+      }
+    },
+    {
+      "eq219_asymmetric_c4_at_neg4": {
+        "lhs_c1p": 0.526018,
+        "rhs_c1p": 0.00033552,
+        "violation_ratio": 1567.77
+      },
+      "eq219_non_schwartz_w_1_plus_x2_inv2": {
+        "L1_norm": "pi/2",
+        "d3_jump_at_0": "16*sqrt(2)*pi^(9/2)",
+        "d3_jump_numeric": 3906.6941,
+        "second_moment": "pi/2"
+      },
+      "name": "visual_cortex_kernels_and_homogeneous_weight_audit",
+      "passed": true,
+      "v1_wlr_2d_L2_sq_integral": "pi * beta_lr^2 / (1 - chi) (independent of x => C1 & C2 fail)",
+      "v1_wlr_isotropic_dom_L1": "2 * pi * beta_lr^2 / (1 - chi)^2"
+    },
+    {
+      "lemma33_exact_gaussian_m2_m4": [
+        "v",
+        "3*v^2 (scales as ||phi||_2^4, refuting ||phi||_2^2)"
+      ],
+      "name": "walsh_picard_contraction_gronwall_and_holder_regularity",
+      "passed": true,
+      "remark35_indicator_nikolskii_alpha": 0.5,
+      "thm310_eq317_power_of_2_verified": "2^(2*(p-1)) exact",
+      "thm37_picard_H39_bound": 1.338e-19,
+      "thm37_picard_rms_sum_40": 49.077349
+    },
+    {
+      "example42_Lambda_w": "1 / (1 - alpha^2*beta^2) for 0 < alpha < 1/beta",
+      "example42_exponential_exact_convolution": "(exp(-alpha*|y|) - alpha*beta*exp(-|y|/beta)) / (1 - alpha^2*beta^2)",
+      "name": "equivalence_theorem41_and_cylindrical_trace_class_audit",
+      "passed": true,
+      "thm41_eq63_t1_x0_L2_discrepancy": 0.037088,
+      "thm41_eq63_t1_x0_walsh_vs_hilbert_var": [
+        0.432332,
+        0.216166
+      ],
+      "thm41_hilbert_schmidt_fix": "B(h) in L_2(U, H) => equivalence holds for cylindrical W_cyl or B o J^{-1} with trace-class W",
+      "time_variance_factor": "(1 - exp(-2*t))/2"
+    }
+  ],
+  "method": "sympy_symbolic_integration_and_numpy_functional_analysis_audit",
+  "problem_id": "stochastic-neural-field-equations-s0028501408076",
+  "sha256": "065a913b5b18728d6007ce8e5a56a92c6a3820a40af6c2b02b93e9204ab41d8d",
+  "source_ref": "Faugeras & Inglis (2015), J. Math. Biol. 71(2):259-300 (DOI:10.1007/s00285-014-0807-6, PMC4496531, PMID:25069787)",
+  "summary": "Verified all five core analytical pillars of Faugeras & Inglis (2015, J. Math. Biol. 71(2):259-300): (1) Q-Wiener Hilbert-Schmidt embedding (Example 2.1) and noise operator B(h) boundedness/Lipschitz/covariance bounds, auditing Sec. 2.3's wrong ||g-h||_U norm, Sec. 2.7's missing C_sigma^2 factor (9 > 4 witness), and Eq. (2.17)'s false spatial stationarity for trace-class Q (rank-1 Gaussian exact exp(-(x^2+y^2)/4) vs printed exp(-(x-y)^2/4)); (2) Kuehn-Riedler (2014) counterexample (C1=4, C2=oo), sigmoid sharp Lipschitz 1/4, Theorem 2.2 Case (i)/(ii) operator bounds, and Proof of Thm 2.2(c)(i)'s missing square on ||g-h||_{L^2} (64 > 32 witness); (3) V1 local/Mexican-hat/long-range kernels, refuting Sec. 2.6's w_lr in L^2 claim (fails C1 & C2) with isotropic Gaussian domination, and auditing Sec. 2.8 Example 2 Eq. (2.19)'s sign-flipped asymmetric convolution (>1500x (C1') violation for w(u)=exp(-(u-4)^2/2) at y=-4) and false Schwartz claim (w(x)=(1+x^2)^{-2} has 3rd-derivative jump 16*sqrt(2)*pi^{9/2} != 0), fixed unconditionally by positive Neumann series; (4) Walsh covariance, Remark 3.5 indicator Nikolskii alpha=1/2 norm, Theorem 3.7 Gronwall uniqueness & Picard factorial decay, Theorem 3.10 Eq. (3.17) factor 2^{2(p-1)}, and Lemma 3.3 proof's exponent-2 erratum on ||phi||_{L^2}; (5) Hilbert-Schmidt property B(h) in L_2(U,H), refuting Theorem 4.1 & Appendix Eq. (6.3)'s trace-class equivalence with unscaled B (mode factor sqrt(lambda_k) missing; exact equivalence holds for cylindrical W_cyl or B o J^{-1}), and closed-form (C1') weight rho(y)=exp(-alpha*|y|) for Example 4.2's Bressloff-Webber exponential kernel.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

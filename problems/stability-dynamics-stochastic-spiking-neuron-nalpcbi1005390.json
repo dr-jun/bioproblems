@@ -1,0 +1,109 @@
+{
+  "id": "stability-dynamics-stochastic-spiking-neuron-nalpcbi1005390",
+  "title": "On the stability and dynamics of stochastic spiking neuron models: Nonlinear Hawkes process and point process GLMs",
+  "title_ko": "[뇌과학·비선형 Hawkes 발화 안정성·오식 감사] Gerhard 등(2017, PLoS Comput. Biol. 13(2):e1005390) 점과정 GLM·준재생(QR) 근사: 절대불응기 전달함수·억제커널 유일안정, 단일지수 그림 5B 3상(안정·취약·발산) 증명, 규칙발화·간헐군집, 우측절단 MLE 및 출판 오식 3건(식 25·26·32) 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "clinical",
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 79,
+  "source": {
+    "citation": "Gerhard F et al. (2017), On the stability and dynamics of stochastic spiking neuron models: Nonlinear Hawkes process and point process GLMs, PLoS computational biology",
+    "authors": [
+      "Gerhard F",
+      "Deger M",
+      "Truccolo W"
+    ],
+    "year": 2017,
+    "doi": "10.1371/journal.pcbi.1005390",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1005390",
+    "target_ref": "PLoS computational biology · PMID:28234899"
+  },
+  "biological_context": "Point process generalized linear models (PP-GLMs) and nonlinear Hawkes processes are foundational statistical frameworks for modeling single-neuron spiking activity and closed-loop neural prosthetics across invertebrate (crab stomatogastric ganglion), non-human primate (motor cortex PMv/M1), and human clinical (drug-refractory focal epilepsy neocortex) recordings. Gerhard, Deger & Truccolo (2017, PLoS Computational Biology 13(2): e1005390, PMC5325182, PMID:28234899) showed that data-driven PP-GLMs frequently pass standard time-rescaling goodness-of-fit tests yet explode to unphysiological refractory-limit firing rates when sampled generatively, and developed a mean-field quasi-renewal (QR) fixed-point framework classifying single-neuron models into stable, fragile (metastable), and divergent regimes alongside stabilization-constrained maximum-likelihood estimation.",
+  "biological_context_ko": "점과정 일반화선형모형(PP-GLM)과 비선형 Hawkes 과정은 게 위장신경절(STG), 영장류 운동피질(PMv/M1), 그리고 난치성 국소 간질 환자의 인간 신피질 단일세포 기록에서 신경 스파이크 활동과 폐루프 신경공학을 모형화하는 핵심 통계 프레임워크입니다. Gerhard, Deger & Truccolo(2017, PLoS Computational Biology 13(2): e1005390, PMC5325182, PMID:28234899)는 데이터에서 추정된 PP-GLM이 표준 시간-재척도 적합도 검정을 통과하더라도 생성적 시뮬레이션에서는 절대불응기 한계의 비생리적 발화율로 폭주할 수 있음을 보이고, 준재생(quasi-renewal, QR) 평균장 고정점 이론으로 모형을 안정·취약(준안정)·발산 3상으로 분류하며 안정화 제약 최대우도 추정법을 제안했습니다.",
+  "mathematical_statement": "For the exponential nonlinear Hawkes PP-GLM, mean-field quasi-renewal (QR) transfer map, regular-spiking burst limit, right-censored divergence-time MLE, and L2-regularized discrete-time GLM of Gerhard, Deger & Truccolo (2017, *PLoS Comput. Biol.* 13(2): e1005390, PMC5325182): (1) **S1 Fig Nonlinearity Dominance, QR Renewal Integration-by-Parts & Inhibitory Global Stability (Eqs. `(1)-(8)`, `(11)-(16)`, S1 Fig)**: prove global dominance of the linear rectifier `max(x + 1, 0) <= exp(x)` (equality iff `x = 0`) and softplus `max(x, 0) < log(1 + exp(x)) < exp(x)`; prove for any continuous bounded post-refractory hazard `0 < m <= lambda(u) <= M` on `[tau_ref, infty)` that `S_0'(tau) = -P_0(tau)`, `int_{tau_ref}^infty P_0(tau) dtau = 1`, `int_{tau_ref}^infty tau P_0(tau) dtau = tau_ref + int_{tau_ref}^infty S_0(tau) dtau` (Eq. `(16)`), and `m / (1 + m tau_ref) <= f <= M / (1 + M tau_ref) < 1 / tau_ref = lambda_max`; prove the exact vanishing-filter closed form `f(A_0) = c / (1 + c tau_ref)` and its exact physiological-stability threshold `c / (1 + c tau_ref) < lambda_thr = 0.9 / tau_ref <-> c < 9 / tau_ref` (`4500 s^-1` at `tau_ref = 2 ms`, refining the Discussion/Eq. `(35)` claim); and prove for any bounded non-positive kernel `-B <= eta(u) <= 0` with integrable `gamma(u) = e^{eta(u)} - 1` that `f(A_0)` is continuous and antitone on `[0, infty)`, `g(A_0) = f(A_0) - A_0` has slope `<= -1`, and a unique fixed point `A_hat in (0, c / (1 + c tau_ref)]` exists (strictly below `lambda_thr` whenever `c < 9 / tau_ref`); (2) **Single-Exponential QR Three-Phase Classification & Exact Fig. 5B Verification (Unnumbered Eq. 1, Eqs. `(12)-(16)`, Figs. 3 & 5)**: prove integrability, sign preservation, and exact sandwich bounds `J tau e^{-s/tau} <= G(s) <= J tau e^{-s/tau} exp(J e^{-s/tau})` for `J >= 0`, continuity, monotonicity (`J <= 0` antitone, `J >= 0` monotone), refractory ceiling `< lambda_max`, and universal fixed-point existence in `(0, lambda_max)`, and rigorously prove all three Fig. 5B canonical models at `c = 5 s^-1, tau = 20 ms, tau_ref = 2 ms`: `J = -1` is **stable** (unique fixed point in `(0, 5) subset (0, 450)`), `J = 1` is **fragile/metastable** (at least three fixed points `0 < A_1 < 20 < A_2 < 450 < A_3 < 500`), and `J = 3` is **divergent** (`f(A_0) > A_0` for all `A_0 in [0, 450]`, forcing every fixed point into `(450, 500)`); (3) **Regular Spiking Limit, Intermittent Bursting & Verbatim Audit of Eq. `(25)` and Eq. `(26)` Errata (Eqs. `(20)-(26)`, Fig. 7)**: prove the exact regular-spiking sustainability equivalence `tau_ref + (c exp(S))^{-1} <= x <-> S >= -ln[c(x - tau_ref)]`, impossibility as `x -> tau_ref^+` for any bounded history sum, the exact two-exponential finite-`K` geometric sum Eq. `(25)` lines 1 = 3 = 4 and its `K -> infty` limit Eq. `(26)`, intermittent finite-duration bursting at Fig. 7's `J_r = 8, J_a = -5/2, c = 5, x = 1/450` (Eq. `(24)` holds at `K = 3` while Eq. `(26)` fails as `K -> infty`), **Erratum 1** (verbatim printed Eq. `(25)` line 2 uses upper index `k = 0..K` instead of `k = 0..K-1`, differing from lines 1, 3, and 4 by `eta((K+1)x)`), and **Erratum 2** (verbatim text after Eq. `(26)` calls the linear boundary a 'maximum `J_a^max` from which on Eq (26) is true', whereas `{J_a : Eq. (26) holds} = [J_a^crit(J_r), +infty)` is unbounded above and `J_a^crit(J_r)` is its minimum); (4) **Fragile Divergence Rate Bound, Right-Censored Exponential MLE & Verbatim Audit of Eq. `(32)` Erratum 3 (Eqs. `(17)-(19)`, `(27)-(32)`)**: prove monotonicity and positive-hazard inversion bounds for Eq. `(17)-(19)` and the Eq. `(18)` change-of-variables identity; prove the exact Eq. `(27)` survival integral `int_T^infty (1/T_div) exp(-y/T_div) dy = exp(-T/T_div)`, equivalence of Eqs. `(28)` and `(29)`, score Eq. `(30)`, unique stationary point Eq. `(32)` with negative second derivative `-(N - N_c)/T_hat^2`, strict global maximality on `(0, infty)`, and strict concavity in the rate parameterization `r = 1/T_div`; and prove **Erratum 3** (for any `N >= 3, T > 0, N_c < N, 0 <= y_i <= T`, Eq. `(32)` satisfies `T_hat <= N T / 2` for `N - N_c >= 2` and `(N - 1) T <= T_hat <= N T` for `N - N_c = 1`, leaving `(24000, 47000) s` strictly unattainable at the paper's `N = 48, T = 1000 s` protocol and refuting the reported upper endpoint `T_hat_div = 45000 s`); (5) **Discrete-Time PP-GLM L2 Cost Strict Convexity, Calibration & Stabilization (Eqs. `(33)-(35)`, Fig. 10)**: prove global strict convexity and uniqueness of the minimizer of Eq. `(34)` for `M >= 1, Delta > 0, alpha > 0`, exact gradient and mean-rate calibration `sum_i lambda_i Delta = sum_i n_i` at `dC/dI_0 = 0`, zero-spike non-existence boundary (`n = 0 => inf C = 0` unattained due to unpenalized `I_0`) vs positive-spike coercivity (`sum_i n_i > 0`), guaranteed stability and finite initial cost of Eq. `(35)`'s clamped non-positive initialization `beta_j^init = min(beta_j, 0)` whenever `e^{I_0} < 9 / tau_ref`, reset-condition renewal constant transfer bound `f_reset = f_QR(0) in (0, lambda_max)`, and Fig. 10B `PP = 2 * AUC - 1` bounds.",
+  "equations": [
+    "f(A_0) = [int_0^infty tau P_0(tau) dtau]^{-1} = [tau_ref + int_{tau_ref}^infty S_0(tau; A_0) dtau]^{-1} < lambda_max = 1/tau_ref;  eta = 0 ==> f = c/(1 + c tau_ref) < lambda_thr <-> c < 9/tau_ref   (Eqs. 6-8, 12-16)",
+    "Single-exp Fig. 5B (c=5, tau=20ms, tau_ref=2ms): J=-1 stable (unique fp < 5 Hz), J=1 fragile (3 fps: 0 < A_1 < 20 < A_2 < 450 < A_3 < 500), J=3 divergent (f(A_0) > A_0 on [0, 450])   (Fig. 5B)",
+    "Eq. (25) Erratum 1: line 2 sum_{k=0}^K - line 1 sum_{k=1}^K = eta((K+1)x);  Eq. (26) Erratum 2: {J_a : Eq. (26) holds} = [J_a^crit(J_r), +infty) has minimum J_a^crit and no maximum   (Eqs. 24-26)",
+    "T_hat_div = (N_c T + sum y_i)/(N - N_c) unique strict global MLE;  Erratum 3: for N=48, T=1000s, (24000, 47000)s is strictly forbidden ==> T_hat_div != 45000s   (Eqs. 27-32)",
+    "C(I_0, beta) = -log L + alpha ||beta||_2^2 strictly convex;  dC/dI_0 = 0 <==> sum lambda_i Delta = sum n_i;  clamped beta_j <= 0 & e^{I_0} < 9/tau_ref ==> stable Eq. (35) init   (Eqs. 33-35)"
+  ],
+  "open_question": "Establishing exact, sharp non-asymptotic stochastic stability criteria (beyond the first-order Poisson-history quasi-renewal approximation and overly conservative Brémaud-Massoulié Lipschitz bounds), exact metastable escape-time laws for fragile single-neuron and recurrent multivariate nonlinear Hawkes networks with refractory and bursting kernels, and tractable convex or differentiable stability constraints for data-driven PP-GLM estimation remains open.",
+  "open_question_ko": "1차 포아송 이력 준재생(QR) 근사와 과도하게 보수적인 Brémaud–Massoulié Lipschitz 조건을 넘어, 불응기와 군집 발화 커널을 지닌 단일 뉴런 및 다변량 순환 비선형 Hawkes 신경망의 정밀한 비점근적 확률 안정성 판정기준, 취약(준안정) 모형의 정확한 발산 탈출 시간 법칙, 그리고 데이터 기반 PP-GLM 추정에 결합 가능한 볼록·미분가능 안정화 제약을 도출하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical and errata-audit theorems plus `nonvacuous` witness in Lean 4.33.1 + Mathlib (zero sorry, zero warnings, standard axioms only) and SymPy + NumPy symbolic/numerical verification (`630c5a6b2567`, 5/5 suites passed)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NonlinearHawkesSpikingStability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NonlinearHawkesSpikingStability.lean"
+    ],
+    "certificate_script": "certificates/stability-dynamics-stochastic-spiking-neuron-nalpcbi1005390/verify.py",
+    "certificate_json": "certificates/stability-dynamics-stochastic-spiking-neuron-nalpcbi1005390/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Quasi-renewal transfer stability and refractory bounds, exact Fig. 5B single-exponential three-phase classification, regular-spiking burst limit, right-censored divergence MLE, L2 PP-GLM convexity/stabilization, and verbatim audit of 3 published errata in Gerhard, Deger & Truccolo (2017)",
+      "label_ko": "Gerhard 등(2017) 비선형 Hawkes PP-GLM의 준재생 전달 안정성·불응기 상한, 단일지수 그림 5B 3상 분류, 규칙발화 간헐군집 한계, 우측절단 발산시간 MLE, L2 PP-GLM 강볼록성·안정화 및 출판 오식 3건 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core analytical and errata-audit theorems from Gerhard, Deger & Truccolo (2017, PLoS Comput. Biol. 13(2): e1005390) are formally proved in Lean 4 and verified in SymPy + NumPy; exact non-QR stochastic stability, metastable escape times, and multivariate network stability constraints remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of QR renewal IBP & inhibitory stability, Fig. 5B three-phase single-exp classification (J=-1, 1, 3), regular-spiking bursting & Eqs. (25)-(26) errata, fragile divergence & censored MLE global optimality + Eq. (32) gap erratum, and L2 PP-GLM strict convexity/calibration/stabilization (5 solution_* theorems + nonvacuous)",
+      "label_ko": "QR 재생 부분적분·억제커널 안정성, 단일지수 그림 5B 3상 분류(J=-1, 1, 3), 규칙발화 간헐군집·식 (25)-(26) 오식, 취약 발산·절단 MLE 전역최적성·식 (32) 공백 오식, L2 PP-GLM 강볼록·평균율 보정·안정화 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NonlinearHawkesSpikingStability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of S1 Fig dominance & Eq. (16) IBP quadrature, Fig. 5B single-exp fixed points & staircase, Eq. (25)-(26) symbolic geometric sums & bursting K_max=34, Eq. (27)-(32) censored MLE & N=48 forbidden gap, and Eq. (33)-(35) Hessian positive definiteness & Newton calibration",
+      "label_ko": "S1 그림 지배성·식 (16) 수치적분, 그림 5B 단일지수 고정점·계단 검증, 식 (25)-(26) 기호 등비급수·군집 K_max=34, 식 (27)-(32) 절단 MLE·N=48 불가능 구간, 식 (33)-(35) 헤시안 양정치성·뉴턴 보정 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/stability-dynamics-stochastic-spiking-neuron-nalpcbi1005390/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 630c5a6b2567)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Exact non-QR stochastic stability thresholds, quantitative metastable escape-time laws, and tractable convex stability constraints for bursty single-neuron and multivariate recurrent nonlinear Hawkes PP-GLMs",
+      "label_ko": "군집발화 단일 뉴런 및 다변량 순환 비선형 Hawkes PP-GLM에 대한 비-QR 정확 확률 안정성 경계, 정량적 준안정 탈출시간 법칙, 볼록 안정화 제약 규명",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience problem from Gerhard, Deger & Truccolo (2017, PLoS Comput. Biol. 13(2): e1005390)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1005390",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1005390",
+    "note": "Original BioProblems formalization and exhaustive equation audit of Gerhard, Deger & Truccolo (2017, PLoS Comput. Biol. 13(2): e1005390, PMC5325182, PMID:28234899); proves S1 Fig nonlinearity dominance, exact QR renewal integration-by-parts Eq. (16) and absolute-refractory ceiling, exact vanishing-filter stability threshold c < 9/tau_ref (= 4500 s^-1 at tau_ref = 2 ms) and global uniqueness/stability for non-positive kernels, all three canonical single-exponential Fig. 5B phases (J = -1 stable, J = 1 fragile with >= 3 fixed points, J = 3 divergent), regular-spiking sustainability and intermittent bursting (Eqs. 20-26), fragile divergence-rate product bounds and right-censored exponential MLE global optimality (Eqs. 17-19, 27-32), L2-regularized PP-GLM global strict convexity, exact mean-rate calibration, zero-spike vs positive-spike coercivity, and clamped Eq. (35) initialization feasibility; and formally audits three verbatim published errata: (i) Eq. (25) line 2 off-by-one summation upper index k = 0..K instead of K - 1 (residual eta((K+1)x)), (ii) Eq. (26) text mislabeling the lower threshold J_a^crit(J_r) as a 'maximum J_a^max from which on Eq (26) is true', and (iii) Results reported T_hat_div = 45000 s falling inside Eq. (32)'s strictly forbidden gap (24000, 47000) s at the stated N = 48, T = 1000 s protocol."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-30"
+}

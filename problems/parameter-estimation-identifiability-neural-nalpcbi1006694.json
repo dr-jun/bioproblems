@@ -1,0 +1,110 @@
+{
+  "id": "parameter-estimation-identifiability-neural-nalpcbi1006694",
+  "title": "Parameter estimation and identifiability in a neural population model for electro-cortical activity",
+  "title_ko": "[뇌과학·신경집단 모형 식별가능성·오식 감사] Hartoyo 등(2019, PLoS Comput. Biol. 15:e1006694) 22-모수 Liley 피질 EEG 모형: α-시냅스 핵·시그모이드·표 1 오식, 6×6 선형화 4차 극-영점 상쇄·7-모수 환원·6차원 비선형 리 대칭, LS/ML 척도 최적해·감마 프로파일 우도 AM-GM 최적성·식 (13)/(17) 감사, 식 (24) FIM·Schur/Dirichlet 바틀렛 항등식·계수 상한(≤8/≤7), 및 KLD 데이터처리·엔트로피 하한",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology",
+    "clinical"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 81,
+  "source": {
+    "citation": "Hartoyo A et al. (2019), Parameter estimation and identifiability in a neural population model for electro-cortical activity, PLoS computational biology",
+    "authors": [
+      "Hartoyo A",
+      "Cadusch PJ",
+      "Liley DTJ",
+      "Hicks DG"
+    ],
+    "year": 2019,
+    "doi": "10.1371/journal.pcbi.1006694",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006694",
+    "target_ref": "PLoS computational biology · PMID:31145724"
+  },
+  "biological_context": "Resting human electroencephalography (EEG) exhibits prominent 8-13 Hz alpha rhythms whose macroscopic generation is modeled by coupled excitatory-inhibitory cortical neural population equations (Liley's 22-parameter macrocolumn model). Direct parameter estimation from single-channel scalp EEG spectra (82 subjects, Oz electrode, 2-20 Hz) via particle swarm optimization (PSO) and Markov chain Monte Carlo (MCMC) reveals severe parameter unidentifiability and sloppiness: only the inhibitory postsynaptic potential rate constant gamma_i is consistently identifiable across individuals, suggesting a mechanistic biomarker for cortical inhibition and surgical anaesthesia monitoring.",
+  "biological_context_ko": "안정시 인간 뇌파(EEG)는 뚜렷한 8–13 Hz 알파 리듬을 나타내며, 그 거시적 생성 기전은 흥분성-억제성 피질 신경집단이 결합된 22-모수 Liley 거대기둥 모형으로 기술됩니다. Hartoyo 등(2019, PLoS Comput. Biol. 15:e1006694, PMC6542506, PMID:31145724)은 82명의 안정시 Oz 전극 EEG 스펙트럼(2–20 Hz)에 입자군집최적화(PSO)와 MCMC를 적용해 역문제를 분석한 결과, 22개 모수 중 억제성 시냅스후 전위 속도상수 γ_i만이 일관되게 식별 가능하고 피셔 정보 행렬 고유값이 로그 축에서 슬로피(sloppy) 스펙트럼을 이룸을 보였으며, 이는 마취 약물의 억제성 시냅스 변조를 비침습적으로 추적할 임상적 가능성을 시사합니다.",
+  "mathematical_statement": "For the 22-parameter spatially homogeneous Liley neural population model, linearized EEG spectral transfer function, Gamma periodogram likelihood, Fisher information matrix, and Kullback-Leibler divergence analysis of Hartoyo et al. (2019, *PLoS Comput. Biol.* 15(5):e1006694, PMC6542506): (1) **Liley Synaptic Alpha-Kernel ODE, Sigmoid Firing Rate & Table 1 Row 4 Erratum (Eqs. `(1)-(7)`, Table 1)**: prove that the synaptic impulse response `g(t) = Gamma * gamma * e * t * exp(-gamma * t)` solves `g'' + 2 gamma g' + gamma^2 g = 0` with `g(0) = 0`, `g'(0) = Gamma * gamma * e`, unique global maximum `Gamma` at `t = 1 / gamma`, and steady-state area `int_0^infty g(t) dt = Gamma * e / gamma`; prove sigmoid Eq. `(7)` bounds `0 < S_j(h) < S_j^max`, midpoint `S_j(mu_j) = S_j^max / 2`, exact logistic derivative `S_j'(h) = (sqrt(2)/sigma_j) S_j (1 - S_j/S_j^max)` with global maximum `sqrt(2) S_j^max / (4 sigma_j)` at `h = mu_j`, and equilibrium convex-hull enclosure `h_i^eq < h* < h_e^eq` under hyperpolarizing inhibition; and refute verbatim Table 1 Row 4 (`h_i^eq` printed as `[-20, 10] mV` identical to Row 3 `h_e^eq` instead of hyperpolarizing `[-90, -65] mV`), which forces `h_i^eq - h^rest >= 40 mV`, flips resting reversal from `-1` to `+1`, makes inhibitory synapses strictly depolarizing across `[-80, -20) mV` (covering both resting and threshold ranges), and reverses self-inhibition `beta_ii < 0` and negative E-I feedback `C_ei < 0` into self-excitation `beta_ii > 0` and positive feedback `C_ei > 0` (companion Table 1 typos in Row 2 `h_e^rest` and Rows 24-25 swapped `N_ie^beta` / `N_ei^beta` prose); (2) **Exact 6x6 Linearization Cancellation, Canonical 7-Parameter Spectral Reduction & 6D Nonlinear Lie Symmetry Group (Eqs. `(1)-(11)`)**: prove the exact closed-form 6x6 linearized determinant and Cramer numerator, prove that equal synaptic rates (`k_44 = k_33`, `k_66 = k_55`) yield an exact degree-4 pole-zero cancellation `k_33(s) k_55(s)` reducing the 10th-order system identically to feedback Eqs. `(8)-(10)`, derive the canonical 8-parameter / 7-shape-parameter transfer reduction `T(s) = G P_i(s) / (P_e(s) P_i(s) - C_ei)` with even real power spectrum Eq. `(11)`, and prove that 6 independent continuous nonlinear Lie symmetries of Eqs. `(1)-(7)` leave all 7 spectral shape invariants identically fixed while preserving all four time-scale parameters `(tau_e, tau_i, gamma_e, gamma_i)`; (3) **LS/ML Scale Optima, Gamma Periodogram Moments, Profile Likelihood AM-GM Optimality & Eqs. `(13)/(17)` Audit (Eqs. `(12)-(21)`)**: prove the exact Pythagorean decomposition and scale invariance of LS cost Eq. `(19)` minimized uniquely at `alpha_LS` Eq. `(12)`, the exact LS-vs-ML weighted-average covariance difference explaining Figs. 1-2, exact Gamma PDF normalization, mean `K Theta = alpha Shat_n`, and variance `K Theta^2 = (alpha Shat_n)^2 / K` (auditing Eq. `(13)`'s exponent typo printing lowercase bold `theta_n` instead of `Theta_n`), exact joint likelihood Eq. `(15)`, unique strict global MLE `alpha_ML` Eq. `(16)`, exact profile likelihood Eq. `(17)` with scale invariance and AM-GM / Itakura-Saito upper bound achieved iff `S_n = c Shat_n`, exact Metropolis-Hastings log-posterior ratio Eq. `(21)`, and exact `(-N)`-homogeneity plus `N = 1` non-integrability proving Eq. `(17)` is an improper likelihood rather than a PDF in `S`; (4) **Gamma FIM Eq. `(24)`, Schur-Complement & Dirichlet Bartlett Profile Audit & Exact Rank Ceilings (Eqs. `(23)-(24)`, Fig. 7)**: prove the exact fixed-`alpha` Gamma score-moment derivation of Eq. `(24)` and PSD structure, prove the exact Schur-complement profiled FIM `I_Schur = I_Eq24 - N K gbar gbar^T` and exact Dirichlet profile-score / expected-Hessian Bartlett identity `I_Dir = (N K / (N K + 1)) I_Schur` for Eq. `(17)` under Eq. `(15)`, prove Eq. `(24)` violates scale invariance under `Shat_n -> c(theta) Shat_n` (assigning spurious information `N K c^2 > 0` to a 100% unidentifiable pure-gain direction), and prove exact chain-rule algebraic rank ceilings `rank(I_Eq24) <= 8` (`dim ker >= 14`) and `rank(I_Schur) <= 7` (`dim ker >= 15`) for the 22-parameter Liley model (refining Fig. 7 caption's empirical zero-eigenvalue count); (5) **Kullback-Leibler Divergence, Histogram Coarsening Ceiling, Gaussian-Entropy Lower Bound & Sloppy Geometry (Eq. `(22)`, Figs. 5-10, Table 2)**: prove discrete and continuous Gibbs nonnegativity and uniform-prior bounds for Eq. `(22)`, prove the exact histogram-coarsening data-processing inequality explaining the 10-bin PSO ceiling `ln 10 < 2.31` nats in Fig. 5, prove the continuous Gaussian-entropy lower bound `D_KL(p || U[-1,1]) >= (1/2) ln(2 / (pi e sigma^2))` giving `D_KL > 2.5 > ln 10` nats at Table 2's `gamma_i` MCMC SD `0.0215`, and prove the `R^22` unit-eigenvector direction-cosine sum rule explaining the `90 deg` null concentration in Figs. 9-10.",
+  "equations": [
+    "g''(t) + 2*gamma*g'(t) + gamma^2*g(t) = 0,  g(1/gamma) = Gamma,  int_0^infty g(t) dt = Gamma*e/gamma;  Table 1 Row 4 erratum: h_i^eq in [-20, 10] mV => psi_ie > 0, beta_ii > 0, C_ei > 0   (Eqs. 1-7, Table 1)",
+    "det(M_6) = k_33*k_55*[(k_11*k_33 - k_13*k_31)*(k_22*k_55 - k_26*k_62) - k_15*k_24*k_41*k_52]  ==>  T(s) = G*P_i(s)/(P_e(s)*P_i(s) - C_ei)  (7 shape invariants, 6D nonlinear Lie symmetry)   (Eqs. 8-11)",
+    "p_Eq17(S|theta) = (K^K*e^-K/Gamma(K))^N * (prod S_n^-1) * (GM(S/Shat)/AM(S/Shat))^(N*K);  p_Eq17(c*S|theta) = c^(-N)*p_Eq17(S|theta) (improper in S);  Eq. 13 typo: e^(-S_n/theta_n) vs Theta_n   (Eqs. 12-21)",
+    "I_Schur = I_Eq24 - N*K*gbar*gbar^T,  I_Dir = (N*K/(N*K+1))*I_Schur;  rank(I_Eq24) <= 8 (nullity >= 14),  rank(I_Schur) <= 7 (nullity >= 15)   (Eqs. 23-24, Fig. 7)",
+    "D_KL(P_coarse || Q_coarse) <= D_KL(p_fine || q_fine),  D_KL^(10-bin) <= ln 10 < 2.31;  D_KL(p || U[-1,1]) >= (1/2)*ln(2/(pi*e*sigma^2)) > 2.5 at sigma(gamma_i) = 0.0215   (Eq. 22, Figs. 5-10, Table 2)"
+  ],
+  "open_question": "Constructing a globally identifiable, physiologically interpretable reduced neural population model (or multi-electrode / perturbation experimental design such as anaesthesia titration or sensory evoked responses) that uniquely recovers the underlying excitatory-inhibitory cortical parameters beyond the 7 linearized spectral shape invariants and single-electrode inhibitory rate constant gamma_i remains an open inverse problem.",
+  "open_question_ko": "단일 전극 안정시 EEG 스펙트럼의 7개 선형화 형상 불변량과 억제성 시냅스 속도상수 γ_i를 넘어, 다중 전극 측정·감각 유발 반응·마취 약물 적정 등 실험 설계 또는 비선형 동역학 제약을 결합해 대역적으로 식별 가능하고 생리학적으로 해석 가능한 축약 신경집단 역문제를 구성하는 과제는 미해결로 남아 있습니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical, structural-identifiability, and errata-audit theorems plus `nonvacuous` witness in Lean 4.33.1 + Mathlib (zero sorry, zero warnings, standard axioms only) and SymPy + NumPy symbolic/numerical verification (`d1fe5f7ea33a`, 5/5 suites passed, 1.2s runtime)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/NeuralPopulationIdentifiability.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/NeuralPopulationIdentifiability.lean"
+    ],
+    "certificate_script": "certificates/parameter-estimation-identifiability-neural-nalpcbi1006694/verify.py",
+    "certificate_json": "certificates/parameter-estimation-identifiability-neural-nalpcbi1006694/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Structural identifiability, canonical 7-parameter spectral reduction, 6D nonlinear Lie symmetries, Gamma profile likelihood & FIM rank ceilings (<=8/<=7), KLD bounds, and verbatim audit of published errata in Hartoyo et al. (2019)",
+      "label_ko": "Hartoyo 등(2019) 22-모수 Liley EEG 모형의 구조적 식별가능성, 7-모수 스펙트럼 환원, 6차원 비선형 리 대칭, 감마 프로파일 우도 및 FIM 계수 상한(≤8/≤7), KLD 하한 및 출판 오식 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core analytical, structural-identifiability, and errata-audit theorems from Hartoyo et al. (2019, PLoS Comput. Biol. 15:e1006694) are formally proved in Lean 4 and verified in SymPy + NumPy; globally identifiable nonlinear / multi-electrode inverse recovery remains open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of Liley synaptic kernel/sigmoid & Table 1 Row 4 erratum, 6x6 cancellation to Eqs. (8)-(10) & 6D Lie symmetries, LS/ML scale optima & AM-GM profile likelihood / Eq. (17) improper audit, Gamma FIM Schur/Dirichlet Bartlett & rank <=8/<=7 ceilings, and KLD data-processing/Gaussian-entropy/direction-cosine bounds (5 solution_* theorems + nonvacuous)",
+      "label_ko": "Liley 시냅스 핵·시그모이드·표 1 오식, 6×6 상쇄 식 (8)–(10)·6차원 리 대칭, LS/ML 최적해·AM-GM 프로파일 우도·식 (17) 비정규 감사, 감마 FIM Schur/Dirichlet 바틀렛·계수 상한 ≤8/≤7, 및 KLD 데이터처리·엔트로피·방향코사인 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/NeuralPopulationIdentifiability.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of synaptic ODE/sigmoid/Table 1 sign reversal, 6x6 Berkowitz determinant & rank-7 spectral Jacobian & 6 Lie symmetries, Gamma moments & synthetic LS/ML comparison, linearly stable 10.25 Hz alpha-rhythm 22x22 FIM eigenvalues (Eq. 24 vs Schur vs Dirichlet), and Table 2 gamma_i KLD bounds",
+      "label_ko": "시냅스 ODE·시그모이드·표 1 부호역전, 6×6 Berkowitz 행렬식·계수-7 스펙트럼 야코비안·6개 리 대칭, 감마 적률·LS/ML 비교, 선형안정 10.25 Hz 알파리듬 22×22 FIM 고유값(식 24 대 Schur/Dirichlet), 표 2 γ_i KLD 하한 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/parameter-estimation-identifiability-neural-nalpcbi1006694/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix d1fe5f7ea33a)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Globally identifiable reduced cortical population model and multi-electrode / perturbation experimental design recovering full excitatory-inhibitory biophysics beyond single-electrode resting EEG spectra",
+      "label_ko": "단일 전극 안정시 EEG 스펙트럼의 한계를 넘어 전체 흥분성-억제성 생물물리 모수를 대역적으로 식별하는 축약 피질집단 모형 및 다중전극·교란 실험 설계",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience inverse problem from Hartoyo et al. (2019, PLoS Comput. Biol. 15:e1006694)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1006694",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1006694",
+    "note": "Original BioProblems formalization and exhaustive equation audit of Hartoyo et al. (2019, PLoS Comput. Biol. 15(5):e1006694, PMC6542506, PMID:31145724); proves the Liley synaptic alpha-kernel ODE/peak/area and sigmoid logistic derivative (Eqs. 1-7), exact 6x6 linearization determinant and degree-4 cancellation deriving Eqs. (8)-(10), canonical 8-parameter / 7-shape-parameter spectral reduction and 6-dimensional nonlinear Lie symmetry group fixing (tau_e, tau_i, gamma_e, gamma_i), exact LS and ML scale optima (Eqs. 12, 16, 19), Gamma periodogram moments and AM-GM / Itakura-Saito profile likelihood optimality (Eqs. 13-17, 21), exact fixed-alpha Gamma FIM Eq. (24), Schur-complement and Dirichlet Bartlett profile FIM identities, exact algebraic rank ceilings rank(I_Eq24) <= 8 (nullity >= 14) and rank(I_Schur) <= 7 (nullity >= 15), and KLD Gibbs, histogram-coarsening data-processing, Gaussian-entropy variance, and direction-cosine bounds (Eq. 22, Figs. 5-10, Table 2). Formally audits published errata: (i) Table 1 Row 4 inhibitory Nernst potential h_i^eq printed as [-20, 10] mV (copy-pasted from Row 3 h_e^eq instead of hyperpolarizing [-90, -65] mV, flipping inhibitory drive psi_ie/psi_ii > 0 and feedback signs beta_ii > 0, C_ei > 0; plus companion Table 1 typos in Row 2 h_e^rest for h_i^rest, Rows 24-25 swapped N_ie^beta / N_ei^beta prose, and Fig. 11 caption H_1/H_1), (ii) Eq. (13) exponent symbol typo printing lowercase bold theta_n instead of Gamma scale Theta_n, and (iii) Eq. (17) improper (-N)-homogeneous likelihood (divergent integral on R_+^N) & Eq. (24) scale-invariance violation / rank-1 excess N*K*gbar*gbar^T over the scale-profiled FIM."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-30"
+}

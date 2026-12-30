@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "eq16_ibp_identity_err": 1.07e-09,
+      "eq16_ibp_normalization_err": 5.12e-09,
+      "inhibitory_J_neg1_antitone_verified": true,
+      "name": "qr_transfer_refractory_bounds_and_nonpos_stability",
+      "passed": true,
+      "s1_fig_global_dominance_verified": true,
+      "vanishing_filter_closed_form": "c / (1 + c * tau_ref)",
+      "vanishing_filter_stability_threshold": "c < 9 / tau_ref (= 4500 s^-1 at tau_ref = 2 ms)"
+    },
+    {
+      "fig5b_bot_J_pos3_divergent_fp_Hz": 499.3758,
+      "fig5b_bot_J_pos3_divergent_min_gap_Hz": 7.3158,
+      "fig5b_mid_J_pos1_fragile_fps_Hz": [
+        5.6,
+        197.2515,
+        499.374
+      ],
+      "fig5b_top_J_neg1_stable_fp_Hz": 4.6158,
+      "lean_staircase_steps_verified": 8,
+      "name": "single_exp_qr_three_phase_fig5b",
+      "passed": true
+    },
+    {
+      "bursting_Jr8_Ja_neg2p5_threshold": 6.802395,
+      "bursting_K_max_spikes": 34,
+      "bursting_S3": 12.121718,
+      "bursting_S_inf": -43.180571,
+      "eq25_K_checked": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "eq25_erratum1_fig7_K10_exact_vs_printed": [
+        10.805238,
+        10.711834
+      ],
+      "eq25_erratum1_residual_formula": "J_r * exp(-(K+1)*x/tau_r) + J_a * exp(-(K+1)*x/tau_a)",
+      "eq26_boundary_slope_dJa_dJr": -0.191211,
+      "eq26_erratum2_boundary_is_minimum_unbounded_above": true,
+      "name": "regular_spiking_bursting_and_eq25_eq26_errata",
+      "passed": true
+    },
+    {
+      "eq27_survival_integral_verified": true,
+      "eq30_score_and_eq32_global_mle_verified": true,
+      "eq32_erratum3_k_eq_1_band_s": [
+        47000.0,
+        48000.0
+      ],
+      "eq32_erratum3_k_ge_2_max_s": 24000.0,
+      "eq32_erratum3_protocol_N_T": [
+        48,
+        1000.0
+      ],
+      "eq32_erratum3_reported_45000s_in_forbidden_gap": true,
+      "name": "fragile_divergence_rate_and_censored_mle_eq32_erratum",
+      "passed": true,
+      "rate_param_d2_logL": "-k / r^2 < 0 (strictly concave)"
+    },
+    {
+      "eq34_hessian_quadratic_form_exact": true,
+      "eq34_mean_rate_calibration_err": 1.78e-15,
+      "eq34_newton_min_hessian_eig": 0.13363336,
+      "eq34_zero_spike_unpenalized_I0_boundary_verified": true,
+      "eq35_clamped_init_nonpos_verified": true,
+      "fig10b_pp_auc_identity_verified": true,
+      "name": "pp_glm_l2_cost_convexity_and_stabilization",
+      "passed": true
+    }
+  ],
+  "method": "sympy_symbolic_calculus_and_numpy_qr_fixed_point_audit",
+  "problem_id": "stability-dynamics-stochastic-spiking-neuron-nalpcbi1005390",
+  "sha256": "630c5a6b2567ac3c5a76ef031e17f372faf037c013538525f5fe01a25a7d6f7f",
+  "source_ref": "Gerhard F, Deger M & Truccolo W (2017), PLoS Comput. Biol. 13(2): e1005390 (DOI:10.1371/journal.pcbi.1005390, PMC5325182, PMID:28234899)",
+  "summary": "Verified the nonlinear Hawkes PP-GLM quasi-renewal (QR) integration-by-parts transfer identity (Eqs. 6-8, 12-16), S1 Fig nonlinearity global dominance, exact vanishing-filter stability threshold c < 9/tau_ref (= 4500 s^-1 at tau_ref = 2 ms), and global uniqueness and physiological stability for non-positive spike-history kernels; verified all three canonical single-exponential Fig. 5B dynamical phases (J = -1 stable at 4.616 Hz; J = 1 fragile/metastable with three fixed points 5.60, 197.25, 499.78 Hz; J = 3 divergent with min(f(A0) - A0) > 7 Hz on [0, 450] Hz); verified regular spiking sustainability and intermittent bursting (Eqs. 20-26, Fig. 7), fragile divergence-rate product bounds and right-censored exponential MLE global optimality (Eqs. 17-19, 27-32), and discrete-time L2-regularized PP-GLM strict convexity, mean-rate calibration, and clamped initialization feasibility (Eqs. 33-35, Fig. 10); and audited three verbatim published errata: (1) Eq. (25) line 2 off-by-one upper summation index k = 0..K instead of K - 1 (residual eta((K+1)x)), (2) Eq. (26) text calling the lower threshold J_a^crit(J_r) a 'maximum J_a^max from which on Eq (26) is true', and (3) Results reported T_hat_div = 45,000 s falling inside Eq. (32)'s strictly unattainable forbidden gap (24000, 47000) s for N = 48, T = 1000 s.",
+  "tool": "SymPy + NumPy",
+  "verified": true
+}

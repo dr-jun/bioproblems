@@ -1,0 +1,107 @@
+{
+  "id": "information-integration-large-brain-networks-nalpcbi1006807",
+  "title": "Information integration in large brain networks",
+  "title_ko": "[뇌과학·대규모 뇌 신경망 정보통합·오식 감사] Toker & Sommer(2019, PLoS Comput. Biol. 15:e1006807) 기하학적 통합정보(Φ^G)·스펙트럼 군집 MIB 근사: 선형 가우스 회귀·KL 최적성·2노드 Φ^G 자발 대칭깨짐 상전이, 미분엔트로피 정규화 K 병리·조합 폭발, 전역효율·모듈성 Q–Ncut 항등식·Shi-Malik Rayleigh 몫, 결합 Rössler MSF 동기화 및 출판 오식 5건(식 1·6·9–10·Methods) 감사",
+  "discipline": "neuroscience",
+  "cross_disciplines": [
+    "physiology"
+  ],
+  "status": "partial",
+  "verification_tier": "L1-lean",
+  "difficulty": 75,
+  "source": {
+    "citation": "Toker D & Sommer FT (2019), Information integration in large brain networks, PLoS computational biology",
+    "authors": [
+      "Toker D",
+      "Sommer FT"
+    ],
+    "year": 2019,
+    "doi": "10.1371/journal.pcbi.1006807",
+    "arxiv": null,
+    "url": "https://doi.org/10.1371/journal.pcbi.1006807",
+    "target_ref": "PLoS computational biology · PMID:30730907"
+  },
+  "biological_context": "Understanding how recurrent large-scale brain networks integrate information across distributed cortical modules is a central open challenge in systems neuroscience. Toker and Sommer (2019, PLoS Computational Biology 15(2): e1006807, PMC6382174, PMID:30730907) formalized geometric integrated information (Phi^G) for multivariate Gaussian neural time series—including coupled stochastic Rössler oscillator connectomes and 125-channel macaque ECoG recordings (NeuroTycho monkeys Chibi and George)—and proposed spectral clustering on power-transformed, thresholded correlation matrices to approximate the combinatorially intractable minimum information bipartition (MIB), linking high global efficiency and low structural modularity to elevated neural information integration.",
+  "biological_context_ko": "분산된 피질 모듈 전반에 걸쳐 대규모 재귀 뇌 신경망이 어떻게 정보를 통합하는지 정량화하는 것은 시스템 뇌과학의 핵심 난제입니다. Toker와 Sommer(2019, PLoS Computational Biology 15(2): e1006807, PMC6382174, PMID:30730907)는 다변량 가우스 신경 시계열(결합 확률 Rössler 진동기 커넥톰 및 마카크 원숭이 Chibi·George의 125채널 피질전도 ECoG 기록)에 대한 기하학적 통합정보(Φ^G)를 정식화하고, 거듭제곱 인접 변환·임계화된 상관행렬의 스펙트럼 군집화로 조합 폭발적인 최소정보 이분할(MIB)을 근사함으로써 높은 전역효율과 낮은 구조적 모듈성이 높은 신경 정보통합과 연관됨을 보였습니다.",
+  "mathematical_statement": "For the multivariate Gaussian geometric integrated information (`Phi^G`), differential-entropy MIB normalization, spectral graph clustering, network efficiency/modularity analysis, and coupled stochastic Rössler connectome framework of Toker & Sommer (2019, *PLoS Comput. Biol.* 15(2): e1006807, PMC6382174): (1) **Linear Gaussian Regression, Exact Schur Complement, KL Optimality & Eq. `(6)` / Eq. `(1)` Errata Audit (Eqs. `(1)–(9)`)**: prove for general dimension `n` that the normal equation `A = Sigma_{10} Sigma_{00}^{-1}` (Eq. `(4)`) yields exact residual covariance `Sigma_{EE} = Sigma_{11} - A Sigma_{10}^T = Sigma_{11} - A Sigma_{00} A^T`, that Eq. `(8)` is Loewner-monotone (`Sigma_{EE} <= Sigma_{E'E'}`) with `Sigma_{E'E'}(A) = Sigma_{EE}` and `Sigma_{E'E'}(0) = Sigma_{11}` (establishing the exact mutual-information upper bound `0 <= Phi^G <= I(X_t; X_{t-tau})`), that Eq. `(8)` uniquely minimizes the spectral Gaussian KL divergence yielding Eq. `(9)`, and formally audit two published errata: verbatim Eq. `(6)` substitutes past covariance `Sigma_{00}` for present covariance `Sigma_{11}` (differing by `Sigma_{00} - Sigma_{11}`, breaking `Sigma_{E'E'}(0) = Sigma_{11}`, and yielding negative variance `(1 - a^2) s_0 < 0` for `|a| > 1`, e.g., `-3` vs `1` at `a = 2, s_0 = s_E = 1`, and `3/4` vs `10` at `a = 1/2, s_0 = 1, s_E = 10`), while the inline text after Eq. `(1)` misaligns `X_{t-tau}` (`1..m-tau`, length `m - tau`) against `X_t` (`tau..m`, length `m - tau + 1` instead of `tau+1..m`); (2) **Exact Closed-Form Two-Node Gaussian `Phi^G` & Spontaneous Symmetry-Breaking Phase Transition (Eqs. `(7)–(9)`)**: prove the general `2 x 2` determinant decomposition `det(Sigma_E + D Sigma_0 D^T) = det(Sigma_E) + tr(adj(Sigma_E) D Sigma_0 D^T) + (det D)^2 det(Sigma_0) >= det(Sigma_E)` and solve the diagonal-covariance two-node `Phi^G` minimization in exact closed form (resolving the paper's remark that no closed-form solution for `A', Sigma_{E'E'}` is known): below the recurrent feedback threshold `|a_12 a_21| sqrt(s_1 s_2) <= sqrt(e_1 e_2)` (including all feedforward networks), `A' = diag(A)` (`d_1 = d_2 = 0`) is uniquely optimal with `det^* = (e_1 + s_2 a_12^2)(e_2 + s_1 a_21^2)`; above threshold (`sqrt(e_1 e_2) < |a_12 a_21| sqrt(s_1 s_2)`), `A' = diag(A)` is strictly suboptimal by `(|a_12 a_21| sqrt(s_1 s_2) - sqrt(e_1 e_2))^2 > 0` and two symmetric nonzero minimizers `(±d_1, ±d_2)` attain `det^* = (|a_12| sqrt(e_2 s_2) + |a_21| sqrt(e_1 s_1))^2` (e.g., `det = 16` at `d_1 = d_2 = ±sqrt(3)` vs naive `25` at `e = s = 1, a_12 = a_21 = 2`); (3) **Differential-Entropy Normalization `K` Pathologies, Log-Base Audit & Combinatorial Partition Explosion (Intro, Eqs. `(9)–(10)`)**: prove exact scale invariance of `Phi^G` under `X -> c X` (`c > 0`) vs additive shift `H(c M) = H(M) + d ln c`, quantify the bits-vs-nats mismatch between Eq. `(9)` (`log_2`, bits) and inline `H(M) = (1/2) ln(|2 pi e Sigma(M)|)` (`ln`, nats, off by `1 / ln 2`), prove the zero-denominator threshold `|Sigma| = (2 pi e)^{-d}` and negative-`K` objective inversion (`H(M) < 0` at `d = 1, var = 1/25`, flipping `Phi_2 / K < Phi_1 / K < 0` for `Phi_1 < Phi_2`), exhibit an explicit unit-rescaling MIB argmin reversal with all entropies strictly positive (`c = 1` vs `c = sqrt(2 pi e)`), and verify exact Bell numbers (`B_8 = 4140`, `B_10 = 115975`, `B_12 = 4213597`), bipartition counts (`2^19 - 1 = 524287`, `2^29 - 1 = 536870911`, surpassing `2189` at `n >= 13`), and ECoG windows (`125 - 14 + 1 = 112`); (4) **Global Efficiency, Modularity–Normalized-Cut Bridge, Shi-Malik Rayleigh Quotient, Power Adjacency & Spectral Clustering Errata Audit (Eqs. `(11)`, `(12)`, `(16)`, `(17)`, Methods)**: prove global efficiency bounds `0 <= E(G) <= 1`, exact disconnected two-clique efficiency `(a(a-1) + b(b-1)) / ((a+b)(a+b-1)) < 1`, and strict monotonicity under rewiring shortcuts; prove for arbitrary symmetric nonnegative graphs the exact bridge identity `Q(A, B) = (2 vol(A) vol(B) / (2 m)^2) (1 - Ncut(A, B))` with `0 <= Ncut <= 2`, `-1/2 <= Q <= 1/2`, `Q > 0 <-> Ncut < 1`, and exact equivalence on volume-balanced cuts; prove the Shi-Malik Rayleigh quotient identity `y_S^T L y_S / (y_S^T D y_S) = Ncut(A, B)` with `y_S^T D 1 = 0`; refute the Methods 'top `k` eigenvalues' erratum on `K_2 sqcup K_2` (smallest 2 eigenvalues `lambda = 0` give `Ncut = 0, Q = 1/2`, whereas largest 2 `lambda = 2` give `Ncut = 2, Q = -1/2`); prove Eq. `(17)` power-adjacency monotonicity (threshold-support invariance across `beta > 0`), exponential contrast sharpening, non-PSD counterexample for an un-thresholded negative correlation Laplacian (`x^T L x = -2 < 0` at `r = -1/2`), and candidate-count erratum `10 * 199 + 1 = 1991 != 2189 = 11 * 199`; (5) **Coupled Rössler Dynamics, MSF Synchronizability & Connectome Generator Errata Audit (Eqs. `(13)–(15)`, Methods)**: prove synchronization manifold invariance, exact equilibrium quadratic `w^2 x^2 - c w^2 x + a b = 0` and contraction `a + x_- - c < 0` at `(a, b, c, w) = (0.2, 0.2, 9, 10)`, exact MSF synchronizability equivalence `(exists sigma, 0.186/lambda_2 < sigma < 4.614/lambda_N) <-> lambda_N / lambda_2 < 769 / 31` (with midpoint validity below and violation of both bounds above `769 / 31`, plus `lambda_2 = 0` singularity on disconnected cut networks), and formally audit the Methods connectome generator errata: `p_int > 1` for all `n in {1, 2, 3, 4}` (`4, 2, 4/3, 9/8`), Hebbian target vector `y` slice-length overflow `f/4 + (f - f/4 + 1) + (l - f + 1) = l + 2 != l`, middle-vector endpoint mismatch `1 + (w - 1) Z / w = Z + 1 - Z / w != Z` (iff `Z = w`), and nonpositive tail slice `l - f + 1 = 8 - q <= 0` for `q >= 8`.",
+  "equations": [
+    "Sigma_{EE}^{exact} = Sigma_{11} - A Sigma_{10}^T,  Sigma_{E'E'}(0) = Sigma_{11}  vs  Eq. (6) erratum: Sigma_{EE}^{printed} = Sigma_{00} - A Sigma_{10}^T  (Eqs. 4-9)",
+    "Two-node Phi^G phase transition: det^* = (e_1 + s_2 a_{12}^2)(e_2 + s_1 a_{21}^2) [kappa <= 1]  vs  (|a_{12}| sqrt(e_2 s_2) + |a_{21}| sqrt(e_1 s_1))^2 [kappa > 1]  (Eqs. 7-9)",
+    "H(c M) = H(M) + d ln c;  H(M) = 0 <-> |Sigma(M)| = (2 pi e)^{-d};  Phi^G(c X) = Phi^G(X)  (Eqs. 9-10)",
+    "Q(A, B) = (vol(A) vol(B) / (2 m^2)) (1 - Ncut(A, B)) = y_S^T L y_S / (y_S^T D y_S)  [bridge & Rayleigh identity]  (Eqs. 12, 16-17)",
+    "MSF synchronizability: (exists sigma, 0.186/lambda_2 < sigma < 4.614/lambda_N) <-> lambda_N / lambda_2 < 769 / 31;  connectome p_int(n <= 4) > 1, y-slice sum = l + 2  (Eqs. 13-15, Methods)"
+  ],
+  "open_question": "Establishing rigorous analytical approximation guarantees (or tight worst-case error bounds) relating the spectral bipartition of power-transformed thresholded correlation matrices to the true normalized minimum information bipartition (MIB) of large recurrent Gaussian and non-Gaussian brain networks, and analytically explaining the plateau of global efficiency and integrated information near rewiring probability p ~ 0.4, remain open.",
+  "open_question_ko": "거듭제곱 변환·임계화된 상관행렬의 스펙트럼 이분할이 대규모 재귀 가우스 및 비가우스 뇌 신경망의 실제 정규화 최소정보 이분할(MIB)을 얼마나 정밀하게 근사하는지에 대한 엄밀한 해석적 보장(또는 최악 오차 한계)을 규명하고, 재배선 확률 p ~ 0.4 부근에서 전역효율과 통합정보가 포화(plateau)되는 현상을 해석적으로 설명하는 문제는 미해결 과제입니다.",
+  "non_vacuity": {
+    "checked": true,
+    "witness_summary": "Verified all 5 analytical and errata-audit theorems plus `nonvacuous` witness in Lean 4.33.1 + Mathlib (zero sorry, zero warnings, standard axioms only) and SymPy + NumPy symbolic/numerical verification (`679ddc1b719b`, 5/5 suites passed)."
+  },
+  "artifacts": {
+    "lean_statement": "lean/BioProblems/Statements/LargeBrainNetworkInfoIntegration.lean",
+    "lean_reductions": [],
+    "lean_proofs": [
+      "lean/BioProblems/Proofs/LargeBrainNetworkInfoIntegration.lean"
+    ],
+    "certificate_script": "certificates/information-integration-large-brain-networks-nalpcbi1006807/verify.py",
+    "certificate_json": "certificates/information-integration-large-brain-networks-nalpcbi1006807/certificate.json"
+  },
+  "reduction_tree": [
+    {
+      "id": "root",
+      "parent": null,
+      "label": "Gaussian geometric integrated information Phi^G, two-node exact phase transition, differential-entropy normalization pathologies, Q-Ncut bridge & Shi-Malik spectral clustering, coupled Rössler MSF synchronizability, and verbatim audit of 5 published errata groups in Toker & Sommer (2019)",
+      "label_ko": "Toker & Sommer(2019)의 기하학적 통합정보 Φ^G, 2노드 정확 상전이, 미분엔트로피 정규화 병리, Q–Ncut 항등식 및 Shi-Malik 스펙트럼 군집화, 결합 Rössler MSF 동기화 및 출판 오식 5건 감사",
+      "status": "partial",
+      "tier": "L3-reduction",
+      "artifact": null,
+      "note": "All 5 core analytical and errata-audit theorems from Toker & Sommer (2019, PLoS Comput. Biol. 15(2): e1006807) are formally proved in Lean 4 and verified in SymPy + NumPy; analytical approximation guarantees for spectral MIB recovery in general large/non-Gaussian networks remain open."
+    },
+    {
+      "id": "H1",
+      "parent": "root",
+      "label": "Lean 4 formal proof of linear Gaussian regression/KL optimality & Eq. (6)/(1) errata, exact two-node Phi^G closed-form phase transition, differential-entropy K pathologies & Bell/bipartition counts, global efficiency/Q-Ncut bridge/Shi-Malik Rayleigh quotient & spectral errata, and coupled Rössler MSF & connectome errata (5 solution_* theorems + nonvacuous)",
+      "label_ko": "선형 가우스 회귀·KL 최적성·식 (6)/(1) 오식, 2노드 Φ^G 닫힌해 상전이, 미분엔트로피 K 병리·벨수/이분할 수, 전역효율·Q–Ncut 항등식·Shi-Malik Rayleigh 몫·스펙트럼 오식, 결합 Rössler MSF·커넥톰 오식 Lean 4 형식증명 (solution_* 정리 5개 + nonvacuous)",
+      "status": "verified",
+      "tier": "L1-lean",
+      "artifact": "lean/BioProblems/Proofs/LargeBrainNetworkInfoIntegration.lean",
+      "note": "Complete machine-verified Lean 4.33.1 + Mathlib proof (zero sorry, zero warnings, standard axioms only)."
+    },
+    {
+      "id": "H2",
+      "parent": "root",
+      "label": "SymPy + NumPy verification of Schur complement & Eq. (6) counterexamples, two-node Phi^G sum-of-squares & grid phase transition, differential-entropy scale/sign pathologies & combinatorics, 50-graph Q-Ncut & Rayleigh verification + K_2 U K_2 eigenvalue audit, and Rössler equilibria/MSF/connectome errata",
+      "label_ko": "Schur 여행렬·식 (6) 반례, 2노드 Φ^G 제곱합·격자 상전이, 미분엔트로피 척도·부호 병리·조합수, 50개 그래프 Q–Ncut·Rayleigh 몫 및 K_2⊔K_2 고유값 감사, Rössler 평형점·MSF·커넥톰 오식 SymPy·NumPy 검증",
+      "status": "verified",
+      "tier": "L2-certified",
+      "artifact": "certificates/information-integration-large-brain-networks-nalpcbi1006807/verify.py",
+      "note": "Reproducible SymPy + NumPy certificate (5/5 suites passed, sha256 prefix 679ddc1b719b)."
+    },
+    {
+      "id": "H3",
+      "parent": "root",
+      "label": "Analytical worst-case approximation bounds for spectral clustering recovery of the normalized MIB in large recurrent Gaussian and non-Gaussian brain networks, and analytical derivation of the p ~ 0.4 global-efficiency/Phi^G plateau",
+      "label_ko": "대규모 재귀 가우스 및 비가우스 뇌 신경망에서 스펙트럼 군집화의 정규화 MIB 근사에 대한 해석적 오차 한계 규명 및 재배선 확률 p ~ 0.4 포화 현상의 해석적 도출",
+      "status": "open",
+      "tier": "open",
+      "artifact": null,
+      "note": "Open computational neuroscience problem from Toker & Sommer (2019, PLoS Comput. Biol. 15(2): e1006807)."
+    }
+  ],
+  "contributors": [
+    { "handle": "dr-jun", "role": "curator" },
+    { "handle": "dr-jun", "role": "statement-author" },
+    { "handle": "dr-jun", "role": "prover" },
+    { "handle": "dr-jun", "role": "certifier" },
+    { "handle": "dr-jun", "role": "auditor" }
+  ],
+  "provenance": {
+    "kind": "original",
+    "upstream_source": "europepmc",
+    "upstream_id": "DOI:10.1371/journal.pcbi.1006807",
+    "upstream_url": "https://doi.org/10.1371/journal.pcbi.1006807",
+    "note": "Original BioProblems formalization and exhaustive equation audit of Toker & Sommer (2019, PLoS Comput. Biol. 15(2): e1006807, PMC6382174, PMID:30730907); proves the exact linear Gaussian Schur-complement conditional covariance and KL-divergence optimality of Eqs. (8)-(9), derives the exact closed-form two-node Gaussian Phi^G global minimizer and spontaneous symmetry-breaking phase transition at |a12 a21| sqrt(s1 s2 / (e1 e2)) = 1, proves the exact Newman modularity to Shi-Malik Ncut bridge identity and Rayleigh quotient, analyzes coupled Rössler synchronization and MSF eigenratio threshold 769/31, and formally audits five published errata groups: (i) Eq. (6) substituting Sigma_{X_{t-tau} X_{t-tau}} for Sigma_{X_t X_t} (yielding negative variance -3 at a=2 and breaking the A'=0 mutual-information identity), (ii) inline Eq. (1) time-index off-by-one (m - tau + 1 vs m - tau columns), (iii) Eq. (9)-(10) bits-vs-nats base mismatch and continuous differential-entropy K singularities/sign-inversion/unit-rescaling MIB argmin flip, (iv) Methods spectral-clustering errata ('top k eigenvalues' vs k smallest refuted on K_2 U K_2, negative-correlation non-PSD Laplacian, and candidate count 10*199+1 = 1991 != 2189 = 11*199), and (v) Methods connectome generator errata (p_int > 1 for n <= 4, Hebbian target vector y slice-length sum l + 2 != l, endpoint mismatch Z + 1 - Z/w, and nonpositive tail 8 - q for q >= 8)."
+  },
+  "created_at": "2026-12-10",
+  "updated_at": "2026-12-30"
+}
